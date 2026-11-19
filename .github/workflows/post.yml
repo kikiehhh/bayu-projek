@@ -1,0 +1,72 @@
+name: Post to Facebook
+
+on:
+  schedule:
+    # 07:00 WITA (UTC+8) = 23:00 UTC hari sebelumnya
+    - cron: "0 23 * * *"
+    # 20:00 WITA = 12:00 UTC
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Download + ffmpeg + musik saja, jangan unggah ke Facebook"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-auto-poster
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Run poster
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PAGE_ID: ${{ vars.PAGE_ID || '1541912895665344' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Mode: dry-run (tidak mengunggah ke Facebook)"
+            python post_one.py --dry-run
+          else
+            echo "Mode: unggah Reel + Story"
+            python post_one.py
+          fi
+
+      # Commit posted.json (dedupe) and a keepalive timestamp.
+      # A push to the default branch counts as repository activity, so GitHub
+      # will not disable the scheduled workflow after 60 days of inactivity.
+      # (Successful scheduled posts already change posted.json; last-run.txt
+      # covers dry-runs and any run that does not add a new id.)
+      - name: Commit posted.json and keepalive
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p .github
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > .github/last-run.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted.json .github/last-run.txt
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+            exit 0
+          fi
+          git commit -m "chore: update posted.json and keepalive after run"
+          git push

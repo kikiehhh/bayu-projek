@@ -1,0 +1,121 @@
+Musik latar FB Auto-Poster
+==========================
+
+Semua trek di folder ini berasal dari katalog FreePD.com (CC0 1.0 Universal,
+domain publik). Attribution tidak wajib, tapi nama artis dicantumkan di sini
+sebagai kredit.
+
+Lisensi: Creative Commons CC0 1.0 Universal
+         https://creativecommons.org/publicdomain/zero/1.0/
+
+Sumber cermin (situs asal FreePD.com sudah ditutup):
+  https://github.com/0lhi/FreePD  (branch: stream)
+  Lisensi repositori: CC0-1.0
+
+File di sini sudah dikompresi ulang ke MP3 128 kbps (stereo, 44.1 kHz)
+untuk merampingkan paket; isinya tetap karya asli yang sama.
+
+Daftar trek
+-----------
+
+[space] alien-spaceship-atmosphere.mp3
+  Judul asli : Alien Spaceship Atmosphere
+  Artis      : Kevin MacLeod
+  Asal       : Horror/Alien Spaceship Atmosphere.mp3
+  Lisensi    : CC0 1.0
+
+[space] ambient-spaced-out.mp3
+  Judul asli : Ambient H Spaced Out
+  Artis      : Frank Nora
+  Asal       : Zoned/Ambient H Spaced Out.mp3
+  Lisensi    : CC0 1.0
+
+[space] space-explorers.mp3
+  Judul asli : Space Explorers
+  Artis      : Kevin MacLeod
+  Asal       : Zoned/Space Explorers.mp3
+  Lisensi    : CC0 1.0
+
+[space] space-crystals.mp3
+  Judul asli : Space Crystals A
+  Artis      : Kevin MacLeod
+  Asal       : Zoned/Space Crystals A.mp3
+  Lisensi    : CC0 1.0
+
+[mystery] mysterious-lights.mp3
+  Judul asli : Mysterious Lights
+  Artis      : Bryan Teoh
+  Asal       : Horror/Mysterious Lights.mp3
+  Lisensi    : CC0 1.0
+
+[mystery] hidden-truth.mp3
+  Judul asli : Hidden Truth
+  Artis      : Rafael Krux
+  Asal       : Horror/Hidden Truth.mp3
+  Lisensi    : CC0 1.0
+
+[mystery] island-mystery.mp3
+  Judul asli : Island Mystery
+  Artis      : *imp*
+  Asal       : Zoned/Island Mystery.mp3
+  Lisensi    : CC0 1.0
+
+[mystery] ambient-anxiety.mp3
+  Judul asli : Ambiant Anxiety
+  Artis      : Komiku
+  Asal       : Zoned/Ambiant Anxiety.mp3
+  Lisensi    : CC0 1.0
+
+[nature] forest-night.mp3
+  Judul asli : Forest Night
+  Artis      : Phase Shift
+  Asal       : Miscellaneous/Forest Night.mp3
+  Lisensi    : CC0 1.0
+
+[nature] walk-in-the-woods.mp3
+  Judul asli : Hilary's Walk in the Woods
+  Artis      : *imp*
+  Asal       : Zoned/Hilary's Walk in the Woods.mp3
+  Lisensi    : CC0 1.0
+
+[nature] magic-in-the-garden.mp3
+  Judul asli : Magic in the Garden
+  Artis      : Rafael Krux
+  Asal       : Scoring/Magic in the Garden.mp3
+  Lisensi    : CC0 1.0
+
+[nature] when-trees-complain.mp3
+  Judul asli : When Trees Complain
+  Artis      : *imp*
+  Asal       : Zoned/When Trees Complain.mp3
+  Lisensi    : CC0 1.0
+
+[ocean] bavarian-seascape.mp3
+  Judul asli : Bavarian Seascape
+  Artis      : (tidak ada tag di berkas; katalog FreePD CC0)
+  Asal       : World/Bavarian Seascape.mp3
+  Lisensi    : CC0 1.0
+
+[ocean] the-lagoon.mp3
+  Judul asli : The Lagoon
+  Artis      : Alexander Nakarada
+  Asal       : Scoring/The Lagoon.mp3
+  Lisensi    : CC0 1.0
+
+[ocean] waterlilies.mp3
+  Judul asli : Waterlilies 3
+  Artis      : Kevin MacLeod
+  Asal       : Zoned/Waterlilies 3.mp3
+  Lisensi    : CC0 1.0
+
+[ocean] aquatic-city-vanished.mp3
+  Judul asli : Aquatic City Vanished
+  Artis      : (tidak ada tag di berkas; katalog FreePD CC0)
+  Asal       : World/Aquatic City Vanished.mp3
+  Lisensi    : CC0 1.0
+
+Penggunaan
+----------
+Trek dipilih acak sesuai tema video, dipotong sepanjang klip, fade in/out
+1,5 detik, lalu dinormalisasi sekitar -16 LUFS, lalu dicampur ke Reel dan
+Story Facebook. Boleh dipakai komersial tanpa atribusi.

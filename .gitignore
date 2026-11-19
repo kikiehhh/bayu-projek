@@ -1,0 +1,12 @@
+secrets/
+config.json
+*.mp4
+*.log
+post.log
+__pycache__/
+.venv/
+.env
+.DS_Store
+last_vid
+test_with_music.mp4
+*.pyc
