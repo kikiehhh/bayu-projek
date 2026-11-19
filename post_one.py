@@ -482,7 +482,7 @@ def assemble_episode(
     except Exception as exc:
         raise PostError(f"Narasi TTS gagal: {exc}") from exc
     vo_dur = episode.ffprobe_duration(vo)
-    log("INFO", f"TTS voice={voice} duration={vo_dur:.1f}s fact={fact.get('id')}")
+    log("INFO", f"TTS voice={voice} rate={episode.TTS_RATE} pitch={episode.TTS_PITCH} duration={vo_dur:.1f}s fact={fact.get('id')}")
     if vo_dur < 8:
         raise PostError(f"Voice-over too short ({vo_dur:.1f}s)")
     # pick 2-4 clips
@@ -980,6 +980,9 @@ def run_dry_run(theme: str | None = None, output: Path | None = None) -> int:
                 print(f"HOOK={meta.get('hook')}", flush=True)
                 print(f"CLIPS={','.join(str(i) for i in meta.get('clip_ids') or [])}", flush=True)
                 print(f"VOICE={meta.get('voice')}", flush=True)
+                print(f"TTS_RATE={episode.TTS_RATE}", flush=True)
+                print(f"TTS_PITCH={episode.TTS_PITCH}", flush=True)
+
                 print(f"MUSIC={meta.get('music')}", flush=True)
                 print(f"VO_DURATION={meta.get('vo_duration')}", flush=True)
                 print(f"OUTPUT={dest if keep_output else ''}", flush=True)

@@ -11,15 +11,42 @@ import tempfile
 import subprocess
 from pathlib import Path
 
-VOICES = ("id-ID-ArdiNeural", "id-ID-GadisNeural")
+# Style: slow, deep, dramatic Indonesian male narrator (edge-tts, not a voice clone).
+NARRATOR_VOICE = "id-ID-ArdiNeural"
+FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only
+VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
+TTS_RATE = "-13%"
+TTS_PITCH = "-10Hz"
+OUTRO_TEXT = (
+    "Jika kamu tidak mengikuti Rahasia Dunia, "
+    "mungkin kamu tidak akan menemui konten seperti ini lagi."
+)
+OUTRO_CAPTION = (
+    "Jika kamu tidak mengikuti\n"
+    "Rahasia Dunia,\n"
+    "mungkin kamu tidak akan menemui\n"
+    "konten seperti ini lagi."
+)
+OUTRO_GAP = 1.2
+VOICE_BUDGET = 58.5  # fact + gap + outro must stay ≤60s
+# Subtle cinematic chain: low-shelf, compression, light echo, limiter.
+VOICE_FX = (
+    "highpass=f=80,"
+    "lowpass=f=10000,"
+    "bass=g=3.5:f=130:width_type=h:width=180,"
+    "treble=g=-1.5:f=6500,"
+    "acompressor=threshold=-18dB:ratio=3:attack=25:release=200:makeup=2,"
+    "aecho=0.85:0.75:65:0.12,"
+    "alimiter=limit=0.95"
+)
 MIN_TOTAL = 30.0
 MAX_TOTAL = 60.0
 MIN_PIECE = 6.0
 MAX_PIECE = 22.0
 TARGET_CLIPS = (2, 4)
 FADE_SEC = 1.5
-MUSIC_DUCK = 0.28
-VOICE_VOL = 1.0
+MUSIC_DUCK = 0.24
+VOICE_VOL = 1.05
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -90,10 +117,70 @@ def ffprobe_duration(path: Path) -> float:
         return 0.0
 
 
-async def _tts_async(text: str, voice: str, mp3: Path, srt: Path) -> None:
+def _parse_srt_cues(srt: str) -> list[tuple[float, float, str]]:
+    cues: list[tuple[float, float, str]] = []
+    for m in _SRT_BLOCK.finditer(srt or ""):
+        text = m.group(4).strip()
+        if not text:
+            continue
+        cues.append((_ts_to_sec(m.group(2)), _ts_to_sec(m.group(3)), text))
+    return cues
+
+
+def _format_srt(cues: list[tuple[float, float, str]]) -> str:
+    lines = []
+    for i, (start, end, text) in enumerate(cues, start=1):
+        end = max(end, start + 0.2)
+        lines.append(f"{i}\n{_sec_to_ts(start)} --> {_sec_to_ts(end)}\n{text}\n")
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
+def _scale_srt(srt: str, factor: float) -> str:
+    if abs(factor - 1.0) < 0.001:
+        return srt
+    cues = [(s * factor, e * factor, t) for s, e, t in _parse_srt_cues(srt)]
+    return _format_srt(cues)
+
+
+def _offset_srt(srt: str, offset: float) -> str:
+    cues = [(s + offset, e + offset, t) for s, e, t in _parse_srt_cues(srt)]
+    return _format_srt(cues)
+
+
+def _pcm(src: Path, dest: Path, extra_af: str | None = None) -> None:
+    af = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+    if extra_af:
+        af = extra_af + "," + af
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-af", af, "-c:a", "pcm_s16le", str(dest),
+    ])
+
+
+def _make_silence(dest: Path, seconds: float) -> None:
+    _run_ffmpeg([
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo",
+        "-t", f"{seconds:.3f}",
+        "-c:a", "pcm_s16le", str(dest),
+    ])
+
+
+def process_voice(src: Path, dest: Path) -> None:
+    """Subtle low-shelf, compression, and light echo for a deeper cinematic bed."""
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-af", VOICE_FX,
+        "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ])
+
+
+async def _tts_async(text: str, voice: str, mp3: Path, srt: Path,
+                     rate: str = TTS_RATE, pitch: str = TTS_PITCH) -> None:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="-8%")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     sub = edge_tts.SubMaker()
     with mp3.open("wb") as fh:
         async for chunk in comm.stream():
@@ -105,21 +192,125 @@ async def _tts_async(text: str, voice: str, mp3: Path, srt: Path) -> None:
     srt.write_text(merge_srt(sub.get_srt()), encoding="utf-8")
 
 
-def synthesize_voice(text: str, dest_mp3: Path, dest_srt: Path, voice: str | None = None) -> str:
-    voice = voice or random.choice(VOICES)
+def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
+            rate: str = TTS_RATE, pitch: str = TTS_PITCH) -> None:
+    asyncio.run(_tts_async(text, voice, mp3, srt, rate=rate, pitch=pitch))
+
+
+def synthesize_voice(
+    text: str,
+    dest_mp3: Path,
+    dest_srt: Path,
+    voice: str | None = None,
+    include_outro: bool = True,
+) -> str:
+    """Generate slow dramatic male VO, optional channel outro, then cinematic processing."""
+    fact = (text or "").strip()
+    if include_outro:
+        # Keep a single outro even if the fact bank already ended with it.
+        if OUTRO_TEXT.lower() in fact.lower():
+            body, _, _tail = fact.rpartition(OUTRO_TEXT)
+            fact = body.strip()
+    if not fact:
+        raise RuntimeError("Narration text is empty")
+
+    candidates = []
+    preferred = voice or NARRATOR_VOICE
+    for v in (preferred, NARRATOR_VOICE, FALLBACK_VOICE):
+        if v not in candidates:
+            candidates.append(v)
+
     last_exc: Exception | None = None
-    for candidate in (voice, *[v for v in VOICES if v != voice]):
-        try:
-            asyncio.run(_tts_async(text, candidate, dest_mp3, dest_srt))
-            if dest_mp3.is_file() and dest_mp3.stat().st_size > 1000:
-                dur = ffprobe_duration(dest_mp3)
-                # A full paragraph should not be a few seconds; retry the other voice.
-                if dur >= 12 or len(text) < 180:
+    work = Path(tempfile.mkdtemp(prefix="tts_"))
+    try:
+        for candidate in candidates:
+            try:
+                fact_mp3 = work / "fact.mp3"
+                fact_srt = work / "fact.srt"
+                _tts_to(fact, candidate, fact_mp3, fact_srt)
+                if not fact_mp3.is_file() or fact_mp3.stat().st_size < 1000:
+                    continue
+                fact_dur = ffprobe_duration(fact_mp3)
+                if fact_dur < 8 and len(fact) >= 180:
+                    continue
+
+                parts_wav: list[Path] = []
+                fact_wav = work / "fact.wav"
+                _pcm(fact_mp3, fact_wav)
+                used_fact = fact_wav
+                srt_fact = fact_srt.read_text(encoding="utf-8")
+                outro_dur = 0.0
+                srt_outro = ""
+                gap = 0.0
+
+                if include_outro:
+                    outro_mp3 = work / "outro.mp3"
+                    outro_srt = work / "outro.srt"
+                    _tts_to(OUTRO_TEXT, candidate, outro_mp3, outro_srt)
+                    outro_dur = ffprobe_duration(outro_mp3)
+                    gap = OUTRO_GAP
+                    total = fact_dur + gap + outro_dur
+                    if total > VOICE_BUDGET and fact_dur > 8:
+                        # Speed only the fact so the full episode stays ≤60s.
+                        target = max(8.0, VOICE_BUDGET - gap - outro_dur)
+                        tempo = fact_dur / target
+                        tempo = min(1.25, max(1.01, tempo))
+                        sped = work / "fact_sped.wav"
+                        _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
+                        used_fact = sped
+                        fact_dur = ffprobe_duration(sped)
+                        srt_fact = _scale_srt(srt_fact, 1.0 / tempo)
+                    silence = work / "gap.wav"
+                    _make_silence(silence, gap)
+                    outro_wav = work / "outro.wav"
+                    _pcm(outro_mp3, outro_wav)
+                    parts_wav = [used_fact, silence, outro_wav]
+                    # Force a readable 3-line outro caption, timed to the spoken outro.
+                    srt_outro = _format_srt([(0.0, max(outro_dur, 1.0), OUTRO_CAPTION)])
+                else:
+                    parts_wav = [used_fact]
+
+                concat_wav = work / "concat.wav"
+                if len(parts_wav) == 1:
+                    shutil.copyfile(parts_wav[0], concat_wav)
+                else:
+                    lst = work / "concat.txt"
+                    lst.write_text(
+                        "".join(f"file '{p.as_posix()}'\n" for p in parts_wav),
+                        encoding="utf-8",
+                    )
+                    _run_ffmpeg([
+                        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+                        "-i", str(lst), "-c", "copy", str(concat_wav),
+                    ])
+
+                processed = work / "processed.mp3"
+                try:
+                    process_voice(concat_wav, processed)
+                except RuntimeError:
+                    _run_ffmpeg([
+                        "ffmpeg", "-y", "-i", str(concat_wav),
+                        "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
+                        str(processed),
+                    ])
+                shutil.copyfile(processed, dest_mp3)
+
+                cues = _parse_srt_cues(srt_fact)
+                if include_outro and srt_outro:
+                    offset = fact_dur + gap
+                    cues.extend(
+                        (s + offset, e + offset, t)
+                        for s, e, t in _parse_srt_cues(srt_outro)
+                    )
+                dest_srt.write_text(_format_srt(cues), encoding="utf-8")
+                if dest_mp3.is_file() and dest_mp3.stat().st_size > 1000:
                     return candidate
-        except Exception as exc:  # noqa: BLE001
-            last_exc = exc
-            continue
-    raise RuntimeError(f"edge-tts failed: {last_exc}")
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                continue
+        raise RuntimeError(f"edge-tts failed: {last_exc}")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 _SRT_BLOCK = re.compile(
@@ -282,28 +473,14 @@ def _ass_escape(text: str) -> str:
     return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
 
 
+def _is_outro_cue(text: str) -> bool:
+    n = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).lower()
+    return "tidak mengikuti rahasia dunia" in n
+
+
 def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu Sans") -> None:
-    """Build a 9:16 ASS file: top title + bottom captions from SRT."""
-    events = []
-    events.append(
-        f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
-        f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
-    )
+    """Build a 9:16 ASS file: top title, synced captions, held outro."""
     raw = srt.read_text(encoding="utf-8") if srt.is_file() else ""
-    for m in _SRT_BLOCK.finditer(raw):
-        text = re.sub(r"\s+", " ", m.group(4).strip())
-        text = text.replace("\n", r"\N")
-        # keep existing line breaks from merge_srt
-        text = m.group(4).strip().replace("\n", r"\N")
-        if not text:
-            continue
-        start = _ts_to_sec(m.group(2))
-        end = _ts_to_sec(m.group(3))
-        events.append(
-            f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
-            f"Caption,,0,0,0,,{_ass_escape(text.replace(r'\\N', chr(10))).replace(chr(10), r'\\N')}"
-        )
-    # The escape above is messy if text already has \\N. Simpler:
     events = [
         f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
         f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
@@ -314,9 +491,12 @@ def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu S
             continue
         start = _ts_to_sec(m.group(2))
         end = max(_ts_to_sec(m.group(3)), start + 0.2)
+        style = "Outro" if _is_outro_cue(text) else "Caption"
+        if style == "Outro":
+            end = max(end, duration)
         events.append(
             f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
-            f"Caption,,0,0,0,,{_ass_escape(text)}"
+            f"{style},,0,0,0,,{_ass_escape(text)}"
         )
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -329,6 +509,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Title,{font_name},52,&H00FFFFFF,&H000000FF,&H80000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,2,8,40,40,80,1
 Style: Caption,{font_name},48,&H00FFFFFF,&H000000FF,&H80000000,&H90000000,-1,0,0,0,100,100,0,0,3,4,0,2,70,70,150,1
+Style: Outro,{font_name},50,&H00FFFFFF,&H000000FF,&H80000000,&H96000000,-1,0,0,0,100,100,0,0,3,4,0,2,80,80,360,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

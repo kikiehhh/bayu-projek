@@ -5,8 +5,8 @@ Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~30–60 detik)** la
 Isi setiap episode:
 
 - **2–4 klip Pixabay** bertema sama, digabung jadi satu video vertikal
-- **Narasi bahasa Indonesia** (Microsoft Edge TTS: `id-ID-ArdiNeural` / `id-ID-GadisNeural`) yang menceritakan fakta atau kisah singkat sesuai tema dan nama halaman
-- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi)
+- **Narasi bahasa Indonesia** yang dalam, pelan, dan dramatis, dengan suara pria (Microsoft Edge TTS `id-ID-ArdiNeural`, rate `-13%`, pitch `-10Hz`, plus pemrosesan audio ringan). Ini gaya misteri, bukan kloning suara orang sungguhan. Naskah dibuka dengan hook seperti *Tahukah kamu...*
+- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **outro** di akhir setiap video: *Jika kamu tidak mengikuti Rahasia Dunia, mungkin kamu tidak akan menemui konten seperti ini lagi.*
 - **Musik latar** yang dilemahkan saat suara narasi berbicara
 - **Keterangan Facebook** memakai hook fakta tersebut
 

@@ -2,449 +2,449 @@
   "space": [
     {
       "id": "space-cahaya-masa-lalu",
-      "hook": "Cahaya bintang yang Anda lihat mungkin sudah berusia ribuan tahun.",
-      "script": "Cahaya bintang yang sampai ke mata kita tidak lahir tadi malam. Banyak bintang di langit sudah mengirim cahaya itu ratusan, bahkan ribuan tahun lalu. Matahari sendiri membutuhkan waktu sekitar delapan menit agar cahayanya tiba di Bumi. Artinya, setiap kali kita memandang langit, kita sedang melihat masa lalu. Semesta tidak hanya luas, tetapi juga menyimpan waktu di dalam setiap sinarnya. Itulah salah satu rahasia dunia yang tersembunyi di atas kepala kita."
+      "hook": "Cahaya bintang yang kamu lihat... mungkin sudah berusia ribuan tahun.",
+      "script": "Tahukah kamu... cahaya bintang yang sampai ke matamu, tidak lahir tadi malam? Banyak bintang sudah mengirim cahaya itu ratusan, bahkan ribuan tahun lalu. Matahari sendiri butuh sekitar delapan menit agar sinarnya tiba di Bumi. Setiap kali kamu memandang langit... kamu sedang melihat masa lalu."
     },
     {
       "id": "space-andromeda",
-      "hook": "Galaksi Andromeda perlahan mendekat ke Bima Sakti.",
-      "script": "Galaksi Andromeda adalah galaksi besar terdekat dari Bima Sakti, dan ia perlahan mendekat. Para astronom memperkirakan, beberapa miliar tahun lagi kedua galaksi ini akan saling mendekat dan berinteraksi. Bukan ledakan seperti di film, melainkan tarian gravitasi yang sangat lambat. Matahari dan Bumi kemungkinan masih ada saat itu, tetapi langit malam kita akan tampak sangat berbeda. Di balik keheningan langit, semesta terus bergerak."
+      "hook": "Galaksi Andromeda... perlahan sedang mendekat ke Bima Sakti.",
+      "script": "Pernahkah kamu bertanya, apakah galaksi kita sendirian di kegelapan? Andromeda, galaksi besar terdekat, sedang mendekat. Beberapa miliar tahun lagi, keduanya akan saling berinteraksi. Bukan ledakan seperti di film... melainkan tarian gravitasi yang sangat lambat. Langit malam kita... suatu hari akan tampak sangat berbeda."
     },
     {
       "id": "space-voyager",
-      "hook": "Voyager 1 sudah meninggalkan heliosfer, membawa rekaman untuk siapa pun yang menemukannya.",
-      "script": "Wahana Voyager 1 diluncurkan tahun 1977, dan kini telah menempuh jarak yang membawa keluar dari heliosfer, gelembung pengaruh angin matahari. Di dalamnya ada Piringan Emas, berisi bunyi, musik, dan gambar dari Bumi. Pesan itu bukan untuk kita, melainkan untuk siapa pun, atau apa pun, yang mungkin menemukannya di masa depan yang sangat jauh. Sebuah botol di lautan semesta, dari planet kecil bernama Bumi."
+      "hook": "Voyager 1 sudah meninggalkan heliosfer... membawa pesan dari Bumi.",
+      "script": "Tahukah kamu... ada sebuah wahana yang sudah meninggalkan gelembung angin matahari? Voyager 1 diluncurkan tahun 1977. Di dalamnya ada Piringan Emas... berisi bunyi, musik, dan gambar dari Bumi. Pesan itu bukan untuk kita. Melainkan untuk siapa pun... atau apa pun... yang mungkin menemukannya, suatu hari nanti."
     },
     {
       "id": "space-lubang-hitam",
-      "hook": "Di lubang hitam, bahkan cahaya pun tidak bisa lepas.",
-      "script": "Lubang hitam bukan lubang biasa. Ia begitu padat dan gravitasi di sekitarnya begitu kuat sehingga cahaya pun tidak bisa lepas jika sudah melewati batas yang disebut cakrawala peristiwa. Pada tahun 2019, Teleskop Cakrawala Peristiwa berhasil memotret bayangan lubang hitam di galaksi M87. Yang kita lihat bukan kegelapan itu sendiri, melainkan cincin cahaya di sekelilingnya. Rahasia terdalam semesta kadang hanya bisa dilihat dari bayangannya."
+      "hook": "Di lubang hitam... bahkan cahaya pun tidak bisa lepas.",
+      "script": "Apa yang terjadi jika gravitasi begitu kuat... hingga cahaya pun tak bisa lari? Itulah lubang hitam. Melewati cakrawala peristiwa... tidak ada yang kembali. Tahun 2019, sebuah teleskop berhasil memotret bayangannya di galaksi M87. Yang kita lihat bukan kegelapan itu sendiri... melainkan cincin cahaya di sekelilingnya."
     },
     {
       "id": "space-cincin-saturnus",
-      "hook": "Cincin Saturnus yang tampak padat justru sangat tipis.",
-      "script": "Cincin Saturnus tampak seperti piringan kokoh, padahal terdiri dari pecahan es dan batuan dengan banyak ruang kosong di antaranya. Ketebalannya, di banyak bagian, hanya puluhan meter dibanding diameter yang ratusan ribu kilometer. Jika Saturnus disusutkan menjadi bola seukuran kota, cincinnya bisa setipis kertas. Keindahan yang kita kagumi itu ternyata rapuh dan tipis, seperti rahasia yang baru terlihat dari jarak yang tepat."
+      "hook": "Cincin Saturnus yang tampak padat... justru sangat tipis.",
+      "script": "Tahukah kamu... cincin Saturnus yang tampak kokoh, bukan piringan padat? Ia terdiri dari pecahan es dan batuan... dengan banyak ruang kosong di antaranya. Di banyak bagian, tebalnya hanya puluhan meter... padahal diameternya ratusan ribu kilometer. Jika Saturnus menjadi bola seukuran kota... cincinnya bisa setipis kertas."
     },
     {
       "id": "space-olympus-mons",
-      "hook": "Gunung berapi tertinggi di tata surya ada di Mars, bukan di Bumi.",
-      "script": "Olympus Mons di Mars adalah gunung berapi perisai yang tingginya sekitar dua puluh dua kilometer, jauh lebih tinggi dari Everest. Alasnya begitu luas hingga bisa menyaingi ukuran sebuah negeri. Mars tidak memiliki lempeng tektonik seperti Bumi, sehingga lava bisa menumpuk di satu tempat selama sangat lama. Di dunia lain, gunung bisa tumbuh sampai melewati imajinasi kita tentang tinggi."
+      "hook": "Gunung berapi tertinggi di tata surya... ada di Mars, bukan di Bumi.",
+      "script": "Pernahkah kamu membayangkan gunung yang jauh lebih tinggi dari Everest? Olympus Mons di Mars menjulang sekitar dua puluh dua kilometer. Alasnya begitu luas, bisa menyaingi sebuah negeri. Mars tidak punya lempeng tektonik seperti Bumi... sehingga lava menumpuk di satu tempat, selama sangat lama."
     },
     {
       "id": "space-bulan-wajah-sama",
-      "hook": "Kita selalu melihat wajah Bulan yang sama.",
-      "script": "Dari Bumi, kita hampir selalu melihat sisi Bulan yang sama. Ini karena rotasi Bulan dan peredarannya mengelilingi Bumi sudah saling terkunci. Satu putaran pada porosnya berlangsung hampir sama lama dengan satu kali mengelilingi Bumi. Sisi jauh Bulan baru benar-benar kita kenali setelah era antariksa. Tetangga terdekat kita pun punya sisi yang berabad-abad tersembunyi."
+      "hook": "Kita selalu melihat wajah Bulan yang sama... dan itu bukan kebetulan.",
+      "script": "Tahukah kamu... dari Bumi, kita hampir selalu melihat sisi Bulan yang sama? Rotasinya dan peredarannya mengelilingi kita sudah saling terkunci. Satu putaran pada porosnya... berlangsung hampir sama lama dengan satu kali mengelilingi Bumi. Sisi jauhnya... baru kita kenali setelah era antariksa."
     },
     {
       "id": "space-iss-orbit",
-      "hook": "Stasiun Luar Angkasa Internasional mengelilingi Bumi dalam waktu sekitar sembilan puluh menit.",
-      "script": "Stasiun Luar Angkasa Internasional bergerak sekitar dua puluh delapan ribu kilometer per jam, dan menyelesaikan satu orbit dalam kira-kira sembilan puluh menit. Para astronaut di sana melihat matahari terbit dan terbenam berkali-kali dalam satu hari. Mereka mengapung bukan karena tidak ada gravitasi, melainkan karena mereka terus jatuh mengelilingi Bumi. Kadang, rahasia terbang di orbit justru sederhana: jatuh tanpa pernah menyentuh tanah."
+      "hook": "Stasiun Luar Angkasa Internasional mengelilingi Bumi... dalam waktu sekitar sembilan puluh menit.",
+      "script": "Bayangkan... dalam waktu sekitar sembilan puluh menit, sebuah stasiun sudah mengelilingi seluruh Bumi. Itulah Stasiun Luar Angkasa Internasional. Para astronot di sana bisa melihat matahari terbit dan terbenam, berkali-kali dalam sehari. Dunia yang kita anggap luas... dari orbit, bisa dilingkari sebelum dua jam berlalu."
     },
     {
       "id": "space-bima-sakti",
-      "hook": "Bima Sakti berisi ratusan miliar bintang.",
-      "script": "Galaksi kita, Bima Sakti, menampung ratusan miliar bintang. Matahari hanyalah salah satunya, di salah satu lengan spiral, jauh dari pusat galaksi. Cahaya dari pusat itu butuh puluhan ribu tahun untuk sampai ke kita. Ketika Anda melihat pita kabur di langit malam yang gelap, itu adalah cakram galaksi kita sendiri yang dipandang dari dalam. Kita tidak tinggal di tengah panggung, melainkan di tepi sebuah kota bintang yang sangat luas."
+      "hook": "Bima Sakti yang kita lihat sebagai pita cahaya... adalah rumah kita sendiri.",
+      "script": "Tahukah kamu... pita cahaya di langit malam adalah galaksi kita, dilihat dari dalam? Bima Sakti memuat ratusan miliar bintang... dan di pusatnya ada lubang hitam supermasif, Sagittarius A-bintang. Matahari hanyalah satu bintang, di salah satu lengannya. Kita tidak sedang menatap semesta dari luar... kita sedang berdiri di dalamnya."
     },
     {
       "id": "space-polaris",
-      "hook": "Bintang Utara tidak selalu menjadi penunjuk kutub.",
-      "script": "Polaris tampak hampir diam di langit utara, sehingga lama dipakai sebagai penunjuk arah. Namun poros Bumi perlahan bergeser, dalam gerak yang disebut presesi, selama puluhan ribu tahun. Di masa piramida Mesir, bintang penunjuk kutub bukan Polaris. Di masa depan yang jauh, bintang lain akan mengambil peran itu. Bahkan penunjuk arah yang paling mapan pun berubah, hanya saja perubahannya lebih lambat dari umur manusia."
+      "hook": "Bintang Utara hampir tidak bergeser... karena poros Bumi menunjuk ke arahnya.",
+      "script": "Pernahkah kamu memperhatikan, ada bintang yang seolah tidak bergerak? Polaris, Bintang Utara, tampak hampir diam... karena poros Bumi menunjuk ke dekatnya. Namun poros itu perlahan bergeser. Ribuan tahun lagi... bintang pedoman itu tidak akan berada di tempat yang sama. Bahkan langit yang tampak tetap... pun berubah."
     },
     {
       "id": "space-bintang-neutron",
-      "hook": "Satu sendok materi bintang neutron bisa seberat sebuah gunung.",
-      "script": "Ketika bintang raksasa kehabisan bahan bakar, intinya bisa runtuh menjadi bintang neutron. Materinya begitu padat, hingga satu sendok teh material itu massanya bisa mencapai miliaran ton, sebanding dengan sebuah gunung di Bumi. Sebuah bintang yang dulu lebih besar dari Matahari, kini bisa berukuran hanya sebesar kota. Semesta menunjukkan bahwa yang paling kecil belum tentu yang paling ringan."
+      "hook": "Satu sendok materi bintang neutron... bisa seberat sebuah gunung.",
+      "script": "Tahukah kamu... ada bintang yang begitu padat, satu sendok materinya bisa seberat sebuah gunung? Bintang neutron adalah sisa ledakan supernova. Ia kecil... tetapi massanya luar biasa. Di sana, materi dipadatkan hingga hampir tak terbayangkan. Semesta menyimpan benda yang tampak tenang... namun menyimpan berat yang mustahil."
     },
     {
       "id": "space-bintik-merah-jupiter",
-      "hook": "Bintik Merah Besar di Jupiter adalah badai yang sudah berlangsung berabad-abad.",
-      "script": "Bintik Merah Besar di Jupiter adalah badai raksasa yang sudah diamati sejak ratusan tahun. Ukurannya bisa lebih lebar dari diameter Bumi, meskipun dalam beberapa dekade terakhir badai itu tampak menyusut. Di planet gas raksasa, tidak ada daratan yang menghentikan angin. Yang kita sebut bintik itu sebenarnya adalah pusaran yang bertahan lebih lama dari banyak kerajaan di Bumi."
+      "hook": "Bintik Merah Agung di Jupiter... adalah badai yang lebih luas dari Bumi.",
+      "script": "Apa yang akan kamu pikirkan... jika sebuah badai lebih luas dari seluruh Bumi, dan berlangsung berabad-abad? Itulah Bintik Merah Agung di Jupiter. Ia sudah diamati sejak berabad-abad lalu... dan masih berputar hingga kini. Di raksasa gas itu, badai bukan cuaca sehari... melainkan sebuah dunia yang terus berputar."
     },
     {
       "id": "space-pluto",
-      "hook": "Pluto masih dunia yang aktif, meski statusnya berubah tahun 2006.",
-      "script": "Pada tahun 2006, Persatuan Astronomi Internasional menggolongkan Pluto sebagai planet katai. Itu bukan berarti Pluto menjadi sepele. Wahana New Horizons memperlihatkan dataran berbentuk hati, gunung es, dan atmosfer tipis. Pluto ternyata dunia yang aktif dan rumit. Kadang, sebuah nama berubah, tetapi rahasianya justru makin dalam ketika kita mendekat."
+      "hook": "Pluto tidak lagi disebut planet... tetapi ia tetap punya bulan dan jantung es.",
+      "script": "Tahukah kamu... pada tahun 2006, Pluto dikelompokkan ulang sebagai planet kerdil? Ia tetap dunia yang nyata... dengan bulan, dan wilayah berbentuk hati dari es dan batu. Semakin dekat kita mengamatinya, semakin kaya detailnya. Nama di buku pelajaran bisa berubah... tetapi benda itu tetap ada, di tepi tata surya."
     },
     {
       "id": "space-gerhana-kebetulan",
-      "hook": "Gerhana matahari total terjadi karena kebetulan ukuran tampak yang nyaris sama.",
-      "script": "Bulan jauh lebih kecil dari Matahari, tetapi juga jauh lebih dekat. Secara kebetulan, ukuran tampak keduanya di langit hampir sama, sehingga Bulan bisa menutup piringan Matahari dengan pas. Karena orbit tidak perfectly bundar, tidak setiap gerhana terlihat total dari suatu tempat. Di banyak bulan lain di tata surya, kebetulan ini tidak terjadi dengan cara yang sama. Langit Bumi menyimpan sebuah kecocokan yang langka."
+      "hook": "Gerhana matahari total... terjadi karena sebuah kebetulan yang langka.",
+      "script": "Pernahkah kamu bertanya, mengapa Bulan bisa menutup Matahari dengan begitu pas? Bulan jauh lebih kecil... tetapi juga jauh lebih dekat. Secara kebetulan, ukuran tampak keduanya di langit hampir sama. Di banyak bulan lain di tata surya... kebetulan ini tidak terjadi dengan cara yang sama. Langit Bumi menyimpan sebuah kecocokan yang langka."
     },
     {
       "id": "space-jejak-bulan",
-      "hook": "Jejak kaki di Bulan bisa bertahan sangat lama karena tidak ada angin dan hujan.",
-      "script": "Di Bulan tidak ada atmosfer yang berarti, tidak ada angin, dan tidak ada hujan. Jejak sepatu astronaut yang mendarat sejak 1969 bisa bertahan sangat lama, terganggu terutama oleh mikrometeorit yang sangat lambat mengikis permukaan. Di Bumi, jejak hilang dalam hitungan jam atau hari. Di dunia tanpa cuaca, sejarah bisa tertinggal di debu selama jutaan tahun."
+      "hook": "Bulan perlahan menjauh dari Bumi... beberapa sentimeter setiap tahun.",
+      "script": "Tahukah kamu... Bulan sedang menjauh dari kita, sekitar empat sentimeter setiap tahun? Dulu, ia lebih dekat. Hari di Bumi pun pernah lebih pendek. Jejak ini tercatat dalam batuan dan pasang surut purba. Tetangga yang tampak tenang di langit... ternyata pelan-pelan melepaskan diri."
     },
     {
       "id": "space-hubble-deep-field",
-      "hook": "Sebidang langit yang tampak kosong ternyata berisi ribuan galaksi.",
-      "script": "Ketika Teleskop Hubble menatap lama ke sebidang langit yang tampak hampir kosong, hasilnya mengejutkan: ribuan galaksi, masing-masing berisi miliaran bintang. Itu hanya sepotong kecil kubah langit. Semesta yang kita lihat dengan mata telanjang hanyalah permukaan. Di balik kegelapan, ada kedalaman yang hampir tidak terbayangkan."
+      "hook": "Di sepetak langit yang tampak kosong... tersembunyi ribuan galaksi.",
+      "script": "Bayangkan sebuah titik langit yang tampak gelap dan kosong. Teleskop Hubble pernah menatapnya, dalam waktu yang sangat lama. Hasilnya... ribuan galaksi, masing-masing memuat miliaran bintang. Yang kita kira kekosongan... justru penuh dengan dunia yang sangat jauh. Semesta lebih ramai, daripada yang terlihat oleh mata telanjang."
     },
     {
       "id": "space-venus-hari",
-      "hook": "Di Venus, satu hari lebih panjang daripada satu tahun.",
-      "script": "Venus berputar sangat lambat pada porosnya, bahkan lebih lambat daripada perjalanannya mengelilingi Matahari. Satu hari sidereal di Venus lebih panjang daripada satu tahun Venus. Arah putarannya pun berlawanan dengan kebanyakan planet. Dunia tetangga kita yang diselimuti awan tebal ini menyimpan cuaca ekstrem dan rahasia yang masih diteliti hingga sekarang."
+      "hook": "Satu hari di Venus... lebih lama daripada satu tahunnya.",
+      "script": "Tahukah kamu... di Venus, satu putaran pada porosnya lebih lama daripada satu kali mengelilingi Matahari? Artinya, harinya lebih panjang daripada tahunnya. Venus juga berputar dengan arah yang terbalik dibanding Bumi. Planet tetangga kita... menyimpan waktu yang terasa seperti teka-teki."
     },
     {
       "id": "space-ekor-komet",
-      "hook": "Ekor komet tidak mengikuti lintasan, melainkan menjauhi Matahari.",
-      "script": "Banyak orang membayangkan ekor komet selalu di belakang intinya, seperti asap kendaraan. Padahal ekor komet, terutama ekor ion, mengarah menjauhi Matahari karena didorong angin dan radiasi matahari. Ketika komet menjauh, ekornya bisa tampak di depan inti. Yang kita kira jejak perjalanan, sebenarnya adalah tanda arah angin dari sebuah bintang."
+      "hook": "Ekor komet selalu menjauh dari Matahari... bukan mengikuti arah geraknya.",
+      "script": "Pernahkah kamu melihat ekor komet, dan mengira itu jejak di belakangnya? Sebenarnya, ekor itu didorong angin dan cahaya Matahari. Karena itu, ekor hampir selalu menjauh dari Matahari... meski komet sedang bergerak ke arah lain. Yang tampak seperti ekor binatang... justru adalah tiupan dari bintang kita."
     },
     {
       "id": "space-latar-gelombang-mikro",
-      "hook": "Ada cahaya peninggalan alam semesta awal yang masih memenuhi langit.",
-      "script": "Di setiap arah langit ada radiasi gelombang mikro, sisa panas dari alam semesta yang masih sangat muda. Cahaya itu sudah merentang mengikuti pengembangan semesta, sehingga kini tampak sebagai gelombang mikro. Penemuannya menjadi salah satu bukti terkuat teori dentuman dahsyat. Bahkan di ruangan yang gelap, jejak awal semesta masih memenuhi ruang."
+      "hook": "Langit masih menyimpan cahaya... dari alam semesta yang baru lahir.",
+      "script": "Tahukah kamu... di setiap arah langit, ada radiasi gelombang mikro yang sangat dingin? Itu sisa panas dari alam semesta yang masih sangat muda. Cahayanya merentang mengikuti pengembangan semesta... hingga kini hanya terasa sebagai desau halus. Bahkan di ruang yang gelap... jejak awal semesta masih memenuhi udara."
     },
     {
       "id": "space-sabuk-asteroid",
-      "hook": "Sabuk asteroid tidak rapat seperti di film.",
-      "script": "Di antara Mars dan Jupiter ada sabuk asteroid, tetapi jarak antarbatuan di sana biasanya sangat jauh. Pesawat antariksa sudah beberapa kali melewatinya tanpa harus berkelit seperti di film. Tata surya kita tidak penuh puing yang saling berimpit. Ruang, sekali lagi, jauh lebih kosong daripada yang dibayangkan banyak orang."
+      "hook": "Sabuk asteroid tidak sesesak di film... sebagian besarnya adalah ruang kosong.",
+      "script": "Apa yang kamu bayangkan tentang sabuk asteroid? Di film, ia sering tampak seperti lautan batu yang rapat. Pada kenyataannya, jarak antarbatu biasanya sangat jauh. Pesawat ruang angkasa bisa melewatinya tanpa menabrak. Bahaya yang kita takuti di layar... seringkali lebih longgar di dunia nyata."
     },
     {
       "id": "space-zona-layak-huni",
-      "hook": "Bumi mengorbit di zona yang tepat agar air cair bisa ada di permukaan.",
-      "script": "Para astronom menyebut wilayah di sekitar bintang tempat air cair bisa ada di permukaan planet sebagai zona layak huni. Bumi berada di wilayah itu, tidak terlalu dekat dan tidak terlalu jauh dari Matahari. Itu bukan jaminan kehidupan, tetapi salah satu syarat penting. Rahasia mengapa planet ini hidup, sebagian dimulai dari jarak yang pas ke sebuah bintang."
+      "hook": "Zona layak huni adalah jarak tepat... di mana air cair bisa ada di sebuah planet.",
+      "script": "Tahukah kamu... para astronom mencari zona layak huni di sekitar bintang? Itu jarak yang tidak terlalu panas, dan tidak terlalu dingin... sehingga air cair bisa ada di permukaan. Bumi berada di zona itu, di sekeliling Matahari. Namun zona itu hanya syarat awal... sebuah planet masih butuh atmosfer, dan banyak hal lain, agar benar-benar ramah."
     },
     {
       "id": "space-mars-air-dulu",
-      "hook": "Mars dulu punya air mengalir di permukaannya.",
-      "script": "Di Mars ada lembah, delta, dan batuan yang menunjukkan bahwa air pernah mengalir di permukaannya miliaran tahun lalu. Kini planet itu dingin dan kering, dengan atmosfer tipis. Es masih ada di kutub dan di bawah permukaan. Dunia tetangga kita pernah lebih basah, lalu berubah. Itu pengingat bahwa planet pun punya masa lalu yang berbeda dari wajahnya hari ini."
+      "hook": "Mars yang kering hari ini... pernah memiliki sungai dan danau.",
+      "script": "Pernahkah kamu membayangkan air mengalir di Mars? Jejak lembah, mineral, dan endapan menunjukkan, dulu air cair pernah ada di permukaannya. Kini planet itu dingin dan kering... tetapi masa lalunya tidak selalu begitu. Dunia yang tampak mati... bisa menyimpan kenangan tentang sungai yang hilang."
     }
   ],
   "mystery": [
     {
       "id": "mystery-moai-tubuh",
-      "hook": "Patung moai di Pulau Paskah ternyata punya tubuh di bawah tanah.",
-      "script": "Patung moai di Pulau Paskah sering tampak hanya sebagai kepala raksasa. Penggalian menunjukkan banyak moai memiliki tubuh dan tangan yang terkubur endapan. Masyarakat Rapa Nui merancangnya sebagai sosok utuh, bukan hanya wajah. Yang kita kira sudah lengkap, ternyata masih menyembunyikan bagian yang tertidur di dalam tanah. Kadang rahasia dunia cukup tersembunyi di bawah kaki kita sendiri."
+      "hook": "Patung moai di Pulau Paskah... ternyata punya tubuh di bawah tanah.",
+      "script": "Tahukah kamu... patung moai yang sering tampak hanya sebagai kepala raksasa, ternyata punya tubuh? Penggalian menunjukkan banyak moai memiliki tubuh dan tangan, terkubur endapan. Masyarakat Rapa Nui merancangnya sebagai sosok utuh... bukan hanya wajah. Yang kita kira sudah lengkap... ternyata masih menyembunyikan bagian yang tertanam."
     },
     {
       "id": "mystery-tentara-terakota",
-      "hook": "Tentara terakota kaisar Qin terdiri dari ribuan prajurit dengan wajah yang tidak identik.",
-      "script": "Dekat Xian, Tiongkok, ditemukan ribuan prajurit terakota yang dikubur untuk Kaisar Qin Shi Huang lebih dari dua ribu tahun lalu. Wajah, rambut, dan detail seragamnya bervariasi, seolah merujuk pada banyak orang, bukan satu cetakan yang sama. Mereka tidak pernah berperang, tetapi berdiri sebagai penjaga di akhirat seorang kaisar. Sejarah kadang tidak ditulis di buku, melainkan disusun dari tanah liat."
+      "hook": "Tentara terakota tidak dicetak sama... masing-masing punya wajah sendiri.",
+      "script": "Bayangkan ribuan prajurit tanah liat, berdiri dalam diam, di dekat makam seorang kaisar. Tentara terakota Qin Shi Huang tidak dibuat identik. Wajah, rambut, dan detailnya berbeda-beda. Mereka dikubur untuk menemani penguasa, lebih dari dua ribu tahun lalu. Sebuah pasukan yang tidak pernah berjalan... namun berhasil menembus waktu."
     },
     {
       "id": "mystery-antikythera",
-      "hook": "Sebuah mekanisme Yunani kuno ternyata alat penghitung gerak langit.",
-      "script": "Dari kapal karam dekat Antikythera, ditemukan roda gigi perunggu berusia lebih dari dua ribu tahun. Para peneliti menyimpulkan ini adalah mekanisme untuk menghitung gerak Matahari, Bulan, dan planet. Ia sering disebut komputer analog tertua yang kita kenal. Teknologi yang tampak modern itu ternyata sudah pernah muncul di dunia kuno, lalu lama terkubur di dasar laut."
+      "hook": "Sebuah mesin kuno dari kapal karam... ternyata bisa menghitung langit.",
+      "script": "Tahukah kamu... lebih dari dua ribu tahun lalu, orang Yunani membuat mesin bergerigi untuk menghitung gerak langit? Mekanisme Antikythera ditemukan dalam kapal karam. Ia bisa mengikuti gerhana dan siklus astronomis. Bukan sihir... melainkan kecerdasan yang nyaris terlupakan, sampai bangkai kapal itu berbicara lagi."
     },
     {
       "id": "mystery-gobekli-tepe",
-      "hook": "Göbekli Tepe lebih tua dari piramida dan Stonehenge.",
-      "script": "Di Turki tenggara, situs Göbekli Tepe memiliki tiang batu berukir yang berusia sekitar sebelas ribu tahun. Itu lebih tua dari piramida Mesir dan Stonehenge. Temuan ini mengubah anggapan lama bahwa monumen besar baru muncul setelah pertanian mapan. Manusia prasejarah ternyata sudah mampu merancang tempat upacara yang rumit. Masa lalu kita lebih cerdik daripada yang sering diajarkan."
+      "hook": "Göbekli Tepe lebih tua dari banyak kota... dan lebih tua dari Stonehenge.",
+      "script": "Pernahkah kamu mendengar kuil batu yang berdiri, ketika manusia masih berburu dan meramu? Göbekli Tepe di Turki berusia sekitar sebelas ribu tahun. Pilar-pilarnya dihiasi ukiran hewan. Ia lebih tua dari Stonehenge, dan dari banyak peradaban yang kita anggap awal. Sejarah arsitektur suci... mungkin dimulai lebih dini, daripada yang kita kira."
     },
     {
       "id": "mystery-garis-nazca",
-      "hook": "Garis Nazca di Peru baru jelas bentuknya jika dilihat dari ketinggian.",
-      "script": "Di dataran Nazca, Peru, ada gambar raksasa berupa garis, hewan, dan bentuk geometris yang dibuat masyarakat prasejarah. Dari tanah, banyak yang hanya tampak sebagai alur panjang. Bentuk utuhnya baru jelas dari ketinggian. Mengapa dibuat seperti itu masih diteliti: mungkin terkait kalender, prosesi, atau pandangan kosmologis. Sebuah pesan raksasa, tetapi tidak dimaksudkan untuk dibaca dari satu langkah kaki."
+      "hook": "Garis Nazca hanya jelas terlihat... jika kamu memandangnya dari atas.",
+      "script": "Tahukah kamu... di gurun Peru ada gambar raksasa yang hampir tak terbaca dari tanah? Garis Nazca membentuk burung, monyet, dan pola yang terbentang ratusan meter. Ia dibuat dengan menyingkirkan batu permukaan yang gelap. Dari atas, rahasianya terbuka. Ada pesan yang baru berbicara... ketika sudut pandangmu berubah."
     },
     {
       "id": "mystery-stonehenge",
-      "hook": "Stonehenge sejajar dengan matahari terbit pada titik balik matahari musim panas.",
-      "script": "Lingkaran batu Stonehenge di Inggris disusun sedemikian rupa sehingga poros utamanya sejajar dengan matahari terbit pada titik balik musim panas. Batu-batunya sebagian diangkut dari jarak jauh. Siapa tepatnya yang merancang dan bagaimana seluruh prosesinya berjalan masih dikaji, tetapi arah langitnya bukan kebetulan. Manusia ribuan tahun lalu sudah membaca matahari dengan sangat saksama."
+      "hook": "Batu-batu Stonehenge datang dari jauh... dan sejajar dengan titik balik matahari.",
+      "script": "Pernahkah kamu bertanya, mengapa batu raksasa itu berdiri di dataran Inggris? Sebagian batu Stonehenge didatangkan dari jarak yang jauh. Susunannya sejajar dengan terbit dan terbenam matahari pada titik balik. Bukan hanya monumen... melainkan juga penanda langit. Orang-orang purba membaca musim... lewat batu yang masih kita datangi sampai sekarang."
     },
     {
       "id": "mystery-batu-rosetta",
-      "hook": "Batu Rosetta membuka kunci hieroglif Mesir karena menulis tiga aksara sekaligus.",
-      "script": "Batu Rosetta, ditemukan tahun 1799, memuat teks yang sama dalam hieroglif, aksara demotik, dan Yunani. Karena Yunani sudah dipahami, para ahli, terutama Jean-François Champollion, akhirnya bisa menguraikan tulisan Mesir kuno. Satu lempeng batu membuka perpustakaan sebuah peradaban. Kadang kunci sebuah rahasia bukan peti emas, melainkan terjemahan yang sabar."
+      "hook": "Batu Rosetta memuat satu teks... dalam tiga tulisan sekaligus.",
+      "script": "Tahukah kamu... kunci hieroglif Mesir ditemukan pada sebuah batu, bukan di dalam kuil? Batu Rosetta memuat teks yang sama dalam hieroglif, demotik, dan Yunani. Karena salah satu bahasanya sudah dikenal, tulisan yang luput pun bisa diuraikan. Kadang sebuah rahasia terbuka... bukan karena ditebak, melainkan karena ada terjemahannya."
     },
     {
       "id": "mystery-voynich",
-      "hook": "Naskah Voynich masih belum berhasil dibaca dengan pasti.",
-      "script": "Naskah Voynich, yang mendapat nama dari pedagang buku Wilfrid Voynich, penuh tulisan dan gambar tumbuhan yang tidak dikenal pasti. Usianya diperkirakan dari abad pertengahan, tetapi bahasanya belum berhasil diuraikan secara meyakinkan. Banyak teori, dari sandi hingga bahasa yang hilang, belum ada yang menjadi kata akhir. Ada buku yang menunggu dibaca, dan selama itu ia tetap menjadi salah satu teka-teki paling terkenal di dunia."
+      "hook": "Naskah Voynich masih belum berhasil dibaca... hingga hari ini.",
+      "script": "Ada sebuah buku penuh tulisan aneh, dan gambar tumbuhan yang tidak dikenal pasti. Namanya naskah Voynich. Usianya diperkirakan dari abad pertengahan... tetapi bahasanya belum diuraikan secara meyakinkan. Banyak teori. Belum ada yang menjadi kata akhir. Ada buku yang menunggu untuk dibaca... dan selama itu, ia tetap menjadi teka-teki."
     },
     {
       "id": "mystery-pompeii",
-      "hook": "Pompeii membeku dalam sehari ketika Vesuvius meletus tahun 79.",
-      "script": "Pada tahun 79, Gunung Vesuvius meletus dan mengubur kota Pompeii di bawah abu dan batu apung. Ratusan tahun kemudian, kota itu digali, dan rutinitas warganya tampak tertahan: jalan, rumah, tulisan di dinding, bahkan cetakan tubuh. Bencana itu mengerikan, tetapi juga meninggalkan arsip kehidupan Romawi yang luar biasa rinci. Sejarah kadang tersimpan justru karena waktu berhenti dengan tiba-tiba."
+      "hook": "Pompeii tidak hilang... ia terawetkan oleh letusan yang menenggelamkannya.",
+      "script": "Tahukah kamu... sebuah kota Romawi pernah berhenti dalam satu hari? Tahun tujuh puluh sembilan, Gunung Vesuvius meletus, dan Pompeii tertutup abu. Rumah, jalan, bahkan jejak kehidupan sehari-hari, terawetkan. Bencana itu menghapus napas... tetapi merawat bentuknya. Kadang masa lalu tidak lenyap. Ia hanya tertimbun, lalu menunggu."
     },
     {
       "id": "mystery-kutukan-tutankhamun",
-      "hook": "Kisah kutukan Tutankhamun lebih banyak lahir di surat kabar daripada di bukti.",
-      "script": "Makam Tutankhamun ditemukan tahun 1922 oleh Howard Carter. Tak lama kemudian, media ramai menulis tentang kutukan firaun, terutama setelah beberapa orang yang terkait ekspedisi meninggal. Penelitian kemudian menunjukkan banyak anggota tim hidup panjang, dan kematian yang terjadi bisa dijelaskan secara wajar. Misterinya bukan kutukan gaib, melainkan bagaimana sebuah kisah bisa tumbuh lebih cepat daripada fakta."
+      "hook": "Kisah kutukan Tutankhamun... lebih banyak lahir di surat kabar daripada di bukti.",
+      "script": "Makam Tutankhamun ditemukan tahun 1922. Tak lama kemudian, media ramai menulis tentang kutukan firaun. Namun banyak anggota tim justru hidup panjang... dan kematian yang terjadi bisa dijelaskan secara wajar. Misterinya bukan kutukan gaib. Melainkan bagaimana sebuah kisah bisa tumbuh... lebih cepat daripada fakta."
     },
     {
       "id": "mystery-mary-celeste",
-      "hook": "Kapal Mary Celeste ditemukan utuh, tetapi tanpa awak.",
-      "script": "Pada Desember 1872, kapal Mary Celeste ditemukan mengapung di Samudra Atlantik dalam keadaan utuh, dengan kargo yang masih ada, tetapi tanpa awak. Perahu penolongnya hilang. Hingga kini tidak ada penjelasan tunggal yang disepakati semua pihak, dari cuaca, uap muatan, hingga keputusan meninggalkan kapal. Kadang sebuah kapal pulang sebagai teka-teki, bukan sebagai kesaksian."
+      "hook": "Kapal Mary Celeste ditemukan tengah berlayar... tanpa awak di atasnya.",
+      "script": "Tahukah kamu... pada tahun 1872, kapal Mary Celeste ditemukan mengapung, dalam keadaan utuh, tetapi tanpa awak? Barang-barang masih ada. Orang-orangnya tidak. Penjelasan diajukan... dari cuaca hingga evakuasi yang salah, namun tidak ada yang menjadi kata pasti. Ada kapal yang terus berlayar... setelah manusia di atasnya menghilang."
     },
     {
       "id": "mystery-petra",
-      "hook": "Kota Petra dipahat langsung pada tebing batu pasir.",
-      "script": "Petra, di Yordania, dibangun oleh bangsa Nabath dengan memahat fasad megah langsung pada tebing batu pasir. Bangunan yang sering disebut Al-Khazneh itu tampak seperti kuil yang tumbuh dari batu. Kota ini dahulu menjadi persimpangan dagang yang kaya, lalu lama kurang dikenal dunia luar. Keindahan yang tampak seperti istana dongeng itu ternyata karya teknik dan dagang yang sangat nyata."
+      "hook": "Kota Petra diukir pada tebing merah jambu... bukan dibangun batu demi batu.",
+      "script": "Bayangkan sebuah kota yang tidak disusun dari batu... melainkan dipahat ke dalam gunung. Petra, di Yordania, dibuat oleh bangsa Nabath. Fasadnya yang megah tersembunyi di antara ngarai sempit. Ia pernah menjadi jalur dagang yang ramai. Kemudian sunyi. Ada keindahan yang tidak didirikan... melainkan digali dari daging batu."
     },
     {
       "id": "mystery-machu-picchu",
-      "hook": "Machu Picchu tidak benar-benar hilang bagi penduduk setempat.",
-      "script": "Machu Picchu dibangun pada abad ke-15 sebagai kompleks Inka di puncak Andes. Ketika Hiram Bingham merilisnya ke dunia ilmiah tahun 1911, tempat itu sudah dikenal penduduk setempat. Yang 'ditemukan' sebenarnya adalah perhatian dunia, bukan persembunyian mutlak. Di balik legenda kota yang hilang, ada komunitas yang sudah lebih dulu menjaga lembah itu."
+      "hook": "Machu Picchu tersembunyi di puncak Andes... hingga awal abad kedua puluh.",
+      "script": "Tahukah kamu... ada kota Inka yang begitu tersembunyi, dunia luar baru mengenalnya pada tahun 1911? Machu Picchu berdiri di punggung gunung, di Peru. Teras, kuil, dan batu-batunya tersusun presisi, tanpa semen modern. Ia bukan sekadar reruntuhan. Melainkan sebuah dunia di atas awan... yang sempat luput dari pandangan."
     },
     {
       "id": "mystery-segitiga-bermudas",
-      "hook": "Segitiga Bermuda tidak terbukti lebih mematikan daripada jalur laut sibuk lainnya.",
-      "script": "Kisah Segitiga Bermuda meresahkan karena banyak kapal dan pesawat dikabarkan hilang di wilayah itu. Namun kajian asuransi dan lalu lintas laut menunjukkan kawasan itu adalah jalur sibuk, dan banyak insiden punya penjelasan cuaca, arus, atau kesalahan navigasi. Tidak ada bukti kuat bahwa wilayah ini secara istimewa 'menelan' kendaraan. Terkadang misteri yang paling terkenal justru menyusut ketika angkanya diperiksa."
+      "hook": "Segitiga Bermuda tidak terbukti lebih mematikan... daripada jalur laut sibuk lainnya.",
+      "script": "Pernahkah kamu mendengar wilayah laut yang dikatakan menelan kapal dan pesawat? Kisah Segitiga Bermuda memang meresahkan. Namun kawasan itu adalah jalur yang sibuk... dan banyak insiden punya penjelasan cuaca, arus, atau navigasi. Tidak ada bukti kuat bahwa ia secara istimewa lebih mematikan. Terkadang misteri yang paling terkenal... justru menyusut, ketika angkanya diperiksa."
     },
     {
       "id": "mystery-tunguska",
-      "hook": "Ledakan Tunguska tahun 1908 meratah hutan Siberia tanpa meninggalkan kawah besar.",
-      "script": "Pada Juni 1908, ledakan dahsyat meratakan hutan di Tunguska, Siberia, dalam radius puluhan kilometer. Tidak ada kawah besar yang khas di pusatnya. Penjelasan yang paling diterima adalah pecahan komet atau asteroid yang meledak di udara. Peristiwa itu mengingatkan bahwa Bumi bisa dihantam dari langit, dan jejaknya tidak selalu berupa lubang di tanah."
+      "hook": "Ledakan Tunguska merobohkan hutan... tanpa meninggalkan kawah yang jelas.",
+      "script": "Tahukah kamu... pada tahun 1908, sesuatu meledak di atas Siberia, dan merobohkan pohon dalam radius puluhan kilometer? Tidak ada kawah besar yang ditemukan. Penjelasan paling kuat: pecahan batu langit yang meledak di udara. Langit bisa menampar Bumi... tanpa meninggalkan lubang yang mudah dilihat."
     },
     {
       "id": "mystery-sinyal-wow",
-      "hook": "Sinyal Wow! tahun 1977 hanya berlangsung 72 detik dan tidak terulang.",
-      "script": "Pada 1977, teleskop radio di Ohio merekam sinyal sempit yang sangat kuat, lalu diberi catatan 'Wow!'. Sinyal itu berlangsung 72 detik dan tidak pernah terulang dengan cara yang sama. Hingga kini asalnya belum dipastikan, meski berbagai penjelasan alami terus diuji. Sebuah teriakan dari langit, singkat, dan kemudian sunyi. Kadang misteri justru bertahan karena tidak pernah datang dua kali."
+      "hook": "Sinyal Wow tahun 1977 hanya berlangsung 72 detik... dan tidak terulang.",
+      "script": "Pada tahun 1977, sebuah teleskop radio merekam sinyal sempit yang sangat kuat. Seorang astronom menulis, Wow. Sinyal itu hanya berlangsung tujuh puluh dua detik... dan tidak pernah terulang dengan cara yang sama. Asalnya belum dipastikan. Sebuah teriakan dari langit... singkat, lalu sunyi. Kadang misteri bertahan... karena tidak pernah datang dua kali."
     },
     {
       "id": "mystery-makam-kleopatra",
-      "hook": "Makam Kleopatra masih belum ditemukan.",
-      "script": "Kleopatra yang ketujuh, firaun terakhir Mesir dari dinasti Ptolemaik, meninggal pada 30 sebelum Masehi. Lokasi makamnya belum ditemukan, meskipun banyak dugaan, termasuk di sekitar Alexandria atau kuil dekat pantai yang kini sebagian sudah tenggelam. Sejarah mengenal kisahnya, tetapi tempat peristirahatannya masih menjadi salah satu pencarian arkeologi yang paling terkenal."
+      "hook": "Makam Kleopatra... masih belum ditemukan.",
+      "script": "Tahukah kamu... tempat peristirahatan Kleopatra, firaun terakhir dari dinasti Ptolemaik, masih belum ditemukan? Ia meninggal pada tahun tiga puluh sebelum Masehi. Banyak dugaan, termasuk di sekitar Alexandria, atau kuil dekat pantai yang kini sebagian tenggelam. Sejarah mengenal kisahnya. Tetapi makamnya... masih menjadi pencarian yang belum selesai."
     },
     {
       "id": "mystery-gulungan-laut-mati",
-      "hook": "Gulungan Laut Mati menyimpan naskah Ibrani kuno yang berusia lebih dari dua ribu tahun.",
-      "script": "Antara 1947 dan tahun-tahun berikutnya, gulungan naskah kuno ditemukan di gua-gua dekat Laut Mati. Isinya mencakup teks keagamaan Ibrani dan tulisan komunitas pada masa itu, berusia lebih dari dua ribu tahun. Temuan itu mengubah kajian sejarah teks dan kehidupan di Yudea kuno. Di dalam kendi dan gua kering, kata-kata bisa bertahan lebih lama dari kerajaan."
+      "hook": "Gulungan Laut Mati menyimpan naskah kuno... yang tersembunyi di gua selama berabad-abad.",
+      "script": "Pernahkah kamu mendengar naskah yang ditemukan di gua, dekat Laut Mati? Gulungan itu memuat tulisan Ibrani dan Aramaik kuno, termasuk bagian kitab suci. Mereka tersembunyi berabad-abad, hingga ditemukan pada abad kedua puluh. Ada kata-kata yang bertahan... bukan di istana, melainkan di sunyi sebuah gua."
     },
     {
       "id": "mystery-angkor",
-      "hook": "Angkor Wat begitu luas hingga hutannya sempat menutupi kota di sekelilingnya.",
-      "script": "Angkor Wat di Kamboja adalah kompleks kuil raksasa yang mula-mula didirikan sebagai kuil Hindu pada abad ke-12, lalu menjadi pusat Buddhis. Penelitian modern, termasuk pemetaan laser, memperlihatkan jejak kota raya dan kanal di sekelilingnya yang sempat tertutup hutan. Yang tampak sebagai satu kuil ternyata bagian dari lanskap urban yang jauh lebih besar."
+      "hook": "Angkor bukan hanya satu kuil... melainkan sebuah kota air yang raksasa.",
+      "script": "Tahukah kamu... di balik Angkor Wat ada sebuah kota besar, dengan kanal dan waduk yang rumit? Peradaban Khmer membangun sistem air yang menopang ratusan ribu orang. Hutan kemudian merayap, dan merangkul batu-batunya. Yang kita kagumi sebagai kuil... dulu adalah jantung sebuah dunia yang hidup dari air."
     },
     {
       "id": "mystery-atlantis-plato",
-      "hook": "Atlantis dikenal dari kisah Plato, bukan dari sebuah kota yang sudah dipastikan di peta.",
-      "script": "Atlantis sering dibayangkan sebagai peradaban hilang di dasar laut. Sumber tertuanya adalah dialog filsuf Yunani Plato, yang menuturkan pulau kuat yang kemudian tenggelam. Hingga kini tidak ada situs yang secara meyakinkan terbukti sebagai Atlantis historis. Ada yang membaca kisah itu sebagai alegori, bukan peta. Tidak semua rahasia dunia berupa puing; sebagian lahir sebagai cerita yang terus merangsang pencarian."
+      "hook": "Atlantis dikenal dari kisah Plato... bukan dari kota yang sudah dipastikan di peta.",
+      "script": "Apa yang kamu bayangkan ketika mendengar Atlantis? Banyak yang membayangkan peradaban hilang di dasar laut. Sumber tertuanya adalah kisah filsuf Yunani, Plato. Hingga kini, tidak ada situs yang terbukti sebagai Atlantis historis. Ada yang membacanya sebagai alegori, bukan peta. Tidak semua rahasia berupa puing... sebagian lahir sebagai cerita."
     },
     {
       "id": "mystery-perpustakaan-alexandria",
-      "hook": "Perpustakaan Alexandria tidak hilang dalam satu kebakaran tunggal yang rapi.",
-      "script": "Perpustakaan Alexandria terkenal sebagai pusat ilmu dunia kuno. Kerusakannya ternyata berlangsung bertahap, melalui perubahan politik, perang, dan merosotnya dukungan, bukan hanya satu api yang menghapus semuanya dalam semalam. Yang hilang bukan sekadar bangunan, melainkan tradisi mengumpulkan pengetahuan. Itu pengingat bahwa ilmu bisa pudar pelan-lahan jika tidak dijaga."
+      "hook": "Perpustakaan Alexandria menyimpan ilmu kuno... yang sebagian besar tidak sampai ke kita.",
+      "script": "Tahukah kamu... di Alexandria pernah ada perpustakaan yang mengumpulkan naskah dari banyak bangsa? Ia menjadi pusat ilmu dunia kuno. Kemudian koleksinya musnah, secara bertahap, dalam sejarah yang rumit. Yang hilang bukan hanya bangunan. Melainkan kemungkinan... tentang apa yang sudah pernah diketahui manusia, lalu lenyap."
     },
     {
       "id": "mystery-sphinx",
-      "hook": "Hidung Sphinx Giza sudah hilang jauh sebelum banyak kisah modern beredar.",
-      "script": "Sphinx Agung Giza kehilangan hidungnya sebelum era fotografi, dan catatan serta sketsa lama menunjukkan kerusakan itu sudah ada berabad-abad. Cerita bahwa hidungnya dihancurkan oleh meriam Napoleon tidak sesuai bukti, karena gambar dari sebelum ekspedisi itu sudah memperlihatkan wajah yang rusak. Bahkan pada monumen yang paling difoto, kisah kerusakannya pun sering dikira-kira."
+      "hook": "Sphinx Agung di Giza menjaga padang piramida... dengan tubuh singa dan wajah manusia.",
+      "script": "Pernahkah kamu menatap Sphinx, dan bertanya berapa lama ia sudah diam di pasir itu? Sosok singa berkepala manusia ini berdiri dekat piramida Giza. Hidungnya hilang. Usia dan makna tepatnya masih diperdebatkan. Ia tidak berbicara. Tetapi diamnya... sudah lebih panjang daripada banyak kerajaan."
     }
   ],
   "nature": [
     {
       "id": "nature-jaringan-jamur",
-      "hook": "Pohon-pohon di hutan bisa saling berbagi lewat jaringan jamur di tanah.",
-      "script": "Di bawah hutan ada jaringan jamur yang menempel pada akar pohon, disebut jaringan mikoriza. Lewat jalur itu, pohon bisa berbagi zat hara dan sinyal kimia. Pohon yang lebih besar kadang membantu anakan di sekitarnya. Hutan bukan kumpulan individu yang berdiri sendiri, melainkan komunitas yang saling terhubung di bawah tanah. Rahasia rimba justru sering tersembunyi di tempat yang tidak kita lihat."
+      "hook": "Pohon-pohon di hutan bisa saling berbagi... lewat jaringan jamur di tanah.",
+      "script": "Tahukah kamu... di bawah hutan ada jaringan jamur yang menempel pada akar pohon? Lewat jalur itu, pohon bisa berbagi zat hara dan sinyal kimia. Pohon yang lebih besar kadang membantu anakan di sekitarnya. Hutan bukan kumpulan individu yang berdiri sendiri. Melainkan komunitas... yang saling berbicara, dalam diam."
     },
     {
       "id": "nature-pando",
-      "hook": "Satu koloni aspen di Utah adalah satu makhluk hidup yang sangat luas.",
-      "script": "Di Utah ada koloni aspen bernama Pando, yang ribuan batangnya tumbuh dari satu sistem akar. Secara genetik, itu satu organisme, dan massanya membuatnya sering disebut salah satu makhluk hidup terberat di Bumi. Yang tampak seperti hutan biasa, ternyata satu tubuh yang menua bersama. Kadang sebuah hutan adalah seorang diri yang sangat besar."
+      "hook": "Hutan aspen di Utah yang tampak biasa... bisa jadi satu makhluk hidup yang raksasa.",
+      "script": "Pernahkah kamu membayangkan sebuah hutan... yang sebenarnya adalah satu tubuh? Di Utah ada koloni aspen bernama Pando. Ribuan batangnya tumbuh dari satu sistem akar. Secara genetik, itu satu organisme... dan massanya membuatnya disebut salah satu makhluk terberat di Bumi. Kadang sebuah hutan... adalah seorang diri yang sangat besar."
     },
     {
       "id": "nature-redwood",
-      "hook": "Pohon redwood pantai bisa lebih tinggi dari seratus meter.",
-      "script": "Pohon redwood pantai di Amerika Utara termasuk pohon tertinggi di Bumi, dengan individu yang tingginya lebih dari seratus meter. Mereka hidup di iklim lembap dekat laut, dan daun puncaknya bahkan bisa menangkap air dari kabut. Untuk mencapai langit, pohon itu butuh berabad-abad. Pertumbuhan yang lambat justru menghasilkan salah satu menara hidup tertinggi di planet ini."
+      "hook": "Pohon redwood bisa tumbuh lebih tinggi... daripada banyak gedung di kota.",
+      "script": "Tahukah kamu... pohon redwood pesisir adalah di antara pohon tertinggi di Bumi? Mereka bisa menjulang puluhan meter, selama berabad-abad, di kabut pantai. Kayunya tahan, dan kanopinya menjadi dunia bagi makhluk lain. Ada menara yang tidak dibangun manusia... melainkan tumbuh, pelan-pelan, dari tanah."
     },
     {
       "id": "nature-baobab",
-      "hook": "Pohon baobab menyimpan air dalam batangnya yang membengkak.",
-      "script": "Baobab di Afrika dan beberapa wilayah lain memiliki batang menggelembung yang bisa menyimpan banyak air untuk musim kemarau. Bentuknya tampak terbalik, seolah akar menjulang ke langit. Pohon ini bisa hidup sangat lama dan menjadi pusat kehidupan masyarakat di sekitarnya. Di tanah yang kering, bertahan hidup kadang berarti menjadi waduk yang berjalan pelan."
+      "hook": "Pohon baobab bisa menyimpan air dalam batangnya... dan hidup sangat lama.",
+      "script": "Bayangkan pohon yang batangnya menggembung, seperti menyimpan musim kemarau di dalamnya. Baobab melakukan itu. Ia menimbun air, dan bisa hidup ratusan, bahkan ribuan tahun. Di lanskap yang keras, ia menjadi sumber teduh dan kehidupan. Ada pohon yang tampak aneh... karena ia belajar bertahan lebih lama dari kita."
     },
     {
       "id": "nature-tarian-lebah",
-      "hook": "Lebah madu memberitahu arah bunga lewat tarian.",
-      "script": "Lebah madu yang menemukan nektar bisa pulang ke sarang dan menari. Tarian waggle mereka menyampaikan arah relatif terhadap matahari dan jarak kira-kira ke sumber makanan. Informasi itu dibaca lebah lain, lalu mereka terbang mencari bunga yang sama. Kecerdasan tidak selalu butuh kata. Kadang ia cukup berupa gerakan di ruang yang gelap."
+      "hook": "Lebah tidak hanya berdengung... mereka menari untuk menunjukkan arah makanan.",
+      "script": "Tahukah kamu... lebah madu bisa memberi tahu teman-temannya di mana bunga berada? Lewat tarian goyang, mereka menyampaikan arah dan jarak. Sudut tarian itu mengikuti posisi matahari. Sebuah peta, tanpa kertas. Di sarang yang gelap... ada bahasa yang ditulis dengan tubuh."
     },
     {
       "id": "nature-aurora",
-      "hook": "Aurora lahir ketika angin matahari bertemu medan magnet Bumi.",
-      "script": "Aurora, atau cahaya kutub, muncul ketika partikel dari angin matahari berinteraksi dengan medan magnet dan atmosfer Bumi, terutama di dekat kutub. Gas seperti oksigen dan nitrogen lalu memancarkan cahaya hijau, merah, atau ungu. Itu bukan api di langit, melainkan fisika yang menjadi keindahan. Matahari menulis di atmosfer kita dengan tinta yang hanya terlihat di malam yang gelap."
+      "hook": "Aurora bukan sihir di langit... melainkan partikel matahari yang menari di magnet Bumi.",
+      "script": "Pernahkah kamu melihat langit berubah hijau dan merah, lalu bertanya dari mana itu datang? Aurora terjadi ketika partikel dari Matahari bertemu medan magnet dan atmosfer Bumi. Cahaya itu lahir di kutub... tetapi asalnya adalah bintang kita. Keindahan yang tampak seperti mimpi... ternyata adalah fisika yang sedang bersinar."
     },
     {
       "id": "nature-tardigrada",
-      "hook": "Tardigrada bisa bertahan di kondisi yang akan mematikan bagi hampir semua hewan.",
-      "script": "Tardigrada, atau beruang air, adalah hewan mikroskopis yang bisa memasuki keadaan kering dan sangat lambat metabolismenya. Dalam kondisi itu mereka tahan terhadap kekeringan ekstrem, radiasi tinggi, bahkan paparan singkat di luar angkasa pada percobaan tertentu. Mereka bukan makhluk asing, melainkan kehidupan kecil yang sangat tangguh. Rahasia bertahan kadang milik yang hampir tidak terlihat."
+      "hook": "Tardigrada bisa bertahan di ruang hampa... dan di radiasi yang mematikan bagi kita.",
+      "script": "Tahukah kamu... ada makhluk mikroskopis yang bisa bertahan di kondisi yang hampir mustahil? Tardigrada, atau beruang air, bisa menghadapi kekeringan, radiasi, bahkan ruang hampa, dengan masuk ke keadaan hampir mati. Lalu hidup lagi, ketika air kembali. Yang hampir tak terlihat... justru termasuk yang paling ulet di Bumi."
     },
     {
       "id": "nature-bambu",
-      "hook": "Beberapa jenis bambu bisa tumbuh puluhan sentimeter dalam sehari.",
-      "script": "Bambu merupakan rumput raksasa, dan beberapa jenisnya bisa tumbuh puluhan sentimeter dalam satu hari pada puncak musim tumbuh. Mereka menyebar lewat rimpang di tanah, sehingga sebatang rumpun bisa menjadi pagar hidup dalam waktu singkat. Pertumbuhan secepat itu jarang kita kaitkan dengan tumbuhan berkayu. Alam punya caranya sendiri untuk mengejar cahaya."
+      "hook": "Beberapa bambu hanya berbunga setelah puluhan tahun... lalu mati bersamaan.",
+      "script": "Ada tanaman yang menunggu puluhan tahun untuk berbunga... lalu hampir seluruh kumpulannya berbunga bersamaan, dan mati. Beberapa jenis bambu melakukan itu. Setelah itu, biji-biji baru memulai siklus yang sangat panjang. Alam tidak selalu terburu-buru. Kadang ia menahan napas... selama hampir seumur hidup manusia."
     },
     {
       "id": "nature-petir-panas",
-      "hook": "Suhu kilat bisa jauh lebih panas daripada permukaan Matahari.",
-      "script": "Permukaan Matahari suhunya sekitar lima ribu lima ratus derajat Celsius. Saluran kilat, dalam sekejap, bisa mencapai puluhan ribu derajat, beberapa kali lebih panas dari permukaan itu. Suara guruh adalah gelombang kejut dari udara yang mengembang tiba-tiba. Yang kita takutkan sebagai terang sekejap itu adalah salah satu peristiwa paling panas di atmosfer Bumi."
+      "hook": "Suhu kilat bisa jauh lebih panas... daripada permukaan Matahari.",
+      "script": "Tahukah kamu... saluran kilat, dalam sekejap, bisa mencapai puluhan ribu derajat? Lebih panas dari permukaan Matahari, yang sekitar lima ribu lima ratus derajat Celsius. Suara guruh adalah gelombang kejut, dari udara yang mengembang tiba-tiba. Yang kita takuti sebagai terang sekejap... adalah salah satu peristiwa paling panas di atmosfer Bumi."
     },
     {
       "id": "nature-kupu-kupu-monark",
-      "hook": "Migrasi kupu-kupu monark diselesaikan oleh beberapa generasi, bukan satu ekor saja.",
-      "script": "Kupu-kupu monark di Amerika Utara menempuh rute migrasi ribuan kilometer. Generasi yang berangkat bukan selalu generasi yang tiba di tujuan akhir, lalu keturunannya meneruskan perjalanan pulang. Mereka menemukan daerah musim dingin yang sama tanpa peta yang kita pahami. Arah itu diwariskan, bukan diajarkan dengan kata. Sebuah perjalanan yang lebih panjang dari umur satu sayap."
+      "hook": "Kupu-kupu monark merantau ribuan kilometer... melewati beberapa generasi.",
+      "script": "Pernahkah kamu mendengar pengembaraan yang diselesaikan oleh cucu, bukan oleh yang berangkat? Kupu-kupu monark di Amerika merantau ribuan kilometer. Satu generasi tidak menyelesaikan seluruh perjalanan. Namun rute itu tetap diikuti. Ada peta yang tidak digambar... melainkan diwariskan, di dalam tubuh yang rapuh."
     },
     {
       "id": "nature-kantong-semar-venus",
-      "hook": "Venus flytrap menutup hanya jika rambut pemicunya tersentuh dengan pola tertentu.",
-      "script": "Tumbuhan venus flytrap tidak menutup karena satu sentuhan sembarangan. Di dalam daunnya ada rambut pemicu; sentuhan berulang dalam waktu singkat menandakan bahwa yang masuk kemungkinan mangsa, bukan debu. Daun lalu menutup dan mencerna serangga untuk menambah zat hara. Tumbuhan pun bisa 'menghitung' dengan caranya sendiri."
+      "hook": "Ada tumbuhan yang tidak hanya menunggu cahaya... melainkan juga menangkap mangsa.",
+      "script": "Tahukah kamu... perangkap lalat Venus bisa menutup daunnya ketika serangga menyentuh rambut halusnya, dua kali? Ia merangsang, lalu menjepit, dan mencerna. Bukan sihir. Melainkan tumbuhan yang hidup di tanah miskin, lalu mencari zat hara dengan cara lain. Di dunia tumbuhan... ada juga pemburu yang tidak pernah berjalan."
     },
     {
       "id": "nature-bakau",
-      "hook": "Hutan bakau melindungi pantai dan menjadi taman asuhan ikan.",
-      "script": "Akar bakau yang jangkar di air payau meredam ombak dan menahan endapan, sehingga pantai lebih tahan erosi. Di sela akar itu, banyak ikan dan krustasea merawat anakannya. Bakau juga menyimpan karbon di tanahnya yang basah. Hutan yang tampak berlumpur itu ternyata benteng, tempat titipan, dan gudang karbon sekaligus."
+      "hook": "Akar bakau berdiri di air asin... dan menjaga pantai dari ombak.",
+      "script": "Bayangkan hutan yang berdiri di batas laut, dengan akar seperti kaki yang mencengkeram lumpur. Itulah bakau. Ia hidup di air asin, menahan sedimen, dan meredam ombak. Bagi banyak ikan dan kepiting, akar itu adalah rumah. Pohon-pohon ini tidak hanya hidup di tepi dunia... mereka menahannya agar tidak tergerus."
     },
     {
       "id": "nature-everest-naik",
-      "hook": "Gunung Everest masih pelan-pelan meninggi karena lempeng Bumi terus mendorong.",
-      "script": "Himalaya lahir dari tabrakan lempeng India dengan lempeng Eurasia, dan proses itu masih berlangsung. Everest pun masih meninggi secara perlahan, meski pengikisan juga terus bekerja. Puncak tertinggi di Bumi bukan monumen yang selesai, melainkan hasil dorongan yang belum berhenti. Bahkan gunung paling terkenal pun masih dalam perjalanan."
+      "hook": "Gunung Everest masih naik... karena lempeng Bumi masih saling mendorong.",
+      "script": "Tahukah kamu... puncak tertinggi di Bumi belum selesai tumbuh? Everest, dan rangkaian Himalaya, masih terdorong ke atas... karena lempeng India terus menekan Eurasia. Beberapa milimeter per tahun. Gunung yang kita anggap tetap... ternyata masih bergerak, pelan-pelan, di atas kepala benua."
     },
     {
       "id": "nature-fotosintesis",
-      "hook": "Daun mengubah cahaya menjadi zat makanan, dan melepaskan oksigen.",
-      "script": "Fotosintesis adalah cara daun menangkap cahaya, mengambil karbon dioksida, dan menyusun zat makanan, sambil melepaskan oksigen. Hampir semua rantai makanan di darat bergantung pada proses ini, langsung atau tidak langsung. Satu reaksi kimia yang tampak biasa di halaman rumah ternyata menopang napas planet. Keajaiban paling penting sering terjadi dalam diam, setiap siang."
+      "hook": "Daun mengubah cahaya menjadi makanan... dan melepaskan oksigen yang kita hirup.",
+      "script": "Pernahkah kamu memperhatikan daun di siang hari, dan sadar bahwa ia sedang bekerja? Fotosintesis menangkap cahaya, mengambil karbon dioksida, menyusun makanan, dan melepaskan oksigen. Hampir semua rantai makanan di darat bergantung pada proses ini. Keajaiban paling penting... sering terjadi dalam diam, setiap siang."
     },
     {
       "id": "nature-pando-bukan-satu-satunya",
-      "hook": "Jamur madu bisa menjadi salah satu organisme terbesar di Bumi.",
-      "script": "Di beberapa hutan, jamur madu dari genus Armillaria menumbuhkan jaringan di bawah tanah yang mencakup area sangat luas. Penelitian genetik menunjukkan banyak tubuh buah di permukaan bisa berasal dari satu individu. Yang kita lihat sebagai jamur-jamur terpisah mungkin hanya puncak dari satu raksasa tersembunyi. Dunia bawah tanah punya ukuran yang tidak terlihat oleh mata biasa."
+      "hook": "Jamur madu di bawah tanah... bisa menjadi salah satu organisme terbesar di Bumi.",
+      "script": "Tahukah kamu... jamur madu dari genus Armillaria bisa menumbuhkan jaringan bawah tanah yang sangat luas? Penelitian genetik menunjukkan, banyak tubuh buah di permukaan bisa berasal dari satu individu. Yang kita lihat sebagai jamur-jamur terpisah... mungkin hanya puncak dari satu raksasa tersembunyi. Dunia bawah tanah punya ukuran... yang tidak terlihat mata biasa."
     },
     {
       "id": "nature-gagak-alat",
-      "hook": "Beberapa gagak bisa membuat dan memakai alat.",
-      "script": "Gagak Kaledonia Baru dikenal bisa membentuk ranting atau daun menjadi alat untuk mengeluarkan larva dari celah kayu. Mereka merencanakan langkah, bukan hanya bereaksi. Kecerdasan seperti itu dulu sering dianggap milik primata saja. Ternyata otak yang kecil pun bisa menyimpan akal yang rumit, asalkan kita mau mengamati lebih dekat."
+      "hook": "Beberapa gagak bisa membuat alat... dan merencanakan langkahnya.",
+      "script": "Pernahkah kamu mengira, memakai alat hanya milik manusia atau primata? Gagak Kaledonia Baru bisa membentuk ranting atau daun, untuk mengeluarkan larva dari celah kayu. Mereka merencanakan langkah, bukan hanya bereaksi. Otak yang kecil pun bisa menyimpan akal yang rumit... asalkan kita mau mengamati lebih dekat."
     },
     {
       "id": "nature-bunglon",
-      "hook": "Bunglon berubah warna bukan hanya untuk bersembunyi.",
-      "script": "Bunglon memang bisa menyesuaikan warna dengan latar, tetapi perubahan warna juga dipakai untuk komunikasi, suhu tubuh, dan tanda emosi atau status. Sel khusus di kulitnya mengatur pantulan cahaya. Mereka bukan hanya master kamuflase, melainkan juga pembawa sinyal hidup. Warna, dalam dunia mereka, adalah bahasa."
+      "hook": "Bunglon berubah warna... bukan hanya untuk bersembunyi.",
+      "script": "Tahukah kamu... perubahan warna bunglon bukan sekadar kamuflase? Warna juga dipakai untuk komunikasi, suhu tubuh, dan tanda status. Sel khusus di kulitnya mengatur pantulan cahaya. Mereka bukan hanya master sembunyi. Melainkan juga pembawa sinyal hidup. Dalam dunia mereka... warna adalah bahasa."
     },
     {
       "id": "nature-siklus-air",
-      "hook": "Air yang kita minum sudah beredar di Bumi selama waktu yang tak terhitung.",
-      "script": "Air menguap, menjadi awan, jatuh sebagai hujan, mengalir ke sungai dan laut, lalu berulang lagi. Molekul air di gelas Anda bisa saja pernah berada di awan, di gletser, atau di daun, jauh sebelum Anda lahir. Bumi tidak mendapat pasokan air baru dalam jumlah besar setiap hari; ia memutar yang sudah ada. Setiap teguk adalah bagian dari cerita yang jauh lebih panjang."
+      "hook": "Setiap tetes air yang kamu minum... sudah pernah mengembara jauh sebelum itu.",
+      "script": "Pernahkah kamu bertanya, ke mana air pergi setelah hujan berhenti? Ia menguap, menjadi awan, jatuh lagi, mengalir ke sungai, lalu ke laut... dan berputar lagi. Siklus itu sudah berlangsung jauh sebelum kita ada. Tidak ada air yang benar-benar baru. Yang kamu pegang hari ini... adalah pengembara yang sangat tua."
     },
     {
       "id": "nature-tanah-vulkanik",
-      "hook": "Tanah di sekitar gunung berapi sering sangat subur setelah lama tenang.",
-      "script": "Abu dan material vulkanik melepaskan mineral ke tanah. Setelah berbahaya di masa letusan, wilayah itu sering menjadi lahan pertanian yang kaya, seperti di lereng banyak gunung di Indonesia. Kehidupan kembali, kadang lebih lebat daripada sebelumnya. Dari kehancuran yang dingin, tanah bisa belajar menjadi subur lagi."
+      "hook": "Tanah di lereng gunung berapi sering subur... justru karena pernah dilanda letusan.",
+      "script": "Tahukah kamu... abu dan batuan vulkanik bisa menjadi tanah yang sangat subur? Mineralnya meresap, lalu menopang ladang dan hutan. Letusan yang ditakuti... suatu hari bisa menjadi berkah bagi yang menanam. Alam tidak hanya merusak. Ia juga menulis ulang kesuburan... setelah api mereda."
     },
     {
       "id": "nature-kelopak-gurun",
-      "hook": "Gurun yang kering bisa tiba-tiba berbunga setelah hujan langka.",
-      "script": "Di beberapa gurun, biji dan umbi menunggu hujan yang jarang datang. Ketika air cukup, dataran yang tadi cokelat bisa tertutup bunga dalam waktu singkat, lalu kembali tenang. Bukan keajaiban sihir, melainkan strategi menunggu yang sangat sabar. Keindahan itu tidak datang setiap musim, karena ia menunggu syarat yang tepat."
+      "hook": "Gurun yang kering bisa tiba-tiba berbunga... setelah hujan yang langka.",
+      "script": "Bayangkan dataran cokelat yang tiba-tiba tertutup kelopak. Di beberapa gurun, biji dan umbi menunggu hujan yang jarang datang. Ketika air cukup, bunga meledak dalam waktu singkat... lalu kembali tenang. Bukan sihir. Melainkan kesabaran yang sangat panjang. Keindahan itu tidak datang setiap musim... ia menunggu syarat yang tepat."
     },
     {
       "id": "nature-kuntul-atau-pohon-berbicara",
-      "hook": "Cahaya kilat juga membantu menyuburkan tanah lewat nitrogen.",
-      "script": "Kilat tidak hanya menerangi langit. Energi itu membantu memecah nitrogen di udara sehingga sebagian bisa turun bersama hujan dan menjadi zat hara di tanah. Tumbuhan membutuhkan nitrogen, tetapi tidak bisa memakainya langsung dari udara dalam bentuk yang paling berlimpah. Bahkan badai pun, dengan caranya sendiri, ikut memberi makan hutan dan ladang."
+      "hook": "Kilat tidak hanya menerangi langit... ia juga membantu menyuburkan tanah.",
+      "script": "Tahukah kamu... energi kilat membantu memecah nitrogen di udara, sehingga sebagian bisa turun bersama hujan? Tumbuhan membutuhkan nitrogen, tetapi tidak bisa memakainya langsung dari udara dalam bentuk yang paling berlimpah. Bahkan badai pun, dengan caranya sendiri... ikut memberi makan hutan dan ladang."
     },
     {
       "id": "nature-sloth",
-      "hook": "Bulu beberapa kukang bisa ditumbuhi alga, membantu mereka menyamar.",
-      "script": "Kukang bergerak sangat lambat di kanopi hutan Amerika tropis. Pada bulu beberapa spesies, alga bisa tumbuh dan memberi warna kehijauan yang membantu penyamaran. Ekosistem mini hidup di tubuh mereka. Kelambatan, yang sering dianggap kelemahan, justru menjadi cara bertahan yang efektif di antara daun."
+      "hook": "Kukang bergerak sangat lambat... dan bulunya bisa ditumbuhi alga hijau.",
+      "script": "Pernahkah kamu melihat kukang, dan merasa waktunya berjalan lain? Gerakannya pelan, untuk menghemat energi. Di bulunya, alga bisa tumbuh, memberi warna kehijauan. Ia jarang turun dari pohon. Dunia mereka bukan dunia buru-buru. Melainkan kesabaran... yang merayap di antara dahan."
     }
   ],
   "ocean": [
     {
       "id": "ocean-tujuh-puluh-persen",
-      "hook": "Lebih dari tujuh puluh persen permukaan Bumi ditutupi lautan.",
-      "script": "Jika dilihat dari angkasa, Bumi lebih menyerupai planet air daripada planet daratan. Lebih dari tujuh puluh persen permukaannya adalah laut. Sebagian besar kehidupan yang kita kenal di darat, pada akhirnya, juga bergantung pada sistem ini, dari iklim hingga hujan. Kita memberi nama planet ini Bumi, padahal wajahnya yang paling luas adalah biru."
+      "hook": "Lebih dari tujuh puluh persen permukaan Bumi... ditutupi lautan.",
+      "script": "Tahukah kamu... jika dilihat dari angkasa, Bumi lebih menyerupai planet air daripada planet daratan? Lebih dari tujuh puluh persen permukaannya adalah laut. Sebagian besar kehidupan di darat, pada akhirnya, juga bergantung pada sistem ini. Kita memberinya nama Bumi. Padahal... wajahnya yang paling luas adalah biru."
     },
     {
       "id": "ocean-palung-mariana",
-      "hook": "Palung Mariana lebih dalam daripada tinggi Gunung Everest.",
-      "script": "Bagian terdalam Samudra Pasifik, di Palung Mariana, mencapai kedalaman sekitar sebelas kilometer. Jika Everest diletakkan di sana, puncaknya masih di bawah permukaan. Tekanan di dasar itu lebih dari seribu kali tekanan udara di pantai. Di bawah gelombang yang kita kenal, ada jurang yang lebih dalam daripada gunung tertinggi di darat."
+      "hook": "Palung Mariana lebih dalam... daripada ketinggian Everest di atas permukaan laut.",
+      "script": "Pernahkah kamu membayangkan lembah di dasar laut, yang lebih dalam dari gunung tertinggi di darat? Palung Mariana mencapai kedalaman sekitar sebelas kilometer. Tekanan di sana sangat dahsyat... namun kehidupan tetap ditemukan. Ada dasar yang lebih jauh dari puncak... dan kita baru mulai mengenalinya."
     },
     {
       "id": "ocean-fitoplankton",
-      "hook": "Sekitar setengah oksigen yang kita hirup berasal dari laut, lewat mikroba dan fitoplankton.",
-      "script": "Bukan hanya hutan yang memasok oksigen. Fitoplankton dan mikroba laut melakukan fotosintesis dalam skala planet, dan menyumbang kira-kira separuh oksigen yang dihasilkan setiap tahun. Mereka juga menjadi dasar rantai makanan samudra. Makhluk yang sebagiannya tidak terlihat mata telanjang justru menopang napas kita. Rahasia udara yang kita hirup sebagian lahir di air."
+      "hook": "Makhluk amat kecil di laut... membantu menghasilkan sebagian besar oksigen yang kita hirup.",
+      "script": "Tahukah kamu... fitoplankton yang hampir tak terlihat itu, menghasilkan sebagian besar oksigen di atmosfer? Mereka berfotosintesis di permukaan laut, dalam jumlah yang sangat besar. Setiap napasmu... sebagian lahir dari air, bukan hanya dari hutan. Penopang napas planet... bisa lebih kecil daripada sebutir debu."
     },
     {
       "id": "ocean-paus-biru",
-      "hook": "Paus biru adalah hewan terbesar yang pernah hidup di Bumi yang kita ketahui.",
-      "script": "Paus biru bisa lebih panjang dari banyak pesawat penumpang, dan massanya melebihi hewan darat mana pun yang pernah tercatat. Ia makan krill kecil dalam jumlah sangat besar. Jantungnya saja seberat ratusan kilogram. Kehidupan terbesar di planet ini tidak berjalan di savana, melainkan berenang, dengan suara yang bisa merambat jauh di dalam laut."
+      "hook": "Paus biru adalah hewan terbesar... yang pernah hidup di Bumi, yang kita kenal.",
+      "script": "Bayangkan jantung sebesar mobil kecil... dan tubuh yang lebih panjang dari banyak pesawat. Itulah paus biru, hewan terbesar yang pernah kita kenal. Ia makan kril yang sangat kecil, dalam jumlah yang sangat besar. Di laut, raksasa tidak selalu memangsa raksasa. Kadang yang terbesar... hidup dari yang nyaris tak terlihat."
     },
     {
       "id": "ocean-dasar-belum-terpetakan",
-      "hook": "Sebagian besar dasar laut belum dipetakan secara rinci.",
-      "script": "Kita punya peta permukaan Mars yang sangat rinci di banyak wilayah, tetapi dasar laut Bumi sebagian besar belum dipetakan dengan resolusi tinggi. Upaya pemetaan global sedang berjalan, namun jurang, gunung bawah laut, dan dataran abisal masih banyak yang samar. Planet sendiri masih menyimpan wilayah yang kurang dikenal daripada beberapa dunia tetangga."
+      "hook": "Sebagian besar dasar laut... belum dipetakan secara rinci.",
+      "script": "Tahukah kamu... kita lebih mengenal peta sebagian permukaan Mars, daripada seluruh dasar laut Bumi? Sebagian besar dasar samudra belum dipetakan secara rinci. Gunung, palung, dan dataran di bawah sana masih banyak yang samar. Dunia kita sendiri... masih menyimpan peta yang belum selesai."
     },
     {
       "id": "ocean-ventilasi-hidrotermal",
-      "hook": "Di ventilasi hidrotermal, kehidupan berjalan tanpa sinar matahari.",
-      "script": "Di dasar laut yang gelap, air panas kaya mineral menyembur dari ventilasi hidrotermal. Mikroba di sana memanfaatkan kimia, bukan cahaya, sebagai sumber energi, dan menopang cacing tabung, kerang, dan hewan lain. Ekosistem itu membuktikan bahwa kehidupan tidak selalu bergantung pada matahari di langit. Ada dapur kehidupan di tempat yang dulu dianggap mustahil."
+      "hook": "Di dasar laut yang gelap... ada cerobong panas yang menopang kehidupan tanpa matahari.",
+      "script": "Pernahkah kamu mendengar kehidupan yang tidak bergantung pada cahaya matahari? Di ventilasi hidrotermal, air panas kaya mineral menyembur dari kerak bumi. Mikroba memanfaatkan zat kimia itu... lalu menopang cacing tabung, kerang, dan makhluk lain. Di kegelapan total... kehidupan tetap menemukan cara."
     },
     {
       "id": "ocean-pasang-surut",
-      "hook": "Pasang surut laut terutama disebabkan oleh gravitasi Bulan.",
-      "script": "Air laut naik dan turun setiap hari terutama karena tarikan gravitasi Bulan, dengan bantuan Matahari. Ketika keduanya sejajar, pasang menjadi lebih kuat. Pantai adalah garis yang bergerak, bukan garis tetap. Hubungan Bumi dan Bulan tidak hanya terlihat di langit malam, tetapi juga tertulis di lumut, batu, dan jangkauan air di tepi pantai."
+      "hook": "Pasang surut laut... ditarik oleh gravitasi Bulan dan Matahari.",
+      "script": "Tahukah kamu... air laut naik dan turun karena ditarik gravitasi Bulan, dan juga Matahari? Ketika sejajar, pasang menjadi lebih kuat. Pantai yang kamu lihat pagi ini... bisa berubah wajah di sore hari. Ada napas lautan yang pelan... diatur oleh benda-benda di langit."
     },
     {
       "id": "ocean-coelacanth",
-      "hook": "Ikan coelacanth dikira punah puluhan juta tahun, lalu ditemukan hidup pada 1938.",
-      "script": "Coelacanth hanya dikenal dari fosil dan dikira punah sejak zaman dinosaurus. Pada 1938, seekor ikan hidup ditemukan di pesisir Afrika Selatan, lalu populasi lain dikenal di perairan Indonesia. Ia bukan fosil berjalan yang membeku tanpa perubahan, tetapi temuan itu mengejutkan dunia ilmu. Ada yang lolos dari catatan kepunahan, diam-diam, di lereng laut yang dalam."
+      "hook": "Ikan coelacanth pernah dianggap punah... hingga ditemukan hidup di abad kedua puluh.",
+      "script": "Ada ikan yang dikenal dari fosil, lalu dianggap telah punah puluhan juta tahun. Kemudian, pada tahun 1938, coelacanth ditemukan hidup. Tubuhnya seolah datang dari masa yang sangat jauh. Kadang yang kita anggap sudah hilang... ternyata masih berenang, di luar jangkauan kita."
     },
     {
       "id": "ocean-paus-sperm",
-      "hook": "Paus sperma bisa menyelam lebih dari seribu meter untuk berburu.",
-      "script": "Paus sperma adalah penyelam mamalia yang luar biasa. Mereka bisa turun lebih dari seribu meter, menahan napas dalam waktu yang sangat lama, dan berburu cumi-cumi di kegelapan. Di kedalaman itu hampir tidak ada cahaya, sehingga mereka mengandalkan suara. Dunia buruan mereka ada di tempat yang tidak bisa kita masuki tanpa mesin."
+      "hook": "Paus sperma bisa menyelam sangat dalam... dan berburu di kegelapan dengan suara.",
+      "script": "Tahukah kamu... paus sperma adalah salah satu penyelam terdalam di antara mamalia? Mereka turun ke kegelapan, dan memakai bunyi untuk berburu cumi-cumi raksasa. Paru-paru, darah, dan tubuhnya disesuaikan untuk tekanan yang luar biasa. Di bawah sana... perburuan terjadi dalam sunyi yang tidak pernah kita dengar."
     },
     {
       "id": "ocean-terumbu-karang",
-      "hook": "Terumbu karang adalah kota kehidupan di laut dangkal yang hangat.",
-      "script": "Terumbu karang disusun oleh hewan kecil bernama polip, yang hidup bersama alga di dalam jaringannya. Meski hanya menutupi sebagian kecil dasar laut, terumbu menopang sangat banyak spesies. Ketika air terlalu hangat terlalu lama, karang bisa memutih dan melemah. Kota yang dibangun makhluk kecil itu termasuk ekosistem paling kaya, dan juga paling rentan, di Bumi."
+      "hook": "Terumbu karang tampak seperti batu... padahal ia dibangun oleh makhluk hidup.",
+      "script": "Pernahkah kamu mengira terumbu hanyalah bebatuan berwarna? Ia dibangun oleh hewan kecil, polip karang, bersama alga di dalam jaringannya. Mereka membentuk kota bawah laut bagi banyak ikan. Jika air terlalu panas terlalu lama... terumbu bisa memutih, dan melemah. Keindahan itu hidup... dan bisa rapuh."
     },
     {
       "id": "ocean-tsunami",
-      "hook": "Tsunami bukan ombak biasa yang sekadar tinggi di pantai sejak jauh dari laut.",
-      "script": "Tsunami biasanya lahir dari gempa, longsor, atau longsoran di dasar laut yang menggerakkan seluruh kolom air. Di laut lepas, gelombangnya bisa rendah tetapi sangat cepat dan panjang. Saat mendekati pantai, air surut atau naik dengan kekuatan merusak. Ia bukan ombak peselancar. Ia adalah laut yang sedang memindahkan tenaganya ke darat."
+      "hook": "Tsunami bukan ombak biasa... ia adalah seluruh kolom air yang tergeser.",
+      "script": "Tahukah kamu... tsunami bukan gelombang pantai yang sekadar lebih tinggi? Gempa atau longsor di laut bisa menggeser seluruh kolom air. Di laut dalam, ia hampir tak terasa. Dekat pantai, ia meninggi dan menerjang. Bahaya yang paling besar... sering datang tanpa tampak seperti ombak yang kita kenal."
     },
     {
       "id": "ocean-bioluminesensi",
-      "hook": "Banyak makhluk laut dalam bisa menghasilkan cahayanya sendiri.",
-      "script": "Di zona gelap samudra, banyak ikan, ubur-ubur, dan mikroba memakai bioluminesensi, cahaya dari reaksi kimia di tubuh mereka. Cahaya itu dipakai untuk berburu, berkomunikasi, atau mengelabui. Di dunia tanpa matahari, mereka menyalakan lampu sendiri. Langit malam punya bintang; laut dalam punya kilatan hidup."
+      "hook": "Banyak makhluk di laut dalam... membawa cahayanya sendiri.",
+      "script": "Bayangkan gelap yang total... lalu tiba-tiba ada kilatan biru hijau. Banyak hewan laut dalam membuat cahaya sendiri, lewat reaksi kimia. Untuk berburu, berkomunikasi, atau mengelabui. Di tempat yang tidak pernah dijamah matahari... kehidupan menulis cahayanya sendiri."
     },
     {
       "id": "ocean-sargasso",
-      "hook": "Laut Sargasso adalah laut tanpa pantai, dibatasi arus, bukan daratan.",
-      "script": "Di Samudra Atlantik utara ada Laut Sargasso, yang batasnya bukan pantai, melainkan arus yang mengelilinginya. Di permukaannya mengapung rumput laut sargassum yang menjadi habitat bagi banyak hewan. Ia merupakan sebongkah dunia biru yang dikelilingi gerak air, bukan oleh batu. Kadang sebuah laut dikenali dari pintunya yang tak terlihat."
+      "hook": "Laut Sargasso adalah laut tanpa pantai... dibatasi arus, bukan daratan.",
+      "script": "Tahukah kamu... di Atlantik utara ada laut yang batasnya bukan pantai? Laut Sargasso dikelilingi arus. Di permukaannya mengapung rumput laut sargassum, yang menjadi habitat banyak hewan. Ia adalah sebongkah dunia biru... yang dikenali dari pintunya yang tak terlihat."
     },
     {
       "id": "ocean-mediterania-kering",
-      "hook": "Laut Mediterania pernah hampir mengering pada masa geologis yang disebut krisis salinitas Messinian.",
-      "script": "Jutaan tahun lalu, hubungan Mediterania dengan Samudra Atlantik terputus, dan laut itu pernah hampir mengering, meninggalkan endapan garam yang sangat tebal. Kemudian air Atlantik kembali mengisi cekungan itu. Pantai yang kita kenal hari ini bukan wajah abadi. Cawan biru di antara Eropa, Afrika, dan Asia pernah menjadi dataran garam yang luas."
+      "hook": "Laut Mediterania pernah hampir mengering... dan meninggalkan dataran garam yang luas.",
+      "script": "Pernahkah kamu membayangkan Mediterania tanpa air? Jutaan tahun lalu, hubungannya dengan Atlantik terputus, dan laut itu hampir mengering. Tinggallah endapan garam yang sangat tebal. Kemudian air Atlantik kembali mengisi cekungan itu. Pantai yang kita kenal hari ini... bukan wajah yang abadi."
     },
     {
       "id": "ocean-gunung-es",
-      "hook": "Sebagian besar volume gunung es ada di bawah permukaan.",
-      "script": "Karena massa jenis es lebih rendah daripada air laut, gunung es mengapung dengan sebagian besar volumenya tersembunyi di bawah permukaan, kira-kira sembilan per sepuluh. Yang tampak di atas air hanyalah puncaknya. Ungkapan 'puncak gunung es' lahir dari fisika yang sangat harfiah. Bahaya dan keindahannya sama-sama tersembunyi di bawah garis yang kita lihat."
+      "hook": "Sebagian besar gunung es... tersembunyi di bawah permukaan laut.",
+      "script": "Tahukah kamu... yang kamu lihat dari gunung es biasanya hanya puncaknya? Sebagian besar massanya ada di bawah air, karena densitas es dan laut. Itulah sebabnya ia berbahaya bagi kapal. Yang tampak di permukaan... sering hanya sebagian kecil dari yang sebenarnya."
     },
     {
       "id": "ocean-el-nino",
-      "hook": "El Niño merubah cuaca di banyak benua, padahal bermula dari Samudra Pasifik.",
-      "script": "El Niño adalah pemanasan berkala di sebagian Samudra Pasifik tropis yang mengubah pola angin dan hujan jauh di luar samudra itu. Beberapa wilayah menjadi lebih kering, yang lain lebih basah, dan suhu global bisa terpengaruh. Laut dan atmosfer berbicara satu sama lain. Perubahan di permukaan air yang jauh bisa terasa di ladang dan kota yang tidak pernah melihat ombak itu."
+      "hook": "El Niño bisa mengubah cuaca di banyak benua... padahal ia lahir di Samudra Pasifik.",
+      "script": "Ada kehangatan di Samudra Pasifik tropis yang, ketika menguat, bisa mengubah hujan dan angin di banyak negeri. Itulah El Niño. Laut yang jauh... bisa mengguncang musim di daratan yang tidak pernah melihatnya. Iklim bukan hanya langit di atas rumahmu. Ia terhubung... lewat napas samudra."
     },
     {
       "id": "ocean-arus-konveyor",
-      "hook": "Arus laut global mengantar panas seperti sabuk pengangkut raksasa.",
-      "script": "Air laut bergerak dalam arus permukaan dan arus dalam yang didorong angin, suhu, dan salinitas. Sistem ini mengantar panas dari tropis ke lintang tinggi dan memengaruhi iklim di banyak pantai. Jika bagian dari sistem itu berubah, cuaca di darat ikut berubah. Laut bukan latar, melainkan mesin pengatur suhu planet."
+      "hook": "Arus laut global mengantar panas... seperti sabuk pengangkut raksasa.",
+      "script": "Tahukah kamu... di bawah permukaan laut ada sabuk pengangkut yang tidak pernah berhenti? Angin, suhu, dan salinitas mendorong arus... mengantar panas dari tropis ke lintang tinggi. Jika sistem ini berubah... cuaca di darat ikut berubah. Laut bukan sekadar latar. Ia adalah mesin... yang mengatur suhu planet kita."
     },
     {
       "id": "ocean-gurita",
-      "hook": "Gurita memiliki tiga jantung dan termasuk hewan invertebrata yang sangat cerdas.",
-      "script": "Gurita punya tiga jantung dan darah yang mengandung tembaga, sehingga tampak kebiruan. Mereka bisa memecahkan masalah sederhana, membuka wadah, dan menyamarkan diri dengan sangat cepat. Otaknya tersebar, termasuk di lengan-lengannya. Kecerdasan tidak selalu berbentuk tulang punggung. Di dasar laut, ada pikiran yang lentur dan penuh tipu muslihat yang menakjubkan."
+      "hook": "Gurita punya tiga jantung... dan darah yang berwarna biru.",
+      "script": "Pernahkah kamu mendengar hewan yang jantungnya tiga, dan darahnya biru? Itulah gurita. Ia juga punya banyak neuron di lengannya, sehingga tiap lengan terasa cerdik. Tubuhnya lunak, dan bisa menyelinap lewat celah yang nyaris mustahil. Di laut, kecerdasan... tidak selalu berbentuk seperti kita."
     },
     {
       "id": "ocean-hiu-paus",
-      "hook": "Hiu paus adalah ikan terbesar, tetapi ia pemakan plankton yang tenang.",
-      "script": "Hiu paus bisa mencapai panjang lebih dari sepuluh meter, menjadikannya ikan terbesar yang hidup hari ini. Meski begitu, ia menyaring plankton dan ikan kecil, bukan berburu manusia. Tubuh raksasa dengan cara makan yang lembut. Di laut, yang paling besar tidak selalu yang paling ganas."
+      "hook": "Hiu paus adalah ikan terbesar di laut... tetapi ia makan plankton yang sangat kecil.",
+      "script": "Tahukah kamu... ikan terbesar di dunia bukan pemburu yang menakutkan? Hiu paus membuka mulutnya yang raksasa... untuk menyaring plankton. Tubuhnya bisa sepanjang bus, tetapi makanannya hampir tak terlihat. Di samudra, yang terbesar... tidak selalu yang paling ganas."
     },
     {
       "id": "ocean-tekanan-dalam",
-      "hook": "Setiap sepuluh meter ke bawah, tekanan air bertambah kira-kira satu atmosfer.",
-      "script": "Di kedalaman, tekanan naik sekitar satu atmosfer setiap sepuluh meter. Pada ratusan meter, tubuh tanpa perlindungan khusus tidak akan tahan. Ikan laut dalam memiliki adaptasi pada enzim, sel, dan rongga tubuh mereka. Kita hidup di dasar samudra udara; mereka hidup di samudra air yang menekan dari segala arah. Dua dunia, dua aturan."
+      "hook": "Di palung laut, tekanan bisa ratusan kali lipat... dibanding di permukaan.",
+      "script": "Bayangkan tubuhmu ditindih oleh kolom air setinggi gunung. Di palung laut, tekanan bisa ratusan kali lipat dari permukaan. Meski begitu, ada ikan dan makhluk lain yang hidup di sana, dengan tubuh yang disesuaikan. Tempat yang mematikan bagi kita... adalah rumah biasa bagi mereka."
     },
     {
       "id": "ocean-kuda-laut-ayah",
-      "hook": "Pada kuda laut, yang mengandung anak adalah pejantannya.",
-      "script": "Kuda laut jantan memiliki kantung pengeraman. Betina meletakkan telur ke sana, lalu pejantan yang merawatnya hingga menetas. Pola ini jarang di dunia hewan. Laut tidak hanya penuh bentuk yang aneh, tetapi juga cara merawat anak yang membalik anggapan kita tentang peran."
+      "hook": "Pada kuda laut... justru pejantan yang mengandung dan merawat telur.",
+      "script": "Tahukah kamu... kuda laut jantan memiliki kantung pengeraman? Betina meletakkan telur ke sana... lalu pejantan yang merawatnya hingga menetas. Pola ini jarang di dunia hewan. Laut tidak hanya penuh bentuk yang aneh. Tetapi juga cara merawat anak... yang membalik anggapan kita."
     },
     {
       "id": "ocean-karang-waktu",
-      "hook": "Lapisan terumbu dan endapan laut menyimpan catatan iklim masa lalu.",
-      "script": "Seperti cincin pohon, beberapa karang dan sedimen laut menyimpan jejak suhu, kimia air, dan perubahan lingkungan dari tahun ke tahun. Ilmuwan membaca lapisan itu untuk memahami iklim sebelum ada termometer modern. Laut tidak hanya menutupi masa lalu; ia juga mencatatnya, pelan-pelan, dalam batu dan kapur."
+      "hook": "Lapisan terumbu dan endapan laut... menyimpan catatan iklim masa lalu.",
+      "script": "Pernahkah kamu mendengar bahwa laut juga menulis sejarah? Seperti cincin pohon, beberapa karang dan sedimen menyimpan jejak suhu dan kimia air, dari tahun ke tahun. Ilmuwan membacanya untuk memahami iklim, sebelum ada termometer. Laut tidak hanya menutupi masa lalu. Ia juga mencatatnya... pelan-pelan, dalam batu dan kapur."
     }
   ]
 }
