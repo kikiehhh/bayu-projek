@@ -1,16 +1,16 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~30–60 detik)** lalu mengunggahnya ke Facebook Reels dan Story halaman **Rahasia dunia**.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke Facebook Reels dan Story halaman **Rahasia dunia**.
 
 Isi setiap episode:
 
-- **2–4 klip Pixabay** bertema sama, digabung jadi satu video vertikal
+- **4–8 klip Pixabay** yang cocok dengan narasi, digabung jadi satu video vertikal
 - **Narasi bahasa Indonesia** yang dalam, pelan, dan dramatis, dengan suara pria (Microsoft Edge TTS `id-ID-ArdiNeural`, rate `-13%`, pitch `-10Hz`, plus pemrosesan audio ringan). Ini gaya misteri, bukan kloning suara orang sungguhan. Naskah dibuka dengan hook seperti *Tahukah kamu...*
-- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **outro** di akhir setiap video: *Jika kamu tidak mengikuti Rahasia Dunia, mungkin kamu tidak akan menemui konten seperti ini lagi.*
+- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **dua outro** di akhir setiap video, diucapkan dengan suara yang sama: *Jika kamu tidak mengikuti Rahasia Dunia, mungkin kamu tidak akan menemui konten seperti ini lagi.* Lalu: *Jika kamu sudah mengikuti Rahasia Dunia, selamat, kamu akan berkembang setiap hari.*
 - **Musik latar** yang dilemahkan saat suara narasi berbicara
 - **Keterangan Facebook** memakai hook fakta tersebut
 
-Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa footage yang cocok dilewati. Bank fakta ada di `facts.json` Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan ke Facebook. (puluhan fakta akurat per tema). Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
+Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json` (puluhan fakta akurat per tema, naskah sekitar 45–50 detik). Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan ke Facebook. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
 
 Jadwal di GitHub Actions (gratis, tanpa Grok):
 

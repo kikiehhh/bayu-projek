@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download one Pixabay clip and publish it to the Rahasia dunia Page as a Reel and a Story."""
+"""Build one themed episode (4-8 matched Pixabay clips, Indonesian VO) and publish it as a Reel and a Story."""
 
 from __future__ import annotations
 
@@ -358,6 +358,8 @@ _TAG_DENY = {
     "carnival", "carousel", "amusement", "funfair", "theme park", "roller coaster",
     "playground", "daffodil", "daffodils", "easter bunny", "easter bell", "easter bells",
     "keyboard", "typing", "subway", "metro",
+    "skyscraper", "skyline", "cityscape", "cyberpunk", "metropolis", "downtown",
+    "fantasy", "monster", "alien",
 }
 
 # Alone these are too common (e.g. "easter" flowers, generic "island").
@@ -365,6 +367,7 @@ _TAG_WEAK = {
     "island", "easter", "stone", "ancient", "statue", "sea", "ocean", "sky",
     "nature", "travel", "old", "mystery", "landscape", "aerial", "beach",
     "holiday", "water", "blue", "close", "up",
+    "underwater", "marine", "aquatic", "animal", "creature", "wildlife",
 }
 
 
@@ -532,10 +535,10 @@ def collect_clips_for_fact(
     fact: dict,
     theme: str,
     used: set[int],
-    want: int = 4,
+    want: int = 8,
     allow_generic: bool = False,
 ) -> tuple[list[dict], str, bool]:
-    """2-4 clips matching this fact. Specific keywords first; theme-generic only if allowed."""
+    """4-8 clips matching this fact. Specific keywords first; theme-generic only if allowed."""
     queries, segments = _fact_query_lists(fact)
     seen: set[int] = set()
     found: list[dict] = []
@@ -572,24 +575,25 @@ def collect_clips_for_fact(
                     break
 
     # 3) Loosen duration on the same specific keywords before giving up.
-    if len(found) < 2:
+    min_needed = episode.MIN_CLIPS
+    if len(found) < min_needed:
         for query in queries:
             hit, q = _first_unused_clip(api_key, [query], used | seen, loose=True)
             if hit:
                 add_clip(hit, q or query)
-            if len(found) >= 2:
+            if len(found) >= min_needed:
                 break
 
     core = queries[:2] if len(queries) >= 2 else list(queries)
     if core and found and not allow_generic:
         specific = [h for h in found if clip_relevance(h, core) >= 2.0]
-        if len(specific) < 2:
+        if len(specific) < min_needed:
             log("INFO", f"Fact {fact.get('id')} has only {len(specific)} core-matching clip(s); skipping")
             return specific, ",".join(used_queries), False
         found = specific
 
     generic = False
-    if len(found) < 2 and allow_generic:
+    if len(found) < min_needed and allow_generic:
         generic = True
         log("WARN", f"Fact {fact.get('id')} has no matching clips; falling back to theme={theme} keywords")
         for query in THEMES.get(theme) or []:
@@ -656,8 +660,8 @@ def iter_fact_candidates(
         yield theme, fact
 
 
-def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int = 4) -> tuple[list[dict], str]:
-    """Gather 2-4 unused same-theme clips, preferring 8-60s."""
+def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int = 8) -> tuple[list[dict], str]:
+    """Gather 4-8 unused same-theme clips, preferring 8-60s."""
     seen: set[int] = set()
     found: list[dict] = []
     last_query = THEMES[theme][0]
@@ -695,11 +699,11 @@ def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int 
                     continue
                 seen.add(hid)
                 found.append(hit)
-                if len(found) >= 2:
+                if len(found) >= episode.MIN_CLIPS:
                     log("WARN", f"Loosened duration to fill clips theme={theme}")
                     return found[:want], query
-    if len(found) < 2:
-        raise PostError(f"Need at least 2 unused clips for theme={theme}, found {len(found)}")
+    if len(found) < episode.MIN_CLIPS:
+        raise PostError(f"Need at least {episode.MIN_CLIPS} unused clips for theme={theme}, found {len(found)}")
     return found[:want], last_query
 
 
@@ -710,7 +714,7 @@ def assemble_episode(
     workdir: Path,
     dest: Path,
 ) -> dict:
-    """Download 2-4 clips, narrate, caption, mix music; write dest. Does not post."""
+    """Download 4-8 clips, narrate, caption, mix music; write dest. Does not post."""
     script = str(fact.get("script") or "").strip()
     hook = str(fact.get("hook") or "").strip()
     if not script:
@@ -725,14 +729,11 @@ def assemble_episode(
     log("INFO", f"TTS voice={voice} rate={episode.TTS_RATE} pitch={episode.TTS_PITCH} duration={vo_dur:.1f}s fact={fact.get('id')}")
     if vo_dur < 8:
         raise PostError(f"Voice-over too short ({vo_dur:.1f}s)")
-    # pick 2-4 clips
+    # pick 4-8 matching clips
     n = len(hits)
-    if n >= 4:
-        picks = hits[:4]
-    elif n >= 3:
-        picks = hits[:3]
-    else:
-        picks = hits[:2]
+    if n < episode.MIN_CLIPS:
+        raise PostError(f"Need at least {episode.MIN_CLIPS} matching clips, got {n}")
+    picks = hits[:episode.MAX_CLIPS]
     paths: list[Path] = []
     durs: list[float] = []
     for hit in picks:
@@ -744,8 +745,8 @@ def assemble_episode(
         paths.append(raw)
         durs.append(float(d))
     pieces = episode.allocate_pieces(vo_dur, durs)
-    kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= 5]
-    if len(kept) < 2:
+    kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= (episode.MIN_PIECE - 0.2)]
+    if len(kept) < episode.MIN_CLIPS:
         raise PostError("Not enough usable clip duration to stitch")
     segs: list[Path] = []
     used_hits = []
@@ -1094,21 +1095,21 @@ def make_episode(
         facts, theme, used_facts, forced_fact=forced_fact, theme_locked=theme_locked,
     ):
         hits, query, generic = collect_clips_for_fact(
-            api_key, fact, cand_theme, used_clips, want=4, allow_generic=False,
+            api_key, fact, cand_theme, used_clips, want=episode.MAX_CLIPS, allow_generic=False,
         )
-        if len(hits) >= 2 and not generic:
+        if len(hits) >= episode.MIN_CLIPS and not generic:
             chosen = (cand_theme, fact, hits, query)
             log("INFO", f"Matched footage fact={fact.get('id')} theme={cand_theme} queries={query} clips={len(hits)}")
             break
-        log("INFO", f"Skip fact={fact.get('id')}: only {len(hits)} relevant clip(s)")
+        log("INFO", f"Skip fact={fact.get('id')}: only {len(hits)} relevant clip(s), need {episode.MIN_CLIPS}")
     if chosen is None:
         # Last resort: original fact pick + theme-generic clips.
         fact = episode.pick_fact(facts, theme, used_facts)
         hits, query, _ = collect_clips_for_fact(
-            api_key, fact, theme, used_clips, want=4, allow_generic=True,
+            api_key, fact, theme, used_clips, want=episode.MAX_CLIPS, allow_generic=True,
         )
-        if len(hits) < 2:
-            hits, query = collect_clips_for_theme(api_key, theme, used_clips, want=4)
+        if len(hits) < episode.MIN_CLIPS:
+            hits, query = collect_clips_for_theme(api_key, theme, used_clips, want=episode.MAX_CLIPS)
         chosen = (theme, fact, hits, query)
         log("WARN", f"No fact-specific footage; using fallback fact={fact.get('id')} query={query}")
     theme, fact, hits, query = chosen
@@ -1234,7 +1235,7 @@ def run_local_audio_test(theme: str | None = None) -> int:
 
 
 def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: str | None = None) -> int:
-    """Download 2-4 clips, narrate, caption, mix music; do not upload or write posted.json."""
+    """Download 4-8 clips, narrate, caption, mix music; do not upload or write posted.json."""
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-dry-"))
     keep_output = output is not None
     dest = Path(output) if output else workdir / "episode.mp4"
@@ -1296,7 +1297,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument(
         "--dry-run",
         action="store_true",
-        help="Download 2-4 clips, add narasi and captions; do not upload to Facebook",
+        help="Download 4-8 clips, add narasi and captions; do not upload to Facebook",
     )
     p.add_argument("--theme", choices=sorted(THEMES), help="Force a theme (optional)")
     p.add_argument("--fact", help="Force a fact id from facts.json (optional, dry-run/testing)")

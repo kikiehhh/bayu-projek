@@ -1,4 +1,4 @@
-"""Build one original 9:16 episode: 2-4 themed clips, Indonesian VO, captions, ducked music."""
+"""Build one original 9:16 episode: 4-8 themed clips, Indonesian VO, captions, ducked music."""
 
 from __future__ import annotations
 
@@ -17,18 +17,37 @@ FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 TTS_RATE = "-13%"
 TTS_PITCH = "-10Hz"
-OUTRO_TEXT = (
-    "Jika kamu tidak mengikuti Rahasia Dunia, "
-    "mungkin kamu tidak akan menemui konten seperti ini lagi."
+OUTRO_LINES = (
+    (
+        "Jika kamu tidak mengikuti Rahasia Dunia, "
+        "mungkin kamu tidak akan menemui konten seperti ini lagi."
+    ),
+    (
+        "Jika kamu sudah mengikuti Rahasia Dunia, "
+        "selamat, kamu akan berkembang setiap hari."
+    ),
 )
-OUTRO_CAPTION = (
-    "Jika kamu tidak mengikuti\n"
-    "Rahasia Dunia,\n"
-    "mungkin kamu tidak akan menemui\n"
-    "konten seperti ini lagi."
+OUTRO_TEXT = " ".join(OUTRO_LINES)  # both lines, spoken after the fact
+OUTRO_CAPTIONS = (
+    (
+        "Jika kamu tidak mengikuti\n"
+        "Rahasia Dunia,\n"
+        "mungkin kamu tidak akan menemui\n"
+        "konten seperti ini lagi."
+    ),
+    (
+        "Jika kamu sudah mengikuti\n"
+        "Rahasia Dunia,\n"
+        "selamat, kamu akan berkembang\n"
+        "setiap hari."
+    ),
 )
-OUTRO_GAP = 1.2
-VOICE_BUDGET = 58.5  # fact + gap + outro must stay ≤60s
+# Backward-compatible aliases (first line / first caption).
+OUTRO_LINE_1 = OUTRO_LINES[0]
+OUTRO_CAPTION = OUTRO_CAPTIONS[0]
+OUTRO_GAP = 1.0  # pause after the fact, before the first outro
+OUTRO_LINE_GAP = 0.45  # pause between the two outro lines
+VOICE_BUDGET = 59.5  # fact + gaps + both outros must stay ≤60s
 # Subtle cinematic chain: low-shelf, compression, light echo, limiter.
 VOICE_FX = (
     "highpass=f=80,"
@@ -40,11 +59,13 @@ VOICE_FX = (
     "alimiter=limit=0.95,"
     "loudnorm=I=-14:TP=-1.5:LRA=11"
 )
-MIN_TOTAL = 30.0
+MIN_TOTAL = 50.0
 MAX_TOTAL = 60.0
-MIN_PIECE = 6.0
-MAX_PIECE = 22.0
-TARGET_CLIPS = (2, 4)
+MIN_PIECE = 5.0
+MAX_PIECE = 18.0
+TARGET_CLIPS = (4, 8)
+MIN_CLIPS = 4
+MAX_CLIPS = 8
 FADE_SEC = 1.5
 MUSIC_DUCK_DB = -20.0  # music bed ~20 dB under a -14 LUFS voice
 VOICE_VOL = 1.0
@@ -301,12 +322,7 @@ def synthesize_voice(
     include_outro: bool = True,
 ) -> str:
     """Generate slow dramatic male VO, optional channel outro, then cinematic processing."""
-    fact = (text or "").strip()
-    if include_outro:
-        # Keep a single outro even if the fact bank already ended with it.
-        if OUTRO_TEXT.lower() in fact.lower():
-            body, _, _tail = fact.rpartition(OUTRO_TEXT)
-            fact = body.strip()
+    fact = _strip_known_outros(text or "")
     if not fact:
         raise RuntimeError("Narration text is empty")
 
@@ -329,6 +345,8 @@ def synthesize_voice(
                 fact_dur = ffprobe_duration(fact_mp3)
                 if fact_dur < 8 and len(fact) >= 180:
                     continue
+                if fact_dur < 30 and len(fact) >= 450:
+                    continue
 
                 parts_wav: list[Path] = []
                 fact_wav = work / "fact.wav"
@@ -340,15 +358,29 @@ def synthesize_voice(
                 gap = 0.0
 
                 if include_outro:
-                    outro_mp3 = work / "outro.mp3"
-                    outro_srt = work / "outro.srt"
-                    _tts_to(OUTRO_TEXT, candidate, outro_mp3, outro_srt)
-                    outro_dur = ffprobe_duration(outro_mp3)
+                    outro_wavs: list[Path] = []
+                    outro_durs: list[float] = []
+                    for i, line in enumerate(OUTRO_LINES):
+                        omp3 = work / f"outro{i}.mp3"
+                        osrt = work / f"outro{i}.srt"
+                        _tts_to(line, candidate, omp3, osrt)
+                        odur = ffprobe_duration(omp3)
+                        if odur < 2 or omp3.stat().st_size < 1000:
+                            raise RuntimeError(f"outro line {i+1} TTS too short")
+                        owav = work / f"outro{i}.wav"
+                        _pcm(omp3, owav)
+                        outro_wavs.append(owav)
+                        outro_durs.append(odur)
                     gap = OUTRO_GAP
-                    total = fact_dur + gap + outro_dur
+                    line_gap = OUTRO_LINE_GAP if len(OUTRO_LINES) > 1 else 0.0
+                    outro_span = (
+                        sum(outro_durs)
+                        + line_gap * max(0, len(OUTRO_LINES) - 1)
+                    )
+                    total = fact_dur + gap + outro_span
                     if total > VOICE_BUDGET and fact_dur > 8:
                         # Speed only the fact so the full episode stays ≤60s.
-                        target = max(8.0, VOICE_BUDGET - gap - outro_dur)
+                        target = max(8.0, VOICE_BUDGET - gap - outro_span)
                         tempo = fact_dur / target
                         tempo = min(1.25, max(1.01, tempo))
                         sped = work / "fact_sped.wav"
@@ -356,13 +388,27 @@ def synthesize_voice(
                         used_fact = sped
                         fact_dur = ffprobe_duration(sped)
                         srt_fact = _scale_srt(srt_fact, 1.0 / tempo)
+                    parts_wav = [used_fact]
                     silence = work / "gap.wav"
                     _make_silence(silence, gap)
-                    outro_wav = work / "outro.wav"
-                    _pcm(outro_mp3, outro_wav)
-                    parts_wav = [used_fact, silence, outro_wav]
-                    # Force a readable 3-line outro caption, timed to the spoken outro.
-                    srt_outro = _format_srt([(0.0, max(outro_dur, 1.0), OUTRO_CAPTION)])
+                    parts_wav.append(silence)
+                    for i, owav in enumerate(outro_wavs):
+                        parts_wav.append(owav)
+                        if i < len(outro_wavs) - 1 and line_gap > 0:
+                            mid = work / f"ogap{i}.wav"
+                            _make_silence(mid, line_gap)
+                            parts_wav.append(mid)
+                    # Readable wrapped captions, timed to each spoken outro line.
+                    offset = 0.0
+                    outro_cues: list[tuple[float, float, str]] = []
+                    for i, odur in enumerate(outro_durs):
+                        cap = OUTRO_CAPTIONS[i] if i < len(OUTRO_CAPTIONS) else OUTRO_LINES[i]
+                        outro_cues.append((offset, offset + max(odur, 1.0), cap))
+                        offset += odur
+                        if i < len(outro_durs) - 1:
+                            offset += line_gap
+                    srt_outro = _format_srt(outro_cues)
+                    outro_dur = outro_span
                 else:
                     parts_wav = [used_fact]
 
@@ -399,7 +445,8 @@ def synthesize_voice(
                         for s, e, t in _parse_srt_cues(srt_outro)
                     )
                 dest_srt.write_text(_format_srt(cues), encoding="utf-8")
-                assert_narration_audible(dest_mp3, label="TTS voice", min_dur=12.0)
+                min_vo = 40.0 if include_outro else 12.0
+                assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
                 return candidate
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_CANDIDATE_FAIL voice={candidate}: {exc}", flush=True)
@@ -468,17 +515,30 @@ def merge_srt(srt: str, max_chars: int = 42, max_dur: float = 2.6) -> str:
 
 
 def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
-    """How many seconds to take from each clip so the film is 30-60s and close to the VO."""
+    """How many seconds to take from each clip so the film is ~55-60s and close to the VO."""
     target = min(MAX_TOTAL, max(MIN_TOTAL, vo_dur + 0.5))
     usable = [min(MAX_PIECE, max(0.0, d)) for d in clip_durs]
-    # drop clips that are too short if we still have at least 2
+    # drop clips that are too short if we still have at least MIN_CLIPS
     kept = [(i, u) for i, u in enumerate(usable) if u >= MIN_PIECE]
-    if len(kept) < 2:
+    min_keep = min(MIN_CLIPS, len(usable))
+    if len(kept) < min_keep:
+        # Re-add the longest remaining clips so we can still fill ~1 minute.
+        extra = sorted(
+            ((i, max(u, 1.0)) for i, u in enumerate(usable) if i not in {k[0] for k in kept}),
+            key=lambda x: x[1],
+            reverse=True,
+        )
+        for item in extra:
+            kept.append(item)
+            if len(kept) >= min_keep:
+                break
+        kept.sort(key=lambda x: x[0])
+    if not kept:
         kept = [(i, max(u, 1.0)) for i, u in enumerate(usable)]
     total_avail = sum(u for _, u in kept)
     if total_avail <= 0:
         return [MIN_PIECE] * len(clip_durs)
-    # Prefer 2-4 clips; if too much available, use equal slices toward target
+    # Use all kept clips (4-8); equal slices toward the VO length
     pieces = [0.0] * len(clip_durs)
     # first pass equal share, capped by availability
     share = target / len(kept)
@@ -570,9 +630,27 @@ def _ass_escape(text: str) -> str:
     return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
 
 
+def _normalize_cue_text(text: str) -> str:
+    return re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).lower()
+
+
 def _is_outro_cue(text: str) -> bool:
-    n = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).lower()
-    return "tidak mengikuti rahasia dunia" in n
+    n = _normalize_cue_text(text)
+    return (
+        "tidak mengikuti rahasia dunia" in n
+        or "sudah mengikuti rahasia dunia" in n
+    )
+
+
+def _strip_known_outros(text: str) -> str:
+    """Remove outro lines if a fact script already included them."""
+    t = (text or "").strip()
+    if not t:
+        return ""
+    for line in (*OUTRO_LINES, OUTRO_TEXT):
+        t = re.sub(re.escape(line), " ", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip(" .")
+    return t
 
 
 def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu Sans") -> None:
@@ -582,15 +660,30 @@ def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu S
         f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
         f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
     ]
+    captions: list[tuple[float, float, str]] = []
+    outros: list[tuple[float, float, str]] = []
     for m in _SRT_BLOCK.finditer(raw):
         text = m.group(4).strip()
         if not text:
             continue
         start = _ts_to_sec(m.group(2))
         end = max(_ts_to_sec(m.group(3)), start + 0.2)
-        style = "Outro" if _is_outro_cue(text) else "Caption"
-        if style == "Outro":
+        if _is_outro_cue(text):
+            outros.append((start, end, text))
+        else:
+            captions.append((start, end, text))
+    outros.sort(key=lambda c: c[0])
+    held: list[tuple[float, float, str]] = []
+    for i, (start, end, text) in enumerate(outros):
+        if i + 1 < len(outros):
+            # Do not let an earlier outro overlap the next line on screen.
+            end = min(end, max(start + 0.2, outros[i + 1][0] - 0.05))
+        else:
+            # Hold only the last outro line until the video ends.
             end = max(end, duration)
+        held.append((start, end, text))
+    for start, end, text in captions + held:
+        style = "Outro" if _is_outro_cue(text) else "Caption"
         events.append(
             f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
             f"{style},,0,0,0,,{_ass_escape(text)}"
