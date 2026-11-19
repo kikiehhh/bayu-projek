@@ -10,7 +10,7 @@ Isi setiap episode:
 - **Musik latar** yang dilemahkan saat suara narasi berbicara
 - **Keterangan Facebook** memakai hook fakta tersebut
 
-Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Bank fakta ada di `facts.json` (puluhan fakta akurat per tema). Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
+Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Bank fakta ada di `facts.json` Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan ke Facebook. (puluhan fakta akurat per tema). Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
 
 Jadwal di GitHub Actions (gratis, tanpa Grok):
 

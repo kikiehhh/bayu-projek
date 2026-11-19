@@ -33,11 +33,12 @@ VOICE_BUDGET = 58.5  # fact + gap + outro must stay ≤60s
 VOICE_FX = (
     "highpass=f=80,"
     "lowpass=f=10000,"
-    "bass=g=3.5:f=130:width_type=h:width=180,"
-    "treble=g=-1.5:f=6500,"
-    "acompressor=threshold=-18dB:ratio=3:attack=25:release=200:makeup=2,"
-    "aecho=0.85:0.75:65:0.12,"
-    "alimiter=limit=0.95"
+    "bass=g=2.5:f=130:width_type=h:width=180,"
+    "treble=g=-1:f=6500,"
+    "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=180:makeup=1.5,"
+    "aecho=0.9:0.85:40:0.08,"
+    "alimiter=limit=0.95,"
+    "loudnorm=I=-14:TP=-1.5:LRA=11"
 )
 MIN_TOTAL = 30.0
 MAX_TOTAL = 60.0
@@ -45,8 +46,8 @@ MIN_PIECE = 6.0
 MAX_PIECE = 22.0
 TARGET_CLIPS = (2, 4)
 FADE_SEC = 1.5
-MUSIC_DUCK = 0.24
-VOICE_VOL = 1.05
+MUSIC_DUCK_DB = -20.0  # music bed ~20 dB under a -14 LUFS voice
+VOICE_VOL = 1.0
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -115,6 +116,101 @@ def ffprobe_duration(path: Path) -> float:
         return float((r.stdout or "").strip())
     except ValueError:
         return 0.0
+
+
+def _ffmpeg_volume(path: Path, extra_af: str | None = None) -> tuple[float | None, float | None]:
+    af = "volumedetect" if not extra_af else f"{extra_af},volumedetect"
+    r = subprocess.run(
+        ["ffmpeg", "-i", str(path), "-af", af, "-f", "null", "-"],
+        capture_output=True, text=True, timeout=60,
+    )
+    text = (r.stderr or "") + (r.stdout or "")
+    def grab(name: str) -> float | None:
+        m = re.search(rf"{name}:\s*([-\d.]+)", text)
+        return float(m.group(1)) if m else None
+    return grab("mean_volume"), grab("max_volume")
+
+
+def _mono_pcm16(path: Path, sr: int = 8000) -> list[int]:
+    tmp = Path(tempfile.mkdtemp(prefix="wav_")) / "m.wav"
+    try:
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(path),
+            "-ac", "1", "-ar", str(sr), "-c:a", "pcm_s16le", str(tmp),
+        ])
+        import wave, array
+        with wave.open(str(tmp), "rb") as w:
+            data = array.array("h")
+            data.frombytes(w.readframes(w.getnframes()))
+            return list(data)
+    finally:
+        shutil.rmtree(tmp.parent, ignore_errors=True)
+
+
+def _corr(a: list[int], b: list[int]) -> float:
+    """Max absolute Pearson correlation, allowing a short codec delay (~100ms)."""
+    n = min(len(a), len(b))
+    if n < 8000:
+        return 0.0
+    lo = int(0.3 * 8000)
+    hi = n - lo
+    if hi - lo < 8000:
+        lo, hi = 0, n
+    a = a[lo:hi]
+    b = b[lo:hi]
+    n = min(len(a), len(b))
+    a = a[:n]
+    b = b[:n]
+    ma = sum(a) / n
+    mb = sum(b) / n
+    a0 = [x - ma for x in a]
+    b0 = [x - mb for x in b]
+    na = sum(x * x for x in a0) ** 0.5
+    nb = sum(x * x for x in b0) ** 0.5
+    if na <= 1 or nb <= 1:
+        return 0.0
+    # 8 kHz * 100 ms = 800 samples; step 2 for speed
+    best = 0.0
+    max_lag = min(800, n // 8)
+    for lag in range(-max_lag, max_lag + 1, 2):
+        if lag >= 0:
+            s = sum(a0[i] * b0[i + lag] for i in range(n - lag))
+        else:
+            s = sum(a0[i - lag] * b0[i] for i in range(n + lag))
+        c = s / (na * nb)
+        if abs(c) > abs(best):
+            best = c
+    return abs(best)
+
+
+def assert_narration_audible(path: Path, *, label: str, min_dur: float = 12.0) -> dict:
+    """Fail loudly if a voice file is missing, too short, or effectively silent."""
+    if not path.is_file() or path.stat().st_size < 2000:
+        raise RuntimeError(f"{label}: narration file missing or empty ({path})")
+    dur = ffprobe_duration(path)
+    mean, peak = _ffmpeg_volume(path)
+    band, _ = _ffmpeg_volume(path, extra_af="highpass=f=300,lowpass=f=3500")
+    if dur < min_dur:
+        raise RuntimeError(f"{label}: narration too short ({dur:.1f}s < {min_dur:.1f}s)")
+    if mean is None or mean < -32:
+        raise RuntimeError(f"{label}: narration too quiet or silent (mean={mean} dB)")
+    if peak is None or peak < -12:
+        raise RuntimeError(f"{label}: no speech peaks (max={peak} dB)")
+    if band is not None and band < -36:
+        raise RuntimeError(f"{label}: little speech-band energy ({band} dB)")
+    return {"duration": dur, "mean": mean, "max": peak, "speech_band": band}
+
+
+def assert_mix_contains_voice(mixed: Path, voice: Path) -> float:
+    """The final mix must actually contain the voice track, not just ducked music."""
+    corr = _corr(_mono_pcm16(voice), _mono_pcm16(mixed))
+    if corr < 0.25:
+        raise RuntimeError(
+            f"Voice was not mixed into the final audio (correlation={corr:.3f}). "
+            "Aborting so a music-only video is never posted."
+        )
+    return corr
+
 
 
 def _parse_srt_cues(srt: str) -> list[tuple[float, float, str]]:
@@ -216,9 +312,9 @@ def synthesize_voice(
 
     candidates = []
     preferred = voice or NARRATOR_VOICE
-    for v in (preferred, NARRATOR_VOICE, FALLBACK_VOICE):
-        if v not in candidates:
-            candidates.append(v)
+    # Prefer the male narrator; retry it once before the female fallback.
+    for v in (preferred, NARRATOR_VOICE, NARRATOR_VOICE, FALLBACK_VOICE):
+        candidates.append(v)
 
     last_exc: Exception | None = None
     work = Path(tempfile.mkdtemp(prefix="tts_"))
@@ -303,9 +399,10 @@ def synthesize_voice(
                         for s, e, t in _parse_srt_cues(srt_outro)
                     )
                 dest_srt.write_text(_format_srt(cues), encoding="utf-8")
-                if dest_mp3.is_file() and dest_mp3.stat().st_size > 1000:
-                    return candidate
+                assert_narration_audible(dest_mp3, label="TTS voice", min_dur=12.0)
+                return candidate
             except Exception as exc:  # noqa: BLE001
+                print(f"TTS_CANDIDATE_FAIL voice={candidate}: {exc}", flush=True)
                 last_exc = exc
                 continue
         raise RuntimeError(f"edge-tts failed: {last_exc}")
@@ -548,12 +645,15 @@ def mux_voice_music_captions(
     acmd = ["ffmpeg", "-y", "-i", str(voice)]
     if music:
         acmd += ["-stream_loop", "-1", "-i", str(music)]
+        # IMPORTANT: sidechaincompress outputs ducked *music only*.
+        # The voice must be amixed back in, or the final file is music-only.
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
-            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK},"
+            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
             f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
             f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
-            f"[mus][vo]sidechaincompress=threshold=0.06:ratio=7:attack=40:release=280:level_sc=1,alimiter=limit=0.95[a]"
+            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=220:level_sc=1[ducked];"
+            f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
         )
         acmd += ["-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
                  "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
@@ -562,9 +662,9 @@ def mux_voice_music_captions(
         except RuntimeError:
             afilt = (
                 f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f}[vo];"
-                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK},"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
                 f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},atrim=0:{out_dur:.3f}[mus];"
-                f"[mus][vo]amix=inputs=2:duration=first:dropout_transition=0[a]"
+                f"[vo][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
             )
             acmd[acmd.index("-filter_complex") + 1] = afilt
             _run_ffmpeg(acmd)
@@ -572,12 +672,12 @@ def mux_voice_music_captions(
         acmd += ["-t", f"{out_dur:.3f}", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
         _run_ffmpeg(acmd)
 
-    # 1b) Normalize loudness (~-16 LUFS)
+    # 1b) Normalize loudness (~-14 LUFS, voice-dominant)
     normed = work / "mixed_norm.m4a"
     try:
         _run_ffmpeg([
             "ffmpeg", "-y", "-i", str(mixed),
-            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
             str(normed),
         ])
@@ -585,6 +685,12 @@ def mux_voice_music_captions(
             mixed = normed
     except RuntimeError:
         pass
+
+    # Confirm the mix still contains the voice (sidechaincompress alone would not).
+    assert_narration_audible(mixed, label="mixed audio", min_dur=min(out_dur, 12.0))
+    corr = assert_mix_contains_voice(mixed, voice)
+    # correlation logged by caller via exception or we stash a file? print to stderr via log later
+    print(f"VO_MIX_CORR={corr:.3f}", flush=True)
 
     # 2) Burn captions (ASS is more reliable than force_style commas)
     ass_arg = str(ass).replace("\\", "\\\\").replace(":", "\\:").replace("'", r"\'")

@@ -521,7 +521,17 @@ def assemble_episode(
         log("INFO", f"Background music={music.name} theme={theme} (ducked under VO)")
     font = episode.find_font()
     try:
-        episode.mux_voice_music_captions(stitched, vo, music, srt, dest, font)
+        try:
+            episode.mux_voice_music_captions(stitched, vo, music, srt, dest, font)
+        except Exception as exc:
+            raise PostError(f"Audio mix/narasi gagal (video tanpa suara bicara tidak akan diunggah): {exc}") from exc
+        try:
+            episode.assert_narration_audible(dest, label="final video", min_dur=12.0)
+            corr = episode.assert_mix_contains_voice(dest, vo)
+            log("INFO", f"Narration verified in final video correlation={corr:.3f}")
+        except Exception as exc:
+            raise PostError(f"Narasi tidak terdengar di video akhir; unggahan dibatalkan: {exc}") from exc
+
     except Exception as exc:
         raise PostError(f"ffmpeg assemble failed: {exc}") from exc
     if not dest.is_file() or dest.stat().st_size < 1000:
