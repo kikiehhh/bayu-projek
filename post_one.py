@@ -303,7 +303,13 @@ def graph_error(data: dict) -> str | None:
     return ", ".join(parts)
 
 
+_PIXABAY_CACHE: dict[str, list[dict]] = {}
+
+
 def pixabay_search(api_key: str, query: str) -> list[dict]:
+    cached = _PIXABAY_CACHE.get(query)
+    if cached is not None:
+        return cached
     url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
         {
             "key": api_key,
@@ -318,6 +324,7 @@ def pixabay_search(api_key: str, query: str) -> list[dict]:
     hits = data.get("hits") or []
     if not isinstance(hits, list):
         raise PostError("Pixabay returned an unexpected hits payload")
+    _PIXABAY_CACHE[query] = hits
     return hits
 
 
@@ -342,8 +349,72 @@ def pick_video_url(hit: dict) -> str:
     raise PostError(f"No large/medium download URL for Pixabay id={hit.get('id')}")
 
 
-def filter_hits(hits: list[dict], used: set[int], lo: int, hi: int) -> list[dict]:
-    out = []
+_TAG_STOP = {
+    "the", "of", "and", "a", "an", "in", "on", "to", "for", "from", "with",
+    "video", "footage", "clip", "view",
+}
+# Tags that mean the clip is almost certainly off-topic even if a keyword appears.
+_TAG_DENY = {
+    "carnival", "carousel", "amusement", "funfair", "theme park", "roller coaster",
+    "playground", "daffodil", "daffodils", "easter bunny", "easter bell", "easter bells",
+    "keyboard", "typing", "subway", "metro",
+}
+
+# Alone these are too common (e.g. "easter" flowers, generic "island").
+_TAG_WEAK = {
+    "island", "easter", "stone", "ancient", "statue", "sea", "ocean", "sky",
+    "nature", "travel", "old", "mystery", "landscape", "aerial", "beach",
+    "holiday", "water", "blue", "close", "up",
+}
+
+
+def clip_tag_text(hit: dict) -> str:
+    return " " + str(hit.get("tags") or "").lower().replace(",", " ") + " "
+
+
+def clip_relevance(hit: dict, keywords: list[str]) -> float:
+    """How well Pixabay tags match the requested keywords.
+
+    Phrase matches and distinctive tokens count as a strong signal.
+    Weak common words (island, statue, easter, stone...) cannot pass on their
+    own — otherwise "easter island" would pick daffodils or a lighthouse.
+    """
+    tags = clip_tag_text(hit)
+    raw = (hit.get("tags") or "").lower()
+    if not tags.strip() or not keywords:
+        return 0.0
+    if any(f" {deny} " in tags or deny in raw for deny in _TAG_DENY):
+        return 0.0
+    strong = 0.0
+    weak = 0.0
+    for kw in keywords:
+        kwl = str(kw).lower().strip()
+        if not kwl:
+            continue
+        if f" {kwl} " in tags or kwl in raw:
+            strong += 5.0
+        for tok in kwl.split():
+            if tok in _TAG_STOP or len(tok) < 3:
+                continue
+            if f" {tok} " in tags:
+                if tok in _TAG_WEAK:
+                    weak += 0.4
+                else:
+                    strong += 2.0
+    if strong < 2.0:
+        return 0.0
+    return strong + min(weak, 1.5)
+
+
+def filter_hits(
+    hits: list[dict],
+    used: set[int],
+    lo: int,
+    hi: int,
+    keywords: list[str] | None = None,
+    min_score: float = 0.0,
+) -> list[dict]:
+    out: list[tuple[float, dict]] = []
     for hit in hits:
         try:
             hid = int(hit["id"])
@@ -357,9 +428,12 @@ def filter_hits(hits: list[dict], used: set[int], lo: int, hi: int) -> list[dict
         videos = hit.get("videos") or {}
         if not (videos.get("large") or videos.get("medium")):
             continue
-        out.append(hit)
-    random.shuffle(out)
-    return out
+        score = clip_relevance(hit, keywords or []) if keywords else 1.0
+        if score < min_score:
+            continue
+        out.append((score, hit))
+    out.sort(key=lambda x: -x[0])
+    return [h for _, h in out]
 
 
 def collect_candidates(api_key: str, used: set[int], forced_theme: str | None = None) -> tuple[str, str, list[dict]]:
@@ -414,6 +488,172 @@ def collect_candidates(api_key: str, used: set[int], forced_theme: str | None = 
 
     raise PostError("No unused Pixabay clips found across all themes")
 
+
+
+
+def _fact_query_lists(fact: dict) -> tuple[list[str], list[list[str]]]:
+    queries = [str(q).strip() for q in (fact.get("queries") or []) if str(q).strip()]
+    segments: list[list[str]] = []
+    for seg in fact.get("segments") or []:
+        if isinstance(seg, str) and seg.strip():
+            segments.append([seg.strip()])
+        elif isinstance(seg, dict):
+            raw = seg.get("q") or seg.get("queries") or []
+            if isinstance(raw, str):
+                raw = [raw]
+            kws = [str(q).strip() for q in raw if str(q).strip()]
+            if kws:
+                segments.append(kws)
+        elif isinstance(seg, (list, tuple)):
+            kws = [str(q).strip() for q in seg if str(q).strip()]
+            if kws:
+                segments.append(kws)
+    return queries, segments
+
+
+def _first_unused_clip(api_key: str, keywords: list[str], used: set[int], loose: bool = False) -> tuple[dict | None, str]:
+    """Search keywords in order (specific -> general); return first unused preferred clip."""
+    lo, hi = (3, 180) if loose else (MIN_PREF_SEC, MAX_PREF_SEC)
+    for query in keywords:
+        try:
+            hits = pixabay_search(api_key, query)
+        except PostError as exc:
+            log("WARN", f"Pixabay search failed for query={query}: {exc}")
+            continue
+        pref = filter_hits(hits, used, lo, hi, keywords=keywords, min_score=2.0)
+        log("INFO", f"Pixabay query={query!r} hits={len(hits)} usable={len(pref)} loose={loose}")
+        if pref:
+            return pref[0], query
+    return None, ""
+
+
+def collect_clips_for_fact(
+    api_key: str,
+    fact: dict,
+    theme: str,
+    used: set[int],
+    want: int = 4,
+    allow_generic: bool = False,
+) -> tuple[list[dict], str, bool]:
+    """2-4 clips matching this fact. Specific keywords first; theme-generic only if allowed."""
+    queries, segments = _fact_query_lists(fact)
+    seen: set[int] = set()
+    found: list[dict] = []
+    used_queries: list[str] = []
+
+    def add_clip(hit: dict, query: str) -> None:
+        hid = int(hit["id"])
+        if hid in seen or hid in used:
+            return
+        seen.add(hid)
+        found.append(hit)
+        used_queries.append(query)
+
+    # 1) One clip per narration segment, searching that segment's keywords then the fact list.
+    for seg_kws in segments:
+        if len(found) >= want:
+            break
+        hit, q = _first_unused_clip(api_key, seg_kws + [k for k in queries if k not in seg_kws], used | seen)
+        if hit:
+            add_clip(hit, q)
+
+    # 2) Fill remaining slots from the fact's own queries, specific first.
+    if len(found) < want:
+        for query in queries:
+            if len(found) >= want:
+                break
+            try:
+                hits = pixabay_search(api_key, query)
+            except PostError:
+                continue
+            for hit in filter_hits(hits, used | seen, MIN_PREF_SEC, MAX_PREF_SEC, keywords=queries, min_score=2.0):
+                add_clip(hit, query)
+                if len(found) >= want:
+                    break
+
+    # 3) Loosen duration on the same specific keywords before giving up.
+    if len(found) < 2:
+        for query in queries:
+            hit, q = _first_unused_clip(api_key, [query], used | seen, loose=True)
+            if hit:
+                add_clip(hit, q or query)
+            if len(found) >= 2:
+                break
+
+    core = queries[:2] if len(queries) >= 2 else list(queries)
+    if core and found and not allow_generic:
+        specific = [h for h in found if clip_relevance(h, core) >= 2.0]
+        if len(specific) < 2:
+            log("INFO", f"Fact {fact.get('id')} has only {len(specific)} core-matching clip(s); skipping")
+            return specific, ",".join(used_queries), False
+        found = specific
+
+    generic = False
+    if len(found) < 2 and allow_generic:
+        generic = True
+        log("WARN", f"Fact {fact.get('id')} has no matching clips; falling back to theme={theme} keywords")
+        for query in THEMES.get(theme) or []:
+            if len(found) >= want:
+                break
+            try:
+                hits = pixabay_search(api_key, query)
+            except PostError:
+                continue
+            for hit in filter_hits(hits, used | seen, MIN_PREF_SEC, MAX_PREF_SEC, keywords=[query], min_score=0.0):
+                add_clip(hit, query)
+                if len(found) >= want:
+                    break
+
+    label = ",".join(used_queries) if used_queries else (queries[0] if queries else theme)
+    return found[:want], label, generic
+
+
+def iter_fact_candidates(
+    facts: dict,
+    theme: str,
+    used_facts: set[str],
+    forced_fact: str | None = None,
+    theme_locked: bool = False,
+):
+    """Unused facts with this theme first, then other themes, then already-used facts."""
+    def find_forced():
+        for t, items in facts.items():
+            for fact in items:
+                if fact.get("id") == forced_fact:
+                    return t, fact
+        return None, None
+
+    if forced_fact:
+        t, fact = find_forced()
+        if not fact:
+            raise PostError(f"Unknown fact id: {forced_fact}")
+        if theme_locked and t != theme:
+            raise PostError(f"Fact {forced_fact} belongs to theme={t}, not {theme}")
+        yield t, fact
+        return
+
+    def unused(items):
+        return [f for f in items if f.get("id") not in used_facts]
+
+    pool = unused(facts.get(theme) or [])
+    random.shuffle(pool)
+    for fact in pool:
+        yield theme, fact
+    if not theme_locked:
+        others = []
+        for t, items in facts.items():
+            if t == theme:
+                continue
+            for fact in unused(items):
+                others.append((t, fact))
+        random.shuffle(others)
+        for t, fact in others:
+            yield t, fact
+    # rare repeats rather than failing
+    used_pool = [f for f in (facts.get(theme) or []) if f.get("id") in used_facts]
+    random.shuffle(used_pool)
+    for fact in used_pool:
+        yield theme, fact
 
 
 def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int = 4) -> tuple[list[dict], str]:
@@ -836,10 +1076,42 @@ def pick_theme(forced: str | None = None) -> str:
     return random.choice(list(THEMES))
 
 
-def make_episode(theme: str, api_key: str, workdir: Path, records: list[dict], dest: Path) -> dict:
+def make_episode(
+    theme: str,
+    api_key: str,
+    workdir: Path,
+    records: list[dict],
+    dest: Path,
+    forced_fact: str | None = None,
+    theme_locked: bool = False,
+) -> dict:
     facts = episode.load_facts(BASE)
-    fact = episode.pick_fact(facts, theme, episode.used_fact_ids(records))
-    hits, query = collect_clips_for_theme(api_key, theme, posted_ids(records), want=4)
+    used_facts = episode.used_fact_ids(records)
+    used_clips = posted_ids(records)
+    chosen: tuple[str, dict, list[dict], str] | None = None
+    # Prefer a fact that actually has matching Pixabay footage.
+    for cand_theme, fact in iter_fact_candidates(
+        facts, theme, used_facts, forced_fact=forced_fact, theme_locked=theme_locked,
+    ):
+        hits, query, generic = collect_clips_for_fact(
+            api_key, fact, cand_theme, used_clips, want=4, allow_generic=False,
+        )
+        if len(hits) >= 2 and not generic:
+            chosen = (cand_theme, fact, hits, query)
+            log("INFO", f"Matched footage fact={fact.get('id')} theme={cand_theme} queries={query} clips={len(hits)}")
+            break
+        log("INFO", f"Skip fact={fact.get('id')}: only {len(hits)} relevant clip(s)")
+    if chosen is None:
+        # Last resort: original fact pick + theme-generic clips.
+        fact = episode.pick_fact(facts, theme, used_facts)
+        hits, query, _ = collect_clips_for_fact(
+            api_key, fact, theme, used_clips, want=4, allow_generic=True,
+        )
+        if len(hits) < 2:
+            hits, query = collect_clips_for_theme(api_key, theme, used_clips, want=4)
+        chosen = (theme, fact, hits, query)
+        log("WARN", f"No fact-specific footage; using fallback fact={fact.get('id')} query={query}")
+    theme, fact, hits, query = chosen
     log("INFO", f"Episode theme={theme} query={query} clips={len(hits)} fact={fact.get('id')}")
     meta = assemble_episode(theme, hits, fact, workdir, dest)
     meta["theme"] = theme
@@ -961,7 +1233,7 @@ def run_local_audio_test(theme: str | None = None) -> int:
         shutil.rmtree(workdir, ignore_errors=True)
 
 
-def run_dry_run(theme: str | None = None, output: Path | None = None) -> int:
+def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: str | None = None) -> int:
     """Download 2-4 clips, narrate, caption, mix music; do not upload or write posted.json."""
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-dry-"))
     keep_output = output is not None
@@ -980,7 +1252,7 @@ def run_dry_run(theme: str | None = None, output: Path | None = None) -> int:
                 tmp = dest if keep_output and idx == 1 else sub / "episode.mp4"
                 if keep_output:
                     tmp = dest
-                meta = make_episode(theme_name, api_key, sub, records, tmp)
+                meta = make_episode(theme_name, api_key, sub, records, tmp, forced_fact=fact_id, theme_locked=bool(theme))
                 if keep_output and tmp != dest:
                     dest.write_bytes(tmp.read_bytes())
                 print("DRY_RUN_OK=1", flush=True)
@@ -1027,6 +1299,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Download 2-4 clips, add narasi and captions; do not upload to Facebook",
     )
     p.add_argument("--theme", choices=sorted(THEMES), help="Force a theme (optional)")
+    p.add_argument("--fact", help="Force a fact id from facts.json (optional, dry-run/testing)")
     p.add_argument("--output", help="Where to write the dry-run video (optional)")
     return p.parse_args(argv)
 
@@ -1037,7 +1310,7 @@ def main(argv: list[str] | None = None) -> int:
         return run_local_audio_test(args.theme)
     if args.dry_run:
         out = Path(args.output).expanduser().resolve() if args.output else None
-        return run_dry_run(args.theme, out)
+        return run_dry_run(args.theme, out, fact_id=getattr(args, "fact", None))
 
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-"))
     try:
@@ -1053,7 +1326,7 @@ def main(argv: list[str] | None = None) -> int:
             sub.mkdir()
             dest = sub / "episode.mp4"
             try:
-                meta = make_episode(theme, api_key, sub, records, dest)
+                meta = make_episode(theme, api_key, sub, records, dest, forced_fact=getattr(args, "fact", None), theme_locked=bool(args.theme))
             except PostError as exc:
                 last_error = str(exc)
                 log("ERROR", f"Attempt {idx} failed before upload: {exc}")
