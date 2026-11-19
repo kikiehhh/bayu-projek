@@ -18,6 +18,28 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+def _bootstrap_venv() -> None:
+    """Re-exec into local .venv when edge-tts is not in this interpreter (box routine stays `python3 post_one.py`)."""
+    if os.environ.get("FBREELS_VENV_OK") == "1":
+        return
+    try:
+        import edge_tts  # noqa: F401
+        return
+    except ImportError:
+        pass
+    base = Path(__file__).resolve().parent
+    for rel in ((".venv/bin/python",), (".venv/Scripts/python.exe",)):
+        py = base.joinpath(*rel)
+        if py.is_file():
+            env = os.environ.copy()
+            env["FBREELS_VENV_OK"] = "1"
+            os.execve(str(py), [str(py), *sys.argv], env)
+    # leave a clear error later when TTS is needed
+
+_bootstrap_venv()
+
+import episode
+
 BASE = Path(__file__).resolve().parent
 SECRETS = BASE / "secrets"
 TOKEN_PATH = SECRETS / "page_token"
@@ -216,10 +238,18 @@ def load_posted() -> list[dict]:
 def posted_ids(records: list[dict]) -> set[int]:
     ids: set[int] = set()
     for rec in records:
-        try:
-            ids.add(int(rec["id"]))
-        except (KeyError, TypeError, ValueError):
-            continue
+        for key in ("id",):
+            try:
+                ids.add(int(rec[key]))
+            except (KeyError, TypeError, ValueError):
+                pass
+        extra = rec.get("clip_ids") or rec.get("ids") or []
+        if isinstance(extra, list):
+            for cid in extra:
+                try:
+                    ids.add(int(cid))
+                except (TypeError, ValueError):
+                    pass
     return ids
 
 
@@ -385,6 +415,134 @@ def collect_candidates(api_key: str, used: set[int], forced_theme: str | None = 
     raise PostError("No unused Pixabay clips found across all themes")
 
 
+
+def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int = 4) -> tuple[list[dict], str]:
+    """Gather 2-4 unused same-theme clips, preferring 8-60s."""
+    seen: set[int] = set()
+    found: list[dict] = []
+    last_query = THEMES[theme][0]
+    kws = list(THEMES[theme])
+    random.shuffle(kws)
+    for query in kws:
+        last_query = query
+        try:
+            hits = pixabay_search(api_key, query)
+        except PostError as exc:
+            log("WARN", f"Pixabay search failed for theme={theme} query={query}: {exc}")
+            continue
+        pref = filter_hits(hits, used | seen, MIN_PREF_SEC, MAX_PREF_SEC)
+        log("INFO", f"Pixabay theme={theme} query={query} hits={len(hits)} preferred={len(pref)}")
+        for hit in pref:
+            hid = int(hit["id"])
+            if hid in seen:
+                continue
+            seen.add(hid)
+            found.append(hit)
+            if len(found) >= want:
+                return found, query
+    if len(found) < 2:
+        # loosen duration across the same keywords
+        for query in kws:
+            last_query = query
+            try:
+                hits = pixabay_search(api_key, query)
+            except PostError:
+                continue
+            loose = filter_hits(hits, used | seen, 3, 180)
+            for hit in loose:
+                hid = int(hit["id"])
+                if hid in seen:
+                    continue
+                seen.add(hid)
+                found.append(hit)
+                if len(found) >= 2:
+                    log("WARN", f"Loosened duration to fill clips theme={theme}")
+                    return found[:want], query
+    if len(found) < 2:
+        raise PostError(f"Need at least 2 unused clips for theme={theme}, found {len(found)}")
+    return found[:want], last_query
+
+
+def assemble_episode(
+    theme: str,
+    hits: list[dict],
+    fact: dict,
+    workdir: Path,
+    dest: Path,
+) -> dict:
+    """Download 2-4 clips, narrate, caption, mix music; write dest. Does not post."""
+    script = str(fact.get("script") or "").strip()
+    hook = str(fact.get("hook") or "").strip()
+    if not script:
+        raise PostError("Fact script is empty")
+    vo = workdir / "voice.mp3"
+    srt = workdir / "voice.srt"
+    try:
+        voice = episode.synthesize_voice(script, vo, srt)
+    except Exception as exc:
+        raise PostError(f"Narasi TTS gagal: {exc}") from exc
+    vo_dur = episode.ffprobe_duration(vo)
+    log("INFO", f"TTS voice={voice} duration={vo_dur:.1f}s fact={fact.get('id')}")
+    if vo_dur < 8:
+        raise PostError(f"Voice-over too short ({vo_dur:.1f}s)")
+    # pick 2-4 clips
+    n = len(hits)
+    if n >= 4:
+        picks = hits[:4]
+    elif n >= 3:
+        picks = hits[:3]
+    else:
+        picks = hits[:2]
+    paths: list[Path] = []
+    durs: list[float] = []
+    for hit in picks:
+        pix_id = int(hit["id"])
+        raw = workdir / f"src_{pix_id}.mp4"
+        download(pick_video_url(hit), raw)
+        # prefer reported duration, else probe
+        d = duration_of(hit) or episode.ffprobe_duration(raw)
+        paths.append(raw)
+        durs.append(float(d))
+    pieces = episode.allocate_pieces(vo_dur, durs)
+    kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= 5]
+    if len(kept) < 2:
+        raise PostError("Not enough usable clip duration to stitch")
+    segs: list[Path] = []
+    used_hits = []
+    for i, (hit, raw, take) in enumerate(kept):
+        seg = workdir / f"seg_{i}.mp4"
+        episode.vertical_segment(raw, seg, take)
+        segs.append(seg)
+        used_hits.append(hit)
+    stitched = workdir / "stitched.mp4"
+    episode.concat_segments(segs, stitched)
+    music = pick_music(theme)
+    if music:
+        log("INFO", f"Background music={music.name} theme={theme} (ducked under VO)")
+    font = episode.find_font()
+    try:
+        episode.mux_voice_music_captions(stitched, vo, music, srt, dest, font)
+    except Exception as exc:
+        raise PostError(f"ffmpeg assemble failed: {exc}") from exc
+    if not dest.is_file() or dest.stat().st_size < 1000:
+        raise PostError("Assembled video missing")
+    ok, report = audio_stream_ok(dest)
+    if not ok:
+        raise PostError(f"Assembled video has no audible audio: {report}")
+    log("INFO", f"Episode ready size={dest.stat().st_size} {report}")
+    return {
+        "voice": voice,
+        "fact_id": fact.get("id"),
+        "hook": hook,
+        "script": script,
+        "music": music.name if music else None,
+        "clip_ids": [int(h["id"]) for h in used_hits],
+        "n_clips": len(used_hits),
+        "vo_duration": round(vo_dur, 2),
+        "audio": report,
+    }
+
+
 def download(url: str, dest: Path) -> None:
     log("INFO", f"Downloading clip to {dest.name}")
     # Write to dest directly; do not log the URL if it ever contains a token-like query.
@@ -523,8 +681,8 @@ def convert_vertical(src: Path, dest: Path, theme: str | None = None) -> str | N
     return music.name if music else None
 
 
-def build_caption(theme: str) -> str:
-    line = random.choice(CAPTIONS[theme])
+def build_caption(theme: str, hook: str | None = None) -> str:
+    line = (hook or "").strip() or random.choice(CAPTIONS[theme])
     tags = HASHTAGS[theme]
     return f"{line}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
 
@@ -662,51 +820,62 @@ def append_record(records: list[dict], record: dict) -> None:
     log("INFO", f"Recorded Pixabay id={record.get('id')} in posted.json")
 
 
-def attempt(
-    token: str,
-    theme: str,
-    query: str,
-    hit: dict,
-    workdir: Path,
-    records: list[dict],
-) -> tuple[bool, dict | None]:
-    pix_id = int(hit["id"])
-    caption = build_caption(theme)
-    src = workdir / f"src_{pix_id}.mp4"
-    out = workdir / f"reel_{pix_id}.mp4"
-    log("INFO", f"Trying Pixabay id={pix_id} theme={theme} query={query} duration={duration_of(hit)}s")
-    download(pick_video_url(hit), src)
-    music_name = convert_vertical(src, out, theme=theme)
+def pick_theme(forced: str | None = None) -> str:
+    if forced and forced in THEMES:
+        return forced
+    return random.choice(list(THEMES))
 
-    reel = publish_reel(token, out, caption)
-    story_result: dict
+
+def make_episode(theme: str, api_key: str, workdir: Path, records: list[dict], dest: Path) -> dict:
+    facts = episode.load_facts(BASE)
+    fact = episode.pick_fact(facts, theme, episode.used_fact_ids(records))
+    hits, query = collect_clips_for_theme(api_key, theme, posted_ids(records), want=4)
+    log("INFO", f"Episode theme={theme} query={query} clips={len(hits)} fact={fact.get('id')}")
+    meta = assemble_episode(theme, hits, fact, workdir, dest)
+    meta["theme"] = theme
+    meta["query"] = query
+    meta["caption"] = build_caption(theme, meta.get("hook"))
+    return meta
+
+
+def publish_pair(token: str, video: Path, caption: str) -> tuple[dict, dict]:
+    reel = publish_reel(token, video, caption)
     try:
-        story_result = publish_story(token, out)
+        story_result = publish_story(token, video)
     except PostError as exc:
-        log("WARN", f"Story publish failed once, retrying same clip: {exc}")
+        log("WARN", f"Story publish failed once, retrying same video: {exc}")
         time.sleep(2)
         try:
-            story_result = publish_story(token, out)
+            story_result = publish_story(token, video)
         except PostError as exc2:
             story_result = {"ok": False, "error": str(exc2)}
             log("ERROR", f"Story publish failed after retry: {exc2}")
+    return reel, story_result
 
-    record = {
-        "id": pix_id,
-        "theme": theme,
-        "query": query,
-        "reel_id": reel["video_id"],
-        "reel_post_id": reel.get("post_id"),
-        "reel_url": reel.get("url"),
-        "story": {k: v for k, v in story_result.items() if k != "raw"},
+
+def record_from_meta(meta: dict, reel: dict | None, story_result: dict | None) -> dict:
+    clip_ids = list(meta.get("clip_ids") or [])
+    rec = {
+        "id": int(clip_ids[0]) if clip_ids else None,
+        "clip_ids": clip_ids,
+        "n_clips": meta.get("n_clips") or len(clip_ids),
+        "theme": meta.get("theme"),
+        "query": meta.get("query"),
+        "fact_id": meta.get("fact_id"),
+        "hook": meta.get("hook"),
+        "voice": meta.get("voice"),
+        "music": meta.get("music"),
+        "vo_duration": meta.get("vo_duration"),
         "timestamp": iso_now(),
-        "caption": caption,
-        "music": music_name,
+        "caption": meta.get("caption"),
     }
-    append_record(records, record)
-    if story_result.get("ok"):
-        return True, record
-    return False, record
+    if reel:
+        rec["reel_id"] = reel.get("video_id")
+        rec["reel_post_id"] = reel.get("post_id")
+        rec["reel_url"] = reel.get("url")
+    if story_result is not None:
+        rec["story"] = {k: v for k, v in story_result.items() if k != "raw"}
+    return rec
 
 
 def audio_stream_ok(path: Path) -> tuple[bool, str]:
@@ -724,7 +893,6 @@ def audio_stream_ok(path: Path) -> tuple[bool, str]:
     info = (probe.stdout or "").strip() or "no audio stream"
     if probe.returncode != 0 or "codec_name=" not in info:
         return False, info
-    # volumedetect: mean_volume of -inf / very low means silence
     vol = subprocess.run(
         ["ffmpeg", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
         capture_output=True, text=True, timeout=60,
@@ -754,7 +922,7 @@ def find_local_test_clip() -> Path:
 
 
 def run_local_audio_test(theme: str | None = None) -> int:
-    """Convert one local clip with music. Do not post to Facebook."""
+    """Legacy single-clip music test. Prefer --dry-run for the full episode."""
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-test-"))
     dest = BASE / "test_with_music.mp4"
     try:
@@ -770,7 +938,7 @@ def run_local_audio_test(theme: str | None = None) -> int:
         log("INFO" if ok else "ERROR", f"Audio check: {report}")
         if not ok:
             raise PostError("Converted file has no audible audio stream")
-        print(f"TEST_OK=1", flush=True)
+        print("TEST_OK=1", flush=True)
         print(f"THEME={theme}", flush=True)
         print(f"MUSIC={music_name}", flush=True)
         print(f"OUTPUT={dest}", flush=True)
@@ -783,36 +951,39 @@ def run_local_audio_test(theme: str | None = None) -> int:
         shutil.rmtree(workdir, ignore_errors=True)
 
 
-def run_dry_run(theme: str | None = None) -> int:
-    """Download a Pixabay clip, convert with music, do not upload and do not record posted.json."""
+def run_dry_run(theme: str | None = None, output: Path | None = None) -> int:
+    """Download 2-4 clips, narrate, caption, mix music; do not upload or write posted.json."""
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-dry-"))
+    keep_output = output is not None
+    dest = Path(output) if output else workdir / "episode.mp4"
     try:
         api_key = load_pixabay_key()
         records = load_posted()
-        used = posted_ids(records)
-        log("INFO", f"Starting dry-run; already posted={len(used)}")
-        theme_name, query, candidates = collect_candidates(api_key, used, forced_theme=theme)
-        if not candidates:
-            raise PostError("No candidate clips for dry-run")
+        theme_name = pick_theme(theme)
+        log("INFO", f"Starting dry-run theme={theme_name} already_posted={len(posted_ids(records))}")
         last_error = "unknown error"
-        for idx, hit in enumerate(candidates[:2], start=1):
-            pix_id = int(hit["id"])
-            src = workdir / f"src_{pix_id}.mp4"
-            out = workdir / f"reel_{pix_id}.mp4"
-            log("INFO", f"Dry-run attempt {idx} Pixabay id={pix_id} theme={theme_name} query={query} duration={duration_of(hit)}s")
+        for idx in (1, 2):
             try:
-                download(pick_video_url(hit), src)
-                music_name = convert_vertical(src, out, theme=theme_name)
-                ok, report = audio_stream_ok(out)
-                log("INFO" if ok else "ERROR", f"Audio check: {report}")
-                if not ok:
-                    raise PostError("Converted file has no audible audio stream")
+                # unique work dir slice so retries do not collide
+                sub = workdir / f"try{idx}"
+                sub.mkdir()
+                tmp = dest if keep_output and idx == 1 else sub / "episode.mp4"
+                if keep_output:
+                    tmp = dest
+                meta = make_episode(theme_name, api_key, sub, records, tmp)
+                if keep_output and tmp != dest:
+                    dest.write_bytes(tmp.read_bytes())
                 print("DRY_RUN_OK=1", flush=True)
-                print(f"THEME={theme_name}", flush=True)
-                print(f"QUERY={query}", flush=True)
-                print(f"PIXABAY_ID={pix_id}", flush=True)
-                print(f"MUSIC={music_name}", flush=True)
-                print(f"AUDIO={report}", flush=True)
+                print(f"THEME={meta.get('theme')}", flush=True)
+                print(f"QUERY={meta.get('query')}", flush=True)
+                print(f"FACT_ID={meta.get('fact_id')}", flush=True)
+                print(f"HOOK={meta.get('hook')}", flush=True)
+                print(f"CLIPS={','.join(str(i) for i in meta.get('clip_ids') or [])}", flush=True)
+                print(f"VOICE={meta.get('voice')}", flush=True)
+                print(f"MUSIC={meta.get('music')}", flush=True)
+                print(f"VO_DURATION={meta.get('vo_duration')}", flush=True)
+                print(f"OUTPUT={dest if keep_output else ''}", flush=True)
+                print(f"AUDIO={meta.get('audio')}", flush=True)
                 return 0
             except PostError as exc:
                 last_error = str(exc)
@@ -831,18 +1002,19 @@ def run_dry_run(theme: str | None = None) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Post one Pixabay clip to Facebook Reels + Story")
+    p = argparse.ArgumentParser(description="Post one stitched Pixabay episode to Facebook Reels + Story")
     p.add_argument(
         "--test-local",
         action="store_true",
-        help="Convert a local clip with theme music; do not post to Facebook",
+        help="Legacy: convert one local clip with music; do not post",
     )
     p.add_argument(
         "--dry-run",
         action="store_true",
-        help="Download from Pixabay, convert with music; do not upload to Facebook",
+        help="Download 2-4 clips, add narasi and captions; do not upload to Facebook",
     )
     p.add_argument("--theme", choices=sorted(THEMES), help="Force a theme (optional)")
+    p.add_argument("--output", help="Where to write the dry-run video (optional)")
     return p.parse_args(argv)
 
 
@@ -851,45 +1023,46 @@ def main(argv: list[str] | None = None) -> int:
     if args.test_local:
         return run_local_audio_test(args.theme)
     if args.dry_run:
-        return run_dry_run(args.theme)
+        out = Path(args.output).expanduser().resolve() if args.output else None
+        return run_dry_run(args.theme, out)
 
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-"))
     try:
         token = load_token()
         api_key = load_pixabay_key()
         records = load_posted()
-        used = posted_ids(records)
-        log("INFO", f"Starting post_one; already posted={len(used)}")
-
-        theme, query, candidates = collect_candidates(api_key, used, forced_theme=args.theme)
-        if not candidates:
-            raise PostError("No candidate clips to post")
+        theme = pick_theme(args.theme)
+        log("INFO", f"Starting post_one; already posted={len(posted_ids(records))} theme={theme}")
 
         last_error = "unknown error"
-        # Retry once with another clip if the first attempt fails before a Reel is published.
-        for idx, hit in enumerate(candidates[:2], start=1):
-            used.add(int(hit["id"]))
+        for idx in (1, 2):
+            sub = workdir / f"try{idx}"
+            sub.mkdir()
+            dest = sub / "episode.mp4"
             try:
-                ok, record = attempt(token, theme, query, hit, workdir, records)
+                meta = make_episode(theme, api_key, sub, records, dest)
             except PostError as exc:
                 last_error = str(exc)
-                log("ERROR", f"Attempt {idx} failed for Pixabay id={hit.get('id')}: {exc}")
+                log("ERROR", f"Attempt {idx} failed before upload: {exc}")
                 continue
-            if ok and record:
-                log("INFO", f"Done. Reel {record.get('reel_url')}")
+            reel, story_result = publish_pair(token, dest, meta["caption"])
+            record = record_from_meta(meta, reel, story_result)
+            append_record(records, record)
+            if story_result.get("ok"):
+                log("INFO", f"Done. Reel {record.get('reel_url')} fact={record.get('fact_id')}")
                 print(f"REEL_URL={record.get('reel_url')}", flush=True)
                 print(f"REEL_ID={record.get('reel_id')}", flush=True)
                 print(f"STORY_ID={record.get('story', {}).get('post_id')}", flush=True)
-                print(f"PIXABAY_ID={record.get('id')}", flush=True)
+                print(f"FACT_ID={record.get('fact_id')}", flush=True)
+                print(f"CLIPS={','.join(str(i) for i in record.get('clip_ids') or [])}", flush=True)
                 print(f"THEME={record.get('theme')}", flush=True)
                 return 0
-            last_error = f"Reel published but Story failed for Pixabay id={hit.get('id')}"
-            # Reel already went live; do not post a second clip.
-            print(f"REEL_URL={record.get('reel_url') if record else ''}", flush=True)
-            print(f"REEL_ID={record.get('reel_id') if record else ''}", flush=True)
-            print(f"STORY_ID=", flush=True)
-            print(f"PIXABAY_ID={record.get('id') if record else ''}", flush=True)
-            print(f"THEME={record.get('theme') if record else ''}", flush=True)
+            last_error = f"Reel published but Story failed for fact={record.get('fact_id')}"
+            print(f"REEL_URL={record.get('reel_url') or ''}", flush=True)
+            print(f"REEL_ID={record.get('reel_id') or ''}", flush=True)
+            print("STORY_ID=", flush=True)
+            print(f"FACT_ID={record.get('fact_id')}", flush=True)
+            print(f"THEME={record.get('theme')}", flush=True)
             log("ERROR", last_error)
             return 1
 

@@ -1,6 +1,8 @@
 secrets/
 config.json
 *.mp4
+*.m4a
+*.ass
 *.log
 post.log
 __pycache__/
@@ -9,4 +11,5 @@ __pycache__/
 .DS_Store
 last_vid
 test_with_music.mp4
+test_upgrade.mp4
 *.pyc

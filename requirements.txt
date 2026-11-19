@@ -1,2 +1,1 @@
-# post_one.py memakai pustaka standar Python saja.
-# Tidak ada paket pip yang wajib. ffmpeg harus terpasang (di Actions diinstal lewat apt).
+edge-tts>=6.1.0

@@ -1,8 +1,16 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap hari aplikasi ini mengambil satu video dari Pixabay, merapikannya ke format 9:16, menambah musik latar, lalu mengunggahnya ke Facebook Reels dan Story halaman **Rahasia dunia**.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~30–60 detik)** lalu mengunggahnya ke Facebook Reels dan Story halaman **Rahasia dunia**.
 
-Tema dipilih acak: luar angkasa, misteri, alam, dan laut.
+Isi setiap episode:
+
+- **2–4 klip Pixabay** bertema sama, digabung jadi satu video vertikal
+- **Narasi bahasa Indonesia** (Microsoft Edge TTS: `id-ID-ArdiNeural` / `id-ID-GadisNeural`) yang menceritakan fakta atau kisah singkat sesuai tema dan nama halaman
+- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi)
+- **Musik latar** yang dilemahkan saat suara narasi berbicara
+- **Keterangan Facebook** memakai hook fakta tersebut
+
+Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Bank fakta ada di `facts.json` (puluhan fakta akurat per tema). Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
 
 Jadwal di GitHub Actions (gratis, tanpa Grok):
 
@@ -27,14 +35,14 @@ Jangan pernah menaruh token atau kunci di `config.json`, di README, atau di comm
 
 Di tab **Actions** → **Post to Facebook** → **Run workflow**:
 
-- Biarkan **dry_run** tercentang untuk tes (unduh + ffmpeg + musik, **tidak** unggah ke Facebook).
+- Biarkan **dry_run** tercentang untuk tes (unduh + narasi + ffmpeg + musik, **tidak** unggah ke Facebook).
 - Hilangkan centang dry_run hanya jika Anda memang ingin mengunggah Reel + Story sekarang.
 
 ---
 
 ## Menjalankan di komputer sendiri
 
-Perlu Python 3.10+ dan ffmpeg. Isi `config.json` (salin dari contoh di bawah) atau set env `FB_PAGE_TOKEN`, `PIXABAY_API_KEY`, dan `PAGE_ID`.
+Perlu Python 3.10+, ffmpeg, dan font DejaVu Sans (di Ubuntu: `fonts-dejavu-core`). Isi `config.json` (salin dari contoh di bawah) atau set env `FB_PAGE_TOKEN`, `PIXABAY_API_KEY`, dan `PAGE_ID`.
 
 ```json
 {
@@ -45,11 +53,16 @@ Perlu Python 3.10+ dan ffmpeg. Isi `config.json` (salin dari contoh di bawah) at
 ```
 
 ```bash
-python post_one.py --dry-run     # tes, tidak unggah
-python post_one.py               # unggah satu Reel + Story
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python post_one.py --dry-run                 # tes, tidak unggah
+.venv/bin/python post_one.py --dry-run --output test_upgrade.mp4
+.venv/bin/python post_one.py                           # unggah satu Reel + Story
 ```
 
-Video yang sudah diunggah tercatat di `posted.json` agar tidak diulang. Workflow akan meng-commit file ini kembali ke repo setelah jalan sukses.
+Di server Grok, perintah rutin tetap `python3 /workspace/fbreels/post_one.py` (skrip akan memakai `.venv` jika perlu).
+
+Video/fakta yang sudah diunggah tercatat di `posted.json` agar tidak diulang. Workflow akan meng-commit file ini kembali ke repo setelah jalan sukses.
 
 Musik di folder `music/` berlisensi CC0 1.0 (katalog FreePD). Rincian: `music/LICENSES.txt`.
 

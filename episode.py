@@ -1,0 +1,443 @@
+"""Build one original 9:16 episode: 2-4 themed clips, Indonesian VO, captions, ducked music."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import random
+import re
+import shutil
+import tempfile
+import subprocess
+from pathlib import Path
+
+VOICES = ("id-ID-ArdiNeural", "id-ID-GadisNeural")
+MIN_TOTAL = 30.0
+MAX_TOTAL = 60.0
+MIN_PIECE = 6.0
+MAX_PIECE = 22.0
+TARGET_CLIPS = (2, 4)
+FADE_SEC = 1.5
+MUSIC_DUCK = 0.28
+VOICE_VOL = 1.0
+FONT_CANDIDATES = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+)
+
+
+def load_facts(base: Path) -> dict:
+    path = base / "facts.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("facts.json must be an object of theme -> list")
+    return data
+
+
+def used_fact_ids(records: list[dict]) -> set[str]:
+    out: set[str] = set()
+    for rec in records:
+        fid = rec.get("fact_id")
+        if fid:
+            out.add(str(fid))
+    return out
+
+
+def pick_fact(facts: dict, theme: str, used: set[str]) -> dict:
+    pool = list(facts.get(theme) or [])
+    if not pool:
+        raise ValueError(f"No facts for theme={theme}")
+    fresh = [f for f in pool if f.get("id") not in used]
+    if not fresh:
+        fresh = pool  # all used; allow a rare repeat rather than failing
+    return random.choice(fresh)
+
+
+def find_font() -> str | None:
+    for p in FONT_CANDIDATES:
+        if Path(p).is_file():
+            return p
+    # last resort: fontconfig
+    try:
+        r = subprocess.run(
+            ["fc-list", ":lang=id", "file"],
+            capture_output=True, text=True, timeout=10,
+        )
+        for line in (r.stdout or "").splitlines():
+            path = line.split(":", 1)[0].strip()
+            if path.lower().endswith((".ttf", ".otf")) and Path(path).is_file():
+                return path
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def ffprobe_duration(path: Path) -> float:
+    r = subprocess.run(
+        [
+            "ffprobe", "-v", "error",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        capture_output=True, text=True, timeout=30,
+    )
+    try:
+        return float((r.stdout or "").strip())
+    except ValueError:
+        return 0.0
+
+
+async def _tts_async(text: str, voice: str, mp3: Path, srt: Path) -> None:
+    import edge_tts
+
+    comm = edge_tts.Communicate(text, voice, rate="-8%")
+    sub = edge_tts.SubMaker()
+    with mp3.open("wb") as fh:
+        async for chunk in comm.stream():
+            kind = chunk.get("type")
+            if kind == "audio":
+                fh.write(chunk["data"])
+            elif kind in ("WordBoundary", "SentenceBoundary"):
+                sub.feed(chunk)
+    srt.write_text(merge_srt(sub.get_srt()), encoding="utf-8")
+
+
+def synthesize_voice(text: str, dest_mp3: Path, dest_srt: Path, voice: str | None = None) -> str:
+    voice = voice or random.choice(VOICES)
+    last_exc: Exception | None = None
+    for candidate in (voice, *[v for v in VOICES if v != voice]):
+        try:
+            asyncio.run(_tts_async(text, candidate, dest_mp3, dest_srt))
+            if dest_mp3.is_file() and dest_mp3.stat().st_size > 1000:
+                dur = ffprobe_duration(dest_mp3)
+                # A full paragraph should not be a few seconds; retry the other voice.
+                if dur >= 12 or len(text) < 180:
+                    return candidate
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            continue
+    raise RuntimeError(f"edge-tts failed: {last_exc}")
+
+
+_SRT_BLOCK = re.compile(
+    r"(\d+)\s+(\d{2}:\d{2}:\d{2},\d{3})\s+-->\s+(\d{2}:\d{2}:\d{2},\d{3})\s+(.*?)(?=\n\n|\Z)",
+    re.S,
+)
+
+
+def _ts_to_sec(ts: str) -> float:
+    hh, mm, rest = ts.split(":")
+    ss, ms = rest.split(",")
+    return int(hh) * 3600 + int(mm) * 60 + int(ss) + int(ms) / 1000.0
+
+
+def _sec_to_ts(sec: float) -> str:
+    if sec < 0:
+        sec = 0.0
+    ms = int(round(sec * 1000))
+    hh, ms = divmod(ms, 3600_000)
+    mm, ms = divmod(ms, 60_000)
+    ss, ms = divmod(ms, 1000)
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{ms:03d}"
+
+
+def merge_srt(srt: str, max_chars: int = 42, max_dur: float = 2.6) -> str:
+    """Merge word-level cues into readable caption lines."""
+    cues = []
+    for m in _SRT_BLOCK.finditer(srt or ""):
+        text = re.sub(r"\s+", " ", m.group(4).replace("\n", " ")).strip()
+        if not text:
+            continue
+        cues.append((_ts_to_sec(m.group(2)), _ts_to_sec(m.group(3)), text))
+    if not cues:
+        return srt
+    merged: list[tuple[float, float, str]] = []
+    start, end, words = cues[0]
+    for s, e, t in cues[1:]:
+        trial = (words + " " + t).strip()
+        if (e - start) <= max_dur and len(trial) <= max_chars and (s - end) < 0.35:
+            words = trial
+            end = e
+        else:
+            merged.append((start, end, words))
+            start, end, words = s, e, t
+    merged.append((start, end, words))
+    lines = []
+    for i, (s, e, t) in enumerate(merged, start=1):
+        # wrap to two lines if needed
+        if len(t) > 28 and " " in t:
+            mid = len(t) // 2
+            sp = t.rfind(" ", 0, mid + 8)
+            if sp < 8:
+                sp = t.find(" ", mid)
+            if sp > 0:
+                t = t[:sp] + "\n" + t[sp + 1:]
+        lines.append(f"{i}\n{_sec_to_ts(s)} --> {_sec_to_ts(e)}\n{t}\n")
+    return "\n".join(lines) + "\n"
+
+
+def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
+    """How many seconds to take from each clip so the film is 30-60s and close to the VO."""
+    target = min(MAX_TOTAL, max(MIN_TOTAL, vo_dur + 0.5))
+    usable = [min(MAX_PIECE, max(0.0, d)) for d in clip_durs]
+    # drop clips that are too short if we still have at least 2
+    kept = [(i, u) for i, u in enumerate(usable) if u >= MIN_PIECE]
+    if len(kept) < 2:
+        kept = [(i, max(u, 1.0)) for i, u in enumerate(usable)]
+    total_avail = sum(u for _, u in kept)
+    if total_avail <= 0:
+        return [MIN_PIECE] * len(clip_durs)
+    # Prefer 2-4 clips; if too much available, use equal slices toward target
+    pieces = [0.0] * len(clip_durs)
+    # first pass equal share, capped by availability
+    share = target / len(kept)
+    leftover = 0.0
+    for i, u in kept:
+        take = min(u, max(MIN_PIECE, share))
+        pieces[i] = take
+    s = sum(pieces)
+    # adjust up to target if possible
+    if s < target - 0.3:
+        need = target - s
+        for i, u in kept:
+            room = u - pieces[i]
+            if room <= 0:
+                continue
+            add = min(room, need)
+            pieces[i] += add
+            need -= add
+            if need <= 0.05:
+                break
+    elif s > MAX_TOTAL:
+        scale = MAX_TOTAL / s
+        pieces = [p * scale for p in pieces]
+    return pieces
+
+
+def vertical_segment(src: Path, dest: Path, duration: float) -> None:
+    """9:16 1080x1920 muted segment, start at a slight offset when the source is longer."""
+    src_dur = ffprobe_duration(src)
+    duration = max(0.8, duration)
+    start = 0.0
+    if src_dur > duration + 1.5:
+        start = min(src_dur - duration, max(0.0, (src_dur - duration) * 0.2))
+    vf = (
+        "split=2[orig][blur];"
+        "[blur]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=25[bg];"
+        "[orig]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p,fps=30"
+    )
+    cmd = [
+        "ffmpeg", "-y",
+        "-ss", f"{start:.3f}",
+        "-t", f"{duration:.3f}",
+        "-i", str(src),
+        "-filter_complex", vf,
+        "-an",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+        "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        str(dest),
+    ]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    if r.returncode != 0 or not dest.is_file() or dest.stat().st_size < 1000:
+        raise RuntimeError((r.stderr or "")[-400:])
+
+
+def concat_segments(segments: list[Path], dest: Path) -> None:
+    lst = dest.with_suffix(".txt")
+    lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segments), encoding="utf-8")
+    cmd = [
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+        "-c", "copy", str(dest),
+    ]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    if r.returncode != 0 or not dest.is_file():
+        # re-encode fallback
+        cmd = [
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-an",
+            str(dest),
+        ]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        if r.returncode != 0 or not dest.is_file():
+            raise RuntimeError((r.stderr or "")[-400:])
+
+
+
+def _sec_to_ass(sec: float) -> str:
+    if sec < 0:
+        sec = 0.0
+    cs = int(round(sec * 100))
+    hh, cs = divmod(cs, 360000)
+    mm, cs = divmod(cs, 6000)
+    ss, cs = divmod(cs, 100)
+    return f"{hh}:{mm:02d}:{ss:02d}.{cs:02d}"
+
+
+def _ass_escape(text: str) -> str:
+    return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
+
+
+def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu Sans") -> None:
+    """Build a 9:16 ASS file: top title + bottom captions from SRT."""
+    events = []
+    events.append(
+        f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
+        f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
+    )
+    raw = srt.read_text(encoding="utf-8") if srt.is_file() else ""
+    for m in _SRT_BLOCK.finditer(raw):
+        text = re.sub(r"\s+", " ", m.group(4).strip())
+        text = text.replace("\n", r"\N")
+        # keep existing line breaks from merge_srt
+        text = m.group(4).strip().replace("\n", r"\N")
+        if not text:
+            continue
+        start = _ts_to_sec(m.group(2))
+        end = _ts_to_sec(m.group(3))
+        events.append(
+            f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
+            f"Caption,,0,0,0,,{_ass_escape(text.replace(r'\\N', chr(10))).replace(chr(10), r'\\N')}"
+        )
+    # The escape above is messy if text already has \\N. Simpler:
+    events = [
+        f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
+        f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
+    ]
+    for m in _SRT_BLOCK.finditer(raw):
+        text = m.group(4).strip()
+        if not text:
+            continue
+        start = _ts_to_sec(m.group(2))
+        end = max(_ts_to_sec(m.group(3)), start + 0.2)
+        events.append(
+            f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
+            f"Caption,,0,0,0,,{_ass_escape(text)}"
+        )
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 1
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,{font_name},52,&H00FFFFFF,&H000000FF,&H80000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,2,8,40,40,80,1
+Style: Caption,{font_name},48,&H00FFFFFF,&H000000FF,&H80000000,&H90000000,-1,0,0,0,100,100,0,0,3,4,0,2,70,70,150,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    dest.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+
+
+def _run_ffmpeg(cmd: list[str], timeout: int = 240) -> None:
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout or "")[-500:])
+
+
+def mux_voice_music_captions(
+    video: Path,
+    voice: Path,
+    music: Path | None,
+    srt: Path,
+    dest: Path,
+    font: str | None,
+) -> None:
+    """Mix ducked music + VO, burn ASS captions, mux into dest. Multi-step for reliability."""
+    vo_dur = ffprobe_duration(voice)
+    vid_dur = ffprobe_duration(video)
+    out_dur = min(MAX_TOTAL, max(vid_dur, vo_dur, MIN_TOTAL))
+    fade = min(FADE_SEC, max(0.3, out_dur / 4))
+    fade_out_st = max(0.0, out_dur - fade)
+    work = Path(tempfile.mkdtemp(prefix="mux_"))
+    mixed = work / "mixed.m4a"
+    captioned = work / "captioned.mp4"
+    ass = work / "captions.ass"
+    font_name = "DejaVu Sans"
+    write_ass(srt, ass, out_dur, font_name=font_name)
+
+    # 1) Audio mix
+    acmd = ["ffmpeg", "-y", "-i", str(voice)]
+    if music:
+        acmd += ["-stream_loop", "-1", "-i", str(music)]
+        afilt = (
+            f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
+            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK},"
+            f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
+            f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
+            f"[mus][vo]sidechaincompress=threshold=0.06:ratio=7:attack=40:release=280:level_sc=1,alimiter=limit=0.95[a]"
+        )
+        acmd += ["-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
+                 "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
+        try:
+            _run_ffmpeg(acmd)
+        except RuntimeError:
+            afilt = (
+                f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f}[vo];"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK},"
+                f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},atrim=0:{out_dur:.3f}[mus];"
+                f"[mus][vo]amix=inputs=2:duration=first:dropout_transition=0[a]"
+            )
+            acmd[acmd.index("-filter_complex") + 1] = afilt
+            _run_ffmpeg(acmd)
+    else:
+        acmd += ["-t", f"{out_dur:.3f}", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
+        _run_ffmpeg(acmd)
+
+    # 1b) Normalize loudness (~-16 LUFS)
+    normed = work / "mixed_norm.m4a"
+    try:
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(mixed),
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+            str(normed),
+        ])
+        if normed.is_file() and normed.stat().st_size > 1000:
+            mixed = normed
+    except RuntimeError:
+        pass
+
+    # 2) Burn captions (ASS is more reliable than force_style commas)
+    ass_arg = str(ass).replace("\\", "\\\\").replace(":", "\\:").replace("'", r"\'")
+    vf = f"ass={ass_arg}"
+    if font:
+        fontdir = str(Path(font).parent).replace("\\", "\\\\").replace(":", "\\:")
+        vf = f"ass={ass_arg}:fontsdir={fontdir}"
+    vcmd = [
+        "ffmpeg", "-y", "-i", str(video), "-t", f"{out_dur:.3f}",
+        "-vf", vf, "-an",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+        "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-r", "30",
+        str(captioned),
+    ]
+    try:
+        _run_ffmpeg(vcmd)
+    except RuntimeError:
+        # fallback: no captions rather than failing the whole episode? Better retry with subtitles=
+        vcmd[vcmd.index("-vf") + 1] = f"subtitles={str(srt)}"
+        try:
+            _run_ffmpeg(vcmd)
+        except RuntimeError:
+            # last resort: video without captions
+            shutil.copyfile(video, captioned)
+
+    # 3) Mux
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(captioned), "-i", str(mixed),
+        "-t", f"{out_dur:.3f}",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+        "-shortest", "-movflags", "+faststart",
+        str(dest),
+    ])
+    if not dest.is_file() or dest.stat().st_size < 1000:
+        shutil.rmtree(work, ignore_errors=True)
+        raise RuntimeError("mux produced an empty file")
+    shutil.rmtree(work, ignore_errors=True)

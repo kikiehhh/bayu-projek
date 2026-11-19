@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Download + ffmpeg + musik saja, jangan unggah ke Facebook"
+        description: "Download + ffmpeg + narasi + musik saja, jangan unggah ke Facebook"
         type: boolean
         default: true
 
@@ -32,8 +32,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python deps
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 
       - name: Run poster
         env:
@@ -50,7 +53,7 @@ jobs:
             python post_one.py
           fi
 
-      # Commit posted.json (dedupe) and a keepalive timestamp.
+      # Commit posted.json (dedupe, including fact_id) and a keepalive timestamp.
       # A push to the default branch counts as repository activity, so GitHub
       # will not disable the scheduled workflow after 60 days of inactivity.
       # (Successful scheduled posts already change posted.json; last-run.txt
