@@ -2,10 +2,10 @@ name: Post to Facebook
 
 on:
   schedule:
-    # ~06:13 WITA (antre GitHub bisa telat), target terbit sebelum 07:00
-    - cron: "13 22 * * *"
-    # ~19:13 WITA, target terbit sebelum 20:00
-    - cron: "13 11 * * *"
+    # ~06:43 WITA (antre GitHub bisa telat), target terbit sebelum 07:00
+    - cron: "43 22 * * *"
+    # ~19:43 WITA, target terbit sebelum 20:00
+    - cron: "43 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
