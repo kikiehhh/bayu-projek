@@ -29,5 +29,32 @@
     "timestamp": "2026-11-19T20:01:07+08:00",
     "caption": "Yang terlihat di permukaan hanyalah sebagian kecil ceritanya.\n\n#RahasiaDunia #Laut #Ocean\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
     "music": "bavarian-seascape.mp3"
+  },
+  {
+    "id": 310715,
+    "clip_ids": [
+      310715,
+      1198,
+      332342,
+      152482
+    ],
+    "n_clips": 4,
+    "theme": "ocean",
+    "query": "octopus,octopus tentacles",
+    "fact_id": "ocean-gurita",
+    "hook": "Gurita punya tiga jantung... dan darah yang berwarna biru.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "bavarian-seascape.mp3",
+    "vo_duration": 30.93,
+    "timestamp": "2026-11-19T22:34:03+08:00",
+    "caption": "Gurita punya tiga jantung... dan darah yang berwarna biru.\n\n#RahasiaDunia #Laut #Ocean\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "4568995860005906",
+    "reel_post_id": "122101815579552728",
+    "reel_url": "https://www.facebook.com/reel/4568995860005906/",
+    "story": {
+      "ok": true,
+      "video_id": "1724761572397997",
+      "post_id": "1662499695529245"
+    }
   }
 ]
