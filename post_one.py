@@ -1349,7 +1349,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--voice-candidate",
         choices=sorted(episode.VOICE_CANDIDATES),
         default=None,
-        help="Narrator candidate: v1 (Ardi) or v3 (Remy). Interim default is v1 until a pick is made.",
+        help="Narrator candidate: v3 (Remy, default) or v1 (Ardi fallback).",
     )
     return p.parse_args(argv)
 

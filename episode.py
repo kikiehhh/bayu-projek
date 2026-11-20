@@ -13,11 +13,12 @@ from pathlib import Path
 
 # Style: slow, deep, calm Indonesian male narrator (edge-tts).
 # Approximates a cinematic motivational delivery; never clones a real person.
-# Voice candidate (v1 / v3) is configurable; v1 is only an interim default
-# until the user picks.
+# Default narrator is v3 (fr-FR-RemyMultilingualNeural at -8%).
+# If Remy returns empty audio after retries, fall back to v1 (id-ID-ArdiNeural).
+# Never clones a real person.
 BASE = Path(__file__).resolve().parent
-NARRATOR_VOICE = "id-ID-ArdiNeural"
-FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only
+NARRATOR_VOICE = "fr-FR-RemyMultilingualNeural"
+FALLBACK_VOICE = "id-ID-ArdiNeural"  # male fallback if Remy is empty
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
 # Signature two-beat follow-CTA, original wording (kept short).
@@ -117,8 +118,8 @@ VOICE_CANDIDATES = {
     "v3": {"voice": "fr-FR-RemyMultilingualNeural", "rate": "-8%", "pitch": "+0Hz", "fx": STYLE_FX},
 }
 
-# Interim default only — do not treat this as the user's final voice pick.
-NARRATOR_CANDIDATE = "v1"
+# User-picked default: v3 Remy. v1 Ardi is the empty-audio fallback.
+NARRATOR_CANDIDATE = "v3"
 NARRATOR_VOICE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["voice"]
 NARRATOR_PRESET = "style"
 TTS_RATE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["rate"]
@@ -159,7 +160,7 @@ def apply_voice_preset(name: str) -> str:
 
 
 def apply_voice_candidate(name: str) -> str:
-    """Select a configurable narrator (v1 Ardi, v3 Remy). Returns the name."""
+    """Select a narrator: v3 Remy (default) or v1 Ardi (fallback). Returns the name."""
     global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
     global NARRATOR_CANDIDATE, NARRATOR_VOICE
     if name not in VOICE_CANDIDATES:
@@ -586,24 +587,51 @@ def synthesize_voice(
     if not fact:
         raise RuntimeError("Narration text is empty")
 
-    preferred = voice or NARRATOR_VOICE
-    # Retry the chosen male voice; only then the female fallback.
-    candidates = [preferred, preferred, NARRATOR_VOICE]
-    if preferred != FALLBACK_VOICE:
-        candidates.append(FALLBACK_VOICE)
+    start_name = NARRATOR_CANDIDATE
+    if voice:
+        mapped = next(
+            (k for k, cfg in VOICE_CANDIDATES.items() if cfg["voice"] == voice),
+            None,
+        )
+        if mapped:
+            start_name = mapped
+
+    # Default v3 (Remy): three attempts, then v1 (Ardi). Explicit v1: Ardi only.
+    if start_name == "v3":
+        attempt_names = ["v3", "v3", "v3", "v1", "v1"]
+    elif start_name in VOICE_CANDIDATES:
+        attempt_names = [start_name, start_name, start_name]
+    else:
+        attempt_names = ["v3", "v3", "v1"]
 
     last_exc: Exception | None = None
     work = Path(tempfile.mkdtemp(prefix="tts_"))
+    logged_fallback = False
     try:
-        for candidate in candidates:
+        for name in attempt_names:
+            apply_voice_candidate(name)
+            candidate = NARRATOR_VOICE
+            if name == "v1" and start_name == "v3" and not logged_fallback:
+                print(
+                    "TTS_FALLBACK using v1 id-ID-ArdiNeural after Remy empty/failed retries",
+                    flush=True,
+                )
+                logged_fallback = True
             try:
                 fact_wav, srt_fact, fact_dur, timeline = render_script_with_pauses(
                     fact, candidate, work, "fact",
                 )
                 if not fact_wav.is_file() or fact_wav.stat().st_size < 1000:
+                    print(f"TTS_EMPTY voice={candidate} candidate={name}", flush=True)
+                    last_exc = RuntimeError(f"empty audio from {candidate}")
                     continue
                 plain_len = len(PUNCH_RE.sub(r"\1", fact))
                 if fact_dur < 8 and plain_len >= 180:
+                    print(
+                        f"TTS_EMPTY_SHORT voice={candidate} candidate={name} dur={fact_dur:.2f}s",
+                        flush=True,
+                    )
+                    last_exc = RuntimeError(f"audio too short from {candidate}: {fact_dur:.2f}s")
                     continue
 
                 parts_wav: list[Path] = [fact_wav]

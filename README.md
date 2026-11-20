@@ -2,12 +2,12 @@
 
 Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional dan dilewati jika rahasianya belum diisi.
 
-Gaya visual mengikuti semangat sinematik yang tenang: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada satu atau dua punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Musik ambient/cello (CC0) terdengar di bawah suara, sekitar -15 dB. Narator bisa dipilih (`--voice-candidate v1` atau `v3`); pilihan default akhir belum dikunci.
+Gaya visual mengikuti semangat sinematik yang tenang: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada satu atau dua punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Musik ambient/cello (CC0) terdengar di bawah suara, sekitar -15 dB. Narator default adalah `fr-FR-RemyMultilingualNeural` (`--voice-candidate v3`, rate `-8%`). Jika Remy mengembalikan audio kosong setelah beberapa percobaan, sistem memakai `id-ID-ArdiNeural` (`v1`) sebagai cadangan.
 
 Isi setiap episode:
 
 - **4–8 klip Pixabay** yang cocok dengan narasi, digabung jadi satu video vertikal
-- **Narasi bahasa Indonesia** yang dalam, pelan, dan sinematik, dengan suara pria (Microsoft Edge TTS `id-ID-ArdiNeural`, preset default `a`: rate `-18%`, pitch `-15Hz`, plus EQ hangat, kompresi, dan reverb ringan). Ini gaya motivasi, bukan kloning suara orang sungguhan.
+- **Narasi bahasa Indonesia** yang dalam, pelan, dan sinematik, dengan suara pria (Microsoft Edge TTS `fr-FR-RemyMultilingualNeural`, rate `-8%`, EQ kedekatan dan reverb ruangan yang sangat ringan). Jika Remy gagal atau audionya kosong, cadangannya `id-ID-ArdiNeural`. Ini gaya motivasi, bukan kloning suara orang sungguhan.
 - **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **dua outro** di akhir setiap video, diucapkan dengan suara yang sama:
   1. *Jika kamu belum mengikuti Rahasia Dunia, siapa tahu ini kali terakhir kita bertemu.*
   2. *Jika kamu sudah bersama Rahasia Dunia, selamat... kamu sedang tumbuh, setiap hari.*
