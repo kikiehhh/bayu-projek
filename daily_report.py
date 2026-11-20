@@ -104,16 +104,17 @@ def yt_health() -> dict:
     access, err = youtube_upload.refresh_access_token(creds)
     if not access:
         kind = (err or {}).get("kind")
-        msg = (err or {}).get("error") or "Gagal refresh token YouTube."
+        msg = (err or {}).get("error") or "Gagal refresh token Google."
         return {"ok": False, "kind": kind, "error": msg, "warn": msg}
+    channel = youtube_upload.fetch_channel_stats(access)
     return {
         "ok": True,
         "kind": "ok",
-        "warn": (
-            "Aplikasi Google masih mode Testing: refresh token YouTube biasanya "
-            "kedaluwarsa sekitar 7 hari. Publikasikan aplikasi agar token tahan lama."
-        ),
+        "warn": None,
         "error": None,
+        "channel": channel,
+        # Video stats for yesterday's posts are filled in format_report
+        # using a fresh token so we do not pass the access token around.
     }
 
 
@@ -211,7 +212,7 @@ def format_report(fb: dict, yt: dict, posts: list[dict], token: str, day: dateti
         alert = True
     lines.append("")
     if yt.get("ok"):
-        lines.append("- YouTube: refresh token berhasil.")
+        lines.append("- YouTube / Gmail OAuth: refresh token berhasil (aplikasi mode Production).")
         if yt.get("warn"):
             lines.append(f"  Catatan: {yt['warn']}")
     elif yt.get("skipped"):
@@ -220,7 +221,7 @@ def format_report(fb: dict, yt: dict, posts: list[dict], token: str, day: dateti
         lines.append(f"- YouTube: BERMASALAH. {yt.get('error')}")
         alert = True
         if yt.get("kind") == "invalid_grant":
-            lines.append("  (Mode Testing: refresh token biasanya habis sekitar 7 hari. Perlu OAuth ulang atau publikasikan aplikasi.)")
+            lines.append("  (Aplikasi sudah Production; invalid_grant biasanya berarti otorisasi dicabut atau token lama. Perlu OAuth ulang.)")
     lines += ["", "2) Unggahan kemarin", ""]
     if not posts:
         lines.append("- Tidak ada unggahan yang tercatat kemarin.")
@@ -244,11 +245,64 @@ def format_report(fb: dict, yt: dict, posts: list[dict], token: str, day: dateti
             stats = fb_stats(token, rec)
             if stats:
                 lines.append(f"  Statistik FB: {stats}")
+            yt_rec = rec.get("youtube") or {}
+            ytid = yt_rec.get("video_id") or yt_rec.get("id") or ""
+            if ytid and yt.get("ok"):
+                # Filled below if we have a stats map; otherwise left for section 3.
+                rec["_yt_id"] = ytid
             lines.append("")
+    # Channel + per-video stats (youtube.readonly).
+    lines += ["3) Statistik YouTube", ""]
+    ch = (yt.get("channel") or {}) if yt.get("ok") else {}
+    if not yt.get("ok"):
+        if yt.get("skipped"):
+            lines.append(f"- Dilewati: {yt.get('error') or 'rahasia YouTube belum diisi.'}")
+        else:
+            lines.append(f"- Tidak bisa diambil: {yt.get('error') or 'token bermasalah.'}")
+    elif ch.get("ok"):
+        title = ch.get("title") or "kanal"
+        views = ch.get("view_count")
+        subs = ch.get("subscriber_count")
+        vids = ch.get("video_count")
+        lines.append(f"- Kanal: {title}")
+        if views is not None:
+            lines.append(f"- Total tayangan kanal: {views:,}".replace(",", "."))
+        if ch.get("subscribers_hidden"):
+            lines.append("- Subscriber: disembunyikan oleh kanal.")
+        elif subs is not None:
+            lines.append(f"- Subscriber: {subs:,}".replace(",", "."))
+        if vids is not None:
+            lines.append(f"- Jumlah video: {vids:,}".replace(",", "."))
+    else:
+        lines.append(f"- Statistik kanal gagal: {ch.get('error') or 'tidak diketahui'}")
+    # Per-video stats for yesterday's uploads.
+    yt_ids = []
+    for rec in posts:
+        ytid = (rec.get("youtube") or {}).get("video_id") or (rec.get("youtube") or {}).get("id")
+        if ytid:
+            yt_ids.append((rec, str(ytid)))
+    if yt.get("ok") and yt_ids:
+        creds = youtube_upload.load_yt_credentials(BASE)
+        access, _err = youtube_upload.refresh_access_token(creds) if creds else (None, {})
+        if access:
+            lines.append("- Tayangan video kemarin:")
+            for rec, ytid in yt_ids:
+                st = youtube_upload.fetch_video_stats(access, ytid)
+                hook = rec.get("hook") or rec.get("fact_id") or ytid
+                if st.get("ok"):
+                    bits = []
+                    if st.get("view_count") is not None:
+                        bits.append(f"tayangan {st['view_count']}")
+                    if st.get("like_count") is not None:
+                        bits.append(f"suka {st['like_count']}")
+                    if st.get("comment_count") is not None:
+                        bits.append(f"komentar {st['comment_count']}")
+                    lines.append(f"  · {hook}: " + (", ".join(bits) if bits else "tidak ada angka"))
+                else:
+                    lines.append(f"  · {hook}: gagal dibaca")
+    elif yt.get("ok") and posts:
+        lines.append("- Tidak ada ID video YouTube pada unggahan kemarin.")
     lines += [
-        "3) Statistik YouTube",
-        "",
-        "- Dilewati: token YouTube hanya punya cakupan youtube.upload, bukan youtube.readonly, jadi jumlah tayangan tidak bisa diambil.",
         "",
         "Ini pesan otomatis dari bot poster Rahasia Dunia.",
         "— Grok Bot",
@@ -267,6 +321,10 @@ def run_daily() -> int:
     result = mailer.send_email(subject, body)
     print(f"REPORT_EMAIL_OK={int(bool(result.get('ok')))}", flush=True)
     print(f"REPORT_EMAIL_SKIPPED={int(bool(result.get('skipped')))}", flush=True)
+    if result.get("via"):
+        print(f"REPORT_EMAIL_VIA={result.get('via')}", flush=True)
+    if result.get("kind"):
+        print(f"REPORT_EMAIL_KIND={result.get('kind')}", flush=True)
     if result.get("error"):
         print(f"REPORT_EMAIL_ERROR={result['error']}", flush=True)
     # Also write job summary if running in Actions.

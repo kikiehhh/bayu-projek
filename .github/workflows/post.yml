@@ -69,7 +69,7 @@ jobs:
         run: |
           python daily_report.py --alert \
             --title "Workflow poster gagal" \
-            --details "Workflow Post di repositori kikiehhh/fb-auto-poster gagal. Periksa tab Actions. Jika token Facebook atau YouTube bermasalah, perbarui rahasia atau ulangi OAuth (aplikasi Google masih mode Testing: refresh token YouTube biasanya kedaluwarsa sekitar 7 hari)."
+            --details "Workflow Post di repositori kikiehhh/fb-auto-poster gagal. Periksa tab Actions. Jika token Facebook atau YouTube bermasalah, perbarui rahasia atau ulangi OAuth (aplikasi Google sudah mode Production; invalid_grant biasanya berarti otorisasi dicabut)."
 
       - name: Commit posted.json and keepalive
         if: success()

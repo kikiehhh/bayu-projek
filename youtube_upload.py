@@ -137,12 +137,11 @@ def refresh_access_token(creds: dict) -> tuple[str | None, dict]:
             desc = str((data or {}).get("error_description") or "")
             kind = "invalid_grant" if err == "invalid_grant" or "invalid_grant" in desc else "auth"
             msg = (
-                "Refresh token YouTube tidak berlaku lagi (invalid_grant). "
-                "Aplikasi Google masih mode Testing, jadi refresh token biasanya kedaluwarsa sekitar 7 hari. "
-                "Perlu OAuth ulang, atau publikasikan aplikasi (halaman Branding: homepage + kebijakan privasi) "
-                "agar token bertahan lebih lama."
+                "Refresh token Google tidak berlaku lagi (invalid_grant). "
+                "Aplikasi sudah mode Production, jadi ini biasanya berarti otorisasi dicabut atau token lama. "
+                "Perlu OAuth ulang dengan cakupan youtube.upload, youtube.readonly, dan gmail.send."
                 if kind == "invalid_grant"
-                else f"Gagal memperbarui akses YouTube (HTTP {http or '?'})."
+                else f"Gagal memperbarui akses Google (HTTP {http or '?'})."
             )
             _log("WARN", f"YouTube token refresh failed kind={kind}")
             return None, {"ok": False, "kind": kind, "error": msg}
@@ -374,16 +373,130 @@ def upload_short(
 
 
 INVALID_GRANT_MSG = (
-    "Refresh token YouTube tidak berlaku lagi (invalid_grant). "
-    "Aplikasi Google masih mode Testing, jadi refresh token biasanya kedaluwarsa sekitar 7 hari. "
-    "Perlu OAuth ulang, atau publikasikan aplikasi di Google Cloud "
-    "(halaman Branding: homepage + kebijakan privasi) agar token bertahan lebih lama."
+    "Refresh token Google tidak berlaku lagi (invalid_grant). "
+    "Aplikasi sudah mode Production, jadi ini biasanya berarti otorisasi dicabut atau token lama. "
+    "Perlu OAuth ulang dengan cakupan youtube.upload, youtube.readonly, dan gmail.send."
 )
 
 MISSING_MSG = (
     "Rahasia YouTube belum diisi (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN). "
     "Unggahan Short dilewati."
 )
+
+
+
+CHANNELS_API = "https://www.googleapis.com/youtube/v3/channels"
+GMAIL_SEND_API = "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
+
+
+def _auth_curl(url: str, access_token: str, method: str = "GET", raw_json: Path | None = None, timeout: int = 45) -> tuple[int, dict, str]:
+    """Authenticated JSON call. Never puts the token on the argv in a way we log."""
+    work = Path(tempfile.mkdtemp(prefix="gapi_"))
+    hdr = work / "hdr"
+    out = work / "out"
+    try:
+        hdr.write_text(f"Authorization: Bearer {access_token}\nContent-Type: application/json\n", encoding="utf-8")
+        hdr.chmod(0o600)
+        cmd = [
+            "curl", "-sS", "-L", "-A", UA,
+            "-X", method, url,
+            "-H", f"@{hdr}",
+            "-o", str(out),
+            "-w", "%{http_code}",
+        ]
+        if raw_json is not None:
+            cmd += ["--data-binary", f"@{raw_json}"]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        http = int((proc.stdout or "0").strip() or 0)
+        raw = out.read_text(encoding="utf-8") if out.is_file() else ""
+        try:
+            data = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            data = {}
+        return http, data if isinstance(data, dict) else {}, raw
+    finally:
+        try:
+            hdr.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def fetch_channel_stats(access_token: str) -> dict:
+    """Channel views/subs/videos for the authorized account (youtube.readonly)."""
+    url = CHANNELS_API + "?part=snippet,statistics&mine=true"
+    http, data, raw = _auth_curl(url, access_token)
+    if http == 403 and "accessNotConfigured" in raw:
+        return {"ok": False, "kind": "accessNotConfigured", "error": "YouTube Data API belum aktif di proyek Google."}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    if http >= 400 or not items:
+        err = ((data.get("error") or {}) if isinstance(data.get("error"), dict) else {}).get("message")
+        return {"ok": False, "error": str(err or f"Gagal membaca statistik kanal (HTTP {http}).")}
+    item = items[0] if isinstance(items[0], dict) else {}
+    snip = item.get("snippet") or {}
+    stats = item.get("statistics") or {}
+    hidden = bool(stats.get("hiddenSubscriberCount"))
+    return {
+        "ok": True,
+        "title": snip.get("title") or "",
+        "view_count": int(stats["viewCount"]) if str(stats.get("viewCount") or "").isdigit() else None,
+        "subscriber_count": None if hidden else (
+            int(stats["subscriberCount"]) if str(stats.get("subscriberCount") or "").isdigit() else None
+        ),
+        "subscribers_hidden": hidden,
+        "video_count": int(stats["videoCount"]) if str(stats.get("videoCount") or "").isdigit() else None,
+    }
+
+
+def fetch_video_stats(access_token: str, video_id: str) -> dict:
+    vid = (video_id or "").strip()
+    if not vid:
+        return {"ok": False, "error": "no id"}
+    url = VIDEOS_API + "?part=statistics,status&id=" + vid
+    http, data, _raw = _auth_curl(url, access_token)
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    if http >= 400 or not items:
+        return {"ok": False, "error": f"HTTP {http}"}
+    item = items[0] if isinstance(items[0], dict) else {}
+    stats = item.get("statistics") or {}
+    status = item.get("status") or {}
+    def _n(key):
+        val = stats.get(key)
+        return int(val) if str(val or "").isdigit() else None
+    return {
+        "ok": True,
+        "view_count": _n("viewCount"),
+        "like_count": _n("likeCount"),
+        "comment_count": _n("commentCount"),
+        "privacy_status": status.get("privacyStatus"),
+    }
+
+
+def send_gmail_message(access_token: str, raw_b64: str) -> dict:
+    """POST users/me/messages/send. raw_b64 is URL-safe base64 RFC 2822."""
+    work = Path(tempfile.mkdtemp(prefix="gmail_"))
+    body = work / "body.json"
+    try:
+        body.write_text(json.dumps({"raw": raw_b64}), encoding="utf-8")
+        body.chmod(0o600)
+        http, data, raw = _auth_curl(GMAIL_SEND_API, access_token, method="POST", raw_json=body, timeout=60)
+        if http in (200, 202) and data.get("id"):
+            return {"ok": True, "id": data.get("id"), "via": "gmail-api"}
+        if http == 403 and ("accessNotConfigured" in raw or "has not been used" in raw or "is disabled" in raw):
+            return {
+                "ok": False,
+                "kind": "accessNotConfigured",
+                "error": (
+                    "Gmail API belum diaktifkan di proyek Google (accessNotConfigured). "
+                    "Aktifkan Gmail API, lalu coba kirim lagi."
+                ),
+            }
+        err = ((data.get("error") or {}) if isinstance(data.get("error"), dict) else {}).get("message")
+        return {"ok": False, "error": str(err or f"Gmail API HTTP {http}"), "http": http}
+    finally:
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def publish_youtube_short(
@@ -429,7 +542,7 @@ def write_job_summary(result: dict | None) -> None:
                 f"✅ Video terunggah, tetapi YouTube **mengunci ke private** (diminta public).",
                 f"- URL: {url}",
                 f"- privacyStatus: `{priv}`",
-                "- Ini biasa terjadi jika proyek API belum diverifikasi / aplikasi masih Testing.",
+                "- Ini kadang terjadi jika kanal belum diizinkan mengunggah sebagai publik, atau ada pembatasan akun.",
                 "- Langkah berikutnya: publikasikan aplikasi (homepage + kebijakan privasi) dan isi formulir audit YouTube API bila diminta.",
                 "",
             ]
