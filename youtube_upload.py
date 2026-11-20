@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+"""Upload a vertical video to YouTube as a Short.
+
+Never log client secrets, refresh tokens, or access tokens.
+YouTube failures are returned as a result dict; they should not raise
+into the Facebook publish path.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_INIT = (
+    "https://www.googleapis.com/upload/youtube/v3/videos"
+    "?uploadType=resumable&part=snippet,status"
+)
+VIDEOS_API = "https://www.googleapis.com/youtube/v3/videos"
+UA = "fbreels-poster-yt/1.0"
+CATEGORY_EDUCATION = "27"
+MAX_TITLE = 100
+
+# Optional hooks filled by post_one when imported from there.
+log = None  # type: ignore
+register_secret = None  # type: ignore
+scrub = None  # type: ignore
+
+
+def _log(level: str, msg: str) -> None:
+    text = _scrub(msg)
+    if log:
+        log(level, text)
+        return
+    print(f"[{level}] {text}", flush=True)
+
+
+def _register(value: str | None) -> None:
+    if value and register_secret:
+        register_secret(value)
+
+
+def _scrub(text: str) -> str:
+    if scrub:
+        return scrub(str(text))
+    t = str(text)
+    t = re.sub(r"(access_token=)[^&\s]+", r"\1***", t, flags=re.I)
+    t = re.sub(r"(Bearer\s+)\S+", r"\1***", t, flags=re.I)
+    t = re.sub(r"(client_secret=)[^&\s]+", r"\1***", t, flags=re.I)
+    t = re.sub(r"(refresh_token=)[^&\s]+", r"\1***", t, flags=re.I)
+    return t
+
+
+def _first(*values: str) -> str:
+    for v in values:
+        if v and str(v).strip():
+            return str(v).strip()
+    return ""
+
+
+def load_yt_credentials(base: Path) -> dict | None:
+    """Load client id/secret + refresh token. Env wins in Actions; files win on the box."""
+    secrets = base / "secrets"
+    env_id = (os.environ.get("YT_CLIENT_ID") or "").strip()
+    env_secret = (os.environ.get("YT_CLIENT_SECRET") or "").strip()
+    env_refresh = (os.environ.get("YT_REFRESH_TOKEN") or "").strip()
+    file_id = file_secret = file_refresh = ""
+    client_path = secrets / "yt_client.json"
+    token_path = secrets / "yt_token.json"
+    if client_path.is_file():
+        try:
+            data = json.loads(client_path.read_text(encoding="utf-8"))
+            web = data.get("web") if isinstance(data, dict) else None
+            src = web if isinstance(web, dict) else data
+            file_id = str((src or {}).get("client_id") or "").strip()
+            file_secret = str((src or {}).get("client_secret") or "").strip()
+        except (OSError, json.JSONDecodeError) as exc:
+            _log("WARN", f"yt_client.json unreadable: {exc}")
+    if token_path.is_file():
+        try:
+            data = json.loads(token_path.read_text(encoding="utf-8"))
+            file_refresh = str((data or {}).get("refresh_token") or "").strip()
+        except (OSError, json.JSONDecodeError) as exc:
+            _log("WARN", f"yt_token.json unreadable: {exc}")
+
+    in_actions = (os.environ.get("GITHUB_ACTIONS") or "").lower() == "true"
+    if in_actions:
+        cid, csec, refresh = _first(env_id, file_id), _first(env_secret, file_secret), _first(env_refresh, file_refresh)
+    else:
+        cid, csec, refresh = _first(file_id, env_id), _first(file_secret, env_secret), _first(file_refresh, env_refresh)
+
+    _register(cid)
+    _register(csec)
+    _register(refresh)
+    if not (cid and csec and refresh):
+        return None
+    return {"client_id": cid, "client_secret": csec, "refresh_token": refresh}
+
+
+def refresh_access_token(creds: dict) -> tuple[str | None, dict]:
+    """Exchange the refresh token. Returns (access_token, error_info)."""
+    work = Path(tempfile.mkdtemp(prefix="yt_tok_"))
+    body = work / "body"
+    out = work / "out"
+    try:
+        # Write form body to a 0600 file so secrets never appear in argv logs.
+        form = (
+            "grant_type=refresh_token"
+            f"&client_id={creds['client_id']}"
+            f"&client_secret={creds['client_secret']}"
+            f"&refresh_token={creds['refresh_token']}"
+        )
+        body.write_text(form, encoding="utf-8")
+        body.chmod(0o600)
+        proc = subprocess.run(
+            [
+                "curl", "-sS", "-L", "-A", UA,
+                "-X", "POST", TOKEN_URL,
+                "-H", "Content-Type: application/x-www-form-urlencoded",
+                "--data-binary", f"@{body}",
+                "-o", str(out),
+                "-w", "%{http_code}",
+            ],
+            capture_output=True, text=True, timeout=45,
+        )
+        http = (proc.stdout or "").strip()
+        raw = out.read_text(encoding="utf-8") if out.is_file() else ""
+        try:
+            data = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            data = {}
+        if proc.returncode != 0 or http.startswith("4") or http.startswith("5") or not data.get("access_token"):
+            err = str((data or {}).get("error") or "")
+            desc = str((data or {}).get("error_description") or "")
+            kind = "invalid_grant" if err == "invalid_grant" or "invalid_grant" in desc else "auth"
+            msg = (
+                "Refresh token YouTube tidak berlaku lagi (invalid_grant). "
+                "Aplikasi Google masih mode Testing, jadi refresh token biasanya kedaluwarsa sekitar 7 hari. "
+                "Perlu OAuth ulang, atau publikasikan aplikasi (halaman Branding: homepage + kebijakan privasi) "
+                "agar token bertahan lebih lama."
+                if kind == "invalid_grant"
+                else f"Gagal memperbarui akses YouTube (HTTP {http or '?'})."
+            )
+            _log("WARN", f"YouTube token refresh failed kind={kind}")
+            return None, {"ok": False, "kind": kind, "error": msg}
+        token = str(data["access_token"])
+        _register(token)
+        return token, {}
+    finally:
+        # Best-effort wipe
+        try:
+            body.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def yt_title(hook: str) -> str:
+    hook = re.sub(r"\s+", " ", (hook or "").replace("...", "…")).strip() or "Rahasia Dunia"
+    suffix = " #Shorts"
+    budget = MAX_TITLE - len(suffix)
+    if len(hook) > budget:
+        hook = hook[: max(1, budget - 1)].rstrip(" .,;:") + "…"
+    if "#shorts" not in hook.lower():
+        hook = hook + suffix
+    return hook[:MAX_TITLE]
+
+
+def yt_description(hook: str, script: str, hashtags: str) -> str:
+    hook = (hook or "").strip()
+    script = re.sub(r"\s+", " ", (script or "").strip())
+    # Keep a readable summary, not a wall of text.
+    if len(script) > 700:
+        cut = script[:700]
+        sp = cut.rfind(". ")
+        script = (cut[: sp + 1] if sp > 200 else cut.rstrip()) + "…"
+    tags = (hashtags or "#RahasiaDunia").strip()
+    if "#Shorts" not in tags and "#shorts" not in tags:
+        tags = tags + " #Shorts"
+    parts = [p for p in (hook, script, tags, "Video: Pixabay\nMusik: FreePD (CC0)") if p]
+    return "\n\n".join(parts)
+
+
+def _curl_json(args: list[str], timeout: int, header_file: Path | None = None) -> tuple[int, dict, dict]:
+    cmd = ["curl", "-sS", "-L", "-A", UA, "--fail-with-body", *args]
+    if header_file is not None:
+        cmd[1:1] = ["-D", str(header_file)]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    raw = (proc.stdout or "") + (("\n" + proc.stderr) if proc.stderr else "")
+    http = 0
+    # When -w is used we'll parse separately; here parse body JSON.
+    body = proc.stdout or ""
+    try:
+        data = json.loads(body) if body.strip().startswith("{") or body.strip().startswith("[") else {}
+    except json.JSONDecodeError:
+        data = {}
+    headers: dict[str, str] = {}
+    if header_file is not None and header_file.is_file():
+        for line in header_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                headers[k.strip().lower()] = v.strip()
+            elif line.startswith("HTTP/"):
+                try:
+                    http = int(line.split()[1])
+                except (IndexError, ValueError):
+                    pass
+    if proc.returncode != 0 and not data:
+        raise RuntimeError(_scrub(raw[-400:] or f"curl exit {proc.returncode}"))
+    return http, data, headers
+
+
+def _fetch_status(access: str, video_id: str) -> dict:
+    hdr = Path(tempfile.mkdtemp(prefix="yt_h_")) / "h"
+    try:
+        url = f"{VIDEOS_API}?part=status,snippet&id={urllib_quote(video_id)}"
+        # use header file for bearer
+        hfile = hdr
+        hfile.write_text(f"Authorization: Bearer {access}\n", encoding="utf-8")
+        hfile.chmod(0o600)
+        proc = subprocess.run(
+            ["curl", "-sS", "-L", "-A", UA, "-H", f"@{hfile}", url],
+            capture_output=True, text=True, timeout=45,
+        )
+        try:
+            data = json.loads(proc.stdout or "{}")
+        except json.JSONDecodeError:
+            data = {}
+        items = data.get("items") or []
+        if items and isinstance(items[0], dict):
+            return items[0]
+        return {}
+    finally:
+        import shutil
+        shutil.rmtree(hfile.parent, ignore_errors=True)
+
+
+def urllib_quote(s: str) -> str:
+    import urllib.parse
+    return urllib.parse.quote(s, safe="")
+
+
+def upload_short(
+    video: Path,
+    title: str,
+    description: str,
+    *,
+    category_id: str = CATEGORY_EDUCATION,
+    privacy: str = "public",
+    language: str = "id",
+    access_token: str,
+) -> dict:
+    if not video.is_file() or video.stat().st_size < 1000:
+        return {"ok": False, "kind": "upload", "error": "File video YouTube kosong atau tidak ada."}
+    size = video.stat().st_size
+    meta = {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "categoryId": category_id,
+            "defaultLanguage": language,
+            "defaultAudioLanguage": language,
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+            "madeForKids": False,
+        },
+    }
+    work = Path(tempfile.mkdtemp(prefix="yt_up_"))
+    try:
+        meta_path = work / "meta.json"
+        hdr_path = work / "init.hdr"
+        auth_path = work / "auth.hdr"
+        meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        auth_path.write_text(
+            "\n".join([
+                f"Authorization: Bearer {access_token}",
+                "Content-Type: application/json; charset=UTF-8",
+                "X-Upload-Content-Type: video/mp4",
+                f"X-Upload-Content-Length: {size}",
+                "",
+            ]),
+            encoding="utf-8",
+        )
+        auth_path.chmod(0o600)
+        _log("INFO", f"Starting YouTube resumable upload size={size} title_len={len(title)}")
+        init = subprocess.run(
+            [
+                "curl", "-sS", "-A", UA, "-D", str(hdr_path),
+                "-X", "POST", UPLOAD_INIT,
+                "-H", f"@{auth_path}",
+                "--data-binary", f"@{meta_path}",
+            ],
+            capture_output=True, text=True, timeout=60,
+        )
+        headers: dict[str, str] = {}
+        http = 0
+        if hdr_path.is_file():
+            for line in hdr_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.startswith("HTTP/"):
+                    try:
+                        http = int(line.split()[1])
+                    except (IndexError, ValueError):
+                        pass
+                elif ":" in line:
+                    k, v = line.split(":", 1)
+                    headers[k.strip().lower()] = v.strip()
+        location = headers.get("location") or ""
+        if init.returncode != 0 or not location or http not in (0, 200, 201):
+            err_body = _scrub((init.stdout or init.stderr or "")[:300])
+            return {"ok": False, "kind": "upload", "error": f"Gagal memulai unggahan YouTube (HTTP {http}): {err_body}"}
+
+        put_hdr = work / "put.hdr"
+        put_auth = work / "put.auth"
+        put_auth.write_text(
+            "\n".join([
+                f"Authorization: Bearer {access_token}",
+                "Content-Type: video/mp4",
+                f"Content-Length: {size}",
+                "",
+            ]),
+            encoding="utf-8",
+        )
+        put_auth.chmod(0o600)
+        put = subprocess.run(
+            [
+                "curl", "-sS", "-A", UA, "-D", str(put_hdr),
+                "-X", "PUT", location,
+                "-H", f"@{put_auth}",
+                "--data-binary", f"@{video}",
+            ],
+            capture_output=True, text=True, timeout=600,
+        )
+        try:
+            data = json.loads(put.stdout or "{}")
+        except json.JSONDecodeError:
+            data = {}
+        video_id = str(data.get("id") or "")
+        if put.returncode != 0 or not video_id:
+            err_body = _scrub((put.stdout or put.stderr or "")[:300])
+            return {"ok": False, "kind": "upload", "error": f"Gagal mengunggah file ke YouTube: {err_body}"}
+
+        # Confirm privacy (unverified API projects are often forced private).
+        status = ((data.get("status") or {}) if isinstance(data.get("status"), dict) else {})
+        privacy_now = str(status.get("privacyStatus") or "")
+        extra = _fetch_status(access_token, video_id)
+        if extra:
+            status = extra.get("status") or status
+            privacy_now = str(status.get("privacyStatus") or privacy_now)
+        locked = (privacy == "public" and privacy_now and privacy_now != "public")
+        url = f"https://www.youtube.com/shorts/{video_id}"
+        _log(
+            "INFO",
+            f"YouTube uploaded id={video_id} privacy={privacy_now or '?'} "
+            f"requested={privacy} locked_private={locked}",
+        )
+        return {
+            "ok": True,
+            "video_id": video_id,
+            "url": url,
+            "privacy_status": privacy_now or privacy,
+            "requested_privacy": privacy,
+            "locked_private": locked,
+            "upload_status": status.get("uploadStatus"),
+        }
+    finally:
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+
+
+INVALID_GRANT_MSG = (
+    "Refresh token YouTube tidak berlaku lagi (invalid_grant). "
+    "Aplikasi Google masih mode Testing, jadi refresh token biasanya kedaluwarsa sekitar 7 hari. "
+    "Perlu OAuth ulang, atau publikasikan aplikasi di Google Cloud "
+    "(halaman Branding: homepage + kebijakan privasi) agar token bertahan lebih lama."
+)
+
+MISSING_MSG = (
+    "Rahasia YouTube belum diisi (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN). "
+    "Unggahan Short dilewati."
+)
+
+
+def publish_youtube_short(
+    base: Path,
+    video: Path,
+    hook: str,
+    script: str,
+    hashtags: str,
+) -> dict:
+    """High-level helper: skip if creds missing, never raise to the caller."""
+    try:
+        creds = load_yt_credentials(base)
+        if not creds:
+            _log("WARN", MISSING_MSG)
+            return {"ok": False, "skipped": True, "kind": "missing", "error": MISSING_MSG}
+        access, err = refresh_access_token(creds)
+        if not access:
+            return {"ok": False, "skipped": False, **err}
+        title = yt_title(hook)
+        description = yt_description(hook, script, hashtags)
+        result = upload_short(video, title, description, access_token=access)
+        return result
+    except Exception as exc:  # noqa: BLE001
+        _log("WARN", f"YouTube upload failed: {type(exc).__name__}: {_scrub(str(exc))}")
+        return {"ok": False, "kind": "upload", "error": _scrub(str(exc))}
+
+
+def write_job_summary(result: dict | None) -> None:
+    path = os.environ.get("GITHUB_STEP_SUMMARY") or ""
+    if not path:
+        return
+    result = result or {"ok": False, "skipped": True, "error": "Tidak ada hasil YouTube."}
+    lines = ["## YouTube Short", ""]
+    if result.get("skipped") or result.get("kind") == "missing":
+        lines += [f"⚠️ Dilewati: {result.get('error') or MISSING_MSG}", ""]
+    elif result.get("kind") == "invalid_grant":
+        lines += [f"⚠️ **invalid_grant:** {result.get('error') or INVALID_GRANT_MSG}", ""]
+    elif result.get("ok"):
+        priv = result.get("privacy_status") or "?"
+        url = result.get("url") or ""
+        if result.get("locked_private"):
+            lines += [
+                f"✅ Video terunggah, tetapi YouTube **mengunci ke private** (diminta public).",
+                f"- URL: {url}",
+                f"- privacyStatus: `{priv}`",
+                "- Ini biasa terjadi jika proyek API belum diverifikasi / aplikasi masih Testing.",
+                "- Langkah berikutnya: publikasikan aplikasi (homepage + kebijakan privasi) dan isi formulir audit YouTube API bila diminta.",
+                "",
+            ]
+        else:
+            lines += [f"✅ Terunggah sebagai `{priv}`.", f"- URL: {url}", ""]
+    else:
+        lines += [f"⚠️ Gagal unggah YouTube: {result.get('error') or 'kesalahan tidak diketahui'}", ""]
+        lines.append("Post Facebook tetap dilanjutkan / sudah berhasil. Job ini tetap hijau.")
+        lines.append("")
+    try:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    except OSError:
+        pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    p = argparse.ArgumentParser(description="Upload one vertical video to YouTube Shorts")
+    p.add_argument("--video", required=True)
+    p.add_argument("--hook", default="Rahasia Dunia")
+    p.add_argument("--script", default="")
+    p.add_argument("--hashtags", default="#RahasiaDunia #Motivasi #Shorts")
+    p.add_argument("--base", default=str(Path(__file__).resolve().parent))
+    args = p.parse_args(argv)
+    res = publish_youtube_short(
+        Path(args.base), Path(args.video), args.hook, args.script, args.hashtags,
+    )
+    write_job_summary(res)
+    print(f"YT_OK={int(bool(res.get('ok')))}", flush=True)
+    print(f"YT_SKIPPED={int(bool(res.get('skipped')))}", flush=True)
+    print(f"YT_KIND={res.get('kind') or ('ok' if res.get('ok') else 'error')}", flush=True)
+    print(f"YT_URL={res.get('url') or ''}", flush=True)
+    print(f"YT_ID={res.get('video_id') or ''}", flush=True)
+    print(f"YT_PRIVACY={res.get('privacy_status') or ''}", flush=True)
+    print(f"YT_LOCKED_PRIVATE={int(bool(res.get('locked_private')))}", flush=True)
+    if res.get("error"):
+        print(f"YT_ERROR={res.get('error')}", flush=True)
+    return 0 if res.get("ok") or res.get("skipped") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

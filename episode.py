@@ -12,53 +12,101 @@ import subprocess
 from pathlib import Path
 
 # Style: slow, deep, dramatic Indonesian male narrator (edge-tts, not a voice clone).
+# Approximates a cinematic motivational delivery; never clones a real person.
 NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
-TTS_RATE = "-13%"
-TTS_PITCH = "-10Hz"
+
+# Signature two-beat follow-CTA, original wording (same spirit as common
+# Indonesian motivational outros, not a verbatim copy of any creator).
 OUTRO_LINES = (
     (
-        "Jika kamu tidak mengikuti Rahasia Dunia, "
-        "mungkin kamu tidak akan menemui konten seperti ini lagi."
+        "Jika kamu belum mengikuti Rahasia Dunia, "
+        "siapa tahu ini kali terakhir kita bertemu."
     ),
     (
-        "Jika kamu sudah mengikuti Rahasia Dunia, "
-        "selamat, kamu akan berkembang setiap hari."
+        "Jika kamu sudah bersama Rahasia Dunia, "
+        "selamat... kamu sedang tumbuh, setiap hari."
     ),
 )
-OUTRO_TEXT = " ".join(OUTRO_LINES)  # both lines, spoken after the fact
+OUTRO_TEXT = " ".join(OUTRO_LINES)
 OUTRO_CAPTIONS = (
     (
-        "Jika kamu tidak mengikuti\n"
+        "Jika kamu belum mengikuti\n"
         "Rahasia Dunia,\n"
-        "mungkin kamu tidak akan menemui\n"
-        "konten seperti ini lagi."
+        "siapa tahu ini kali terakhir\n"
+        "kita bertemu."
     ),
     (
-        "Jika kamu sudah mengikuti\n"
+        "Jika kamu sudah bersama\n"
         "Rahasia Dunia,\n"
-        "selamat, kamu akan berkembang\n"
+        "selamat... kamu sedang tumbuh,\n"
         "setiap hari."
     ),
 )
-# Backward-compatible aliases (first line / first caption).
 OUTRO_LINE_1 = OUTRO_LINES[0]
 OUTRO_CAPTION = OUTRO_CAPTIONS[0]
-OUTRO_GAP = 1.0  # pause after the fact, before the first outro
-OUTRO_LINE_GAP = 0.45  # pause between the two outro lines
-VOICE_BUDGET = 59.5  # fact + gaps + both outros must stay ≤60s
-# Subtle cinematic chain: low-shelf, compression, light echo, limiter.
-VOICE_FX = (
-    "highpass=f=80,"
-    "lowpass=f=10000,"
-    "bass=g=2.5:f=130:width_type=h:width=180,"
-    "treble=g=-1:f=6500,"
-    "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=180:makeup=1.5,"
-    "aecho=0.9:0.85:40:0.08,"
-    "alimiter=limit=0.95,"
-    "loudnorm=I=-14:TP=-1.5:LRA=11"
-)
+OUTRO_GAP = 0.9
+OUTRO_LINE_GAP = 0.5
+VOICE_BUDGET = 59.5
+SENTENCE_GAP = 0.32
+
+def _fx_warm(reverb: str) -> str:
+    return (
+        "highpass=f=70,"
+        "lowpass=f=9200,"
+        "bass=g=4:f=110:width_type=h:width=160,"
+        "equalizer=f=240:t=q:w=1:g=2,"
+        "equalizer=f=3200:t=q:w=1.2:g=-1.5,"
+        "treble=g=-2:f=7000,"
+        "acompressor=threshold=-20dB:ratio=3:attack=15:release=220:makeup=2,"
+        + reverb
+        + "alimiter=limit=0.95,"
+        "loudnorm=I=-14:TP=-1.5:LRA=9"
+    )
+
+# A/B presets. apply_voice_preset() selects the default after samples are compared.
+VOICE_PRESETS = {
+    "a": {
+        "rate": "-18%",
+        "pitch": "-15Hz",
+        "pitch_ratio": 1.0,
+        "fx": _fx_warm("aecho=0.88:0.82:55:0.12,aecho=0.92:0.86:120:0.05,"),
+    },
+    "b": {
+        "rate": "-16%",
+        "pitch": "-8Hz",
+        # ~1 semitone down via asetrate, tempo restored — deeper without a cartoon drop.
+        "pitch_ratio": 0.9439,
+        "fx": _fx_warm("aecho=0.88:0.82:60:0.14,aecho=0.92:0.86:140:0.06,"),
+    },
+    "c": {
+        "rate": "-20%",
+        "pitch": "-18Hz",
+        "pitch_ratio": 1.0,
+        "fx": _fx_warm("aecho=0.86:0.80:80:0.16,aecho=0.92:0.84:180:0.08,"),
+    },
+}
+# Default is overwritten by apply_voice_preset; start with the deeper cinematic chain.
+NARRATOR_PRESET = "a"
+TTS_RATE = VOICE_PRESETS[NARRATOR_PRESET]["rate"]
+TTS_PITCH = VOICE_PRESETS[NARRATOR_PRESET]["pitch"]
+PITCH_RATIO = float(VOICE_PRESETS[NARRATOR_PRESET]["pitch_ratio"])
+VOICE_FX = VOICE_PRESETS[NARRATOR_PRESET]["fx"]
+
+
+def apply_voice_preset(name: str) -> str:
+    """Set module-level TTS/FX from a named preset. Returns the name applied."""
+    global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
+    if name not in VOICE_PRESETS:
+        raise ValueError(f"Unknown voice preset: {name}")
+    preset = VOICE_PRESETS[name]
+    NARRATOR_PRESET = name
+    TTS_RATE = preset["rate"]
+    TTS_PITCH = preset["pitch"]
+    PITCH_RATIO = float(preset["pitch_ratio"])
+    VOICE_FX = preset["fx"]
+    return name
 MIN_TOTAL = 50.0
 MAX_TOTAL = 60.0
 MIN_PIECE = 5.0
@@ -284,13 +332,72 @@ def _make_silence(dest: Path, seconds: float) -> None:
 
 
 def process_voice(src: Path, dest: Path) -> None:
-    """Subtle low-shelf, compression, and light echo for a deeper cinematic bed."""
+    """Warm EQ, compression, light reverb; optional subtle pitch-down."""
+    af = VOICE_FX
+    ratio = float(PITCH_RATIO or 1.0)
+    if abs(ratio - 1.0) >= 0.005:
+        # Change pitch then restore duration so speech stays slow, not rushed.
+        tempo = 1.0 / ratio
+        af = f"asetrate=44100*{ratio:.4f},aresample=44100,atempo={tempo:.4f}," + af
     _run_ffmpeg([
         "ffmpeg", "-y", "-i", str(src),
-        "-af", VOICE_FX,
+        "-af", af,
         "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
         str(dest),
     ])
+
+
+def split_sentences(text: str) -> list[str]:
+    """Break a script into sentences so we can insert dramatic pauses."""
+    raw = re.sub(r"\s+", " ", (text or "").strip())
+    if not raw:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+|(?<=\.\.\.)\s+", raw)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _concat_wavs(parts: list[Path], dest: Path) -> None:
+    if len(parts) == 1:
+        shutil.copyfile(parts[0], dest)
+        return
+    lst = dest.with_suffix(".txt")
+    lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+        "-i", str(lst), "-c", "copy", str(dest),
+    ])
+
+
+def render_script_with_pauses(
+    text: str,
+    voice: str,
+    work: Path,
+    prefix: str,
+) -> tuple[Path, str, float]:
+    """TTS each sentence, then join with short silences. Returns wav, srt, duration."""
+    sents = split_sentences(text) or [text.strip()]
+    wavs: list[Path] = []
+    cues: list[tuple[float, float, str]] = []
+    cursor = 0.0
+    for i, sent in enumerate(sents):
+        mp3 = work / f"{prefix}_{i}.mp3"
+        srt = work / f"{prefix}_{i}.srt"
+        _tts_to(sent, voice, mp3, srt, rate=TTS_RATE, pitch=TTS_PITCH)
+        wav = work / f"{prefix}_{i}.wav"
+        _pcm(mp3, wav)
+        dur = ffprobe_duration(wav)
+        for s, e, tx in _parse_srt_cues(srt.read_text(encoding="utf-8")):
+            cues.append((s + cursor, e + cursor, tx))
+        wavs.append(wav)
+        cursor += dur
+        if i < len(sents) - 1 and SENTENCE_GAP > 0:
+            sil = work / f"{prefix}_gap_{i}.wav"
+            _make_silence(sil, SENTENCE_GAP)
+            wavs.append(sil)
+            cursor += SENTENCE_GAP
+    dest = work / f"{prefix}_joined.wav"
+    _concat_wavs(wavs, dest)
+    return dest, _format_srt(cues), ffprobe_duration(dest)
 
 
 async def _tts_async(text: str, voice: str, mp3: Path, srt: Path,
@@ -337,22 +444,18 @@ def synthesize_voice(
     try:
         for candidate in candidates:
             try:
-                fact_mp3 = work / "fact.mp3"
-                fact_srt = work / "fact.srt"
-                _tts_to(fact, candidate, fact_mp3, fact_srt)
-                if not fact_mp3.is_file() or fact_mp3.stat().st_size < 1000:
+                fact_wav, srt_fact, fact_dur = render_script_with_pauses(
+                    fact, candidate, work, "fact",
+                )
+                if not fact_wav.is_file() or fact_wav.stat().st_size < 1000:
                     continue
-                fact_dur = ffprobe_duration(fact_mp3)
                 if fact_dur < 8 and len(fact) >= 180:
                     continue
                 if fact_dur < 30 and len(fact) >= 450:
                     continue
 
                 parts_wav: list[Path] = []
-                fact_wav = work / "fact.wav"
-                _pcm(fact_mp3, fact_wav)
                 used_fact = fact_wav
-                srt_fact = fact_srt.read_text(encoding="utf-8")
                 outro_dur = 0.0
                 srt_outro = ""
                 gap = 0.0
@@ -445,7 +548,12 @@ def synthesize_voice(
                         for s, e, t in _parse_srt_cues(srt_outro)
                     )
                 dest_srt.write_text(_format_srt(cues), encoding="utf-8")
-                min_vo = 40.0 if include_outro else 12.0
+                if include_outro and len(fact) >= 400:
+                    min_vo = 40.0
+                elif include_outro:
+                    min_vo = 16.0
+                else:
+                    min_vo = 8.0
                 assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
                 return candidate
             except Exception as exc:  # noqa: BLE001
@@ -637,8 +745,12 @@ def _normalize_cue_text(text: str) -> str:
 def _is_outro_cue(text: str) -> bool:
     n = _normalize_cue_text(text)
     return (
-        "tidak mengikuti rahasia dunia" in n
+        "belum mengikuti rahasia dunia" in n
+        or "sudah bersama rahasia dunia" in n
+        or "tidak mengikuti rahasia dunia" in n
         or "sudah mengikuti rahasia dunia" in n
+        or "kali terakhir kita bertemu" in n
+        or "kamu sedang tumbuh" in n
     )
 
 

@@ -55,6 +55,73 @@
       "ok": true,
       "video_id": "1724761572397997",
       "post_id": "1662499695529245"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "qs_ziXKWXfw",
+      "url": "https://www.youtube.com/shorts/qs_ziXKWXfw",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
+  },
+  {
+    "id": 248177,
+    "clip_ids": [
+      248177,
+      46873,
+      167614,
+      24407,
+      375,
+      46872,
+      46874
+    ],
+    "n_clips": 7,
+    "theme": "mystery",
+    "query": "terracotta army,terra cotta soldiers,qin warriors,terracotta warriors,terra cotta,terracotta army,terracotta army,terracotta army",
+    "fact_id": "mystery-tentara-terakota",
+    "hook": "Tentara terakota tidak dicetak sama... masing-masing punya wajah sendiri.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "ambient-anxiety.mp3",
+    "vo_duration": 58.75,
+    "timestamp": "2026-11-20T07:50:48+08:00",
+    "caption": "Tentara terakota tidak dicetak sama... masing-masing punya wajah sendiri.\n\n#RahasiaDunia #Misteri #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "1473503591415603",
+    "reel_post_id": "122102152365552728",
+    "reel_url": "https://www.facebook.com/reel/1473503591415603/",
+    "story": {
+      "ok": true,
+      "video_id": "2120167891968906",
+      "post_id": "1668006611383028"
+    }
+  },
+  {
+    "id": 137573,
+    "clip_ids": [
+      137573,
+      128150,
+      30087,
+      128259,
+      16138
+    ],
+    "n_clips": 5,
+    "theme": "mystery",
+    "query": "petra,petra jordan,rock cut temple,canyon petra,petra jordan,rock temple,petra jordan,petra jordan",
+    "fact_id": "mystery-petra",
+    "hook": "Kota Petra diukir pada tebing merah jambu... bukan dibangun batu demi batu.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "hidden-truth.mp3",
+    "vo_duration": 59.52,
+    "timestamp": "2026-11-20T20:41:39+08:00",
+    "caption": "Kota Petra diukir pada tebing merah jambu... bukan dibangun batu demi batu.\n\n#RahasiaDunia #Misteri #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "1131921162935718",
+    "reel_post_id": "122102694981552728",
+    "reel_url": "https://www.facebook.com/reel/1131921162935718/",
+    "story": {
+      "ok": true,
+      "video_id": "2382700165863682",
+      "post_id": "1170259352006696"
     }
   },
   {

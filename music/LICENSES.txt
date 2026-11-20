@@ -119,3 +119,29 @@ Penggunaan
 Trek dipilih acak sesuai tema video, dipotong sepanjang klip, fade in/out
 1,5 detik, lalu dinormalisasi sekitar -16 LUFS, lalu dicampur ke Reel dan
 Story Facebook. Boleh dipakai komersial tanpa atribusi.
+
+Tema inspirasi (ditambah 20 Nov 2026)
+--------------------------------------
+Semua tetap CC0 1.0 dari katalog FreePD (cermin https://github.com/0lhi/FreePD, branch stream).
+Judul asli sesuai nama file sumber. Artis tercatat di metadata sumber bila ada
+(Alexander Nakarada, Kevin MacLeod, Rafael Krux, dan lain-lain).
+
+[mindset] nostalgic-piano.mp3          <- Romance/Nostalgic Piano.mp3
+[mindset] romantic-inspiration.mp3     <- Romance/Romantic Inspiration.mp3
+[mindset] novus-initium.mp3            <- Scoring/Novus Initium.mp3
+[mindset] wisdom-in-the-sun.mp3        <- Miscellaneous/Wisdom in the Sun.mp3
+
+[disiplin] honor-bound.mp3             <- Epic/Honor Bound.mp3
+[disiplin] final-step.mp3              <- Scoring/Final Step.mp3
+[disiplin] inspiration.mp3             <- Upbeat/Inspiration.mp3
+[disiplin] one-step-closer.mp3         <- Miscellaneous/One Step Closer.mp3
+
+[kisah] travelers-notebook.mp3         <- Scoring/Travelers Notebook.mp3
+[kisah] landras-dream.mp3             <- Romance/Landra's Dream.mp3
+[kisah] go-on-without-me.mp3          <- Epic/Go On Without Me.mp3
+[kisah] dreams-of-vain.mp3            <- Scoring/Dreams of Vain.mp3
+
+[stoik] lonely-mountain.mp3            <- Epic/Lonely Mountain.mp3
+[stoik] ice-and-snow.mp3              <- Scoring/Ice and Snow.mp3
+[stoik] parhelion.mp3                 <- Romance/Parhelion.mp3
+[stoik] journey-of-hope.mp3           <- Miscellaneous/Journey of Hope.mp3

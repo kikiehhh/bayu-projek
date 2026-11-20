@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one themed episode (4-8 matched Pixabay clips, Indonesian VO) and publish it as a Reel and a Story."""
+"""Build one inspirational 9:16 episode and publish it as a Facebook Reel+Story, plus YouTube Short (TikTok optional)."""
 
 from __future__ import annotations
 
@@ -57,44 +57,44 @@ ZONE = ZoneInfo("Asia/Makassar")
 ZONE_LABEL = "WITA"
 
 THEMES: dict[str, list[str]] = {
-    "space": ["space", "galaxy", "universe"],
-    "mystery": ["mystery", "dark", "fog", "abandoned"],
-    "nature": ["nature", "forest", "waterfall", "mountains"],
-    "ocean": ["ocean", "underwater", "sea", "waves"],
+    "mindset": ["sunrise", "silhouette", "mountain sunrise", "window light"],
+    "disiplin": ["running", "mountain climber", "athlete training", "early morning"],
+    "kisah": ["city night", "old books", "candle", "writing desk"],
+    "stoik": ["ocean waves", "mountain peak", "sunset silhouette", "lonely road"],
 }
 
 CAPTIONS: dict[str, list[str]] = {
-    "space": [
-        "Di luar sana, masih banyak yang belum kita pahami.",
-        "Langit malam menyimpan rahasia yang tak terduga.",
-        "Galaksi ini lebih luas dari yang kita bayangkan.",
-        "Di antara bintang-bintang, kita hanya setitik debu.",
+    "mindset": [
+        "Cara kamu memandang hari ini, merakit hari-hari berikutnya.",
+        "Pikiran yang dilatih, pelan-pelan menjadi arah.",
+        "Tidak semua yang terasa berat berarti kamu berada di jalan yang salah.",
+        "Satu keputusan kecil bisa mengubah musim dalam hidupmu.",
     ],
-    "mystery": [
-        "Ada yang tersembunyi di balik kabut ini.",
-        "Tidak semua yang gelap berarti kosong.",
-        "Tempat ini menyimpan cerita yang tak pernah diceritakan.",
-        "Semakin lama dipandang, semakin banyak yang terasa janggal.",
+    "disiplin": [
+        "Disiplin adalah kasih sayang pada dirimu di masa depan.",
+        "Yang hebat jarang datang dari semangat sesaat.",
+        "Janji yang ditepati ketika sepi, itulah yang membangunmu.",
+        "Langkah yang berulang lebih kuat daripada niat yang meriah.",
     ],
-    "nature": [
-        "Alam selalu punya cara untuk membuat kita terdiam.",
-        "Di hutan, waktu seperti berjalan pelan.",
-        "Keindahan seperti ini tak butuh banyak kata.",
-        "Di sini, dunia terasa lebih jujur.",
+    "kisah": [
+        "Ada manusia yang bangun dari jatuh, lalu menulis sejarahnya sendiri.",
+        "Kerja sunyi sering lebih lama dari tepuk tangan.",
+        "Kisah besar hampir selalu dimulai dari hari yang biasa.",
+        "Yang kita kagumi hari ini, dulu juga pernah meragukan dirinya.",
     ],
-    "ocean": [
-        "Di bawah permukaan, dunia lain sedang bergerak.",
-        "Laut menyimpan lebih banyak rahasia daripada daratan.",
-        "Gelombang ini sudah mengembara lebih jauh dari kita.",
-        "Yang terlihat di permukaan hanyalah sebagian kecil ceritanya.",
+    "stoik": [
+        "Tidak semua bisa kamu ubah. Tapi sikapmu, selalu bisa.",
+        "Tenang bukan berarti menyerah. Kadang itu adalah kekuatan.",
+        "Yang hilang mengajarkan, yang tersisa menuntun.",
+        "Di tengah gelombang, ada bagian dari dirimu yang tetap bisa memilih.",
     ],
 }
 
 HASHTAGS: dict[str, str] = {
-    "space": "#RahasiaDunia #LuarAngkasa #Galaksi #Universe",
-    "mystery": "#RahasiaDunia #Misteri #Tersembunyi",
-    "nature": "#RahasiaDunia #Alam #Nature",
-    "ocean": "#RahasiaDunia #Laut #Ocean",
+    "mindset": "#RahasiaDunia #Mindset #Motivasi #PengembanganDiri",
+    "disiplin": "#RahasiaDunia #Disiplin #KerjaKeras #Motivasi",
+    "kisah": "#RahasiaDunia #Inspirasi #KisahNyata #Motivasi",
+    "stoik": "#RahasiaDunia #PelajaranHidup #Filosofi #Motivasi",
 }
 
 MIN_PREF_SEC = 8
@@ -1302,13 +1302,136 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--theme", choices=sorted(THEMES), help="Force a theme (optional)")
     p.add_argument("--fact", help="Force a fact id from facts.json (optional, dry-run/testing)")
     p.add_argument("--output", help="Where to write the dry-run video (optional)")
+    p.add_argument(
+        "--youtube-only",
+        action="store_true",
+        help="Upload an existing video to YouTube only (no Facebook post)",
+    )
+    p.add_argument("--video", help="Existing mp4 for --youtube-only")
     return p.parse_args(argv)
+
+
+def _fact_by_id(fact_id: str | None) -> dict | None:
+    if not fact_id:
+        return None
+    facts = episode.load_facts(BASE)
+    for items in facts.values():
+        for fact in items:
+            if fact.get("id") == fact_id:
+                return fact
+    return None
+
+
+def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
+    """YouTube + optional TikTok. Never raise; never break a Facebook success."""
+    import youtube_upload
+    import tiktok_upload
+    import mailer
+
+    youtube_upload.log = log
+    youtube_upload.register_secret = register_secret
+    youtube_upload.scrub = scrub
+    tiktok_upload.log = log
+    tiktok_upload.register_secret = register_secret
+
+    hook = str(meta.get("hook") or "")
+    script = str(meta.get("script") or "")
+    theme = str(meta.get("theme") or "")
+    tags = HASHTAGS.get(theme) or "#RahasiaDunia #Motivasi"
+    yt = youtube_upload.publish_youtube_short(BASE, video, hook, script, tags)
+    youtube_upload.write_job_summary(yt)
+    if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
+        mailer.send_alert(
+            "Token YouTube bermasalah",
+            yt.get("error") or "Refresh token YouTube gagal. Periksa mode Testing dan OAuth.",
+        )
+    title = youtube_upload.yt_title(hook)
+    tt = tiktok_upload.publish_tiktok(video, title)
+    return yt, tt
+
+
+def _youtube_only(video: Path, fact_id: str | None) -> int:
+    """Upload an already-rendered video to YouTube; do not post to Facebook."""
+    import youtube_upload
+    import tiktok_upload
+
+    youtube_upload.log = log
+    youtube_upload.register_secret = register_secret
+    youtube_upload.scrub = scrub
+    tiktok_upload.log = log
+    tiktok_upload.register_secret = register_secret
+
+    if not video.is_file():
+        log("ERROR", f"Video not found: {video}")
+        return 1
+    fact = _fact_by_id(fact_id) or {}
+    hook = str(fact.get("hook") or "")
+    script = str(fact.get("script") or "")
+    if fact_id and (not hook or not script):
+        for rec in reversed(load_posted()):
+            if rec.get("fact_id") == fact_id:
+                hook = hook or str(rec.get("hook") or "")
+                script = script or str(rec.get("script") or "")
+                break
+    hook = hook or "Rahasia Dunia"
+    theme = ""
+    if fact_id:
+        facts = episode.load_facts(BASE)
+        for tname, items in facts.items():
+            if any(f.get("id") == fact_id for f in items):
+                theme = tname
+                break
+    tags = HASHTAGS.get(theme) or "#RahasiaDunia #Motivasi"
+    meta = {"hook": hook, "script": script, "theme": theme, "fact_id": fact_id}
+    yt, tt = _share_to_other_platforms(video, meta)
+    print(f"YT_OK={int(bool(yt.get('ok')))}", flush=True)
+    print(f"YT_URL={yt.get('url') or ''}", flush=True)
+    print(f"YT_ID={yt.get('video_id') or ''}", flush=True)
+    print(f"YT_PRIVACY={yt.get('privacy_status') or ''}", flush=True)
+    print(f"YT_LOCKED_PRIVATE={int(bool(yt.get('locked_private')))}", flush=True)
+    if yt.get("error"):
+        print(f"YT_ERROR={yt.get('error')}", flush=True)
+    if tt.get("ok") or not tt.get("skipped"):
+        print(f"TIKTOK_OK={int(bool(tt.get('ok')))}", flush=True)
+        if tt.get("error"):
+            print(f"TIKTOK_ERROR={tt.get('error')}", flush=True)
+    # Record on the existing fact entry when possible; otherwise append a note-only record.
+    if yt.get("ok") or (tt.get("ok")):
+        records = load_posted()
+        updated = False
+        if fact_id:
+            for rec in reversed(records):
+                if rec.get("fact_id") == fact_id:
+                    rec["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
+                    if tt.get("ok") or not tt.get("skipped"):
+                        rec["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+                    updated = True
+                    break
+        if updated:
+            save_posted(records)
+            log("INFO", f"Updated posted.json with YouTube id={yt.get('video_id')}")
+        else:
+            rec = record_from_meta(
+                {"fact_id": fact_id, "hook": hook, "theme": theme, "caption": "", "clip_ids": []},
+                None, None,
+            )
+            rec["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
+            if tt.get("ok") or not tt.get("skipped"):
+                rec["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+            rec["note"] = "youtube-only"
+            append_record(records, rec)
+    return 0 if yt.get("ok") or yt.get("skipped") else 1
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if args.test_local:
         return run_local_audio_test(args.theme)
+    if getattr(args, "youtube_only", False):
+        if not args.video:
+            log("ERROR", "--youtube-only membutuhkan --video")
+            return 1
+        return _youtube_only(Path(args.video).expanduser().resolve(), getattr(args, "fact", None))
     if args.dry_run:
         out = Path(args.output).expanduser().resolve() if args.output else None
         return run_dry_run(args.theme, out, fact_id=getattr(args, "fact", None))
@@ -1334,15 +1457,24 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             reel, story_result = publish_pair(token, dest, meta["caption"])
             record = record_from_meta(meta, reel, story_result)
+            try:
+                yt, tt = _share_to_other_platforms(dest, meta)
+                record["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
+                if tt.get("ok") or not tt.get("skipped"):
+                    record["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+            except Exception as exc:  # noqa: BLE001
+                log("WARN", f"YouTube/TikTok share failed (Facebook already posted): {exc}")
             append_record(records, record)
             if story_result.get("ok"):
-                log("INFO", f"Done. Reel {record.get('reel_url')} fact={record.get('fact_id')}")
+                log("INFO", f"Done. Reel {record.get('reel_url')} fact={record.get('fact_id')} yt={record.get('youtube', {}).get('url')}")
                 print(f"REEL_URL={record.get('reel_url')}", flush=True)
                 print(f"REEL_ID={record.get('reel_id')}", flush=True)
                 print(f"STORY_ID={record.get('story', {}).get('post_id')}", flush=True)
                 print(f"FACT_ID={record.get('fact_id')}", flush=True)
                 print(f"CLIPS={','.join(str(i) for i in record.get('clip_ids') or [])}", flush=True)
                 print(f"THEME={record.get('theme')}", flush=True)
+                print(f"YT_URL={record.get('youtube', {}).get('url') or ''}", flush=True)
+                print(f"YT_PRIVACY={record.get('youtube', {}).get('privacy_status') or ''}", flush=True)
                 return 0
             last_error = f"Reel published but Story failed for fact={record.get('fact_id')}"
             print(f"REEL_URL={record.get('reel_url') or ''}", flush=True)
@@ -1351,15 +1483,35 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FACT_ID={record.get('fact_id')}", flush=True)
             print(f"THEME={record.get('theme')}", flush=True)
             log("ERROR", last_error)
+            try:
+                import mailer
+                mailer.send_alert("Story Facebook gagal", last_error)
+            except Exception:
+                pass
             return 1
 
         log("ERROR", f"Both attempts failed: {last_error}")
+        try:
+            import mailer
+            mailer.send_alert("Poster gagal sebelum unggah", last_error)
+        except Exception:
+            pass
         return 1
     except PostError as exc:
         log("ERROR", str(exc))
+        try:
+            import mailer
+            mailer.send_alert("Poster gagal", str(exc))
+        except Exception:
+            pass
         return 1
     except Exception as exc:
         log("ERROR", f"Unexpected error: {type(exc).__name__}: {exc}")
+        try:
+            import mailer
+            mailer.send_alert("Poster gagal (kesalahan tak terduga)", f"{type(exc).__name__}: {exc}")
+        except Exception:
+            pass
         return 1
     finally:
         shutil.rmtree(workdir, ignore_errors=True)

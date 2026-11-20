@@ -1,48 +1,73 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke Facebook Reels dan Story halaman **Rahasia dunia**.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional dan dilewati jika rahasianya belum diisi.
 
 Isi setiap episode:
 
 - **4–8 klip Pixabay** yang cocok dengan narasi, digabung jadi satu video vertikal
-- **Narasi bahasa Indonesia** yang dalam, pelan, dan dramatis, dengan suara pria (Microsoft Edge TTS `id-ID-ArdiNeural`, rate `-13%`, pitch `-10Hz`, plus pemrosesan audio ringan). Ini gaya misteri, bukan kloning suara orang sungguhan. Naskah dibuka dengan hook seperti *Tahukah kamu...*
-- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **dua outro** di akhir setiap video, diucapkan dengan suara yang sama: *Jika kamu tidak mengikuti Rahasia Dunia, mungkin kamu tidak akan menemui konten seperti ini lagi.* Lalu: *Jika kamu sudah mengikuti Rahasia Dunia, selamat, kamu akan berkembang setiap hari.*
-- **Musik latar** yang dilemahkan saat suara narasi berbicara
-- **Keterangan Facebook** memakai hook fakta tersebut
+- **Narasi bahasa Indonesia** yang dalam, pelan, dan sinematik, dengan suara pria (Microsoft Edge TTS `id-ID-ArdiNeural`, preset default `a`: rate `-18%`, pitch `-15Hz`, plus EQ hangat, kompresi, dan reverb ringan). Ini gaya motivasi, bukan kloning suara orang sungguhan.
+- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **dua outro** di akhir setiap video, diucapkan dengan suara yang sama:
+  1. *Jika kamu belum mengikuti Rahasia Dunia, siapa tahu ini kali terakhir kita bertemu.*
+  2. *Jika kamu sudah bersama Rahasia Dunia, selamat... kamu sedang tumbuh, setiap hari.*
+- **Musik latar** (CC0, lebih emosional/sinematik) yang dilemahkan saat suara narasi berbicara
+- **Keterangan Facebook** memakai hook fakta tersebut; judul YouTube memakai hook yang sama plus `#Shorts`
 
-Tema dipilih acak: luar angkasa, misteri, alam, dan laut. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json` (puluhan fakta akurat per tema, naskah sekitar 45–50 detik). Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan ke Facebook. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
+Tema dipilih acak: **mindset**, **disiplin**, **kisah** (cerita nyata yang menginspirasi), dan **stoik**. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json` (64 naskah asli, akurat, sekitar satu menit termasuk outro). Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
+
+Jika unggahan YouTube gagal, unggahan Facebook yang sudah berhasil **tetap dihitung sukses** (job tetap hijau, peringatan tampil di ringkasan job). TikTok juga tidak boleh menggagalkan Facebook atau YouTube.
 
 Jadwal di GitHub Actions (gratis, tanpa Grok):
 
-- pukul **07.00 WITA** (23:00 UTC)
-- pukul **20.00 WITA** (12:00 UTC)
+- Poster: sekitar **06.43 WITA** dan **19.43 WITA** (cron lebih awal karena antrean GitHub, target terbit mendekati 07.00 dan 20.00 WITA)
+- Laporan email harian: pukul **06.30 WITA** (22:30 UTC), ke `kiki.tanjung45@gmail.com`
 
 ---
 
-## Yang perlu diisi di repositori (sudah disetel)
+## Yang perlu diisi di repositori
 
 Di Settings → Secrets and variables → Actions:
 
-- `FB_PAGE_TOKEN` (secret) — token halaman yang tidak kedaluwarsa
+Wajib untuk poster Facebook:
+
+- `FB_PAGE_TOKEN` (secret) — token halaman
 - `PIXABAY_API_KEY` (secret) — kunci API Pixabay
 - `PAGE_ID` (variable) — `1541912895665344`
 
-Jangan pernah menaruh token atau kunci di `config.json`, di README, atau di commit.
+Untuk YouTube Shorts (dilewati jika kosong):
+
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`
+
+Untuk email laporan dan peringatan (dilewati jika kosong atau app password bukan 16 karakter):
+
+- `GMAIL_USER` — `kiki.tanjung45@gmail.com`
+- `GMAIL_APP_PASSWORD` — app password Gmail 16 karakter (bukan password biasa)
+
+Opsional TikTok Content Posting API (dilewati jika kosong; aplikasi TikTok biasanya perlu lolos review dulu):
+
+- `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`
+
+Jangan pernah menaruh token, kunci, atau app password di `config.json`, di README, atau di commit.
+
+### Catatan YouTube (mode Testing)
+
+Aplikasi Google masih di mode Testing, jadi **refresh token biasanya kedaluwarsa sekitar 7 hari**. Jika muncul `invalid_grant`, ulangi OAuth atau publikasikan aplikasi (Branding: homepage + URL kebijakan privasi; jika video dikunci private, mungkin perlu formulir audit YouTube API). Cakupan token saat ini hanya `youtube.upload`, jadi laporan harian **tidak** mengambil jumlah tayangan YouTube.
 
 ---
 
 ## Menjalankan manual
 
-Di tab **Actions** → **Post to Facebook** → **Run workflow**:
+Di tab **Actions** → **Post to Facebook, YouTube, and optional TikTok** → **Run workflow**:
 
-- Biarkan **dry_run** tercentang untuk tes (unduh + narasi + ffmpeg + musik, **tidak** unggah ke Facebook).
-- Hilangkan centang dry_run hanya jika Anda memang ingin mengunggah Reel + Story sekarang.
+- Biarkan **dry_run** tercentang untuk tes (unduh + narasi + ffmpeg + musik, **tidak** unggah).
+- Hilangkan centang dry_run hanya jika Anda memang ingin mengunggah sekarang.
+
+Untuk mengirim laporan email sekarang: tab **Actions** → **Daily report email** → **Run workflow**.
 
 ---
 
 ## Menjalankan di komputer sendiri
 
-Perlu Python 3.10+, ffmpeg, dan font DejaVu Sans (di Ubuntu: `fonts-dejavu-core`). Isi `config.json` (salin dari contoh di bawah) atau set env `FB_PAGE_TOKEN`, `PIXABAY_API_KEY`, dan `PAGE_ID`.
+Perlu Python 3.10+, ffmpeg, dan font DejaVu Sans (di Ubuntu: `fonts-dejavu-core`). Isi `config.json` (salin dari contoh di bawah) atau set env yang sesuai. Rahasia YouTube/Gmail/TikTok boleh lewat env atau file di folder `secrets/` (folder ini di-gitignore).
 
 ```json
 {
@@ -56,13 +81,15 @@ Perlu Python 3.10+, ffmpeg, dan font DejaVu Sans (di Ubuntu: `fonts-dejavu-core`
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python post_one.py --dry-run                 # tes, tidak unggah
-.venv/bin/python post_one.py --dry-run --output test_upgrade.mp4
-.venv/bin/python post_one.py                           # unggah satu Reel + Story
+.venv/bin/python post_one.py --dry-run --output test_inspire.mp4
+.venv/bin/python post_one.py                           # unggah Reel + Story + YouTube
+.venv/bin/python post_one.py --youtube-only --video file.mp4 --fact ID
+.venv/bin/python daily_report.py                       # laporan harian (email jika rahasia ada)
 ```
 
 Di server Grok, perintah rutin tetap `python3 /workspace/fbreels/post_one.py` (skrip akan memakai `.venv` jika perlu).
 
-Video/fakta yang sudah diunggah tercatat di `posted.json` agar tidak diulang. Workflow akan meng-commit file ini kembali ke repo setelah jalan sukses.
+Video/fakta yang sudah diunggah tercatat di `posted.json` agar tidak diulang. Workflow poster akan meng-commit file ini kembali ke repo setelah jalan sukses.
 
 Musik di folder `music/` berlisensi CC0 1.0 (katalog FreePD). Rincian: `music/LICENSES.txt`.
 
