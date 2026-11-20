@@ -181,5 +181,47 @@
       "video_id": "2382700165863682",
       "post_id": "1170259352006696"
     }
+  },
+  {
+    "id": 377906,
+    "clip_ids": [
+      377906,
+      201968,
+      220828,
+      55527,
+      384849,
+      266796,
+      377904,
+      377906,
+      201968,
+      220828
+    ],
+    "n_clips": 10,
+    "theme": "stoik",
+    "query": "sunset village road,evening tea window,person walking home dusk,lamp warm room,moon rising quiet,sunset,sunset village road,sunset village road",
+    "fact_id": "stoik-cukup-hari-ini",
+    "hook": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat?",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "music": "piano-etude.mp3",
+    "vo_duration": 59.78,
+    "timestamp": "2026-11-21T07:41:48+08:00",
+    "caption": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat?\n\n#RahasiaDunia #PelajaranHidup #Filosofi #Motivasi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "2230614657499265",
+    "reel_post_id": "122103100743552728",
+    "reel_url": "https://www.facebook.com/reel/2230614657499265/",
+    "story": {
+      "ok": true,
+      "video_id": "1697176535366360",
+      "post_id": "2029075691113018"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "673zBPJBX7g",
+      "url": "https://www.youtube.com/shorts/673zBPJBX7g",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
   }
 ]
