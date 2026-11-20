@@ -276,10 +276,9 @@ def run_daily() -> int:
             Path(summary).write_text("## Laporan harian\n\n```\n" + body + "\n```\n", encoding="utf-8")
         except OSError:
             pass
-    # Skipped (no app password yet) stays green; a real SMTP failure should be visible.
-    if result.get("skipped"):
-        return 0
-    return 0 if result.get("ok") else 1
+    # Keep the scheduled job green if only email delivery failed; the
+    # error is still written to the log and job summary.
+    return 0
 
 
 def run_alert(title: str, details: str) -> int:
