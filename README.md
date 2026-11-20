@@ -2,6 +2,8 @@
 
 Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional dan dilewati jika rahasianya belum diisi.
 
+Gaya visual mengikuti semangat sinematik yang tenang: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada satu atau dua punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Musik ambient/cello (CC0) terdengar di bawah suara, sekitar -15 dB. Narator bisa dipilih (`--voice-candidate v1` atau `v3`); pilihan default akhir belum dikunci.
+
 Isi setiap episode:
 
 - **4–8 klip Pixabay** yang cocok dengan narasi, digabung jadi satu video vertikal

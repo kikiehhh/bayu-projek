@@ -744,17 +744,42 @@ def assemble_episode(
         d = duration_of(hit) or episode.ffprobe_duration(raw)
         paths.append(raw)
         durs.append(float(d))
-    pieces = episode.allocate_pieces(vo_dur, durs)
-    kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= (episode.MIN_PIECE - 0.2)]
-    if len(kept) < episode.MIN_CLIPS:
-        raise PostError("Not enough usable clip duration to stitch")
-    segs: list[Path] = []
-    used_hits = []
-    for i, (hit, raw, take) in enumerate(kept):
-        seg = workdir / f"seg_{i}.mp4"
-        episode.vertical_segment(raw, seg, take)
-        segs.append(seg)
-        used_hits.append(hit)
+    timeline = episode.load_timeline(srt)
+    shots = episode.plan_visual_shots(timeline) if timeline else []
+    clip_shots = [s for s in shots if s.get("kind") in ("clip", "logo")]
+    if not shots:
+        pieces = episode.allocate_pieces(vo_dur, durs)
+        kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= (episode.MIN_PIECE - 0.2)]
+        if len(kept) < episode.MIN_CLIPS:
+            raise PostError("Not enough usable clip duration to stitch")
+        segs: list[Path] = []
+        used_hits = []
+        for i, (hit, raw, take) in enumerate(kept):
+            seg = workdir / f"seg_{i}.mp4"
+            episode.vertical_segment(raw, seg, take)
+            segs.append(seg)
+            used_hits.append(hit)
+    else:
+        if len(paths) < episode.MIN_CLIPS:
+            raise PostError("Not enough usable clip duration to stitch")
+        segs = []
+        used_hits = []
+        clip_i = 0
+        for i, shot in enumerate(shots):
+            seg = workdir / f"seg_{i}.mp4"
+            kind = shot.get("kind")
+            take = float(shot.get("duration") or episode.MIN_PIECE)
+            if kind == "black":
+                episode.make_black_segment(seg, take)
+            else:
+                raw = paths[clip_i % len(paths)]
+                hit = picks[clip_i % len(picks)]
+                episode.vertical_segment(raw, seg, take, logo=(kind == "logo"))
+                used_hits.append(hit)
+                clip_i += 1
+            segs.append(seg)
+        if not used_hits:
+            raise PostError("Not enough usable clip duration to stitch")
     stitched = workdir / "stitched.mp4"
     episode.concat_segments(segs, stitched)
     music = pick_music(theme)
@@ -830,6 +855,18 @@ def media_duration(path: Path) -> float:
 
 
 def pick_music(theme: str) -> Path | None:
+    atmos = MUSIC_DIR / "atmos"
+    preferred: list[Path] = []
+    if atmos.is_dir():
+        names = set(episode.PREFERRED_ATMOS)
+        for pth in atmos.iterdir():
+            if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS:
+                if pth.stem in names or not names:
+                    preferred.append(pth)
+        if not preferred:
+            preferred = [pth for pth in atmos.iterdir() if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS]
+        if preferred:
+            return random.choice(preferred)
     folder = MUSIC_DIR / theme
     if not folder.is_dir():
         return None
@@ -1308,6 +1345,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Upload an existing video to YouTube only (no Facebook post)",
     )
     p.add_argument("--video", help="Existing mp4 for --youtube-only")
+    p.add_argument(
+        "--voice-candidate",
+        choices=sorted(episode.VOICE_CANDIDATES),
+        default=None,
+        help="Narrator candidate: v1 (Ardi) or v3 (Remy). Interim default is v1 until a pick is made.",
+    )
     return p.parse_args(argv)
 
 
@@ -1425,6 +1468,8 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if getattr(args, "voice_candidate", None):
+        episode.apply_voice_candidate(args.voice_candidate)
     if args.test_local:
         return run_local_audio_test(args.theme)
     if getattr(args, "youtube_only", False):

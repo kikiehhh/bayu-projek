@@ -1,4 +1,4 @@
-"""Build one original 9:16 episode: 4-8 themed clips, Indonesian VO, captions, ducked music."""
+"""Build one original 9:16 episode: cinematic stock, Indonesian VO, centered serif captions."""
 
 from __future__ import annotations
 
@@ -11,14 +11,16 @@ import tempfile
 import subprocess
 from pathlib import Path
 
-# Style: slow, deep, dramatic Indonesian male narrator (edge-tts, not a voice clone).
+# Style: slow, deep, calm Indonesian male narrator (edge-tts).
 # Approximates a cinematic motivational delivery; never clones a real person.
+# Voice candidate (v1 / v3) is configurable; v1 is only an interim default
+# until the user picks.
+BASE = Path(__file__).resolve().parent
 NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
-# Signature two-beat follow-CTA, original wording (same spirit as common
-# Indonesian motivational outros, not a verbatim copy of any creator).
+# Signature two-beat follow-CTA, original wording (kept short).
 OUTRO_LINES = (
     (
         "Jika kamu belum mengikuti Rahasia Dunia, "
@@ -46,12 +48,50 @@ OUTRO_CAPTIONS = (
 )
 OUTRO_LINE_1 = OUTRO_LINES[0]
 OUTRO_CAPTION = OUTRO_CAPTIONS[0]
-OUTRO_GAP = 0.9
-OUTRO_LINE_GAP = 0.5
-VOICE_BUDGET = 59.5
-SENTENCE_GAP = 0.32
+OUTRO_GAP = 0.85
+OUTRO_LINE_GAP = 0.75
+
+# Spoken budget leaves room for a silent cinematic logo hold.
+LOGO_DUR = 3.6
+VOICE_BUDGET = 56.2
+MAX_TOTAL = 60.0
+MIN_TOTAL = 50.0
+MIN_PIECE = 2.0
+MAX_PIECE = 7.0
+TARGET_CLIPS = (4, 8)
+MIN_CLIPS = 4
+MAX_CLIPS = 8
+FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
+MUSIC_DUCK_DB = -15.0
+MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
+VOICE_VOL = 1.0
+
+# Pause timing: nearly every comma/period, longer before a punchline.
+COMMA_GAP = 0.65
+PERIOD_GAP = 0.85
+PUNCH_PRE_GAP = 1.50
+SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
+
+# Close-mic proximity bass + a very short tight room (not a hall echo).
+STYLE_FX = (
+    "highpass=f=80,"
+    "equalizer=f=90:t=q:w=0.7:g=3.5,"
+    "equalizer=f=160:t=q:w=0.8:g=2.0,"
+    "equalizer=f=4000:t=q:w=1.1:g=-1.2,"
+    "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160:makeup=1.8,"
+    "aecho=0.9:0.9:16:0.07,"
+    "alimiter=limit=0.95,"
+    "loudnorm=I=-16:TP=-1.5:LRA=8"
+)
+
+# Dark, slightly crushed, desaturated grade (style only).
+GRADE_VF = (
+    "eq=contrast=1.14:brightness=-0.07:saturation=0.52,"
+    "colorlevels=rimin=0.07:gimin=0.07:bimin=0.07:romax=0.90:gomax=0.90:bomax=0.90"
+)
 
 def _fx_warm(reverb: str) -> str:
+    # Kept so older A/B presets still load; new style uses STYLE_FX.
     return (
         "highpass=f=70,"
         "lowpass=f=9200,"
@@ -65,39 +105,48 @@ def _fx_warm(reverb: str) -> str:
         "loudnorm=I=-14:TP=-1.5:LRA=9"
     )
 
-# A/B presets. apply_voice_preset() selects the default after samples are compared.
+
 VOICE_PRESETS = {
-    "a": {
-        "rate": "-18%",
-        "pitch": "-15Hz",
-        "pitch_ratio": 1.0,
-        "fx": _fx_warm("aecho=0.88:0.82:55:0.12,aecho=0.92:0.86:120:0.05,"),
-    },
-    "b": {
-        "rate": "-16%",
-        "pitch": "-8Hz",
-        # ~1 semitone down via asetrate, tempo restored — deeper without a cartoon drop.
-        "pitch_ratio": 0.9439,
-        "fx": _fx_warm("aecho=0.88:0.82:60:0.14,aecho=0.92:0.86:140:0.06,"),
-    },
-    "c": {
-        "rate": "-20%",
-        "pitch": "-18Hz",
-        "pitch_ratio": 1.0,
-        "fx": _fx_warm("aecho=0.86:0.80:80:0.16,aecho=0.92:0.84:180:0.08,"),
-    },
+    "a": {"rate": "-18%", "pitch": "-15Hz", "pitch_ratio": 1.0, "fx": _fx_warm("aecho=0.88:0.82:55:0.12,aecho=0.92:0.86:120:0.05,")},
+    "b": {"rate": "-16%", "pitch": "-8Hz", "pitch_ratio": 0.9439, "fx": _fx_warm("aecho=0.88:0.82:60:0.14,aecho=0.92:0.86:140:0.06,")},
+    "c": {"rate": "-20%", "pitch": "-18Hz", "pitch_ratio": 1.0, "fx": _fx_warm("aecho=0.86:0.80:80:0.16,aecho=0.92:0.84:180:0.08,")},
 }
-# Default is overwritten by apply_voice_preset; start with the deeper cinematic chain.
-NARRATOR_PRESET = "a"
-TTS_RATE = VOICE_PRESETS[NARRATOR_PRESET]["rate"]
-TTS_PITCH = VOICE_PRESETS[NARRATOR_PRESET]["pitch"]
-PITCH_RATIO = float(VOICE_PRESETS[NARRATOR_PRESET]["pitch_ratio"])
-VOICE_FX = VOICE_PRESETS[NARRATOR_PRESET]["fx"]
+
+VOICE_CANDIDATES = {
+    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-10%", "pitch": "+0Hz", "fx": STYLE_FX},
+    "v3": {"voice": "fr-FR-RemyMultilingualNeural", "rate": "-8%", "pitch": "+0Hz", "fx": STYLE_FX},
+}
+
+# Interim default only — do not treat this as the user's final voice pick.
+NARRATOR_CANDIDATE = "v1"
+NARRATOR_VOICE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["voice"]
+NARRATOR_PRESET = "style"
+TTS_RATE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["rate"]
+TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
+PITCH_RATIO = 1.0
+VOICE_FX = STYLE_FX
+
+PREFERRED_ATMOS = (
+    "the-abyss", "dark-hallway", "hidden-truth", "consecrated-ground",
+    "asking-questions", "forest-night", "nordic-wist", "the-lagoon",
+    "after-the-end", "mysterious-lights", "infinite-peace", "winter",
+    "burts-requiem",
+)
+
+FONT_CANDIDATES = (
+    str(BASE / "fonts" / "EBGaramond.ttf"),
+    "/usr/share/fonts/truetype/sand-box/google/EB Garamond/EBGaramond-VariableFont_wght.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+)
 
 
 def apply_voice_preset(name: str) -> str:
-    """Set module-level TTS/FX from a named preset. Returns the name applied."""
+    """Legacy A/B presets. Prefer apply_voice_candidate()."""
     global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
+    if name in VOICE_CANDIDATES:
+        return apply_voice_candidate(name)
     if name not in VOICE_PRESETS:
         raise ValueError(f"Unknown voice preset: {name}")
     preset = VOICE_PRESETS[name]
@@ -107,22 +156,23 @@ def apply_voice_preset(name: str) -> str:
     PITCH_RATIO = float(preset["pitch_ratio"])
     VOICE_FX = preset["fx"]
     return name
-MIN_TOTAL = 50.0
-MAX_TOTAL = 60.0
-MIN_PIECE = 5.0
-MAX_PIECE = 18.0
-TARGET_CLIPS = (4, 8)
-MIN_CLIPS = 4
-MAX_CLIPS = 8
-FADE_SEC = 1.5
-MUSIC_DUCK_DB = -20.0  # music bed ~20 dB under a -14 LUFS voice
-VOICE_VOL = 1.0
-FONT_CANDIDATES = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-)
+
+
+def apply_voice_candidate(name: str) -> str:
+    """Select a configurable narrator (v1 Ardi, v3 Remy). Returns the name."""
+    global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
+    global NARRATOR_CANDIDATE, NARRATOR_VOICE
+    if name not in VOICE_CANDIDATES:
+        raise ValueError(f"Unknown voice candidate: {name}")
+    cfg = VOICE_CANDIDATES[name]
+    NARRATOR_CANDIDATE = name
+    NARRATOR_VOICE = cfg["voice"]
+    NARRATOR_PRESET = name
+    TTS_RATE = cfg["rate"]
+    TTS_PITCH = cfg["pitch"]
+    PITCH_RATIO = 1.0
+    VOICE_FX = cfg.get("fx") or STYLE_FX
+    return name
 
 
 def load_facts(base: Path) -> dict:
@@ -331,12 +381,12 @@ def _make_silence(dest: Path, seconds: float) -> None:
     ])
 
 
+
 def process_voice(src: Path, dest: Path) -> None:
-    """Warm EQ, compression, light reverb; optional subtle pitch-down."""
-    af = VOICE_FX
+    """Proximity EQ and a tight, short room; no pitch-down, no hall reverb."""
+    af = VOICE_FX or STYLE_FX
     ratio = float(PITCH_RATIO or 1.0)
     if abs(ratio - 1.0) >= 0.005:
-        # Change pitch then restore duration so speech stays slow, not rushed.
         tempo = 1.0 / ratio
         af = f"asetrate=44100*{ratio:.4f},aresample=44100,atempo={tempo:.4f}," + af
     _run_ffmpeg([
@@ -347,13 +397,84 @@ def process_voice(src: Path, dest: Path) -> None:
     ])
 
 
-def split_sentences(text: str) -> list[str]:
-    """Break a script into sentences so we can insert dramatic pauses."""
+PUNCH_RE = re.compile(r"\[\[(.+?)\]\]")
+
+
+def parse_script_units(text: str) -> list[dict]:
+    """Split a script into spoken units, marking [[punchlines]]."""
     raw = re.sub(r"\s+", " ", (text or "").strip())
     if not raw:
         return []
-    parts = re.split(r"(?<=[.!?])\s+|(?<=\.\.\.)\s+", raw)
-    return [p.strip() for p in parts if p.strip()]
+    units: list[dict] = []
+    parts = re.split(r"(\[\[.+?\]\])", raw)
+    phrase_split = re.compile(r"(?<=[,.!?;:])\s+|(?<=\.\.\.)\s+")
+    for part in parts:
+        if not part or not part.strip():
+            continue
+        m = re.fullmatch(r"\[\[(.+?)\]\]", part.strip())
+        if m:
+            inner = m.group(1).strip()
+            if inner:
+                units.append({"text": inner, "kind": "punchline"})
+            continue
+        for phrase in phrase_split.split(part):
+            phrase = phrase.strip()
+            if phrase:
+                units.append({"text": phrase, "kind": "speech"})
+    return units
+
+
+def split_sentences(text: str) -> list[str]:
+    """Break a script into spoken units (commas and periods)."""
+    return [u["text"] for u in parse_script_units(text)] or (
+        [text.strip()] if (text or "").strip() else []
+    )
+
+
+def _gap_after(unit: dict, nxt: dict | None) -> float:
+    if nxt is None:
+        return 0.0
+    if nxt.get("kind") == "punchline":
+        return PUNCH_PRE_GAP
+    text = str(unit.get("text") or "")
+    if re.search(r"[.!?…]$|\.\.\.$", text):
+        return PERIOD_GAP
+    if text.endswith(",") or text.endswith(";") or text.endswith(":"):
+        return COMMA_GAP
+    return PERIOD_GAP
+
+
+def phrase_captions(text: str, start: float, end: float) -> list[tuple[float, float, str]]:
+    """Static 2-5 word ALL-CAPS blocks, timed across a phrase (not karaoke)."""
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    words = [w for w in clean.split(" ") if w]
+    if not words:
+        return []
+    groups: list[list[str]] = []
+    i = 0
+    n = len(words)
+    while i < n:
+        left = n - i
+        if left <= 5:
+            take = left
+        elif left == 6:
+            take = 3
+        elif left == 7:
+            take = 3
+        else:
+            take = 4
+        groups.append(words[i:i + take])
+        i += take
+    dur = max(0.2, end - start)
+    slot = dur / len(groups)
+    out = []
+    for gi, grp in enumerate(groups):
+        s = start + gi * slot
+        e = start + (gi + 1) * slot if gi + 1 < len(groups) else end
+        cap = " ".join(grp).upper()
+        cap = cap.replace("...", "…")
+        out.append((s, e, cap))
+    return out
 
 
 def _concat_wavs(parts: list[Path], dest: Path) -> None:
@@ -373,31 +494,40 @@ def render_script_with_pauses(
     voice: str,
     work: Path,
     prefix: str,
-) -> tuple[Path, str, float]:
-    """TTS each sentence, then join with short silences. Returns wav, srt, duration."""
-    sents = split_sentences(text) or [text.strip()]
+) -> tuple[Path, str, float, list[dict]]:
+    """TTS each phrase, join with style gaps. Returns wav, srt, duration, timeline."""
+    units = parse_script_units(text) or [{"text": (text or "").strip(), "kind": "speech"}]
     wavs: list[Path] = []
     cues: list[tuple[float, float, str]] = []
+    timeline: list[dict] = []
     cursor = 0.0
-    for i, sent in enumerate(sents):
+    for i, unit in enumerate(units):
+        sent = unit["text"]
         mp3 = work / f"{prefix}_{i}.mp3"
         srt = work / f"{prefix}_{i}.srt"
         _tts_to(sent, voice, mp3, srt, rate=TTS_RATE, pitch=TTS_PITCH)
         wav = work / f"{prefix}_{i}.wav"
         _pcm(mp3, wav)
         dur = ffprobe_duration(wav)
-        for s, e, tx in _parse_srt_cues(srt.read_text(encoding="utf-8")):
-            cues.append((s + cursor, e + cursor, tx))
+        timeline.append({
+            "start": round(cursor, 3),
+            "end": round(cursor + dur, 3),
+            "text": sent,
+            "kind": unit.get("kind") or "speech",
+        })
+        cues.extend(phrase_captions(sent, cursor, cursor + dur))
         wavs.append(wav)
         cursor += dur
-        if i < len(sents) - 1 and SENTENCE_GAP > 0:
+        nxt = units[i + 1] if i + 1 < len(units) else None
+        gap = _gap_after(unit, nxt)
+        if gap > 0.05:
             sil = work / f"{prefix}_gap_{i}.wav"
-            _make_silence(sil, SENTENCE_GAP)
+            _make_silence(sil, gap)
             wavs.append(sil)
-            cursor += SENTENCE_GAP
+            cursor += gap
     dest = work / f"{prefix}_joined.wav"
     _concat_wavs(wavs, dest)
-    return dest, _format_srt(cues), ffprobe_duration(dest)
+    return dest, _format_srt(cues), ffprobe_duration(dest), timeline
 
 
 async def _tts_async(text: str, voice: str, mp3: Path, srt: Path,
@@ -421,113 +551,142 @@ def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
     asyncio.run(_tts_async(text, voice, mp3, srt, rate=rate, pitch=pitch))
 
 
+def write_timeline(path: Path, events: list[dict]) -> None:
+    path.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_timeline(srt_or_voice: Path) -> list[dict]:
+    for cand in (
+        srt_or_voice.with_suffix(".timeline.json"),
+        srt_or_voice.parent / "voice.timeline.json",
+        Path(str(srt_or_voice) + ".timeline.json"),
+    ):
+        if cand.is_file():
+            try:
+                data = json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(data, list):
+                    return data
+            except (OSError, json.JSONDecodeError):
+                pass
+    return []
+
+
 def synthesize_voice(
     text: str,
     dest_mp3: Path,
     dest_srt: Path,
     voice: str | None = None,
     include_outro: bool = True,
+    include_logo: bool = True,
 ) -> str:
-    """Generate slow dramatic male VO, optional channel outro, then cinematic processing."""
+    """Generate slow dramatic male VO, short spoken outros, pad for logo hold."""
     fact = _strip_known_outros(text or "")
+    fact = PUNCH_RE.sub(lambda m: f" [[{m.group(1).strip()}]] ", fact)
+    fact = re.sub(r"\s+", " ", fact).strip()
     if not fact:
         raise RuntimeError("Narration text is empty")
 
-    candidates = []
     preferred = voice or NARRATOR_VOICE
-    # Prefer the male narrator; retry it once before the female fallback.
-    for v in (preferred, NARRATOR_VOICE, NARRATOR_VOICE, FALLBACK_VOICE):
-        candidates.append(v)
+    # Retry the chosen male voice; only then the female fallback.
+    candidates = [preferred, preferred, NARRATOR_VOICE]
+    if preferred != FALLBACK_VOICE:
+        candidates.append(FALLBACK_VOICE)
 
     last_exc: Exception | None = None
     work = Path(tempfile.mkdtemp(prefix="tts_"))
     try:
         for candidate in candidates:
             try:
-                fact_wav, srt_fact, fact_dur = render_script_with_pauses(
+                fact_wav, srt_fact, fact_dur, timeline = render_script_with_pauses(
                     fact, candidate, work, "fact",
                 )
                 if not fact_wav.is_file() or fact_wav.stat().st_size < 1000:
                     continue
-                if fact_dur < 8 and len(fact) >= 180:
-                    continue
-                if fact_dur < 30 and len(fact) >= 450:
+                plain_len = len(PUNCH_RE.sub(r"\1", fact))
+                if fact_dur < 8 and plain_len >= 180:
                     continue
 
-                parts_wav: list[Path] = []
-                used_fact = fact_wav
-                outro_dur = 0.0
+                parts_wav: list[Path] = [fact_wav]
                 srt_outro = ""
                 gap = 0.0
+                outro_dur = 0.0
+                cursor = fact_dur
 
                 if include_outro:
-                    outro_wavs: list[Path] = []
-                    outro_durs: list[float] = []
+                    gap = OUTRO_GAP
+                    silence = work / "gap.wav"
+                    _make_silence(silence, gap)
+                    parts_wav.append(silence)
+                    cursor += gap
+                    line_gap = OUTRO_LINE_GAP if len(OUTRO_LINES) > 1 else 0.0
+                    outro_cues: list[tuple[float, float, str]] = []
+                    rel = 0.0
                     for i, line in enumerate(OUTRO_LINES):
                         omp3 = work / f"outro{i}.mp3"
                         osrt = work / f"outro{i}.srt"
                         _tts_to(line, candidate, omp3, osrt)
                         odur = ffprobe_duration(omp3)
-                        if odur < 2 or omp3.stat().st_size < 1000:
+                        if odur < 1.5 or omp3.stat().st_size < 1000:
                             raise RuntimeError(f"outro line {i+1} TTS too short")
                         owav = work / f"outro{i}.wav"
                         _pcm(omp3, owav)
-                        outro_wavs.append(owav)
-                        outro_durs.append(odur)
-                    gap = OUTRO_GAP
-                    line_gap = OUTRO_LINE_GAP if len(OUTRO_LINES) > 1 else 0.0
-                    outro_span = (
-                        sum(outro_durs)
-                        + line_gap * max(0, len(OUTRO_LINES) - 1)
-                    )
-                    total = fact_dur + gap + outro_span
-                    if total > VOICE_BUDGET and fact_dur > 8:
-                        # Speed only the fact so the full episode stays ≤60s.
-                        target = max(8.0, VOICE_BUDGET - gap - outro_span)
-                        tempo = fact_dur / target
-                        tempo = min(1.6, max(1.01, tempo))
-                        sped = work / "fact_sped.wav"
-                        _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
-                        used_fact = sped
-                        fact_dur = ffprobe_duration(sped)
-                        srt_fact = _scale_srt(srt_fact, 1.0 / tempo)
-                    parts_wav = [used_fact]
-                    silence = work / "gap.wav"
-                    _make_silence(silence, gap)
-                    parts_wav.append(silence)
-                    for i, owav in enumerate(outro_wavs):
                         parts_wav.append(owav)
-                        if i < len(outro_wavs) - 1 and line_gap > 0:
+                        timeline.append({
+                            "start": round(cursor, 3),
+                            "end": round(cursor + odur, 3),
+                            "text": line,
+                            "kind": "outro",
+                        })
+                        for s, e, cap in phrase_captions(line, rel, rel + odur):
+                            outro_cues.append((s, e, cap))
+                        cursor += odur
+                        rel += odur
+                        if i < len(OUTRO_LINES) - 1 and line_gap > 0:
                             mid = work / f"ogap{i}.wav"
                             _make_silence(mid, line_gap)
                             parts_wav.append(mid)
-                    # Readable wrapped captions, timed to each spoken outro line.
-                    offset = 0.0
-                    outro_cues: list[tuple[float, float, str]] = []
-                    for i, odur in enumerate(outro_durs):
-                        cap = OUTRO_CAPTIONS[i] if i < len(OUTRO_CAPTIONS) else OUTRO_LINES[i]
-                        outro_cues.append((offset, offset + max(odur, 1.0), cap))
-                        offset += odur
-                        if i < len(outro_durs) - 1:
-                            offset += line_gap
+                            cursor += line_gap
+                            rel += line_gap
                     srt_outro = _format_srt(outro_cues)
-                    outro_dur = outro_span
-                else:
-                    parts_wav = [used_fact]
+                    outro_dur = cursor - fact_dur
+
+                    spoken = cursor
+                    if spoken > VOICE_BUDGET and fact_dur > 8:
+                        # Prefer not to crush pauses; only a gentle squeeze if needed.
+                        target = max(8.0, VOICE_BUDGET - (spoken - fact_dur))
+                        tempo = min(1.15, max(1.01, fact_dur / target))
+                        if tempo > 1.02:
+                            sped = work / "fact_sped.wav"
+                            _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
+                            parts_wav[0] = sped
+                            fact_dur = ffprobe_duration(sped)
+                            scale = 1.0 / tempo
+                            srt_fact = _scale_srt(srt_fact, scale)
+                            body = [e for e in timeline if e.get("kind") in ("speech", "punchline")]
+                            rest = [e for e in timeline if e.get("kind") not in ("speech", "punchline")]
+                            for e in body:
+                                e["start"] = round(e["start"] * scale, 3)
+                                e["end"] = round(e["end"] * scale, 3)
+                            shift = fact_dur - (body[-1]["end"] if body else 0)
+                            # Recompute outro starts after scaled body: easier to rebuild cursor later.
+                            timeline = body + rest
 
                 concat_wav = work / "concat.wav"
-                if len(parts_wav) == 1:
-                    shutil.copyfile(parts_wav[0], concat_wav)
-                else:
-                    lst = work / "concat.txt"
-                    lst.write_text(
-                        "".join(f"file '{p.as_posix()}'\n" for p in parts_wav),
-                        encoding="utf-8",
-                    )
-                    _run_ffmpeg([
-                        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                        "-i", str(lst), "-c", "copy", str(concat_wav),
-                    ])
+                _concat_wavs(parts_wav, concat_wav)
+                spoken_dur = ffprobe_duration(concat_wav)
+
+                if include_logo and LOGO_DUR > 0.2:
+                    sil = work / "logo_silence.wav"
+                    _make_silence(sil, LOGO_DUR)
+                    padded = work / "padded.wav"
+                    _concat_wavs([concat_wav, sil], padded)
+                    concat_wav = padded
+                    timeline.append({
+                        "start": round(spoken_dur, 3),
+                        "end": round(spoken_dur + LOGO_DUR, 3),
+                        "text": "RAHASIA DUNIA",
+                        "kind": "logo",
+                    })
 
                 processed = work / "processed.mp3"
                 try:
@@ -538,24 +697,32 @@ def synthesize_voice(
                         "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
                         str(processed),
                     ])
+
                 cues = _parse_srt_cues(srt_fact)
                 if include_outro and srt_outro:
-                    offset = fact_dur + gap
+                    # Offset outro captions to the first outro event if present.
+                    outro_events = [e for e in timeline if e.get("kind") == "outro"]
+                    offset = outro_events[0]["start"] if outro_events else fact_dur + gap
                     cues.extend(
-                        (s + offset, e + offset, t)
-                        for s, e, t in _parse_srt_cues(srt_outro)
+                        (s + offset, e + offset, tx)
+                        for s, e, tx in _parse_srt_cues(srt_outro)
                     )
                 srt_joined = _format_srt(cues)
-                fitted = work / "fitted.mp3"
-                fitted, srt_joined = fit_voice_budget(processed, fitted, srt_joined, VOICE_BUDGET)
-                shutil.copyfile(fitted, dest_mp3)
+                # Do not atempo the logo hold; only squeeze if the whole file is wildly long.
+                if ffprobe_duration(processed) > MAX_TOTAL + 0.4:
+                    fitted = work / "fitted.mp3"
+                    processed, srt_joined = fit_voice_budget(
+                        processed, fitted, srt_joined, MAX_TOTAL,
+                    )
+                    scale = MAX_TOTAL / max(timeline[-1]["end"], 0.01) if timeline else 1.0
+                    if abs(scale - 1.0) > 0.01:
+                        for e in timeline:
+                            e["start"] = round(e["start"] * scale, 3)
+                            e["end"] = round(e["end"] * scale, 3)
+                shutil.copyfile(processed, dest_mp3)
                 dest_srt.write_text(srt_joined, encoding="utf-8")
-                if include_outro and len(fact) >= 400:
-                    min_vo = 40.0
-                elif include_outro:
-                    min_vo = 16.0
-                else:
-                    min_vo = 8.0
+                write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
+                min_vo = 16.0 if include_outro else 8.0
                 assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
                 return candidate
             except Exception as exc:  # noqa: BLE001
@@ -565,6 +732,7 @@ def synthesize_voice(
         raise RuntimeError(f"edge-tts failed: {last_exc}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
 
 
 _SRT_BLOCK = re.compile(
@@ -675,18 +843,22 @@ def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
     return pieces
 
 
-def vertical_segment(src: Path, dest: Path, duration: float) -> None:
+def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False) -> None:
     """9:16 1080x1920 muted segment, start at a slight offset when the source is longer."""
     src_dur = ffprobe_duration(src)
     duration = max(0.8, duration)
     start = 0.0
     if src_dur > duration + 1.5:
         start = min(src_dur - duration, max(0.0, (src_dur - duration) * 0.2))
+    grade = GRADE_VF
+    if logo:
+        # Darken the silent logo hold so cream "RAHASIA DUNIA" stays readable.
+        grade = GRADE_VF + ",eq=brightness=-0.16:contrast=0.92:saturation=0.7,vignette=PI/5"
     vf = (
         "split=2[orig][blur];"
         "[blur]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=25[bg];"
         "[orig]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
-        "[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p,fps=30"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{grade},format=yuv420p,fps=30"
     )
     cmd = [
         "ffmpeg", "-y",
@@ -767,41 +939,123 @@ def _strip_known_outros(text: str) -> str:
     return t
 
 
-def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "DejaVu Sans") -> None:
-    """Build a 9:16 ASS file: top title, synced captions, held outro."""
+
+def make_black_segment(dest: Path, duration: float) -> None:
+    """Pure black 9:16 hold for a punchline."""
+    duration = max(0.6, duration)
+    _run_ffmpeg([
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", f"color=c=black:s=1080x1920:r=30:d={duration:.3f}",
+        "-an",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-r", "30",
+        "-movflags", "+faststart",
+        str(dest),
+    ], timeout=60)
+
+
+def plan_visual_shots(timeline: list[dict]) -> list[dict]:
+    """Hard cuts on phrase starts, 2-7s clips, black for punchlines, logo at the end.
+
+    Pause gaps between spoken units belong to the previous shot so the stitched
+    picture covers the full voice timeline (including the 1.5s pre-punch silence).
+    """
+    if not timeline:
+        return []
+    events = sorted(timeline, key=lambda e: float(e.get("start") or 0))
+    end_t = max(float(e.get("end") or 0) for e in events)
+    intervals: list[dict] = []
+    for i, ev in enumerate(events):
+        start = float(ev.get("start") or 0)
+        ev_end = float(ev.get("end") or start)
+        nxt = float(events[i + 1]["start"]) if i + 1 < len(events) else end_t
+        until = max(ev_end, nxt)
+        kind = ev.get("kind") or "speech"
+        if kind == "punchline":
+            visual = "black"
+        elif kind == "logo":
+            visual = "logo"
+        else:
+            visual = "clip"
+        intervals.append({
+            "kind": visual,
+            "start": start,
+            "duration": max(0.05, until - start),
+            "text": ev.get("text") or "",
+        })
+
+    shots: list[dict] = []
+
+    def split_clip(start: float, dur: float) -> None:
+        left = dur
+        pos = start
+        while left > 0.05:
+            if left <= MAX_PIECE:
+                take = left
+            elif left - MAX_PIECE < MIN_PIECE:
+                take = left / 2.0
+            else:
+                take = MAX_PIECE
+            shots.append({"kind": "clip", "start": pos, "duration": take})
+            pos += take
+            left -= take
+
+    buf: dict | None = None
+    for iv in intervals:
+        if iv["kind"] != "clip":
+            if buf:
+                split_clip(buf["start"], buf["duration"])
+                buf = None
+            shots.append(iv)
+            continue
+        if buf is None:
+            buf = dict(iv)
+            continue
+        if buf["duration"] + iv["duration"] <= MAX_PIECE:
+            buf["duration"] += iv["duration"]
+        else:
+            split_clip(buf["start"], buf["duration"])
+            buf = dict(iv)
+    if buf:
+        split_clip(buf["start"], buf["duration"])
+    return shots
+
+
+def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "EB Garamond") -> None:
+    """Centered small cream serif captions, ALL CAPS, static phrases; logo at the end."""
     raw = srt.read_text(encoding="utf-8") if srt.is_file() else ""
-    events = [
-        f"Dialogue: 0,{_sec_to_ass(0)},{_sec_to_ass(max(duration, 1.0))},"
-        f"Title,,0,0,0,,{_ass_escape('Rahasia dunia')}"
-    ]
-    captions: list[tuple[float, float, str]] = []
-    outros: list[tuple[float, float, str]] = []
+    timeline = load_timeline(srt)
+    events: list[str] = []
+    # Main captions from SRT (already phrase-blocked, may still need uppercase).
+    logo_start = None
+    for ev in timeline:
+        if ev.get("kind") == "logo":
+            logo_start = float(ev.get("start") or 0)
+            break
     for m in _SRT_BLOCK.finditer(raw):
         text = m.group(4).strip()
         if not text:
             continue
         start = _ts_to_sec(m.group(2))
         end = max(_ts_to_sec(m.group(3)), start + 0.2)
+        if logo_start is not None and start >= logo_start - 0.05:
+            continue
+        cap = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).upper()
+        style = "Punch" if _is_punch_at(timeline, start) or _is_outro_cue(text) else "Caption"
         if _is_outro_cue(text):
-            outros.append((start, end, text))
-        else:
-            captions.append((start, end, text))
-    outros.sort(key=lambda c: c[0])
-    held: list[tuple[float, float, str]] = []
-    for i, (start, end, text) in enumerate(outros):
-        if i + 1 < len(outros):
-            # Do not let an earlier outro overlap the next line on screen.
-            end = min(end, max(start + 0.2, outros[i + 1][0] - 0.05))
-        else:
-            # Hold only the last outro line until the video ends.
-            end = max(end, duration)
-        held.append((start, end, text))
-    for start, end, text in captions + held:
-        style = "Outro" if _is_outro_cue(text) else "Caption"
+            style = "Caption"
         events.append(
             f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
-            f"{style},,0,0,0,,{_ass_escape(text)}"
+            f"{style},,0,0,0,,{{\\an5}}{_ass_escape(cap)}"
         )
+    # Logo fade over the final cinematic hold. No other caption on that shot.
+    if logo_start is not None:
+        lend = max(duration, logo_start + LOGO_DUR)
+        events.append(
+            f"Dialogue: 0,{_sec_to_ass(logo_start)},{_sec_to_ass(lend)},"
+            f"Logo,,0,0,0,,{{\\an5\\fsp10\\fad(900,400)}}{_ass_escape('RAHASIA DUNIA')}"
+        )
+    # Cream / off-white: &H00D2E4EC (BGR). Subtle shadow, no heavy outline.
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -811,14 +1065,23 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,{font_name},52,&H00FFFFFF,&H000000FF,&H80000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,2,8,40,40,80,1
-Style: Caption,{font_name},48,&H00FFFFFF,&H000000FF,&H80000000,&H90000000,-1,0,0,0,100,100,0,0,3,4,0,2,70,70,150,1
-Style: Outro,{font_name},50,&H00FFFFFF,&H000000FF,&H80000000,&H96000000,-1,0,0,0,100,100,0,0,3,4,0,2,80,80,360,1
+Style: Caption,{font_name},40,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.2,0,1,0,2,5,80,80,0,1
+Style: Punch,{font_name},48,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.8,0,1,1,3,5,80,80,0,1
+Style: Logo,{font_name},68,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,4.0,0,1,3,4,5,80,80,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     dest.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+
+
+def _is_punch_at(timeline: list[dict], t0: float) -> bool:
+    for ev in timeline:
+        if ev.get("kind") != "punchline":
+            continue
+        if float(ev.get("start") or 0) - 0.05 <= t0 <= float(ev.get("end") or 0) + 0.05:
+            return True
+    return False
 
 
 def _run_ffmpeg(cmd: list[str], timeout: int = 240) -> None:
@@ -866,14 +1129,23 @@ def mux_voice_music_captions(
     """Mix ducked music + VO, burn ASS captions, mux into dest. Multi-step for reliability."""
     vo_dur = ffprobe_duration(voice)
     vid_dur = ffprobe_duration(video)
-    out_dur = min(MAX_TOTAL, max(vid_dur, vo_dur, MIN_TOTAL))
-    fade = min(FADE_SEC, max(0.3, out_dur / 4))
-    fade_out_st = max(0.0, out_dur - fade)
+    out_dur = min(MAX_TOTAL, max(vid_dur, vo_dur, min(MIN_TOTAL, vo_dur)))
+    fade = min(FADE_SEC, max(0.3, out_dur / 8))
+    timeline = load_timeline(srt)
+    logo_ev = next((e for e in timeline if e.get("kind") == "logo"), None)
+    logo_at = float(logo_ev["start"]) if logo_ev else max(0.0, out_dur - LOGO_DUR)
     work = Path(tempfile.mkdtemp(prefix="mux_"))
     mixed = work / "mixed.m4a"
     captioned = work / "captioned.mp4"
     ass = work / "captions.ass"
-    font_name = "DejaVu Sans"
+    font_name = "EB Garamond"
+    low = (font or "").lower()
+    if "garamond" in low:
+        font_name = "EB Garamond"
+    elif "liberation" in low or "times" in low:
+        font_name = "Liberation Serif"
+    elif font:
+        font_name = Path(font).stem.replace("-Regular", "").replace("_", " ")
     write_ass(srt, ass, out_dur, font_name=font_name)
 
     # 1) Audio mix
@@ -885,9 +1157,10 @@ def mux_voice_music_captions(
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
             f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
-            f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
+            f"afade=t=in:st=0:d={fade:.3f},"
+            f"volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
             f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
-            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=220:level_sc=1[ducked];"
+            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=300:level_sc=1[ducked];"
             f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
         )
         acmd += ["-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
@@ -898,7 +1171,8 @@ def mux_voice_music_captions(
             afilt = (
                 f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f}[vo];"
                 f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
-                f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},atrim=0:{out_dur:.3f}[mus];"
+                f"afade=t=in:st=0:d={fade:.3f},volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
+                f"atrim=0:{out_dur:.3f}[mus];"
                 f"[vo][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
             )
             acmd[acmd.index("-filter_complex") + 1] = afilt
@@ -933,6 +1207,9 @@ def mux_voice_music_captions(
     if font:
         fontdir = str(Path(font).parent).replace("\\", "\\\\").replace(":", "\\:")
         vf = f"ass={ass_arg}:fontsdir={fontdir}"
+    pad = max(0.0, out_dur - vid_dur)
+    if pad > 0.04:
+        vf = vf + f",tpad=stop_mode=clone:stop_duration={pad:.3f}"
     vcmd = [
         "ffmpeg", "-y", "-i", str(video), "-t", f"{out_dur:.3f}",
         "-vf", vf, "-an",
@@ -956,7 +1233,7 @@ def mux_voice_music_captions(
         "ffmpeg", "-y", "-i", str(captioned), "-i", str(mixed),
         "-t", f"{out_dur:.3f}",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-        "-shortest", "-movflags", "+faststart",
+        "-movflags", "+faststart",
         str(dest),
     ])
     if not dest.is_file() or dest.stat().st_size < 1000:

@@ -145,3 +145,26 @@ Judul asli sesuai nama file sumber. Artis tercatat di metadata sumber bila ada
 [stoik] ice-and-snow.mp3              <- Scoring/Ice and Snow.mp3
 [stoik] parhelion.mp3                 <- Romance/Parhelion.mp3
 [stoik] journey-of-hope.mp3           <- Miscellaneous/Journey of Hope.mp3
+
+[atmos] Dark ambient / slow strings (CC0, FreePD / 0lhi stream)
+Downloaded 20 Nov 2026 for a quieter cinematic bed under narration.
+No drums intended; pads, drones, and slow strings.
+
+the-abyss.mp3              <- Horror/The Abyss.mp3
+asking-questions.mp3       <- Horror/Asking Questions.mp3
+consecrated-ground.mp3     <- Horror/Consecrated Ground.mp3
+hidden-truth.mp3           <- Horror/Hidden Truth.mp3
+mysterious-lights.mp3      <- Horror/Mysterious Lights.mp3
+dark-hallway.mp3           <- Miscellaneous/Dark Hallway.mp3
+forest-night.mp3           <- Miscellaneous/Forest Night.mp3
+nordic-wist.mp3            <- Miscellaneous/Nordic Wist.mp3
+cold-journey.mp3           <- Miscellaneous/Cold Journey.mp3
+infinite-peace.mp3         <- Miscellaneous/Infinite Peace.mp3
+space-ambience.mp3         <- Electronic/Space Ambience.mp3
+after-the-end.mp3          <- Scoring/After the End.mp3
+the-lagoon.mp3             <- Scoring/The Lagoon.mp3
+winter.mp3                 <- Romance/Winter.mp3
+burts-requiem.mp3          <- Romance/Burt's Requiem.mp3
+night-vigil.mp3            <- Epic/Night Vigil.mp3
+
+[fonts] EBGaramond.ttf is EB Garamond (SIL Open Font License 1.1).
