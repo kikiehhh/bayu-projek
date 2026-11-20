@@ -85,4 +85,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update posted.json and keepalive after run"
+          # Rebase if main moved (another dry-run, a code push, or a second job).
+          git pull --rebase origin main
           git push
