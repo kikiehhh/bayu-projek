@@ -485,7 +485,7 @@ def synthesize_voice(
                         # Speed only the fact so the full episode stays ≤60s.
                         target = max(8.0, VOICE_BUDGET - gap - outro_span)
                         tempo = fact_dur / target
-                        tempo = min(1.25, max(1.01, tempo))
+                        tempo = min(1.6, max(1.01, tempo))
                         sped = work / "fact_sped.wav"
                         _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
                         used_fact = sped
@@ -538,8 +538,6 @@ def synthesize_voice(
                         "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
                         str(processed),
                     ])
-                shutil.copyfile(processed, dest_mp3)
-
                 cues = _parse_srt_cues(srt_fact)
                 if include_outro and srt_outro:
                     offset = fact_dur + gap
@@ -547,7 +545,11 @@ def synthesize_voice(
                         (s + offset, e + offset, t)
                         for s, e, t in _parse_srt_cues(srt_outro)
                     )
-                dest_srt.write_text(_format_srt(cues), encoding="utf-8")
+                srt_joined = _format_srt(cues)
+                fitted = work / "fitted.mp3"
+                fitted, srt_joined = fit_voice_budget(processed, fitted, srt_joined, VOICE_BUDGET)
+                shutil.copyfile(fitted, dest_mp3)
+                dest_srt.write_text(srt_joined, encoding="utf-8")
                 if include_outro and len(fact) >= 400:
                     min_vo = 40.0
                 elif include_outro:
@@ -823,6 +825,34 @@ def _run_ffmpeg(cmd: list[str], timeout: int = 240) -> None:
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or r.stdout or "")[-500:])
+
+
+
+def fit_voice_budget(src: Path, dest: Path, srt_text: str, budget: float = VOICE_BUDGET) -> tuple[Path, str]:
+    """Speed the finished VO just enough that outros are not cropped at MAX_TOTAL."""
+    dur = ffprobe_duration(src)
+    if dur <= budget + 0.15:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return dest, srt_text
+    tempo = min(2.0, max(1.01, dur / budget))
+    # atempo accepts 0.5-2.0; chain if we ever need more.
+    filters = []
+    left = tempo
+    while left > 2.0 + 1e-6:
+        filters.append("atempo=2.0")
+        left /= 2.0
+    filters.append(f"atempo={left:.4f}")
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-filter:a", ",".join(filters),
+        "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ])
+    new_dur = ffprobe_duration(dest)
+    scale = (new_dur / dur) if dur else 1.0
+    cues = [(s * scale, e * scale, text) for s, e, text in _parse_srt_cues(srt_text)]
+    return dest, _format_srt(cues)
 
 
 def mux_voice_music_captions(

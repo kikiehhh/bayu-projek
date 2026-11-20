@@ -3,7 +3,7 @@
     {
       "id": "mindset-janji-kecil",
       "hook": "Hidupmu diubah... bukan oleh niat besar, tapi oleh janji kecil yang ditepati.",
-      "script": "Ada orang yang menunggu motivasi datang seperti petir. Tapi petir tidak datang setiap pagi. Yang datang setiap pagi adalah pilihan yang sama: bangkit, atau menunda sekali lagi. Pikiranmu belajar dari pengulangan, bukan dari semangat sesaat. Setiap janji kecil yang kamu tepati, merakit versi dirimu yang lebih teguh. Dan setiap janji yang kamu pecahkan diam-diam, juga merakit sesuatu. Bukan kegagalan yang tiba-tiba. Melainkan kebiasaan meragukan dirimu sendiri. Perubahan jarang terasa heroik di hari pertama. Ia terasa biasa. Hampir membosankan. Tapi jika kamu setia pada yang biasa itu... suatu pagi kamu akan menoleh, dan menyadari bahwa jalan di belakangmu sudah jauh. Bukan karena kamu menjadi orang lain. Melainkan karena kamu berhenti berkhianat pada dirimu yang paling sunyi.",
+      "script": "Ada orang yang menunggu motivasi datang seperti petir. Tapi petir tidak datang setiap pagi. Yang datang setiap pagi adalah pilihan yang sama: bangkit, atau menunda sekali lagi. Pikiranmu belajar dari pengulangan, bukan dari semangat sesaat. Setiap janji kecil yang kamu tepati, merakit versi dirimu yang lebih teguh. Dan setiap janji yang kamu pecahkan diam-diam, juga merakit sesuatu. Bukan kegagalan yang tiba-tiba. Melainkan kebiasaan meragukan dirimu sendiri. Perubahan jarang terasa heroik di hari pertama. Ia terasa biasa. Hampir membosankan. Tapi jika kamu setia pada yang biasa itu, suatu pagi kamu akan menoleh, dan melihat jalan di belakangmu sudah jauh.",
       "queries": [
         "sunrise",
         "morning window light",
@@ -41,7 +41,7 @@
     {
       "id": "mindset-fokus-satu",
       "hook": "Orang yang maju... biasanya bukan yang paling sibuk, tapi yang paling fokus.",
-      "script": "Kita hidup di zaman yang memuji kesibukan. Seolah semakin banyak yang dibuka, semakin berarti hidupnya. Padahal perhatian adalah harta yang terbatas. Setiap kali kamu memecahnya, hasilnya ikut mengecil. Pikiran yang terpecah tidak pernah masuk ke kedalaman. Ia hanya mengambang di permukaan banyak hal. Fokus bukan berarti kamu tidak punya banyak minat. Fokus berarti kamu berani menutup pintu, untuk sementara, agar satu pekerjaan selesai dengan utuh. Banyak orang gagal bukan karena tak mampu. Mereka gagal karena tak pernah memberi satu hal kesempatan yang cukup lama. Pilih satu arah yang benar-benar penting. Jaga ia dari gangguan yang tampak mendesak. Lama-kelamaan, kedalaman itu akan berbicara lebih keras daripada kesibukan siapa pun.",
+      "script": "Kita hidup di zaman yang memuji kesibukan. Seolah semakin banyak yang dibuka, semakin berarti hidupnya. Padahal perhatian adalah harta yang terbatas. Setiap kali kamu memecahnya, hasilnya ikut mengecil. Pikiran yang terpecah tidak pernah masuk ke kedalaman. Ia hanya mengambang di permukaan banyak hal. Fokus bukan berarti kamu tidak punya banyak minat. Fokus berarti kamu berani menutup pintu, untuk sementara, agar satu pekerjaan selesai dengan utuh. Banyak orang gagal bukan karena tak mampu. Mereka gagal karena tak pernah memberi satu hal kesempatan yang cukup lama.",
       "queries": [
         "person thinking window",
         "city night lights",
@@ -79,7 +79,7 @@
     {
       "id": "mindset-gagal-bukan-akhir",
       "hook": "Kegagalan bukan vonis... ia hanya data, jika kamu berani membacanya.",
-      "script": "Manusia sering menganggap gagal sebagai cap di dahi. Padahal gagal hanyalah hasil dari satu percobaan, pada satu waktu, dengan satu cara. Itu bukan identitas. Itu informasi. Pertanyaannya bukan, kenapa ini terjadi padaku. Pertanyaannya: apa yang sedang diajarkan oleh hasil ini? Orang yang tumbuh tidak jatuh lebih jarang. Mereka bangun dengan pertanyaan yang lebih jernih. Mereka mengubah satu variabel, lalu mencoba lagi. Malu boleh datang. Letih boleh datang. Tapi jangan biarkan malu itu menutup peta. Karena peta hanya berguna jika kamu berani melihat di mana kamu tersesat. Setiap luka yang dipahami, menjadi kompas. Setiap luka yang disembunyikan, menjadi lubang yang sama di jalan berikutnya.",
+      "script": "Manusia sering menganggap gagal sebagai cap di dahi. Padahal gagal hanyalah hasil dari satu percobaan, pada satu waktu, dengan satu cara. Itu bukan identitas. Itu informasi. Pertanyaannya bukan, kenapa ini terjadi padaku. Pertanyaannya: apa yang sedang diajarkan oleh hasil ini? Orang yang tumbuh tidak jatuh lebih jarang. Mereka bangun dengan pertanyaan yang lebih jernih. Mereka mengubah satu variabel, lalu mencoba lagi. Malu boleh datang. Letih boleh datang. Tapi jangan biarkan malu itu menutup peta. Karena peta hanya berguna jika kamu berani melihat di mana kamu tersesat.",
       "queries": [
         "lonely road fog",
         "mountain path",
@@ -117,7 +117,7 @@
     {
       "id": "mindset-pembanding",
       "hook": "Membandingkan hidupmu dengan milik orang lain... adalah cara cepat kehilangan arah.",
-      "script": "Di layar, hidup orang lain tampak rapi. Mereka menunjukkan puncak, dan menyembunyikan tanjakan. Lalu kamu mengukur hari biasa-mu dengan pesta mereka. Itu bukan perbandingan yang adil. Itu pencurian semangat yang halus. Setiap orang berlari di lintasan yang tidak kamu lihat utuh. Ada yang berangkat dengan bekal lebih. Ada yang membawa luka lebih lama. Ada yang baru saja jatuh, meski terlihat tersenyum. Arah yang benar untukmu, mungkin tampak lambat di mata orang. Tapi hidup bukan lomba yang garis finisnya sama. Hidup adalah perjalanan pulang kepada versi dirimu yang paling utuh. Tutup sejenak perbandingan itu. Tanyakan yang lebih jujur: hari ini, apakah aku sedikit lebih setia pada niliku sendiri?",
+      "script": "Di layar, hidup orang lain tampak rapi. Mereka menunjukkan puncak, dan menyembunyikan tanjakan. Lalu kamu mengukur hari biasa-mu dengan pesta mereka. Itu bukan perbandingan yang adil. Itu pencurian semangat yang halus. Setiap orang berlari di lintasan yang tidak kamu lihat utuh. Ada yang berangkat dengan bekal lebih. Ada yang membawa luka lebih lama. Ada yang baru saja jatuh, meski terlihat tersenyum. Arah yang benar untukmu, mungkin tampak lambat di mata orang. Tapi hidup bukan lomba yang garis finisnya sama. Hidup adalah perjalanan pulang kepada versi dirimu yang paling utuh.",
       "queries": [
         "city night crowd",
         "person window night",
@@ -155,7 +155,7 @@
     {
       "id": "mindset-pagi-sunyi",
       "hook": "Pagi yang sunyi... sering menjadi tempat keputusan paling jujur dibuat.",
-      "script": "Sebelum dunia meminta perhatianmu, ada sejenak waktu yang hampir tidak bersuara. Di situ, alasan-alasan belum sempat berdandan. Kamu bertemu dirimu tanpa penonton. Banyak orang mengisi pagi dengan kebisingan, agar tidak perlu mendengar suara itu. Padahal suara itulah yang tahu, mana yang penting dan mana yang hanya mendesak. Jika kamu memberi pagi beberapa menit yang utuh, pikiranmu merapikan dirinya. Bukan karena ritual itu ajaib. Melainkan karena kamu berhenti buru-buru menjadi milik orang lain. Keputusan besar jarang lahir di keramaian. Ia lahir ketika kamu cukup tenang untuk mendengar yang selama ini kamu tunda. Jagalah pagi itu. Ia adalah pintu kecil menuju hari yang lebih sadar.",
+      "script": "Sebelum dunia meminta perhatianmu, ada sejenak waktu yang hampir tidak bersuara. Di situ, alasan-alasan belum sempat berdandan. Kamu bertemu dirimu tanpa penonton. Banyak orang mengisi pagi dengan kebisingan, agar tidak perlu mendengar suara itu. Padahal suara itulah yang tahu, mana yang penting dan mana yang hanya mendesak. Jika kamu memberi pagi beberapa menit yang utuh, pikiranmu merapikan dirinya. Bukan karena ritual itu ajaib. Melainkan karena kamu berhenti buru-buru menjadi milik orang lain. Keputusan besar jarang lahir di keramaian.",
       "queries": [
         "sunrise",
         "morning coffee window",
@@ -193,7 +193,7 @@
     {
       "id": "mindset-kata-dalam",
       "hook": "Cara kamu berbicara pada dirimu sendiri... pelan-pelan menjadi nasibmu.",
-      "script": "Ada percakapan yang tidak didengar siapa pun, namun terdengar paling sering: suaramu sendiri. Jika setiap hari kamu menyebut dirimu terlambat, bodoh, atau tidak cukup, otak itu akan mencari bukti. Bukan karena alam semesta menghukum. Melainkan karena perhatian menuju ke arah yang kamu ulang. Kata-kata batin bukan mantera. Tapi ia adalah kerangka. Kerangka yang kaku akan membuat setiap kesalahan terasa seperti vonis. Kerangka yang lebih adil memberi ruang untuk belajar. Coba ganti hukuman dengan pertanyaan. Bukan aku memang seperti ini. Melainkan, apa yang bisa kuubah pada percobaan berikutnya? Lambat laun, nada itu meresap ke keputusan. Dan keputusan, jika diulang, merakit hidup.",
+      "script": "Ada percakapan yang tidak didengar siapa pun, namun terdengar paling sering: suaramu sendiri. Jika setiap hari kamu menyebut dirimu terlambat, bodoh, atau tidak cukup, otak itu akan mencari bukti. Bukan karena alam semesta menghukum. Melainkan karena perhatian menuju ke arah yang kamu ulang. Kata-kata batin bukan mantera. Tapi ia adalah kerangka. Kerangka yang kaku akan membuat setiap kesalahan terasa seperti vonis. Kerangka yang lebih adil memberi ruang untuk belajar. Coba ganti hukuman dengan pertanyaan. Bukan aku memang seperti ini. Melainkan, apa yang bisa kuubah pada percobaan berikutnya?",
       "queries": [
         "person journaling",
         "rain on window",
@@ -231,7 +231,7 @@
     {
       "id": "mindset-ketakutan",
       "hook": "Takut bukan tanda kamu lemah... takut adalah tanda kamu merawat sesuatu yang penting.",
-      "script": "Orang sering ingin menghapus rasa takut, seolah ketenangan mutlak adalah syarat untuk bergerak. Padahal takut datang karena ada nilai yang ingin kamu jaga: nama baik, masa depan, orang yang kamu cintai, atau impian yang belum kamu ucapkan keras-keras. Yang berbahaya bukan rasa itu. Yang berbahaya adalah membiarkan takut menjadi sopir. Biarkan ia duduk di kursi penumpang. Dengarkan peringatannya. Lalu tetap pegang kemudi. Keberanian bukan absennya getar di dada. Keberanian adalah tetap menapaki langkah yang benar, meski dada itu bergetar. Setiap kali kamu bergerak bersama takut, bukan melawan dengan menyangkalnya, kamu mengajar sistem saraf bahwa hidup lebih luas daripada ancaman. Dan ruang itu, pelan-pelan, membesar.",
+      "script": "Orang sering ingin menghapus rasa takut, seolah ketenangan mutlak adalah syarat untuk bergerak. Padahal takut datang karena ada nilai yang ingin kamu jaga: nama baik, masa depan, orang yang kamu cintai, atau impian yang belum kamu ucapkan keras-keras. Yang berbahaya bukan rasa itu. Yang berbahaya adalah membiarkan takut menjadi sopir. Biarkan ia duduk di kursi penumpang. Dengarkan peringatannya. Lalu tetap pegang kemudi. Keberanian bukan absennya getar di dada. Keberanian adalah tetap menapaki langkah yang benar, meski dada itu bergetar.",
       "queries": [
         "ocean waves storm",
         "mountain ridge wind",
@@ -269,7 +269,7 @@
     {
       "id": "mindset-belajar-lambat",
       "hook": "Belajar yang mengubah hidup... jarang terasa cepat. Ia terasa lambat, lalu tiba-tiba jelas.",
-      "script": "Kita menyukai hasil instan karena hasil itu mudah dipamerkan. Tapi pemahaman yang dalam bekerja seperti tanaman. Akarnya tumbuh di tanah yang tidak kamu lihat. Hari-hari awal terasa sia-sia. Kamu membaca, mencoba, salah, mengulang, dan tampak tidak pindah. Lalu suatu hari, sebuah gagasan yang dulu asing terasa sederhana. Bukan karena keajaiban. Melainkan karena latihan itu sudah cukup lama menumpuk. Jangan cabut proses hanya karena belum terlihat. Yang belum terlihat bukan berarti tidak bekerja. Setialah pada latihan yang benar, meski membosankan. Kepuasan instan adalah api rumput. Ia cepat menyala, dan cepat padam. Pemahaman yang lambat adalah kayu bakar. Ia menyala lebih lama, dan menghangatkan lebih jauh.",
+      "script": "Kita menyukai hasil instan karena hasil itu mudah dipamerkan. Tapi pemahaman yang dalam bekerja seperti tanaman. Akarnya tumbuh di tanah yang tidak kamu lihat. Hari-hari awal terasa sia-sia. Kamu membaca, mencoba, salah, mengulang, dan tampak tidak pindah. Lalu suatu hari, sebuah gagasan yang dulu asing terasa sederhana. Bukan karena keajaiban. Melainkan karena latihan itu sudah cukup lama menumpuk. Jangan cabut proses hanya karena belum terlihat. Yang belum terlihat bukan berarti tidak bekerja. Setialah pada latihan yang benar, meski membosankan. Kepuasan instan adalah api rumput.",
       "queries": [
         "old books",
         "person reading window",
@@ -307,7 +307,7 @@
     {
       "id": "mindset-tanggung-jawab",
       "hook": "Kebebasan yang matang... dimulai ketika kamu berhenti menyalahkan cuaca untuk setiap langkahmu.",
-      "script": "Mudah sekali menunjuk keadaan. Orang tua, waktu, atasan, nasib, masa lalu. Sebagian dari itu nyata, dan tidak adil jika disangkal. Tapi ada wilayah kecil yang tetap milikmu: respons. Apa yang kamu lakukan setelah fakta itu tiba. Orang yang kuat bukan yang hidup tanpa luka. Orang yang kuat adalah yang tidak menyerahkan seluruh kemudinya pada luka itu. Tanggung jawab bukan beban untuk dihukum. Ia adalah alat untuk pulih. Begitu kamu berkata, ini bagian yang bisa kugarap, dunia terasa tidak lagi sepenuhnya mengunci. Satu tindakan kecil mengembalikan rasa mampu. Lalu tindakan kedua. Lama-kelamaan, kamu tidak lagi hidup sebagai korban cuaca. Kamu menjadi orang yang tetap bisa memilih, meski hujan belum berhenti.",
+      "script": "Mudah sekali menunjuk keadaan. Orang tua, waktu, atasan, nasib, masa lalu. Sebagian dari itu nyata, dan tidak adil jika disangkal. Tapi ada wilayah kecil yang tetap milikmu: respons. Apa yang kamu lakukan setelah fakta itu tiba. Orang yang kuat bukan yang hidup tanpa luka. Orang yang kuat adalah yang tidak menyerahkan seluruh kemudinya pada luka itu. Tanggung jawab bukan beban untuk dihukum. Ia adalah alat untuk pulih. Begitu kamu berkata, ini bagian yang bisa kugarap, dunia terasa tidak lagi sepenuhnya mengunci. Satu tindakan kecil mengembalikan rasa mampu. Lalu tindakan kedua.",
       "queries": [
         "rainy street umbrella",
         "person walking rain",
@@ -345,7 +345,7 @@
     {
       "id": "mindset-syukur-jernih",
       "hook": "Bersyukur bukan menyangkal luka... melainkan menolak buta pada yang masih ada.",
-      "script": "Ada orang yang mengira syukur adalah tipuan agar kamu puas dan berhenti berubah. Itu syukur yang palsu. Syukur yang jernih justru membuatmu lebih kuat untuk berubah, karena kamu tidak berangkat dari rasa kekurangan yang melahap segalanya. Kamu melihat apa yang masih bekerja: napas, orang yang menunggu, kemampuan untuk mencoba lagi. Kemudian kamu mengerjakan yang belum utuh, tanpa membenci seluruh hidup. Mata yang hanya mencari yang hilang, akan selalu lapar. Mata yang juga menamai yang tersisa, punya bekal untuk berjalan. Tuliskan yang sederhana. Bukan untuk pamer. Melainkan agar otakmu tidak hanya dilatih melihat lubang. Karena hidup yang terus-menerus dihitung sebagai kekurangan, pelan-pelan kehilangan rasanya.",
+      "script": "Ada orang yang mengira syukur adalah tipuan agar kamu puas dan berhenti berubah. Itu syukur yang palsu. Syukur yang jernih justru membuatmu lebih kuat untuk berubah, karena kamu tidak berangkat dari rasa kekurangan yang melahap segalanya. Kamu melihat apa yang masih bekerja: napas, orang yang menunggu, kemampuan untuk mencoba lagi. Kemudian kamu mengerjakan yang belum utuh, tanpa membenci seluruh hidup. Mata yang hanya mencari yang hilang, akan selalu lapar. Mata yang juga menamai yang tersisa, punya bekal untuk berjalan. Tuliskan yang sederhana. Bukan untuk pamer.",
       "queries": [
         "sunrise field",
         "hands in sunlight",
@@ -383,7 +383,7 @@
     {
       "id": "mindset-lingkungan",
       "hook": "Kamu meremehkan lingkungan... sampai suatu hari kamu menjadi gema dari orang-orang di sekitarmu.",
-      "script": "Pikiran tidak tumbuh di ruang hampa. Ia meniru nada, tempo, dan standar yang sering ia dengar. Jika sekelilingmu hanya merayakan keluhan, kamu akan mahir mengeluh. Jika sekelilingmu menormalisasi usaha yang telaten, kamu akan merasa usaha itu biasa. Ini bukan berarti membuang orang yang sedang sulit. Ini berarti menjaga diet percakapanmu. Siapa yang kamu dengar lebih lama dari yang kamu sadari? Buku, percakapan, layar, candaan yang diulang. Pilih ruang yang menagihmu menjadi lebih jujur, bukan hanya lebih nyaman. Karena kenyamanan tanpa arah adalah tidur yang panjang. Dan suatu pagi kamu akan bangun, membawa kebiasaan orang-orang yang sebenarnya tidak ingin kamu tiru. Pilih gema itu dengan sadar, sebelum ia memilihmu.",
+      "script": "Pikiran tidak tumbuh di ruang hampa. Ia meniru nada, tempo, dan standar yang sering ia dengar. Jika sekelilingmu hanya merayakan keluhan, kamu akan mahir mengeluh. Jika sekelilingmu menormalisasi usaha yang telaten, kamu akan merasa usaha itu biasa. Ini bukan berarti membuang orang yang sedang sulit. Ini berarti menjaga diet percakapanmu. Siapa yang kamu dengar lebih lama dari yang kamu sadari? Buku, percakapan, layar, candaan yang diulang. Pilih ruang yang menagihmu menjadi lebih jujur, bukan hanya lebih nyaman. Karena kenyamanan tanpa arah adalah tidur yang panjang.",
       "queries": [
         "city night walking",
         "cafe conversation",
@@ -421,7 +421,7 @@
     {
       "id": "mindset-waktu-terbatas",
       "hook": "Waktu bukan musuhmu... tapi ia tidak pernah setia pada orang yang terus menunda.",
-      "script": "Kamu menunda bukan karena tidak peduli. Sering kali kamu menunda karena hal itu penting, dan pentingnya membuatmu gentar. Jadi kamu mengisi hari dengan yang lebih mudah, agar terasa produktif. Minggu berganti. Niat itu tetap ada, hanya semakin berat. Waktu tidak merampas mimpi dengan kasar. Ia hanya berjalan, dan membiarkan yang tidak dimulai menjadi semakin jauh. Tidak semua harus diselesaikan hari ini. Tapi sesuatu yang penting harus disentuh hari ini, meski kecil. Lima halaman. Satu percakapan. Satu latihan. Sentuhan itu menjaga api agar tidak padam. Karena menunda yang penting adalah cara halus mengucapkan tidak pada hidup yang kamu katakan kamu inginkan. Dan waktu, tanpa suara, mencatat jawaban itu.",
+      "script": "Kamu menunda bukan karena tidak peduli. Sering kali kamu menunda karena hal itu penting, dan pentingnya membuatmu gentar. Jadi kamu mengisi hari dengan yang lebih mudah, agar terasa produktif. Minggu berganti. Niat itu tetap ada, hanya semakin berat. Waktu tidak merampas mimpi dengan kasar. Ia hanya berjalan, dan membiarkan yang tidak dimulai menjadi semakin jauh. Tidak semua harus diselesaikan hari ini. Tapi sesuatu yang penting harus disentuh hari ini, meski kecil. Lima halaman. Satu percakapan. Satu latihan. Sentuhan itu menjaga api agar tidak padam.",
       "queries": [
         "hourglass sand",
         "clock close up",
@@ -459,7 +459,7 @@
     {
       "id": "mindset-identitas",
       "hook": "Kamu tidak menunggu jadi orang tekun... kamu menjadi tekun dengan bertindak seperti orang yang tekun.",
-      "script": "Banyak orang menunggu identitas baru turun seperti gelar. Aku akan mulai ketika sudah merasa percaya diri. Tapi percaya diri hampir selalu datang belakangan. Ia adalah akibat, bukan syarat. Jika kamu ingin menjadi pembaca, bacalah hari ini, meskipun tinggal satu bab. Jika kamu ingin menjadi orang yang menjaga tubuhnya, berjalanlah hari ini, meskipun pendek. Tindakan kecil memberi bukti pada otak: oh, rupanya aku bisa seperti ini. Bukti itu, jika diulang, menjadi identitas. Identitas yang hanya diucapkan, tanpa bukti, akan pudar begitu hambatan datang. Jadi jangan tanya, apakah aku tipikal orang seperti itu. Tanyakan, tindakan apa yang dilakukan orang seperti itu, hari ini, dalam ukuranku yang sekarang. Lalu kerjakan. Nama diri akan menyusul.",
+      "script": "Banyak orang menunggu identitas baru turun seperti gelar. Aku akan mulai ketika sudah merasa percaya diri. Tapi percaya diri hampir selalu datang belakangan. Ia adalah akibat, bukan syarat. Jika kamu ingin menjadi pembaca, bacalah hari ini, meskipun tinggal satu bab. Jika kamu ingin menjadi orang yang menjaga tubuhnya, berjalanlah hari ini, meskipun pendek. Tindakan kecil memberi bukti pada otak: oh, rupanya aku bisa seperti ini. Bukti itu, jika diulang, menjadi identitas. Identitas yang hanya diucapkan, tanpa bukti, akan pudar begitu hambatan datang.",
       "queries": [
         "running shoes morning",
         "person writing desk",
@@ -497,7 +497,7 @@
     {
       "id": "mindset-emosi-cuaca",
       "hook": "Perasaanmu adalah cuaca... bukan iklim. Jangan merancang hidup hanya dari satu sore yang mendung.",
-      "script": "Ada hari ketika semuanya terasa tidak berarti. Ada hari ketika kamu merasa hampir tak terkalahkan. Keduanya nyata. Keduanya tidak lengkap. Emosi adalah gelombang, dan gelombang buruk sangat pandai menyamar sebagai kebenaran abadi. Jika kamu membuat keputusan besar hanya ketika sedang paling gelap, kamu mungkin meruntuhkan sesuatu yang besok masih kamu butuhkan. Jika kamu membuat janji besar hanya ketika sedang euforia, kamu mungkin membebani dirimu yang lebih letih. Biarkan perasaan itu lewat, seperti cuaca. Catat ia, jangan menyangkal. Tapi tetapkan arah pada nilai yang lebih stabil: kejujuran, kerja, kasih, kesehatan. Nilai itu adalah iklim. Cuaca boleh berubah. Iklim yang kamu jaga, menentukan musim jangka panjang hidupmu.",
+      "script": "Ada hari ketika semuanya terasa tidak berarti. Ada hari ketika kamu merasa hampir tak terkalahkan. Keduanya nyata. Keduanya tidak lengkap. Emosi adalah gelombang, dan gelombang buruk sangat pandai menyamar sebagai kebenaran abadi. Jika kamu membuat keputusan besar hanya ketika sedang paling gelap, kamu mungkin meruntuhkan sesuatu yang besok masih kamu butuhkan. Jika kamu membuat janji besar hanya ketika sedang euforia, kamu mungkin membebani dirimu yang lebih letih. Biarkan perasaan itu lewat, seperti cuaca. Catat ia, jangan menyangkal.",
       "queries": [
         "clouds moving sky",
         "ocean waves",
@@ -535,7 +535,7 @@
     {
       "id": "mindset-bertanya-lebih-baik",
       "hook": "Kualitas hidupmu... sering mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri.",
-      "script": "Kenapa aku selalu gagal, akan mengantar otak mencari daftar kegagalan. Apa yang bisa kuuji minggu ini, akan mengantar otak mencari langkah. Pertanyaan adalah senter. Ia tidak mengubah ruangan secara ajaib, tapi ia menentukan sudut yang kamu lihat. Banyak orang hidup dengan pertanyaan yang merendahkan, lalu heran mengapa dunia terasa sempit. Ganti senter itu. Bukan siapa yang harus kusalahkan. Melainkan, bagian mana yang masih bisa kugarap. Bukan kenapa orang lain lebih cepat. Melainkan, apa langkah terkecil yang merapikan hariku. Pertanyaan yang lebih adil tidak membuat masalah hilang. Ia membuatmu kembali menjadi pelaku, bukan hanya penonton penderitaannya. Dan pelaku, meski lambat, masih bisa mengubah bab berikutnya.",
+      "script": "Kenapa aku selalu gagal, akan mengantar otak mencari daftar kegagalan. Apa yang bisa kuuji minggu ini, akan mengantar otak mencari langkah. Pertanyaan adalah senter. Ia tidak mengubah ruangan secara ajaib, tapi ia menentukan sudut yang kamu lihat. Banyak orang hidup dengan pertanyaan yang merendahkan, lalu heran mengapa dunia terasa sempit. Ganti senter itu. Bukan siapa yang harus kusalahkan. Melainkan, bagian mana yang masih bisa kugarap. Bukan kenapa orang lain lebih cepat. Melainkan, apa langkah terkecil yang merapikan hariku. Pertanyaan yang lebih adil tidak membuat masalah hilang.",
       "queries": [
         "person looking window",
         "night city from window",
@@ -573,7 +573,7 @@
     {
       "id": "mindset-mulai-sekarang",
       "hook": "Kamu tidak butuh versi sempurna dari dirimu... untuk memulai versi yang lebih jujur.",
-      "script": "Menunggu siap adalah jebakan yang kelihatan bijak. Kamu mengumpulkan alat, merancang rencana, menonton orang lain, dan merasa sedang bersiap. Padahal kamu sedang melindungi diri dari rasa canggung di awal. Semua orang yang kamu kagumi pernah tampak kaku di langkah pertama. Mereka tidak menunggu rasa percaya diri yang utuh. Mereka membawa rasa belum siap itu ke lapangan, lalu membiarkan latihan yang merapikannya. Mulai dengan yang memalukan karena kecil. Tulis paragraf pertama. Lari pelan. Bicara jujur pada satu orang. Yang kecil itu adalah pintu. Di balik pintu, kemampuan tumbuh. Di luar pintu, rencana tetap indah, dan tetap tidak hidup. Jangan minta izin dari rasa sempurna. Minta izin dari keberanian yang cukup untuk merapikan satu langkah hari ini.",
+      "script": "Menunggu siap adalah jebakan yang kelihatan bijak. Kamu mengumpulkan alat, merancang rencana, menonton orang lain, dan merasa sedang bersiap. Padahal kamu sedang melindungi diri dari rasa canggung di awal. Semua orang yang kamu kagumi pernah tampak kaku di langkah pertama. Mereka tidak menunggu rasa percaya diri yang utuh. Mereka membawa rasa belum siap itu ke lapangan, lalu membiarkan latihan yang merapikannya. Mulai dengan yang memalukan karena kecil. Tulis paragraf pertama. Lari pelan. Bicara jujur pada satu orang. Yang kecil itu adalah pintu. Di balik pintu, kemampuan tumbuh.",
       "queries": [
         "sunrise road",
         "first step path",
@@ -613,7 +613,7 @@
     {
       "id": "disiplin-tanpa-petir",
       "hook": "Disiplin tidak datang sebagai petir... ia datang sebagai janji yang kamu tepati ketika sepi.",
-      "script": "Kita mengagumi ledakan semangat. Kita meremehkan pengulangan yang sunyi. Padahal hampir semua hasil yang tahan lama lahir dari yang kedua. Disiplin bukan merantai dirimu. Disiplin adalah cara merawat orang yang akan kamu temui di masa depan: dirimu sendiri. Ketika tidak ada yang menonton, ketika hujan, ketika alasan tampak masuk akal, di situlah sifat sebenarnya diuji. Satu hari tidak mengubah apa-apa, dan justru itu yang menipu. Karena orang mengira boleh melewatkan satu hari, lalu satu minggu, lalu satu musim. Bangun sistem yang lebih ramah daripada semangat. Siapkan sepatu di depan pintu. Siapkan meja yang rapi. Kurangi gesekan untuk memulai. Jika memulai mudah, bertahan menjadi mungkin. Dan bertahan, pada akhirnya, adalah nama lain dari bakat yang kelihatan ajaib.",
+      "script": "Kita mengagumi ledakan semangat. Kita meremehkan pengulangan yang sunyi. Padahal hampir semua hasil yang tahan lama lahir dari yang kedua. Disiplin bukan merantai dirimu. Disiplin adalah cara merawat orang yang akan kamu temui di masa depan: dirimu sendiri. Ketika tidak ada yang menonton, ketika hujan, ketika alasan tampak masuk akal, di situlah sifat sebenarnya diuji. Satu hari tidak mengubah apa-apa, dan justru itu yang menipu. Karena orang mengira boleh melewatkan satu hari, lalu satu minggu, lalu satu musim. Bangun sistem yang lebih ramah daripada semangat. Siapkan sepatu di depan pintu.",
       "queries": [
         "running sunrise",
         "running shoes",
@@ -651,7 +651,7 @@
     {
       "id": "disiplin-sistem",
       "hook": "Motivasi mengantarmu ke pintu... sistem merawatmu agar tidak pulang lebih cepat.",
-      "script": "Mengandalkan motivasi itu seperti mengandalkan cuaca untuk bertani. Kadang cerah. Kadang tidak. Petani yang bijak tidak bertanya apakah hari ini ia merasa ingin. Ia punya irama. Demikian juga kerja yang serius. Tentukan waktu yang sama. Tempat yang sama. Rangsangan yang sama. Biarkan otakmu belajar: di jam ini, kita bekerja. Gesekan di awal akan berkurang, bukan karena kamu tiba-tiba menjadi pahlawan, tetapi karena keputusan itu sudah tidak dinegosiasi setiap pagi. Simpan semangat untuk hari yang berat, bukan untuk hari biasa. Hari biasa harus berjalan hampir otomatis. Itulah mengapa orang yang kelihatan disiplin sering tampak tenang. Mereka tidak menghabiskan tenaga untuk meyakinkan diri. Mereka hanya masuk ke dalam sistem yang sudah mereka bangun.",
+      "script": "Mengandalkan motivasi itu seperti mengandalkan cuaca untuk bertani. Kadang cerah. Kadang tidak. Petani yang bijak tidak bertanya apakah hari ini ia merasa ingin. Ia punya irama. Demikian juga kerja yang serius. Tentukan waktu yang sama. Tempat yang sama. Rangsangan yang sama. Biarkan otakmu belajar: di jam ini, kita bekerja. Gesekan di awal akan berkurang, bukan karena kamu tiba-tiba menjadi pahlawan, tetapi karena keputusan itu sudah tidak dinegosiasi setiap pagi. Simpan semangat untuk hari yang berat, bukan untuk hari biasa. Hari biasa harus berjalan hampir otomatis.",
       "queries": [
         "alarm clock morning",
         "making bed",
@@ -689,7 +689,7 @@
     {
       "id": "disiplin-latihan-sunyi",
       "hook": "Yang terlihat di atas panggung... hampir selalu lebih pendek daripada latihan yang tidak direkam siapa pun.",
-      "script": "Penonton datang untuk puncak. Mereka tidak duduk menemani pengulangan yang membosankan. Karena itu mudah iri pada hasil, dan malas meniru proses. Padahal proses itulah harga yang sebenarnya. Atlet mengulang gerakan sampai tubuhnya ingat, bahkan ketika pikiran letih. Penulis merapikan kalimat yang tidak akan dipuji. Musisi memainkan tangga nada yang tidak menarik di media sosial. Jika kamu hanya berlatih ketika sudah merasa terinspirasi, kemampuanmu akan tipis. Inspirasi adalah tamu. Latihan adalah tuan rumah. Jadilah tuan rumah yang setia. Kerjakan bagian yang tidak glamor dengan hormat. Karena pada hari yang penting, tubuh dan pikiran hanya bisa meminjam apa yang sudah mereka simpan di hari-hari yang sepi.",
+      "script": "Penonton datang untuk puncak. Mereka tidak duduk menemani pengulangan yang membosankan. Karena itu mudah iri pada hasil, dan malas meniru proses. Padahal proses itulah harga yang sebenarnya. Atlet mengulang gerakan sampai tubuhnya ingat, bahkan ketika pikiran letih. Penulis merapikan kalimat yang tidak akan dipuji. Musisi memainkan tangga nada yang tidak menarik di media sosial. Jika kamu hanya berlatih ketika sudah merasa terinspirasi, kemampuanmu akan tipis. Inspirasi adalah tamu. Latihan adalah tuan rumah. Jadilah tuan rumah yang setia. Kerjakan bagian yang tidak glamor dengan hormat.",
       "queries": [
         "athlete training gym",
         "boxer training",
@@ -727,7 +727,7 @@
     {
       "id": "disiplin-tidur-bangun",
       "hook": "Kamu tidak bisa menipu tubuh... lalu meminta pikiran bekerja seperti mesin yang tidak pernah merawat oli.",
-      "script": "Banyak orang ingin hidup yang tajam, sambil merampok tidurnya sendiri. Mereka mengumpulkan jam malam, lalu heran mengapa pagi terasa kabur, emosi lebih rapuh, dan keputusan lebih impulsif. Disiplin bukan hanya soal bekerja lebih lama. Disiplin juga soal pulang ke tempat istirahat tepat waktu. Tidur yang cukup bukan kemewahan orang lemah. Ia adalah fondasi orang yang ingin bertahan bertahun-tahun, bukan hanya seminggu. Atur malammu seolah itu bagian dari latihan. Matikan yang tidak perlu. Beri otak kesempatan merapikan memori. Besok, kerja yang sama akan terasa lebih mungkin. Kekuatan yang dibangun di atas kelelahan kronis adalah bangunan di pasir. Ia tampak tegak, sampai ombak kecil datang.",
+      "script": "Banyak orang ingin hidup yang tajam, sambil merampok tidurnya sendiri. Mereka mengumpulkan jam malam, lalu heran mengapa pagi terasa kabur, emosi lebih rapuh, dan keputusan lebih impulsif. Disiplin bukan hanya soal bekerja lebih lama. Disiplin juga soal pulang ke tempat istirahat tepat waktu. Tidur yang cukup bukan kemewahan orang lemah. Ia adalah fondasi orang yang ingin bertahan bertahun-tahun, bukan hanya seminggu. Atur malammu seolah itu bagian dari latihan. Matikan yang tidak perlu. Beri otak kesempatan merapikan memori. Besok, kerja yang sama akan terasa lebih mungkin.",
       "queries": [
         "night city quiet",
         "bedroom moonlight",
@@ -765,7 +765,7 @@
     {
       "id": "disiplin-satu-persen",
       "hook": "Kemajuan yang mengubah hidup... sering terlalu kecil untuk dipamerkan hari ini.",
-      "script": "Kita ingin lompatan, karena lompatan mudah diceritakan. Tapi lompatan jarang bisa diulang. Yang bisa diulang adalah perbaikan tipis: satu halaman, satu set latihan, satu percakapan yang lebih jujur, satu godaan yang kamu tawari tidak. Terlihat sepele. Sampai kamu kalikan dengan seratus hari. Orang meremehkan bunga majemuk pada kebiasaan, sama seperti mereka meremehkan bunga majemuk pada uang. Mereka ingin hasil di minggu kedua, lalu menyimpulkan bahwa caranya salah. Padahal caranya benar, hanya belum diberi waktu. Bersikaplah adil pada proses. Ukur kesetiaan, bukan hanya ledakan. Jika hari ini kamu hanya bisa maju sedikit, majulah sedikit dengan utuh. Sedikit yang utuh, jika dijaga, akan mengalahkan niat besar yang terus-menerus dimulai ulang.",
+      "script": "Kita ingin lompatan, karena lompatan mudah diceritakan. Tapi lompatan jarang bisa diulang. Yang bisa diulang adalah perbaikan tipis: satu halaman, satu set latihan, satu percakapan yang lebih jujur, satu godaan yang kamu tawari tidak. Terlihat sepele. Sampai kamu kalikan dengan seratus hari. Orang meremehkan bunga majemuk pada kebiasaan, sama seperti mereka meremehkan bunga majemuk pada uang. Mereka ingin hasil di minggu kedua, lalu menyimpulkan bahwa caranya salah. Padahal caranya benar, hanya belum diberi waktu. Bersikaplah adil pada proses. Ukur kesetiaan, bukan hanya ledakan.",
       "queries": [
         "mountain trail steps",
         "stairs climbing",
@@ -803,7 +803,7 @@
     {
       "id": "disiplin-godaan",
       "hook": "Kekuatan kehendak itu terbatas... karena itu orang bijak tidak menghabiskannya untuk berperang setiap jam.",
-      "script": "Menahan godaan dengan heroik sepanjang hari terdengar gagah. Tapi itu strategi yang rapuh. Kehendak akan lelah. Ketika ia lelah, kebiasaan lama pulang. Lebih cerdas jika kamu menjauhkan godaan dari jangkauan. Keluarkan yang merusak dari rumah. Matikan pemberitahuan. Jangan simpan perang di saku. Atur lingkungan agar pilihan yang benar menjadi yang paling mudah. Ini bukan kelemahan. Ini merancang kemenangan sebelum perang dimulai. Disiplin yang matang tampak kurang dramatis. Ia tidak terus-menerus mengalahkan dirinya di depan umum. Ia hanya membuat jalan merusak menjadi jauh, dan jalan yang membangun menjadi dekat. Pada akhirnya, orang yang menang bukan yang paling sering tergoda lalu berjuang. Melainkan yang paling jarang harus bertarung tanpa perlu.",
+      "script": "Menahan godaan dengan heroik sepanjang hari terdengar gagah. Tapi itu strategi yang rapuh. Kehendak akan lelah. Ketika ia lelah, kebiasaan lama pulang. Lebih cerdas jika kamu menjauhkan godaan dari jangkauan. Keluarkan yang merusak dari rumah. Matikan pemberitahuan. Jangan simpan perang di saku. Atur lingkungan agar pilihan yang benar menjadi yang paling mudah. Ini bukan kelemahan. Ini merancang kemenangan sebelum perang dimulai. Disiplin yang matang tampak kurang dramatis. Ia tidak terus-menerus mengalahkan dirinya di depan umum.",
       "queries": [
         "phone on table",
         "fresh fruit table",
@@ -841,7 +841,7 @@
     {
       "id": "disiplin-cuaca",
       "hook": "Jika kamu hanya bergerak ketika cuaca dalam dirimu cerah... kemampuanmu akan menjadi musiman.",
-      "script": "Ada pagi yang ringan. Ada pagi yang terasa seperti berjalan di lumpur. Orang yang hanya bekerja pada pagi yang ringan akan memiliki hasil yang tipis. Bukan karena mereka malas pada dasarnya. Mereka belum belajar memisahkan perasaan dari janji. Janji yang hanya berlaku ketika mood bagus, bukan janji. Itu harapan. Latihan pada hari yang merana tidak harus sempurna. Ia cukup jujur: versi yang lebih pendek, lebih pelan, lebih rendah, tetapi tetap terjadi. Itu menjaga rantai agar tidak putus. Karena putusnya rantai lebih mahal daripada harimu yang kurang cemerlang. Datanglah. Kerjakan yang mampu kamu kerjakan dengan hormat. Lalu pulang. Besok, rantai itu masih ada. Dan rantai yang tersambung, pada musim yang panjang, mengalahkan bakat yang hanya muncul ketika langit cerah.",
+      "script": "Ada pagi yang ringan. Ada pagi yang terasa seperti berjalan di lumpur. Orang yang hanya bekerja pada pagi yang ringan akan memiliki hasil yang tipis. Bukan karena mereka malas pada dasarnya. Mereka belum belajar memisahkan perasaan dari janji. Janji yang hanya berlaku ketika mood bagus, bukan janji. Itu harapan. Latihan pada hari yang merana tidak harus sempurna. Ia cukup jujur: versi yang lebih pendek, lebih pelan, lebih rendah, tetapi tetap terjadi. Itu menjaga rantai agar tidak putus. Karena putusnya rantai lebih mahal daripada harimu yang kurang cemerlang. Datanglah.",
       "queries": [
         "running in rain",
         "mountain fog hike",
@@ -879,7 +879,7 @@
     {
       "id": "disiplin-phelps",
       "hook": "Michael Phelps tidak dibangun oleh satu final... ia dibangun oleh pagi-pagi yang hampir tidak ada penontonnya.",
-      "script": "Nama Michael Phelps sering diucapkan bersama medali. Lebih jarang diucapkan bersama kolam pada jam ketika kota masih gelap. Bertahun-tahun ia mengulang latihan dengan volume yang sangat tinggi, merawat teknik, tidur, dan makanan sebagai satu sistem, bukan sebagai inspirasi sesaat. Bakatnya nyata. Tapi bakat tanpa merawat pengulangan tidak akan sampai ke angka yang orang ingat. Ada pelajaran yang sederhana di situ, dan justru karena sederhana sering dilewati: keunggulan adalah hasil dari kerja yang membosankan, diatur dengan cermat, dijalani lebih lama daripada semangat orang lain. Kamu tidak harus menjadi atlet olimpiade. Tapi kamu bisa meniru prinsipnya. Tentukan latihanmu. Datang ketika sepi. Ukur kemajuan dalam minggu dan bulan, bukan dalam satu sore yang memotivasi.",
+      "script": "Nama Michael Phelps sering diucapkan bersama medali. Lebih jarang diucapkan bersama kolam pada jam ketika kota masih gelap. Bertahun-tahun ia mengulang latihan dengan volume yang sangat tinggi, merawat teknik, tidur, dan makanan sebagai satu sistem, bukan sebagai inspirasi sesaat. Bakatnya nyata. Tapi bakat tanpa merawat pengulangan tidak akan sampai ke angka yang orang ingat. Ada pelajaran yang sederhana di situ, dan justru karena sederhana sering dilewati: keunggulan adalah hasil dari kerja yang membosankan, diatur dengan cermat, dijalani lebih lama daripada semangat orang lain.",
       "queries": [
         "swimmer pool lane",
         "swimming underwater",
@@ -917,7 +917,7 @@
     {
       "id": "disiplin-kebosanan",
       "hook": "Musuh disiplin yang paling licin... bukan rasa sakit. Melainkan rasa bosan.",
-      "script": "Rasa sakit setidaknya terasa penting. Kebosanan terasa seolah kamu sedang menyia-nyiakan hidup. Jadi kamu mencari yang baru: metode baru, alat baru, rencana baru. Pergantian itu memberi sensasi kemajuan, tanpa menghasilkan akar. Padahal hampir setiap keterampilan menuntut kamu melewati padang yang datar, di mana hasil tidak dramatis. Di sanalah banyak orang pulang. Mereka bukan kalah oleh tantangan yang hebat. Mereka kalah oleh rasa monoton. Jika kamu bisa tetap hormat pada pengulangan ketika ia tidak lagi mengejutkan, kamu memasuki wilayah yang lebih sunyi, dan lebih jarang didatangi. Itulah wilayah kemahiran. Pelajari cara membuat yang berulang tetap bermakna: hadir seutuhnya, ukur detail kecil, perbaiki satu sudut. Kebosanan bukan sinyal untuk kabur. Ia sering sinyal bahwa kamu baru mendekati kedalaman.",
+      "script": "Rasa sakit setidaknya terasa penting. Kebosanan terasa seolah kamu sedang menyia-nyiakan hidup. Jadi kamu mencari yang baru: metode baru, alat baru, rencana baru. Pergantian itu memberi sensasi kemajuan, tanpa menghasilkan akar. Padahal hampir setiap keterampilan menuntut kamu melewati padang yang datar, di mana hasil tidak dramatis. Di sanalah banyak orang pulang. Mereka bukan kalah oleh tantangan yang hebat. Mereka kalah oleh rasa monoton. Jika kamu bisa tetap hormat pada pengulangan ketika ia tidak lagi mengejutkan, kamu memasuki wilayah yang lebih sunyi, dan lebih jarang didatangi.",
       "queries": [
         "gym workout repeat",
         "runner same road",
@@ -955,7 +955,7 @@
     {
       "id": "disiplin-batas-sehat",
       "hook": "Disiplin tanpa istirahat... bukan keuletan. Ia adalah cara cepat menuju kosong.",
-      "script": "Ada orang yang memakai kerasnya latihan sebagai bukti harga diri. Mereka menolak berhenti, seolah berhenti adalah pengkhianatan. Sampai tubuh menagih dalam bentuk sakit, emosi yang meledak, atau kerja yang semakin tumpul. Istirahat yang direncanakan bukan lawan disiplin. Ia bagian dari disiplin. Otot tumbuh bukan hanya ketika dilatih, tetapi ketika diberi waktu merakit ulang. Pikiran pun demikian. Tentukan hari yang lebih ringan. Tidur yang dijaga. Waktu tanpa prestasi. Itu bukan kemalasan jika ia masuk dalam rancangan. Itu perawatan agar kamu masih bisa datang tahun depan. Keuletan yang matang tahu kapan harus mendorong, dan kapan harus merawat. Karena tujuanmu bukan terlihat hebat dalam satu minggu. Tujuanmu adalah tetap utuh, cukup lama, untuk menyelesaikan kerja yang memang bermakna.",
+      "script": "Ada orang yang memakai kerasnya latihan sebagai bukti harga diri. Mereka menolak berhenti, seolah berhenti adalah pengkhianatan. Sampai tubuh menagih dalam bentuk sakit, emosi yang meledak, atau kerja yang semakin tumpul. Istirahat yang direncanakan bukan lawan disiplin. Ia bagian dari disiplin. Otot tumbuh bukan hanya ketika dilatih, tetapi ketika diberi waktu merakit ulang. Pikiran pun demikian. Tentukan hari yang lebih ringan. Tidur yang dijaga. Waktu tanpa prestasi. Itu bukan kemalasan jika ia masuk dalam rancangan. Itu perawatan agar kamu masih bisa datang tahun depan.",
       "queries": [
         "hammock sunset",
         "ocean calm",
@@ -993,7 +993,7 @@
     {
       "id": "disiplin-habibie-belajar",
       "hook": "B.J. Habibie tidak tiba-tiba menjadi ahli... ia menempuh tahun-tahun belajar yang panjang dan sangat teliti.",
-      "script": "Kita sering mengingat B.J. Habibie sebagai tokoh yang cemerlang dan cepat bicaranya tentang pesawat. Lebih jarang kita membayangkan tahun-tahun studinya di Jerman, kerja rekayasa yang menuntut ketelitian, dan kebiasaan belajar yang tidak hidup dari pujian sesaat. Kecerdasan membantu. Tapi kecerdasan yang tidak diikat oleh disiplin merapikan detail, tidak akan membangun hal yang rumit. Ada pelajaran yang sederhana di situ bagi siapa pun yang bukan insinyur: hormati proses menguasai dasar. Jangan malu mengulang. Jangan buru-buru terlihat pintar. Orang yang hasilnya kelihatan ringan di depan umum, sering membawa pulang kerja yang sangat berat di belakang meja. Jika kamu punya minat yang serius, beri ia jam-jam yang sunyi. Kepakaran tidak datang sebagai bakat murni. Ia dirakit.",
+      "script": "Kita sering mengingat B.J. Habibie sebagai tokoh yang cemerlang dan cepat bicaranya tentang pesawat. Lebih jarang kita membayangkan tahun-tahun studinya di Jerman, kerja rekayasa yang menuntut ketelitian, dan kebiasaan belajar yang tidak hidup dari pujian sesaat. Kecerdasan membantu. Tapi kecerdasan yang tidak diikat oleh disiplin merapikan detail, tidak akan membangun hal yang rumit. Ada pelajaran yang sederhana di situ bagi siapa pun yang bukan insinyur: hormati proses menguasai dasar. Jangan malu mengulang. Jangan buru-buru terlihat pintar.",
       "queries": [
         "airplane flying sky",
         "engineering desk blueprint",
@@ -1031,7 +1031,7 @@
     {
       "id": "disiplin-catat-ukur",
       "hook": "Apa yang tidak pernah kamu catat... mudah berubah menjadi kabut, lalu menjadi alasan.",
-      "script": "Perasaan sering berbohong dengan halus. Kamu merasa sudah sering berlatih, padahal minggu ini hanya dua kali. Kamu merasa tidak maju, padahal angka kecil sudah bergeser. Karena itu orang yang serius mengukur. Bukan untuk merantai hidupnya pada statistik. Melainkan agar ia punya cermin yang lebih jujur daripada mood. Tulis yang kamu kerjakan. Tulis yang kamu lewatkan, tanpa drama. Lihat pola dalam dua atau tiga minggu, bukan dalam dua hari. Pengukuran merendahkan alasan yang berbunga-bunga. Ia juga merawat harapan, karena kemajuan tipis menjadi terlihat. Siapkan buku catatan yang sederhana. Jangan membuat sistem yang begitu rumit sampai kamu menghindari buku itu. Alat yang dipakai lebih baik daripada alat yang sempurna dan ditinggalkan. Jujur pada data, maka data akan menolongmu jujur pada usaha.",
+      "script": "Perasaan sering berbohong dengan halus. Kamu merasa sudah sering berlatih, padahal minggu ini hanya dua kali. Kamu merasa tidak maju, padahal angka kecil sudah bergeser. Karena itu orang yang serius mengukur. Bukan untuk merantai hidupnya pada statistik. Melainkan agar ia punya cermin yang lebih jujur daripada mood. Tulis yang kamu kerjakan. Tulis yang kamu lewatkan, tanpa drama. Lihat pola dalam dua atau tiga minggu, bukan dalam dua hari. Pengukuran merendahkan alasan yang berbunga-bunga. Ia juga merawat harapan, karena kemajuan tipis menjadi terlihat. Siapkan buku catatan yang sederhana.",
       "queries": [
         "notebook tracking",
         "checking watch run",
@@ -1069,7 +1069,7 @@
     {
       "id": "disiplin-kawan-latihan",
       "hook": "Ada jenis teman yang tidak merayu semangatmu... mereka menagihmu datang, dan itu hadiah yang langka.",
-      "script": "Semangat bisa menular. Demikian juga kemalasan yang dibungkus candaan. Pilih dengan hati-hati siapa yang kamu ajak membangun kebiasaan. Bukan berarti semua teman harus menjadi pelatih. Tapi setidaknya punya satu orang, atau satu ruang, yang membuat ketidakhadiranmu terasa. Janji pada orang lain sering lebih kuat daripada janji pada diri yang masih goyah. Itu bukan kelemahan. Itu cara kerja manusia. Gunakan itu dengan jujur. Cari rekan yang menghargai proses, bukan hanya hasil yang bisa dipamerkan. Datanglah meski tidak ingin, karena ada yang menunggu. Lama-kelamaan, rasa menunggu itu menjadi milikmu juga. Kamu tidak lagi datang hanya karena diawasi. Kamu datang karena sudah menjadi orang yang datang.",
+      "script": "Semangat bisa menular. Demikian juga kemalasan yang dibungkus candaan. Pilih dengan hati-hati siapa yang kamu ajak membangun kebiasaan. Bukan berarti semua teman harus menjadi pelatih. Tapi setidaknya punya satu orang, atau satu ruang, yang membuat ketidakhadiranmu terasa. Janji pada orang lain sering lebih kuat daripada janji pada diri yang masih goyah. Itu bukan kelemahan. Itu cara kerja manusia. Gunakan itu dengan jujur. Cari rekan yang menghargai proses, bukan hanya hasil yang bisa dipamerkan. Datanglah meski tidak ingin, karena ada yang menunggu.",
       "queries": [
         "two runners road",
         "team training",
@@ -1107,7 +1107,7 @@
     {
       "id": "disiplin-mulai-lima-menit",
       "hook": "Ketika tubuh menolak memulai... jangan berdebat tentang satu jam. Tawarkan lima menit.",
-      "script": "Penolakan paling kuat terjadi sebelum langkah pertama. Pikiran membayangkan seluruh beban, lalu memutuskan untuk tidak masuk. Trik yang sederhana sering meruntuhkan tembok itu: mulai dalam versi yang hampir tidak bisa ditolak. Lima menit menulis. Lima menit merapikan. Lima menit berjalan. Begitu kamu masuk, gesekan berkurang. Sering kali lima menit itu menjadi dua puluh, karena yang berat adalah berangkat, bukan selalu bertahan. Dan jika hari itu memang hanya sanggup lima menit, kamu tetap menang dalam hal yang paling penting: rantai tidak putus. Kesempurnaan adalah musuh rantai itu. Datang dalam ukuran kecil lebih terhormat daripada rencana megah yang tidak dimulai. Turunkan ambang pintu. Masuk. Biarkan kerja yang sudah berjalan menarikmu lebih dalam.",
+      "script": "Penolakan paling kuat terjadi sebelum langkah pertama. Pikiran membayangkan seluruh beban, lalu memutuskan untuk tidak masuk. Trik yang sederhana sering meruntuhkan tembok itu: mulai dalam versi yang hampir tidak bisa ditolak. Lima menit menulis. Lima menit merapikan. Lima menit berjalan. Begitu kamu masuk, gesekan berkurang. Sering kali lima menit itu menjadi dua puluh, karena yang berat adalah berangkat, bukan selalu bertahan. Dan jika hari itu memang hanya sanggup lima menit, kamu tetap menang dalam hal yang paling penting: rantai tidak putus. Kesempurnaan adalah musuh rantai itu.",
       "queries": [
         "running shoes doorway",
         "opening notebook",
@@ -1145,7 +1145,7 @@
     {
       "id": "disiplin-makan-energi",
       "hook": "Kamu tidak bisa meminta fokus kelas tinggi... dari bahan bakar yang kacau sepanjang hari.",
-      "script": "Disiplin sering dibicarakan seolah ia hanya urusan niat di kepala. Padahal tubuh adalah panggung tempat niat itu bermain. Makan yang asal, gula yang naik-turun, minum yang kurang, akan membuat latihan mental terasa jauh lebih berat daripada seharusnya. Ini bukan seruan meraih tubuh yang dipamerkan. Ini seruan merawat cukup: makanan yang nyata, air, gerak ringan, istirahat. Ketika tubuh lebih stabil, godaan menunda sedikit berkurang, bukan karena kamu tiba-tiba suci, tetapi karena kamu tidak terus-menerus melawan kabut. Perlakukan makan sebagai bagian dari janji pada kerja jangka panjang. Bukan hukuman. Bukan obsesi. Hanya merawat alat yang kamu pakai setiap hari: dirimu sendiri. Orang yang ingin pikiran tajam, tidak bisa lama-lama acuh pada apa yang menopang pikiran itu.",
+      "script": "Disiplin sering dibicarakan seolah ia hanya urusan niat di kepala. Padahal tubuh adalah panggung tempat niat itu bermain. Makan yang asal, gula yang naik-turun, minum yang kurang, akan membuat latihan mental terasa jauh lebih berat daripada seharusnya. Ini bukan seruan meraih tubuh yang dipamerkan. Ini seruan merawat cukup: makanan yang nyata, air, gerak ringan, istirahat. Ketika tubuh lebih stabil, godaan menunda sedikit berkurang, bukan karena kamu tiba-tiba suci, tetapi karena kamu tidak terus-menerus melawan kabut. Perlakukan makan sebagai bagian dari janji pada kerja jangka panjang.",
       "queries": [
         "healthy meal table",
         "fresh fruit water",
@@ -1183,7 +1183,7 @@
     {
       "id": "disiplin-panjang-umur-kebiasaan",
       "hook": "Jangan bangun kebiasaan yang hanya bisa dijalani oleh versi dirimu yang paling bersemangat.",
-      "script": "Rencana yang terlalu ketat tampak keren di kertas. Bangun subuh ekstrem, latihan dua jam, kerja tanpa jeda, diet tanpa celah. Lalu hidup yang nyata datang: dinas, anak, sakit, cuaca, duka. Rencana itu patah, dan kamu menyimpulkan bahwa kamu tidak disiplin. Padahal yang patah adalah rancangan yang tidak manusiawi. Bangun kebiasaan yang masih bisa dijalani pada hari yang biasa-biasa saja. Ambisius, tetapi memiliki versi hujan. Punya batas bawah yang tidak memalukan untuk dikerjakan. Konsistensi jangka panjang mengalahkan kepahlawanan musiman. Tanyakan, apakah aku masih bisa melakukan ini dalam tiga bulan, meski tidak selalu dalam kondisi puncak? Jika jawabannya tidak, kecilkan sampai menjadi ya. Kemudian, dari dasar yang tahan banting itu, kamu boleh menaikkan pelan-pelan.",
+      "script": "Rencana yang terlalu ketat tampak keren di kertas. Bangun subuh ekstrem, latihan dua jam, kerja tanpa jeda, diet tanpa celah. Lalu hidup yang nyata datang: dinas, anak, sakit, cuaca, duka. Rencana itu patah, dan kamu menyimpulkan bahwa kamu tidak disiplin. Padahal yang patah adalah rancangan yang tidak manusiawi. Bangun kebiasaan yang masih bisa dijalani pada hari yang biasa-biasa saja. Ambisius, tetapi memiliki versi hujan. Punya batas bawah yang tidak memalukan untuk dikerjakan. Konsistensi jangka panjang mengalahkan kepahlawanan musiman.",
       "queries": [
         "calendar year",
         "mountain long trail",
@@ -1223,7 +1223,7 @@
     {
       "id": "kisah-beethoven-tuli",
       "hook": "Beethoven menulis musik yang masih kita dengar... pada masa pendengarannya semakin meredup.",
-      "script": "Bayangkan seorang komponis yang hidupnya adalah bunyi, lalu bunyi itu pelan-pelan menjauh. Ludwig van Beethoven mengalami kehilangan pendengaran yang semakin berat di usia dewasa, dan ia tetap menulis. Ada surat-suratnya yang mencatat keputusasaan yang dalam. Ada juga karya-karya akhir yang lahir dari ketekunan yang hampir tidak masuk akal: meraba getaran, mengingat bunyi di dalam kepala, bekerja di tengah sunyi yang tidak ia pilih. Ini bukan dongeng bahwa penderitaan selalu indah. Penderitaan itu nyata, dan sering kejam. Yang patut dihormati adalah keputusan untuk tetap merampungkan kerja, meski alat yang paling ia andalkan tidak lagi utuh. Jika hidup merampas satu jalur atau satu kemudahan... masih ada pertanyaan yang bisa kamu ajukan: apa yang masih bisa kuciptakan dengan yang tersisa?",
+      "script": "Bayangkan seorang komponis yang hidupnya adalah bunyi, lalu bunyi itu pelan-pelan menjauh. Ludwig van Beethoven mengalami kehilangan pendengaran yang semakin berat di usia dewasa, dan ia tetap menulis. Ada surat-suratnya yang mencatat keputusasaan yang dalam. Ada juga karya-karya akhir yang lahir dari ketekunan yang hampir tidak masuk akal: meraba getaran, mengingat bunyi di dalam kepala, bekerja di tengah sunyi yang tidak ia pilih. Ini bukan dongeng bahwa penderitaan selalu indah. Penderitaan itu nyata, dan sering kejam.",
       "queries": [
         "piano playing closeup",
         "orchestra concert hall",
@@ -1261,7 +1261,7 @@
     {
       "id": "kisah-mandela",
       "hook": "Nelson Mandela melewati masa tahanan yang sangat panjang... dan keluar dengan agenda yang lebih besar daripada balas dendam.",
-      "script": "Dua puluh tujuh tahun adalah waktu yang cukup untuk membebankan hati siapa pun. Nelson Mandela ditahan dalam perjuangan menentang apartheid di Afrika Selatan, dan sebagian besar masa itu ia habiskan jauh dari kebebasan. Ia bisa saja keluar hanya dengan amarah. Sejarah mencatat jalan yang lebih sulit: merawat kemungkinan rekonsiliasi, menempuh transisi politik yang rumit, lalu memimpin negeri yang luka. Ini bukan penyederhanaan bahwa semuanya menjadi mudah. Luka bangsa tidak hilang dalam satu pidato. Tapi ada pelajaran yang tajam di situ. Waktu yang dirampas tidak harus merampas arah. Kamu mungkin tidak menghadapi ujian sebesar itu. Tapi kamu mungkin menghadapi dendam yang lebih kecil, yang tetap meracun hari-hari. Pertanyaannya sama: apakah aku ingin menjadi penjaga luka, atau pekerja penyembuhan yang sulit?",
+      "script": "Dua puluh tujuh tahun adalah waktu yang cukup untuk membebankan hati siapa pun. Nelson Mandela ditahan dalam perjuangan menentang apartheid di Afrika Selatan, dan sebagian besar masa itu ia habiskan jauh dari kebebasan. Ia bisa saja keluar hanya dengan amarah. Sejarah mencatat jalan yang lebih sulit: merawat kemungkinan rekonsiliasi, menempuh transisi politik yang rumit, lalu memimpin negeri yang luka. Ini bukan penyederhanaan bahwa semuanya menjadi mudah. Luka bangsa tidak hilang dalam satu pidato. Tapi ada pelajaran yang tajam di situ. Waktu yang dirampas tidak harus merampas arah.",
       "queries": [
         "old keys door",
         "sunrise over landscape",
@@ -1299,7 +1299,7 @@
     {
       "id": "kisah-curie",
       "hook": "Marie Curie bekerja di laboratorium yang jauh dari mewah... lalu menuliskan ulang batas ilmu pada zamannya.",
-      "script": "Marie Curie, lahir sebagai Maria Skłodowska, menempuh jalan ilmiah yang keras: belajar di kondisi yang tidak nyaman, meneliti unsur radioaktif dengan peralatan yang kasar menurut ukuran hari ini, dan kehilangan pasangan kerjanya, Pierre, dalam kecelakaan. Ia menjadi orang pertama yang meraih Nobel di dua bidang ilmu yang berbeda: fisika dan kimia. Prestasi itu bukan sulap. Ia adalah ketekunan yang panjang di tengah prasangka zaman dan bahaya bahan yang waktu itu belum sepenuhnya dipahami. Ada harga yang ia bayar pada tubuhnya. Itu bagian dari sejarah yang tidak boleh dikilap berlebihan. Yang patut dipinjam adalah standar kerjanya: kesungguhan pada bukti, kesabaran pada percobaan, dan keberanian masuk ke wilayah yang belum ramah. Ilmu meminta kamu menghormati kerja yang teliti, lebih daripada pujian yang cepat.",
+      "script": "Marie Curie, lahir sebagai Maria Skłodowska, menempuh jalan ilmiah yang keras: belajar di kondisi yang tidak nyaman, meneliti unsur radioaktif dengan peralatan yang kasar menurut ukuran hari ini, dan kehilangan pasangan kerjanya, Pierre, dalam kecelakaan. Ia menjadi orang pertama yang meraih Nobel di dua bidang ilmu yang berbeda: fisika dan kimia. Prestasi itu bukan sulap. Ia adalah ketekunan yang panjang di tengah prasangka zaman dan bahaya bahan yang waktu itu belum sepenuhnya dipahami. Ada harga yang ia bayar pada tubuhnya. Itu bagian dari sejarah yang tidak boleh dikilap berlebihan.",
       "queries": [
         "science laboratory glass",
         "old books science",
@@ -1337,7 +1337,7 @@
     {
       "id": "kisah-wright",
       "hook": "Wright bersaudara bukan datang dari istana ilmu... mereka datang dari bengkel sepeda, lalu membuat manusia terangkat dari tanah.",
-      "script": "Pada awal abad kedua puluh, banyak orang yang lebih kaya dan lebih terpandang juga memikirkan terbang. Wilbur dan Orville Wright bekerja sebagai mekanik sepeda di Dayton, mempelajari angin, merancang sayap, menguji, gagal, memperbaiki. Pada tahun 1903 di Kitty Hawk, mereka meraih terbang terkendali dengan pesawat bertenaga, untuk jarak yang pendek menurut ukuran sekarang, namun cukup untuk mengubah sejarah transportasi. Pelajaran yang sering dilupakan: mereka tidak menunggu gelar yang sempurna. Mereka menggabungkan observasi, percobaan, dan perbaikan yang berulang. Kerja tangan dan kerja pikir bertemu di meja yang sama. Jika impianmu terasa jauh dari asal-usulmu, ingat dua saudara itu. Kadang jalan masuk bukan panggung. Kadang jalan masuk adalah bengkel yang setia pada masalah yang sama, lebih lama daripada orang lain.",
+      "script": "Pada awal abad kedua puluh, banyak orang yang lebih kaya dan lebih terpandang juga memikirkan terbang. Wilbur dan Orville Wright bekerja sebagai mekanik sepeda di Dayton, mempelajari angin, merancang sayap, menguji, gagal, memperbaiki. Pada tahun 1903 di Kitty Hawk, mereka meraih terbang terkendali dengan pesawat bertenaga, untuk jarak yang pendek menurut ukuran sekarang, namun cukup untuk mengubah sejarah transportasi. Pelajaran yang sering dilupakan: mereka tidak menunggu gelar yang sempurna. Mereka menggabungkan observasi, percobaan, dan perbaikan yang berulang.",
       "queries": [
         "vintage bicycle workshop",
         "airplane flying sky",
@@ -1375,7 +1375,7 @@
     {
       "id": "kisah-rowling",
       "hook": "Naskah Harry Potter sempat ditolak penerbit... sebelum menjadi cerita yang dibaca dunia.",
-      "script": "J.K. Rowling menulis sebagian dari kisah itu di masa hidupnya yang sulit, termasuk sebagai ibu tunggal yang berpenghasilan sangat terbatas di Edinburgh. Naskahnya mengalami penolakan dari sejumlah penerbit sebelum akhirnya diterima, mulai dari jalur yang tidak spektakuler. Kita mudah menceritakan ini sebagai dongeng keajaiban. Lebih jujur jika kita melihatnya sebagai ketahanan: menulis ketika hasil belum ada, memperbaiki ketika ditolak, dan tetap menjaga cerita yang ia yakini. Penolakan bukan bukti bahwa kerja tidak bernilai. Penolakan sering hanya berarti: belum ketemu pintu yang tepat, atau belum cukup matang. Bukan setiap naskah akan menaklukkan dunia. Itu bukan intinya. Intinya, kerja yang kamu yakini tetap pantas diselesaikan, meski pintu pertama, kedua, atau kelima masih tertutup. Yang terbuka belakangan, tidak akan terbuka jika kamu sudah membakar naskahnya.",
+      "script": "J.K. Rowling menulis sebagian dari kisah itu di masa hidupnya yang sulit, termasuk sebagai ibu tunggal yang berpenghasilan sangat terbatas di Edinburgh. Naskahnya mengalami penolakan dari sejumlah penerbit sebelum akhirnya diterima, mulai dari jalur yang tidak spektakuler. Kita mudah menceritakan ini sebagai dongeng keajaiban. Lebih jujur jika kita melihatnya sebagai ketahanan: menulis ketika hasil belum ada, memperbaiki ketika ditolak, dan tetap menjaga cerita yang ia yakini. Penolakan bukan bukti bahwa kerja tidak bernilai.",
       "queries": [
         "writing desk cafe",
         "typewriter paper",
@@ -1413,7 +1413,7 @@
     {
       "id": "kisah-edison-lampu",
       "hook": "Edison tidak menemukan cahaya dari satu ilham... ia merawat ratusan percobaan sampai filamen itu bertahan.",
-      "script": "Cerita tentang Thomas Edison sering dibesar-besarkan, seolah ia gagal ribuan kali dengan angka yang selalu berubah. Yang lebih bertanggung jawab dikatakan begini: ia dan timnya menempuh banyak sekali percobaan bahan dan rancangan, sebelum lampu pijar yang praktis bisa menyala cukup lama untuk dipakai. Itu kerja laboratorium dan bengkel, bukan keajaiban seorang jenius yang tiba-tiba tercerahkan. Ada orang lain juga yang meneliti lampu pada zaman itu. Sejarah teknis memang lebih ramai daripada pahlawan tunggal. Tetap ada pelajaran yang sah: masalah yang sulit jarang menyerah pada inspirasi satu malam. Ia menyerah pada catatan, uji, gagal, dan uji lagi. Jika percobaanmu yang kesepuluh belum berhasil, itu belum tentu tanda untuk berhenti. Itu bisa tanda bahwa kamu baru memasuki kerja yang sebenarnya.",
+      "script": "Cerita tentang Thomas Edison sering dibesar-besarkan, seolah ia gagal ribuan kali dengan angka yang selalu berubah. Yang lebih bertanggung jawab dikatakan begini: ia dan timnya menempuh banyak sekali percobaan bahan dan rancangan, sebelum lampu pijar yang praktis bisa menyala cukup lama untuk dipakai. Itu kerja laboratorium dan bengkel, bukan keajaiban seorang jenius yang tiba-tiba tercerahkan. Ada orang lain juga yang meneliti lampu pada zaman itu. Sejarah teknis memang lebih ramai daripada pahlawan tunggal.",
       "queries": [
         "light bulb close up",
         "workshop laboratory",
@@ -1451,7 +1451,7 @@
     {
       "id": "kisah-faraday",
       "hook": "Michael Faraday pernah bekerja merapikan buku... lalu menjadi salah satu penjelajah listrik dan magnet paling berpengaruh.",
-      "script": "Faraday tidak berangkat dari bangku universitas yang mulus. Ia merasalah sebagai penjilid buku, membaca apa yang lewat di tangannya, lalu mendapat kesempatan bekerja di laboratorium Humphry Davy. Dari situ ia menempuh jalan panjang percobaan: induksi elektromagnetik, motor listrik awal, dan cara berpikir tentang medan yang memengaruhi fisika kemudian. Ia juga dikenal merancang kuliah yang bisa diikuti orang biasa, seolah ilmu tidak harus tinggal di menara. Pelajaran ini tajam bagi siapa yang merasa terlambat atau tidak resmi. Asal-usul tidak menutup jalan, jika rasa ingin tahu diikat oleh kerja yang teliti. Gelar bisa membantu. Rasa ingin tahu yang disiplin, membantu lebih lama.",
+      "script": "Faraday tidak berangkat dari bangku universitas yang mulus. Ia merasalah sebagai penjilid buku, membaca apa yang lewat di tangannya, lalu mendapat kesempatan bekerja di laboratorium Humphry Davy. Dari situ ia menempuh jalan panjang percobaan: induksi elektromagnetik, motor listrik awal, dan cara berpikir tentang medan yang memengaruhi fisika kemudian. Ia juga dikenal merancang kuliah yang bisa diikuti orang biasa, seolah ilmu tidak harus tinggal di menara. Pelajaran ini tajam bagi siapa yang merasa terlambat atau tidak resmi.",
       "queries": [
         "old books binding",
         "science laboratory vintage",
@@ -1489,7 +1489,7 @@
     {
       "id": "kisah-kartini",
       "hook": "Kartini menulis dari ruang yang terbatas... dan surat-suratnya menembus lebih jauh daripada dinding itu.",
-      "script": "Raden Adjeng Kartini hidup pada akhir abad kesembilan belas, dalam adat yang membatasi gerak perempuan bangsawan seusianya. Ia tidak merespons hanya dengan marah yang terpendam. Ia menulis. Surat-suratnya merenungkan pendidikan, kemajuan, dan nasib perempuan Jawa, dengan bahasa yang jernih dan merindukan dunia yang lebih luas. Setelah ia meninggal muda, gagasan itu dibaca lebih banyak orang, dan namanya menjadi tanda perjuangan pendidikan. Ini bukan kisah bahwa menulis otomatis mengubah zaman dalam semalam. Perubahan sosial lebih pelan, dan dikerjakan banyak tangan. Tapi Kartini menunjukkan kekuatan lain: bahkan dari ruang yang sempit, pikiran yang jernih bisa dipinjam generasi berikutnya. Jika lingkaranmu hari ini terasa kecil, jangan remehkan kerja yang bisa keluar dari lingkaran itu: kata yang jujur, yang merawat harapan orang lain untuk belajar.",
+      "script": "Raden Adjeng Kartini hidup pada akhir abad kesembilan belas, dalam adat yang membatasi gerak perempuan bangsawan seusianya. Ia tidak merespons hanya dengan marah yang terpendam. Ia menulis. Surat-suratnya merenungkan pendidikan, kemajuan, dan nasib perempuan Jawa, dengan bahasa yang jernih dan merindukan dunia yang lebih luas. Setelah ia meninggal muda, gagasan itu dibaca lebih banyak orang, dan namanya menjadi tanda perjuangan pendidikan. Ini bukan kisah bahwa menulis otomatis mengubah zaman dalam semalam. Perubahan sosial lebih pelan, dan dikerjakan banyak tangan.",
       "queries": [
         "old letters writing",
         "vintage desk candle",
@@ -1527,7 +1527,7 @@
     {
       "id": "kisah-hawking",
       "hook": "Stephen Hawking menerima diagnosis yang tampak merampas masa depannya... lalu ia terus bekerja jauh lebih lama daripada ramalan awal itu.",
-      "script": "Pada usia muda, Stephen Hawking didiagnosis penyakit motor neuron, yang pada banyak kasus memangkas harapan hidup secara kejam. Ia tidak hanya bertahan dalam arti napas. Ia terus meneliti lubang hitam dan kosmologi, menulis untuk ilmuwan dan untuk publik, termasuk A Brief History of Time, sementara tubuhnya semakin membutuhkan bantuan. Ini bukan dongeng bahwa penyakit adalah berkah. Penyakit itu merampas banyak hal. Yang mengagumkan adalah ketekunan akal dan dukungan orang-orang di sekitarnya, termasuk cara ia terus berpartisipasi dalam percakapan ilmiah. Jika tubuhmu, atau keadaanmu, tidak lagi merdeka seperti dulu, kisah ini tidak meminta kamu menjadi Hawking. Ia meminta kamu tidak menyerahkan seluruh sisa waktumu terlalu cepat. Ada kerja yang masih mungkin, dalam bentuk yang mungkin harus diubah.",
+      "script": "Pada usia muda, Stephen Hawking didiagnosis penyakit motor neuron, yang pada banyak kasus memangkas harapan hidup secara kejam. Ia tidak hanya bertahan dalam arti napas. Ia terus meneliti lubang hitam dan kosmologi, menulis untuk ilmuwan dan untuk publik, termasuk A Brief History of Time, sementara tubuhnya semakin membutuhkan bantuan. Ini bukan dongeng bahwa penyakit adalah berkah. Penyakit itu merampas banyak hal. Yang mengagumkan adalah ketekunan akal dan dukungan orang-orang di sekitarnya, termasuk cara ia terus berpartisipasi dalam percakapan ilmiah.",
       "queries": [
         "starry sky night",
         "galaxy stars",
@@ -1565,7 +1565,7 @@
     {
       "id": "kisah-malala",
       "hook": "Malala Yousafzai hampir direnggut nyawanya karena bersuara soal sekolah... lalu ia memakai hidupnya untuk memperkeras suara itu, bukan untuk membungkamnya.",
-      "script": "Di Lembah Swat, Malala berbicara tentang hak perempuan untuk bersekolah, pada masa kekerasan dan larangan yang nyata. Pada 2012, ia diserang dan selamat setelah perawatan yang panjang. Ia kemudian menjadi simbol global pendidikan, dan bersama ayahnya terus menyuarakan agar anak-anak, terutama perempuan, tidak kehilangan kelas. Ia meraih Nobel Perdamaian dalam usia yang sangat muda. Prestasi itu tidak menghapus trauma, dan tidak menyelesaikan semua luka di negerinya. Tapi ada keputusan moral yang tajam: kekerasan bermaksud membuatnya takut berbicara. Ia menjawab dengan belajar dan berbicara lebih luas. Kamu mungkin tidak berada di garis bahaya seperti itu. Tetap ada godaan yang lebih kecil untuk diam ketika kebenaran menagih biaya. Kisah ini menagih pertanyaan: suara apa yang sedang kamu simpan, karena takut lebih nyaman daripada jujur?",
+      "script": "Di Lembah Swat, Malala berbicara tentang hak perempuan untuk bersekolah, pada masa kekerasan dan larangan yang nyata. Pada 2012, ia diserang dan selamat setelah perawatan yang panjang. Ia kemudian menjadi simbol global pendidikan, dan bersama ayahnya terus menyuarakan agar anak-anak, terutama perempuan, tidak kehilangan kelas. Ia meraih Nobel Perdamaian dalam usia yang sangat muda. Prestasi itu tidak menghapus trauma, dan tidak menyelesaikan semua luka di negerinya. Tapi ada keputusan moral yang tajam: kekerasan bermaksud membuatnya takut berbicara.",
       "queries": [
         "empty classroom desks",
         "children walking school",
@@ -1603,7 +1603,7 @@
     {
       "id": "kisah-honda",
       "hook": "Pabrik Soichiro Honda sempat hancur oleh perang... ia tidak pulang sebagai orang yang selesai, melainkan sebagai orang yang merakit ulang.",
-      "script": "Soichiro Honda merintis kerja di dunia mesin dengan kegigihan seorang montir yang lapar pada percobaan. Perang Dunia Kedua membawa kehancuran, termasuk pada fasilitas yang ia bangun. Setelah perang, ia mulai lagi, antara lain dengan membuat sepeda bermotor kecil pada masa kekurangan, lalu membangun perusahaan yang kelak dikenal dunia. Perjalanan itu penuh salah arah, taruhan, dan perbaikan, bukan garis lurus yang rapi. Pelajaran yang bisa dipinjam: kehilangan tempat kerja, atau gagalnya satu bentuk usaha, belum tentu akhir dari keahlianmu. Kadang yang harus diselamatkan bukan bangunan, melainkan kecakapan dan keberanian memulai rancangan berikutnya. Jika sesuatu yang kamu bangun runtuh, tanyakan bukan hanya mengapa ini terjadi. Tanyakan, keterampilan apa yang masih kukuat, dan bentuk baru apa yang bisa merawatnya.",
+      "script": "Soichiro Honda merintis kerja di dunia mesin dengan kegigihan seorang montir yang lapar pada percobaan. Perang Dunia Kedua membawa kehancuran, termasuk pada fasilitas yang ia bangun. Setelah perang, ia mulai lagi, antara lain dengan membuat sepeda bermotor kecil pada masa kekurangan, lalu membangun perusahaan yang kelak dikenal dunia. Perjalanan itu penuh salah arah, taruhan, dan perbaikan, bukan garis lurus yang rapi. Pelajaran yang bisa dipinjam: kehilangan tempat kerja, atau gagalnya satu bentuk usaha, belum tentu akhir dari keahlianmu.",
       "queries": [
         "motorcycle road mountain",
         "mechanic workshop",
@@ -1641,7 +1641,7 @@
     {
       "id": "kisah-kfc-sanders",
       "hook": "Harland Sanders mulai mewaralabakan resepnya secara besar... pada usia ketika banyak orang merasa terlambat.",
-      "script": "Kolonel Harland Sanders sudah berusia lebih dari enam puluh tahun ketika ia mulai membangun jaringan waralaba Kentucky Fried Chicken secara serius, setelah restonya terdampak perubahan jalan raya. Ia menempuh perjalanan, menawarkan resep dan cara, menerima banyak tolakan, lalu meraih kemitraan yang tumbuh. Detail komersialnya lebih rumit daripada dongeng motivasi di internet. Tetap ada inti yang sah: usia bukan cap bahwa permainan sudah selesai. Keterampilan yang dirawat bertahun-tahun bisa menemukan bentuk baru, bahkan di musim yang orang lain sebut terlambat. Ini bukan jaminan bahwa setiap usaha di usia lanjut akan menang. Ini undangan untuk tidak mengubur diri terlalu cepat hanya karena kalender. Jika kamu masih bisa belajar, menawarkan, dan memperbaiki, maka bab berikutnya belum ditutup.",
+      "script": "Kolonel Harland Sanders sudah berusia lebih dari enam puluh tahun ketika ia mulai membangun jaringan waralaba Kentucky Fried Chicken secara serius, setelah restonya terdampak perubahan jalan raya. Ia menempuh perjalanan, menawarkan resep dan cara, menerima banyak tolakan, lalu meraih kemitraan yang tumbuh. Detail komersialnya lebih rumit daripada dongeng motivasi di internet. Tetap ada inti yang sah: usia bukan cap bahwa permainan sudah selesai. Keterampilan yang dirawat bertahun-tahun bisa menemukan bentuk baru, bahkan di musim yang orang lain sebut terlambat.",
       "queries": [
         "highway road trip",
         "small town diner",
@@ -1679,7 +1679,7 @@
     {
       "id": "kisah-katherine-johnson",
       "hook": "Katherine Johnson menghitung jalur penerbangan ketika perannya masih sering dianggap sampingan... dan angka-angkanya membantu manusia pulang dengan selamat.",
-      "script": "Katherine Johnson bekerja sebagai matematikawan di lembaga yang kelak menjadi NASA, pada masa diskriminasi ras dan gender yang nyata di Amerika Serikat. Ia menghitung lintasan, termasuk untuk penerbangan orbital John Glenn, yang meminta agar angka-angka itu diperiksa ulang oleh Johnson sebelum ia terbang. Kerja itu teliti, sunyi, dan menentukan. Bertahun-tahun namanya kurang dikenal publik, sampai sejarah yang lebih jujur menuliskannya kembali. Pelajaran ini punya dua sisi. Pertama, kerja cemerlang bisa tersembunyi karena prasangka zamannya. Kedua, ketelitian yang tidak selalu dipuji tetap bisa menahan hidup orang lain. Jika kerjamu hari ini tidak ramai, itu belum tentu ia tidak berharga. Ada jenis jasa yang baru terlihat ketika semuanya berjalan selamat, dan orang lupa betapa rapuhnya perhitungan di balik layar.",
+      "script": "Katherine Johnson bekerja sebagai matematikawan di lembaga yang kelak menjadi NASA, pada masa diskriminasi ras dan gender yang nyata di Amerika Serikat. Ia menghitung lintasan, termasuk untuk penerbangan orbital John Glenn, yang meminta agar angka-angka itu diperiksa ulang oleh Johnson sebelum ia terbang. Kerja itu teliti, sunyi, dan menentukan. Bertahun-tahun namanya kurang dikenal publik, sampai sejarah yang lebih jujur menuliskannya kembali. Pelajaran ini punya dua sisi. Pertama, kerja cemerlang bisa tersembunyi karena prasangka zamannya.",
       "queries": [
         "earth from space",
         "old computer office",
@@ -1717,7 +1717,7 @@
     {
       "id": "kisah-van-gogh",
       "hook": "Vincent van Gogh hampir tidak menjual lukisan di masa hidupnya... namun ia tetap merawat kerja yang ia yakini.",
-      "script": "Van Gogh hidup dalam kekurangan, ketegangan batin yang berat, dan dukungan yang terbatas, dengan saudaranya Theo sebagai salah satu tiang yang menahan. Ia menghasilkan banyak karya dalam waktu relatif singkat, tapi pengakuan pasar datang belakangan, setelah ia meninggal. Kita harus berhati-hati agar tidak meromantisasi penderitaannya. Sakit dan kesepian itu bukan resep kejeniusan. Yang bisa dipinjam dengan hormat adalah kesetiaannya pada kerja: melukis berulang, belajar dari yang ia lihat, menulis surat yang penuh pergulatan tentang arti usaha itu. Tidak semua kerja yang setia akan terkenal. Itu fakta yang lebih jujur. Tapi kerja yang kamu yakini tetap bisa menjadi cara menjaga jiwa, bahkan ketika dunia belum membeli. Tanyakan bukan hanya, apakah ini akan laku. Tanyakan juga, apakah ini kerja yang membuatku tetap utuh.",
+      "script": "Van Gogh hidup dalam kekurangan, ketegangan batin yang berat, dan dukungan yang terbatas, dengan saudaranya Theo sebagai salah satu tiang yang menahan. Ia menghasilkan banyak karya dalam waktu relatif singkat, tapi pengakuan pasar datang belakangan, setelah ia meninggal. Kita harus berhati-hati agar tidak meromantisasi penderitaannya. Sakit dan kesepian itu bukan resep kejeniusan. Yang bisa dipinjam dengan hormat adalah kesetiaannya pada kerja: melukis berulang, belajar dari yang ia lihat, menulis surat yang penuh pergulatan tentang arti usaha itu. Tidak semua kerja yang setia akan terkenal.",
       "queries": [
         "sunflower field",
         "painter studio canvas",
@@ -1755,7 +1755,7 @@
     {
       "id": "kisah-helen-keller",
       "hook": "Helen Keller kehilangan penglihatan dan pendengaran di usia yang sangat dini... lalu ia menempuh jalan bahasa yang membuka dunia kembali.",
-      "script": "Helen Keller menjadi buta dan tuli setelah sakit pada masa balita. Tanpa bahasa, dunia bisa menjadi ruangan tertutup. Bersama gurunya, Anne Sullivan, ia belajar meraba kata, menautkan tanda di telapak dengan benda, lalu maju sampai membaca, menulis, dan berbicara di ruang publik tentang pendidikan dan hak orang dengan disabilitas. Hidupnya tidak sederhana, dan tidak bebas dari kontroversi politik di masa dewasa. Inti yang tetap kokoh: seseorang mengajarinya jalan masuk, dan ia menempuh jalan itu dengan kerja yang luar biasa keras. Jika kamu merawat orang lain yang sedang terkunci, kisah ini menagih kesabaran seorang Sullivan. Jika kamu sendiri merasa terkunci, ia menagih untuk mencari bahasa baru, alat baru, guru yang tepat. Pintu tidak selalu berupa suara atau cahaya. Kadang pintu berupa tangan yang sabar, dan murid yang tidak menyerah.",
+      "script": "Helen Keller menjadi buta dan tuli setelah sakit pada masa balita. Tanpa bahasa, dunia bisa menjadi ruangan tertutup. Bersama gurunya, Anne Sullivan, ia belajar meraba kata, menautkan tanda di telapak dengan benda, lalu maju sampai membaca, menulis, dan berbicara di ruang publik tentang pendidikan dan hak orang dengan disabilitas. Hidupnya tidak sederhana, dan tidak bebas dari kontroversi politik di masa dewasa. Inti yang tetap kokoh: seseorang mengajarinya jalan masuk, dan ia menempuh jalan itu dengan kerja yang luar biasa keras.",
       "queries": [
         "hands touching book",
         "teacher and child hands",
@@ -1793,7 +1793,7 @@
     {
       "id": "kisah-ki-hadjar",
       "hook": "Ki Hadjar Dewantara menempuh jalan pendidikan dari perlawanan yang berbiaya... lalu merumuskan pengajaran yang merawat kemerdekaan anak.",
-      "script": "Ki Hadjar Dewantara, yang lahir sebagai R.M. Soewardi Soerjaningrat, pernah menulis kritik tajam pada kolonialisme, termasuk teks terkenal Jika Aku Seorang Belanda, dan ia merasakan buangan karena sikap politiknya. Kemudian ia merintis Taman Siswa, merawat pendidikan yang berpihak pada anak dan pada kemerdekaan batin, bukan hanya pada patuh. Semboyannya yang sering dikutip tentang memberi teladan, membimbing di tengah, dan mendorong dari belakang, merangkum cara guru yang tidak menindas. Sejarah pendidikan Indonesia lebih luas dari satu orang, tentu saja. Tetap ada warisan yang pantas dipegang: belajar bukan untuk membuat manusia menjadi mesin yang menurut. Belajar untuk menumbuhkan manusia yang merdeka dan bertanggung jawab. Jika kamu mengajar, memimpin, atau merawat, tanyakan apakah caramu menuntun, atau hanya menekan.",
+      "script": "Ki Hadjar Dewantara, yang lahir sebagai R.M. Soewardi Soerjaningrat, pernah menulis kritik tajam pada kolonialisme, termasuk teks terkenal Jika Aku Seorang Belanda, dan ia merasakan buangan karena sikap politiknya. Kemudian ia merintis Taman Siswa, merawat pendidikan yang berpihak pada anak dan pada kemerdekaan batin, bukan hanya pada patuh. Semboyannya yang sering dikutip tentang memberi teladan, membimbing di tengah, dan mendorong dari belakang, merangkum cara guru yang tidak menindas. Sejarah pendidikan Indonesia lebih luas dari satu orang, tentu saja.",
       "queries": [
         "classroom chalkboard",
         "children learning desk",
@@ -1833,7 +1833,7 @@
     {
       "id": "stoik-yang-bisa-diubah",
       "hook": "Ada hal yang tidak bisa kamu perintah... dan ada hal yang tidak boleh kamu serahkan.",
-      "script": "Hujan tidak mematuhi kesalmu. Lidah orang lain tidak selalu mematuhi harapanmu. Masa lalu sudah tertutup. Itu wilayah yang melelahkan jika terus kamu gadai tenagamu di sana. Tapi ada wilayah yang tetap dekat: apa yang kamu pilih sekarang, apa yang kamu katakan, apa yang kamu latih, bagaimana kamu memaknai yang terjadi. Filsafat stoik, dalam bentuknya yang paling sederhana dan berguna, menagih pemisahan itu. Bukan agar kamu menjadi dingin. Melainkan agar kamu berhenti berkelahi dengan langit, lalu mulai merapikan rumah. Tenaga terbatas. Pakailah pada kemudi, bukan pada cuaca. Setiap pagi tanyakan, ini milikku, atau ini hanya ingin kukendalikan karena aku takut? Jawaban yang jujur akan menghemat banyak penderitaan yang tidak perlu.",
+      "script": "Hujan tidak mematuhi kesalmu. Lidah orang lain tidak selalu mematuhi harapanmu. Masa lalu sudah tertutup. Itu wilayah yang melelahkan jika terus kamu gadai tenagamu di sana. Tapi ada wilayah yang tetap dekat: apa yang kamu pilih sekarang, apa yang kamu katakan, apa yang kamu latih, bagaimana kamu memaknai yang terjadi. Filsafat stoik, dalam bentuknya yang paling sederhana dan berguna, menagih pemisahan itu. Bukan agar kamu menjadi dingin. Melainkan agar kamu berhenti berkelahi dengan langit, lalu mulai merapikan rumah. Tenaga terbatas. Pakailah pada kemudi, bukan pada cuaca.",
       "queries": [
         "ocean waves crashing",
         "mountain peak clouds",
@@ -1871,7 +1871,7 @@
     {
       "id": "stoik-amarah",
       "hook": "Amarah terasa seperti kekuatan... padahal ia sering merampas penilaian yang kamu butuhkan.",
-      "script": "Ketika darah naik, dunia tampak sederhana: ada yang salah, dan ada yang harus segera dibayar. Tapi amarah mempersempit sudut pandang. Ia membuatmu terlalu yakin, terlalu cepat. Para pemikir stoik mengingatkan bahwa emosi yang tidak dijaga akan membuatmu melakukan sesuatu yang kemudian kamu tanggung lebih lama daripada kepuasan membalas. Ini bukan perintah menjadi lemah. Ini undangan menunda cukup lama agar akal sempat pulang. Tarik napas. Keluar sejenak dari percakapan. Tuliskan sebelum mengirim. Tanya, apa yang ingin kujaga, dan apakah luapan ini menjaganya atau merusaknya? Kadang kamu tetap harus tegas. Ketegasan yang jernih lebih berbahaya bagi ketidakadilan daripada teriakan yang membuatmu sendiri kehilangan arah. Kuasai api itu, atau api itu akan menjelaskan hidupmu dengan cara yang kamu sesali.",
+      "script": "Ketika darah naik, dunia tampak sederhana: ada yang salah, dan ada yang harus segera dibayar. Tapi amarah mempersempit sudut pandang. Ia membuatmu terlalu yakin, terlalu cepat. Para pemikir stoik mengingatkan bahwa emosi yang tidak dijaga akan membuatmu melakukan sesuatu yang kemudian kamu tanggung lebih lama daripada kepuasan membalas. Ini bukan perintah menjadi lemah. Ini undangan menunda cukup lama agar akal sempat pulang. Tarik napas. Keluar sejenak dari percakapan. Tuliskan sebelum mengirim. Tanya, apa yang ingin kujaga, dan apakah luapan ini menjaganya atau merusaknya?",
       "queries": [
         "fire ember closeup",
         "storm lightning ocean",
@@ -1909,7 +1909,7 @@
     {
       "id": "stoik-kehilangan",
       "hook": "Yang hilang mengajarkan... jika kamu tidak menghabiskan seluruh sisa hidup hanya untuk mengutuk kepergiannya.",
-      "script": "Kehilangan datang dalam banyak rupa: orang, kesempatan, kesehatan, nama baik, versi dirimu yang dulu mudah. Sakit itu sah. Jangan buru-buru menjadi bijak sebelum duka mereda cukup untuk bernapas. Tapi ada titik di mana duka harus berjalan bersama hidup, bukan menggantikan hidup. Stoik lama mengingatkan kita pada sifat sementara segala hal, bukan untuk membuat hati membatu, melainkan agar kita tidak terkejut secara naif, dan agar kita lebih hadir ketika sesuatu masih ada. Rawat yang tersisa. Beri nama pada yang sudah pergi, tanpa menjadikan kenangan sebagai penjara. Tanya, warisan apa yang pantas kuteruskan dari yang hilang itu? Cara mereka bekerja, cara mereka mencinta, peringatan dari kesalahan. Kehilangan tetap luka. Luka yang dimaknai, pelan-pelan bisa menjadi guru yang tidak kamu pilih, tetapi tetap bisa kamu hormati.",
+      "script": "Kehilangan datang dalam banyak rupa: orang, kesempatan, kesehatan, nama baik, versi dirimu yang dulu mudah. Sakit itu sah. Jangan buru-buru menjadi bijak sebelum duka mereda cukup untuk bernapas. Tapi ada titik di mana duka harus berjalan bersama hidup, bukan menggantikan hidup. Stoik lama mengingatkan kita pada sifat sementara segala hal, bukan untuk membuat hati membatu, melainkan agar kita tidak terkejut secara naif, dan agar kita lebih hadir ketika sesuatu masih ada. Rawat yang tersisa. Beri nama pada yang sudah pergi, tanpa menjadikan kenangan sebagai penjara.",
       "queries": [
         "empty chair sunset",
         "autumn leaves falling",
@@ -1947,7 +1947,7 @@
     {
       "id": "stoik-kendali-diri",
       "hook": "Menguasai dunia adalah khayalan yang meletihkan... menguasai reaksimu adalah kerja yang mungkin.",
-      "script": "Kamu tidak harus memenangkan setiap argumen. Kamu tidak harus mengubah setiap orang. Kamu tidak harus membuat hari ini sesuai peta di kepala. Sebagian besar kelelahan modern lahir dari upaya mengendalikan hal yang memang tidak patuh pada kita. Alihkan latihan itu ke tempat yang lebih produktif: mulut, jadwal, perhatian, nafsu merespons cepat. Itu wilayah kedaulatan yang nyata. Kecil, tetapi menentukan. Seorang yang mampu menahan komentar yang merusak, atau menunda keputusan sampai ia tenang, memiliki jenis kekuasaan yang jarang dipuji namun sangat terasa dalam rumah dan kerja. Latihan ini harian, bukan sekali seumur hidup. Seperti otot, ia tumbuh jika dipakai. Seperti otot, ia mengecil jika selalu menyerah pada impuls. Mulai dari yang kecil. Satu reaksi yang tidak kamu kirim, sudah merupakan kemenangan yang tenang.",
+      "script": "Kamu tidak harus memenangkan setiap argumen. Kamu tidak harus mengubah setiap orang. Kamu tidak harus membuat hari ini sesuai peta di kepala. Sebagian besar kelelahan modern lahir dari upaya mengendalikan hal yang memang tidak patuh pada kita. Alihkan latihan itu ke tempat yang lebih produktif: mulut, jadwal, perhatian, nafsu merespons cepat. Itu wilayah kedaulatan yang nyata. Kecil, tetapi menentukan. Seorang yang mampu menahan komentar yang merusak, atau menunda keputusan sampai ia tenang, memiliki jenis kekuasaan yang jarang dipuji namun sangat terasa dalam rumah dan kerja.",
       "queries": [
         "still lake reflection",
         "meditation mountain sunrise",
@@ -1985,7 +1985,7 @@
     {
       "id": "stoik-memento",
       "hook": "Mengingat bahwa hidup ini terbatas... bukan untuk menakutimu, melainkan agar kamu berhenti menyia-nyiakan yang masih ada.",
-      "script": "Banyak orang menghindari pikiran tentang akhir, seolah menghindar itu akan menunda. Padahal menghindari hanya membuat hari-hari terasa tak berujung, lalu terasa boleh dihabiskan untuk dendam kecil dan tunda yang panjang. Mengingat batas, jika dilakukan dengan sehat, merapikan prioritas. Kamu menjadi lebih pelit pada hal yang meracuni, dan lebih murah hati pada orang yang penting. Kamu mengerjakan kerja yang tertunda, bukan karena takut esok, tetapi karena kamu tidak ingin hidup seolah waktu tak bersuara. Ini bukan undangan hidup gegabah. Ini undangan hidup cukup sadar. Jika hari ini adalah salah satu hari yang memang diberikan, apa yang pantas kamu isi, dan apa yang pantas kamu lepas? Jawaban itu, diulang cukup lama, merakit hidup yang lebih sedikit sesal.",
+      "script": "Banyak orang menghindari pikiran tentang akhir, seolah menghindar itu akan menunda. Padahal menghindari hanya membuat hari-hari terasa tak berujung, lalu terasa boleh dihabiskan untuk dendam kecil dan tunda yang panjang. Mengingat batas, jika dilakukan dengan sehat, merapikan prioritas. Kamu menjadi lebih pelit pada hal yang meracuni, dan lebih murah hati pada orang yang penting. Kamu mengerjakan kerja yang tertunda, bukan karena takut esok, tetapi karena kamu tidak ingin hidup seolah waktu tak bersuara. Ini bukan undangan hidup gegabah. Ini undangan hidup cukup sadar.",
       "queries": [
         "sunset horizon sea",
         "hourglass sunset",
@@ -2023,7 +2023,7 @@
     {
       "id": "stoik-pandangan-dari-atas",
       "hook": "Jika kamu menaikkan pandangan sejenak... banyak drama yang terasa mendesak, mengecil menjadi titik.",
-      "script": "Dari terlalu dekat, setiap insul, setiap kesalahan kecil, setiap antrean, terasa seperti pusat dunia. Para stoik menyarankan merenggangkan pandangan: bayangkan kota, lalu negeri, lalu waktu yang lebih panjang dari usiamu. Bukan untuk merendahkan hidupmu. Melainkan untuk mengembalikan proporsi. Masalah tetap dikerjakan. Tapi ia dikerjakan tanpa gema yang berlebihan di dada. Kamu menjadi lebih mampu memilah: mana yang pantas dijawab, mana yang pantas dilewati. Langit tidak meminta kamu menjadi kecil dan putus asa. Langit meminta kamu tidak terjebak menjadi raja atas hal-hal sepele. Naikkan pandangan. Tarik napas. Lalu turun kembali ke tugas di depanmu, dengan tangan yang lebih tenang. Ketenangan itu bukan acuh. Ia adalah ruang agar tindakanmu lebih tepat.",
+      "script": "Dari terlalu dekat, setiap insul, setiap kesalahan kecil, setiap antrean, terasa seperti pusat dunia. Para stoik menyarankan merenggangkan pandangan: bayangkan kota, lalu negeri, lalu waktu yang lebih panjang dari usiamu. Bukan untuk merendahkan hidupmu. Melainkan untuk mengembalikan proporsi. Masalah tetap dikerjakan. Tapi ia dikerjakan tanpa gema yang berlebihan di dada. Kamu menjadi lebih mampu memilah: mana yang pantas dijawab, mana yang pantas dilewati. Langit tidak meminta kamu menjadi kecil dan putus asa. Langit meminta kamu tidak terjebak menjadi raja atas hal-hal sepele.",
       "queries": [
         "earth clouds aerial",
         "mountain above clouds",
@@ -2061,7 +2061,7 @@
     {
       "id": "stoik-latihan-keras",
       "hook": "Sedikit ketidaknyamanan yang kamu pilih... bisa menolongmu agar tidak rapuh ketika yang tidak nyaman datang tanpa diundang.",
-      "script": "Tubuh dan pikiran cepat terbiasa pada enak. Terlalu lama di kenyamanan membuat gangguan kecil terasa seperti krisis. Karena itu, dalam takaran yang sehat, ada gunanya merasakan dingin, lapar yang pendek, latihan yang berat, atau sehari tanpa kemudahan yang biasa. Bukan menyiksa diri. Bukan kompetisi penderitaan. Hanya mengingatkan: aku bisa bertahan tanpa ini. Ketika nanti hidup merampas sesuatu, kamu tidak bertemu rasa kekurangan sebagai orang yang tidak pernah berlatih. Kamu sudah kenal gelombang itu dalam versi yang lebih kecil. Pilih ketidaknyamanan yang membangun, bukan yang merusak. Lalu pulang pada syukur yang lebih jernih untuk hal-hal biasa: makanan, tempat teduh, tubuh yang masih bisa dipakai. Ketahanan bukan lahir dari bicara tentang kerasnya dunia. Ia lahir dari sentuhan yang terukur dengan dunia itu.",
+      "script": "Tubuh dan pikiran cepat terbiasa pada enak. Terlalu lama di kenyamanan membuat gangguan kecil terasa seperti krisis. Karena itu, dalam takaran yang sehat, ada gunanya merasakan dingin, lapar yang pendek, latihan yang berat, atau sehari tanpa kemudahan yang biasa. Bukan menyiksa diri. Bukan kompetisi penderitaan. Hanya mengingatkan: aku bisa bertahan tanpa ini. Ketika nanti hidup merampas sesuatu, kamu tidak bertemu rasa kekurangan sebagai orang yang tidak pernah berlatih. Kamu sudah kenal gelombang itu dalam versi yang lebih kecil. Pilih ketidaknyamanan yang membangun, bukan yang merusak.",
       "queries": [
         "cold morning run",
         "cold water splash",
@@ -2099,7 +2099,7 @@
     {
       "id": "stoik-dengar-lebih-dulu",
       "hook": "Kamu tidak wajib memenangkan percakapan... sering kali kamu cukup wajib memahaminya.",
-      "script": "Telinga lebih jarang dilatih daripada mulut. Kita menyiapkan jawaban ketika orang belum selesai berbicara. Lalu terjadi debat yang tidak menyembuhkan, karena tidak ada yang benar-benar bertemu. Menunda jawaban adalah latihan stoik yang sangat praktis: aku tidak harus merespons sekarang. Aku boleh bertanya. Aku boleh mengulang apa yang kudengar, untuk memastikan. Ini tampak lambat. Tapi ia mencegah banyak luka yang lahir hanya dari salah dengar dan terlalu cepat yakin. Orang yang tenang dalam percakapan memiliki kekuatan yang tidak spektakuler, namun merawat hubungan lebih baik daripada kecerdasan yang selalu siap menyerang. Latih diam yang aktif. Bukan diam merendahkan. Diam yang ingin memahami. Setelah itu, jika kamu harus menolak, penolakanmu akan lebih tepat, dan lebih sulit dibantah.",
+      "script": "Telinga lebih jarang dilatih daripada mulut. Kita menyiapkan jawaban ketika orang belum selesai berbicara. Lalu terjadi debat yang tidak menyembuhkan, karena tidak ada yang benar-benar bertemu. Menunda jawaban adalah latihan stoik yang sangat praktis: aku tidak harus merespons sekarang. Aku boleh bertanya. Aku boleh mengulang apa yang kudengar, untuk memastikan. Ini tampak lambat. Tapi ia mencegah banyak luka yang lahir hanya dari salah dengar dan terlalu cepat yakin.",
       "queries": [
         "two people talking cafe",
         "rain window conversation",
@@ -2137,7 +2137,7 @@
     {
       "id": "stoik-nama-baik",
       "hook": "Nama baik yang hanya hidup di lidah orang lain... adalah rumah yang pondasinya bukan milikmu.",
-      "script": "Wajar ingin dihormati. Manusia hidup bersama, dan reputasi memudahkan jalan. Tapi jika seluruh ketenanganmu tergantung pada opini yang tidak bisa kamu tulis sendiri, kamu akan menjadi pelayan yang lelah. Orang berubah pikiran karena alasan yang tidak kamu ketahui. Gosip berjalan lebih cepat daripada pembelaan. Para stoik menasihati agar lebih merawat karakter daripada tepuk tangan. Karakter adalah apa yang kamu lakukan ketika berita tentangmu tidak sedang disusun. Kerja yang jujur, janji yang ditepati, sikap pada yang lebih lemah. Itu tabungan yang lebih lambat, tetapi lebih sulit dirampok. Biarkan mereka berbicara. Kamu merapikan perbuatan. Lama-kelamaan, orang yang tepat akan membaca pola itu, meski tidak semua orang akan memujimu tepat waktu.",
+      "script": "Wajar ingin dihormati. Manusia hidup bersama, dan reputasi memudahkan jalan. Tapi jika seluruh ketenanganmu tergantung pada opini yang tidak bisa kamu tulis sendiri, kamu akan menjadi pelayan yang lelah. Orang berubah pikiran karena alasan yang tidak kamu ketahui. Gosip berjalan lebih cepat daripada pembelaan. Para stoik menasihati agar lebih merawat karakter daripada tepuk tangan. Karakter adalah apa yang kamu lakukan ketika berita tentangmu tidak sedang disusun. Kerja yang jujur, janji yang ditepati, sikap pada yang lebih lemah. Itu tabungan yang lebih lambat, tetapi lebih sulit dirampok.",
       "queries": [
         "silhouette city overlook",
         "mirror window light",
@@ -2175,7 +2175,7 @@
     {
       "id": "stoik-nasib-respons",
       "hook": "Peristiwa boleh di luar kendali... cerita yang kamu susun tentangnya, tidak seluruhnya di luar kendali.",
-      "script": "Dua orang bisa ditimpa hujan yang sama. Yang satu pulang hanya dengan basah. Yang satu pulang dengan basah dan rasa dikhianati oleh seluruh hari. Perbedaannya bukan pada hujan. Perbedaannya pada cerita. Ini bukan menyuruhmu menyangkal ketidakadilan. Ada peristiwa yang memang kejam, dan harus dilawan atau dicegah. Tapi di antara fakta dan penderitaan tambahan, ada ruang narasi. Apakah ini bukti bahwa aku hancur, atau ini bab yang sulit dari hidup yang masih berjalan? Bahasa yang kamu pakai merakit emosi berikutnya. Pilih bahasa yang jujur, dan tidak berlebihan. Jujur: ini berat. Tidak berlebihan: ini belum seluruh hidupku. Dari bahasa itu, tindakan yang mungkin masih bisa terlihat. Dari bahasa yang meruntuhkan segalanya, yang terlihat hanya puing.",
+      "script": "Dua orang bisa ditimpa hujan yang sama. Yang satu pulang hanya dengan basah. Yang satu pulang dengan basah dan rasa dikhianati oleh seluruh hari. Perbedaannya bukan pada hujan. Perbedaannya pada cerita. Ini bukan menyuruhmu menyangkal ketidakadilan. Ada peristiwa yang memang kejam, dan harus dilawan atau dicegah. Tapi di antara fakta dan penderitaan tambahan, ada ruang narasi. Apakah ini bukti bahwa aku hancur, atau ini bab yang sulit dari hidup yang masih berjalan? Bahasa yang kamu pakai merakit emosi berikutnya. Pilih bahasa yang jujur, dan tidak berlebihan. Jujur: ini berat.",
       "queries": [
         "rain on street lights",
         "person with umbrella night",
@@ -2213,7 +2213,7 @@
     {
       "id": "stoik-kerja-hari-ini",
       "hook": "Jangan hidup di tiga waktu sekaligus... kerjakan hari ini dengan tangan yang hadir.",
-      "script": "Penyesalan menarikmu ke belakang. Kecemasan menarikmu ke depan. Keduanya bisa berguna sebagai sinyal singkat. Lalu mereka sering tinggal terlalu lama, dan merampok jam yang sebenarnya kamu miliki. Kerja stoik yang paling sederhana adalah kembali ke tugas yang ada di depan: satu halaman, satu percakapan, satu perbaikan, satu latihan. Bukan karena masa depan tidak penting. Melainkan karena masa depan hanya bisa kamu sentuh melalui hari ini. Jika kamu terus meninggalkan hari ini, kamu tidak pernah benar-benar hidup di mana pun. Letakkan kaki di lantai. Pilih satu hal. Selesaikan setidaknya sebagian. Kehadiran itu meredakan kabut lebih efektif daripada merenung tentang kabut sepanjang sore. Hidup yang utuh dirakit dari banyak hari yang dihadiri, bukan dari satu rencana sempurna tentang kelak.",
+      "script": "Penyesalan menarikmu ke belakang. Kecemasan menarikmu ke depan. Keduanya bisa berguna sebagai sinyal singkat. Lalu mereka sering tinggal terlalu lama, dan merampok jam yang sebenarnya kamu miliki. Kerja stoik yang paling sederhana adalah kembali ke tugas yang ada di depan: satu halaman, satu percakapan, satu perbaikan, satu latihan. Bukan karena masa depan tidak penting. Melainkan karena masa depan hanya bisa kamu sentuh melalui hari ini. Jika kamu terus meninggalkan hari ini, kamu tidak pernah benar-benar hidup di mana pun. Letakkan kaki di lantai. Pilih satu hal.",
       "queries": [
         "hands working wood",
         "writing one page",
@@ -2251,7 +2251,7 @@
     {
       "id": "stoik-malam-tinjau",
       "hook": "Sebelum tidur, tinjau hari itu sebentar... bukan untuk menghukum dirimu, melainkan untuk merapikan kemudi.",
-      "script": "Hari yang tidak pernah ditinjau mudah diulang, termasuk kesalahannya. Tinjauan malam yang sehat bersifat singkat dan adil. Apa yang kulakukan dengan baik? Apa yang kulebihkan? Apa yang akan kucoba berbeda besok, dalam ukuran yang mungkin? Ini merupakan cermin, bukan pengadilan. Jika kamu hanya mencari salah, kamu akan tidur sebagai terdakwa. Jika kamu hanya mencari benar, kamu tidak akan tumbuh. Seimbangkan. Kemudian lepas hari itu. Jangan bawa sidang ke bantal. Para stoik lama menulis tentang merenung di malam hari sebagai latihan merawat jiwa. Kamu tidak harus menulis panjang. Tiga kalimat pun cukup, jika jujur. Lama-kelamaan, kamu akan melihat pola. Dan pola yang terlihat, bisa diubah. Pola yang tidak pernah kamu pandang, akan terus mengemudikan hidupmu dari belakang.",
+      "script": "Hari yang tidak pernah ditinjau mudah diulang, termasuk kesalahannya. Tinjauan malam yang sehat bersifat singkat dan adil. Apa yang kulakukan dengan baik? Apa yang kulebihkan? Apa yang akan kucoba berbeda besok, dalam ukuran yang mungkin? Ini merupakan cermin, bukan pengadilan. Jika kamu hanya mencari salah, kamu akan tidur sebagai terdakwa. Jika kamu hanya mencari benar, kamu tidak akan tumbuh. Seimbangkan. Kemudian lepas hari itu. Jangan bawa sidang ke bantal. Para stoik lama menulis tentang merenung di malam hari sebagai latihan merawat jiwa. Kamu tidak harus menulis panjang.",
       "queries": [
         "night window lamp",
         "journal in bed light",
@@ -2289,7 +2289,7 @@
     {
       "id": "stoik-menerima-lalu-bertindak",
       "hook": "Menerima fakta bukan menyerah... menyerah adalah menolak fakta, lalu juga menolak bertindak.",
-      "script": "Ada kebingungan yang umum: orang mengira menerima berarti setuju bahwa keadaan ini baik. Tidak. Menerima berarti berhenti berdebat dengan apa yang sudah terjadi, agar kamu bisa mengerjakan apa yang masih mungkin. Menyangkal fakta memakan tenaga. Mengutuk fakta tanpa rencana juga memakan tenaga. Tenaga itu lebih baik dipakai pada langkah berikutnya. Cuaca buruk diterima, lalu jas dipakai. Kesalahan diterima, lalu permintaan maaf dan perbaikan disusun. Sakit diterima sebagai data, lalu bantuan dicari. Penerimaan adalah pintu, bukan tempat tidur. Lewati pintu itu. Jangan berkemah di depannya sambil menyangkal bahwa pintu itu ada. Ketenangan yang lahir dari sini bukan kepasifan. Ia adalah kejelasan. Dan kejelasan adalah awal dari tindakan yang masuk akal.",
+      "script": "Ada kebingungan yang umum: orang mengira menerima berarti setuju bahwa keadaan ini baik. Tidak. Menerima berarti berhenti berdebat dengan apa yang sudah terjadi, agar kamu bisa mengerjakan apa yang masih mungkin. Menyangkal fakta memakan tenaga. Mengutuk fakta tanpa rencana juga memakan tenaga. Tenaga itu lebih baik dipakai pada langkah berikutnya. Cuaca buruk diterima, lalu jas dipakai. Kesalahan diterima, lalu permintaan maaf dan perbaikan disusun. Sakit diterima sebagai data, lalu bantuan dicari. Penerimaan adalah pintu, bukan tempat tidur. Lewati pintu itu.",
       "queries": [
         "waves on rocks",
         "trees bending wind",
@@ -2327,7 +2327,7 @@
     {
       "id": "stoik-kasih-yang-teguh",
       "hook": "Hati yang teguh bukan hati yang menutup... melainkan hati yang tetap bisa berbuat baik tanpa dikendalikan pujian.",
-      "script": "Orang terkadang salah paham stoik sebagai dingin, seolah tidak boleh mencintai. Padahal mencintai, merawat, dan bersikap adil justru meminta keteguhan. Karena kasih yang hanya hidup ketika dibalas, akan mati ketika orang lain gagal. Kasih yang teguh tetap merawat batas. Ia tidak membiarkan dirinya diinjak. Ia juga tidak meracuni diri dengan dendam kecil setiap hari. Kamu bisa keras pada standar, dan tetap lembut pada manusia. Kamu bisa menolak yang merusak, tanpa membenci tanpa henti. Itu keseimbangan yang sulit, dan karenanya pantas dilatih. Latih pada yang dekat: bicara jujur tanpa menghina, membantu tanpa pamer, pergi jika perlu tanpa merobek. Kekuatan yang tidak merawat kasih akan menjadi keras dan sepi. Kasih yang tidak merawat kekuatan akan menjadi lelah dan hilang arah.",
+      "script": "Orang terkadang salah paham stoik sebagai dingin, seolah tidak boleh mencintai. Padahal mencintai, merawat, dan bersikap adil justru meminta keteguhan. Karena kasih yang hanya hidup ketika dibalas, akan mati ketika orang lain gagal. Kasih yang teguh tetap merawat batas. Ia tidak membiarkan dirinya diinjak. Ia juga tidak meracuni diri dengan dendam kecil setiap hari. Kamu bisa keras pada standar, dan tetap lembut pada manusia. Kamu bisa menolak yang merusak, tanpa membenci tanpa henti. Itu keseimbangan yang sulit, dan karenanya pantas dilatih.",
       "queries": [
         "two silhouettes sunset",
         "holding hands walking",
@@ -2365,7 +2365,7 @@
     {
       "id": "stoik-marcus-pagi",
       "hook": "Marcus Aurelius menulis catatan untuk dirinya sendiri... bukan untuk dipuji, melainkan agar ia tidak lupa menjadi manusia yang adil ketika berkuasa.",
-      "script": "Marcus Aurelius adalah kaisar Roma, dan ia menulis renungan yang kelak dikenal sebagai Meditasi. Isinya bukan pidato kemenangan. Isinya sering berupa pengingat sederhana: jangan sombong, jangan marah berlebihan, ingat sifat fana, kerjakan kewajiban. Ia menulis untuk dirinya, di tengah urusan negara dan perang yang melelahkan. Kita tidak perlu mengidealkan seluruh kebijakannya sebagai penguasa. Sejarah lebih rumit daripada kutipan indah. Tapi kebiasaan itu layak dipinjam: punya catatan kecil yang mengembalikanmu ke nilai, terutama ketika kamu sedang punya kuasa, meski kuasa itu hanya atas sebuah rumah atau sebuah tim. Kekuasaan menguji. Tanpa pengingat, orang cepat merasa berhak. Dengan pengingat, orang punya kesempatan untuk tetap merendah dan tetap bekerja. Tulis untuk dirimu. Bukan untuk dipamerkan.",
+      "script": "Marcus Aurelius adalah kaisar Roma, dan ia menulis renungan yang kelak dikenal sebagai Meditasi. Isinya bukan pidato kemenangan. Isinya sering berupa pengingat sederhana: jangan sombong, jangan marah berlebihan, ingat sifat fana, kerjakan kewajiban. Ia menulis untuk dirinya, di tengah urusan negara dan perang yang melelahkan. Kita tidak perlu mengidealkan seluruh kebijakannya sebagai penguasa. Sejarah lebih rumit daripada kutipan indah.",
       "queries": [
         "old book parchment",
         "sunrise writing desk",
@@ -2403,7 +2403,7 @@
     {
       "id": "stoik-cukup-hari-ini",
       "hook": "Kamu tidak harus menyelesaikan hidupmu hari ini... kamu hanya harus merapikan satu hari dengan cukup hormat.",
-      "script": "Ambisi yang besar menolong, sampai ia membuat setiap sore terasa gagal karena dunia belum selesai diubah. Stoik yang praktis menurunkan pertanyaan itu ke ukuran manusia: apa yang bisa kukerjakan dengan baik, hari ini, tanpa merampok istirahat dan orang yang kucintai? Selesaikan itu. Lalu berikan hari ini penilaian yang adil, bukan vonis karena mimpi belum tiba. Esok akan meminta bagiannya sendiri. Jika kamu mencuri tenaga esok untuk menutup rasa kurang hari ini, rantai itu akan putus lebih cepat. Hormati batas. Hormati kerja yang sudah kamu berikan. Hormati juga yang belum selesai, sebagai kerja yang masih menunggu, bukan sebagai bukti bahwa kamu tidak cukup. Hidup yang panjang dibangun dari banyak hari yang cukup, bukan dari satu hari yang mencoba menjadi segalanya.",
+      "script": "Ambisi yang besar menolong, sampai ia membuat setiap sore terasa gagal karena dunia belum selesai diubah. Stoik yang praktis menurunkan pertanyaan itu ke ukuran manusia: apa yang bisa kukerjakan dengan baik, hari ini, tanpa merampok istirahat dan orang yang kucintai? Selesaikan itu. Lalu berikan hari ini penilaian yang adil, bukan vonis karena mimpi belum tiba. Esok akan meminta bagiannya sendiri. Jika kamu mencuri tenaga esok untuk menutup rasa kurang hari ini, rantai itu akan putus lebih cepat. Hormati batas. Hormati kerja yang sudah kamu berikan.",
       "queries": [
         "sunset village road",
         "evening tea window",

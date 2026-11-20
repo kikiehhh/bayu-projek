@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send Indonesian status emails via Gmail SMTP SSL. Never log the app password."""
+"""Send Indonesian status emails via Gmail SMTP. Never log the app password."""
 from __future__ import annotations
 
 import os
@@ -10,7 +10,6 @@ from pathlib import Path
 
 DEFAULT_TO = "kiki.tanjung45@gmail.com"
 SMTP_HOST = "smtp.gmail.com"
-SMTP_PORT = 465
 
 
 def load_gmail_creds() -> tuple[str, str] | None:
@@ -45,21 +44,37 @@ def send_email(subject: str, body: str, to: str = DEFAULT_TO) -> dict:
             ),
         }
     user, pw = creds
+    msg = EmailMessage()
+    msg["From"] = user
+    msg["To"] = to
+    msg["Subject"] = subject
+    msg.set_content(body, charset="utf-8")
+    context = ssl.create_default_context()
+    last_err = "SMTP"
+    # Prefer implicit TLS on 465; fall back to STARTTLS on 587 if the
+    # first path is reset (seen from some networks, including 465 EOF).
     try:
-        msg = EmailMessage()
-        msg["From"] = user
-        msg["To"] = to
-        msg["Subject"] = subject
-        msg.set_content(body, charset="utf-8")
-        context = ssl.create_default_context()
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=45) as smtp:
+        with smtplib.SMTP_SSL(SMTP_HOST, 465, context=context, timeout=45) as smtp:
             smtp.login(user, pw)
             smtp.send_message(msg)
-        return {"ok": True, "skipped": False, "to": to}
+        return {"ok": True, "skipped": False, "to": to, "via": "465"}
     except Exception as exc:  # noqa: BLE001
-        # Do not include the password in the error string.
+        last_err = type(exc).__name__
+    try:
+        with smtplib.SMTP(SMTP_HOST, 587, timeout=45) as smtp:
+            smtp.ehlo()
+            smtp.starttls(context=context)
+            smtp.ehlo()
+            smtp.login(user, pw)
+            smtp.send_message(msg)
+        return {"ok": True, "skipped": False, "to": to, "via": "587"}
+    except Exception as exc:  # noqa: BLE001
         err = type(exc).__name__
-        return {"ok": False, "skipped": False, "error": f"Gagal mengirim email ({err})."}
+        return {
+            "ok": False,
+            "skipped": False,
+            "error": f"Gagal mengirim email ({last_err}, lalu {err} di 587).",
+        }
 
 
 def send_alert(title: str, details: str, to: str = DEFAULT_TO) -> dict:
