@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import smtplib
+import socket
 import ssl
 from email.message import EmailMessage
 from pathlib import Path
@@ -31,6 +32,36 @@ def load_gmail_creds() -> tuple[str, str] | None:
     return user, pw
 
 
+def _ipv4_socket(host: str, port: int, timeout: float):
+    """Open a TCP socket over IPv4 only (GitHub runners often fail Gmail via IPv6)."""
+    last = None
+    for res in socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM):
+        af, socktype, proto, _canon, sa = res
+        sock = socket.socket(af, socktype, proto)
+        sock.settimeout(timeout)
+        try:
+            sock.connect(sa)
+            return sock
+        except OSError as exc:
+            last = exc
+            sock.close()
+    if last:
+        raise last
+    raise OSError(f"No IPv4 address for {host}:{port}")
+
+
+class _SMTP_SSL_IPv4(smtplib.SMTP_SSL):
+    def _get_socket(self, host, port, timeout):
+        sock = _ipv4_socket(host, port, timeout)
+        context = self.context if getattr(self, "context", None) else ssl.create_default_context()
+        return context.wrap_socket(sock, server_hostname=host)
+
+
+class _SMTP_IPv4(smtplib.SMTP):
+    def _get_socket(self, host, port, timeout):
+        return _ipv4_socket(host, port, timeout)
+
+
 def send_email(subject: str, body: str, to: str = DEFAULT_TO) -> dict:
     """Send one email. Returns {ok, skipped, error} and never raises to callers."""
     creds = load_gmail_creds()
@@ -51,29 +82,30 @@ def send_email(subject: str, body: str, to: str = DEFAULT_TO) -> dict:
     msg.set_content(body, charset="utf-8")
     context = ssl.create_default_context()
     last_err = "SMTP"
-    # Prefer implicit TLS on 465; fall back to STARTTLS on 587 if the
-    # first path is reset (seen from some networks, including 465 EOF).
+    # Prefer implicit TLS on 465; fall back to STARTTLS on 587.
+    # Both paths force IPv4 because IPv6 to smtp.gmail.com is often reset
+    # from GitHub-hosted runners (and from some other networks).
     try:
-        with smtplib.SMTP_SSL(SMTP_HOST, 465, context=context, timeout=45) as smtp:
+        with _SMTP_SSL_IPv4(SMTP_HOST, 465, context=context, timeout=45) as smtp:
             smtp.login(user, pw)
             smtp.send_message(msg)
-        return {"ok": True, "skipped": False, "to": to, "via": "465"}
+        return {"ok": True, "skipped": False, "to": to, "via": "465/ipv4"}
     except Exception as exc:  # noqa: BLE001
         last_err = type(exc).__name__
     try:
-        with smtplib.SMTP(SMTP_HOST, 587, timeout=45) as smtp:
+        with _SMTP_IPv4(SMTP_HOST, 587, timeout=45) as smtp:
             smtp.ehlo()
             smtp.starttls(context=context)
             smtp.ehlo()
             smtp.login(user, pw)
             smtp.send_message(msg)
-        return {"ok": True, "skipped": False, "to": to, "via": "587"}
+        return {"ok": True, "skipped": False, "to": to, "via": "587/ipv4"}
     except Exception as exc:  # noqa: BLE001
         err = type(exc).__name__
         return {
             "ok": False,
             "skipped": False,
-            "error": f"Gagal mengirim email ({last_err}, lalu {err} di 587).",
+            "error": f"Gagal mengirim email ({last_err}, lalu {err} di 587/IPv4).",
         }
 
 
