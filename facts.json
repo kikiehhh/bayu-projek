@@ -36,12 +36,14 @@
           "sunrise",
           "morning"
         ]
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "User asked not to post this topic; it did not connect."
     },
     {
       "id": "mindset-fokus-satu",
-      "hook": "Bagaimana jika kesibukanmu selama ini hanya cara untuk menghindari satu hal yang penting?",
-      "script": "Bagaimana jika kesibukanmu selama ini hanya cara untuk menghindari satu hal yang penting? Seperti air yang tercecer ke banyak arah, perhatian yang terpecah tidak pernah menjadi dalam. [[Kedalaman lahir dari yang kamu tutup.]] Jadi, pintu mana yang berani kamu tutup minggu ini, agar satu kerja bisa selesai dengan utuh?",
+      "hook": "Bagaimana jika kesibukanmu yang paling ramai, justru sedang menyembunyikan satu hal yang paling kamu takuti?",
+      "script": "Bagaimana jika kesibukanmu yang paling ramai, justru sedang menyembunyikan satu hal yang paling kamu takuti? Air yang disiram ke sepuluh lubang, tidak pernah cukup dalam untuk menumbuhkan apa pun. Pilih satu sumur, dan gali sampai airnya muncul. [[Yang terpecah tidak pernah dalam.]] Minggu ini, pintu mana yang berani kamu tutup, supaya satu kerja bisa selesai benar-benar?",
       "queries": [
         "person thinking window",
         "city night lights",
@@ -78,8 +80,8 @@
     },
     {
       "id": "mindset-gagal-bukan-akhir",
-      "hook": "Bagaimana jika kegagalan bukan vonis, melainkan peta yang belum kamu baca?",
-      "script": "Bagaimana jika kegagalan bukan vonis, melainkan peta yang belum kamu baca? Seperti jejak di kabut, ia hanya menunjukkan di mana kamu tersesat, bukan siapa dirimu. [[Yang dipahami menjadi kompas.]] Maka, apa yang sedang diajarkan oleh jatuhmu yang terakhir, jika kamu berani menatapnya tanpa malu?",
+      "hook": "Bagaimana jika jatuhmu yang memalukan itu, bukan vonis tentang siapa dirimu, melainkan peta yang belum kamu baca?",
+      "script": "Bagaimana jika jatuhmu yang memalukan itu, bukan vonis tentang siapa dirimu, melainkan peta yang belum kamu baca? Jejak di kabut hanya menunjukkan di mana kamu tersesat. Ia tidak berhak menamaimu sebagai orang yang selesai. [[Kegagalan adalah guru yang kasar, bukan hakim yang final.]] Jika kamu berani menatap jatuh itu tanpa lari, pelajaran apa yang sedang menunggumu di sana?",
       "queries": [
         "lonely road fog",
         "mountain path",
@@ -116,8 +118,8 @@
     },
     {
       "id": "mindset-pembanding",
-      "hook": "Bagaimana jika kamu mengukur hari biasanya dengan puncak orang lain yang sudah disunting?",
-      "script": "Bagaimana jika kamu mengukur hari biasanya dengan puncak orang lain yang sudah disunting? Seperti membandingkan napasmu dengan angin di layar, perbandingan itu tidak pernah adil. [[Arahmu bukan lomba mereka.]] Hari ini, apakah kamu sedikit lebih setia pada nilaimu sendiri, atau masih meminjam ukuran orang lain?",
+      "hook": "Bagaimana jika kamu mengukur hari biasanya, dengan puncak orang lain yang sudah disunting?",
+      "script": "Bagaimana jika kamu mengukur hari biasanya, dengan puncak orang lain yang sudah disunting? Itu seperti membandingkan napasmu yang terengah, dengan angin yang hanya ditampilkan saat indah. Perbandingan itu tidak pernah adil, dan pelan-pelan mencuri arahmu. [[Jangan pinjam ukuran orang, lalu membenci hidupmu sendiri.]] Hari ini, akankah kamu setia pada langkahmu, atau terus kalah di lomba yang tidak kamu ikuti?",
       "queries": [
         "city night crowd",
         "person window night",
@@ -154,8 +156,8 @@
     },
     {
       "id": "mindset-pagi-sunyi",
-      "hook": "Bagaimana jika keputusan paling jujur hanya muncul sebelum dunia meminta perhatianmu?",
-      "script": "Bagaimana jika keputusan paling jujur hanya muncul sebelum dunia meminta perhatianmu? Seperti danau sebelum dipecah ombak, pagi yang sunyi memperlihatkan apa yang selama ini kamu tunda. [[Ketenangan adalah pintu.]] Akankah kamu menjaga beberapa menit itu, atau lagi-lagi menyerahkannya pada kebisingan?",
+      "hook": "Bagaimana jika versi dirimu yang paling jujur, hanya muncul sebelum dunia mulai menagih?",
+      "script": "Bagaimana jika versi dirimu yang paling jujur, hanya muncul sebelum dunia mulai menagih? Seperti danau sebelum dipecah ombak, pagi yang sunyi memperlihatkan apa yang kamu tunda. Banyak orang menyerahkan menit itu pada layar, lalu heran kenapa hidup terasa kabur. [[Yang kamu jaga di sunyi, akan menolongmu di ramai.]] Akankah kamu merawat beberapa menit itu, atau lagi-lagi menjualnya begitu saja?",
       "queries": [
         "sunrise",
         "morning coffee window",
@@ -192,8 +194,8 @@
     },
     {
       "id": "mindset-kata-dalam",
-      "hook": "Bagaimana jika cara kamu berbicara pada dirimu sendiri, pelan-pelan merakit nasibmu?",
-      "script": "Bagaimana jika cara kamu berbicara pada dirimu sendiri, pelan-pelan merakit nasibmu? Seperti kerangka rumah, kata batin yang kaku membuat setiap salah terasa seperti vonis. [[Nada itu meresap ke keputusan.]] Jika kamu mengganti hukuman dengan pertanyaan, bahasa apa yang akan kamu pakai pada dirimu malam ini?",
+      "hook": "Bagaimana jika suara yang paling sering kamu dengar, adalah caramu sendiri menghukum dirimu?",
+      "script": "Bagaimana jika suara yang paling sering kamu dengar, adalah caramu sendiri menghukum dirimu? Kata batin yang kasar bekerja seperti kerangka rumah: setiap salah terasa seperti runtuh. Ganti hukuman dengan pertanyaan yang jujur, dan keputusanmu akan berubah pelan-pelan. [[Jangan jadi musuh paling setia bagi hidupmu sendiri.]] Malam ini, bahasa apa yang akan kamu pakai pada dirimu, jika kamu bicara seperti pada orang yang kamu kasihi?",
       "queries": [
         "person journaling",
         "rain on window",
@@ -230,8 +232,8 @@
     },
     {
       "id": "mindset-ketakutan",
-      "hook": "Bagaimana jika takut bukan tanda kamu lemah, melainkan tanda kamu merawat sesuatu yang penting?",
-      "script": "Bagaimana jika takut bukan tanda kamu lemah, melainkan tanda kamu merawat sesuatu yang penting? Seperti alarm di kapal, ia berguna hanya jika tidak merebut kemudi. [[Keberanian adalah berjalan bersama getar itu.]] Lalu, langkah mana yang tetap akan kamu ambil, meski dada masih bergetar?",
+      "hook": "Bagaimana jika takut yang mengguncang dadamu, bukan bukti kamu lemah, melainkan tanda kamu merawat sesuatu yang penting?",
+      "script": "Bagaimana jika takut yang mengguncang dadamu, bukan bukti kamu lemah, melainkan tanda kamu merawat sesuatu yang penting? Alarm di kapal berguna, selama ia tidak merebut kemudi. Keberanian bukan hilangnya getar. Ia adalah langkah yang tetap diambil, meski tangan masih dingin. [[Berjalanlah bersama takut itu, jangan menyerahkan kemudi padanya.]] Langkah mana yang tetap akan kamu ambil, meski dada masih bergetar?",
       "queries": [
         "ocean waves storm",
         "mountain ridge wind",
@@ -268,8 +270,8 @@
     },
     {
       "id": "mindset-belajar-lambat",
-      "hook": "Bagaimana jika pemahaman yang mengubah hidup bekerja seperti akar, tidak terlihat, lalu tiba-tiba menahan pohon?",
-      "script": "Bagaimana jika pemahaman yang mengubah hidup bekerja seperti akar, tidak terlihat, lalu tiba-tiba menahan pohon? Kita mencabut proses karena belum ada yang bisa dipamerkan. [[Yang belum terlihat bisa saja sedang bekerja.]] Apakah kamu akan setia pada latihan yang membosankan itu, cukup lama, sampai ia menjadi jelas?",
+      "hook": "Bagaimana jika perubahan yang kamu nantikan, sedang bekerja di bawah tanah, seperti akar yang belum kelihatan?",
+      "script": "Bagaimana jika perubahan yang kamu nantikan, sedang bekerja di bawah tanah, seperti akar yang belum kelihatan? Kita sering mencabut proses, hanya karena belum ada yang bisa dipamerkan. Kesabaran bukan duduk diam. Ia adalah tetap mengulang yang benar, ketika hasilnya masih sunyi. [[Yang belum terlihat, bisa saja sedang menahan pohonmu.]] Apakah kamu akan setia pada latihan yang membosankan itu, cukup lama, sampai ia menjadi kuat?",
       "queries": [
         "old books",
         "person reading window",
@@ -306,8 +308,8 @@
     },
     {
       "id": "mindset-tanggung-jawab",
-      "hook": "Bagaimana jika kebebasan yang matang dimulai saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu?",
-      "script": "Bagaimana jika kebebasan yang matang dimulai saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu? Hujan boleh nyata, tetapi kemudi tetap ada di tangan. [[Tanggung jawab adalah alat untuk pulih.]] Bagian mana dari harimu yang masih bisa kamu garap, meski keadaan belum berubah?",
+      "hook": "Bagaimana jika kebebasan yang matang dimulai, saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu?",
+      "script": "Bagaimana jika kebebasan yang matang dimulai, saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu? Hujan boleh nyata. Orang lain boleh salah. Tetapi kemudi, sebagian tetap ada di tanganmu. Menyalahkan terasa melegakan, sampai kamu kehilangan tenaga untuk pulih. [[Tanggung jawab bukan beban. Ia alat untuk bangkit.]] Bagian mana dari harimu yang masih bisa kamu garap, meski keadaan belum berubah?",
       "queries": [
         "rainy street umbrella",
         "person walking rain",
@@ -345,7 +347,7 @@
     {
       "id": "mindset-syukur-jernih",
       "hook": "Bagaimana jika bersyukur bukan menyangkal luka, melainkan menolak buta pada yang masih ada?",
-      "script": "Bagaimana jika bersyukur bukan menyangkal luka, melainkan menolak buta pada yang masih ada? Seperti mata yang hanya mencari lubang, hidup yang dihitung sebagai kekurangan akan selalu lapar. [[Yang tersisa bisa menjadi bekal.]] Apa yang masih bekerja dalam hidupmu hari ini, yang selama ini tidak kamu namai?",
+      "script": "Bagaimana jika bersyukur bukan menyangkal luka, melainkan menolak buta pada yang masih ada? Mata yang hanya mencari lubang, akan membuat hidup selalu terasa kurang. Ada yang masih bekerja dalam harimu: napas, orang, kesempatan kecil yang belum kamu namai. [[Luka boleh nyata. Yang tersisa juga boleh menjadi bekal.]] Apa yang masih menopangmu hari ini, yang selama ini kamu lewati tanpa ucapan?",
       "queries": [
         "sunrise field",
         "hands in sunlight",
@@ -383,7 +385,7 @@
     {
       "id": "mindset-lingkungan",
       "hook": "Bagaimana jika suatu hari kamu hanya menjadi gema dari orang-orang yang paling sering kamu dengar?",
-      "script": "Bagaimana jika suatu hari kamu hanya menjadi gema dari orang-orang yang paling sering kamu dengar? Pikiran meniru nada yang berulang, seperti ruangan yang memantulkan suara. [[Pilih gema itu sebelum ia memilihmu.]] Ruang mana yang sedang kamu masuki, yang menagihmu lebih jujur, atau hanya lebih nyaman?",
+      "script": "Bagaimana jika suatu hari kamu hanya menjadi gema dari orang-orang yang paling sering kamu dengar? Pikiran meniru nada yang berulang, seperti ruangan yang memantulkan suara. Berteman dengan yang meremehkan usahamu, pelan-pelan akan merendahkan standarmu sendiri. [[Pilih ruanganmu, sebelum ruangan itu merakit dirimu.]] Lingkaran mana yang sedang kamu masuki, yang menagihmu lebih jujur, atau hanya lebih nyaman untuk menyerah?",
       "queries": [
         "city night walking",
         "cafe conversation",
@@ -421,7 +423,7 @@
     {
       "id": "mindset-waktu-terbatas",
       "hook": "Bagaimana jika waktu tidak merampas mimpimu dengan kasar, melainkan hanya berjalan menjauhi yang tak pernah kamu mulai?",
-      "script": "Bagaimana jika waktu tidak merampas mimpimu dengan kasar, melainkan hanya berjalan menjauhi yang tak pernah kamu mulai? Menunda yang penting terasa aman, sampai jaraknya menjadi sunyi. [[Sentuhan kecil menjaga api.]] Hal penting apa yang akan kamu sentuh hari ini, meski hanya lima menit?",
+      "script": "Bagaimana jika waktu tidak merampas mimpimu dengan kasar, melainkan hanya berjalan menjauhi yang tak pernah kamu mulai? Menunda terasa aman, sampai jaraknya menjadi sunyi. Api yang tidak pernah kamu sentuh, tidak padam dengan dramatis. Ia hanya dingin. [[Yang tidak kamu mulai, tidak akan pernah hidup.]] Hal penting apa yang akan kamu sentuh hari ini, meski hanya lima menit, sebelum waktunya pergi lebih jauh?",
       "queries": [
         "hourglass sand",
         "clock close up",
@@ -458,8 +460,8 @@
     },
     {
       "id": "mindset-identitas",
-      "hook": "Bagaimana jika kamu tidak menunggu menjadi orang tekun, melainkan menjadi tekun dengan bertindak hari ini?",
-      "script": "Bagaimana jika kamu tidak menunggu menjadi orang tekun, melainkan menjadi tekun dengan bertindak hari ini? Percaya diri hampir selalu datang belakangan, seperti bayangan yang menyusul langkah. [[Identitas menyusul bukti.]] Tindakan kecil apa yang akan kamu kerjakan sekarang, seolah kamu sudah menjadi orang itu?",
+      "hook": "Bagaimana jika kamu tidak perlu menunggu menjadi orang yang berani, untuk mulai bertindak seperti orang yang berani?",
+      "script": "Bagaimana jika kamu tidak perlu menunggu menjadi orang yang berani, untuk mulai bertindak seperti orang yang berani? Percaya diri hampir selalu datang belakangan, seperti bayangan yang menyusul langkah. Menunggu rasa siap, sering hanya nama halus untuk menunda. [[Kamu menjadi seseorang, dengan membuktikan sesuatu hari ini.]] Tindakan kecil apa yang akan kamu kerjakan sekarang, seolah kamu sudah menjadi orang itu?",
       "queries": [
         "running shoes morning",
         "person writing desk",
@@ -496,8 +498,8 @@
     },
     {
       "id": "mindset-emosi-cuaca",
-      "hook": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang hidup dari satu sore yang mendung?",
-      "script": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang hidup dari satu sore yang mendung? Gelombang buruk pandai menyamar sebagai kebenaran abadi. [[Nilai adalah iklimmu.]] Keputusan apa yang sebaiknya kamu tunda, sampai langit di dalam dirimu sedikit lebih jernih?",
+      "hook": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang seluruh hidup dari satu sore yang mendung?",
+      "script": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang seluruh hidup dari satu sore yang mendung? Gelombang buruk pandai menyamar sebagai kebenaran abadi. Yang kamu rasakan nyata. Tetapi tidak semua yang nyata harus menjadi keputusan. [[Jangan menyerahkan masa depanmu pada cuaca hari ini.]] Keputusan besar apa yang sebaiknya kamu tunda, sampai langit di dalam dirimu sedikit lebih jernih?",
       "queries": [
         "clouds moving sky",
         "ocean waves",
@@ -535,7 +537,7 @@
     {
       "id": "mindset-bertanya-lebih-baik",
       "hook": "Bagaimana jika hidupmu mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri?",
-      "script": "Bagaimana jika hidupmu mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri? Seperti senter di ruang gelap, pertanyaan menentukan sudut yang kamu lihat. [[Ganti senter itu.]] Apa langkah terkecil yang merapikan harimu, jika kamu berhenti bertanya siapa yang harus disalahkan?",
+      "script": "Bagaimana jika hidupmu mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri? Seperti senter di ruang gelap, pertanyaan menentukan sudut yang kamu lihat. Terus bertanya siapa yang harus disalahkan, akan membuatmu pintar mengeluh, dan miskin langkah. [[Ganti pertanyaannya, dan jalan keluarnya bisa muncul.]] Apa langkah terkecil yang merapikan harimu, jika kamu mulai bertanya: apa yang masih bisa aku kerjakan?",
       "queries": [
         "person looking window",
         "night city from window",
@@ -572,8 +574,8 @@
     },
     {
       "id": "mindset-mulai-sekarang",
-      "hook": "Bagaimana jika kamu tidak butuh versi sempurna dari dirimu, hanya keberanian untuk memulai yang masih canggung?",
-      "script": "Bagaimana jika kamu tidak butuh versi sempurna dari dirimu, hanya keberanian untuk memulai yang masih canggung? Menunggu rasa siap sering hanya merawat ketakutan. [[Yang kecil adalah pintu.]] Langkah memalukan yang mana, yang akan kamu ambil hari ini, sebelum rencana itu tetap tinggal di kertas?",
+      "hook": "Bagaimana jika kamu tidak harus memulai hidup dari nol yang sempurna, melainkan dari langkah yang tersedia hari ini?",
+      "script": "Bagaimana jika kamu tidak harus memulai hidup dari nol yang sempurna, melainkan dari langkah yang tersedia hari ini? Banyak orang menunggu Senin, menunggu semangat, menunggu versi diri yang belum datang. Jalan yang jauh tetap dimulai dengan tanah yang sama di bawah kaki. [[Mulai dengan yang ada. Jangan menunggu yang ideal.]] Apa yang bisa kamu kerjakan dalam satu jam ke depan, yang membuat esok sedikit lebih ringan?",
       "queries": [
         "sunrise road",
         "first step path",
@@ -607,13 +609,89 @@
           "path sunrise"
         ]
       ]
+    },
+    {
+      "id": "mindset-pengorbanan-orangtua",
+      "hook": "Bagaimana jika lelah yang paling sunyi dalam hidupmu, bukan milikmu, melainkan milik orang yang tidak pernah menagih balasan?",
+      "script": "Bagaimana jika lelah yang paling sunyi dalam hidupmu, bukan milikmu, melainkan milik orang yang tidak pernah menagih balasan? Ada tangan yang bergetar menahan kerja, supaya kamu bisa duduk lebih lama di meja yang lebih terang. Seperti pohon yang merunduk jadi teduh, mereka sering menunda diri sendiri, sampai kamu lupa merawat akarnya. [[Jangan sia-siakan lelah yang tidak pernah mereka tagih.]] Hari ini, langkah mana yang akan kamu ambil, agar pengorbanan itu tidak berhenti di tengah jalan?",
+      "queries": [
+        "elderly hands",
+        "mother child",
+        "family dinner warm light",
+        "father working",
+        "parents walking"
+      ],
+      "segments": [
+        [
+          "elderly hands",
+          "old hands"
+        ],
+        [
+          "mother child",
+          "mother and child"
+        ],
+        [
+          "family dinner warm light",
+          "family table"
+        ],
+        [
+          "father working",
+          "man working night"
+        ],
+        [
+          "parents walking",
+          "family walking"
+        ],
+        [
+          "elderly hands",
+          "family dinner"
+        ]
+      ]
+    },
+    {
+      "id": "mindset-diremehkan",
+      "hook": "Bagaimana jika orang yang meremehkanmu, sedang memberimu alasan untuk membuktikan, atau alasan untuk mundur?",
+      "script": "Bagaimana jika orang yang meremehkanmu, sedang memberimu alasan untuk membuktikan, atau alasan untuk mundur? Kata merendahkan terasa seperti batu di sepatu: kecil, tetapi merampok setiap langkah. Mereka boleh tidak melihat potensimu. Yang berbahaya adalah saat kamu ikut percaya. [[Biarkan orang meremehkan. Jangan ikut meremehkan dirimu.]] Lalu, kerja sunyi mana yang akan kamu lanjutkan, sampai hasilnya berbicara lebih keras dari opini mereka?",
+      "queries": [
+        "person walking alone rain",
+        "silhouette city night",
+        "empty stadium lights",
+        "boxing training",
+        "sunrise mountain climb"
+      ],
+      "segments": [
+        [
+          "person walking alone rain",
+          "walking in rain"
+        ],
+        [
+          "silhouette city night",
+          "city night silhouette"
+        ],
+        [
+          "empty stadium lights",
+          "empty stadium"
+        ],
+        [
+          "boxing training",
+          "punching bag"
+        ],
+        [
+          "sunrise mountain climb",
+          "mountain climb"
+        ],
+        [
+          "person walking alone rain",
+          "lonely road"
+        ]
+      ]
     }
   ],
   "disiplin": [
     {
       "id": "disiplin-tanpa-petir",
-      "hook": "Bagaimana jika disiplin bukan petir yang datang, melainkan janji yang kamu tepati ketika sepi?",
-      "script": "Bagaimana jika disiplin bukan petir yang datang, melainkan janji yang kamu tepati ketika sepi? Kita mengagumi ledakan semangat, dan meremehkan pengulangan yang sunyi. [[Yang tahan lama lahir dari yang kedua.]] Ketika alasan tampak masuk akal, janji mana yang tetap kamu pegang?",
+      "hook": "Bagaimana jika disiplin yang mengubah hidup, tidak pernah datang sebagai petir, melainkan sebagai janji yang kamu tepati ketika sepi?",
+      "script": "Bagaimana jika disiplin yang mengubah hidup, tidak pernah datang sebagai petir, melainkan sebagai janji yang kamu tepati ketika sepi? Kita mengagumi ledakan semangat, lalu meremehkan pengulangan yang tidak ada yang tonton. Api yang tahan lama jarang lahir dari pesta. Ia lahir dari yang dijaga. [[Yang kamu lakukan saat tidak ada yang melihat, itulah dirimu yang sebenarnya.]] Ketika alasan untuk mundur tampak masuk akal, janji mana yang tetap kamu pegang?",
       "queries": [
         "running sunrise",
         "running shoes",
@@ -650,8 +728,8 @@
     },
     {
       "id": "disiplin-sistem",
-      "hook": "Bagaimana jika motivasi hanya mengantarmu ke pintu, dan sistem yang merawatmu agar tidak pulang lebih cepat?",
-      "script": "Bagaimana jika motivasi hanya mengantarmu ke pintu, dan sistem yang merawatmu agar tidak pulang lebih cepat? Mengandalkan semangat seperti mengandalkan cuaca untuk bertani. [[Hari biasa harus hampir otomatis.]] Irama apa yang bisa kamu bangun, sehingga kerja penting tidak lagi dinegosiasi setiap pagi?",
+      "hook": "Bagaimana jika kamu tidak kekurangan motivasi, melainkan kekurangan sistem yang menolongmu di hari yang jelek?",
+      "script": "Bagaimana jika kamu tidak kekurangan motivasi, melainkan kekurangan sistem yang menolongmu di hari yang jelek? Semangat itu cuaca. Sistem itu atap. Orang yang hanya mengandalkan rasa ingin, akan berhenti begitu langit mendung. Siapkan jalan yang lebih mudah untuk yang benar, dan lebih sulit untuk yang merusak. [[Jangan tunggu mood. Bangun rel, lalu berjalanlah di atasnya.]] Satu kebiasaan kecil apa yang bisa kamu buat hampir otomatis minggu ini, supaya kamu tidak selalu mengandalkan semangat?",
       "queries": [
         "alarm clock morning",
         "making bed",
@@ -688,8 +766,8 @@
     },
     {
       "id": "disiplin-latihan-sunyi",
-      "hook": "Bagaimana jika yang terlihat di atas panggung jauh lebih pendek daripada latihan yang tidak direkam siapa pun?",
-      "script": "Bagaimana jika yang terlihat di atas panggung jauh lebih pendek daripada latihan yang tidak direkam siapa pun? Penonton datang untuk puncak, dan mudah iri pada hasil. [[Inspirasi adalah tamu, latihan adalah tuan rumah.]] Bagian yang tidak glamor mana, yang akan kamu hormati minggu ini, ketika tidak ada yang menonton?",
+      "hook": "Bagaimana jika kemajuanmu yang paling penting, sedang terjadi di ruangan yang tidak pernah dipuji?",
+      "script": "Bagaimana jika kemajuanmu yang paling penting, sedang terjadi di ruangan yang tidak pernah dipuji? Latihan sunyi terasa sia-sia, karena tidak ada tepuk tangan. Tetapi otot, keterampilan, dan karakter, hampir selalu dibangun jauh dari panggung. Yang dipamerkan hanyalah puncaknya. [[Kerja sunyi hari ini, akan bicara di hari yang ramai.]] Latihan mana yang akan kamu lakukan nanti, meski tidak ada yang akan memujinya?",
       "queries": [
         "athlete training gym",
         "boxer training",
@@ -726,8 +804,8 @@
     },
     {
       "id": "disiplin-tidur-bangun",
-      "hook": "Bagaimana jika kamu meminta pikiran tajam dari tubuh yang terus-menerus dirampok tidurnya?",
-      "script": "Bagaimana jika kamu meminta pikiran tajam dari tubuh yang terus-menerus dirampok tidurnya? Kekuatan di atas kelelahan tampak tegak, seperti bangunan di pasir. [[Istirahat adalah bagian dari latihan.]] Malam ini, apa yang akan kamu matikan lebih awal, agar besok kamu masih utuh?",
+      "hook": "Bagaimana jika kamu merencanakan hidup yang besar, lalu merusaknya setiap malam dengan istirahat yang kacau?",
+      "script": "Bagaimana jika kamu merencanakan hidup yang besar, lalu merusaknya setiap malam dengan istirahat yang kacau? Tidur bukan kemewahan orang lemah. Ia bahan bakar keputusanmu esok pagi. Seperti alat yang tidak pernah diisi, semangatmu tidak akan tahan lama. [[Disiplin malam adalah kebaikan untuk dirimu di pagi hari.]] Jam berapa kamu akan benar-benar beristirahat malam ini, agar orang yang kamu hormati bisa muncul besok?",
       "queries": [
         "night city quiet",
         "bedroom moonlight",
@@ -764,8 +842,8 @@
     },
     {
       "id": "disiplin-satu-persen",
-      "hook": "Bagaimana jika kemajuan yang mengubah hidup terlalu kecil untuk dipamerkan hari ini?",
-      "script": "Bagaimana jika kemajuan yang mengubah hidup terlalu kecil untuk dipamerkan hari ini? Seperti bunga majemuk, ia tampak sepele sampai dikalikan seratus hari. [[Sedikit yang utuh mengalahkan niat yang selalu diulang dari nol.]] Perbaikan tipis apa yang sanggup kamu jaga, meski belum ada yang bertepuk?",
+      "hook": "Bagaimana jika perubahan yang kamu cari, tidak datang sebagai keajaiban, melainkan sebagai satu persen yang kamu ulang?",
+      "script": "Bagaimana jika perubahan yang kamu cari, tidak datang sebagai keajaiban, melainkan sebagai satu persen yang kamu ulang? Selembar kertas yang dilipat berkali-kali, menjadi tebal tanpa dramatis. Banyak orang menunggu lompatan, lalu melewatkan langkah yang bisa mereka lakukan hari ini. [[Yang kecil dan setia, mengalahkan yang besar dan sesaat.]] Satu persen apa yang bisa kamu perbaiki esok, dan kamu ulangi sampai ia terasa biasa?",
       "queries": [
         "mountain trail steps",
         "stairs climbing",
@@ -802,8 +880,8 @@
     },
     {
       "id": "disiplin-godaan",
-      "hook": "Bagaimana jika orang bijak tidak menghabiskan kehendaknya untuk berperang setiap jam?",
-      "script": "Bagaimana jika orang bijak tidak menghabiskan kehendaknya untuk berperang setiap jam? Kehendak akan lelah, dan kebiasaan lama pulang ketika ia lelah. [[Jauhkan godaan dari jangkauan.]] Apa yang perlu kamu keluarkan dari saku atau dari meja, agar pilihan yang benar menjadi yang paling dekat?",
+      "hook": "Bagaimana jika godaan yang merusak harimu, jarang datang sebagai musuh yang jujur, melainkan sebagai istirahat yang terasa wajar?",
+      "script": "Bagaimana jika godaan yang merusak harimu, jarang datang sebagai musuh yang jujur, melainkan sebagai istirahat yang terasa wajar? Satu pengecualian tampak kecil, sampai ia menjadi jalan pulang yang baru. Kekuatan bukan tidak pernah tergoda. Ia adalah jarak yang kamu jaga, sebelum kamu menyesal. [[Kalahkan yang kecil, sebelum ia menjadi kebiasaan.]] Godaan mana yang akan kamu jauhi hari ini, bukan karena kamu sempurna, tetapi karena kamu sedang menjaga arah?",
       "queries": [
         "phone on table",
         "fresh fruit table",
@@ -840,8 +918,8 @@
     },
     {
       "id": "disiplin-cuaca",
-      "hook": "Bagaimana jika kemampuanmu menjadi musiman, karena kamu hanya bergerak ketika perasaan cerah?",
-      "script": "Bagaimana jika kemampuanmu menjadi musiman, karena kamu hanya bergerak ketika perasaan cerah? Janji yang hanya berlaku saat mood bagus, bukan janji. [[Datang dalam versi yang lebih pendek, tetapi tetap datang.]] Pada pagi yang terasa lumpur, versi kecil apa yang masih bisa kamu kerjakan dengan hormat?",
+      "hook": "Bagaimana jika versi terbaik dirimu, tidak dibentuk di hari yang indah, melainkan di hari yang kamu ingin batalkan?",
+      "script": "Bagaimana jika versi terbaik dirimu, tidak dibentuk di hari yang indah, melainkan di hari yang kamu ingin batalkan? Mudah setia ketika langit cerah. Yang membedakan, adalah orang yang tetap datang ketika malas, basah, atau sepi. Cuaca boleh berubah. Janji boleh tetap berdiri. [[Datanglah, terutama ketika kamu tidak ingin datang.]] Jika hari ini terasa berat, apa versi terkecil dari janji itu yang masih bisa kamu tepati?",
       "queries": [
         "running in rain",
         "mountain fog hike",
@@ -878,8 +956,8 @@
     },
     {
       "id": "disiplin-phelps",
-      "hook": "Bagaimana jika keunggulan yang kita kagumi dibangun pada pagi yang hampir tanpa penonton?",
-      "script": "Bagaimana jika keunggulan yang kita kagumi dibangun pada pagi yang hampir tanpa penonton? Nama Michael Phelps diingat bersama medali, lebih jarang bersama kolam yang masih gelap. Bakatnya nyata, tetapi bakat tanpa pengulangan tidak sampai ke angka itu. [[Datang ketika sepi.]] Latihanmu yang mana, yang akan kamu ukur dalam bulan, bukan dalam satu sore yang memotivasi?",
+      "hook": "Bagaimana jika rekor yang orang kagumi, sebenarnya dibangun dari ribuan pagi yang tidak ada dalam sorotan?",
+      "script": "Bagaimana jika rekor yang orang kagumi, sebenarnya dibangun dari ribuan pagi yang tidak ada dalam sorotan? Michael Phelps dikenal karena medali. Yang lebih tenang adalah latihan yang diulang bertahun-tahun, termasuk hari-hari yang tidak istimewa. Bakat membuka pintu. Kerja yang setia mengisi ruangan di belakangnya. [[Yang hebat jarang lahir dari hari yang nyaman saja.]] Latihan biasa apa yang akan kamu ulang, cukup lama, sampai ia menjadi keunggulanmu?",
       "queries": [
         "swimmer pool lane",
         "swimming underwater",
@@ -916,8 +994,8 @@
     },
     {
       "id": "disiplin-kebosanan",
-      "hook": "Bagaimana jika musuh disiplin yang paling licin bukan rasa sakit, melainkan rasa bosan?",
-      "script": "Bagaimana jika musuh disiplin yang paling licin bukan rasa sakit, melainkan rasa bosan? Banyak orang kalah di padang yang datar, bukan di tanjakan yang hebat. [[Kebosanan sering berarti kamu mendekati kedalaman.]] Akankah kamu tetap hormat pada pengulangan, ketika ia tidak lagi mengejutkan?",
+      "hook": "Bagaimana jika musuh terbesar kemajuanmu, bukan kegagalan yang dramatis, melainkan kebosanan yang membuatmu mencari yang baru terlalu cepat?",
+      "script": "Bagaimana jika musuh terbesar kemajuanmu, bukan kegagalan yang dramatis, melainkan kebosanan yang membuatmu mencari yang baru terlalu cepat? Kita berhenti bukan karena jalan itu salah, tetapi karena ia tidak lagi menghibur. Seperti menggali sumur, pindah sebelum air muncul, akan membuatmu ahli memulai, dan miskin menyelesaikan. [[Bertahanlah di yang benar, meski sudah tidak menarik.]] Kerja mana yang akan kamu lanjutkan minggu ini, justru karena ia mulai terasa biasa?",
       "queries": [
         "gym workout repeat",
         "runner same road",
@@ -954,8 +1032,8 @@
     },
     {
       "id": "disiplin-batas-sehat",
-      "hook": "Bagaimana jika menolak istirahat bukan keuletan, melainkan cara cepat menuju kosong?",
-      "script": "Bagaimana jika menolak istirahat bukan keuletan, melainkan cara cepat menuju kosong? Otot tumbuh juga ketika diberi waktu merakit ulang, dan pikiran pun demikian. [[Istirahat yang direncanakan adalah disiplin.]] Apakah tujuanmu terlihat hebat dalam satu minggu, atau tetap utuh cukup lama untuk menyelesaikan yang bermakna?",
+      "hook": "Bagaimana jika bekerja tanpa henti, bukan tanda tekad, melainkan cara pelan untuk merusak alat yang kamu butuhkan?",
+      "script": "Bagaimana jika bekerja tanpa henti, bukan tanda tekad, melainkan cara pelan untuk merusak alat yang kamu butuhkan? Mesin yang tidak pernah didinginkan, akhirnya berhenti di saat yang paling kamu butuhkan. Istirahat yang direncanakan bukan malas. Ia menjaga agar disiplinmu bisa panjang. [[Kekuatan yang tahan lama, tahu kapan harus berhenti.]] Batas sehat mana yang akan kamu jaga minggu ini, agar kamu tidak hancur dalam nama semangat?",
       "queries": [
         "hammock sunset",
         "ocean calm",
@@ -992,8 +1070,8 @@
     },
     {
       "id": "disiplin-habibie-belajar",
-      "hook": "Bagaimana jika kepakaran yang tampak ringan di depan umum, dirakit dari jam-jam yang sangat sunyi?",
-      "script": "Bagaimana jika kepakaran yang tampak ringan di depan umum, dirakit dari jam-jam yang sangat sunyi? B.J. Habibie diingat karena kecemerlangannya, lebih jarang karena tahun-tahun teliti di meja belajar. [[Kepakaran tidak datang sebagai bakat murni.]] Minat serius apa yang akan kamu beri jam yang tidak dipamerkan?",
+      "hook": "Bagaimana jika masa depan sebuah bangsa, pernah bergantung pada orang yang rela duduk lebih lama di meja belajar?",
+      "script": "Bagaimana jika masa depan sebuah bangsa, pernah bergantung pada orang yang rela duduk lebih lama di meja belajar? B.J. Habibie dikenal karena karya tekniknya. Yang lebih sunyi adalah tahun-tahun ia merawat ketekunan belajar, jauh sebelum gelar dan jabatan datang. Bakat membuka halaman. Yang mengubah hidup adalah halaman yang kamu selesaikan ketika orang lain sudah istirahat. [[Duduklah lebih lama di kerja yang membentukmu.]] Malam ini, satu bab atau satu soal apa yang akan kamu selesaikan, sebelum kamu menyerah pada distraksi?",
       "queries": [
         "airplane flying sky",
         "engineering desk blueprint",
@@ -1030,8 +1108,8 @@
     },
     {
       "id": "disiplin-catat-ukur",
-      "hook": "Bagaimana jika apa yang tidak pernah kamu catat, mudah berubah menjadi kabut, lalu menjadi alasan?",
-      "script": "Bagaimana jika apa yang tidak pernah kamu catat, mudah berubah menjadi kabut, lalu menjadi alasan? Perasaan sering berbohong dengan halus, dan angka kecil yang jujur merawat harapan. [[Ukur kesetiaan, bukan hanya ledakan.]] Jika kamu menulis minggu ini tanpa drama, pola apa yang mungkin kamu lihat?",
+      "hook": "Bagaimana jika kamu merasa sudah berusaha keras, padahal kamu tidak pernah mengukur apa yang benar-benar kamu lakukan?",
+      "script": "Bagaimana jika kamu merasa sudah berusaha keras, padahal kamu tidak pernah mengukur apa yang benar-benar kamu lakukan? Perasaan bisa menipu. Catatan yang jujur lebih setia. Seperti neraca, yang diukur bisa diperbaiki. Yang hanya dikenang, mudah dilebih-lebihkan atau diremehkan. [[Yang kamu catat, bisa kamu ubah. Yang kamu tebak, sering hanya kamu bela.]] Hal kecil apa yang akan kamu ukur minggu ini, supaya usahamu tidak hanya menjadi cerita?",
       "queries": [
         "notebook tracking",
         "checking watch run",
@@ -1068,8 +1146,8 @@
     },
     {
       "id": "disiplin-kawan-latihan",
-      "hook": "Bagaimana jika teman yang paling berharga bukan yang merayu semangatmu, melainkan yang menagihmu datang?",
-      "script": "Bagaimana jika teman yang paling berharga bukan yang merayu semangatmu, melainkan yang menagihmu datang? Janji pada orang lain sering lebih kuat daripada janji pada diri yang masih goyah. [[Kamu datang, lalu menjadi orang yang datang.]] Siapa, atau ruang mana, yang membuat ketidakhadiranmu terasa, dengan cara yang merawatmu?",
+      "hook": "Bagaimana jika kamu tidak lemah, melainkan hanya terlalu sering berjalan sendirian, tanpa orang yang menagihmu jujur?",
+      "script": "Bagaimana jika kamu tidak lemah, melainkan hanya terlalu sering berjalan sendirian, tanpa orang yang menagihmu jujur? Kayu bakar yang dipisah, lebih mudah padam. Teman yang tepat bukan yang selalu memuji. Ia yang datang ketika kamu ingin mundur, dan mengingatkan janji yang kamu ucapkan sendiri. [[Pilih kawan yang menagihmu tumbuh, bukan yang menemanimu menyerah.]] Siapa yang akan kamu ajak minggu ini, agar kamu tidak tinggal janji di dalam kepala?",
       "queries": [
         "two runners road",
         "team training",
@@ -1106,8 +1184,8 @@
     },
     {
       "id": "disiplin-mulai-lima-menit",
-      "hook": "Bagaimana jika tubuh menolak memulai, bukan karena satu jam itu mustahil, tetapi karena pintu masuknya terlalu tinggi?",
-      "script": "Bagaimana jika tubuh menolak memulai, bukan karena satu jam itu mustahil, tetapi karena pintu masuknya terlalu tinggi? Lima menit yang dimulai sering meruntuhkan tembok itu. [[Rantai yang tidak putus lebih terhormat daripada rencana megah.]] Lima menit apa yang akan kamu tawarkan pada dirimu, hari ini?",
+      "hook": "Bagaimana jika pintu masuk disiplin, bukan satu jam yang sempurna, melainkan lima menit yang kamu berani mulai?",
+      "script": "Bagaimana jika pintu masuk disiplin, bukan satu jam yang sempurna, melainkan lima menit yang kamu berani mulai? Otak sering menolak yang besar, lalu kita tidak melakukan apa pun. Lima menit mematahkan dinding itu. Setelah tubuh bergerak, sering kali kerja bisa dilanjutkan. [[Mulai yang kecil, supaya yang besar punya tempat berdiri.]] Apa yang akan kamu mulai dalam lima menit ke depan, tanpa menunggu rasa siap yang utuh?",
       "queries": [
         "running shoes doorway",
         "opening notebook",
@@ -1144,8 +1222,8 @@
     },
     {
       "id": "disiplin-makan-energi",
-      "hook": "Bagaimana jika kamu meminta fokus kelas tinggi dari bahan bakar yang kacau sepanjang hari?",
-      "script": "Bagaimana jika kamu meminta fokus kelas tinggi dari bahan bakar yang kacau sepanjang hari? Tubuh adalah panggung tempat niat bermain, dan kabut membuat menunda terasa wajar. [[Merawat tubuh adalah merawat janji.]] Apa satu hal sederhana, makanan, air, atau istirahat, yang akan kamu rapikan minggu ini?",
+      "hook": "Bagaimana jika kamu menuntut fokus setinggi gunung, lalu mengisi tubuhmu dengan bahan yang membuatmu mudah goyah?",
+      "script": "Bagaimana jika kamu menuntut fokus setinggi gunung, lalu mengisi tubuhmu dengan bahan yang membuatmu mudah goyah? Disiplin bukan hanya jadwal. Ia juga apa yang kamu berikan pada tubuh yang harus menanggung janji itu. Seperti lampu, niat yang indah tetap membutuhkan minyak. [[Jaga bahan bakarnya, jika kamu ingin apinya tahan lama.]] Pilihan makan atau istirahat mana yang akan kamu perbaiki hari ini, supaya usahamu tidak dikhianati oleh tubuh sendiri?",
       "queries": [
         "healthy meal table",
         "fresh fruit water",
@@ -1182,8 +1260,8 @@
     },
     {
       "id": "disiplin-panjang-umur-kebiasaan",
-      "hook": "Bagaimana jika kebiasaanmu hanya bisa dijalani oleh versi dirimu yang paling bersemangat?",
-      "script": "Bagaimana jika kebiasaanmu hanya bisa dijalani oleh versi dirimu yang paling bersemangat? Rencana yang terlalu ketat patah saat hidup yang nyata datang, lalu kamu menyalahkan dirimu. [[Bangun versi hujan.]] Apakah kamu masih bisa melakukan ini dalam tiga bulan, pada hari yang biasa-biasa saja?",
+      "hook": "Bagaimana jika hidup yang kamu inginkan di masa depan, sebenarnya sedang disusun oleh kebiasaan yang terasa sepele hari ini?",
+      "script": "Bagaimana jika hidup yang kamu inginkan di masa depan, sebenarnya sedang disusun oleh kebiasaan yang terasa sepele hari ini? Tidak ada hari yang dramatis merakit segalanya. Yang ada adalah pengulangan yang pelan, seperti sungai yang membentuk batu. Kebiasaan kecil yang kamu anggap remeh, sedang memutuskan siapa dirimu lima tahun lagi. [[Rawat yang sepele. Di sanalah masa depanmu sedang dibangun.]] Kebiasaan mana yang akan kamu jaga minggu ini, karena kamu tahu ia berumur panjang?",
       "queries": [
         "calendar year",
         "mountain long trail",
@@ -1222,8 +1300,8 @@
   "kisah": [
     {
       "id": "kisah-beethoven-tuli",
-      "hook": "Bagaimana jika kerja yang paling dalam lahir justru ketika alat yang kamu andalkan meredup?",
-      "script": "Bagaimana jika kerja yang paling dalam lahir justru ketika alat yang kamu andalkan meredup? Beethoven menulis di masa pendengarannya semakin jauh, meraba getaran di tengah sunyi yang tidak ia pilih. Ini bukan dongeng bahwa penderitaan selalu indah. [[Yang tersisa masih bisa mencipta.]] Jika satu jalur dalam hidupmu meredup, apa yang masih bisa kamu kerjakan dengan yang tersisa?",
+      "hook": "Bagaimana jika kerja yang paling dalam, justru lahir ketika alat yang paling kamu andalkan mulai meredup?",
+      "script": "Bagaimana jika kerja yang paling dalam, justru lahir ketika alat yang paling kamu andalkan mulai meredup? Beethoven terus menulis, meski pendengarannya semakin jauh. Ia meraba getaran di tengah sunyi yang tidak ia pilih. Ini bukan dongeng bahwa penderitaan selalu indah. Ini cerita tentang orang yang menolak berhenti mencipta, dengan sisa yang masih ada. [[Jika satu jalur meredup, ciptakan dengan yang tersisa.]] Jika sesuatu dalam hidupmu sedang meredup, apa yang masih bisa kamu kerjakan hari ini dengan yang masih kamu punya?",
       "queries": [
         "piano playing closeup",
         "orchestra concert hall",
@@ -1260,8 +1338,8 @@
     },
     {
       "id": "kisah-mandela",
-      "hook": "Bagaimana jika waktu yang dirampas tidak harus merampas arah hati?",
-      "script": "Bagaimana jika waktu yang dirampas tidak harus merampas arah hati? Nelson Mandela melewati dua puluh tujuh tahun yang cukup untuk membebankan siapa pun, lalu memilih jalan yang lebih sulit daripada dendam. Luka bangsa tidak hilang dalam satu pidato. [[Dendam meracun, penyembuhan menagih kerja.]] Dendam kecil apa dalam hidupmu, yang diam-diam masih kamu jaga, alih-alih kamu kerjakan untuk disembuhkan?",
+      "hook": "Bagaimana jika ujian terpanjang dalam hidupmu, bukan hanya berapa lama kamu dikurung, melainkan siapa yang kamu jadi ketika pintu akhirnya terbuka?",
+      "script": "Bagaimana jika ujian terpanjang dalam hidupmu, bukan hanya berapa lama kamu dikurung, melainkan siapa yang kamu jadi ketika pintu akhirnya terbuka? Nelson Mandela menempuh puluhan tahun di penjara, lalu memilih jalan rekonsiliasi yang sulit, bukan hanya dendam yang mudah. Sejarahnya rumit, dan tidak boleh disederhanakan jadi kutipan. Tetapi satu pelajarannya jernih. [[Kamu bisa menahan lama, tanpa membiarkan pahit yang meracuni arahmu.]] Luka lama mana yang masih kamu genggam, yang sebenarnya sudah waktunya dilepas agar langkahmu bisa maju?",
       "queries": [
         "old keys door",
         "sunrise over landscape",
@@ -1298,8 +1376,8 @@
     },
     {
       "id": "kisah-curie",
-      "hook": "Bagaimana jika ilmu yang mengubah zaman lahir di meja yang jauh dari mewah?",
-      "script": "Bagaimana jika ilmu yang mengubah zaman lahir di meja yang jauh dari mewah? Marie Curie meneliti dengan ketelitian yang panjang, di tengah prasangka zaman, dan meraih Nobel di dua bidang yang berbeda. Ada harga yang ia bayar, dan itu tidak boleh dikilap berlebihan. [[Hormati kerja yang teliti, lebih dari pujian yang cepat.]] Kerja sunyi apa yang sedang kamu unduh terlalu cepat, hanya karena belum ada yang memuji?",
+      "hook": "Bagaimana jika kerja yang mengubah dunia, lahir dari orang yang rela kembali ke laboratorium, setelah hari yang melelahkan dan tidak ramah?",
+      "script": "Bagaimana jika kerja yang mengubah dunia, lahir dari orang yang rela kembali ke laboratorium, setelah hari yang melelahkan dan tidak ramah? Marie Curie menempuh penelitian yang panjang, di tengah rintangan dana, praduga, dan kehilangan. Ia tidak menang karena hidupnya ringan. Ia menang karena rasa ingin tahu itu dikerjakan berulang, sampai hasilnya tidak bisa diabaikan. [[Keinginan saja tidak cukup. Yang menolong adalah kerja yang kembali.]] Penelitian atau tugas mana yang akan kamu sentuh lagi hari ini, meski belum ada yang memuji?",
       "queries": [
         "science laboratory glass",
         "old books science",
@@ -1336,8 +1414,8 @@
     },
     {
       "id": "kisah-wright",
-      "hook": "Bagaimana jika jalan masuk ke sesuatu yang mustahil, ternyata sebuah bengkel, bukan sebuah istana?",
-      "script": "Bagaimana jika jalan masuk ke sesuatu yang mustahil, ternyata sebuah bengkel, bukan sebuah istana? Wright bersaudara merancang, gagal, dan memperbaiki di Kitty Hawk, sampai manusia terangkat dari tanah. Mereka tidak menunggu gelar yang sempurna. [[Kesetiaan pada masalah yang sama, lebih lama daripada orang lain.]] Impian mana yang terasa jauh dari asal-usulmu, yang sebenarnya menunggu percobaan berikutnya?",
+      "hook": "Bagaimana jika orang yang akhirnya terbang, adalah orang yang rela gagal di tanah, berkali-kali, tanpa menyerahkan mimpinya pada ejekan?",
+      "script": "Bagaimana jika orang yang akhirnya terbang, adalah orang yang rela gagal di tanah, berkali-kali, tanpa menyerahkan mimpinya pada ejekan? Wright bersaudara menguji, merakit, dan memperbaiki pesawat mereka di tengah keraguan banyak orang. Terbang bukan keajaiban yang tiba-tiba. Ia adalah koreksi yang setia setelah jatuh yang memalukan. [[Jangan minta sayap, jika kamu menolak jatuh di tanah.]] Percobaan mana yang akan kamu ulang, setelah gagal, dengan satu perbaikan yang lebih jujur dari sebelumnya?",
       "queries": [
         "vintage bicycle workshop",
         "airplane flying sky",
@@ -1374,8 +1452,8 @@
     },
     {
       "id": "kisah-rowling",
-      "hook": "Bagaimana jika naskah yang ditolak pintu demi pintu, masih pantas diselesaikan?",
-      "script": "Bagaimana jika naskah yang ditolak pintu demi pintu, masih pantas diselesaikan? J.K. Rowling menulis di masa yang sulit, dan Harry Potter sempat ditolak sebelum menemukan pintu yang tepat. Penolakan bukan bukti bahwa kerja tidak bernilai. [[Yang terbuka belakangan tidak akan terbuka jika naskahnya sudah dibakar.]] Kerja mana yang masih kamu yakini, meski pintu kelima masih tertutup?",
+      "hook": "Bagaimana jika naskah yang kemudian dicintai banyak orang, pernah berulang kali ditolak, seolah ia tidak pantas lahir?",
+      "script": "Bagaimana jika naskah yang kemudian dicintai banyak orang, pernah berulang kali ditolak, seolah ia tidak pantas lahir? J.K. Rowling menulis Harry Potter di musim hidup yang berat, dan naskah itu ditolak sejumlah penerbit sebelum akhirnya diterima. Penolakan itu nyata. Ia bukan vonis terakhir tentang nilainya. [[Ditolak bukan berarti selesai. Kadang artinya kamu belum bertemu pintu yang tepat.]] Jika kamu baru saja ditolak, apa yang akan kamu kirim, perbaiki, atau coba lagi, sebelum kamu ikut menolak dirimu sendiri?",
       "queries": [
         "writing desk cafe",
         "typewriter paper",
@@ -1412,8 +1490,8 @@
     },
     {
       "id": "kisah-edison-lampu",
-      "hook": "Bagaimana jika cahaya yang kita anggap ilham, sebenarnya lahir dari catatan dan percobaan yang berulang?",
-      "script": "Bagaimana jika cahaya yang kita anggap ilham, sebenarnya lahir dari catatan dan percobaan yang berulang? Edison dan timnya menempuh banyak uji bahan, sebelum lampu pijar yang praktis bertahan cukup lama. Cerita ribuan gagal sering dibesar-besarkan, tetapi intinya sah. [[Masalah sulit menyerah pada uji yang jujur.]] Percobaanmu yang kesepuluh, apakah itu tanda berhenti, atau baru masuk ke kerja yang sebenarnya?",
+      "hook": "Bagaimana jika lampu yang kita anggap biasa, lahir dari orang yang menganggap ribuan percobaan gagal sebagai peta, bukan sebagai malu?",
+      "script": "Bagaimana jika lampu yang kita anggap biasa, lahir dari orang yang menganggap ribuan percobaan gagal sebagai peta, bukan sebagai malu? Thomas Edison dan timnya menguji banyak bahan, berulang-ulang, sebelum lampu pijar yang andal bisa dipakai luas. Yang kelihatan hanya terang di ujungnya. Yang tersembunyi adalah kesediaan untuk mencoba lagi tanpa merobek harga diri. [[Setiap percobaan yang gagal, bisa menjadi peta, jika kamu tidak kabur.]] Percobaan mana yang akan kamu catat dan ulang, alih-alih kamu kubur karena malu?",
       "queries": [
         "light bulb close up",
         "workshop laboratory",
@@ -1450,8 +1528,8 @@
     },
     {
       "id": "kisah-faraday",
-      "hook": "Bagaimana jika asal-usul yang tidak resmi, tidak menutup jalan bagi rasa ingin tahu yang teliti?",
-      "script": "Bagaimana jika asal-usul yang tidak resmi, tidak menutup jalan bagi rasa ingin tahu yang teliti? Michael Faraday merasalah merapikan buku, lalu menempuh percobaan listrik dan magnet yang memengaruhi zaman. Gelar membantu, tetapi rasa ingin tahu yang disiplin membantu lebih lama. [[Baca dengan lapar, coba dengan tangan.]] Jika kamu merasa terlambat atau tidak resmi, pertanyaan apa yang masih berani kamu uji?",
+      "hook": "Bagaimana jika anak yang pernah bekerja di tempat penjilidan, bisa menyentuh ilmu yang mengubah cara kita memahami listrik?",
+      "script": "Bagaimana jika anak yang pernah bekerja di tempat penjilidan, bisa menyentuh ilmu yang mengubah cara kita memahami listrik? Michael Faraday tumbuh tanpa jalur istimewa, lalu merawat rasa ingin tahu sampai eksperimennya membuka jalan bagi pemahaman elektromagnetik. Asal yang sederhana bukan penghalang mutlak. Yang menghalangi, sering kali, adalah rasa bahwa kita tidak pantas belajar. [[Jangan biarkan asalmu memutus rasa ingin tahumu.]] Hal apa yang ingin kamu pahami lebih dalam minggu ini, meski kamu merasa datang dari belakang?",
       "queries": [
         "old books binding",
         "science laboratory vintage",
@@ -1488,8 +1566,8 @@
     },
     {
       "id": "kisah-kartini",
-      "hook": "Bagaimana jika dari ruang yang sempit, sebuah pikiran yang jernih bisa menembus dinding?",
-      "script": "Bagaimana jika dari ruang yang sempit, sebuah pikiran yang jernih bisa menembus dinding? Kartini menulis surat tentang pendidikan dan nasib perempuan, dari adat yang membatasi geraknya. Perubahan sosial lebih pelan, dan dikerjakan banyak tangan. [[Kata yang jujur bisa dipinjam generasi berikutnya.]] Jika lingkaranmu hari ini terasa kecil, kerja sunyi apa yang masih bisa keluar dari lingkaran itu?",
+      "hook": "Bagaimana jika surat-surat yang ditulis dari rumah yang sempit, bisa menembus zaman, dan menagih kita untuk lebih berani belajar?",
+      "script": "Bagaimana jika surat-surat yang ditulis dari rumah yang sempit, bisa menembus zaman, dan menagih kita untuk lebih berani belajar? R.A. Kartini menulis tentang pendidikan dan martabat perempuan, di tengah batas yang nyata pada zamannya. Ia tidak menyelesaikan semua pekerjaan itu sendirian. Tetapi suaranya menjadi api yang dijaga orang-orang setelahnya. [[Menulis dan belajar, bisa menjadi perlawanan yang sunyi dan panjang.]] Kesempatan belajar mana yang sedang kamu tunda, yang sebenarnya sudah lebih terbuka daripada yang ia hadapi?",
       "queries": [
         "old letters writing",
         "vintage desk candle",
@@ -1526,8 +1604,8 @@
     },
     {
       "id": "kisah-hawking",
-      "hook": "Bagaimana jika diagnosis yang merampas ramalan masa depan, tidak harus merampas sisa kerja yang masih mungkin?",
-      "script": "Bagaimana jika diagnosis yang merampas ramalan masa depan, tidak harus merampas sisa kerja yang masih mungkin? Stephen Hawking terus meneliti dan menulis, jauh lebih lama daripada ramalan awal itu, sementara tubuhnya semakin membutuhkan bantuan. Penyakit bukan berkah. [[Ada kerja yang masih mungkin, dalam bentuk yang harus diubah.]] Jika keadaanmu tidak lagi merdeka seperti dulu, sisa waktu itu akan kamu serahkan terlalu cepat, atau kamu rapikan ulang?",
+      "hook": "Bagaimana jika tubuh yang semakin terbatas, tidak otomatis menutup kerja pikiran yang masih ingin bertanya?",
+      "script": "Bagaimana jika tubuh yang semakin terbatas, tidak otomatis menutup kerja pikiran yang masih ingin bertanya? Stephen Hawking hidup dengan penyakit motor neuron, dan tetap merawat kerja ilmiah serta suaranya kepada publik. Ini bukan romansa bahwa sakit selalu membuat orang hebat. Ini pengingat yang lebih jujur: yang tersisa, jika dijaga, masih bisa bermakna. [[Keterbatasan boleh nyata. Kerja yang tersisa juga boleh terus hidup.]] Jika satu kemampuanmu meredup, apa yang masih bisa kamu kerjakan dengan yang masih patuh pada kehendakmu?",
       "queries": [
         "starry sky night",
         "galaxy stars",
@@ -1564,8 +1642,8 @@
     },
     {
       "id": "kisah-malala",
-      "hook": "Bagaimana jika kekerasan bermaksud membuatmu diam, dan jawaban yang paling tajam adalah tetap belajar lalu berbicara?",
-      "script": "Bagaimana jika kekerasan bermaksud membuatmu diam, dan jawaban yang paling tajam adalah tetap belajar lalu berbicara? Malala Yousafzai diserang karena bersuara soal sekolah, lalu memakai hidupnya untuk memperkeras suara itu. Prestasi tidak menghapus trauma. [[Takut berbicara adalah biaya yang sering kita bayar terlalu mahal.]] Suara kecil apa yang sedang kamu simpan, hanya karena diam terasa lebih nyaman?",
+      "hook": "Bagaimana jika hak untuk belajar, bagi sebagian orang, pernah harus dibayar dengan keberanian yang tidak semestinya diminta dari seorang anak?",
+      "script": "Bagaimana jika hak untuk belajar, bagi sebagian orang, pernah harus dibayar dengan keberanian yang tidak semestinya diminta dari seorang anak? Malala Yousafzai menyuarakan pendidikan perempuan, selamat dari serangan yang ingin membungkamnya, lalu tetap berbicara. Ini bukan undangan mencari bahaya. [[Jangan remehkan pintu belajar yang sudah ada di tanganmu.]] Kesempatan mana yang akan kamu ambil sungguh-sungguh minggu ini, sebelum kamu menganggapnya biasa?",
       "queries": [
         "empty classroom desks",
         "children walking school",
@@ -1602,8 +1680,8 @@
     },
     {
       "id": "kisah-honda",
-      "hook": "Bagaimana jika yang harus diselamatkan bukan bangunannya, melainkan kecakapan untuk merakit ulang?",
-      "script": "Bagaimana jika yang harus diselamatkan bukan bangunannya, melainkan kecakapan untuk merakit ulang? Soichiro Honda merintis, kehilangan, lalu mulai lagi dengan sepeda bermotor kecil pada masa kekurangan. Bukan garis lurus yang rapi. [[Keahlianmu lebih tahan daripada satu bentuk usaha.]] Jika sesuatu yang kamu bangun runtuh, keterampilan apa yang masih kamu kuasai untuk bentuk yang baru?",
+      "hook": "Bagaimana jika pabrik yang runtuh dan usaha yang gagal, justru menjadi tanah bagi orang yang menolak selesai di situ?",
+      "script": "Bagaimana jika pabrik yang runtuh dan usaha yang gagal, justru menjadi tanah bagi orang yang menolak selesai di situ? Soichiro Honda menghadapi kegagalan usaha dan kehancuran pabrik pada masanya, lalu membangun kembali jalan menuju perusahaan yang kita kenal. Memulai lagi bukan menyangkal luka. Ia adalah keputusan untuk tidak membiarkan runtuhan itu menjadi nama terakhirmu. [[Kamu boleh jatuh. Jangan tinggal di reruntuhan.]] Jika kamu sedang berdiri di antara yang rusak, langkah pertama apa yang akan kamu ambil untuk merakit lagi?",
       "queries": [
         "motorcycle road mountain",
         "mechanic workshop",
@@ -1640,8 +1718,8 @@
     },
     {
       "id": "kisah-kfc-sanders",
-      "hook": "Bagaimana jika kalender bukan cap bahwa permainan sudah selesai?",
-      "script": "Bagaimana jika kalender bukan cap bahwa permainan sudah selesai? Harland Sanders mulai merajut waralaba resepnya secara besar pada usia ketika banyak orang merasa terlambat. Ini bukan jaminan menang, hanya undangan untuk tidak mengubur diri terlalu cepat. [[Bab berikutnya belum ditutup.]] Jika kamu masih bisa belajar dan memperbaiki, apa yang kamu anggap terlalu terlambat, yang sebenarnya belum selesai?",
+      "hook": "Bagaimana jika resep yang kemudian terkenal, dibawa keliling oleh orang yang memulai lagi, di usia yang banyak orang anggap sudah terlambat?",
+      "script": "Bagaimana jika resep yang kemudian terkenal, dibawa keliling oleh orang yang memulai lagi, di usia yang banyak orang anggap sudah terlambat? Harland Sanders menawarkan resepnya dari satu pintu ke pintu lain, setelah banyak jalan lain tertutup. Memulai lebih tua bukan aib. Yang menyedihkan adalah menyerah hanya karena kalender. [[Tidak ada usia yang terlalu terlambat untuk mengetuk satu pintu lagi.]] Impian mana yang kamu kubur karena merasa terlambat, yang masih bisa kamu coba selangkah?",
       "queries": [
         "highway road trip",
         "small town diner",
@@ -1678,8 +1756,8 @@
     },
     {
       "id": "kisah-katherine-johnson",
-      "hook": "Bagaimana jika kerja yang paling menentukan justru yang paling sunyi, dan baru terlihat ketika semua pulang selamat?",
-      "script": "Bagaimana jika kerja yang paling menentukan justru yang paling sunyi, dan baru terlihat ketika semua pulang selamat? Katherine Johnson menghitung lintasan penerbangan di masa prasangka yang nyata, termasuk angka yang diminta diperiksa ulang sebelum John Glenn terbang. [[Ketelitian yang tidak ramai tetap bisa menahan hidup.]] Kerjamu yang tidak dipuji hari ini, apakah itu berarti ia tidak berharga?",
+      "hook": "Bagaimana jika angka-angka yang menolong manusia sampai ke orbit, dihitung oleh orang yang lama tidak diberi tempat di panggung?",
+      "script": "Bagaimana jika angka-angka yang menolong manusia sampai ke orbit, dihitung oleh orang yang lama tidak diberi tempat di panggung? Katherine Johnson menghitung lintasan untuk misi NASA, di masa ketika perempuan dan orang kulit hitam sering diremehkan di ruang kerja. Ketelitiannya tidak menunggu pujian dulu, baru bekerja. [[Kerja yang cermat, pada waktunya, lebih keras daripada prasangka.]] Jika kamu merasa tidak dilihat, kerja bermutu apa yang tetap akan kamu selesaikan, sampai hasilnya sulit diabaikan?",
       "queries": [
         "earth from space",
         "old computer office",
@@ -1716,8 +1794,8 @@
     },
     {
       "id": "kisah-van-gogh",
-      "hook": "Bagaimana jika kerja yang kamu yakini tetap merawat jiwa, meski dunia belum membeli?",
-      "script": "Bagaimana jika kerja yang kamu yakini tetap merawat jiwa, meski dunia belum membeli? Vincent van Gogh hampir tidak menjual lukisan di masa hidupnya, dan penderitaannya bukan resep kejeniusan yang pantas dirayakan. Yang bisa dipinjam adalah kesetiaan pada kerja. [[Tidak semua yang setia akan terkenal.]] Tanyakan bukan hanya apakah ini akan laku. Apakah ini kerja yang membuatmu tetap utuh?",
+      "hook": "Bagaimana jika lukisan yang kemudian dicintai dunia, lahir dari orang yang pada masanya sering tidak merasa diterima?",
+      "script": "Bagaimana jika lukisan yang kemudian dicintai dunia, lahir dari orang yang pada masanya sering tidak merasa diterima? Vincent van Gogh bekerja dengan intens, dalam hidup yang penuh gejolak dan pengakuan yang datang terlambat. Ini bukan undangan untuk meromantisasi penderitaan. Ini pengingat bahwa nilai kerja tidak selalu dibayar segera. [[Jangan ukur usahamu hanya dari tepuk tangan yang datang hari ini.]] Kerja tulus mana yang akan kamu lanjutkan, meski dunia belum memberi nama padanya?",
       "queries": [
         "sunflower field",
         "painter studio canvas",
@@ -1754,8 +1832,8 @@
     },
     {
       "id": "kisah-helen-keller",
-      "hook": "Bagaimana jika pintu ke dunia tidak selalu berupa suara atau cahaya, melainkan bahasa baru yang dipelajari dengan sabar?",
-      "script": "Bagaimana jika pintu ke dunia tidak selalu berupa suara atau cahaya, melainkan bahasa baru yang dipelajari dengan sabar? Helen Keller kehilangan penglihatan dan pendengaran sejak sangat dini, lalu bersama Anne Sullivan menempuh jalan kata sampai berbicara di ruang publik. [[Pintu kadang berupa tangan yang sabar.]] Jika kamu merasa terkunci, bahasa atau alat baru apa yang belum kamu cari?",
+      "hook": "Bagaimana jika dunia yang gelap dan sunyi, masih bisa dibuka oleh bahasa, dan oleh orang yang menolak menyerah pada batas itu?",
+      "script": "Bagaimana jika dunia yang gelap dan sunyi, masih bisa dibuka oleh bahasa, dan oleh orang yang menolak menyerah pada batas itu? Helen Keller, bersama Anne Sullivan, belajar berbahasa meski tidak melihat dan tidak mendengar. Jalan itu tidak instan, dan tidak dilalui sendirian. [[Yang tampak tertutup, kadang masih menunggu cara baru untuk dibuka.]] Batas mana yang kamu anggap final, yang belum kamu coba buka dengan bantuan dan latihan yang setia?",
       "queries": [
         "hands touching book",
         "teacher and child hands",
@@ -1792,8 +1870,8 @@
     },
     {
       "id": "kisah-ki-hadjar",
-      "hook": "Bagaimana jika mengajar yang merdeka bukan menekan, melainkan menuntun sampai orang itu bisa berjalan sendiri?",
-      "script": "Bagaimana jika mengajar yang merdeka bukan menekan, melainkan menuntun sampai orang itu bisa berjalan sendiri? Ki Hadjar Dewantara merintis Taman Siswa, merawat pendidikan yang berpihak pada anak, bukan hanya pada patuh. Belajar bukan untuk membuat manusia menjadi mesin. [[Tanyakan, apakah caramu menuntun, atau hanya menekan.]] Jika kamu memimpin atau merawat seseorang, di manakah kamu berdiri: di depan sebagai teladan, di samping sebagai kawan, atau hanya di atas sebagai hakim?",
+      "hook": "Bagaimana jika merdeka yang kita bicarakan, juga membutuhkan orang yang merawat pendidikan, bukan hanya orang yang merawat pidato?",
+      "script": "Bagaimana jika merdeka yang kita bicarakan, juga membutuhkan orang yang merawat pendidikan, bukan hanya orang yang merawat pidato? Ki Hadjar Dewantara merawat gagasan bahwa pendidikan harus memanusiakan, menuntun, dan membuka jalan belajar yang lebih merdeka. Kemerdekaan tanpa pendidikan yang merawat, mudah menjadi kata. [[Merawat orang supaya bisa berpikir, adalah kerja merdeka yang panjang.]] Siapa yang sedang kamu bantu belajar hari ini, atau apa yang sedang kamu pelajari, agar merdeka itu tidak berhenti di slogan?",
       "queries": [
         "classroom chalkboard",
         "children learning desk",
@@ -1832,8 +1910,8 @@
   "stoik": [
     {
       "id": "stoik-yang-bisa-diubah",
-      "hook": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan?",
-      "script": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan? Lidah orang lain dan masa lalu tidak patuh pada kesalmu. Yang dekat adalah apa yang kamu pilih sekarang, dan bagaimana kamu memaknainya. [[Pakailah tenaga pada kemudi, bukan pada cuaca.]] Pagi ini, hal mana yang ingin kamu kendalikan karena takut, padahal ia bukan milikmu?",
+      "hook": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan, sementara kemudi di depanmu dibiarkan longgar?",
+      "script": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan, sementara kemudi di depanmu dibiarkan longgar? Lidah orang lain dan masa lalu, tidak patuh pada kesalmu. Yang dekat adalah apa yang kamu pilih sekarang, dan bagaimana kamu memaknainya. [[Pakailah tenaga pada kemudi, bukan pada cuaca.]] Pagi ini, hal mana yang ingin kamu kendalikan karena takut, padahal ia bukan milikmu?",
       "queries": [
         "ocean waves crashing",
         "mountain peak clouds",
@@ -1870,8 +1948,8 @@
     },
     {
       "id": "stoik-amarah",
-      "hook": "Bagaimana jika amarah terasa seperti kekuatan, padahal ia merampas penilaian yang kamu butuhkan?",
-      "script": "Bagaimana jika amarah terasa seperti kekuatan, padahal ia merampas penilaian yang kamu butuhkan? Ketika darah naik, dunia tampak terlalu sederhana, dan terlalu cepat. [[Tunda cukup lama agar akal sempat pulang.]] Luapan yang ingin kamu kirim hari ini, apakah ia menjaga apa yang kamu cintai, atau merusaknya?",
+      "hook": "Bagaimana jika amarah yang kamu kira sedang membela harga dirimu, justru sedang merampok ketajamanmu?",
+      "script": "Bagaimana jika amarah yang kamu kira sedang membela harga dirimu, justru sedang merampok ketajamanmu? Api yang tidak dijaga, tidak hanya hangat. Ia merambat ke kata, ke keputusan, ke orang yang tidak pantas menanggung percikannya. Menunda jawab selama beberapa napas, sering lebih berani daripada meledak. [[Kuasai api itu, sebelum ia berbicara atas namamu.]] Sebelum kamu membalas hari ini, bisakah kamu memberi dirimu jeda, cukup lama untuk tetap utuh?",
       "queries": [
         "fire ember closeup",
         "storm lightning ocean",
@@ -1908,8 +1986,8 @@
     },
     {
       "id": "stoik-kehilangan",
-      "hook": "Bagaimana jika yang hilang bisa mengajar, hanya jika kamu tidak menghabiskan sisa hidup untuk mengutuk kepergiannya?",
-      "script": "Bagaimana jika yang hilang bisa mengajar, hanya jika kamu tidak menghabiskan sisa hidup untuk mengutuk kepergiannya? Sakit itu sah, dan jangan buru-buru menjadi bijak. Namun duka harus berjalan bersama hidup, bukan menggantikannya. [[Rawat yang tersisa.]] Warisan apa dari yang pergi, yang pantas kamu teruskan, alih-alih kamu jadikan penjara?",
+      "hook": "Bagaimana jika kehilangan yang menyakitimu, bukan undangan untuk menutup hati, melainkan ujian agar kamu tetap utuh sambil merawat yang masih ada?",
+      "script": "Bagaimana jika kehilangan yang menyakitimu, bukan undangan untuk menutup hati, melainkan ujian agar kamu tetap utuh sambil merawat yang masih ada? Duka itu wajar. Yang merusak adalah saat duka diizinkan menjadi satu-satunya bahasa. Seperti rumah yang kehilangan satu jendela, kamu masih bisa merawat ruang yang tersisa, tanpa menyangkal lubangnya. [[Rasakan hilangnya. Jangan menyerahkan seluruh hidupmu padanya.]] Siapa atau apa yang masih perlu kamu jaga hari ini, meski ada yang tidak bisa kembali?",
       "queries": [
         "empty chair sunset",
         "autumn leaves falling",
@@ -1946,8 +2024,8 @@
     },
     {
       "id": "stoik-kendali-diri",
-      "hook": "Bagaimana jika menguasai dunia adalah khayalan yang meletihkan, dan menguasai reaksimu adalah kerja yang mungkin?",
-      "script": "Bagaimana jika menguasai dunia adalah khayalan yang meletihkan, dan menguasai reaksimu adalah kerja yang mungkin? Mulut, jadwal, dan perhatian adalah wilayah kedaulatan yang kecil, tetapi menentukan. [[Satu reaksi yang tidak kamu kirim sudah merupakan kemenangan yang tenang.]] Hari ini, impuls mana yang akan kamu biarkan lewat tanpa kamu kejar?",
+      "hook": "Bagaimana jika kemenangan yang paling sunyi, adalah saat kamu bisa menahan diri, justru ketika tidak ada yang mengawasi?",
+      "script": "Bagaimana jika kemenangan yang paling sunyi, adalah saat kamu bisa menahan diri, justru ketika tidak ada yang mengawasi? Mudah tampil tenang di depan orang. Yang lebih jujur adalah pilihanmu di kamar yang sepi, di layar yang terbuka, di kata yang bisa kamu lempar. [[Karakter adalah apa yang kamu pilih, ketika pintu tertutup.]] Godaan mana yang akan kamu lewati hari ini, bukan untuk pujian, tetapi agar kamu masih bisa menghormati dirimu malam nanti?",
       "queries": [
         "still lake reflection",
         "meditation mountain sunrise",
@@ -1984,8 +2062,8 @@
     },
     {
       "id": "stoik-memento",
-      "hook": "Bagaimana jika mengingat bahwa hidup ini terbatas, justru menolongmu berhenti menyia-nyiakan yang masih ada?",
-      "script": "Bagaimana jika mengingat bahwa hidup ini terbatas, justru menolongmu berhenti menyia-nyiakan yang masih ada? Menghindari pikiran tentang akhir membuat hari terasa boleh dihabiskan untuk dendam kecil. [[Batas merapikan prioritas.]] Jika hari ini adalah salah satu hari yang memang diberikan, apa yang pantas kamu isi, dan apa yang pantas kamu lepas?",
+      "hook": "Bagaimana jika mengingat bahwa waktu terbatas, bukan untuk menakutimu, melainkan untuk menajamkan apa yang pantas kamu pedulikan?",
+      "script": "Bagaimana jika mengingat bahwa waktu terbatas, bukan untuk menakutimu, melainkan untuk menajamkan apa yang pantas kamu pedulikan? Kita hidup seolah siang ini tidak akan habis, lalu heran ketika yang penting tertunda. Kematian tidak perlu diromantisasi. Cukup dijadikan pengingat yang jujur. [[Karena waktunya terbatas, pilihlah yang pantas dikasih tenaga.]] Jika harimu hanya ini, percakapan atau kerja mana yang tidak ingin kamu tunda lagi?",
       "queries": [
         "sunset horizon sea",
         "hourglass sunset",
@@ -2022,8 +2100,8 @@
     },
     {
       "id": "stoik-pandangan-dari-atas",
-      "hook": "Bagaimana jika banyak drama yang terasa mendesak, mengecil menjadi titik, begitu kamu menaikkan pandangan?",
-      "script": "Bagaimana jika banyak drama yang terasa mendesak, mengecil menjadi titik, begitu kamu menaikkan pandangan? Dari terlalu dekat, setiap antrean dan setiap insul terasa seperti pusat dunia. [[Ketenangan adalah ruang agar tindakan lebih tepat.]] Masalah mana yang tetap harus kamu kerjakan, dan mana yang hanya meminta gema berlebihan di dada?",
+      "hook": "Bagaimana jika masalah yang terasa sebesar langit, menjadi lebih jernih, saat kamu berani melihatnya dari jarak yang lebih tinggi?",
+      "script": "Bagaimana jika masalah yang terasa sebesar langit, menjadi lebih jernih, saat kamu berani melihatnya dari jarak yang lebih tinggi? Bukan untuk meremehkan luka. Melainkan agar satu penghinaan, satu kesalahan, atau satu hari buruk, tidak menyamar sebagai seluruh hidup. Dari atas, kota yang ramai tetap berupa titik. [[Jangan biarkan satu jendela merampok seluruh pemandangan.]] Hal mana yang sedang kamu perbesar hari ini, yang sebenarnya perlu kamu lihat dengan jarak?",
       "queries": [
         "earth clouds aerial",
         "mountain above clouds",
@@ -2060,8 +2138,8 @@
     },
     {
       "id": "stoik-latihan-keras",
-      "hook": "Bagaimana jika sedikit ketidaknyamanan yang kamu pilih, menolongmu agar tidak rapuh ketika yang tidak nyaman datang tanpa diundang?",
-      "script": "Bagaimana jika sedikit ketidaknyamanan yang kamu pilih, menolongmu agar tidak rapuh ketika yang tidak nyaman datang tanpa diundang? Terlalu lama di kenyamanan membuat gangguan kecil terasa seperti krisis. Ini bukan kompetisi penderitaan. [[Ketahanan lahir dari sentuhan yang terukur.]] Latihan kecil apa yang membangunmu, tanpa merusakmu?",
+      "hook": "Bagaimana jika hidup yang kamu inginkan, membutuhkan latihan yang tidak selalu nyaman, seperti otot yang hanya tumbuh setelah ditahan?",
+      "script": "Bagaimana jika hidup yang kamu inginkan, membutuhkan latihan yang tidak selalu nyaman, seperti otot yang hanya tumbuh setelah ditahan? Mencari mudah terus-menerus, membuatmu rapuh ketika hari menjadi berat. Pilih beban yang membentuk, bukan penderitaan yang sia-sia. [[Yang kamu latih dalam sulit, akan menolongmu ketika sulit itu datang sendiri.]] Latihan keras mana yang akan kamu ambil minggu ini, karena kamu tahu ia merawat kekuatanmu, bukan merusakmu?",
       "queries": [
         "cold morning run",
         "cold water splash",
@@ -2098,8 +2176,8 @@
     },
     {
       "id": "stoik-dengar-lebih-dulu",
-      "hook": "Bagaimana jika kamu tidak wajib memenangkan percakapan, melainkan cukup wajib memahaminya?",
-      "script": "Bagaimana jika kamu tidak wajib memenangkan percakapan, melainkan cukup wajib memahaminya? Kita menyiapkan jawaban ketika orang belum selesai berbicara, lalu tidak ada yang benar-benar bertemu. [[Diam yang ingin memahami adalah kekuatan yang tenang.]] Dalam percakapan berikutnya, bisakah kamu menunda jawaban, cukup lama, untuk mengulang apa yang tadi kamu dengar?",
+      "hook": "Bagaimana jika kamu kehilangan banyak kebijaksanaan, hanya karena kamu lebih cepat berbicara daripada mendengar?",
+      "script": "Bagaimana jika kamu kehilangan banyak kebijaksanaan, hanya karena kamu lebih cepat berbicara daripada mendengar? Telinga yang sabar sering menyingkap apa yang ego ingin buru-buru bantah. Mendengar bukan kalah. Ia cara untuk menjawab dengan tepat, atau diam dengan hormat. [[Dengarkan dulu. Bicara yang perlu, baru kemudian.]] Dalam percakapanmu hari ini, di manakah kamu akan menahan diri untuk benar-benar mendengar?",
       "queries": [
         "two people talking cafe",
         "rain window conversation",
@@ -2136,8 +2214,8 @@
     },
     {
       "id": "stoik-nama-baik",
-      "hook": "Bagaimana jika nama baik yang hanya hidup di lidah orang lain, adalah rumah yang pondasinya bukan milikmu?",
-      "script": "Bagaimana jika nama baik yang hanya hidup di lidah orang lain, adalah rumah yang pondasinya bukan milikmu? Wajar ingin dihormati, tetapi ketenangan yang tergantung pada opini akan menjadi pelayan yang lelah. [[Rawat karakter, lebih dari tepuk tangan.]] Ketika berita tentangmu tidak sedang disusun, perbuatan apa yang tetap kamu rapikan?",
+      "hook": "Bagaimana jika kamu menghabiskan hidup merawat nama di mulut orang lain, lalu telat merawat orang yang tinggal di dalam dirimu?",
+      "script": "Bagaimana jika kamu menghabiskan hidup merawat nama di mulut orang lain, lalu telat merawat orang yang tinggal di dalam dirimu? Nama baik yang hanya bergantung pada opini, akan goyah setiap kali angin berubah. Lebih kokoh jika kamu merawat integritas: kata dan kerja yang bisa kamu pertanggungjawabkan, meski tidak semua orang melihat. [[Lebih baik dihormati oleh nuranimu, daripada dipuji oleh orang yang tidak mengenalmu.]] Pujian mana yang sedang kamu kejar, yang sebenarnya tidak sepadan dengan ketenanganmu?",
       "queries": [
         "silhouette city overlook",
         "mirror window light",
@@ -2174,8 +2252,8 @@
     },
     {
       "id": "stoik-nasib-respons",
-      "hook": "Bagaimana jika dua orang basah oleh hujan yang sama, tetapi hanya satu yang pulang dengan rasa dikhianati oleh seluruh hari?",
-      "script": "Bagaimana jika dua orang basah oleh hujan yang sama, tetapi hanya satu yang pulang dengan rasa dikhianati oleh seluruh hari? Perbedaannya bukan pada hujan, melainkan pada cerita. Ini bukan menyangkal ketidakadilan. [[Jujur: ini berat. Tidak berlebihan: ini belum seluruh hidupmu.]] Bahasa apa yang kamu pakai tentang peristiwa itu, yang merakit emosi berikutnya?",
+      "hook": "Bagaimana jika yang menentukan arahmu, bukan hanya apa yang menimpamu, melainkan jawaban yang kamu pilih setelahnya?",
+      "script": "Bagaimana jika yang menentukan arahmu, bukan hanya apa yang menimpamu, melainkan jawaban yang kamu pilih setelahnya? Dua orang bisa basah oleh hujan yang sama. Hanya satu yang pulang dengan rasa dikhianati oleh seluruh hari. Perbedaannya sering ada pada cerita yang mereka rakit. Ini bukan menyangkal ketidakadilan. [[Jujur: ini berat. Jangan berlebihan: ini belum seluruh hidupmu.]] Bahasa apa yang kamu pakai tentang peristiwa itu, yang akan merakit langkahmu berikutnya?",
       "queries": [
         "rain on street lights",
         "person with umbrella night",
@@ -2213,7 +2291,7 @@
     {
       "id": "stoik-kerja-hari-ini",
       "hook": "Bagaimana jika kamu hidup di tiga waktu sekaligus, dan tidak pernah benar-benar hadir di satu pun?",
-      "script": "Bagaimana jika kamu hidup di tiga waktu sekaligus, dan tidak pernah benar-benar hadir di satu pun? Penyesalan menarik ke belakang, kecemasan menarik ke depan, dan hari ini dirampok. Masa depan hanya bisa disentuh melalui yang ada di depanmu. [[Pilih satu hal, dan hadiri.]] Tugas kecil apa yang akan kamu selesaikan setidaknya sebagian, sebelum sore ini habis untuk merenung tentang kabut?",
+      "script": "Bagaimana jika kamu hidup di tiga waktu sekaligus, dan tidak pernah benar-benar hadir di satu pun? Penyesalan menarik ke belakang. Kecemasan menarik ke depan. Hari ini dirampok di tengah. Masa depan hanya bisa disentuh melalui apa yang ada di depanmu sekarang. [[Pilih satu hal, dan hadiri sampai selesai.]] Tugas kecil apa yang akan kamu selesaikan setidaknya sebagian, sebelum sore ini habis untuk merenung tentang kabut?",
       "queries": [
         "hands working wood",
         "writing one page",
@@ -2251,7 +2329,7 @@
     {
       "id": "stoik-malam-tinjau",
       "hook": "Bagaimana jika hari yang tidak pernah ditinjau, mudah mengulang kesalahannya tanpa kamu sadari?",
-      "script": "Bagaimana jika hari yang tidak pernah ditinjau, mudah mengulang kesalahannya tanpa kamu sadari? Tinjauan malam yang sehat bersifat singkat dan adil, cermin, bukan pengadilan. [[Pola yang terlihat bisa diubah.]] Sebelum tidur, tiga kalimat jujur apa yang akan kamu tulis: yang baik, yang berlebihan, dan yang akan kamu coba berbeda esok?",
+      "script": "Bagaimana jika hari yang tidak pernah ditinjau, mudah mengulang kesalahannya tanpa kamu sadari? Tinjauan malam yang sehat itu singkat dan adil: cermin, bukan pengadilan. Yang terlihat, bisa diubah. Yang kamu sembunyikan dari dirimu, akan mengulangi dirinya. [[Lihat harimu dengan jujur, supaya esok tidak menyalin lukanya.]] Sebelum tidur, tiga kalimat apa yang akan kamu tulis: yang baik, yang berlebihan, dan yang akan kamu coba berbeda?",
       "queries": [
         "night window lamp",
         "journal in bed light",
@@ -2289,7 +2367,7 @@
     {
       "id": "stoik-menerima-lalu-bertindak",
       "hook": "Bagaimana jika menerima fakta bukan menyerah, melainkan berhenti berdebat dengan yang sudah terjadi, agar kamu bisa bertindak?",
-      "script": "Bagaimana jika menerima fakta bukan menyerah, melainkan berhenti berdebat dengan yang sudah terjadi, agar kamu bisa bertindak? Menyangkal memakan tenaga, dan mengutuk tanpa rencana juga. Penerimaan adalah pintu, bukan tempat tidur. [[Kejelasan adalah awal dari tindakan yang masuk akal.]] Fakta mana yang sedang kamu sangkal, yang sebenarnya tinggal dilewati agar perbaikan bisa dimulai?",
+      "script": "Bagaimana jika menerima fakta bukan menyerah, melainkan berhenti berdebat dengan yang sudah terjadi, agar kamu bisa bertindak? Menyangkal memakan tenaga. Mengutuk tanpa rencana juga. Penerimaan adalah pintu, bukan tempat tidur. Setelah pintu terbuka, kaki masih harus bergerak. [[Terima yang sudah terjadi. Lalu kerjakan yang masih bisa diubah.]] Fakta mana yang sedang kamu sangkal, yang sebenarnya tinggal dilewati agar perbaikan bisa dimulai?",
       "queries": [
         "waves on rocks",
         "trees bending wind",
@@ -2326,8 +2404,8 @@
     },
     {
       "id": "stoik-kasih-yang-teguh",
-      "hook": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik tanpa dikendalikan pujian?",
-      "script": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik tanpa dikendalikan pujian? Kasih yang hanya hidup ketika dibalas, akan mati ketika orang lain gagal. [[Kamu bisa keras pada standar, dan tetap lembut pada manusia.]] Di rumahmu hari ini, di manakah kamu kehilangan batas, atau kehilangan kelembutan?",
+      "hook": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik, tanpa dikendalikan pujian?",
+      "script": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik, tanpa dikendalikan pujian? Kasih yang hanya hidup ketika dibalas, akan mati ketika orang lain gagal. Kamu bisa keras pada standar, dan tetap lembut pada manusia. Itu bukan lemah. Itu kendali. [[Jaga hatimu tetap mampu kasih, tanpa menyerahkan kendali pada pujian.]] Di rumahmu hari ini, di manakah kamu kehilangan batas, atau kehilangan kelembutan?",
       "queries": [
         "two silhouettes sunset",
         "holding hands walking",
@@ -2364,8 +2442,8 @@
     },
     {
       "id": "stoik-marcus-pagi",
-      "hook": "Bagaimana jika penguasa yang paling berbahaya adalah orang yang lupa merendah, ketika ia sedang punya kuasa?",
-      "script": "Bagaimana jika penguasa yang paling berbahaya adalah orang yang lupa merendah, ketika ia sedang punya kuasa? Marcus Aurelius menulis catatan untuk dirinya sendiri, pengingat sederhana agar tidak sombong di tengah urusan negara. Sejarah lebih rumit daripada kutipan indah. [[Tulis untuk dirimu, bukan untuk dipamerkan.]] Ketika kuasamu hari ini hanya atas sebuah rumah atau sebuah tim, pengingat apa yang kamu butuhkan agar tidak merasa berhak?",
+      "hook": "Bagaimana jika pengingat yang paling kamu butuhkan, bukan untuk dipamerkan, melainkan untuk merendah ketika kamu sedang punya kuasa?",
+      "script": "Bagaimana jika pengingat yang paling kamu butuhkan, bukan untuk dipamerkan, melainkan untuk merendah ketika kamu sedang punya kuasa? Marcus Aurelius menulis catatan untuk dirinya sendiri, agar tidak sombong di tengah urusan negara. Sejarah lebih rumit daripada kutipan indah. Tetapi menulis untuk diri sendiri, tetap latihan yang merendahkan ego. [[Tulis untuk merendah, bukan untuk dipamerkan.]] Ketika kuasamu hari ini hanya atas sebuah rumah atau sebuah tim, pengingat apa yang kamu butuhkan agar tidak merasa berhak?",
       "queries": [
         "old book parchment",
         "sunrise writing desk",
@@ -2402,8 +2480,8 @@
     },
     {
       "id": "stoik-cukup-hari-ini",
-      "hook": "Bagaimana jika kamu tidak harus menyelesaikan hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat?",
-      "script": "Bagaimana jika kamu tidak harus menyelesaikan hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat? Ambisi yang besar menolong, sampai setiap sore terasa gagal karena dunia belum selesai diubah. [[Hidup yang panjang dibangun dari banyak hari yang cukup.]] Apa yang bisa kamu kerjakan dengan baik hari ini, tanpa merampok istirahat dan orang yang kamu cintai?",
+      "hook": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat?",
+      "script": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat? Ambisi yang besar menolong, sampai setiap sore terasa gagal karena dunia belum selesai diubah. Hidup yang panjang dibangun dari banyak hari yang cukup, bukan dari satu hari yang merampok istirahat dan orang yang kamu cintai. [[Selesaikan hari ini dengan hormat. Jangan menagih dirimu menjadi dewa sebelum malam.]] Apa yang bisa kamu kerjakan dengan baik hari ini, tanpa merampok orang yang menunggumu pulang?",
       "queries": [
         "sunset village road",
         "evening tea window",

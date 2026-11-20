@@ -168,3 +168,22 @@ burts-requiem.mp3          <- Romance/Burt's Requiem.mp3
 night-vigil.mp3            <- Epic/Night Vigil.mp3
 
 [fonts] EBGaramond.ttf is EB Garamond (SIL Open Font License 1.1).
+
+
+[cinematic] Cleaner piano / strings beds (CC0, FreePD / 0lhi stream)
+Preferred over dark ambient drones so the music does not fight the voice.
+
+lovely-piano-song.mp3         <- Romance/Lovely Piano Song.mp3
+piano-magic-motive.mp3        <- Romance/Piano Magic Motive.mp3
+shining-stars.mp3             <- Romance/Shining Stars.mp3
+horizon-flare.mp3             <- Romance/Horizon Flare.mp3
+champ-de-tournesol.mp3        <- Romance/Champ de tournesol.mp3
+la-citadelle.mp3              <- Romance/La Citadelle.mp3
+emotional-piano.mp3           <- Zoned/Emotional Piano.mp3
+dreamy-piano-fantasy.mp3      <- Zoned/Dreamy Piano Fantasy.mp3
+calm-sketch-for-piano.mp3     <- Zoned/Calm Sketch for Piano.mp3
+peace-in-sunlight.mp3         <- Zoned/Peace in Sunlight.mp3
+hope-in-the-sight-of-fear.mp3 <- Zoned/Hope in the Sight of Fear.mp3
+slice-of-life.mp3             <- Scoring/Slice of Life.mp3
+the-drama.mp3                 <- Scoring/The Drama.mp3
+piano-etude.mp3               <- Zoned/Piano Etude.mp3

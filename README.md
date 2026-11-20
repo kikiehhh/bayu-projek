@@ -14,7 +14,7 @@ Isi setiap episode:
 - **Musik latar** (CC0, lebih emosional/sinematik) yang dilemahkan saat suara narasi berbicara
 - **Keterangan Facebook** memakai hook fakta tersebut; judul YouTube memakai hook yang sama plus `#Shorts`
 
-Tema dipilih acak: **mindset**, **disiplin**, **kisah** (cerita nyata yang menginspirasi), dan **stoik**. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json` (64 naskah asli, akurat, sekitar satu menit termasuk outro). Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
+Tema dipilih acak: **mindset**, **disiplin**, **kisah** (cerita nyata yang menginspirasi), dan **stoik**. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json` (naskah motivasi asli; `mindset-janji-kecil` dikecualikan dan tidak akan diunggah). Musik default adalah piano/strings sinematik (CC0), dengan EQ yang memberi ruang 1–4 kHz untuk suara. Jika narasi gagal dibuat atau tidak terdengar di hasil mix (misalnya hanya musik), proses **dibatalkan** dan tidak ada unggahan. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang.
 
 Jika unggahan YouTube gagal, unggahan Facebook yang sudah berhasil **tetap dihitung sukses** (job tetap hijau, peringatan tampil di ringkasan job). TikTok juga tidak boleh menggagalkan Facebook atau YouTube.
 

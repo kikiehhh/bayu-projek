@@ -631,13 +631,18 @@ def iter_fact_candidates(
         t, fact = find_forced()
         if not fact:
             raise PostError(f"Unknown fact id: {forced_fact}")
+        if episode.fact_is_excluded(fact):
+            raise PostError(f"Fact {forced_fact} is excluded and will not be used")
         if theme_locked and t != theme:
             raise PostError(f"Fact {forced_fact} belongs to theme={t}, not {theme}")
         yield t, fact
         return
 
     def unused(items):
-        return [f for f in items if f.get("id") not in used_facts]
+        return [
+            f for f in items
+            if f.get("id") not in used_facts and not episode.fact_is_excluded(f)
+        ]
 
     pool = unused(facts.get(theme) or [])
     random.shuffle(pool)
@@ -654,7 +659,10 @@ def iter_fact_candidates(
         for t, fact in others:
             yield t, fact
     # rare repeats rather than failing
-    used_pool = [f for f in (facts.get(theme) or []) if f.get("id") in used_facts]
+    used_pool = [
+        f for f in (facts.get(theme) or [])
+        if f.get("id") in used_facts and not episode.fact_is_excluded(f)
+    ]
     random.shuffle(used_pool)
     for fact in used_pool:
         yield theme, fact
@@ -855,25 +863,20 @@ def media_duration(path: Path) -> float:
 
 
 def pick_music(theme: str) -> Path | None:
-    atmos = MUSIC_DIR / "atmos"
+    names = set(getattr(episode, "PREFERRED_MUSIC", None) or episode.PREFERRED_ATMOS)
     preferred: list[Path] = []
-    if atmos.is_dir():
-        names = set(episode.PREFERRED_ATMOS)
-        for pth in atmos.iterdir():
-            if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS:
-                if pth.stem in names or not names:
-                    preferred.append(pth)
-        if not preferred:
-            preferred = [pth for pth in atmos.iterdir() if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS]
-        if preferred:
-            return random.choice(preferred)
-    folder = MUSIC_DIR / theme
-    if not folder.is_dir():
-        return None
-    files = [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in MUSIC_EXTS]
-    if not files:
-        return None
-    return random.choice(files)
+    if MUSIC_DIR.is_dir():
+        for pth in MUSIC_DIR.rglob("*"):
+            if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS and pth.stem in names:
+                preferred.append(pth)
+    if preferred:
+        return random.choice(preferred)
+    for folder in (MUSIC_DIR / "cinematic", MUSIC_DIR / theme):
+        if folder.is_dir():
+            files = [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in MUSIC_EXTS]
+            if files:
+                return random.choice(files)
+    return None
 
 
 def _loudnorm_filter() -> str:
@@ -1386,7 +1389,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
     if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
         mailer.send_alert(
             "Token YouTube bermasalah",
-            yt.get("error") or "Refresh token YouTube gagal. Periksa mode Testing dan OAuth.",
+            yt.get("error") or "Refresh token Google gagal. Periksa OAuth (youtube.upload, youtube.readonly, gmail.send).",
         )
     title = youtube_upload.yt_title(hook)
     tt = tiktok_upload.publish_tiktok(video, title)

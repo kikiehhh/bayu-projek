@@ -66,6 +66,14 @@ FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
 MUSIC_DUCK_DB = -15.0
 MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
 VOICE_VOL = 1.0
+# High-pass muddy rumble and carve 1-4 kHz so the voice stays crisp.
+MUSIC_EQ = (
+    "highpass=f=140,"
+    "equalizer=f=250:t=q:w=1.0:g=-2.0,"
+    "equalizer=f=1800:t=q:w=0.8:g=-7.0,"
+    "equalizer=f=3000:t=q:w=0.8:g=-6.0,"
+    "treble=g=1.0:f=8000:width_type=h:width=3000"
+)
 
 # Pause timing: nearly every comma/period, longer before a punchline.
 COMMA_GAP = 0.65
@@ -73,14 +81,15 @@ PERIOD_GAP = 0.85
 PUNCH_PRE_GAP = 1.50
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
 
-# Close-mic proximity bass + a very short tight room (not a hall echo).
+# Warm, clear close-mic: keep low-end warmth, cut mud, add 3-5 kHz presence.
+# No room reverb — it was blurring Remy.
 STYLE_FX = (
     "highpass=f=80,"
-    "equalizer=f=90:t=q:w=0.7:g=3.5,"
-    "equalizer=f=160:t=q:w=0.8:g=2.0,"
-    "equalizer=f=4000:t=q:w=1.1:g=-1.2,"
-    "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160:makeup=1.8,"
-    "aecho=0.9:0.9:16:0.07,"
+    "equalizer=f=110:t=q:w=0.8:g=1.8,"
+    "equalizer=f=320:t=q:w=1.0:g=-3.0,"
+    "equalizer=f=4500:t=q:w=0.9:g=2.8,"
+    "treble=g=1.2:f=5000:width_type=h:width=2500,"
+    "acompressor=threshold=-18dB:ratio=2.0:attack=12:release=160:makeup=1.5,"
     "alimiter=limit=0.95,"
     "loudnorm=I=-16:TP=-1.5:LRA=8"
 )
@@ -127,12 +136,20 @@ TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
 PITCH_RATIO = 1.0
 VOICE_FX = STYLE_FX
 
-PREFERRED_ATMOS = (
-    "the-abyss", "dark-hallway", "hidden-truth", "consecrated-ground",
-    "asking-questions", "forest-night", "nordic-wist", "the-lagoon",
-    "after-the-end", "mysterious-lights", "infinite-peace", "winter",
-    "burts-requiem",
+# Cleaner cinematic piano/strings (CC0). Avoid muddy low drones under the voice.
+PREFERRED_MUSIC = (
+    "nostalgic-piano", "lovely-piano-song", "emotional-piano",
+    "piano-magic-motive", "piano-etude", "calm-sketch-for-piano",
+    "dreamy-piano-fantasy", "peace-in-sunlight", "romantic-inspiration",
+    "wisdom-in-the-sun", "novus-initium", "landras-dream",
+    "travelers-notebook", "dreams-of-vain", "go-on-without-me",
+    "horizon-flare", "shining-stars", "champ-de-tournesol", "la-citadelle",
+    "slice-of-life", "hope-in-the-sight-of-fear", "journey-of-hope",
+    "parhelion", "ice-and-snow", "lonely-mountain", "final-step",
+    "one-step-closer", "honor-bound", "inspiration", "the-drama",
 )
+# Kept for older callers; do not prefer these muddy beds anymore.
+PREFERRED_ATMOS = PREFERRED_MUSIC
 
 FONT_CANDIDATES = (
     str(BASE / "fonts" / "EBGaramond.ttf"),
@@ -184,6 +201,17 @@ def load_facts(base: Path) -> dict:
     return data
 
 
+EXCLUDED_FACT_IDS = frozenset({"mindset-janji-kecil"})
+
+
+def fact_is_excluded(fact: dict | None) -> bool:
+    if not fact:
+        return False
+    if fact.get("excluded") is True:
+        return True
+    return str(fact.get("id") or "") in EXCLUDED_FACT_IDS
+
+
 def used_fact_ids(records: list[dict]) -> set[str]:
     out: set[str] = set()
     for rec in records:
@@ -194,7 +222,13 @@ def used_fact_ids(records: list[dict]) -> set[str]:
 
 
 def pick_fact(facts: dict, theme: str, used: set[str]) -> dict:
-    pool = list(facts.get(theme) or [])
+    pool = [f for f in (facts.get(theme) or []) if not fact_is_excluded(f)]
+    if not pool:
+        # Fall back to any non-excluded fact from other themes.
+        pool = [
+            f for items in facts.values() if isinstance(items, list)
+            for f in items if not fact_is_excluded(f)
+        ]
     if not pool:
         raise ValueError(f"No facts for theme={theme}")
     fresh = [f for f in pool if f.get("id") not in used]
@@ -1184,7 +1218,7 @@ def mux_voice_music_captions(
         # The voice must be amixed back in, or the final file is music-only.
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
-            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
+            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,{MUSIC_EQ},volume={MUSIC_DUCK_DB}dB,"
             f"afade=t=in:st=0:d={fade:.3f},"
             f"volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
             f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
@@ -1198,7 +1232,7 @@ def mux_voice_music_captions(
         except RuntimeError:
             afilt = (
                 f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f}[vo];"
-                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,{MUSIC_EQ},volume={MUSIC_DUCK_DB}dB,"
                 f"afade=t=in:st=0:d={fade:.3f},volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
                 f"atrim=0:{out_dur:.3f}[mus];"
                 f"[vo][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
