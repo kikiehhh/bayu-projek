@@ -223,5 +223,49 @@
       "locked_private": false,
       "upload_status": "uploaded"
     }
+  },
+  {
+    "id": 8245,
+    "clip_ids": [
+      8245,
+      76479,
+      8107,
+      55714,
+      8245,
+      76479,
+      8107,
+      55714,
+      8245,
+      76479,
+      8107,
+      55714
+    ],
+    "n_clips": 12,
+    "theme": "mystery",
+    "query": "ancient gear,shipwreck artifact,ancient machine,bronze mechanism,museum artifact,shipwreck,antikythera,ancient gear",
+    "fact_id": "mystery-antikythera",
+    "hook": "Sebuah mesin kuno dari kapal karam... ternyata bisa menghitung langit.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "mysterious-lights.mp3",
+    "vo_duration": 59.99,
+    "timestamp": "2026-11-21T11:35:09+08:00",
+    "caption": "Sebuah mesin kuno dari kapal karam... ternyata bisa menghitung langit.\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "1461015822864176",
+    "reel_post_id": "122103219027552728",
+    "reel_url": "https://www.facebook.com/reel/1461015822864176/",
+    "story": {
+      "ok": true,
+      "video_id": "1387347166619186",
+      "post_id": "2143729642903815"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "EOsnEBuOz_Y",
+      "url": "https://www.youtube.com/shorts/EOsnEBuOz_Y",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
   }
 ]
