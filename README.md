@@ -114,3 +114,7 @@ Musik di folder `music/` berlisensi CC0 1.0 (katalog FreePD). Rincian: `music/LI
 ## Agar jadwal tidak dimatikan GitHub
 
 GitHub menonaktifkan workflow terjadwal jika repositori tidak ada aktivitas selama 60 hari. Setiap jalan sukses meng-commit `posted.json` (jika ada id baru) dan `.github/last-run.txt`. Commit itu cukup agar jadwal tetap hidup.
+
+## Video YouTube panjang (harian)
+
+Selain Shorts, workflow terpisah `.github/workflows/yt_long.yml` merakit **satu video 16:9 sekitar 13.5–14.75 menit** (ketat di bawah 15:00) dari banyak fakta bertema sama, lalu mengunggahnya ke YouTube sebagai video biasa, bukan Shorts. Jadwal cron mulai **05:15 WITA** agar setelah render dan antre GitHub, video tayang sekitar **07:00 WITA**. Kegagalan workflow ini tidak membatalkan postingan Facebook/Shorts/TikTok/Instagram. Satu video per hari WITA; topik yang sudah dipakai tercatat di `yt_long_posted.json`.

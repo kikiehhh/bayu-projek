@@ -1,0 +1,84 @@
+name: Daily YouTube long-form
+
+on:
+  schedule:
+    # Mulai 05:15 WITA (21:15 UTC). Render ~14 menit butuh waktu, plus antre GitHub
+    # bisa telat, supaya unggahan tayang sekitar 07:00 WITA tanpa tabrakan dengan
+    # job Shorts/FB jam 06:43 WITA.
+    - cron: "15 21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render saja, jangan unggah ke YouTube"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-long-form
+  cancel-in-progress: false
+
+jobs:
+  yt-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Install Python deps
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Render and upload long-form
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          echo "Mode: YouTube long-form (bukan Shorts)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Dry-run: render tanpa unggah"
+            python yt_long.py --dry-run
+          else
+            git pull --ff-only origin main || true
+            python yt_long.py
+          fi
+
+      - name: Email alert if long-form failed
+        if: failure()
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          python daily_report.py --alert \
+            --title "Workflow YouTube panjang gagal" \
+            --details "Workflow Daily YouTube long-form di kikiehhh/fb-auto-poster gagal. Jadwal Shorts/Facebook/TikTok/Instagram tidak ikut dibatalkan. Periksa tab Actions."
+
+      - name: Commit yt_long_posted.json
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yt_long_posted.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan yt_long_posted.json."
+            exit 0
+          fi
+          git commit -m "chore: record YouTube long-form upload"
+          git pull --rebase origin main
+          git push origin main

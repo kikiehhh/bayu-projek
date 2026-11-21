@@ -252,6 +252,9 @@ def upload_short(
     privacy: str = "public",
     language: str = "id",
     access_token: str,
+    as_short: bool = True,
+    tags: list[str] | None = None,
+    put_timeout: int | None = None,
 ) -> dict:
     if not video.is_file() or video.stat().st_size < 1000:
         return {"ok": False, "kind": "upload", "error": "File video YouTube kosong atau tidak ada."}
@@ -270,6 +273,10 @@ def upload_short(
             "madeForKids": False,
         },
     }
+    if tags:
+        cleaned = [str(x).strip() for x in tags if str(x).strip()]
+        if cleaned:
+            meta["snippet"]["tags"] = cleaned[:25]
     work = Path(tempfile.mkdtemp(prefix="yt_up_"))
     try:
         meta_path = work / "meta.json"
@@ -333,7 +340,7 @@ def upload_short(
                 "-H", f"@{put_auth}",
                 "--data-binary", f"@{video}",
             ],
-            capture_output=True, text=True, timeout=600,
+            capture_output=True, text=True, timeout=put_timeout or (900 if not as_short else 600),
         )
         try:
             data = json.loads(put.stdout or "{}")
@@ -352,7 +359,11 @@ def upload_short(
             status = extra.get("status") or status
             privacy_now = str(status.get("privacyStatus") or privacy_now)
         locked = (privacy == "public" and privacy_now and privacy_now != "public")
-        url = f"https://www.youtube.com/shorts/{video_id}"
+        url = (
+            f"https://www.youtube.com/shorts/{video_id}"
+            if as_short
+            else f"https://www.youtube.com/watch?v={video_id}"
+        )
         _log(
             "INFO",
             f"YouTube uploaded id={video_id} privacy={privacy_now or '?'} "
@@ -521,6 +532,40 @@ def publish_youtube_short(
         return result
     except Exception as exc:  # noqa: BLE001
         _log("WARN", f"YouTube upload failed: {type(exc).__name__}: {_scrub(str(exc))}")
+        return {"ok": False, "kind": "upload", "error": _scrub(str(exc))}
+
+
+def publish_youtube_long(
+    base: Path,
+    video: Path,
+    title: str,
+    description: str,
+    tags: list[str] | None = None,
+    privacy: str = "public",
+) -> dict:
+    """Upload a regular (non-Shorts) YouTube video. Never raises."""
+    try:
+        creds = load_yt_credentials(base)
+        if not creds:
+            return {"ok": False, "skipped": True, "kind": "missing", "error": MISSING_MSG}
+        access, err = refresh_access_token(creds)
+        if not access:
+            if isinstance(err, dict):
+                return {"ok": False, "skipped": False, **err}
+            return {"ok": False, "kind": "auth", "error": _scrub(str(err))}
+        result = upload_short(
+            video,
+            title,
+            description,
+            access_token=access,
+            as_short=False,
+            tags=tags,
+            privacy=privacy,
+        )
+        write_job_summary(result)
+        return result
+    except Exception as exc:  # noqa: BLE001
+        _log("WARN", f"YouTube long upload failed: {type(exc).__name__}: {_scrub(str(exc))}")
         return {"ok": False, "kind": "upload", "error": _scrub(str(exc))}
 
 
