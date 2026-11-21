@@ -57,7 +57,7 @@ Sebelum audit, TikTok hanya mengizinkan unggahan `SELF_ONLY` ke akun yang sedang
 
 Opsional Instagram Reels (tetap dilewati sampai flag-nya diaktifkan; kegagalan Instagram tidak membatalkan Facebook/YouTube/TikTok):
 
-- Variabel: `IG_ENABLED` (set `1` hanya setelah akun Instagram Professional tertaut ke halaman Rahasia dunia dan page token punya izin `instagram_basic` + `instagram_content_publish`), `IG_USER_ID` (opsional), `IG_VIDEO_URL` (opsional; URL publik yang bisa diunduh Instagram. Jika kosong, video diunggah lewat rupload resumable).
+- Variabel: `IG_ENABLED` (set `1` hanya setelah page token punya izin `instagram_basic` + `instagram_content_publish` dan akun IG bisa diakses), `IG_USER_ID` (wajib jika field `instagram_business_account` di halaman masih kosong, misalnya akun hanya tertaut lewat portofolio Business), `IG_VIDEO_URL` (opsional; URL publik yang bisa diunduh Instagram. Jika kosong, video diunggah lewat rupload resumable).
 - Token yang dipakai tetap `FB_PAGE_TOKEN` (page token yang sama).
 - Cek kesiapan tanpa unggah: `python ig_upload.py --check`
 - Login ulang Facebook untuk menambah izin Instagram: `python ig_oauth.py url`, lalu `python ig_oauth.py exchange 'URL_CALLBACK'` (tanpa menampilkan token). Redirect yang dipakai sama dengan TikTok: `https://kikiehhh.github.io/callback/`

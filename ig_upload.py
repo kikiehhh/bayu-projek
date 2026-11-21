@@ -176,14 +176,25 @@ def graph_post(token: str, path: str, fields: dict[str, str], timeout: int = 60)
 
 
 def resolve_ig_user(token: str, page_id: str | None = None) -> tuple[str, dict]:
-    """Return (ig_user_id, account meta). Empty id if the page has no linked IG."""
+    """Return (ig_user_id, account meta). Empty id if no IG account can be resolved.
+
+    Prefer IG_USER_ID when set (needed if the Page's instagram_business_account
+    field is empty, e.g. the account is only attached via a Business portfolio).
+    Do not fall back to a page-backed Instagram account without a username.
+    """
     forced = (os.environ.get("IG_USER_ID") or "").strip()
     if forced:
-        return forced, {"id": forced, "source": "IG_USER_ID"}
+        meta = graph_get(token, f"/{forced}", "id,username,name")
+        if meta.get("error"):
+            return forced, {"id": forced, "source": "IG_USER_ID", **meta}
+        meta["source"] = "IG_USER_ID"
+        return str(meta.get("id") or forced), meta
     pid = page_id or load_page_id()
     data = graph_get(token, f"/{pid}", "id,name,instagram_business_account{id,username,name}")
     ig = data.get("instagram_business_account")
     if isinstance(ig, dict) and ig.get("id"):
+        ig = dict(ig)
+        ig["source"] = "page"
         return str(ig["id"]), ig
     return "", data
 
@@ -418,19 +429,22 @@ def check_status() -> dict:
         out["error"] = MISSING_TOKEN
         return out
     ig_id, meta = resolve_ig_user(token, page_id)
-    if meta.get("error"):
+    if meta.get("error") and not ig_id:
         out["error"] = _error_text(meta)
         return out
+    page_ig = meta.get("instagram_business_account") if isinstance(meta.get("instagram_business_account"), dict) else None
+    out["page_instagram_business_account"] = bool(page_ig and page_ig.get("id"))
     if ig_id:
-        info = meta if meta.get("username") or meta.get("id") else {"id": ig_id}
-        if meta.get("instagram_business_account"):
-            info = meta["instagram_business_account"]
+        info = meta if meta.get("username") or (meta.get("id") and meta.get("source")) else (page_ig or {"id": ig_id})
         out["has_instagram_business_account"] = True
         out["instagram"] = {
             "id": str(info.get("id") or ig_id),
             "username": info.get("username"),
             "name": info.get("name"),
+            "source": info.get("source") or meta.get("source"),
         }
+        if meta.get("error"):
+            out["error"] = _error_text(meta)
     return out
 
 
@@ -452,11 +466,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"TOKEN_PRESENT={int(status['token_present'])}")
         print(f"PAGE_ID={status['page_id']}")
         print(f"IG_LINKED={int(status['has_instagram_business_account'])}")
+        print(f"PAGE_IG_FIELD={int(bool(status.get('page_instagram_business_account')))}")
         ig = status.get("instagram") or {}
         if ig.get("username"):
             print(f"IG_USERNAME={ig.get('username')}")
         if ig.get("id"):
             print(f"IG_USER_ID={ig.get('id')}")
+        if ig.get("source"):
+            print(f"IG_SOURCE={ig.get('source')}")
         if status.get("error"):
             print(f"IG_ERROR={status['error']}")
         return 0
