@@ -62,7 +62,7 @@ TARGET_CLIPS = (4, 8)
 MIN_CLIPS = 4
 MAX_CLIPS = 8
 FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
-MUSIC_DUCK_DB = -15.0  # slightly louder bed than the gurita/v4 mix (-20 dB)
+MUSIC_DUCK_DB = -12.0  # user-picked bed level (gurita/v4 was -20 dB, v4b -15 dB)
 MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
 VOICE_VOL = 1.0
 # High-pass muddy rumble and carve 1-4 kHz so the voice stays crisp.
@@ -1370,7 +1370,7 @@ def mux_voice_music_captions(
         acmd += ["-stream_loop", "-1", "-i", str(music)]
         # IMPORTANT: sidechaincompress outputs ducked *music only*.
         # The voice must be amixed back in, or the final file is music-only.
-        # Louder than v4/gurita: music prenorm -15 LUFS, then -15 dB duck
+        # Louder than v4/gurita: music prenorm -15 LUFS, then -12 dB duck
         # (was -18 LUFS and -20 dB). No mid-scoop EQ; sidechain still protects the voice.
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
