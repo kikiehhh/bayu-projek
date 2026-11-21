@@ -1,6 +1,6 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional dan dilewati jika rahasianya belum diisi.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional, dimatikan secara default, dan dilewati jika `TIKTOK_ENABLED` belum aktif atau rahasianya belum diisi.
 
 Gaya visual tetap sinematik: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Isi episode kembali ke **fakta dunia yang menarik** (hewan, alam, luar angkasa, sejarah, tempat, tubuh manusia, dan sains), dalam nada yang sama dengan video gurita yang sudah tayang.
 
@@ -48,9 +48,12 @@ Untuk email laporan dan peringatan (dilewati jika kosong atau app password bukan
 - `GMAIL_USER` — `kiki.tanjung45@gmail.com`
 - `GMAIL_APP_PASSWORD` — app password Gmail 16 karakter (bukan password biasa)
 
-Opsional TikTok Content Posting API (dilewati jika kosong; aplikasi TikTok biasanya perlu lolos review dulu):
+Opsional TikTok Content Posting API (tetap dilewati sampai flag-nya diaktifkan; kegagalan TikTok tidak membatalkan Facebook/YouTube):
 
-- `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`
+- Secret: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`
+- Variabel: `TIKTOK_ENABLED` (set `1` hanya setelah OAuth selesai dan unggahan TikTok memang ingin jalan), `TIKTOK_PRIVACY` (default `SELF_ONLY`), `TIKTOK_AUDITED` (set `1` hanya setelah aplikasi lolos audit Content Posting API)
+
+Sebelum audit, TikTok hanya mengizinkan unggahan `SELF_ONLY` ke akun yang sedang Private. Jangan set `TIKTOK_AUDITED` atau `PUBLIC_TO_EVERYONE` sebelum audit lolos. Alur login, teks formulir review, dan langkah yang harus dilakukan pemilik akun ada di `TIKTOK_SETUP.md`. Tukar kode OAuth dengan `python tiktok_oauth.py exchange 'URL_CALLBACK'` (tanpa menampilkan token).
 
 Jangan pernah menaruh token, kunci, atau app password di `config.json`, di README, atau di commit.
 
