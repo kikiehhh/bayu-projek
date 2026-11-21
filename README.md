@@ -6,7 +6,7 @@ Gaya visual tetap sinematik: klip dengan grade gelap, hard cut, teks serif kapit
 
 Narator default adalah suara video gurita: Microsoft Edge TTS `id-ID-ArdiNeural` (`--voice-candidate v1`, rate dasar `-13%`, pitch dasar `-10Hz`), plus rantai audio yang sama (high-pass, bass ringan, kompresor, gema pendek, loudnorm `-14` LUFS). Setiap frasa diucapkan terpisah, dengan jeda pendek di koma, jeda lebih panjang di titik, hentian dramatis sebelum fakta kunci, serta variasi pitch dan rate (naik pada hook atau pertanyaan, turun dan lebih pelan pada akhir kalimat dan punchline) agar tidak datar. Ini bukan kloning suara orang sungguhan.
 
-Musik latar wajib ada di setiap video, diambil dari folder tema (misalnya `music/ocean`, seperti `bavarian-seascape.mp3` pada video gurita). Trek boleh berbeda tiap episode, tetapi tidak boleh dirender tanpa musik. Jika berkas pilihan gagal, dipakai trek cadangan lokal. Campuran mengikuti video gurita: musik diturunkan sekitar `-20` dB, tanpa potongan EQ di pita 1–4 kHz, plus sidechain, lalu dicek agar musik tetap terdengar jelas.
+Musik latar wajib ada di setiap video, diambil dari folder tema (misalnya `music/ocean`, seperti `bavarian-seascape.mp3` pada video gurita). Trek boleh berbeda tiap episode, tetapi tidak boleh dirender tanpa musik. Jika berkas pilihan gagal, dipakai trek cadangan lokal. Campuran mengikuti video gurita, dengan musik sedikit lebih keras: trek dinormalisasi sekitar `-15` LUFS, lalu diturunkan sekitar `-15` dB di bawah narasi (sebelumnya `-20` dB), tanpa potongan EQ di pita 1–4 kHz, plus sidechain. Suara tetap harus jelas, dan musik tetap kedengaran di sela maupun di bawah narasi.
 
 Isi setiap episode:
 

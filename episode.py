@@ -62,7 +62,7 @@ TARGET_CLIPS = (4, 8)
 MIN_CLIPS = 4
 MAX_CLIPS = 8
 FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
-MUSIC_DUCK_DB = -20.0
+MUSIC_DUCK_DB = -15.0  # slightly louder bed than the gurita/v4 mix (-20 dB)
 MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
 VOICE_VOL = 1.0
 # High-pass muddy rumble and carve 1-4 kHz so the voice stays crisp.
@@ -422,12 +422,12 @@ def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
     mix_mean, _ = _ffmpeg_volume(mixed)
     if mix_low is None:
         raise RuntimeError("Could not measure music low-band in the mix")
-    if mix_low < -45:
+    if mix_low < -42:
         raise RuntimeError(
             f"Background music too quiet or missing in the mix (low-band mean={mix_low} dB)"
         )
     delta = mix_low - (vo_low if vo_low is not None else -60)
-    if vo_low is not None and delta < 1.5 and mix_low < -38:
+    if vo_low is not None and delta < 1.0 and mix_low < -36:
         raise RuntimeError(
             f"Mix does not have an audible music bed (low-band mix={mix_low} dB, "
             f"voice={vo_low} dB, delta={delta:.1f} dB)"
@@ -441,7 +441,9 @@ def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
         if window is not None:
             if quietest is None or window < quietest:
                 quietest = window
-            if window < -42:
+            # v4 gaps sat around -36 to -41 dB; with a +5–8 dB louder bed,
+            # fail only if a gap still falls below -38 dB (was -42).
+            if window < -38:
                 raise RuntimeError(
                     f"Background music drops out around {ss:.0f}s (mean={window} dB); "
                     "refusing to render a video whose bed is not clearly audible."
@@ -1340,7 +1342,7 @@ def mux_voice_music_captions(
     try:
         _run_ffmpeg([
             "ffmpeg", "-y", "-i", str(music),
-            "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+            "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
             str(prepared),
         ])
@@ -1368,8 +1370,8 @@ def mux_voice_music_captions(
         acmd += ["-stream_loop", "-1", "-i", str(music)]
         # IMPORTANT: sidechaincompress outputs ducked *music only*.
         # The voice must be amixed back in, or the final file is music-only.
-        # Mix matches the posted gurita episode: -20 dB duck, no mid-scoop EQ,
-        # sidechain ratio 8, fade in/out. Music stays clearly audible in the gaps.
+        # Louder than v4/gurita: music prenorm -15 LUFS, then -15 dB duck
+        # (was -18 LUFS and -20 dB). No mid-scoop EQ; sidechain still protects the voice.
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
             f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
