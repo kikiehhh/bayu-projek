@@ -57,44 +57,60 @@ ZONE = ZoneInfo("Asia/Makassar")
 ZONE_LABEL = "WITA"
 
 THEMES: dict[str, list[str]] = {
-    "mindset": ["sunrise", "silhouette", "mountain sunrise", "window light"],
-    "disiplin": ["running", "mountain climber", "athlete training", "early morning"],
-    "kisah": ["city night", "old books", "candle", "writing desk"],
-    "stoik": ["ocean waves", "mountain peak", "sunset silhouette", "lonely road"],
+    "space": ["space", "galaxy", "universe", "stars", "nebula"],
+    "mystery": ["ancient ruins", "temple", "fog", "desert ruins", "archaeology"],
+    "nature": ["nature", "forest", "wildlife", "waterfall", "mountains"],
+    "ocean": ["ocean", "underwater", "sea", "coral reef", "waves"],
+    "tubuh": ["human body", "anatomy", "heartbeat", "human eye", "skeleton"],
+    "sains": ["lightning", "laboratory", "volcano", "earth from space", "microscope"],
 }
 
 CAPTIONS: dict[str, list[str]] = {
-    "mindset": [
-        "Cara kamu memandang hari ini, merakit hari-hari berikutnya.",
-        "Pikiran yang dilatih, pelan-pelan menjadi arah.",
-        "Tidak semua yang terasa berat berarti kamu berada di jalan yang salah.",
-        "Satu keputusan kecil bisa mengubah musim dalam hidupmu.",
+    "space": [
+        "Di luar sana, masih banyak yang belum kita pahami.",
+        "Langit malam menyimpan rahasia yang tak terduga.",
+        "Galaksi ini lebih luas dari yang kita bayangkan.",
+        "Di antara bintang-bintang, kita hanya setitik debu.",
     ],
-    "disiplin": [
-        "Disiplin adalah kasih sayang pada dirimu di masa depan.",
-        "Yang hebat jarang datang dari semangat sesaat.",
-        "Janji yang ditepati ketika sepi, itulah yang membangunmu.",
-        "Langkah yang berulang lebih kuat daripada niat yang meriah.",
+    "mystery": [
+        "Ada yang tersembunyi di balik kabut ini.",
+        "Tidak semua yang gelap berarti kosong.",
+        "Tempat ini menyimpan cerita yang tak pernah diceritakan.",
+        "Semakin lama dipandang, semakin banyak yang terasa janggal.",
     ],
-    "kisah": [
-        "Ada manusia yang bangun dari jatuh, lalu menulis sejarahnya sendiri.",
-        "Kerja sunyi sering lebih lama dari tepuk tangan.",
-        "Kisah besar hampir selalu dimulai dari hari yang biasa.",
-        "Yang kita kagumi hari ini, dulu juga pernah meragukan dirinya.",
+    "nature": [
+        "Alam selalu punya cara untuk membuat kita terdiam.",
+        "Di hutan, waktu seperti berjalan pelan.",
+        "Keindahan seperti ini tak butuh banyak kata.",
+        "Di sini, dunia terasa lebih jujur.",
     ],
-    "stoik": [
-        "Tidak semua bisa kamu ubah. Tapi sikapmu, selalu bisa.",
-        "Tenang bukan berarti menyerah. Kadang itu adalah kekuatan.",
-        "Yang hilang mengajarkan, yang tersisa menuntun.",
-        "Di tengah gelombang, ada bagian dari dirimu yang tetap bisa memilih.",
+    "ocean": [
+        "Di bawah permukaan, dunia lain sedang bergerak.",
+        "Laut menyimpan lebih banyak rahasia daripada daratan.",
+        "Gelombang ini sudah mengembara lebih jauh dari kita.",
+        "Yang terlihat di permukaan hanyalah sebagian kecil ceritanya.",
+    ],
+    "tubuh": [
+        "Tubuhmu menyimpan fakta yang sering terlewat.",
+        "Di balik yang biasa, ada mekanisme yang luar biasa.",
+        "Kamu membawanya setiap hari, tanpa selalu memahaminya.",
+        "Ada dunia yang bergerak diam-diam di dalam dirimu.",
+    ],
+    "sains": [
+        "Sains sering lebih mengejutkan daripada fiksi.",
+        "Hukum alam bekerja, meski kita tidak sedang memperhatikannya.",
+        "Yang terlihat biasa, sering menyimpan penjelasan yang indah.",
+        "Dunia ini bisa dipahami... dan tetap membuat kita kagum.",
     ],
 }
 
 HASHTAGS: dict[str, str] = {
-    "mindset": "#RahasiaDunia #Mindset #Motivasi #PengembanganDiri",
-    "disiplin": "#RahasiaDunia #Disiplin #KerjaKeras #Motivasi",
-    "kisah": "#RahasiaDunia #Inspirasi #KisahNyata #Motivasi",
-    "stoik": "#RahasiaDunia #PelajaranHidup #Filosofi #Motivasi",
+    "space": "#RahasiaDunia #LuarAngkasa #Galaksi #Universe",
+    "mystery": "#RahasiaDunia #Misteri #Sejarah #Tersembunyi",
+    "nature": "#RahasiaDunia #Alam #Hewan #Nature",
+    "ocean": "#RahasiaDunia #Laut #Ocean #Hewan",
+    "tubuh": "#RahasiaDunia #TubuhManusia #Sains #Fakta",
+    "sains": "#RahasiaDunia #Sains #Pengetahuan #Fakta",
 }
 
 MIN_PREF_SEC = 8
@@ -791,8 +807,9 @@ def assemble_episode(
     stitched = workdir / "stitched.mp4"
     episode.concat_segments(segs, stitched)
     music = pick_music(theme)
-    if music:
-        log("INFO", f"Background music={music.name} theme={theme} (ducked under VO)")
+    if not music or not music.is_file():
+        raise PostError("Musik latar gagal dipilih; video tanpa musik tidak akan dirender.")
+    log("INFO", f"Background music={music.name} theme={theme} (ducked under VO, {episode.MUSIC_DUCK_DB} dB)")
     font = episode.find_font()
     try:
         try:
@@ -802,7 +819,12 @@ def assemble_episode(
         try:
             episode.assert_narration_audible(dest, label="final video", min_dur=12.0)
             corr = episode.assert_mix_contains_voice(dest, vo)
-            log("INFO", f"Narration verified in final video correlation={corr:.3f}")
+            music_stats = episode.assert_mix_contains_music(dest, vo, music)
+            log(
+                "INFO",
+                f"Narration verified in final video correlation={corr:.3f} "
+                f"music_low={music_stats['mix_low']:.1f}dB delta={music_stats['delta']:.1f}dB",
+            )
         except Exception as exc:
             raise PostError(f"Narasi tidak terdengar di video akhir; unggahan dibatalkan: {exc}") from exc
 
@@ -862,21 +884,79 @@ def media_duration(path: Path) -> float:
         raise PostError(f"Could not read duration: {out!r}") from exc
 
 
-def pick_music(theme: str) -> Path | None:
-    names = set(getattr(episode, "PREFERRED_MUSIC", None) or episode.PREFERRED_ATMOS)
-    preferred: list[Path] = []
-    if MUSIC_DIR.is_dir():
-        for pth in MUSIC_DIR.rglob("*"):
-            if pth.is_file() and pth.suffix.lower() in MUSIC_EXTS and pth.stem in names:
-                preferred.append(pth)
-    if preferred:
-        return random.choice(preferred)
-    for folder in (MUSIC_DIR / "cinematic", MUSIC_DIR / theme):
-        if folder.is_dir():
-            files = [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in MUSIC_EXTS]
-            if files:
-                return random.choice(files)
+THEME_MUSIC_DIRS: dict[str, list[str]] = {
+    "space": ["space"],
+    "mystery": ["mystery"],
+    "nature": ["nature"],
+    "ocean": ["ocean"],
+    "tubuh": ["nature", "cinematic"],
+    "sains": ["space", "mystery"],
+}
+FALLBACK_MUSIC = MUSIC_DIR / "ocean" / "bavarian-seascape.mp3"
+
+
+def _music_mean_volume(path: Path, ss: float | None = None, dur: float | None = None) -> float | None:
+    """Return ffmpeg volumedetect mean_volume in dB, or None."""
+    cmd = ["ffmpeg", "-hide_banner"]
+    if ss is not None:
+        cmd += ["-ss", f"{ss:.3f}"]
+    if dur is not None:
+        cmd += ["-t", f"{dur:.3f}"]
+    cmd += ["-i", str(path), "-af", "volumedetect", "-f", "null", "-"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in (r.stderr or "").splitlines():
+        if "mean_volume" in line:
+            try:
+                return float(line.split("mean_volume:")[-1].replace("dB", "").strip())
+            except ValueError:
+                return None
     return None
+
+
+def _usable_music(path: Path) -> bool:
+    """Reject missing, tiny, or too-quiet beds (they vanish after ducking)."""
+    if not (path.is_file() and path.suffix.lower() in MUSIC_EXTS and path.stat().st_size > 10_000):
+        return False
+    overall = _music_mean_volume(path)
+    if overall is None or overall < -28.0:
+        return False
+    # Skip tracks that start in near-silence; those make the opening feel music-less.
+    start = _music_mean_volume(path, ss=0.0, dur=2.0)
+    if start is not None and start < -40.0:
+        return False
+    return True
+
+
+def _music_in(*folders: Path) -> list[Path]:
+    files: list[Path] = []
+    for folder in folders:
+        if folder.is_dir():
+            files.extend(p for p in folder.iterdir() if _usable_music(p))
+    return files
+
+
+def pick_music(theme: str) -> Path:
+    """Pick a theme bed like the gurita video. Tracks may vary; music is never optional."""
+    names = THEME_MUSIC_DIRS.get(theme) or [theme]
+    files = _music_in(*(MUSIC_DIR / name for name in names))
+    if files:
+        return random.choice(files)
+    files = _music_in(*(MUSIC_DIR / name for name in ("ocean", "space", "nature", "mystery")))
+    if files:
+        log("WARN", f"No music in theme={theme}; using another theme folder")
+        return random.choice(files)
+    if _usable_music(FALLBACK_MUSIC):
+        log("WARN", f"Using fallback music {FALLBACK_MUSIC.name}")
+        return FALLBACK_MUSIC
+    if MUSIC_DIR.is_dir():
+        any_files = [p for p in MUSIC_DIR.rglob("*") if _usable_music(p)]
+        if any_files:
+            log("WARN", f"Using last-resort music {any_files[0].name}")
+            return any_files[0]
+    raise PostError("Tidak ada musik latar. Video tanpa musik tidak akan dirender.")
 
 
 def _loudnorm_filter() -> str:
@@ -1352,7 +1432,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--voice-candidate",
         choices=sorted(episode.VOICE_CANDIDATES),
         default=None,
-        help="Narrator candidate: v3 (Remy, default) or v1 (Ardi fallback).",
+        help="Narrator candidate: v1 (Ardi, gurita default) or v3 (Remy, optional).",
     )
     return p.parse_args(argv)
 
@@ -1383,7 +1463,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
     hook = str(meta.get("hook") or "")
     script = str(meta.get("script") or "")
     theme = str(meta.get("theme") or "")
-    tags = HASHTAGS.get(theme) or "#RahasiaDunia #Motivasi"
+    tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     yt = youtube_upload.publish_youtube_short(BASE, video, hook, script, tags)
     youtube_upload.write_job_summary(yt)
     if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
@@ -1427,7 +1507,7 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
             if any(f.get("id") == fact_id for f in items):
                 theme = tname
                 break
-    tags = HASHTAGS.get(theme) or "#RahasiaDunia #Motivasi"
+    tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     meta = {"hook": hook, "script": script, "theme": theme, "fact_id": fact_id}
     yt, tt = _share_to_other_platforms(video, meta)
     print(f"YT_OK={int(bool(yt.get('ok')))}", flush=True)

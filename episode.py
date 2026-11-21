@@ -11,14 +11,13 @@ import tempfile
 import subprocess
 from pathlib import Path
 
-# Style: slow, deep, calm Indonesian male narrator (edge-tts).
-# Approximates a cinematic motivational delivery; never clones a real person.
-# Default narrator is v3 (fr-FR-RemyMultilingualNeural at -8%).
-# If Remy returns empty audio after retries, fall back to v1 (id-ID-ArdiNeural).
+# Style: fascinating world-fact narration (edge-tts). Never clones a real person.
+# Default narrator matches the posted gurita episode: id-ID-ArdiNeural at -13% / -10Hz.
+# Delivery is phrase-by-phrase with Zenwil-style pauses and pitch/rate variation.
 # Never clones a real person.
 BASE = Path(__file__).resolve().parent
-NARRATOR_VOICE = "fr-FR-RemyMultilingualNeural"
-FALLBACK_VOICE = "id-ID-ArdiNeural"  # male fallback if Remy is empty
+NARRATOR_VOICE = "id-ID-ArdiNeural"
+FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only, same as the gurita-era pipeline
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
 # Signature two-beat follow-CTA, original wording (kept short).
@@ -63,7 +62,7 @@ TARGET_CLIPS = (4, 8)
 MIN_CLIPS = 4
 MAX_CLIPS = 8
 FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
-MUSIC_DUCK_DB = -15.0
+MUSIC_DUCK_DB = -20.0
 MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
 VOICE_VOL = 1.0
 # High-pass muddy rumble and carve 1-4 kHz so the voice stays crisp.
@@ -75,14 +74,25 @@ MUSIC_EQ = (
     "treble=g=1.0:f=8000:width_type=h:width=3000"
 )
 
-# Pause timing: nearly every comma/period, longer before a punchline.
-COMMA_GAP = 0.65
-PERIOD_GAP = 0.85
-PUNCH_PRE_GAP = 1.50
+# Zenwil-style pauses: short at commas, longer at periods, a dramatic stop before a key fact.
+COMMA_GAP = 0.45
+PERIOD_GAP = 1.00
+PUNCH_PRE_GAP = 1.65
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
 
-# Warm, clear close-mic: keep low-end warmth, cut mud, add 3-5 kHz presence.
-# No room reverb — it was blurring Remy.
+# Exact voice chain from the posted gurita episode (commit 9fe63a5 / Ardi -13% -10Hz).
+FACT_FX = (
+    "highpass=f=80,"
+    "lowpass=f=10000,"
+    "bass=g=2.5:f=130:width_type=h:width=180,"
+    "treble=g=-1:f=6500,"
+    "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=180:makeup=1.5,"
+    "aecho=0.9:0.85:40:0.08,"
+    "alimiter=limit=0.95,"
+    "loudnorm=I=-14:TP=-1.5:LRA=11"
+)
+
+# Kept for the unused Remy candidate only.
 STYLE_FX = (
     "highpass=f=80,"
     "equalizer=f=110:t=q:w=0.8:g=1.8,"
@@ -123,18 +133,18 @@ VOICE_PRESETS = {
 }
 
 VOICE_CANDIDATES = {
-    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-10%", "pitch": "+0Hz", "fx": STYLE_FX},
+    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-13%", "pitch": "-10Hz", "fx": FACT_FX},
     "v3": {"voice": "fr-FR-RemyMultilingualNeural", "rate": "-8%", "pitch": "+0Hz", "fx": STYLE_FX},
 }
 
-# User-picked default: v3 Remy. v1 Ardi is the empty-audio fallback.
-NARRATOR_CANDIDATE = "v3"
+# Default is the gurita voice (v1 Ardi). v3 Remy is kept only as an explicit CLI option.
+NARRATOR_CANDIDATE = "v1"
 NARRATOR_VOICE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["voice"]
-NARRATOR_PRESET = "style"
+NARRATOR_PRESET = "gurita"
 TTS_RATE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["rate"]
 TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
 PITCH_RATIO = 1.0
-VOICE_FX = STYLE_FX
+VOICE_FX = FACT_FX
 
 # Cleaner cinematic piano/strings (CC0). Avoid muddy low drones under the voice.
 PREFERRED_MUSIC = (
@@ -177,7 +187,7 @@ def apply_voice_preset(name: str) -> str:
 
 
 def apply_voice_candidate(name: str) -> str:
-    """Select a narrator: v3 Remy (default) or v1 Ardi (fallback). Returns the name."""
+    """Select a narrator: v1 Ardi (gurita default) or v3 Remy (optional). Returns the name."""
     global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
     global NARRATOR_CANDIDATE, NARRATOR_VOICE
     if name not in VOICE_CANDIDATES:
@@ -201,7 +211,7 @@ def load_facts(base: Path) -> dict:
     return data
 
 
-EXCLUDED_FACT_IDS = frozenset({"mindset-janji-kecil"})
+EXCLUDED_FACT_IDS = frozenset({"ocean-gurita", "mystery-tentara-terakota", "mystery-petra", "mindset-janji-kecil"})
 
 
 def fact_is_excluded(fact: dict | None) -> bool:
@@ -272,10 +282,21 @@ def ffprobe_duration(path: Path) -> float:
         return 0.0
 
 
-def _ffmpeg_volume(path: Path, extra_af: str | None = None) -> tuple[float | None, float | None]:
+def _ffmpeg_volume(
+    path: Path,
+    extra_af: str | None = None,
+    ss: float | None = None,
+    dur: float | None = None,
+) -> tuple[float | None, float | None]:
     af = "volumedetect" if not extra_af else f"{extra_af},volumedetect"
+    cmd = ["ffmpeg"]
+    if ss is not None:
+        cmd += ["-ss", f"{ss:.3f}"]
+    if dur is not None:
+        cmd += ["-t", f"{dur:.3f}"]
+    cmd += ["-i", str(path), "-af", af, "-f", "null", "-"]
     r = subprocess.run(
-        ["ffmpeg", "-i", str(path), "-af", af, "-f", "null", "-"],
+        cmd,
         capture_output=True, text=True, timeout=60,
     )
     text = (r.stderr or "") + (r.stdout or "")
@@ -364,6 +385,75 @@ def assert_mix_contains_voice(mixed: Path, voice: Path) -> float:
             "Aborting so a music-only video is never posted."
         )
     return corr
+
+
+def resolve_music(music: Path | None) -> Path:
+    """Always return a usable local music file; never render without a bed."""
+    if music is not None and music.is_file() and music.stat().st_size > 10_000:
+        return music
+    candidates = [
+        BASE / "music" / "ocean" / "bavarian-seascape.mp3",
+        BASE / "music" / "ocean" / "the-lagoon.mp3",
+        BASE / "music" / "nature" / "walk-in-the-woods.mp3",
+        BASE / "music" / "space" / "space-crystals.mp3",
+        BASE / "music" / "mystery" / "hidden-truth.mp3",
+    ]
+    for cand in candidates:
+        if cand.is_file() and cand.stat().st_size > 10_000:
+            print(f"MUSIC_FALLBACK={cand.name}", flush=True)
+            return cand
+    root = BASE / "music"
+    if root.is_dir():
+        for cand in sorted(root.rglob("*")):
+            if cand.is_file() and cand.suffix.lower() in {".mp3", ".m4a", ".ogg", ".wav", ".flac"} and cand.stat().st_size > 10_000:
+                print(f"MUSIC_FALLBACK={cand.name}", flush=True)
+                return cand
+    raise RuntimeError("No background music file available; refusing to render without music.")
+
+
+def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
+    """Fail if the mix has no clearly audible music bed (gurita-like presence)."""
+    if not music.is_file() or music.stat().st_size < 10_000:
+        raise RuntimeError(f"Background music file missing or empty ({music})")
+    # Low band (80-250 Hz) is where theme beds like bavarian-seascape sit,
+    # after the voice high-pass, so a real bed raises this vs voice-only.
+    mix_low, _ = _ffmpeg_volume(mixed, extra_af="highpass=f=80,lowpass=f=250")
+    vo_low, _ = _ffmpeg_volume(voice, extra_af="highpass=f=80,lowpass=f=250")
+    mix_mean, _ = _ffmpeg_volume(mixed)
+    if mix_low is None:
+        raise RuntimeError("Could not measure music low-band in the mix")
+    if mix_low < -45:
+        raise RuntimeError(
+            f"Background music too quiet or missing in the mix (low-band mean={mix_low} dB)"
+        )
+    delta = mix_low - (vo_low if vo_low is not None else -60)
+    if vo_low is not None and delta < 1.5 and mix_low < -38:
+        raise RuntimeError(
+            f"Mix does not have an audible music bed (low-band mix={mix_low} dB, "
+            f"voice={vo_low} dB, delta={delta:.1f} dB)"
+        )
+    # Music must stay audible in phrase gaps. Ignore the final fade-out.
+    body = max(8.0, ffprobe_duration(mixed) - 6.0)
+    quietest = None
+    ss = 0.0
+    while ss < body:
+        window, _ = _ffmpeg_volume(mixed, ss=ss, dur=1.0)
+        if window is not None:
+            if quietest is None or window < quietest:
+                quietest = window
+            if window < -42:
+                raise RuntimeError(
+                    f"Background music drops out around {ss:.0f}s (mean={window} dB); "
+                    "refusing to render a video whose bed is not clearly audible."
+                )
+        ss += 2.0
+    return {
+        "mix_low": mix_low,
+        "voice_low": vo_low if vo_low is not None else 0.0,
+        "delta": delta,
+        "mix_mean": mix_mean,
+        "quietest": quietest if quietest is not None else mix_low,
+    }
 
 
 
@@ -466,6 +556,51 @@ def split_sentences(text: str) -> list[str]:
     )
 
 
+def _as_rate_pct(rate: str) -> int:
+    try:
+        return int(str(rate).replace("%", "").strip())
+    except ValueError:
+        return -13
+
+
+def _as_pitch_hz(pitch: str) -> int:
+    try:
+        return int(str(pitch).replace("Hz", "").replace("hz", "").strip())
+    except ValueError:
+        return -10
+
+
+def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
+    """Vary rate and pitch around the gurita base so delivery is not monotone.
+
+    Hook/questions rise slightly; statement endings fall and slow; punchlines
+    are slower with a lower landing pitch. Mid phrases wobble a little.
+    """
+    base_rate = _as_rate_pct(TTS_RATE)
+    base_pitch = _as_pitch_hz(TTS_PITCH)
+    text = str(unit.get("text") or "").strip()
+    kind = unit.get("kind") or "speech"
+    is_question = text.endswith("?")
+    is_end = bool(re.search(r"[.!?…]$|\.{3}$", text))
+    rate = base_rate
+    pitch = base_pitch
+    if kind == "punchline":
+        rate = base_rate - 5
+        pitch = base_pitch - 4
+    elif index == 0 or is_question:
+        rate = base_rate + 3
+        pitch = base_pitch + 5
+    elif is_end:
+        rate = base_rate - 3
+        pitch = base_pitch - 4
+    else:
+        rate = base_rate + (1 if index % 2 == 0 else -1)
+        pitch = base_pitch + ((index % 3) - 1) * 2
+    rate = max(-20, min(-8, rate))
+    pitch = max(-18, min(-2, pitch))
+    return (f"{rate}%", f"{pitch:+d}Hz")
+
+
 def _gap_after(unit: dict, nxt: dict | None) -> float:
     if nxt is None:
         return 0.0
@@ -540,7 +675,9 @@ def render_script_with_pauses(
         sent = unit["text"]
         mp3 = work / f"{prefix}_{i}.mp3"
         srt = work / f"{prefix}_{i}.srt"
-        _tts_to(sent, voice, mp3, srt, rate=TTS_RATE, pitch=TTS_PITCH)
+        rate, pitch = phrase_prosody(unit, i, units)
+        print(f"TTS_PHRASE i={i} kind={unit.get('kind') or 'speech'} rate={rate} pitch={pitch} text={sent[:80]}", flush=True)
+        _tts_to(sent, voice, mp3, srt, rate=rate, pitch=pitch)
         wav = work / f"{prefix}_{i}.wav"
         _pcm(mp3, wav)
         dur = ffprobe_duration(wav)
@@ -630,13 +767,13 @@ def synthesize_voice(
         if mapped:
             start_name = mapped
 
-    # Default v3 (Remy): three attempts, then v1 (Ardi). Explicit v1: Ardi only.
-    if start_name == "v3":
-        attempt_names = ["v3", "v3", "v3", "v1", "v1"]
+    # Default v1 (Ardi, gurita voice): three attempts. Do not silently switch to Remy.
+    if start_name == "v1":
+        attempt_names = ["v1", "v1", "v1"]
     elif start_name in VOICE_CANDIDATES:
         attempt_names = [start_name, start_name, start_name]
     else:
-        attempt_names = ["v3", "v3", "v1"]
+        attempt_names = ["v1", "v1", "v1"]
 
     last_exc: Exception | None = None
     work = Path(tempfile.mkdtemp(prefix="tts_"))
@@ -1193,10 +1330,25 @@ def mux_voice_music_captions(
     vid_dur = ffprobe_duration(video)
     out_dur = min(MAX_TOTAL, max(vid_dur, vo_dur, min(MIN_TOTAL, vo_dur)))
     fade = min(FADE_SEC, max(0.3, out_dur / 8))
+    fade_out_st = max(0.0, out_dur - fade)
     timeline = load_timeline(srt)
     logo_ev = next((e for e in timeline if e.get("kind") == "logo"), None)
     logo_at = float(logo_ev["start"]) if logo_ev else max(0.0, out_dur - LOGO_DUR)
+    music = resolve_music(music)
     work = Path(tempfile.mkdtemp(prefix="mux_"))
+    prepared = work / "music_norm.m4a"
+    try:
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(music),
+            "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            str(prepared),
+        ])
+        if prepared.is_file() and prepared.stat().st_size > 1000:
+            music = prepared
+            print("MUSIC_PRENORM=1", flush=True)
+    except RuntimeError:
+        pass
     mixed = work / "mixed.m4a"
     captioned = work / "captioned.mp4"
     ass = work / "captions.ass"
@@ -1216,13 +1368,14 @@ def mux_voice_music_captions(
         acmd += ["-stream_loop", "-1", "-i", str(music)]
         # IMPORTANT: sidechaincompress outputs ducked *music only*.
         # The voice must be amixed back in, or the final file is music-only.
+        # Mix matches the posted gurita episode: -20 dB duck, no mid-scoop EQ,
+        # sidechain ratio 8, fade in/out. Music stays clearly audible in the gaps.
         afilt = (
             f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
-            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,{MUSIC_EQ},volume={MUSIC_DUCK_DB}dB,"
-            f"afade=t=in:st=0:d={fade:.3f},"
-            f"volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
+            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
+            f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
             f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
-            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=300:level_sc=1[ducked];"
+            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=220:level_sc=1[ducked];"
             f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
         )
         acmd += ["-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
@@ -1232,16 +1385,14 @@ def mux_voice_music_captions(
         except RuntimeError:
             afilt = (
                 f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f}[vo];"
-                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,{MUSIC_EQ},volume={MUSIC_DUCK_DB}dB,"
-                f"afade=t=in:st=0:d={fade:.3f},volume=enable='gte(t,{logo_at:.3f})':volume={MUSIC_SWELL_GAIN},"
-                f"atrim=0:{out_dur:.3f}[mus];"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
+                f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},atrim=0:{out_dur:.3f}[mus];"
                 f"[vo][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
             )
             acmd[acmd.index("-filter_complex") + 1] = afilt
             _run_ffmpeg(acmd)
     else:
-        acmd += ["-t", f"{out_dur:.3f}", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
-        _run_ffmpeg(acmd)
+        raise RuntimeError("Background music is required; refusing to render a voice-only video.")
 
     # 1b) Normalize loudness (~-14 LUFS, voice-dominant)
     normed = work / "mixed_norm.m4a"
@@ -1260,8 +1411,13 @@ def mux_voice_music_captions(
     # Confirm the mix still contains the voice (sidechaincompress alone would not).
     assert_narration_audible(mixed, label="mixed audio", min_dur=min(out_dur, 12.0))
     corr = assert_mix_contains_voice(mixed, voice)
-    # correlation logged by caller via exception or we stash a file? print to stderr via log later
     print(f"VO_MIX_CORR={corr:.3f}", flush=True)
+    music_stats = assert_mix_contains_music(mixed, voice, music)
+    print(
+        f"MUSIC_OK=1 low_band={music_stats['mix_low']:.1f}dB voice_low={music_stats['voice_low']:.1f}dB "
+        f"delta={music_stats['delta']:.1f}dB",
+        flush=True,
+    )
 
     # 2) Burn captions (ASS is more reliable than force_style commas)
     ass_arg = str(ass).replace("\\", "\\\\").replace(":", "\\:").replace("'", r"\'")

@@ -1,2518 +1,2309 @@
 {
-  "mindset": [
+  "space": [
     {
-      "id": "mindset-janji-kecil",
-      "hook": "Bagaimana jika hidupmu diubah, bukan oleh niat besar, tetapi oleh janji yang kamu tepati sendirian?",
-      "script": "Bagaimana jika hidupmu diubah, bukan oleh niat besar, tetapi oleh janji kecil yang kamu tepati sendirian? Seperti api yang hanya hidup jika dijaga, disiplin tidak datang sebagai petir. [[Ia hidup dari yang kamu ulangi.]] Lalu, janji mana yang akan kamu tepati hari ini, ketika tidak ada yang menonton?",
+      "id": "space-cahaya-masa-lalu",
+      "hook": "Cahaya bintang yang kamu lihat malam ini... mungkin sudah berusia ribuan tahun.",
+      "script": "Pernahkah kamu menyadari, bahwa melihat bintang... artinya melihat masa lalu? Cahaya butuh waktu untuk menempuh ruang. Bahkan dari bintang terdekat pun, sinarnya butuh lebih dari empat tahun untuk tiba di mata kita. Jadi yang kamu lihat bukan bintang itu saat ini, melainkan wajahnya di masa lalu. Untuk bintang yang lebih jauh, jedanya bisa ribuan tahun. [[Langit malam adalah arsip cahaya, bukan siaran langsung.]] Lain kali kamu menengadah, maukah kamu bertanya... cahaya siapa yang baru saja sampai ke matamu?",
       "queries": [
-        "sunrise",
-        "morning window light",
-        "person silhouette sunrise",
-        "journal writing",
-        "sunrise mountain"
+        "starry sky",
+        "night sky stars",
+        "milky way",
+        "stars twinkling",
+        "night sky"
       ],
       "segments": [
         [
-          "sunrise",
-          "morning sun"
+          "starry sky",
+          "stars twinkling"
         ],
         [
-          "morning window light",
-          "window sunlight"
+          "night sky stars",
+          "stars"
         ],
         [
-          "person silhouette sunrise",
-          "silhouette"
-        ],
-        [
-          "journal writing",
-          "writing notebook"
-        ],
-        [
-          "sunrise mountain",
-          "mountain sunrise"
-        ],
-        [
-          "sunrise",
-          "morning"
-        ]
-      ],
-      "excluded": true,
-      "exclude_reason": "User asked not to post this topic; it did not connect."
-    },
-    {
-      "id": "mindset-fokus-satu",
-      "hook": "Bagaimana jika kesibukanmu yang paling ramai, justru sedang menyembunyikan satu hal yang paling kamu takuti?",
-      "script": "Bagaimana jika kesibukanmu yang paling ramai, justru sedang menyembunyikan satu hal yang paling kamu takuti? Air yang disiram ke sepuluh lubang, tidak pernah cukup dalam untuk menumbuhkan apa pun. Pilih satu sumur, dan gali sampai airnya muncul. [[Yang terpecah tidak pernah dalam.]] Minggu ini, pintu mana yang berani kamu tutup, supaya satu kerja bisa selesai benar-benar?",
-      "queries": [
-        "person thinking window",
-        "city night lights",
-        "candle flame",
-        "writing desk",
-        "silent room window"
-      ],
-      "segments": [
-        [
-          "person thinking window",
-          "thinking silhouette"
-        ],
-        [
-          "city night lights",
-          "city night"
-        ],
-        [
-          "candle flame",
-          "candle"
-        ],
-        [
-          "writing desk",
-          "desk lamp"
-        ],
-        [
-          "silent room window",
-          "window light"
-        ],
-        [
-          "city night",
-          "night window"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-gagal-bukan-akhir",
-      "hook": "Bagaimana jika jatuhmu yang memalukan itu, bukan vonis tentang siapa dirimu, melainkan peta yang belum kamu baca?",
-      "script": "Bagaimana jika jatuhmu yang memalukan itu, bukan vonis tentang siapa dirimu, melainkan peta yang belum kamu baca? Jejak di kabut hanya menunjukkan di mana kamu tersesat. Ia tidak berhak menamaimu sebagai orang yang selesai. [[Kegagalan adalah guru yang kasar, bukan hakim yang final.]] Jika kamu berani menatap jatuh itu tanpa lari, pelajaran apa yang sedang menunggumu di sana?",
-      "queries": [
-        "lonely road fog",
-        "mountain path",
-        "person walking road",
-        "sunrise after rain",
-        "forest path mist"
-      ],
-      "segments": [
-        [
-          "lonely road fog",
-          "foggy road"
-        ],
-        [
-          "mountain path",
-          "mountain trail"
-        ],
-        [
-          "person walking road",
-          "walking silhouette"
-        ],
-        [
-          "sunrise after rain",
-          "sunrise"
-        ],
-        [
-          "forest path mist",
-          "misty forest"
-        ],
-        [
-          "mountain path",
-          "lonely road"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-pembanding",
-      "hook": "Bagaimana jika kamu mengukur hari biasanya, dengan puncak orang lain yang sudah disunting?",
-      "script": "Bagaimana jika kamu mengukur hari biasanya, dengan puncak orang lain yang sudah disunting? Itu seperti membandingkan napasmu yang terengah, dengan angin yang hanya ditampilkan saat indah. Perbandingan itu tidak pernah adil, dan pelan-pelan mencuri arahmu. [[Jangan pinjam ukuran orang, lalu membenci hidupmu sendiri.]] Hari ini, akankah kamu setia pada langkahmu, atau terus kalah di lomba yang tidak kamu ikuti?",
-      "queries": [
-        "city night crowd",
-        "person window night",
-        "silhouette looking city",
-        "phone light dark",
-        "lonely cafe night"
-      ],
-      "segments": [
-        [
-          "city night crowd",
-          "busy city night"
-        ],
-        [
-          "person window night",
-          "window night"
-        ],
-        [
-          "silhouette looking city",
-          "city silhouette"
-        ],
-        [
-          "phone light dark",
-          "person phone night"
-        ],
-        [
-          "lonely cafe night",
-          "cafe night"
-        ],
-        [
-          "city night",
-          "window night"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-pagi-sunyi",
-      "hook": "Bagaimana jika versi dirimu yang paling jujur, hanya muncul sebelum dunia mulai menagih?",
-      "script": "Bagaimana jika versi dirimu yang paling jujur, hanya muncul sebelum dunia mulai menagih? Seperti danau sebelum dipecah ombak, pagi yang sunyi memperlihatkan apa yang kamu tunda. Banyak orang menyerahkan menit itu pada layar, lalu heran kenapa hidup terasa kabur. [[Yang kamu jaga di sunyi, akan menolongmu di ramai.]] Akankah kamu merawat beberapa menit itu, atau lagi-lagi menjualnya begitu saja?",
-      "queries": [
-        "sunrise",
-        "morning coffee window",
-        "empty road morning",
-        "mountain sunrise",
-        "window curtains light"
-      ],
-      "segments": [
-        [
-          "sunrise",
-          "dawn sky"
-        ],
-        [
-          "morning coffee window",
-          "coffee window"
-        ],
-        [
-          "empty road morning",
-          "empty road sunrise"
-        ],
-        [
-          "mountain sunrise",
-          "sunrise mountain"
-        ],
-        [
-          "window curtains light",
-          "morning window"
-        ],
-        [
-          "sunrise",
-          "dawn"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-kata-dalam",
-      "hook": "Bagaimana jika suara yang paling sering kamu dengar, adalah caramu sendiri menghukum dirimu?",
-      "script": "Bagaimana jika suara yang paling sering kamu dengar, adalah caramu sendiri menghukum dirimu? Kata batin yang kasar bekerja seperti kerangka rumah: setiap salah terasa seperti runtuh. Ganti hukuman dengan pertanyaan yang jujur, dan keputusanmu akan berubah pelan-pelan. [[Jangan jadi musuh paling setia bagi hidupmu sendiri.]] Malam ini, bahasa apa yang akan kamu pakai pada dirimu, jika kamu bicara seperti pada orang yang kamu kasihi?",
-      "queries": [
-        "person journaling",
-        "rain on window",
-        "candle writing",
-        "silhouette thinking",
-        "quiet library"
-      ],
-      "segments": [
-        [
-          "person journaling",
-          "writing journal"
-        ],
-        [
-          "rain on window",
-          "rain window"
-        ],
-        [
-          "candle writing",
-          "candle desk"
-        ],
-        [
-          "silhouette thinking",
-          "thinking silhouette"
-        ],
-        [
-          "quiet library",
-          "books library"
-        ],
-        [
-          "rain on window",
-          "window light"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-ketakutan",
-      "hook": "Bagaimana jika takut yang mengguncang dadamu, bukan bukti kamu lemah, melainkan tanda kamu merawat sesuatu yang penting?",
-      "script": "Bagaimana jika takut yang mengguncang dadamu, bukan bukti kamu lemah, melainkan tanda kamu merawat sesuatu yang penting? Alarm di kapal berguna, selama ia tidak merebut kemudi. Keberanian bukan hilangnya getar. Ia adalah langkah yang tetap diambil, meski tangan masih dingin. [[Berjalanlah bersama takut itu, jangan menyerahkan kemudi padanya.]] Langkah mana yang tetap akan kamu ambil, meski dada masih bergetar?",
-      "queries": [
-        "ocean waves storm",
-        "mountain ridge wind",
-        "person standing cliff",
-        "dark clouds sunrise",
-        "lonely lighthouse"
-      ],
-      "segments": [
-        [
-          "ocean waves storm",
-          "stormy waves"
-        ],
-        [
-          "mountain ridge wind",
-          "mountain ridge"
-        ],
-        [
-          "person standing cliff",
-          "cliff silhouette"
-        ],
-        [
-          "dark clouds sunrise",
-          "sunrise clouds"
-        ],
-        [
-          "lonely lighthouse",
-          "lighthouse sea"
-        ],
-        [
-          "ocean waves",
-          "mountain peak"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-belajar-lambat",
-      "hook": "Bagaimana jika perubahan yang kamu nantikan, sedang bekerja di bawah tanah, seperti akar yang belum kelihatan?",
-      "script": "Bagaimana jika perubahan yang kamu nantikan, sedang bekerja di bawah tanah, seperti akar yang belum kelihatan? Kita sering mencabut proses, hanya karena belum ada yang bisa dipamerkan. Kesabaran bukan duduk diam. Ia adalah tetap mengulang yang benar, ketika hasilnya masih sunyi. [[Yang belum terlihat, bisa saja sedang menahan pohonmu.]] Apakah kamu akan setia pada latihan yang membosankan itu, cukup lama, sampai ia menjadi kuat?",
-      "queries": [
-        "old books",
-        "person reading window",
-        "library shelves",
-        "writing notes",
-        "sunrise desk"
-      ],
-      "segments": [
-        [
-          "old books",
-          "stack of books"
-        ],
-        [
-          "person reading window",
-          "reading window"
-        ],
-        [
-          "library shelves",
-          "library books"
-        ],
-        [
-          "writing notes",
-          "notebook writing"
-        ],
-        [
-          "sunrise desk",
-          "morning desk"
-        ],
-        [
-          "old books",
-          "reading"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-tanggung-jawab",
-      "hook": "Bagaimana jika kebebasan yang matang dimulai, saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu?",
-      "script": "Bagaimana jika kebebasan yang matang dimulai, saat kamu berhenti menyalahkan cuaca untuk setiap langkahmu? Hujan boleh nyata. Orang lain boleh salah. Tetapi kemudi, sebagian tetap ada di tanganmu. Menyalahkan terasa melegakan, sampai kamu kehilangan tenaga untuk pulih. [[Tanggung jawab bukan beban. Ia alat untuk bangkit.]] Bagian mana dari harimu yang masih bisa kamu garap, meski keadaan belum berubah?",
-      "queries": [
-        "rainy street umbrella",
-        "person walking rain",
-        "window rain drops",
-        "empty road clouds",
-        "sunrise after storm"
-      ],
-      "segments": [
-        [
-          "rainy street umbrella",
-          "rain street"
-        ],
-        [
-          "person walking rain",
-          "walking in rain"
-        ],
-        [
-          "window rain drops",
-          "rain window"
-        ],
-        [
-          "empty road clouds",
-          "cloudy road"
-        ],
-        [
-          "sunrise after storm",
-          "sunrise clouds"
-        ],
-        [
-          "rain street",
-          "window rain"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-syukur-jernih",
-      "hook": "Bagaimana jika bersyukur bukan menyangkal luka, melainkan menolak buta pada yang masih ada?",
-      "script": "Bagaimana jika bersyukur bukan menyangkal luka, melainkan menolak buta pada yang masih ada? Mata yang hanya mencari lubang, akan membuat hidup selalu terasa kurang. Ada yang masih bekerja dalam harimu: napas, orang, kesempatan kecil yang belum kamu namai. [[Luka boleh nyata. Yang tersisa juga boleh menjadi bekal.]] Apa yang masih menopangmu hari ini, yang selama ini kamu lewati tanpa ucapan?",
-      "queries": [
-        "sunrise field",
-        "hands in sunlight",
-        "ocean calm morning",
-        "coffee steam window",
-        "flowers sunrise"
-      ],
-      "segments": [
-        [
-          "sunrise field",
-          "golden field sunrise"
-        ],
-        [
-          "hands in sunlight",
-          "sunlight hands"
-        ],
-        [
-          "ocean calm morning",
-          "calm ocean sunrise"
-        ],
-        [
-          "coffee steam window",
-          "morning coffee"
-        ],
-        [
-          "flowers sunrise",
-          "flowers sun"
-        ],
-        [
-          "sunrise field",
-          "sunrise"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-lingkungan",
-      "hook": "Bagaimana jika suatu hari kamu hanya menjadi gema dari orang-orang yang paling sering kamu dengar?",
-      "script": "Bagaimana jika suatu hari kamu hanya menjadi gema dari orang-orang yang paling sering kamu dengar? Pikiran meniru nada yang berulang, seperti ruangan yang memantulkan suara. Berteman dengan yang meremehkan usahamu, pelan-pelan akan merendahkan standarmu sendiri. [[Pilih ruanganmu, sebelum ruangan itu merakit dirimu.]] Lingkaran mana yang sedang kamu masuki, yang menagihmu lebih jujur, atau hanya lebih nyaman untuk menyerah?",
-      "queries": [
-        "city night walking",
-        "cafe conversation",
-        "library reading",
-        "mountain group hike",
-        "sunset friends silhouette"
-      ],
-      "segments": [
-        [
-          "city night walking",
-          "people walking city"
-        ],
-        [
-          "cafe conversation",
-          "cafe people"
-        ],
-        [
-          "library reading",
-          "library"
-        ],
-        [
-          "mountain group hike",
-          "hiking mountain"
-        ],
-        [
-          "sunset friends silhouette",
-          "silhouette sunset"
-        ],
-        [
-          "city night",
-          "cafe"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-waktu-terbatas",
-      "hook": "Bagaimana jika waktu tidak merampas mimpimu dengan kasar, melainkan hanya berjalan menjauhi yang tak pernah kamu mulai?",
-      "script": "Bagaimana jika waktu tidak merampas mimpimu dengan kasar, melainkan hanya berjalan menjauhi yang tak pernah kamu mulai? Menunda terasa aman, sampai jaraknya menjadi sunyi. Api yang tidak pernah kamu sentuh, tidak padam dengan dramatis. Ia hanya dingin. [[Yang tidak kamu mulai, tidak akan pernah hidup.]] Hal penting apa yang akan kamu sentuh hari ini, meski hanya lima menit, sebelum waktunya pergi lebih jauh?",
-      "queries": [
-        "hourglass sand",
-        "clock close up",
-        "sunset horizon",
-        "person watching sunset",
-        "empty beach sunset"
-      ],
-      "segments": [
-        [
-          "hourglass sand",
-          "hourglass"
-        ],
-        [
-          "clock close up",
-          "clock"
-        ],
-        [
-          "sunset horizon",
-          "sunset sky"
-        ],
-        [
-          "person watching sunset",
-          "silhouette sunset"
-        ],
-        [
-          "empty beach sunset",
-          "beach sunset"
-        ],
-        [
-          "sunset",
-          "clock"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-identitas",
-      "hook": "Bagaimana jika kamu tidak perlu menunggu menjadi orang yang berani, untuk mulai bertindak seperti orang yang berani?",
-      "script": "Bagaimana jika kamu tidak perlu menunggu menjadi orang yang berani, untuk mulai bertindak seperti orang yang berani? Percaya diri hampir selalu datang belakangan, seperti bayangan yang menyusul langkah. Menunggu rasa siap, sering hanya nama halus untuk menunda. [[Kamu menjadi seseorang, dengan membuktikan sesuatu hari ini.]] Tindakan kecil apa yang akan kamu kerjakan sekarang, seolah kamu sudah menjadi orang itu?",
-      "queries": [
-        "running shoes morning",
-        "person writing desk",
-        "sunrise jogging",
-        "notebook coffee",
-        "mountain step climb"
-      ],
-      "segments": [
-        [
-          "running shoes morning",
-          "running shoes"
-        ],
-        [
-          "person writing desk",
-          "writing desk"
-        ],
-        [
-          "sunrise jogging",
-          "jogging sunrise"
-        ],
-        [
-          "notebook coffee",
-          "coffee notebook"
-        ],
-        [
-          "mountain step climb",
-          "mountain climber"
-        ],
-        [
-          "running sunrise",
-          "writing"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-emosi-cuaca",
-      "hook": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang seluruh hidup dari satu sore yang mendung?",
-      "script": "Bagaimana jika perasaanmu hanyalah cuaca, bukan iklim, dan kamu merancang seluruh hidup dari satu sore yang mendung? Gelombang buruk pandai menyamar sebagai kebenaran abadi. Yang kamu rasakan nyata. Tetapi tidak semua yang nyata harus menjadi keputusan. [[Jangan menyerahkan masa depanmu pada cuaca hari ini.]] Keputusan besar apa yang sebaiknya kamu tunda, sampai langit di dalam dirimu sedikit lebih jernih?",
-      "queries": [
-        "clouds moving sky",
-        "ocean waves",
-        "sun through clouds",
-        "rain then sun",
-        "mountain clouds"
-      ],
-      "segments": [
-        [
-          "clouds moving sky",
-          "moving clouds"
-        ],
-        [
-          "ocean waves",
-          "sea waves"
-        ],
-        [
-          "sun through clouds",
-          "sun rays clouds"
-        ],
-        [
-          "rain then sun",
-          "rain sunshine"
-        ],
-        [
-          "mountain clouds",
-          "clouds mountain"
-        ],
-        [
-          "ocean waves",
-          "clouds sky"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-bertanya-lebih-baik",
-      "hook": "Bagaimana jika hidupmu mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri?",
-      "script": "Bagaimana jika hidupmu mengikuti kualitas pertanyaan yang kamu ajukan pada dirimu sendiri? Seperti senter di ruang gelap, pertanyaan menentukan sudut yang kamu lihat. Terus bertanya siapa yang harus disalahkan, akan membuatmu pintar mengeluh, dan miskin langkah. [[Ganti pertanyaannya, dan jalan keluarnya bisa muncul.]] Apa langkah terkecil yang merapikan harimu, jika kamu mulai bertanya: apa yang masih bisa aku kerjakan?",
-      "queries": [
-        "person looking window",
-        "night city from window",
-        "journal and pen",
-        "candle dark room",
-        "sunrise thinking"
-      ],
-      "segments": [
-        [
-          "person looking window",
-          "looking out window"
-        ],
-        [
-          "night city from window",
-          "city night window"
-        ],
-        [
-          "journal and pen",
-          "journal pen"
-        ],
-        [
-          "candle dark room",
-          "candle"
-        ],
-        [
-          "sunrise thinking",
-          "silhouette sunrise"
-        ],
-        [
-          "window",
-          "journal"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-mulai-sekarang",
-      "hook": "Bagaimana jika kamu tidak harus memulai hidup dari nol yang sempurna, melainkan dari langkah yang tersedia hari ini?",
-      "script": "Bagaimana jika kamu tidak harus memulai hidup dari nol yang sempurna, melainkan dari langkah yang tersedia hari ini? Banyak orang menunggu Senin, menunggu semangat, menunggu versi diri yang belum datang. Jalan yang jauh tetap dimulai dengan tanah yang sama di bawah kaki. [[Mulai dengan yang ada. Jangan menunggu yang ideal.]] Apa yang bisa kamu kerjakan dalam satu jam ke depan, yang membuat esok sedikit lebih ringan?",
-      "queries": [
-        "sunrise road",
-        "first step path",
-        "empty notebook",
-        "morning running start",
-        "door light sunrise"
-      ],
-      "segments": [
-        [
-          "sunrise road",
-          "road sunrise"
-        ],
-        [
-          "first step path",
-          "forest path"
-        ],
-        [
-          "empty notebook",
-          "blank notebook"
-        ],
-        [
-          "morning running start",
-          "runner starting"
-        ],
-        [
-          "door light sunrise",
-          "open door light"
-        ],
-        [
-          "sunrise road",
-          "path sunrise"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-pengorbanan-orangtua",
-      "hook": "Bagaimana jika lelah yang paling sunyi dalam hidupmu, bukan milikmu, melainkan milik orang yang tidak pernah menagih balasan?",
-      "script": "Bagaimana jika lelah yang paling sunyi dalam hidupmu, bukan milikmu, melainkan milik orang yang tidak pernah menagih balasan? Ada tangan yang bergetar menahan kerja, supaya kamu bisa duduk lebih lama di meja yang lebih terang. Seperti pohon yang merunduk jadi teduh, mereka sering menunda diri sendiri, sampai kamu lupa merawat akarnya. [[Jangan sia-siakan lelah yang tidak pernah mereka tagih.]] Hari ini, langkah mana yang akan kamu ambil, agar pengorbanan itu tidak berhenti di tengah jalan?",
-      "queries": [
-        "elderly hands",
-        "mother child",
-        "family dinner warm light",
-        "father working",
-        "parents walking"
-      ],
-      "segments": [
-        [
-          "elderly hands",
-          "old hands"
-        ],
-        [
-          "mother child",
-          "mother and child"
-        ],
-        [
-          "family dinner warm light",
-          "family table"
-        ],
-        [
-          "father working",
-          "man working night"
-        ],
-        [
-          "parents walking",
-          "family walking"
-        ],
-        [
-          "elderly hands",
-          "family dinner"
-        ]
-      ]
-    },
-    {
-      "id": "mindset-diremehkan",
-      "hook": "Bagaimana jika orang yang meremehkanmu, sedang memberimu alasan untuk membuktikan, atau alasan untuk mundur?",
-      "script": "Bagaimana jika orang yang meremehkanmu, sedang memberimu alasan untuk membuktikan, atau alasan untuk mundur? Kata merendahkan terasa seperti batu di sepatu: kecil, tetapi merampok setiap langkah. Mereka boleh tidak melihat potensimu. Yang berbahaya adalah saat kamu ikut percaya. [[Biarkan orang meremehkan. Jangan ikut meremehkan dirimu.]] Lalu, kerja sunyi mana yang akan kamu lanjutkan, sampai hasilnya berbicara lebih keras dari opini mereka?",
-      "queries": [
-        "person walking alone rain",
-        "silhouette city night",
-        "empty stadium lights",
-        "boxing training",
-        "sunrise mountain climb"
-      ],
-      "segments": [
-        [
-          "person walking alone rain",
-          "walking in rain"
-        ],
-        [
-          "silhouette city night",
-          "city night silhouette"
-        ],
-        [
-          "empty stadium lights",
-          "empty stadium"
-        ],
-        [
-          "boxing training",
-          "punching bag"
-        ],
-        [
-          "sunrise mountain climb",
-          "mountain climb"
-        ],
-        [
-          "person walking alone rain",
-          "lonely road"
-        ]
-      ]
-    }
-  ],
-  "disiplin": [
-    {
-      "id": "disiplin-tanpa-petir",
-      "hook": "Bagaimana jika disiplin yang mengubah hidup, tidak pernah datang sebagai petir, melainkan sebagai janji yang kamu tepati ketika sepi?",
-      "script": "Bagaimana jika disiplin yang mengubah hidup, tidak pernah datang sebagai petir, melainkan sebagai janji yang kamu tepati ketika sepi? Kita mengagumi ledakan semangat, lalu meremehkan pengulangan yang tidak ada yang tonton. Api yang tahan lama jarang lahir dari pesta. Ia lahir dari yang dijaga. [[Yang kamu lakukan saat tidak ada yang melihat, itulah dirimu yang sebenarnya.]] Ketika alasan untuk mundur tampak masuk akal, janji mana yang tetap kamu pegang?",
-      "queries": [
-        "running sunrise",
-        "running shoes",
-        "empty stadium morning",
-        "athlete training",
-        "morning road run"
-      ],
-      "segments": [
-        [
-          "running sunrise",
-          "sunrise jogging"
-        ],
-        [
-          "running shoes",
-          "sport shoes"
-        ],
-        [
-          "empty stadium morning",
-          "stadium"
-        ],
-        [
-          "athlete training",
-          "athlete workout"
-        ],
-        [
-          "morning road run",
-          "runner road"
-        ],
-        [
-          "running",
-          "sunrise"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-sistem",
-      "hook": "Bagaimana jika kamu tidak kekurangan motivasi, melainkan kekurangan sistem yang menolongmu di hari yang jelek?",
-      "script": "Bagaimana jika kamu tidak kekurangan motivasi, melainkan kekurangan sistem yang menolongmu di hari yang jelek? Semangat itu cuaca. Sistem itu atap. Orang yang hanya mengandalkan rasa ingin, akan berhenti begitu langit mendung. Siapkan jalan yang lebih mudah untuk yang benar, dan lebih sulit untuk yang merusak. [[Jangan tunggu mood. Bangun rel, lalu berjalanlah di atasnya.]] Satu kebiasaan kecil apa yang bisa kamu buat hampir otomatis minggu ini, supaya kamu tidak selalu mengandalkan semangat?",
-      "queries": [
-        "alarm clock morning",
-        "making bed",
-        "coffee desk work",
-        "calendar planner",
-        "sunrise window routine"
-      ],
-      "segments": [
-        [
-          "alarm clock morning",
-          "alarm clock"
-        ],
-        [
-          "making bed",
-          "neat bed"
-        ],
-        [
-          "coffee desk work",
-          "desk work"
-        ],
-        [
-          "calendar planner",
-          "planner notebook"
-        ],
-        [
-          "sunrise window routine",
-          "morning window"
-        ],
-        [
-          "alarm clock",
-          "desk work"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-latihan-sunyi",
-      "hook": "Bagaimana jika kemajuanmu yang paling penting, sedang terjadi di ruangan yang tidak pernah dipuji?",
-      "script": "Bagaimana jika kemajuanmu yang paling penting, sedang terjadi di ruangan yang tidak pernah dipuji? Latihan sunyi terasa sia-sia, karena tidak ada tepuk tangan. Tetapi otot, keterampilan, dan karakter, hampir selalu dibangun jauh dari panggung. Yang dipamerkan hanyalah puncaknya. [[Kerja sunyi hari ini, akan bicara di hari yang ramai.]] Latihan mana yang akan kamu lakukan nanti, meski tidak ada yang akan memujinya?",
-      "queries": [
-        "athlete training gym",
-        "boxer training",
-        "pianist practice",
-        "runner track",
-        "climber training wall"
-      ],
-      "segments": [
-        [
-          "athlete training gym",
-          "gym training"
-        ],
-        [
-          "boxer training",
-          "boxer"
-        ],
-        [
-          "pianist practice",
-          "piano playing"
-        ],
-        [
-          "runner track",
-          "running track"
-        ],
-        [
-          "climber training wall",
-          "rock climbing"
-        ],
-        [
-          "athlete training",
-          "running"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-tidur-bangun",
-      "hook": "Bagaimana jika kamu merencanakan hidup yang besar, lalu merusaknya setiap malam dengan istirahat yang kacau?",
-      "script": "Bagaimana jika kamu merencanakan hidup yang besar, lalu merusaknya setiap malam dengan istirahat yang kacau? Tidur bukan kemewahan orang lemah. Ia bahan bakar keputusanmu esok pagi. Seperti alat yang tidak pernah diisi, semangatmu tidak akan tahan lama. [[Disiplin malam adalah kebaikan untuk dirimu di pagi hari.]] Jam berapa kamu akan benar-benar beristirahat malam ini, agar orang yang kamu hormati bisa muncul besok?",
-      "queries": [
-        "night city quiet",
-        "bedroom moonlight",
-        "sunset turning night",
-        "person sleeping peace",
-        "early morning stretch"
-      ],
-      "segments": [
-        [
-          "night city quiet",
-          "quiet night city"
-        ],
-        [
-          "bedroom moonlight",
-          "moon window"
-        ],
-        [
-          "sunset turning night",
-          "sunset dusk"
-        ],
-        [
-          "person sleeping peace",
-          "peaceful sleep"
-        ],
-        [
-          "early morning stretch",
-          "morning stretch"
-        ],
-        [
-          "night window",
-          "sunrise"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-satu-persen",
-      "hook": "Bagaimana jika perubahan yang kamu cari, tidak datang sebagai keajaiban, melainkan sebagai satu persen yang kamu ulang?",
-      "script": "Bagaimana jika perubahan yang kamu cari, tidak datang sebagai keajaiban, melainkan sebagai satu persen yang kamu ulang? Selembar kertas yang dilipat berkali-kali, menjadi tebal tanpa dramatis. Banyak orang menunggu lompatan, lalu melewatkan langkah yang bisa mereka lakukan hari ini. [[Yang kecil dan setia, mengalahkan yang besar dan sesaat.]] Satu persen apa yang bisa kamu perbaiki esok, dan kamu ulangi sampai ia terasa biasa?",
-      "queries": [
-        "mountain trail steps",
-        "stairs climbing",
-        "forest path uphill",
-        "sunrise hike",
-        "footsteps sand"
-      ],
-      "segments": [
-        [
-          "mountain trail steps",
-          "mountain trail"
-        ],
-        [
-          "stairs climbing",
-          "climbing stairs"
-        ],
-        [
-          "forest path uphill",
-          "forest uphill"
-        ],
-        [
-          "sunrise hike",
-          "hiking sunrise"
-        ],
-        [
-          "footsteps sand",
-          "footprints sand"
-        ],
-        [
-          "mountain trail",
-          "hiking"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-godaan",
-      "hook": "Bagaimana jika godaan yang merusak harimu, jarang datang sebagai musuh yang jujur, melainkan sebagai istirahat yang terasa wajar?",
-      "script": "Bagaimana jika godaan yang merusak harimu, jarang datang sebagai musuh yang jujur, melainkan sebagai istirahat yang terasa wajar? Satu pengecualian tampak kecil, sampai ia menjadi jalan pulang yang baru. Kekuatan bukan tidak pernah tergoda. Ia adalah jarak yang kamu jaga, sebelum kamu menyesal. [[Kalahkan yang kecil, sebelum ia menjadi kebiasaan.]] Godaan mana yang akan kamu jauhi hari ini, bukan karena kamu sempurna, tetapi karena kamu sedang menjaga arah?",
-      "queries": [
-        "phone on table",
-        "fresh fruit table",
-        "person turning off phone",
-        "clean desk",
-        "empty road choice"
-      ],
-      "segments": [
-        [
-          "phone on table",
-          "mobile phone"
-        ],
-        [
-          "fresh fruit table",
-          "fresh fruit"
-        ],
-        [
-          "person turning off phone",
-          "phone off"
-        ],
-        [
-          "clean desk",
-          "organized desk"
-        ],
-        [
-          "empty road choice",
-          "fork in road"
-        ],
-        [
-          "clean desk",
-          "fruit"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-cuaca",
-      "hook": "Bagaimana jika versi terbaik dirimu, tidak dibentuk di hari yang indah, melainkan di hari yang kamu ingin batalkan?",
-      "script": "Bagaimana jika versi terbaik dirimu, tidak dibentuk di hari yang indah, melainkan di hari yang kamu ingin batalkan? Mudah setia ketika langit cerah. Yang membedakan, adalah orang yang tetap datang ketika malas, basah, atau sepi. Cuaca boleh berubah. Janji boleh tetap berdiri. [[Datanglah, terutama ketika kamu tidak ingin datang.]] Jika hari ini terasa berat, apa versi terkecil dari janji itu yang masih bisa kamu tepati?",
-      "queries": [
-        "running in rain",
-        "mountain fog hike",
-        "athlete rain training",
-        "road in storm",
-        "sunrise after rain run"
-      ],
-      "segments": [
-        [
-          "running in rain",
-          "runner rain"
-        ],
-        [
-          "mountain fog hike",
-          "foggy mountain"
-        ],
-        [
-          "athlete rain training",
-          "training rain"
-        ],
-        [
-          "road in storm",
-          "stormy road"
-        ],
-        [
-          "sunrise after rain run",
-          "sunrise running"
-        ],
-        [
-          "running rain",
-          "mountain fog"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-phelps",
-      "hook": "Bagaimana jika rekor yang orang kagumi, sebenarnya dibangun dari ribuan pagi yang tidak ada dalam sorotan?",
-      "script": "Bagaimana jika rekor yang orang kagumi, sebenarnya dibangun dari ribuan pagi yang tidak ada dalam sorotan? Michael Phelps dikenal karena medali. Yang lebih tenang adalah latihan yang diulang bertahun-tahun, termasuk hari-hari yang tidak istimewa. Bakat membuka pintu. Kerja yang setia mengisi ruangan di belakangnya. [[Yang hebat jarang lahir dari hari yang nyaman saja.]] Latihan biasa apa yang akan kamu ulang, cukup lama, sampai ia menjadi keunggulanmu?",
-      "queries": [
-        "swimmer pool lane",
-        "swimming underwater",
-        "empty swimming pool",
-        "athlete early morning",
-        "water splash swim"
-      ],
-      "segments": [
-        [
-          "swimmer pool lane",
-          "swimmer"
-        ],
-        [
-          "swimming underwater",
-          "underwater swimmer"
-        ],
-        [
-          "empty swimming pool",
-          "swimming pool"
-        ],
-        [
-          "athlete early morning",
-          "athlete sunrise"
-        ],
-        [
-          "water splash swim",
-          "water splash"
-        ],
-        [
-          "swimmer",
-          "pool"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-kebosanan",
-      "hook": "Bagaimana jika musuh terbesar kemajuanmu, bukan kegagalan yang dramatis, melainkan kebosanan yang membuatmu mencari yang baru terlalu cepat?",
-      "script": "Bagaimana jika musuh terbesar kemajuanmu, bukan kegagalan yang dramatis, melainkan kebosanan yang membuatmu mencari yang baru terlalu cepat? Kita berhenti bukan karena jalan itu salah, tetapi karena ia tidak lagi menghibur. Seperti menggali sumur, pindah sebelum air muncul, akan membuatmu ahli memulai, dan miskin menyelesaikan. [[Bertahanlah di yang benar, meski sudah tidak menarik.]] Kerja mana yang akan kamu lanjutkan minggu ini, justru karena ia mulai terasa biasa?",
-      "queries": [
-        "gym workout repeat",
-        "runner same road",
-        "piano keys closeup",
-        "boxing bag practice",
-        "pottery wheel"
-      ],
-      "segments": [
-        [
-          "gym workout repeat",
-          "gym workout"
-        ],
-        [
-          "runner same road",
-          "running road"
-        ],
-        [
-          "piano keys closeup",
-          "piano keys"
-        ],
-        [
-          "boxing bag practice",
-          "punching bag"
-        ],
-        [
-          "pottery wheel",
-          "pottery"
-        ],
-        [
-          "running road",
-          "piano"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-batas-sehat",
-      "hook": "Bagaimana jika bekerja tanpa henti, bukan tanda tekad, melainkan cara pelan untuk merusak alat yang kamu butuhkan?",
-      "script": "Bagaimana jika bekerja tanpa henti, bukan tanda tekad, melainkan cara pelan untuk merusak alat yang kamu butuhkan? Mesin yang tidak pernah didinginkan, akhirnya berhenti di saat yang paling kamu butuhkan. Istirahat yang direncanakan bukan malas. Ia menjaga agar disiplinmu bisa panjang. [[Kekuatan yang tahan lama, tahu kapan harus berhenti.]] Batas sehat mana yang akan kamu jaga minggu ini, agar kamu tidak hancur dalam nama semangat?",
-      "queries": [
-        "hammock sunset",
-        "ocean calm",
-        "person stretching yoga",
-        "forest rest sit",
-        "tea window afternoon"
-      ],
-      "segments": [
-        [
-          "hammock sunset",
-          "hammock"
-        ],
-        [
-          "ocean calm",
-          "calm sea"
-        ],
-        [
-          "person stretching yoga",
-          "yoga stretch"
-        ],
-        [
-          "forest rest sit",
-          "person sitting forest"
-        ],
-        [
-          "tea window afternoon",
-          "tea window"
-        ],
-        [
-          "calm ocean",
-          "sunset rest"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-habibie-belajar",
-      "hook": "Bagaimana jika masa depan sebuah bangsa, pernah bergantung pada orang yang rela duduk lebih lama di meja belajar?",
-      "script": "Bagaimana jika masa depan sebuah bangsa, pernah bergantung pada orang yang rela duduk lebih lama di meja belajar? B.J. Habibie dikenal karena karya tekniknya. Yang lebih sunyi adalah tahun-tahun ia merawat ketekunan belajar, jauh sebelum gelar dan jabatan datang. Bakat membuka halaman. Yang mengubah hidup adalah halaman yang kamu selesaikan ketika orang lain sudah istirahat. [[Duduklah lebih lama di kerja yang membentukmu.]] Malam ini, satu bab atau satu soal apa yang akan kamu selesaikan, sebelum kamu menyerah pada distraksi?",
-      "queries": [
-        "airplane flying sky",
-        "engineering desk blueprint",
-        "student studying night",
-        "library late night",
-        "workshop tools"
-      ],
-      "segments": [
-        [
-          "airplane flying sky",
-          "airplane sky"
-        ],
-        [
-          "engineering desk blueprint",
-          "blueprint desk"
-        ],
-        [
-          "student studying night",
-          "studying night"
-        ],
-        [
-          "library late night",
-          "library books"
-        ],
-        [
-          "workshop tools",
-          "workshop"
-        ],
-        [
-          "airplane",
-          "studying"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-catat-ukur",
-      "hook": "Bagaimana jika kamu merasa sudah berusaha keras, padahal kamu tidak pernah mengukur apa yang benar-benar kamu lakukan?",
-      "script": "Bagaimana jika kamu merasa sudah berusaha keras, padahal kamu tidak pernah mengukur apa yang benar-benar kamu lakukan? Perasaan bisa menipu. Catatan yang jujur lebih setia. Seperti neraca, yang diukur bisa diperbaiki. Yang hanya dikenang, mudah dilebih-lebihkan atau diremehkan. [[Yang kamu catat, bisa kamu ubah. Yang kamu tebak, sering hanya kamu bela.]] Hal kecil apa yang akan kamu ukur minggu ini, supaya usahamu tidak hanya menjadi cerita?",
-      "queries": [
-        "notebook tracking",
-        "checking watch run",
-        "calendar crossed days",
-        "writing log desk",
-        "athlete timer"
-      ],
-      "segments": [
-        [
-          "notebook tracking",
-          "notebook writing"
-        ],
-        [
-          "checking watch run",
-          "running watch"
-        ],
-        [
-          "calendar crossed days",
-          "calendar"
-        ],
-        [
-          "writing log desk",
-          "desk writing"
-        ],
-        [
-          "athlete timer",
-          "stopwatch"
-        ],
-        [
-          "notebook",
-          "calendar"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-kawan-latihan",
-      "hook": "Bagaimana jika kamu tidak lemah, melainkan hanya terlalu sering berjalan sendirian, tanpa orang yang menagihmu jujur?",
-      "script": "Bagaimana jika kamu tidak lemah, melainkan hanya terlalu sering berjalan sendirian, tanpa orang yang menagihmu jujur? Kayu bakar yang dipisah, lebih mudah padam. Teman yang tepat bukan yang selalu memuji. Ia yang datang ketika kamu ingin mundur, dan mengingatkan janji yang kamu ucapkan sendiri. [[Pilih kawan yang menagihmu tumbuh, bukan yang menemanimu menyerah.]] Siapa yang akan kamu ajak minggu ini, agar kamu tidak tinggal janji di dalam kepala?",
-      "queries": [
-        "two runners road",
-        "team training",
-        "hiking partners mountain",
-        "rowing team",
-        "workout partners gym"
-      ],
-      "segments": [
-        [
-          "two runners road",
-          "two runners"
-        ],
-        [
-          "team training",
-          "team practice"
-        ],
-        [
-          "hiking partners mountain",
-          "hiking couple"
-        ],
-        [
-          "rowing team",
-          "rowing"
-        ],
-        [
-          "workout partners gym",
-          "gym partners"
-        ],
-        [
-          "two runners",
-          "hiking"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-mulai-lima-menit",
-      "hook": "Bagaimana jika pintu masuk disiplin, bukan satu jam yang sempurna, melainkan lima menit yang kamu berani mulai?",
-      "script": "Bagaimana jika pintu masuk disiplin, bukan satu jam yang sempurna, melainkan lima menit yang kamu berani mulai? Otak sering menolak yang besar, lalu kita tidak melakukan apa pun. Lima menit mematahkan dinding itu. Setelah tubuh bergerak, sering kali kerja bisa dilanjutkan. [[Mulai yang kecil, supaya yang besar punya tempat berdiri.]] Apa yang akan kamu mulai dalam lima menit ke depan, tanpa menunggu rasa siap yang utuh?",
-      "queries": [
-        "running shoes doorway",
-        "opening notebook",
-        "person standing track",
-        "morning walk start",
-        "timer clock desk"
-      ],
-      "segments": [
-        [
-          "running shoes doorway",
-          "running shoes"
-        ],
-        [
-          "opening notebook",
-          "opening book"
-        ],
-        [
-          "person standing track",
-          "running track"
-        ],
-        [
-          "morning walk start",
-          "walking path"
-        ],
-        [
-          "timer clock desk",
-          "timer clock"
-        ],
-        [
-          "running shoes",
-          "notebook"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-makan-energi",
-      "hook": "Bagaimana jika kamu menuntut fokus setinggi gunung, lalu mengisi tubuhmu dengan bahan yang membuatmu mudah goyah?",
-      "script": "Bagaimana jika kamu menuntut fokus setinggi gunung, lalu mengisi tubuhmu dengan bahan yang membuatmu mudah goyah? Disiplin bukan hanya jadwal. Ia juga apa yang kamu berikan pada tubuh yang harus menanggung janji itu. Seperti lampu, niat yang indah tetap membutuhkan minyak. [[Jaga bahan bakarnya, jika kamu ingin apinya tahan lama.]] Pilihan makan atau istirahat mana yang akan kamu perbaiki hari ini, supaya usahamu tidak dikhianati oleh tubuh sendiri?",
-      "queries": [
-        "healthy meal table",
-        "fresh fruit water",
-        "cooking vegetables",
-        "morning breakfast sun",
-        "drinking water glass"
-      ],
-      "segments": [
-        [
-          "healthy meal table",
-          "healthy food"
-        ],
-        [
-          "fresh fruit water",
-          "fresh fruit"
-        ],
-        [
-          "cooking vegetables",
-          "cooking vegetables"
-        ],
-        [
-          "morning breakfast sun",
-          "breakfast table"
-        ],
-        [
-          "drinking water glass",
-          "drinking water"
-        ],
-        [
-          "healthy food",
-          "fruit"
-        ]
-      ]
-    },
-    {
-      "id": "disiplin-panjang-umur-kebiasaan",
-      "hook": "Bagaimana jika hidup yang kamu inginkan di masa depan, sebenarnya sedang disusun oleh kebiasaan yang terasa sepele hari ini?",
-      "script": "Bagaimana jika hidup yang kamu inginkan di masa depan, sebenarnya sedang disusun oleh kebiasaan yang terasa sepele hari ini? Tidak ada hari yang dramatis merakit segalanya. Yang ada adalah pengulangan yang pelan, seperti sungai yang membentuk batu. Kebiasaan kecil yang kamu anggap remeh, sedang memutuskan siapa dirimu lima tahun lagi. [[Rawat yang sepele. Di sanalah masa depanmu sedang dibangun.]] Kebiasaan mana yang akan kamu jaga minggu ini, karena kamu tahu ia berumur panjang?",
-      "queries": [
-        "calendar year",
-        "mountain long trail",
-        "person walking everyday road",
-        "sunrise repeat",
-        "old running shoes worn"
-      ],
-      "segments": [
-        [
-          "calendar year",
-          "calendar"
-        ],
-        [
-          "mountain long trail",
-          "long mountain trail"
-        ],
-        [
-          "person walking everyday road",
-          "walking road"
-        ],
-        [
-          "sunrise repeat",
-          "sunrise"
-        ],
-        [
-          "old running shoes worn",
-          "worn running shoes"
-        ],
-        [
-          "calendar",
-          "walking road"
-        ]
-      ]
-    }
-  ],
-  "kisah": [
-    {
-      "id": "kisah-beethoven-tuli",
-      "hook": "Bagaimana jika kerja yang paling dalam, justru lahir ketika alat yang paling kamu andalkan mulai meredup?",
-      "script": "Bagaimana jika kerja yang paling dalam, justru lahir ketika alat yang paling kamu andalkan mulai meredup? Beethoven terus menulis, meski pendengarannya semakin jauh. Ia meraba getaran di tengah sunyi yang tidak ia pilih. Ini bukan dongeng bahwa penderitaan selalu indah. Ini cerita tentang orang yang menolak berhenti mencipta, dengan sisa yang masih ada. [[Jika satu jalur meredup, ciptakan dengan yang tersisa.]] Jika sesuatu dalam hidupmu sedang meredup, apa yang masih bisa kamu kerjakan hari ini dengan yang masih kamu punya?",
-      "queries": [
-        "piano playing closeup",
-        "orchestra concert hall",
-        "candle composing desk",
-        "old sheet music",
-        "rain window piano"
-      ],
-      "segments": [
-        [
-          "piano playing closeup",
-          "piano keys"
-        ],
-        [
-          "orchestra concert hall",
-          "orchestra"
-        ],
-        [
-          "candle composing desk",
-          "candle writing"
-        ],
-        [
-          "old sheet music",
-          "sheet music"
-        ],
-        [
-          "rain window piano",
-          "rain window"
-        ],
-        [
-          "piano",
-          "sheet music"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-mandela",
-      "hook": "Bagaimana jika ujian terpanjang dalam hidupmu, bukan hanya berapa lama kamu dikurung, melainkan siapa yang kamu jadi ketika pintu akhirnya terbuka?",
-      "script": "Bagaimana jika ujian terpanjang dalam hidupmu, bukan hanya berapa lama kamu dikurung, melainkan siapa yang kamu jadi ketika pintu akhirnya terbuka? Nelson Mandela menempuh puluhan tahun di penjara, lalu memilih jalan rekonsiliasi yang sulit, bukan hanya dendam yang mudah. Sejarahnya rumit, dan tidak boleh disederhanakan jadi kutipan. Tetapi satu pelajarannya jernih. [[Kamu bisa menahan lama, tanpa membiarkan pahit yang meracuni arahmu.]] Luka lama mana yang masih kamu genggam, yang sebenarnya sudah waktunya dilepas agar langkahmu bisa maju?",
-      "queries": [
-        "old keys door",
-        "sunrise over landscape",
-        "people walking together",
-        "candle in dark",
-        "long hallway light"
-      ],
-      "segments": [
-        [
-          "old keys door",
-          "old keys"
-        ],
-        [
-          "sunrise over landscape",
-          "sunrise landscape"
-        ],
-        [
-          "people walking together",
-          "people walking"
-        ],
-        [
-          "candle in dark",
-          "candle darkness"
-        ],
-        [
-          "long hallway light",
-          "hallway light"
-        ],
-        [
-          "sunrise",
-          "candle"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-curie",
-      "hook": "Bagaimana jika kerja yang mengubah dunia, lahir dari orang yang rela kembali ke laboratorium, setelah hari yang melelahkan dan tidak ramah?",
-      "script": "Bagaimana jika kerja yang mengubah dunia, lahir dari orang yang rela kembali ke laboratorium, setelah hari yang melelahkan dan tidak ramah? Marie Curie menempuh penelitian yang panjang, di tengah rintangan dana, praduga, dan kehilangan. Ia tidak menang karena hidupnya ringan. Ia menang karena rasa ingin tahu itu dikerjakan berulang, sampai hasilnya tidak bisa diabaikan. [[Keinginan saja tidak cukup. Yang menolong adalah kerja yang kembali.]] Penelitian atau tugas mana yang akan kamu sentuh lagi hari ini, meski belum ada yang memuji?",
-      "queries": [
-        "science laboratory glass",
-        "old books science",
-        "candle desk study",
-        "chemical glassware",
-        "woman writing notes"
-      ],
-      "segments": [
-        [
-          "science laboratory glass",
-          "laboratory"
-        ],
-        [
-          "old books science",
-          "old books"
-        ],
-        [
-          "candle desk study",
-          "desk candle"
-        ],
-        [
-          "chemical glassware",
-          "lab glassware"
-        ],
-        [
-          "woman writing notes",
-          "writing notes"
-        ],
-        [
-          "laboratory",
-          "old books"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-wright",
-      "hook": "Bagaimana jika orang yang akhirnya terbang, adalah orang yang rela gagal di tanah, berkali-kali, tanpa menyerahkan mimpinya pada ejekan?",
-      "script": "Bagaimana jika orang yang akhirnya terbang, adalah orang yang rela gagal di tanah, berkali-kali, tanpa menyerahkan mimpinya pada ejekan? Wright bersaudara menguji, merakit, dan memperbaiki pesawat mereka di tengah keraguan banyak orang. Terbang bukan keajaiban yang tiba-tiba. Ia adalah koreksi yang setia setelah jatuh yang memalukan. [[Jangan minta sayap, jika kamu menolak jatuh di tanah.]] Percobaan mana yang akan kamu ulang, setelah gagal, dengan satu perbaikan yang lebih jujur dari sebelumnya?",
-      "queries": [
-        "vintage bicycle workshop",
-        "airplane flying sky",
-        "windy beach dunes",
-        "workshop tools wood",
-        "old propeller plane"
-      ],
-      "segments": [
-        [
-          "vintage bicycle workshop",
-          "bicycle workshop"
-        ],
-        [
-          "airplane flying sky",
-          "airplane"
-        ],
-        [
-          "windy beach dunes",
-          "sand dunes wind"
-        ],
-        [
-          "workshop tools wood",
-          "wood workshop"
-        ],
-        [
-          "old propeller plane",
-          "propeller plane"
-        ],
-        [
-          "airplane",
-          "workshop"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-rowling",
-      "hook": "Bagaimana jika naskah yang kemudian dicintai banyak orang, pernah berulang kali ditolak, seolah ia tidak pantas lahir?",
-      "script": "Bagaimana jika naskah yang kemudian dicintai banyak orang, pernah berulang kali ditolak, seolah ia tidak pantas lahir? J.K. Rowling menulis Harry Potter di musim hidup yang berat, dan naskah itu ditolak sejumlah penerbit sebelum akhirnya diterima. Penolakan itu nyata. Ia bukan vonis terakhir tentang nilainya. [[Ditolak bukan berarti selesai. Kadang artinya kamu belum bertemu pintu yang tepat.]] Jika kamu baru saja ditolak, apa yang akan kamu kirim, perbaiki, atau coba lagi, sebelum kamu ikut menolak dirimu sendiri?",
-      "queries": [
-        "writing desk cafe",
-        "typewriter paper",
-        "old books stack",
-        "rain window writing",
-        "person writing notebook"
-      ],
-      "segments": [
-        [
-          "writing desk cafe",
-          "cafe writing"
-        ],
-        [
-          "typewriter paper",
-          "typewriter"
-        ],
-        [
-          "old books stack",
-          "old books"
-        ],
-        [
-          "rain window writing",
-          "rain window"
-        ],
-        [
-          "person writing notebook",
-          "writing notebook"
-        ],
-        [
-          "typewriter",
-          "books"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-edison-lampu",
-      "hook": "Bagaimana jika lampu yang kita anggap biasa, lahir dari orang yang menganggap ribuan percobaan gagal sebagai peta, bukan sebagai malu?",
-      "script": "Bagaimana jika lampu yang kita anggap biasa, lahir dari orang yang menganggap ribuan percobaan gagal sebagai peta, bukan sebagai malu? Thomas Edison dan timnya menguji banyak bahan, berulang-ulang, sebelum lampu pijar yang andal bisa dipakai luas. Yang kelihatan hanya terang di ujungnya. Yang tersembunyi adalah kesediaan untuk mencoba lagi tanpa merobek harga diri. [[Setiap percobaan yang gagal, bisa menjadi peta, jika kamu tidak kabur.]] Percobaan mana yang akan kamu catat dan ulang, alih-alih kamu kubur karena malu?",
-      "queries": [
-        "light bulb close up",
-        "workshop laboratory",
-        "sparks workshop",
-        "old factory lights",
-        "candle flame closeup"
-      ],
-      "segments": [
-        [
-          "light bulb close up",
-          "light bulb"
-        ],
-        [
-          "workshop laboratory",
-          "workshop"
-        ],
-        [
-          "sparks workshop",
-          "welding sparks"
-        ],
-        [
-          "old factory lights",
-          "factory lights"
-        ],
-        [
-          "candle flame closeup",
-          "candle flame"
-        ],
-        [
-          "light bulb",
-          "workshop"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-faraday",
-      "hook": "Bagaimana jika anak yang pernah bekerja di tempat penjilidan, bisa menyentuh ilmu yang mengubah cara kita memahami listrik?",
-      "script": "Bagaimana jika anak yang pernah bekerja di tempat penjilidan, bisa menyentuh ilmu yang mengubah cara kita memahami listrik? Michael Faraday tumbuh tanpa jalur istimewa, lalu merawat rasa ingin tahu sampai eksperimennya membuka jalan bagi pemahaman elektromagnetik. Asal yang sederhana bukan penghalang mutlak. Yang menghalangi, sering kali, adalah rasa bahwa kita tidak pantas belajar. [[Jangan biarkan asalmu memutus rasa ingin tahumu.]] Hal apa yang ingin kamu pahami lebih dalam minggu ini, meski kamu merasa datang dari belakang?",
-      "queries": [
-        "old books binding",
-        "science laboratory vintage",
-        "copper wire experiment",
-        "library shelves",
-        "candle reading"
-      ],
-      "segments": [
-        [
-          "old books binding",
-          "old books"
-        ],
-        [
-          "science laboratory vintage",
-          "old laboratory"
-        ],
-        [
-          "copper wire experiment",
-          "electric sparks"
-        ],
-        [
-          "library shelves",
-          "library"
-        ],
-        [
-          "candle reading",
-          "reading candle"
-        ],
-        [
-          "old books",
-          "laboratory"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-kartini",
-      "hook": "Bagaimana jika surat-surat yang ditulis dari rumah yang sempit, bisa menembus zaman, dan menagih kita untuk lebih berani belajar?",
-      "script": "Bagaimana jika surat-surat yang ditulis dari rumah yang sempit, bisa menembus zaman, dan menagih kita untuk lebih berani belajar? R.A. Kartini menulis tentang pendidikan dan martabat perempuan, di tengah batas yang nyata pada zamannya. Ia tidak menyelesaikan semua pekerjaan itu sendirian. Tetapi suaranya menjadi api yang dijaga orang-orang setelahnya. [[Menulis dan belajar, bisa menjadi perlawanan yang sunyi dan panjang.]] Kesempatan belajar mana yang sedang kamu tunda, yang sebenarnya sudah lebih terbuka daripada yang ia hadapi?",
-      "queries": [
-        "old letters writing",
-        "vintage desk candle",
-        "woman writing letter",
-        "traditional house window",
-        "sunrise through window"
-      ],
-      "segments": [
-        [
-          "old letters writing",
-          "handwriting letter"
-        ],
-        [
-          "vintage desk candle",
-          "desk candle"
-        ],
-        [
-          "woman writing letter",
-          "woman writing"
-        ],
-        [
-          "traditional house window",
-          "traditional house"
-        ],
-        [
-          "sunrise through window",
-          "window sunrise"
-        ],
-        [
-          "letter writing",
-          "window"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-hawking",
-      "hook": "Bagaimana jika tubuh yang semakin terbatas, tidak otomatis menutup kerja pikiran yang masih ingin bertanya?",
-      "script": "Bagaimana jika tubuh yang semakin terbatas, tidak otomatis menutup kerja pikiran yang masih ingin bertanya? Stephen Hawking hidup dengan penyakit motor neuron, dan tetap merawat kerja ilmiah serta suaranya kepada publik. Ini bukan romansa bahwa sakit selalu membuat orang hebat. Ini pengingat yang lebih jujur: yang tersisa, jika dijaga, masih bisa bermakna. [[Keterbatasan boleh nyata. Kerja yang tersisa juga boleh terus hidup.]] Jika satu kemampuanmu meredup, apa yang masih bisa kamu kerjakan dengan yang masih patuh pada kehendakmu?",
-      "queries": [
-        "starry sky night",
-        "galaxy stars",
-        "silhouette sunset thinking",
-        "old library cosmos book",
-        "night sky thinking"
-      ],
-      "segments": [
-        [
-          "starry sky night",
-          "starry sky"
-        ],
-        [
-          "galaxy stars",
-          "galaxy"
-        ],
-        [
-          "silhouette sunset thinking",
-          "silhouette sunset"
-        ],
-        [
-          "old library cosmos book",
-          "old books"
-        ],
-        [
-          "night sky thinking",
+          "milky way",
           "night sky"
         ],
         [
-          "galaxy",
+          "sunrise sun",
+          "sun light"
+        ],
+        [
+          "night sky",
+          "stars"
+        ],
+        [
+          "milky way stars",
           "starry sky"
         ]
       ]
     },
     {
-      "id": "kisah-malala",
-      "hook": "Bagaimana jika hak untuk belajar, bagi sebagian orang, pernah harus dibayar dengan keberanian yang tidak semestinya diminta dari seorang anak?",
-      "script": "Bagaimana jika hak untuk belajar, bagi sebagian orang, pernah harus dibayar dengan keberanian yang tidak semestinya diminta dari seorang anak? Malala Yousafzai menyuarakan pendidikan perempuan, selamat dari serangan yang ingin membungkamnya, lalu tetap berbicara. Ini bukan undangan mencari bahaya. [[Jangan remehkan pintu belajar yang sudah ada di tanganmu.]] Kesempatan mana yang akan kamu ambil sungguh-sungguh minggu ini, sebelum kamu menganggapnya biasa?",
+      "id": "space-andromeda",
+      "hook": "Galaksi Andromeda... perlahan sedang mendekat ke Bima Sakti.",
+      "script": "Tahukah kamu, galaksi tetangga kita sedang bergerak mendekat? Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer per detik. Ini bukan tabrakan yang akan terjadi besok. Para astronom memperkirakan keduanya akan mulai bertemu... dalam waktu sekitar empat miliar tahun. Bintang-bintang di dalamnya jarang saling bertumbukan, karena jarak antarbintang sangat luas. Yang berubah kelak adalah bentuk galaksi kita. [[Dua galaksi bisa saling mendekat, meski malam ini langit terasa tenang.]] Kalau Andromeda terlihat sebagai kabut redup di langit, maukah kamu mengingat... itu rumah bintang yang sedang dalam perjalanan?",
       "queries": [
-        "empty classroom desks",
-        "children walking school",
-        "open book sunlight",
-        "pencil writing notebook",
-        "sunrise school path"
+        "andromeda",
+        "spiral galaxy",
+        "galaxy",
+        "galaxies",
+        "deep space"
       ],
       "segments": [
         [
-          "empty classroom desks",
-          "classroom desks"
+          "spiral galaxy",
+          "galaxy"
         ],
         [
-          "children walking school",
-          "school children"
+          "andromeda",
+          "galaxies"
         ],
         [
-          "open book sunlight",
-          "open book"
+          "deep space",
+          "galaxy"
         ],
         [
-          "pencil writing notebook",
-          "writing pencil"
+          "night sky galaxy",
+          "stars"
         ],
         [
-          "sunrise school path",
-          "path sunrise"
+          "spiral galaxy",
+          "deep space"
         ],
         [
-          "open book",
-          "classroom"
+          "galaxies",
+          "stars galaxy"
         ]
       ]
     },
     {
-      "id": "kisah-honda",
-      "hook": "Bagaimana jika pabrik yang runtuh dan usaha yang gagal, justru menjadi tanah bagi orang yang menolak selesai di situ?",
-      "script": "Bagaimana jika pabrik yang runtuh dan usaha yang gagal, justru menjadi tanah bagi orang yang menolak selesai di situ? Soichiro Honda menghadapi kegagalan usaha dan kehancuran pabrik pada masanya, lalu membangun kembali jalan menuju perusahaan yang kita kenal. Memulai lagi bukan menyangkal luka. Ia adalah keputusan untuk tidak membiarkan runtuhan itu menjadi nama terakhirmu. [[Kamu boleh jatuh. Jangan tinggal di reruntuhan.]] Jika kamu sedang berdiri di antara yang rusak, langkah pertama apa yang akan kamu ambil untuk merakit lagi?",
+      "id": "space-voyager",
+      "hook": "Voyager 1 sudah meninggalkan heliosfer... membawa pesan dari Bumi.",
+      "script": "Tahukah kamu, ada pesawat buatan manusia yang sudah keluar dari gelembung Matahari? Voyager 1 diluncurkan tahun 1977, lalu melewati batas heliosfer... wilayah di mana angin Matahari masih mendominasi. Di dalamnya tersimpan Golden Record, piringan berisi suara, musik, dan gambar dari Bumi, jika suatu saat ditemukan makhluk lain. Pesawat itu masih mengirim data, meski sinyalnya butuh lebih dari hari untuk pulang. [[Pesan paling jauh dari manusia, sedang mengambang di ruang antarbintang.]] Jika suatu saat bunyi itu terdengar di tempat yang tak kita kenal, kira-kira bagian Bumi mana yang paling layak kita kirim?",
       "queries": [
-        "motorcycle road mountain",
-        "mechanic workshop",
-        "factory workshop sparks",
-        "vintage motorcycle",
-        "city traffic night"
+        "spacecraft",
+        "space probe",
+        "satellite space",
+        "deep space",
+        "solar system"
       ],
       "segments": [
         [
-          "motorcycle road mountain",
-          "motorcycle mountain"
+          "spacecraft",
+          "space probe"
         ],
         [
-          "mechanic workshop",
-          "mechanic"
+          "solar system",
+          "sun space"
         ],
         [
-          "factory workshop sparks",
-          "factory sparks"
+          "earth from space",
+          "planet earth"
         ],
         [
-          "vintage motorcycle",
-          "motorcycle"
+          "deep space",
+          "stars"
         ],
         [
-          "city traffic night",
-          "city night"
+          "satellite space",
+          "spacecraft"
         ],
         [
-          "motorcycle",
-          "workshop"
+          "deep space stars",
+          "space"
         ]
       ]
     },
     {
-      "id": "kisah-kfc-sanders",
-      "hook": "Bagaimana jika resep yang kemudian terkenal, dibawa keliling oleh orang yang memulai lagi, di usia yang banyak orang anggap sudah terlambat?",
-      "script": "Bagaimana jika resep yang kemudian terkenal, dibawa keliling oleh orang yang memulai lagi, di usia yang banyak orang anggap sudah terlambat? Harland Sanders menawarkan resepnya dari satu pintu ke pintu lain, setelah banyak jalan lain tertutup. Memulai lebih tua bukan aib. Yang menyedihkan adalah menyerah hanya karena kalender. [[Tidak ada usia yang terlalu terlambat untuk mengetuk satu pintu lagi.]] Impian mana yang kamu kubur karena merasa terlambat, yang masih bisa kamu coba selangkah?",
+      "id": "space-lubang-hitam",
+      "hook": "Di lubang hitam... bahkan cahaya pun tidak bisa lepas.",
+      "script": "Bagaimana sebuah tempat bisa menahan cahaya, yang biasanya paling cepat di alam semesta? Lubang hitam lahir ketika materi yang sangat padat membuat gravitasi begitu kuat. Ada batas yang disebut horison peristiwa. Begitu sesuatu melewatinya, jalan pulang tidak lagi tersedia, termasuk bagi cahaya. Itulah sebabnya ia tampak hitam. Yang bisa kita pelajari justru ada di sekelilingnya, dari gas panas dan lengkungan ruang di luar batas itu. [[Bukan kegelapan yang menelan cahaya, melainkan gravitasi yang menutup jalan pulangnya.]] Kalau cahaya saja bisa kehilangan jalan keluar, apa lagi yang kita kira tak tertahankan... ternyata punya batas?",
       "queries": [
-        "highway road trip",
-        "small town diner",
-        "cooking kitchen rustic",
-        "old car highway",
-        "sunset road suitcase"
+        "black hole",
+        "event horizon",
+        "galaxy core",
+        "deep space",
+        "accretion disk"
       ],
       "segments": [
         [
-          "highway road trip",
-          "highway road"
+          "black hole",
+          "deep space"
         ],
         [
-          "small town diner",
-          "diner restaurant"
+          "galaxy",
+          "space gravity"
         ],
         [
-          "cooking kitchen rustic",
-          "cooking kitchen"
+          "black hole",
+          "event horizon"
         ],
         [
-          "old car highway",
-          "old car road"
+          "galaxy core",
+          "stars"
         ],
         [
-          "sunset road suitcase",
-          "sunset highway"
+          "deep space",
+          "black hole"
         ],
         [
-          "highway",
-          "kitchen"
+          "galaxy core",
+          "deep space"
         ]
       ]
     },
     {
-      "id": "kisah-katherine-johnson",
-      "hook": "Bagaimana jika angka-angka yang menolong manusia sampai ke orbit, dihitung oleh orang yang lama tidak diberi tempat di panggung?",
-      "script": "Bagaimana jika angka-angka yang menolong manusia sampai ke orbit, dihitung oleh orang yang lama tidak diberi tempat di panggung? Katherine Johnson menghitung lintasan untuk misi NASA, di masa ketika perempuan dan orang kulit hitam sering diremehkan di ruang kerja. Ketelitiannya tidak menunggu pujian dulu, baru bekerja. [[Kerja yang cermat, pada waktunya, lebih keras daripada prasangka.]] Jika kamu merasa tidak dilihat, kerja bermutu apa yang tetap akan kamu selesaikan, sampai hasilnya sulit diabaikan?",
+      "id": "space-cincin-saturnus",
+      "hook": "Cincin Saturnus yang tampak padat... justru sangat tipis.",
+      "script": "Pernahkah kamu melihat foto Saturnus, lalu mengira cincinnya seperti piringan tebal? Dari jauh ia tampak padat dan lebar. Padahal cincin itu tersusun dari es dan batu, dengan celah kosong di antaranya. Ketebalannya, di banyak bagian, hanya puluhan meter... sangat tipis dibanding diameternya yang ratusan ribu kilometer. Karena itu, jika dipandang dari sisi tertentu, cincin itu hampir menghilang. [[Yang tampak kokoh dari jauh, bisa jadi lembaran yang rapuh dari dekat.]] Lain kali kamu melihat Saturnus, maukah kamu membayangkan... betapa tipisnya mahkota itu sebenarnya?",
+      "queries": [
+        "saturn",
+        "saturn rings",
+        "planet rings",
+        "solar system",
+        "saturn planet"
+      ],
+      "segments": [
+        [
+          "saturn",
+          "saturn rings"
+        ],
+        [
+          "planet rings",
+          "saturn"
+        ],
+        [
+          "saturn rings",
+          "ice"
+        ],
+        [
+          "solar system",
+          "planets"
+        ],
+        [
+          "saturn planet",
+          "saturn"
+        ],
+        [
+          "planet rings",
+          "solar system"
+        ]
+      ]
+    },
+    {
+      "id": "space-olympus-mons",
+      "hook": "Gunung berapi tertinggi di tata surya... ada di Mars, bukan di Bumi.",
+      "script": "Tahukah kamu, puncak tertinggi di tata surya bukan Everest? Di Mars berdiri Olympus Mons, gunung berapi perisai yang tingginya sekitar dua puluh dua kilometer, hampir tiga kali Everest. Lerengnya landai, tetapi alasnya begitu luas hingga bisa menyaingi ukuran sebuah negara. Mars tidak punya lempeng tektonik seperti Bumi, jadi magma bisa menumpuk di satu tempat dalam waktu yang sangat lama. [[Gunung tertinggi yang kita kenal, justru tumbuh di dunia yang sekarang sunyi.]] Jika Olympus Mons ada di Bumi, kira-kira berapa lama pendakian yang akan kamu bayangkan?",
+      "queries": [
+        "mars planet",
+        "mars surface",
+        "olympus",
+        "volcano mountain",
+        "red planet"
+      ],
+      "segments": [
+        [
+          "mars planet",
+          "mars surface"
+        ],
+        [
+          "volcano",
+          "mountain aerial"
+        ],
+        [
+          "mars landscape",
+          "red planet"
+        ],
+        [
+          "mountain volcano",
+          "mars"
+        ],
+        [
+          "mars surface",
+          "red planet"
+        ],
+        [
+          "volcano mountain",
+          "mars planet"
+        ]
+      ]
+    },
+    {
+      "id": "space-bulan-wajah-sama",
+      "hook": "Kita selalu melihat wajah Bulan yang sama... dan itu bukan kebetulan.",
+      "script": "Pernahkah kamu bertanya, mengapa sisi jauh Bulan tidak pernah menghadap kita? Bulan berputar pada porosnya, tetapi waktunya hampir sama dengan waktu ia mengelilingi Bumi. Akibat gaya pasang gravitasi, rotasi dan orbitnya terkunci. Inilah yang disebut tidal locking. Jadi kita selalu melihat wajah yang hampir sama, bukan karena Bulan diam, melainkan karena dua gerakannya berjalan seirama. Sisi jauh itu ada, dan sudah dipotret pesawat ruang angkasa. [[Bulan tidak menyembunyikan wajahnya. Ia hanya berputar seirama dengan orbitnya.]] Malam ini, ketika kamu melihat bulan purnama, maukah kamu ingat bahwa ada sisi lain yang sedang menghadap ke ruang sunyi?",
+      "queries": [
+        "full moon",
+        "moon night",
+        "moon surface",
+        "crescent moon",
+        "moon close up"
+      ],
+      "segments": [
+        [
+          "full moon",
+          "moon night"
+        ],
+        [
+          "moon surface",
+          "moon close up"
+        ],
+        [
+          "crescent moon",
+          "moon"
+        ],
+        [
+          "night sky moon",
+          "full moon"
+        ],
+        [
+          "moon crater",
+          "moon surface"
+        ],
+        [
+          "moon night",
+          "stars moon"
+        ]
+      ]
+    },
+    {
+      "id": "space-venus-hari",
+      "hook": "Satu hari di Venus... lebih lama daripada satu tahunnya.",
+      "script": "Bagaimana jika satu hari di sebuah planet, lebih panjang dari satu tahunnya? Venus mengelilingi Matahari dalam waktu sekitar dua ratus dua puluh lima hari Bumi. Tetapi ia berputar pada porosnya sangat lambat, bahkan berlawanan arah dibanding Bumi. Satu putaran penuh, dari siang ke siang, memakan waktu lebih lama daripada satu tahun Venus. Akibatnya, kalender di sana akan terasa terbalik dari yang kita kenal. Atmosfernya yang tebal juga membuat permukaan itu sangat panas. [[Di Venus, tahun sudah selesai, sebelum satu hari sempat berakhir.]] Kalau waktu bisa berjalan seaneh itu, apa lagi yang kita anggap pasti... ternyata hanya kebiasaan Bumi?",
+      "queries": [
+        "venus",
+        "venus planet",
+        "planet venus",
+        "solar system",
+        "cloudy planet"
+      ],
+      "segments": [
+        [
+          "venus",
+          "venus planet"
+        ],
+        [
+          "planet venus",
+          "clouds planet"
+        ],
+        [
+          "solar system",
+          "planets"
+        ],
+        [
+          "venus planet",
+          "sky planet"
+        ],
+        [
+          "cloudy planet",
+          "venus"
+        ],
+        [
+          "solar system",
+          "venus"
+        ]
+      ]
+    },
+    {
+      "id": "space-hubble-deep-field",
+      "hook": "Di sepetak langit yang tampak kosong... tersembunyi ribuan galaksi.",
+      "script": "Pernahkah kamu menatap langit yang gelap, lalu mengira di situ tidak ada apa-apa? Tahun 1995, Teleskop Hubble diarahkan ke sepetak kecil langit yang tampak kosong, lalu memotretnya dalam waktu yang sangat lama. Hasilnya bukan kekosongan, melainkan ribuan galaksi, masing-masing berisi miliaran bintang. Cahaya beberapa di antaranya sudah berjalan sejak alam semesta masih muda. Survei serupa kemudian mengulang keajaiban itu di wilayah lain. [[Kekosongan di langit, sering hanya batas penglihatan kita.]] Jika sepetak kecil saja menyimpan ribuan galaksi, kira-kira berapa banyak dunia yang belum sempat kita lihat?",
+      "queries": [
+        "deep space",
+        "hubble",
+        "galaxies",
+        "spiral galaxy",
+        "stars galaxy"
+      ],
+      "segments": [
+        [
+          "deep space",
+          "galaxies"
+        ],
+        [
+          "spiral galaxy",
+          "galaxy"
+        ],
+        [
+          "stars galaxy",
+          "deep space"
+        ],
+        [
+          "hubble",
+          "space telescope"
+        ],
+        [
+          "galaxies",
+          "stars"
+        ],
+        [
+          "deep space stars",
+          "spiral galaxy"
+        ]
+      ]
+    },
+    {
+      "id": "space-bintang-neutron",
+      "hook": "Satu sendok materi bintang neutron... bisa seberat sebuah gunung.",
+      "script": "Bagaimana jika satu sendok materi, lebih berat dari sebuah gunung? Bintang neutron adalah sisa inti bintang masif yang sudah meledak. Gravitasinya memadatkan materi hingga proton dan elektron bergabung menjadi neutron. Kepadatannya begitu ekstrem, sehingga satu sendok teh materinya, menurut perkiraan para astronom, bisa setara dengan massa sebuah gunung di Bumi. Ia juga bisa berputar puluhan kali dalam sedetik, dan memancarkan pulsa radio yang teratur. [[Ada benda di alam semesta yang kecil, tetapi hampir tak tertanggung bobotnya.]] Kalau materi bisa dipadatkan sejauh itu, apa lagi yang kita kira 'padat'... ternyata masih penuh ruang kosong?",
+      "queries": [
+        "neutron star",
+        "pulsar",
+        "supernova",
+        "deep space",
+        "stars explosion"
+      ],
+      "segments": [
+        [
+          "supernova",
+          "stars explosion"
+        ],
+        [
+          "deep space",
+          "stars"
+        ],
+        [
+          "neutron star",
+          "pulsar"
+        ],
+        [
+          "galaxy",
+          "deep space"
+        ],
+        [
+          "stars",
+          "space explosion"
+        ],
+        [
+          "deep space stars",
+          "galaxy"
+        ]
+      ]
+    }
+  ],
+  "mystery": [
+    {
+      "id": "mystery-moai-tubuh",
+      "hook": "Patung moai di Pulau Paskah... ternyata punya tubuh di bawah tanah.",
+      "script": "Pernahkah kamu melihat foto moai, lalu mengira itu hanya kepala raksasa? Banyak patung di Pulau Paskah memang tampak seperti kepala di atas tanah. Tetapi penggalian menunjukkan, sebagian memiliki tubuh dan tangan yang terpendam. Mereka diukir dari tuf vulkanik, lalu dipindahkan dan didirikan oleh masyarakat Rapa Nui. Bagian bawahnya tertutup tanah dan longsoran seiring waktu, bukan karena sengaja disembunyikan sebagai teka-teki modern. [[Yang kita kira hanya wajah, ternyata punya badan yang lama tertutup tanah.]] Kalau moai saja bisa disalahpahami dari foto, artefak apa lagi yang kita nilai... hanya dari bagian yang terlihat?",
+      "queries": [
+        "easter island moai",
+        "moai statue",
+        "rapa nui moai",
+        "easter island statue",
+        "stone head statue"
+      ],
+      "segments": [
+        [
+          "easter island moai",
+          "moai statue"
+        ],
+        [
+          "rapa nui moai",
+          "moai"
+        ],
+        [
+          "easter island statue",
+          "moai"
+        ],
+        [
+          "moai statue",
+          "stone statue"
+        ],
+        [
+          "easter island moai",
+          "rapa nui"
+        ],
+        [
+          "moai",
+          "easter island moai"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-antikythera",
+      "hook": "Sebuah mesin kuno dari kapal karam... ternyata bisa menghitung langit.",
+      "script": "Tahukah kamu, lebih dari dua ribu tahun lalu sudah ada mesin penghitung gerak langit? Perangkat Antikythera ditemukan di kapal karam dekat Yunani, berupa roda gigi perunggu yang berkarat. Setelah diteliti, para ahli melihat itu bukan perhiasan, melainkan kalkulator astronomi. Ia bisa mengikuti gerak Matahari, Bulan, dan prediksi gerhana, dengan rangkaian gigi yang sangat rapi untuk zamannya. Banyak mesin serupa mungkin sudah hilang, jadi ia tampak seperti muncul terlalu cepat dalam sejarah. [[Teknologi canggih bukan hanya milik zaman kita. Kadang ia tertinggal di dasar laut.]] Jika orang dahulu sudah merakit langit ke dalam roda gigi, pengetahuan apa lagi yang mungkin hilang sebelum sempat kita baca?",
+      "queries": [
+        "antikythera",
+        "ancient gear",
+        "bronze mechanism",
+        "ancient machine",
+        "shipwreck artifact"
+      ],
+      "segments": [
+        [
+          "ancient gear",
+          "bronze mechanism"
+        ],
+        [
+          "shipwreck artifact",
+          "underwater wreck"
+        ],
+        [
+          "ancient machine",
+          "gears"
+        ],
+        [
+          "bronze mechanism",
+          "ancient gear"
+        ],
+        [
+          "museum artifact",
+          "ancient machine"
+        ],
+        [
+          "shipwreck",
+          "ancient"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-gobekli-tepe",
+      "hook": "Göbekli Tepe lebih tua dari banyak kota... dan lebih tua dari Stonehenge.",
+      "script": "Bagaimana jika monumen batu raksasa sudah dibangun, sebelum kota-kota besar berdiri? Göbekli Tepe di Turki Tenggara berusia lebih dari sebelas ribu tahun, lebih tua dari Piramida Giza dan Stonehenge. Tiang-tiang batunya memuat ukiran hewan, dan situs itu dibangun oleh masyarakat yang masih banyak berburu dan meramu. Temuan ini memaksa para sejarawan meninjau ulang anggapan lama, bahwa bangunan megah baru muncul setelah pertanian mapan. [[Yang kita kira awal peradaban, ternyata sudah didahului batu yang lebih tua.]] Jika orang tiga belas ribu tahun lalu sudah mampu merancang tempat seperti ini, apa lagi yang terlalu cepat kita anggap mustahil?",
+      "queries": [
+        "gobekli tepe",
+        "stone pillars",
+        "ancient temple stone",
+        "t shaped pillar",
+        "ancient ruins turkey"
+      ],
+      "segments": [
+        [
+          "gobekli tepe",
+          "stone pillars"
+        ],
+        [
+          "ancient temple stone",
+          "stone ruins"
+        ],
+        [
+          "t shaped pillar",
+          "stone carving"
+        ],
+        [
+          "ancient ruins",
+          "stone temple"
+        ],
+        [
+          "stone pillars",
+          "ancient site"
+        ],
+        [
+          "archaeology ruins",
+          "stone"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-garis-nazca",
+      "hook": "Garis Nazca hanya jelas terlihat... jika kamu memandangnya dari atas.",
+      "script": "Pernahkah kamu mendengar gambar raksasa di gurun, yang baru jelas dari udara? Di gurun Nazca, Peru, masyarakat kuno membuat garis dan bentuk hewan dengan memindahkan batu permukaan, sehingga tanah yang lebih pucat tampak. Beberapa figur memanjang ratusan meter. Dari tanah, banyak yang hanya terlihat sebagai jalur. Dari atas, burung, monyet, dan pola geometris baru merakit jadi gambar. Fungsinya masih diperdebatkan, dari rute ritual sampai penanda astronomis, tanpa satu jawaban tunggal yang sudah final. [[Ada pesan yang baru terbaca, jika kamu berani mengubah ketinggian pandang.]] Kalau sebuah karya butuh jarak untuk dipahami, hal apa dalam hidupmu yang juga hanya jelas... setelah dilihat dari lebih jauh?",
+      "queries": [
+        "nazca lines",
+        "nazca desert",
+        "nazca geoglyph",
+        "peru desert lines",
+        "aerial desert lines"
+      ],
+      "segments": [
+        [
+          "nazca lines",
+          "nazca geoglyph"
+        ],
+        [
+          "nazca desert",
+          "peru desert lines"
+        ],
+        [
+          "aerial desert lines",
+          "nazca"
+        ],
+        [
+          "geoglyph",
+          "desert drawing"
+        ],
+        [
+          "nazca lines",
+          "aerial desert"
+        ],
+        [
+          "peru desert",
+          "nazca"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-stonehenge",
+      "hook": "Batu-batu Stonehenge datang dari jauh... dan sejajar dengan titik balik matahari.",
+      "script": "Tahukah kamu, Stonehenge bukan tumpukan batu lokal yang kebetulan indah? Sebagian batu besar, yang disebut sarsen, berasal dari wilayah yang masih dalam jangkauan puluhan kilometer. Sedangkan batu biru yang lebih kecil, datang dari perbukitan di Wales, jauh lebih jauh lagi. Susunannya bersejajar dengan matahari terbit di titik balik musim panas, dan matahari terbenam di titik balik musim dingin. Itu bukan bukti sihir, melainkan perencanaan yang cermat, diulang selama berabad-abad. [[Lingkaran itu adalah kalender batu, yang masih bekerja setiap tahun.]] Jika orang zaman batu sudah merakit langit ke dalam arsitektur, apa lagi yang kita remehkan... hanya karena usianya tua?",
+      "queries": [
+        "stonehenge",
+        "stonehenge sunrise",
+        "standing stones",
+        "stone circle",
+        "ancient stone monument"
+      ],
+      "segments": [
+        [
+          "stonehenge",
+          "stone circle"
+        ],
+        [
+          "stonehenge sunrise",
+          "stonehenge"
+        ],
+        [
+          "standing stones",
+          "ancient stone monument"
+        ],
+        [
+          "stone circle",
+          "mist stones"
+        ],
+        [
+          "stonehenge",
+          "standing stones"
+        ],
+        [
+          "ancient monument",
+          "stonehenge"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-batu-rosetta",
+      "hook": "Batu Rosetta memuat satu teks... dalam tiga tulisan sekaligus.",
+      "script": "Bagaimana sebuah batu bisa membuka bahasa yang sudah bisu berabad-abad? Batu Rosetta memuat dekrit yang sama dalam hieroglif Mesir, tulisan demotik, dan bahasa Yunani. Karena Yunani masih bisa dibaca, para ahli punya kunci untuk membandingkan tanda demi tanda. Kerja Jean-François Champollion, bersama temuan para peneliti lain, membuka jalan agar hieroglif bisa dibaca kembali. Tanpa teks yang berlapis itu, banyak prasasti Mesir mungkin tetap tertutup. [[Kadang satu terjemahan, bisa menghidupkan peradaban yang suaranya sudah lama hilang.]] Jika sebuah bahasa bisa tidur selama berabad-abad lalu bangun lagi, cerita apa lagi yang mungkin masih menunggu kuncinya?",
+      "queries": [
+        "rosetta stone",
+        "egyptian hieroglyphs",
+        "hieroglyphs",
+        "ancient egypt writing",
+        "egyptian artifact"
+      ],
+      "segments": [
+        [
+          "rosetta stone",
+          "egyptian artifact"
+        ],
+        [
+          "egyptian hieroglyphs",
+          "hieroglyphs"
+        ],
+        [
+          "ancient egypt writing",
+          "hieroglyphs"
+        ],
+        [
+          "rosetta stone",
+          "museum artifact"
+        ],
+        [
+          "egyptian temple",
+          "hieroglyphs"
+        ],
+        [
+          "ancient egypt",
+          "hieroglyphs"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-pompeii",
+      "hook": "Pompeii tidak hilang... ia terawetkan oleh letusan yang menenggelamkannya.",
+      "script": "Tahukah kamu, kota yang terkubur bisa justru menjadi arsip paling jujur? Tahun 79 M, Gunung Vesuvius meletus dan menimbun Pompeii dengan abu serta batu apung. Banyak orang tidak sempat pergi. Ironisnya, lapisan itu menutup rumah, jalan, tulisan dinding, bahkan cetakan tubuh, sehingga kehidupan sehari-hari terawetkan. Yang kita lihat bukan hanya bencana, melainkan kota Romawi yang terhenti di tengah hari. [[Kadang kehancuran yang cepat, menyimpan detail yang waktu biasa menghapusnya.]] Jika sebuah kota bisa berbicara setelah dua ribu tahun, kira-kira jejak apa dari harimu yang pantas bertahan?",
+      "queries": [
+        "pompeii",
+        "vesuvius",
+        "pompeii ruins",
+        "volcano eruption",
+        "roman ruins pompeii"
+      ],
+      "segments": [
+        [
+          "vesuvius",
+          "volcano eruption"
+        ],
+        [
+          "pompeii",
+          "pompeii ruins"
+        ],
+        [
+          "roman ruins pompeii",
+          "pompeii"
+        ],
+        [
+          "volcano eruption",
+          "ash volcano"
+        ],
+        [
+          "pompeii ruins",
+          "ancient ruins"
+        ],
+        [
+          "vesuvius",
+          "pompeii"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "hook": "Machu Picchu tersembunyi di puncak Andes... hingga awal abad kedua puluh.",
+      "script": "Pernahkah kamu membayangkan sebuah kota batu, yang hampir terlupakan di atas awan? Machu Picchu dibangun pada abad kelima belas oleh masyarakat Inka, di punggung gunung Peru yang curam. Teras-terasnya menahan tanah dan air, dan batunya disesuaikan tanpa semen modern. Setelah kekuasaan Inka runtuh, tempat itu tidak masuk peta dunia luar untuk waktu yang lama, sampai Hiram Bingham memperkenalkannya secara luas pada tahun 1911. Penduduk setempat tentu sudah mengenalnya. [[Ada keajaiban yang tidak hilang, melainkan hanya keluar dari pandangan orang jauh.]] Jika sebuah kota bisa tersembunyi di puncak, tempat apa lagi yang kita kira kosong... hanya karena kita belum menaikinya?",
+      "queries": [
+        "machu picchu",
+        "machu picchu ruins",
+        "inca ruins",
+        "andes ruins",
+        "peru ruins"
+      ],
+      "segments": [
+        [
+          "machu picchu",
+          "machu picchu ruins"
+        ],
+        [
+          "inca ruins",
+          "andes ruins"
+        ],
+        [
+          "peru ruins",
+          "machu picchu"
+        ],
+        [
+          "andes mountains",
+          "machu picchu"
+        ],
+        [
+          "inca stone",
+          "stone ruins"
+        ],
+        [
+          "machu picchu",
+          "cloud mountains"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-angkor",
+      "hook": "Angkor bukan hanya satu kuil... melainkan sebuah kota air yang raksasa.",
+      "script": "Tahukah kamu, Angkor Wat hanyalah bagian dari kota yang jauh lebih luas? Di Kamboja, peradaban Khmer membangun jaringan kuil, kanal, dan waduk yang menopang penduduk dalam jumlah besar. Citra satelit dan penelitian arkeologi menunjukkan bekas kota yang membentang jauh di luar satu candi yang terkenal. Air diatur dengan teliti, agar sawah dan kuil bisa hidup bersama di iklim yang berubah-ubah. [[Yang kita kira satu bangunan indah, sering adalah ibukota yang sudah kehilangan suaranya.]] Jika Angkor bisa menata air untuk merawat sebuah peradaban, pelajaran apa yang bisa kita ambil... tentang cara merawat kota kita sendiri?",
+      "queries": [
+        "angkor wat",
+        "angkor",
+        "khmer temple",
+        "cambodia temple",
+        "tree temple ruins"
+      ],
+      "segments": [
+        [
+          "angkor wat",
+          "angkor"
+        ],
+        [
+          "khmer temple",
+          "cambodia temple"
+        ],
+        [
+          "tree temple ruins",
+          "temple roots"
+        ],
+        [
+          "angkor",
+          "temple ruins"
+        ],
+        [
+          "jungle temple",
+          "angkor wat"
+        ],
+        [
+          "stone temple",
+          "cambodia"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-borobudur",
+      "hook": "Candi Borobudur disusun dari jutaan batu... tanpa perekat modern.",
+      "script": "Pernahkah kamu berjalan di Borobudur, lalu bertanya bagaimana batu-batu itu saling mengunci? Candi ini dibangun sekitar abad kedelapan dan kesembilan, dari jutaan blok andesit yang dipasang rapat, dengan relief yang memuat ajaran dan kehidupan masa itu. Bentuknya berundak menuju stupa di puncak, seperti perjalanan dari dunia biasa menuju ketenangan. Ia sempat tertutup abu dan tanah, lalu dipugar dalam kerja panjang yang melibatkan banyak generasi. [[Batu yang disusun dengan sabar, bisa berbicara lebih lama daripada kerajaannya.]] Jika nenek moyang bisa merakit gunung buatan tanpa mesin modern, karya sabar apa yang sedang kamu tunda... hanya karena hasilnya tidak instan?",
+      "queries": [
+        "borobudur",
+        "borobudur sunrise",
+        "buddhist temple",
+        "stone stupa",
+        "java temple"
+      ],
+      "segments": [
+        [
+          "borobudur",
+          "borobudur sunrise"
+        ],
+        [
+          "borobudur sunrise",
+          "buddhist temple"
+        ],
+        [
+          "buddhist temple",
+          "stone stupa"
+        ],
+        [
+          "stone stupa",
+          "java temple"
+        ],
+        [
+          "java temple",
+          "borobudur"
+        ],
+        [
+          "borobudur",
+          "borobudur"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-tunguska",
+      "hook": "Ledakan Tunguska merobohkan hutan... tanpa meninggalkan kawah yang jelas.",
+      "script": "Bagaimana sebuah ledakan meratakan hutan, tetapi hampir tidak meninggalkan kawah? Pada tahun 1908, di Siberia, suatu ledakan merobohkan pohon dalam radius puluhan kilometer. Saksi melihat bola api dan merasakan gelombang udara yang jauh. Penjelasan yang paling diterima adalah benda langit, komet atau asteroid, yang meledak di udara sebelum menyentuh tanah. Karena itu kawah besar tidak terbentuk, tetapi hutan tetap roboh dari atas. Penelitian masih menyempurnakan detailnya, tanpa perlu menambah mitos. [[Kadang kehancuran terbesar datang dari langit, lalu menghilang sebelum menyentuh tanah.]] Jika suatu peristiwa bisa begitu dahsyat dan tetap sempat disalahpahami, fakta apa lagi yang butuh bukti... bukan cerita yang meriah?",
+      "queries": [
+        "fallen trees",
+        "forest destruction",
+        "siberia forest",
+        "meteor",
+        "flattened forest"
+      ],
+      "segments": [
+        [
+          "fallen trees",
+          "flattened forest"
+        ],
+        [
+          "forest destruction",
+          "broken trees"
+        ],
+        [
+          "meteor",
+          "fireball sky"
+        ],
+        [
+          "taiga forest",
+          "siberia forest"
+        ],
+        [
+          "fallen trees",
+          "forest"
+        ],
+        [
+          "meteor sky",
+          "night sky"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-tentara-terakota",
+      "hook": "Tentara terakota tidak dicetak sama... masing-masing punya wajah sendiri.",
+      "script": "Bayangkan ribuan prajurit tanah liat, berdiri dalam diam, di dekat makam seorang kaisar. Tentara terakota Qin Shi Huang tidak dibuat identik. Wajah, rambut, dan detail seragamnya berbeda-beda. Ada pemanah, prajurit infanteri, dan kuda perang... barisan yang disusun seperti pasukan sungguhan. Mereka dikubur untuk menemani penguasa, lebih dari dua ribu tahun lalu, lalu terkubur hingga ditemukan pada tahun tujuh puluh empat. Cat warna-warninya banyak yang pudar begitu terkena udara. Sebuah pasukan yang tidak pernah berjalan... namun berhasil menembus waktu, dan membuat kita terdiam di hadapannya.",
+      "queries": [
+        "terracotta army",
+        "terracotta warriors",
+        "terra cotta soldiers",
+        "qin warriors",
+        "xi an warriors"
+      ],
+      "segments": [
+        [
+          "terracotta army",
+          "terracotta warriors"
+        ],
+        [
+          "terra cotta soldiers",
+          "terracotta"
+        ],
+        [
+          "qin warriors",
+          "terracotta army"
+        ],
+        [
+          "terracotta warriors",
+          "china warriors"
+        ],
+        [
+          "terra cotta",
+          "soldiers statue"
+        ],
+        [
+          "terracotta army",
+          "ancient army"
+        ]
+      ],
+      "excluded": true,
+      "posted": true,
+      "exclude_reason": "Already posted (Reel 1473503591415603); do not repeat."
+    },
+    {
+      "id": "mystery-petra",
+      "hook": "Kota Petra diukir pada tebing merah jambu... bukan dibangun batu demi batu.",
+      "script": "Pernahkah kamu melihat kota yang dipahat langsung pada tebing batu merah muda? Itulah Petra, di Yordania, dibangun oleh bangsa Nabatean sebagai pusat dagang yang kaya. Fasad khazanahnya, Al-Khazneh, muncul di ujung siq, celah sempit di antara tebing. Ada makam, kuil, dan sistem air yang cerdas di gurun. Kemudian kota itu meredup, tertutup debu dan waktu, sampai dunia modern menemukannya kembali. Bukan istana dari bata yang ditumpuk... melainkan gunung yang diubah menjadi pintu, tiang, dan bayangan. Perdagangannya merawat kota itu, sampai jalur dan kekuasaan bergeser. Yang tersisa adalah batu yang masih menyambut langkah.",
+      "queries": [
+        "petra",
+        "petra jordan",
+        "al khazneh",
+        "nabatean",
+        "rock cut temple"
+      ],
+      "segments": [
+        [
+          "petra",
+          "petra jordan"
+        ],
+        [
+          "al khazneh",
+          "petra"
+        ],
+        [
+          "rock cut temple",
+          "petra"
+        ],
+        [
+          "siq petra",
+          "canyon petra"
+        ],
+        [
+          "petra jordan",
+          "desert temple"
+        ],
+        [
+          "rock temple",
+          "petra"
+        ]
+      ],
+      "excluded": true,
+      "posted": true,
+      "exclude_reason": "Already posted (Reel 1131921162935718); do not repeat."
+    }
+  ],
+  "nature": [
+    {
+      "id": "nature-tardigrada",
+      "hook": "Tardigrada bisa bertahan di luar angkasa... dalam keadaan hampir mati suri.",
+      "script": "Pernahkah kamu mendengar hewan yang hampir tak terlihat, tetapi tahan terhadap kondisi ekstrem? Tardigrada, atau beruang air, adalah hewan mikroskopis yang bisa memasuki keadaan yang disebut kriptobiosis. Tubuhnya mengering, metabolismenya hampir berhenti, lalu ia bisa bertahan terhadap kekeringan, suhu ekstrem, bahkan paparan di luar angkasa pada percobaan di stasiun orbit. Itu bukan berarti ia kebal tanpa batas. Tetapi kemampuannya memperbaiki diri setelah kondisi buruk, membuatnya salah satu hewan paling tahan yang kita kenal. [[Makhluk paling tangguh, kadang lebih kecil dari titik di ujung jarimu.]] Jika hidup bisa bertahan dengan cara hampir berhenti, apa lagi yang kita kira sudah selesai... ternyata hanya sedang menunggu kondisi yang tepat?",
+      "queries": [
+        "tardigrade",
+        "water bear",
+        "moss close up",
+        "microscopic animal",
+        "moss water"
+      ],
+      "segments": [
+        [
+          "moss close up",
+          "moss water"
+        ],
+        [
+          "tardigrade",
+          "water bear"
+        ],
+        [
+          "microscopic",
+          "water drop moss"
+        ],
+        [
+          "moss forest",
+          "moss"
+        ],
+        [
+          "water droplet",
+          "moss close up"
+        ],
+        [
+          "microscope",
+          "microscopic"
+        ]
+      ]
+    },
+    {
+      "id": "nature-tarian-lebah",
+      "hook": "Lebah bisa memberi tahu lokasi bunga... dengan menari.",
+      "script": "Tahukah kamu, lebah madu punya bahasa yang bisa dibaca dari gerak tubuh? Ketika seekor lebah penjelajah menemukan sumber nektar, ia kembali ke sarang dan menari. Tarian guncang, atau waggle dance, menunjukkan arah terhadap matahari, dan jarak dari lama dan intensitas gerakannya. Lebah lain membaca tarian itu, lalu terbang ke tempat yang sama. Ini salah satu contoh komunikasi simbolik yang paling jelas di dunia hewan, dan sudah diuji berulang kali. [[Peta yang akurat, bisa disampaikan tanpa peta, cukup dengan tubuh yang menari.]] Jika serangga kecil saja bisa berbagi arah dengan presisi, informasi penting apa yang sebenarnya ingin kamu sampaikan... dengan lebih jernih?",
+      "queries": [
+        "honey bee",
+        "bee flower",
+        "bees hive",
+        "honeybee dancing",
+        "bee close up"
+      ],
+      "segments": [
+        [
+          "honey bee",
+          "bee flower"
+        ],
+        [
+          "bee close up",
+          "honeybee"
+        ],
+        [
+          "bees hive",
+          "honeycomb"
+        ],
+        [
+          "bee flower",
+          "pollination"
+        ],
+        [
+          "honeybee",
+          "bees"
+        ],
+        [
+          "flowers bees",
+          "bee"
+        ]
+      ]
+    },
+    {
+      "id": "nature-kupu-kupu-monark",
+      "hook": "Kupu-kupu monark merantau ribuan kilometer... lintas generasi.",
+      "script": "Bagaimana sebuah perjalanan jauh diselesaikan, oleh yang tidak pernah melihat tujuan awalnya? Setiap tahun, kupu-kupu monark di Amerika Utara bermigrasi ribuan kilometer menuju hutan di Meksiko, atau ke pantai barat. Yang luar biasa, perjalanan pulang pergi itu melibatkan beberapa generasi. Kupu yang tiba di tempat musim dingin, bukan selalu individu yang sama dengan yang berangkat dari utara. Mereka memakai arah matahari, medan magnet, dan petunjuk alam lain. [[Ada peta yang diwariskan, meski sang pengembara belum pernah tiba di ujungnya.]] Jika seekor kupu-kupu bisa menempuh benua tanpa peta kertas, apa yang membuatmu ragu menempuh langkah yang jauh lebih dekat?",
+      "queries": [
+        "monarch butterfly",
+        "butterfly migration",
+        "monarch butterflies",
+        "orange butterfly",
+        "butterflies flowers"
+      ],
+      "segments": [
+        [
+          "monarch butterfly",
+          "orange butterfly"
+        ],
+        [
+          "monarch butterflies",
+          "butterfly migration"
+        ],
+        [
+          "butterflies flowers",
+          "butterfly"
+        ],
+        [
+          "orange butterfly",
+          "flower butterfly"
+        ],
+        [
+          "butterflies",
+          "monarch"
+        ],
+        [
+          "butterfly close up",
+          "monarch butterfly"
+        ]
+      ]
+    },
+    {
+      "id": "nature-pando",
+      "hook": "Hutan aspen yang tampak seperti banyak pohon... bisa jadi satu makhluk yang sama.",
+      "script": "Pernahkah kamu berjalan di hutan, lalu mengira setiap batang adalah individu yang terpisah? Di Utah, ada koloni aspen gemetar yang disebut Pando. Ribuan batang di permukaan, sebenarnya tersambung pada satu sistem akar. Secara massa, ia termasuk organisme hidup terbesar yang kita kenal. Daunnya bisa menguning bersamaan, karena mereka bagian dari tubuh yang sama. Usianya diperkirakan ribuan tahun, meski batang-batang barunya terus tumbuh dan mati. [[Kadang yang tampak seperti kerumunan, adalah satu kehidupan yang sangat tua.]] Jika sebuah makhluk bisa hidup dengan banyak tubuh sekaligus, bagaimana cara kita mengukur... apa arti menjadi 'satu'?",
+      "queries": [
+        "aspen forest",
+        "aspen trees",
+        "poplar forest",
+        "white bark trees",
+        "autumn aspen"
+      ],
+      "segments": [
+        [
+          "aspen forest",
+          "aspen trees"
+        ],
+        [
+          "autumn aspen",
+          "aspen"
+        ],
+        [
+          "white bark trees",
+          "aspen"
+        ],
+        [
+          "poplar forest",
+          "forest trees"
+        ],
+        [
+          "aspen trees",
+          "mountain forest"
+        ],
+        [
+          "autumn forest",
+          "aspen forest"
+        ]
+      ]
+    },
+    {
+      "id": "nature-aurora",
+      "hook": "Aurora bukan sihir langit... melainkan partikel Matahari yang menabrak atmosfer.",
+      "script": "Tahukah kamu, cahaya hijau dan merah di kutub, lahir dari cuaca antariksa? Matahari terus melepaskan partikel bermuatan dalam angin surya. Ketika partikel itu terbawa menuju kutub magnet Bumi, mereka menabrak gas di atmosfer atas. Oksigen dan nitrogen lalu memancarkan cahaya, dengan warna yang bergantung pada jenis gas dan ketinggiannya. Itulah aurora. Bukan api, bukan roh, melainkan fisika yang bisa dijelaskan, dan tetap indah. [[Langit bisa menyala, karena Bumi punya perisai magnet yang sedang bekerja.]] Lain kali kamu melihat foto aurora, maukah kamu ingat... itu jejak Matahari yang sedang menyentuh atmosfer kita?",
+      "queries": [
+        "aurora",
+        "northern lights",
+        "aurora borealis",
+        "aurora night",
+        "green aurora"
+      ],
+      "segments": [
+        [
+          "aurora",
+          "northern lights"
+        ],
+        [
+          "aurora borealis",
+          "aurora night"
+        ],
+        [
+          "green aurora",
+          "aurora"
+        ],
+        [
+          "night sky aurora",
+          "northern lights"
+        ],
+        [
+          "aurora borealis",
+          "stars aurora"
+        ],
+        [
+          "winter aurora",
+          "northern lights"
+        ]
+      ]
+    },
+    {
+      "id": "nature-gagak-alat",
+      "hook": "Beberapa gagak bisa membuat alat... lalu memakainya untuk mengambil makanan.",
+      "script": "Pernahkah kamu mengira, membuat alat hanya milik manusia? Gagak Kaledonia Baru diamati memotong ranting atau daun, lalu membentuknya menjadi kait untuk mengeluarkan makanan dari celah. Mereka juga bisa merencanakan langkah, dan dalam percobaan, memakai benda yang tepat untuk masalah yang ada di depan mereka. Itu bukan sulap sirkus. Itu kecerdasan yang tumbuh dari pengamatan, latihan, dan otak yang terorganisasi dengan cara lain. [[Kecerdasan tidak selalu berbicara. Kadang ia meruncingkan sebatang ranting.]] Jika seekor burung bisa memecahkan masalah dengan alat, apa lagi yang kita sebut 'hanya hewan'... padahal ia sedang berpikir?",
+      "queries": [
+        "crow",
+        "crow bird",
+        "raven",
+        "crow close up",
+        "black bird crow"
+      ],
+      "segments": [
+        [
+          "crow",
+          "crow bird"
+        ],
+        [
+          "raven",
+          "black bird crow"
+        ],
+        [
+          "crow close up",
+          "crow"
+        ],
+        [
+          "crow forest",
+          "crow"
+        ],
+        [
+          "raven bird",
+          "crow"
+        ],
+        [
+          "black bird",
+          "crow bird"
+        ]
+      ]
+    },
+    {
+      "id": "nature-bunglon",
+      "hook": "Bunglon mengubah warna... bukan hanya untuk bersembunyi.",
+      "script": "Tahukah kamu, perubahan warna bunglon bukan cuma kamuflase? Kulitnya punya lapisan sel dan kristal kecil yang bisa mengatur bagaimana cahaya dipantulkan. Warna bisa berubah karena suhu, kondisi tubuh, dan sinyal sosial, misalnya saat menantang saingan atau menarik pasangan. Bersembunyi memang salah satu manfaatnya, tetapi bukan satu-satunya bahasa. Matanya pun bisa bergerak mandiri, sehingga ia memantau dunia dari dua arah. [[Kulitnya bukan hanya baju. Ia papan sinyal yang hidup.]] Jika seekor hewan bisa bicara lewat warna, tanda apa yang sebenarnya kamu kirim... tanpa sempat kamu sadari?",
+      "queries": [
+        "chameleon",
+        "chameleon close up",
+        "chameleon color",
+        "chameleon eye",
+        "chameleon branch"
+      ],
+      "segments": [
+        [
+          "chameleon",
+          "chameleon close up"
+        ],
+        [
+          "chameleon color",
+          "chameleon"
+        ],
+        [
+          "chameleon eye",
+          "chameleon"
+        ],
+        [
+          "chameleon branch",
+          "chameleon"
+        ],
+        [
+          "reptile chameleon",
+          "chameleon"
+        ],
+        [
+          "green chameleon",
+          "chameleon close up"
+        ]
+      ]
+    },
+    {
+      "id": "nature-axolotl",
+      "hook": "Axolotl bisa menumbuhkan kembali kaki... bahkan sebagian jaringan tulang belakang.",
+      "script": "Bagaimana jika luka yang pada manusia meninggalkan bekas, pada hewan lain bisa kembali utuh? Axolotl, salamander air dari Meksiko, mampu meregenerasi kaki, ekor, dan dalam batas tertentu, bagian tulang belakang serta jaringan mata. Sel-sel di dekat luka membentuk massa yang disebut blastema, lalu menyusun ulang anggota tubuh yang hilang, sering tanpa jaringan parut yang kaku. Itulah sebabnya ia diteliti untuk kedokteran regeneratif. Habitat aslinya justru semakin terancam. [[Tubuh yang bisa membangun ulang dirinya, sedang mengajari sains cara memperbaiki yang rusak.]] Jika seekor hewan kecil bisa menumbuhkan kaki yang hilang, pertanyaan apa yang seharusnya kita jaga... agar pengetahuannya tidak ikut punah?",
+      "queries": [
+        "axolotl",
+        "axolotl underwater",
+        "salamander",
+        "pink salamander",
+        "aquatic salamander"
+      ],
+      "segments": [
+        [
+          "axolotl",
+          "axolotl underwater"
+        ],
+        [
+          "axolotl underwater",
+          "salamander"
+        ],
+        [
+          "salamander",
+          "pink salamander"
+        ],
+        [
+          "pink salamander",
+          "aquatic salamander"
+        ],
+        [
+          "aquatic salamander",
+          "axolotl"
+        ],
+        [
+          "axolotl",
+          "axolotl"
+        ]
+      ]
+    },
+    {
+      "id": "nature-platipus",
+      "hook": "Platipus bertelur, punya paruh seperti bebek... dan merasakan medan listrik.",
+      "script": "Pernahkah kamu mendengar hewan yang seolah dirakit dari beberapa makhluk sekaligus? Platipus adalah mamalia yang bertelur, menyusui anaknya, dan hidup banyak di air. Paruhnya yang empuk bisa mendeteksi medan listrik lemah dari otot mangsa, sehingga ia berburu bahkan dengan mata, telinga, dan hidung tertutup di bawah air. Jantan juga punya taji berbisa di kaki belakangnya, sesuatu yang jarang pada mamalia. [[Alam tidak wajib mematuhi kategori yang kita buat di buku.]] Jika platipus bisa menyatukan ciri yang kita kira tidak mungkin bertemu, apa lagi yang terlalu cepat kita anggap tidak masuk akal?",
+      "queries": [
+        "platypus",
+        "platypus swimming",
+        "platypus underwater",
+        "australian animal",
+        "river mammal"
+      ],
+      "segments": [
+        [
+          "platypus",
+          "platypus swimming"
+        ],
+        [
+          "platypus swimming",
+          "platypus underwater"
+        ],
+        [
+          "platypus underwater",
+          "australian animal"
+        ],
+        [
+          "australian animal",
+          "river mammal"
+        ],
+        [
+          "river mammal",
+          "platypus"
+        ],
+        [
+          "platypus",
+          "platypus"
+        ]
+      ]
+    },
+    {
+      "id": "nature-bambu",
+      "hook": "Beberapa jenis bambu bisa tumbuh hampir satu meter... dalam sehari.",
+      "script": "Tahukah kamu, ada tanaman yang pertumbuhannya bisa terlihat dalam hitungan jam? Beberapa spesies bambu, pada puncak pertumbuhannya, mampu memanjang hampir satu meter dalam sehari. Itu bukan sihir, melainkan sel-sel ruas yang sudah siap memanjang cepat ketika air dan musim mendukung. Akarnya merambat, dan batangnya yang berongga tetap kuat. Karena tumbuh cepat, bambu sering dipakai sebagai bahan bangunan dan serat. [[Yang tampak seperti keajaiban, sering adalah persiapan yang sudah lama menunggu musimnya.]] Jika sebatang bambu bisa meraih satu meter dalam sehari, pertumbuhan pelan apa dalam hidupmu yang sebenarnya sedang menunggu kondisi yang tepat?",
+      "queries": [
+        "bamboo",
+        "bamboo forest",
+        "bamboo grove",
+        "bamboo stems",
+        "green bamboo"
+      ],
+      "segments": [
+        [
+          "bamboo forest",
+          "bamboo grove"
+        ],
+        [
+          "bamboo stems",
+          "green bamboo"
+        ],
+        [
+          "bamboo",
+          "bamboo close up"
+        ],
+        [
+          "bamboo grove",
+          "sunlight bamboo"
+        ],
+        [
+          "green bamboo",
+          "forest bamboo"
+        ],
+        [
+          "bamboo forest",
+          "wind bamboo"
+        ]
+      ]
+    }
+  ],
+  "ocean": [
+    {
+      "id": "ocean-paus-biru",
+      "hook": "Paus biru adalah hewan terbesar yang pernah hidup di Bumi... lebih besar dari dinosaurus terbesar.",
+      "script": "Pernahkah kamu membayangkan hewan yang jantungnya sebesar motor kecil? Paus biru adalah hewan terbesar yang pernah kita ketahui, lebih panjang dan lebih berat dari dinosaurus terbesar yang sudah diukur. Ia memakan kril, hewan kecil yang disaring dalam jumlah sangat banyak, lalu mengubahnya menjadi tubuh raksasa. Suaranya yang rendah bisa merambat jauh di laut, sebagai panggilan di lautan yang gelap. Meski raksasa, ia tetap rentan terhadap kapal dan perubahan laut. [[Yang terbesar di Bumi, hidup dari yang hampir tak terlihat.]] Jika seekor paus bisa tumbuh dari makanan sebesar jari, apa arti sesungguhnya dari kata 'kecil'?",
+      "queries": [
+        "blue whale",
+        "whale underwater",
+        "blue whale ocean",
+        "whale krill",
+        "whale tail"
+      ],
+      "segments": [
+        [
+          "blue whale",
+          "blue whale ocean"
+        ],
+        [
+          "whale underwater",
+          "whale"
+        ],
+        [
+          "whale tail",
+          "whale"
+        ],
+        [
+          "ocean whale",
+          "blue whale"
+        ],
+        [
+          "krill",
+          "whale underwater"
+        ],
+        [
+          "whale surface",
+          "blue whale"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-kuda-laut-ayah",
+      "hook": "Pada kuda laut... justru pejantan yang mengandung dan merawat telur.",
+      "script": "Tahukah kamu, pada kuda laut, justru pejantan yang mengandung? Betina meletakkan telur ke dalam kantung pengeraman di perut jantan. Lalu pejantan yang merawatnya, mengatur kantung itu sampai anak-anak menetas. Ia berpegangan pada lamun dengan ekornya, dan tubuhnya meniru daun atau karang agar tidak mudah terlihat. Pola ini jarang di dunia hewan, tetapi sudah diamati dengan jelas. [[Kadang yang merawat kehidupan, bukan yang kita kira harus merawat.]] Jika alam sudah membalik peran yang kita anggap biasa, anggapan apa lagi yang perlu kamu periksa ulang?",
+      "queries": [
+        "seahorse",
+        "seahorse underwater",
+        "sea horse",
+        "seahorse close up",
+        "seahorse coral"
+      ],
+      "segments": [
+        [
+          "seahorse",
+          "seahorse underwater"
+        ],
+        [
+          "seahorse",
+          "sea horse"
+        ],
+        [
+          "seahorse close up",
+          "seahorse"
+        ],
+        [
+          "coral seahorse",
+          "seahorse"
+        ],
+        [
+          "seahorse grass",
+          "seahorse"
+        ],
+        [
+          "sea horse",
+          "underwater seahorse"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-palung-mariana",
+      "hook": "Palung Mariana lebih dalam... daripada ketinggian Everest.",
+      "script": "Bagaimana jika ada lembah di laut, yang lebih dalam dari gunung tertinggi di darat? Palung Mariana di Samudra Pasifik mencapai kedalaman sekitar sebelas kilometer. Jika Everest diletakkan di dasarnya, puncaknya masih di bawah permukaan. Di sana tekanan air sangat ekstrem, cahaya matahari tidak sampai, dan yang hidup adalah makhluk yang beradaptasi pada gelap dan dingin. Manusia sudah mengunjunginya dengan kendaraan khusus, tetapi sebagian besarnya masih jarang dijelajahi. [[Titik terendah di Bumi, justru tersembunyi di bawah air yang tampak biasa.]] Jika kita sudah memotret bulan lebih sering daripada dasar palung, apa lagi yang ternyata lebih asing... daripada yang jauh di langit?",
+      "queries": [
+        "mariana trench",
+        "deep ocean",
+        "deep sea",
+        "abyss underwater",
+        "deep sea floor"
+      ],
+      "segments": [
+        [
+          "deep ocean",
+          "abyss underwater"
+        ],
+        [
+          "deep sea",
+          "dark underwater"
+        ],
+        [
+          "deep sea floor",
+          "underwater abyss"
+        ],
+        [
+          "submersible",
+          "deep sea"
+        ],
+        [
+          "dark ocean",
+          "deep ocean"
+        ],
+        [
+          "deep sea",
+          "underwater"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-fitoplankton",
+      "hook": "Sekitar separuh oksigen di atmosfer Bumi... dihasilkan makhluk laut yang hampir tak terlihat.",
+      "script": "Pernahkah kamu mengira, oksigen yang kamu hirup hanya datang dari hutan? Hutan penting, tetapi fitoplankton di laut juga berfotosintesis dalam skala yang sangat besar. Makhluk mikroskopis ini menghasilkan sekitar separuh oksigen di atmosfer, sekaligus menjadi dasar rantai makanan laut. Ketika meledak populasinya, kadang laut berubah warna. Ketika terncam oleh suhu dan nutrisi yang berubah, dampaknya merambat ke ikan, paus, dan iklim. [[Napas kita, sebagian lahir dari lautan yang tidak kita lihat.]] Lain kali kamu menarik napas di tepi pantai, maukah kamu ingat... bahwa yang menjaga udara itu bisa lebih kecil dari titik air?",
+      "queries": [
+        "phytoplankton",
+        "plankton underwater",
+        "green ocean water",
+        "microscopic plankton",
+        "ocean surface algae"
+      ],
+      "segments": [
+        [
+          "plankton underwater",
+          "phytoplankton"
+        ],
+        [
+          "ocean surface algae",
+          "green ocean water"
+        ],
+        [
+          "microscopic plankton",
+          "plankton"
+        ],
+        [
+          "underwater particles",
+          "sunlight ocean"
+        ],
+        [
+          "blue ocean sunlight",
+          "plankton"
+        ],
+        [
+          "aerial green ocean",
+          "algal bloom"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-coelacanth",
+      "hook": "Ikan coelacanth dikira punah bersama dinosaurus... sampai tertangkap di abad kedua puluh.",
+      "script": "Tahukah kamu, ada ikan yang sempat dikira hanya fosil, lalu muncul hidup-hidup di jaring nelayan? Coelacanth dikenal dari catatan fosil, dan lama dianggap punah puluhan juta tahun lalu. Tahun 1938, seekor tertangkap di dekat Afrika Selatan, lalu populasi lain ditemukan di sekitar Indonesia. Ia hidup di laut dalam, bergerak pelan, dan bentuk tubuhnya mengingatkan pada kerabat tua. Bukan roh masa lalu, melainkan garis keturunan yang berhasil bertahan di tempat yang jarang kita jangkau. [[Yang kita nyatakan punah, kadang hanya tersembunyi di luar jangkauan kita.]] Jika seekor ikan bisa menghilang dari pengetahuan selama jutaan tahun, apa lagi yang terlalu cepat kita anggap sudah selesai?",
+      "queries": [
+        "coelacanth",
+        "deep sea fish",
+        "lobe finned fish",
+        "ancient fish",
+        "deep ocean fish"
+      ],
+      "segments": [
+        [
+          "deep sea fish",
+          "deep ocean fish"
+        ],
+        [
+          "coelacanth",
+          "ancient fish"
+        ],
+        [
+          "underwater cave fish",
+          "deep sea"
+        ],
+        [
+          "lobe finned fish",
+          "coelacanth"
+        ],
+        [
+          "deep sea",
+          "fish underwater"
+        ],
+        [
+          "ancient fish",
+          "underwater"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-bioluminesensi",
+      "hook": "Di laut dalam yang gelap... banyak hewan membuat cahayanya sendiri.",
+      "script": "Bagaimana kehidupan bisa berjalan, di tempat yang tidak pernah tersentuh matahari? Di laut dalam, banyak hewan memakai bioluminesensi, reaksi kimia di dalam tubuh yang menghasilkan cahaya. Ada yang memakainya untuk memikat mangsa, ada yang untuk komunikasi, ada yang untuk mengelabui pemangsa. Cahaya itu biasanya kebiruan kehijauan, karena panjang gelombang itu merambat lebih baik di air. Kita melihatnya sebagai keajaiban, tetapi bagi mereka, itu alat hidup sehari-hari. [[Di tempat tanpa matahari, kehidupan belajar menjadi lampunya sendiri.]] Jika alam bisa menyalakan cahaya dalam gelap total, kemampuan apa yang sebenarnya sedang kamu simpan... untuk saat yang paling sunyi?",
+      "queries": [
+        "bioluminescence",
+        "bioluminescent sea",
+        "glowing plankton",
+        "blue glowing ocean",
+        "night glowing waves"
+      ],
+      "segments": [
+        [
+          "bioluminescence",
+          "bioluminescent sea"
+        ],
+        [
+          "glowing plankton",
+          "blue glowing ocean"
+        ],
+        [
+          "night glowing waves",
+          "bioluminescence"
+        ],
+        [
+          "glowing water",
+          "plankton glow"
+        ],
+        [
+          "blue glowing ocean",
+          "night sea"
+        ],
+        [
+          "underwater bioluminescence",
+          "glowing"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "hook": "Hiu paus adalah ikan terbesar di laut... tetapi ia makan dengan menyaring plankton.",
+      "script": "Pernahkah kamu mengira, ikan terbesar pasti pamangsa yang ganas? Hiu paus bisa tumbuh lebih panjang dari sebuah bus, dan merupakan ikan terbesar yang hidup saat ini. Tetapi ia bukan pemburu yang merobek mangsa besar. Ia berenang dengan mulut terbuka, lalu menyaring plankton dan ikan kecil dari air. Bintik-bintik di kulitnya unik, seperti sidik jari, sehingga para peneliti bisa mengenali individu. Meski ramah bagi penyelam, ia tetap rentan terhadap kapal dan perburuan di sebagian perairan. [[Yang terbesar di lautan, hidup dari yang paling halus di air.]] Jika seekor raksasa bisa kenyang tanpa kekerasan, kekuatan apa lagi yang ternyata tidak butuh taring?",
+      "queries": [
+        "whale shark",
+        "whale shark underwater",
+        "whale shark swimming",
+        "spotted shark",
+        "whale shark plankton"
+      ],
+      "segments": [
+        [
+          "whale shark",
+          "whale shark underwater"
+        ],
+        [
+          "whale shark swimming",
+          "whale shark"
+        ],
+        [
+          "spotted shark",
+          "whale shark"
+        ],
+        [
+          "whale shark plankton",
+          "whale shark"
+        ],
+        [
+          "underwater shark gentle",
+          "whale shark"
+        ],
+        [
+          "coral whale shark",
+          "whale shark"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-ventilasi-hidrotermal",
+      "hook": "Di dasar laut yang gelap, ada cerobong panas... yang menghidupi ekosistem tanpa matahari.",
+      "script": "Tahukah kamu, ada kehidupan yang tidak bergantung pada fotosintesis? Di beberapa dasar laut, air laut meresap ke kerak bumi, dipanaskan, lalu menyembur kembali lewat cerobong hidrotermal. Air itu kaya mineral, dan mikroba memakai zat kimia, bukan cahaya matahari, sebagai sumber energi. Cacing tabung, kerang, dan udang hidup di sekitarnya, membentuk oase di gelap yang ekstrem. Temuan ini mengubah pemahaman kita tentang di mana kehidupan bisa muncul, termasuk di dunia lain. [[Hidup tidak selalu membutuhkan matahari. Kadang ia tumbuh di cerobong yang mendidih.]] Jika kehidupan bisa lahir di gelap dan panas dasar laut, di dunia mana lagi kita seharusnya mulai mencari?",
+      "queries": [
+        "hydrothermal vent",
+        "black smoker",
+        "deep sea vent",
+        "tube worms",
+        "deep sea chimney"
+      ],
+      "segments": [
+        [
+          "hydrothermal vent",
+          "black smoker"
+        ],
+        [
+          "deep sea vent",
+          "deep ocean"
+        ],
+        [
+          "tube worms",
+          "hydrothermal"
+        ],
+        [
+          "deep sea chimney",
+          "vents"
+        ],
+        [
+          "mineral vent",
+          "black smoker"
+        ],
+        [
+          "deep sea life",
+          "vent"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-udang-mantis",
+      "hook": "Pukulan udang mantis begitu cepat... sampai bisa membuat gelembung yang menyala sesaat.",
+      "script": "Pernahkah kamu mendengar hewan kecil, yang pukulannya termasuk yang tercepat di laut? Udang mantis memiliki lengan runcing atau menggada, yang dilontarkan dengan kecepatan sangat tinggi. Gerakannya begitu cepat hingga menghasilkan gelembung kavitasi, dan dalam kondisi tertentu, gelembung itu bisa menyala sesaat ketika pecah. Matanya juga luar biasa, dengan lebih banyak jenis reseptor warna daripada manusia, sehingga ia melihat dunia dalam lapisan yang tidak kita miliki. [[Ada petarung di terumbu, yang senjatanya lebih cepat dari kedipan mata.]] Jika seekor udang bisa melihat warna yang tidak ada dalam kamus kita, berapa banyak dunia yang sebenarnya sedang terjadi... di luar jangkauan indera manusia?",
+      "queries": [
+        "mantis shrimp",
+        "mantis shrimp underwater",
+        "coral reef shrimp",
+        "colorful reef",
+        "tropical reef"
+      ],
+      "segments": [
+        [
+          "mantis shrimp",
+          "mantis shrimp underwater"
+        ],
+        [
+          "mantis shrimp underwater",
+          "coral reef shrimp"
+        ],
+        [
+          "coral reef shrimp",
+          "colorful reef"
+        ],
+        [
+          "colorful reef",
+          "tropical reef"
+        ],
+        [
+          "tropical reef",
+          "mantis shrimp"
+        ],
+        [
+          "mantis shrimp",
+          "mantis shrimp"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-terumbu-karang",
+      "hook": "Terumbu karang adalah kota batu yang hidup... dibangun oleh hewan sebesar ujung jari.",
+      "script": "Bagaimana sebuah benteng di laut bisa dibangun oleh makhluk yang hampir tak terasa di tangan? Karang adalah hewan, bukan batu mati. Banyak spesies hidup bersimbiosis dengan alga di dalam jaringannya, yang memberi makanan lewat fotosintesis. Kerangka kapur yang mereka bangun, menumpuk selama ratusan hingga ribuan tahun, menjadi rumah bagi ikan, udang, dan kura-kura. Ketika air terlalu hangat, alga bisa dilepaskan, dan terumbu memutih. [[Kota terbesar di laut, dibangun pelan-pelan oleh yang paling kecil.]] Jika sebuah terumbu butuh waktu berabad-abad untuk tumbuh, dan bisa rusak dalam satu musim panas, apa yang seharusnya kita perlakukan dengan lebih hati-hati?",
+      "queries": [
+        "coral reef",
+        "coral",
+        "tropical reef",
+        "reef fish",
+        "underwater coral"
+      ],
+      "segments": [
+        [
+          "coral reef",
+          "tropical reef"
+        ],
+        [
+          "coral",
+          "underwater coral"
+        ],
+        [
+          "reef fish",
+          "coral reef"
+        ],
+        [
+          "coral close up",
+          "coral"
+        ],
+        [
+          "tropical fish reef",
+          "reef"
+        ],
+        [
+          "sunlight coral",
+          "coral reef"
+        ]
+      ]
+    },
+    {
+      "id": "ocean-gurita",
+      "hook": "Gurita punya tiga jantung... dan darah yang berwarna biru.",
+      "script": "Pernahkah kamu mendengar hewan yang jantungnya tiga, dan darahnya biru? Itulah gurita. Dua jantung memompa darah ke insang, dan satu lagi ke seluruh tubuh. Darahnya biru karena hemocyanin, yang mengikat oksigen dengan tembaga... bukan zat besi seperti pada kita. Ia juga punya banyak neuron di lengannya, sehingga tiap lengan terasa cerdik, dan bisa bertindak hampir mandiri. Tubuhnya lunak, tanpa tulang, dan bisa menyelinap lewat celah yang nyaris mustahil. Kulitnya menyalin warna dan tekstur, seolah menghilang di depan mata. Di laut, kecerdasan... tidak selalu berbentuk seperti kita.",
+      "queries": [
+        "octopus",
+        "octopus underwater",
+        "octopus close up",
+        "octopus tentacles",
+        "cephalopod"
+      ],
+      "segments": [
+        [
+          "octopus",
+          "octopus underwater"
+        ],
+        [
+          "octopus close up",
+          "octopus"
+        ],
+        [
+          "octopus tentacles",
+          "octopus"
+        ],
+        [
+          "octopus camouflage",
+          "octopus"
+        ],
+        [
+          "cephalopod",
+          "octopus"
+        ],
+        [
+          "octopus underwater",
+          "reef octopus"
+        ],
+        [
+          "octopus",
+          "octopus close up"
+        ],
+        [
+          "octopus tentacles",
+          "octopus underwater"
+        ]
+      ],
+      "excluded": true,
+      "posted": true,
+      "exclude_reason": "Already posted (Reel 4568995860005906); do not repeat."
+    }
+  ],
+  "tubuh": [
+    {
+      "id": "tubuh-otak-energi",
+      "hook": "Otak hanya sekitar dua persen dari berat tubuh... tetapi memakai sekitar seperlima energimu.",
+      "script": "Tahukah kamu, organ yang merancang harimu, adalah salah satu yang paling boros energi? Otak orang dewasa kira-kira hanya dua persen dari berat tubuh, tetapi pada saat istirahat ia memakai sekitar dua puluh persen energi tubuh. Jaringan saraf membutuhkan bahan bakar terus-menerus untuk mengirim sinyal dan menjaga keseimbangan kimia. Itu sebabnya konsentrasi terasa melelahkan, meski tubuhmu tampak diam. Ia juga tidak punya cadangan energi yang besar, jadi pasokan darah harus stabil. [[Pikiran yang terasa ringan, sebenarnya sedang membakar bahan bakar yang mahal.]] Jika otakmu sudah bekerja sekeras itu meski kamu hanya duduk, istirahat dan makan yang layak... sebenarnya bentuk hormat pada mesin itu.",
+      "queries": [
+        "human brain",
+        "brain scan",
+        "thinking person",
+        "neurons",
+        "mri brain"
+      ],
+      "segments": [
+        [
+          "human brain",
+          "brain scan"
+        ],
+        [
+          "brain scan",
+          "thinking person"
+        ],
+        [
+          "thinking person",
+          "neurons"
+        ],
+        [
+          "neurons",
+          "mri brain"
+        ],
+        [
+          "mri brain",
+          "human brain"
+        ],
+        [
+          "human brain",
+          "human brain"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-sel-mikroba",
+      "hook": "Jumlah sel mikroba di tubuhmu... kira-kira sebanding dengan sel manusia itu sendiri.",
+      "script": "Pernahkah kamu merasa sendirian di dalam tubuhmu sendiri? Penelitian yang lebih baru menaksir, jumlah sel mikroba di tubuh manusia kira-kira sebanding dengan jumlah sel manusia, bukan sepuluh kali lipat seperti angka lama yang sering diulang. Mereka tinggal di usus, kulit, mulut, dan membantu pencernaan, latihan kekebalan, bahkan memengaruhi zat kimia yang berhubungan dengan suasana hati. Kamu bukan hanya 'satu makhluk', melainkan sebuah ekosistem yang berjalan. [[Kamu tidak pernah benar-benar sendirian. Ada dunia kecil yang berjalan bersamamu.]] Jika tubuhmu adalah kota bagi triliunan penghuni, kira-kira perawatan apa yang patut kamu berikan pada kotamu sendiri?",
+      "queries": [
+        "bacteria microscope",
+        "cells microscope",
+        "human microbiome",
+        "intestine",
+        "microscope footage"
+      ],
+      "segments": [
+        [
+          "bacteria microscope",
+          "cells microscope"
+        ],
+        [
+          "cells microscope",
+          "human microbiome"
+        ],
+        [
+          "human microbiome",
+          "intestine"
+        ],
+        [
+          "intestine",
+          "microscope footage"
+        ],
+        [
+          "microscope footage",
+          "bacteria microscope"
+        ],
+        [
+          "bacteria microscope",
+          "bacteria microscope"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-tulang-bayi",
+      "hook": "Bayi lahir dengan lebih banyak tulang... lalu sebagian menyatu saat ia tumbuh.",
+      "script": "Tahukah kamu, kerangka bayi dan kerangka orang dewasa, tidak terhitung sama? Bayi lahir dengan sekitar dua ratus tujuh puluh tulang, lebih banyak daripada sekitar dua ratus enam tulang pada orang dewasa. Banyak di antaranya masih lunak di bagian tepi, lalu menyatu seiring pertumbuhan, misalnya pada tengkorak dan tulang panggul. Itu membuat lahir dan tumbuh lebih mungkin, dan kerangka lebih kuat di kemudian hari. Tulang juga terus diperbarui sepanjang hidup, bukan benda mati yang sekali jadi. [[Kerangka yang kamu pakai hari ini, adalah hasil penggabungan yang berlangsung bertahun-tahun.]] Jika tubuhmu saja butuh waktu lama untuk merakit kekuatannya, mengapa kita sering menagih hasil... seolah segala sesuatu harus selesai dalam semalam?",
+      "queries": [
+        "baby hands",
+        "skeleton",
+        "xray bones",
+        "human bones",
+        "child growing"
+      ],
+      "segments": [
+        [
+          "baby hands",
+          "skeleton"
+        ],
+        [
+          "skeleton",
+          "xray bones"
+        ],
+        [
+          "xray bones",
+          "human bones"
+        ],
+        [
+          "human bones",
+          "child growing"
+        ],
+        [
+          "child growing",
+          "baby hands"
+        ],
+        [
+          "baby hands",
+          "baby hands"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-hati-regenerasi",
+      "hook": "Hati manusia bisa tumbuh kembali... setelah sebagiannya diangkat.",
+      "script": "Bagaimana jika ada organ di tubuhmu yang bisa membangun ulang dirinya? Hati, atau liver, memiliki kemampuan regenerasi yang luar biasa dibandingkan organ padat lain. Setelah sebagian diangkat pada operasi yang terencana, jaringan yang tersisa bisa tumbuh dan memulihkan fungsi dalam hitungan minggu sampai bulan, pada banyak pasien. Itu bukan berarti hati kebal terhadap kerusakan. Alkohol, virus, dan lemak berlebih tetap bisa merusaknya lebih cepat daripada ia memperbaiki diri. [[Di dalam tubuhmu ada organ yang tahu cara kembali utuh, jika kamu memberinya kesempatan.]] Jika hatimu saja bisa menumbuhkan yang hilang, kebiasaan merusak apa yang sebenarnya sedang kamu tunda untuk berhenti?",
+      "queries": [
+        "human liver",
+        "anatomy torso",
+        "medical illustration",
+        "hospital surgery",
+        "human body"
+      ],
+      "segments": [
+        [
+          "human liver",
+          "anatomy torso"
+        ],
+        [
+          "anatomy torso",
+          "medical illustration"
+        ],
+        [
+          "medical illustration",
+          "hospital surgery"
+        ],
+        [
+          "hospital surgery",
+          "human body"
+        ],
+        [
+          "human body",
+          "human liver"
+        ],
+        [
+          "human liver",
+          "human liver"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-mata-cahaya",
+      "hook": "Mata manusia begitu peka... sampai bisa mendeteksi setitik cahaya yang amat lemah.",
+      "script": "Pernahkah kamu masuk ke kamar gelap, lalu perlahan mulai melihat bentuk samar? Mata manusia, setelah beradaptasi, sangat peka. Percobaan klasik menunjukkan, dalam kondisi tepat, kita bisa mendeteksi kilatan yang sangat lemah, bahkan mendekati beberapa foton. Sel batang di retina dirancang untuk malam, sedangkan sel kerucut membaca warna di cahaya yang lebih terang. Itulah sebabnya bintang redup baru tampak, setelah kamu tidak menatap layar. [[Matamu bukan kamera biasa. Ia bisa menangkap cahaya yang hampir tidak ada.]] Jika indra penglihatanmu sehalus itu, apa yang hilang setiap kali kamu menyerahkannya pada cahaya layar yang terlalu terang?",
+      "queries": [
+        "human eye",
+        "eye close up",
+        "iris eye",
+        "night vision stars",
+        "pupil eye"
+      ],
+      "segments": [
+        [
+          "human eye",
+          "eye close up"
+        ],
+        [
+          "eye close up",
+          "iris eye"
+        ],
+        [
+          "iris eye",
+          "night vision stars"
+        ],
+        [
+          "night vision stars",
+          "pupil eye"
+        ],
+        [
+          "pupil eye",
+          "human eye"
+        ],
+        [
+          "human eye",
+          "human eye"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-peta-lidah-mitos",
+      "hook": "Peta lidah yang membagi rasa manis, asam, asin, dan pahit... adalah mitos.",
+      "script": "Tahukah kamu, pelajaran lama tentang peta lidah, ternyata tidak akurat? Lama diajarkan bahwa ujung lidah hanya merasakan manis, sisi untuk asam atau asin, dan pangkal untuk pahit. Penelitian modern menunjukkan, kuncup rasa di berbagai bagian lidah bisa merespons berbagai rasa dasar, meski kepekaannya tidak selalu sama. Rasa umami juga sudah diakui sebagai rasa dasar. Yang kamu rasakan saat makan, adalah kerja lidah, hidung, tekstur, dan otak bersama-sama. [[Lidahmu tidak terbagi seperti peta sekolah. Ia jauh lebih kaya daripada itu.]] Jika sebuah gambar di buku pelajaran bisa salah selama puluhan tahun, hal biasa apa lagi yang patut kamu periksa ulang dengan rasa ingin tahu?",
+      "queries": [
+        "tongue",
+        "tasting food",
+        "close up fruit",
+        "person eating",
+        "taste food"
+      ],
+      "segments": [
+        [
+          "tongue",
+          "tasting food"
+        ],
+        [
+          "tasting food",
+          "close up fruit"
+        ],
+        [
+          "close up fruit",
+          "person eating"
+        ],
+        [
+          "person eating",
+          "taste food"
+        ],
+        [
+          "taste food",
+          "tongue"
+        ],
+        [
+          "tongue",
+          "tongue"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-sidik-jari",
+      "hook": "Sidik jari terbentuk di rahim... dan bahkan pada kembar identik pun tidak sama persis.",
+      "script": "Pernahkah kamu memperhatikan, bahwa tidak ada orang dengan sidik jari yang benar-benar identik? Pola di ujung jarimu terbentuk pada janin, dari interaksi gen, posisi, dan tekanan di dalam rahim. Karena itu, bahkan kembar identik yang berbagi gen yang sangat mirip, tetap punya sidik jari yang berbeda. Pola itu bertahan seumur hidup, meski luka kecil bisa meninggalkan jejak. Itulah sebabnya sidik jari dipakai sebagai tanda identitas. [[Tubuhmu menulis tanda yang tidak bisa ditiru persis oleh siapa pun, termasuk saudara yang paling mirip.]] Jika bahkan ujung jarimu pun unik, mengapa kita masih mengukur diri... seolah harus menjadi salinan orang lain?",
+      "queries": [
+        "fingerprint",
+        "human fingers close up",
+        "hand close up",
+        "finger detail",
+        "hands"
+      ],
+      "segments": [
+        [
+          "fingerprint",
+          "human fingers close up"
+        ],
+        [
+          "human fingers close up",
+          "hand close up"
+        ],
+        [
+          "hand close up",
+          "finger detail"
+        ],
+        [
+          "finger detail",
+          "hands"
+        ],
+        [
+          "hands",
+          "fingerprint"
+        ],
+        [
+          "fingerprint",
+          "fingerprint"
+        ]
+      ]
+    },
+    {
+      "id": "tubuh-asam-lambung",
+      "hook": "Asam lambungmu cukup kuat... untuk merusak jaringan, jika tidak dilindungi dindingnya sendiri.",
+      "script": "Tahukah kamu, di dalam perutmu ada cairan yang sangat korosif, dan tetap aman karena ada sistem pelindung? Lambung menghasilkan asam klorida untuk membantu mencerna protein dan membunuh banyak mikroba pada makanan. Dindingnya dilindungi lapisan lendir dan pergantian sel yang cepat, sehingga tidak mencerna dirinya sendiri. Jika perlindungan itu terganggu, barulah muncul luka atau rasa perih. Ini bukan ajakan menakuti, melainkan bukti betapa telitinya desain tubuh. [[Di dalam dirimu ada laboratorium kimia, yang bekerja setiap kali kamu makan.]] Jika tubuh sudah merancang perisai untuk zat sekuat itu, perawatan sederhana apa yang patut kamu jaga agar perisainya tidak aus?",
+      "queries": [
+        "stomach anatomy",
+        "digestive system",
+        "human abdomen",
+        "person eating",
+        "medical anatomy"
+      ],
+      "segments": [
+        [
+          "stomach anatomy",
+          "digestive system"
+        ],
+        [
+          "digestive system",
+          "human abdomen"
+        ],
+        [
+          "human abdomen",
+          "person eating"
+        ],
+        [
+          "person eating",
+          "medical anatomy"
+        ],
+        [
+          "medical anatomy",
+          "stomach anatomy"
+        ],
+        [
+          "stomach anatomy",
+          "stomach anatomy"
+        ]
+      ]
+    }
+  ],
+  "sains": [
+    {
+      "id": "sains-gps-waktu",
+      "hook": "Jam di satelit GPS harus dikoreksi... karena waktu berjalan sedikit lebih cepat di orbit.",
+      "script": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu? Satelit GPS membawa jam yang sangat teliti. Menurut relativitas Einstein, waktu tidak berjalan sama di semua tempat. Di orbit, gravitasi Bumi lebih lemah, sehingga jam satelit berjalan sedikit lebih cepat daripada jam di tanah. Ada juga efek gerak yang harus dihitung. Tanpa koreksi itu, kesalahan posisi akan menumpuk setiap hari, dan peta di layarmu akan meleset jauh. [[Waktu bisa meregang. Dan peta di tanganmu bekerja, karena sains itu diperhitungkan.]] Jika fisika yang terdengar abstrak ternyata menuntun langkahmu setiap hari, ide 'rumit' apa lagi yang sebenarnya sudah menyentuh hidupmu?",
+      "queries": [
+        "gps satellite",
+        "earth from space",
+        "satellite orbit",
+        "phone map",
+        "earth orbit"
+      ],
+      "segments": [
+        [
+          "gps satellite",
+          "earth from space"
+        ],
+        [
+          "earth from space",
+          "satellite orbit"
+        ],
+        [
+          "satellite orbit",
+          "phone map"
+        ],
+        [
+          "phone map",
+          "earth orbit"
+        ],
+        [
+          "earth orbit",
+          "gps satellite"
+        ],
+        [
+          "gps satellite",
+          "gps satellite"
+        ]
+      ]
+    },
+    {
+      "id": "sains-petir-matahari",
+      "hook": "Suhu petir bisa lebih panas... daripada permukaan Matahari.",
+      "script": "Tahukah kamu, kilatan yang kamu lihat dalam badai, bisa lebih panas dari permukaan Matahari? Fotosfer Matahari, yaitu permukaan yang kita lihat, suhunya sekitar lima ribu delapan ratus derajat Celsius. Saluran petir, dalam waktu yang sangat singkat, bisa mencapai puluhan ribu derajat. Udara memuai begitu cepat hingga kita mendengar guruh. Panas itu tidak bertahan lama, dan tidak membuat langit 'terbakar', tetapi angkanya memang ekstrem. [[Yang berlangsung sekejap, kadang lebih dahsyat daripada yang menyala selama miliaran tahun di jauh sana.]] Lain kali guruh terdengar, maukah kamu ingat bahwa kamu baru saja menyaksikan fisika yang mengalahkan suhu permukaan sebuah bintang?",
+      "queries": [
+        "lightning",
+        "lightning night",
+        "thunderstorm",
+        "lightning bolt",
+        "storm clouds"
+      ],
+      "segments": [
+        [
+          "lightning",
+          "lightning night"
+        ],
+        [
+          "lightning night",
+          "thunderstorm"
+        ],
+        [
+          "thunderstorm",
+          "lightning bolt"
+        ],
+        [
+          "lightning bolt",
+          "storm clouds"
+        ],
+        [
+          "storm clouds",
+          "lightning"
+        ],
+        [
+          "lightning",
+          "lightning"
+        ]
+      ]
+    },
+    {
+      "id": "sains-atom-kosong",
+      "hook": "Atom yang menyusun tubuhmu... sebagian besar adalah ruang kosong.",
+      "script": "Bagaimana benda yang terasa padat, bisa disusun dari yang hampir kosong? Atom memiliki inti yang sangat kecil di pusat, dan elektron yang menempati wilayah jauh lebih luas di sekelilingnya. Jarak di antaranya, secara perbandingan, sangat besar. Yang membuat meja terasa keras bukan tumpukan bola pejal, melainkan gaya elektromagnetik yang menolak ketika atom-atom saling mendekat. Jadi kepadatan yang kamu rasakan, adalah perlawanan gaya, bukan ketiadaan ruang. [[Yang kamu sentuh sebagai padat, sebagian besar adalah kekosongan yang menolak untuk ditembus.]] Jika materi saja penuh ruang kosong, apa lagi yang kita kira 'penuh'... ternyata masih punya celah untuk dipahami?",
+      "queries": [
+        "atoms",
+        "atomic structure",
+        "particles science",
+        "molecule",
+        "science laboratory"
+      ],
+      "segments": [
+        [
+          "atoms",
+          "atomic structure"
+        ],
+        [
+          "atomic structure",
+          "particles science"
+        ],
+        [
+          "particles science",
+          "molecule"
+        ],
+        [
+          "molecule",
+          "science laboratory"
+        ],
+        [
+          "science laboratory",
+          "atoms"
+        ],
+        [
+          "atoms",
+          "atoms"
+        ]
+      ]
+    },
+    {
+      "id": "sains-emas-bintang",
+      "hook": "Emas di perhiasanmu... lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.",
+      "script": "Pernahkah kamu menatap cincin emas, lalu bertanya dari mana logam itu benar-benar berasal? Unsur ringan seperti hidrogen dan helium lahir bersama alam semesta awal. Unsur yang lebih berat dibentuk di dalam bintang. Untuk emas, penjelasan yang semakin kuat menunjuk pada peristiwa ekstrem, seperti gabungan bintang neutron, yang menyebarkan unsur berat ke ruang angkasa. Debu itu kemudian menjadi bagian dari planet, termasuk Bumi, dan akhirnya ditambang. [[Yang kamu kenakan di jari, pernah menjadi debu dari ledakan di langit.]] Jika sepotong emas butuh kematian sebuah bintang untuk lahir, benda 'biasa' apa lagi yang sebenarnya menyimpan sejarah alam semesta?",
+      "queries": [
+        "gold jewelry",
+        "gold nugget",
+        "neutron star",
+        "space explosion",
+        "gold close up"
+      ],
+      "segments": [
+        [
+          "gold jewelry",
+          "gold nugget"
+        ],
+        [
+          "gold nugget",
+          "neutron star"
+        ],
+        [
+          "neutron star",
+          "space explosion"
+        ],
+        [
+          "space explosion",
+          "gold close up"
+        ],
+        [
+          "gold close up",
+          "gold jewelry"
+        ],
+        [
+          "gold jewelry",
+          "gold jewelry"
+        ]
+      ]
+    },
+    {
+      "id": "sains-latar-gelombang-mikro",
+      "hook": "Langit masih menyimpan cahaya redup... dari alam semesta yang baru lahir.",
+      "script": "Tahukah kamu, ada cahaya purba yang masih mengisi seluruh langit, meski tidak terlihat mata? Latar gelombang mikro kosmik adalah sisa radiasi dari alam semesta dini, sekitar 380 ribu tahun setelah dentuman awal, ketika cahaya pertama kali bisa merambat bebas. Kini ia merentang sebagai gelombang mikro yang hampir merata ke segala arah, dengan jejak perbedaan suhu yang amat kecil. Dari peta itulah para astronom membaca usia dan komposisi alam semesta. [[Kamu dikelilingi gema cahaya tertua yang bisa kita ukur.]] Jika langit masih menyimpan suara kelahiran semesta, pertanyaan besar apa yang sebenarnya sedang kamu jalani... di dalam ruang yang sudah tua itu?",
+      "queries": [
+        "cosmic microwave",
+        "universe",
+        "deep space",
+        "star field",
+        "big bang illustration"
+      ],
+      "segments": [
+        [
+          "cosmic microwave",
+          "universe"
+        ],
+        [
+          "universe",
+          "deep space"
+        ],
+        [
+          "deep space",
+          "star field"
+        ],
+        [
+          "star field",
+          "big bang illustration"
+        ],
+        [
+          "big bang illustration",
+          "cosmic microwave"
+        ],
+        [
+          "cosmic microwave",
+          "cosmic microwave"
+        ]
+      ]
+    },
+    {
+      "id": "sains-fotosintesis",
+      "hook": "Daun yang tampak diam... sedang memecah air dan merakit gula dari cahaya.",
+      "script": "Pernahkah kamu mengira daun hanya 'makan sinar matahari'? Fotosintesis lebih teliti dari itu. Tumbuhan dan alga menangkap cahaya, memecah molekul air, melepaskan oksigen, lalu memakai karbon dioksida untuk merakit gula. Gula itulah yang menjadi bahan bakar dan bahan bangunan bagi hampir seluruh rantai makanan di darat, dan sebagian di laut. Tanpa proses ini, udara dan makanan kita akan sangat berbeda. [[Setiap napas dan hampir setiap suap, berutang pada daun yang tampak tidak melakukan apa-apa.]] Jika kerja yang paling penting bisa terlihat seperti diam, pekerjaan sunyi apa dalam hidupmu yang sebenarnya sedang menopang banyak hal?",
+      "queries": [
+        "green leaves sun",
+        "photosynthesis",
+        "sunlight forest",
+        "leaf close up",
+        "plants sunlight"
+      ],
+      "segments": [
+        [
+          "green leaves sun",
+          "photosynthesis"
+        ],
+        [
+          "photosynthesis",
+          "sunlight forest"
+        ],
+        [
+          "sunlight forest",
+          "leaf close up"
+        ],
+        [
+          "leaf close up",
+          "plants sunlight"
+        ],
+        [
+          "plants sunlight",
+          "green leaves sun"
+        ],
+        [
+          "green leaves sun",
+          "green leaves sun"
+        ]
+      ]
+    },
+    {
+      "id": "sains-lempeng-benua",
+      "hook": "Benua di bawah kakimu sedang bergeser... perlahan, setahun beberapa sentimeter.",
+      "script": "Tahukah kamu, peta dunia yang kamu hafal, tidak diam? Kerak Bumi terpecah menjadi lempeng yang bergerak, biasanya beberapa sentimeter per tahun, kira-kira secepat kuku tumbuh. Di tempat lempeng bertumbukan, muncul gunung dan gempa. Di tempat mereka menjauh, lahir dasar laut baru. Himalaya, termasuk Everest, masih terangkat karena India mendesak Eurasia. Geraknya tidak terasa di kaki, tetapi terukur oleh satelit dan jejak geologi. [[Daratan yang terasa paling kokoh, sebenarnya sedang dalam perjalanan yang sangat pelan.]] Jika bahkan benua pun bergerak, apa arti sesungguhnya dari kata 'tetap' dalam hidup yang singkat ini?",
       "queries": [
         "earth from space",
-        "old computer office",
-        "mathematical notes paper",
-        "pencil calculations desk",
-        "sunrise earth atmosphere"
+        "himalaya mountains",
+        "tectonic",
+        "mountain range aerial",
+        "volcano aerial"
       ],
       "segments": [
         [
           "earth from space",
-          "earth space"
+          "himalaya mountains"
         ],
         [
-          "old computer office",
-          "vintage office"
+          "himalaya mountains",
+          "tectonic"
         ],
         [
-          "mathematical notes paper",
-          "math notes"
+          "tectonic",
+          "mountain range aerial"
         ],
         [
-          "pencil calculations desk",
-          "writing calculations"
+          "mountain range aerial",
+          "volcano aerial"
         ],
         [
-          "sunrise earth atmosphere",
-          "earth sunrise"
+          "volcano aerial",
+          "earth from space"
         ],
         [
-          "earth space",
-          "desk notes"
+          "earth from space",
+          "earth from space"
         ]
       ]
     },
     {
-      "id": "kisah-van-gogh",
-      "hook": "Bagaimana jika lukisan yang kemudian dicintai dunia, lahir dari orang yang pada masanya sering tidak merasa diterima?",
-      "script": "Bagaimana jika lukisan yang kemudian dicintai dunia, lahir dari orang yang pada masanya sering tidak merasa diterima? Vincent van Gogh bekerja dengan intens, dalam hidup yang penuh gejolak dan pengakuan yang datang terlambat. Ini bukan undangan untuk meromantisasi penderitaan. Ini pengingat bahwa nilai kerja tidak selalu dibayar segera. [[Jangan ukur usahamu hanya dari tepuk tangan yang datang hari ini.]] Kerja tulus mana yang akan kamu lanjutkan, meski dunia belum memberi nama padanya?",
+      "id": "sains-kaca-bukan-cair",
+      "hook": "Kaca jendela yang lebih tebal di bagian bawah... bukan bukti bahwa kaca adalah cairan yang mengalir.",
+      "script": "Pernahkah kamu mendengar mitos, bahwa kaca jendela kuno mengalir seperti cairan yang sangat lambat? Kaca biasa adalah padatan amorf, bukan cairan yang merayap di kusen. Di bangunan lama, bagian bawah kaca memang kadang lebih tebal, tetapi itu terjadi karena cara pembuatannya dahulu tidak merata, lalu sisi yang lebih tebal sering dipasang di bawah. Percobaan dan perhitungan menunjukkan, aliran kaca pada suhu kamar, jika ada, terlalu lambat untuk menjelaskan perbedaan itu. [[Penjelasan yang terdengar puitis, tetap harus tunduk pada pengukuran.]] Jika sebuah kisah populer bisa salah selama puluhan tahun, kebiasaan apa lagi yang patut kamu uji... sebelum kamu kira itu fakta?",
       "queries": [
-        "sunflower field",
-        "painter studio canvas",
-        "starry night sky",
-        "rural wheat field sunset",
-        "brush painting closeup"
+        "old window glass",
+        "glass window",
+        "historic window",
+        "sunlight window",
+        "cathedral window"
       ],
       "segments": [
         [
-          "sunflower field",
-          "sunflowers"
+          "old window glass",
+          "glass window"
         ],
         [
-          "painter studio canvas",
-          "painting canvas"
+          "glass window",
+          "historic window"
         ],
         [
-          "starry night sky",
-          "starry sky"
+          "historic window",
+          "sunlight window"
         ],
         [
-          "rural wheat field sunset",
-          "wheat field"
+          "sunlight window",
+          "cathedral window"
         ],
         [
-          "brush painting closeup",
-          "paint brush"
+          "cathedral window",
+          "old window glass"
         ],
         [
-          "sunflowers",
-          "starry sky"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-helen-keller",
-      "hook": "Bagaimana jika dunia yang gelap dan sunyi, masih bisa dibuka oleh bahasa, dan oleh orang yang menolak menyerah pada batas itu?",
-      "script": "Bagaimana jika dunia yang gelap dan sunyi, masih bisa dibuka oleh bahasa, dan oleh orang yang menolak menyerah pada batas itu? Helen Keller, bersama Anne Sullivan, belajar berbahasa meski tidak melihat dan tidak mendengar. Jalan itu tidak instan, dan tidak dilalui sendirian. [[Yang tampak tertutup, kadang masih menunggu cara baru untuk dibuka.]] Batas mana yang kamu anggap final, yang belum kamu coba buka dengan bantuan dan latihan yang setia?",
-      "queries": [
-        "hands touching book",
-        "teacher and child hands",
-        "open window light",
-        "tree sunlight leaves",
-        "pages of old book"
-      ],
-      "segments": [
-        [
-          "hands touching book",
-          "hands book"
-        ],
-        [
-          "teacher and child hands",
-          "holding hands"
-        ],
-        [
-          "open window light",
-          "window light"
-        ],
-        [
-          "tree sunlight leaves",
-          "sunlight leaves"
-        ],
-        [
-          "pages of old book",
-          "old book pages"
-        ],
-        [
-          "window light",
-          "book"
-        ]
-      ]
-    },
-    {
-      "id": "kisah-ki-hadjar",
-      "hook": "Bagaimana jika merdeka yang kita bicarakan, juga membutuhkan orang yang merawat pendidikan, bukan hanya orang yang merawat pidato?",
-      "script": "Bagaimana jika merdeka yang kita bicarakan, juga membutuhkan orang yang merawat pendidikan, bukan hanya orang yang merawat pidato? Ki Hadjar Dewantara merawat gagasan bahwa pendidikan harus memanusiakan, menuntun, dan membuka jalan belajar yang lebih merdeka. Kemerdekaan tanpa pendidikan yang merawat, mudah menjadi kata. [[Merawat orang supaya bisa berpikir, adalah kerja merdeka yang panjang.]] Siapa yang sedang kamu bantu belajar hari ini, atau apa yang sedang kamu pelajari, agar merdeka itu tidak berhenti di slogan?",
-      "queries": [
-        "classroom chalkboard",
-        "children learning desk",
-        "open book sunlight",
-        "school yard trees",
-        "teacher writing board"
-      ],
-      "segments": [
-        [
-          "classroom chalkboard",
-          "chalkboard"
-        ],
-        [
-          "children learning desk",
-          "students classroom"
-        ],
-        [
-          "open book sunlight",
-          "open book"
-        ],
-        [
-          "school yard trees",
-          "school yard"
-        ],
-        [
-          "teacher writing board",
-          "teacher classroom"
-        ],
-        [
-          "classroom",
-          "open book"
-        ]
-      ]
-    }
-  ],
-  "stoik": [
-    {
-      "id": "stoik-yang-bisa-diubah",
-      "hook": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan, sementara kemudi di depanmu dibiarkan longgar?",
-      "script": "Bagaimana jika tenaga terbatasmu terus kamu habiskan untuk memerintah hujan, sementara kemudi di depanmu dibiarkan longgar? Lidah orang lain dan masa lalu, tidak patuh pada kesalmu. Yang dekat adalah apa yang kamu pilih sekarang, dan bagaimana kamu memaknainya. [[Pakailah tenaga pada kemudi, bukan pada cuaca.]] Pagi ini, hal mana yang ingin kamu kendalikan karena takut, padahal ia bukan milikmu?",
-      "queries": [
-        "ocean waves crashing",
-        "mountain peak clouds",
-        "person standing shore",
-        "storm over sea",
-        "calm lake mountain"
-      ],
-      "segments": [
-        [
-          "ocean waves crashing",
-          "ocean waves"
-        ],
-        [
-          "mountain peak clouds",
-          "mountain peak"
-        ],
-        [
-          "person standing shore",
-          "beach silhouette"
-        ],
-        [
-          "storm over sea",
-          "stormy ocean"
-        ],
-        [
-          "calm lake mountain",
-          "mountain lake"
-        ],
-        [
-          "ocean waves",
-          "mountain"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-amarah",
-      "hook": "Bagaimana jika amarah yang kamu kira sedang membela harga dirimu, justru sedang merampok ketajamanmu?",
-      "script": "Bagaimana jika amarah yang kamu kira sedang membela harga dirimu, justru sedang merampok ketajamanmu? Api yang tidak dijaga, tidak hanya hangat. Ia merambat ke kata, ke keputusan, ke orang yang tidak pantas menanggung percikannya. Menunda jawab selama beberapa napas, sering lebih berani daripada meledak. [[Kuasai api itu, sebelum ia berbicara atas namamu.]] Sebelum kamu membalas hari ini, bisakah kamu memberi dirimu jeda, cukup lama untuk tetap utuh?",
-      "queries": [
-        "fire ember closeup",
-        "storm lightning ocean",
-        "person in forest calm",
-        "waves hitting rocks",
-        "red sunset clouds"
-      ],
-      "segments": [
-        [
-          "fire ember closeup",
-          "embers fire"
-        ],
-        [
-          "storm lightning ocean",
-          "lightning storm"
-        ],
-        [
-          "person in forest calm",
-          "forest person"
-        ],
-        [
-          "waves hitting rocks",
-          "waves rocks"
-        ],
-        [
-          "red sunset clouds",
-          "red sunset"
-        ],
-        [
-          "fire",
-          "ocean storm"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-kehilangan",
-      "hook": "Bagaimana jika kehilangan yang menyakitimu, bukan undangan untuk menutup hati, melainkan ujian agar kamu tetap utuh sambil merawat yang masih ada?",
-      "script": "Bagaimana jika kehilangan yang menyakitimu, bukan undangan untuk menutup hati, melainkan ujian agar kamu tetap utuh sambil merawat yang masih ada? Duka itu wajar. Yang merusak adalah saat duka diizinkan menjadi satu-satunya bahasa. Seperti rumah yang kehilangan satu jendela, kamu masih bisa merawat ruang yang tersisa, tanpa menyangkal lubangnya. [[Rasakan hilangnya. Jangan menyerahkan seluruh hidupmu padanya.]] Siapa atau apa yang masih perlu kamu jaga hari ini, meski ada yang tidak bisa kembali?",
-      "queries": [
-        "empty chair sunset",
-        "autumn leaves falling",
-        "lonely road dusk",
-        "candle dying down",
-        "ocean horizon dusk"
-      ],
-      "segments": [
-        [
-          "empty chair sunset",
-          "empty chair"
-        ],
-        [
-          "autumn leaves falling",
-          "falling leaves"
-        ],
-        [
-          "lonely road dusk",
-          "road dusk"
-        ],
-        [
-          "candle dying down",
-          "candle flame"
-        ],
-        [
-          "ocean horizon dusk",
-          "ocean sunset"
-        ],
-        [
-          "falling leaves",
-          "ocean sunset"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-kendali-diri",
-      "hook": "Bagaimana jika kemenangan yang paling sunyi, adalah saat kamu bisa menahan diri, justru ketika tidak ada yang mengawasi?",
-      "script": "Bagaimana jika kemenangan yang paling sunyi, adalah saat kamu bisa menahan diri, justru ketika tidak ada yang mengawasi? Mudah tampil tenang di depan orang. Yang lebih jujur adalah pilihanmu di kamar yang sepi, di layar yang terbuka, di kata yang bisa kamu lempar. [[Karakter adalah apa yang kamu pilih, ketika pintu tertutup.]] Godaan mana yang akan kamu lewati hari ini, bukan untuk pujian, tetapi agar kamu masih bisa menghormati dirimu malam nanti?",
-      "queries": [
-        "still lake reflection",
-        "meditation mountain sunrise",
-        "person sitting dock",
-        "quiet forest stream",
-        "moon over ocean"
-      ],
-      "segments": [
-        [
-          "still lake reflection",
-          "calm lake"
-        ],
-        [
-          "meditation mountain sunrise",
-          "mountain meditation"
-        ],
-        [
-          "person sitting dock",
-          "person dock lake"
-        ],
-        [
-          "quiet forest stream",
-          "forest stream"
-        ],
-        [
-          "moon over ocean",
-          "moon ocean"
-        ],
-        [
-          "calm lake",
-          "mountain sunrise"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-memento",
-      "hook": "Bagaimana jika mengingat bahwa waktu terbatas, bukan untuk menakutimu, melainkan untuk menajamkan apa yang pantas kamu pedulikan?",
-      "script": "Bagaimana jika mengingat bahwa waktu terbatas, bukan untuk menakutimu, melainkan untuk menajamkan apa yang pantas kamu pedulikan? Kita hidup seolah siang ini tidak akan habis, lalu heran ketika yang penting tertunda. Kematian tidak perlu diromantisasi. Cukup dijadikan pengingat yang jujur. [[Karena waktunya terbatas, pilihlah yang pantas dikasih tenaga.]] Jika harimu hanya ini, percakapan atau kerja mana yang tidak ingin kamu tunda lagi?",
-      "queries": [
-        "sunset horizon sea",
-        "hourglass sunset",
-        "empty beach evening",
-        "shadow long sunset",
-        "candle in dark room"
-      ],
-      "segments": [
-        [
-          "sunset horizon sea",
-          "ocean sunset"
-        ],
-        [
-          "hourglass sunset",
-          "hourglass"
-        ],
-        [
-          "empty beach evening",
-          "beach evening"
-        ],
-        [
-          "shadow long sunset",
-          "long shadow sunset"
-        ],
-        [
-          "candle in dark room",
-          "candle dark"
-        ],
-        [
-          "ocean sunset",
-          "hourglass"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-pandangan-dari-atas",
-      "hook": "Bagaimana jika masalah yang terasa sebesar langit, menjadi lebih jernih, saat kamu berani melihatnya dari jarak yang lebih tinggi?",
-      "script": "Bagaimana jika masalah yang terasa sebesar langit, menjadi lebih jernih, saat kamu berani melihatnya dari jarak yang lebih tinggi? Bukan untuk meremehkan luka. Melainkan agar satu penghinaan, satu kesalahan, atau satu hari buruk, tidak menyamar sebagai seluruh hidup. Dari atas, kota yang ramai tetap berupa titik. [[Jangan biarkan satu jendela merampok seluruh pemandangan.]] Hal mana yang sedang kamu perbesar hari ini, yang sebenarnya perlu kamu lihat dengan jarak?",
-      "queries": [
-        "earth clouds aerial",
-        "mountain above clouds",
-        "city lights from above",
-        "airplane window sky",
-        "starry sky above mountains"
-      ],
-      "segments": [
-        [
-          "earth clouds aerial",
-          "earth clouds"
-        ],
-        [
-          "mountain above clouds",
-          "mountain clouds"
-        ],
-        [
-          "city lights from above",
-          "city night aerial"
-        ],
-        [
-          "airplane window sky",
-          "airplane window"
-        ],
-        [
-          "starry sky above mountains",
-          "stars mountains"
-        ],
-        [
-          "mountain clouds",
-          "starry sky"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-latihan-keras",
-      "hook": "Bagaimana jika hidup yang kamu inginkan, membutuhkan latihan yang tidak selalu nyaman, seperti otot yang hanya tumbuh setelah ditahan?",
-      "script": "Bagaimana jika hidup yang kamu inginkan, membutuhkan latihan yang tidak selalu nyaman, seperti otot yang hanya tumbuh setelah ditahan? Mencari mudah terus-menerus, membuatmu rapuh ketika hari menjadi berat. Pilih beban yang membentuk, bukan penderitaan yang sia-sia. [[Yang kamu latih dalam sulit, akan menolongmu ketika sulit itu datang sendiri.]] Latihan keras mana yang akan kamu ambil minggu ini, karena kamu tahu ia merawat kekuatanmu, bukan merusakmu?",
-      "queries": [
-        "cold morning run",
-        "cold water splash",
-        "mountain wind jacket",
-        "hiking steep trail",
-        "early dark walk"
-      ],
-      "segments": [
-        [
-          "cold morning run",
-          "winter running"
-        ],
-        [
-          "cold water splash",
-          "water splash"
-        ],
-        [
-          "mountain wind jacket",
-          "mountain wind"
-        ],
-        [
-          "hiking steep trail",
-          "steep hike"
-        ],
-        [
-          "early dark walk",
-          "walking dawn"
-        ],
-        [
-          "running",
-          "mountain hike"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-dengar-lebih-dulu",
-      "hook": "Bagaimana jika kamu kehilangan banyak kebijaksanaan, hanya karena kamu lebih cepat berbicara daripada mendengar?",
-      "script": "Bagaimana jika kamu kehilangan banyak kebijaksanaan, hanya karena kamu lebih cepat berbicara daripada mendengar? Telinga yang sabar sering menyingkap apa yang ego ingin buru-buru bantah. Mendengar bukan kalah. Ia cara untuk menjawab dengan tepat, atau diam dengan hormat. [[Dengarkan dulu. Bicara yang perlu, baru kemudian.]] Dalam percakapanmu hari ini, di manakah kamu akan menahan diri untuk benar-benar mendengar?",
-      "queries": [
-        "two people talking cafe",
-        "rain window conversation",
-        "quiet room listening",
-        "city bench talk",
-        "tea cups table"
-      ],
-      "segments": [
-        [
-          "two people talking cafe",
-          "cafe conversation"
-        ],
-        [
-          "rain window conversation",
-          "rain window"
-        ],
-        [
-          "quiet room listening",
-          "quiet room"
-        ],
-        [
-          "city bench talk",
-          "park bench"
-        ],
-        [
-          "tea cups table",
-          "tea cups"
-        ],
-        [
-          "cafe",
-          "rain window"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-nama-baik",
-      "hook": "Bagaimana jika kamu menghabiskan hidup merawat nama di mulut orang lain, lalu telat merawat orang yang tinggal di dalam dirimu?",
-      "script": "Bagaimana jika kamu menghabiskan hidup merawat nama di mulut orang lain, lalu telat merawat orang yang tinggal di dalam dirimu? Nama baik yang hanya bergantung pada opini, akan goyah setiap kali angin berubah. Lebih kokoh jika kamu merawat integritas: kata dan kerja yang bisa kamu pertanggungjawabkan, meski tidak semua orang melihat. [[Lebih baik dihormati oleh nuranimu, daripada dipuji oleh orang yang tidak mengenalmu.]] Pujian mana yang sedang kamu kejar, yang sebenarnya tidak sepadan dengan ketenanganmu?",
-      "queries": [
-        "silhouette city overlook",
-        "mirror window light",
-        "empty stage lights",
-        "lonely road night",
-        "candle face shadow"
-      ],
-      "segments": [
-        [
-          "silhouette city overlook",
-          "city silhouette"
-        ],
-        [
-          "mirror window light",
-          "window light"
-        ],
-        [
-          "empty stage lights",
-          "empty stage"
-        ],
-        [
-          "lonely road night",
-          "road night"
-        ],
-        [
-          "candle face shadow",
-          "candle portrait"
-        ],
-        [
-          "city silhouette",
-          "window light"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-nasib-respons",
-      "hook": "Bagaimana jika yang menentukan arahmu, bukan hanya apa yang menimpamu, melainkan jawaban yang kamu pilih setelahnya?",
-      "script": "Bagaimana jika yang menentukan arahmu, bukan hanya apa yang menimpamu, melainkan jawaban yang kamu pilih setelahnya? Dua orang bisa basah oleh hujan yang sama. Hanya satu yang pulang dengan rasa dikhianati oleh seluruh hari. Perbedaannya sering ada pada cerita yang mereka rakit. Ini bukan menyangkal ketidakadilan. [[Jujur: ini berat. Jangan berlebihan: ini belum seluruh hidupmu.]] Bahasa apa yang kamu pakai tentang peristiwa itu, yang akan merakit langkahmu berikutnya?",
-      "queries": [
-        "rain on street lights",
-        "person with umbrella night",
-        "sun breaking clouds",
-        "wet window sunrise",
-        "ocean after storm"
-      ],
-      "segments": [
-        [
-          "rain on street lights",
-          "rain street night"
-        ],
-        [
-          "person with umbrella night",
-          "umbrella rain"
-        ],
-        [
-          "sun breaking clouds",
-          "sun rays clouds"
-        ],
-        [
-          "wet window sunrise",
-          "rain window"
-        ],
-        [
-          "ocean after storm",
-          "ocean after rain"
-        ],
-        [
-          "rain street",
-          "sun clouds"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-kerja-hari-ini",
-      "hook": "Bagaimana jika kamu hidup di tiga waktu sekaligus, dan tidak pernah benar-benar hadir di satu pun?",
-      "script": "Bagaimana jika kamu hidup di tiga waktu sekaligus, dan tidak pernah benar-benar hadir di satu pun? Penyesalan menarik ke belakang. Kecemasan menarik ke depan. Hari ini dirampok di tengah. Masa depan hanya bisa disentuh melalui apa yang ada di depanmu sekarang. [[Pilih satu hal, dan hadiri sampai selesai.]] Tugas kecil apa yang akan kamu selesaikan setidaknya sebagian, sebelum sore ini habis untuk merenung tentang kabut?",
-      "queries": [
-        "hands working wood",
-        "writing one page",
-        "cooking simple meal",
-        "sweeping floor sunlight",
-        "morning work desk"
-      ],
-      "segments": [
-        [
-          "hands working wood",
-          "woodworking hands"
-        ],
-        [
-          "writing one page",
-          "writing paper"
-        ],
-        [
-          "cooking simple meal",
-          "cooking"
-        ],
-        [
-          "sweeping floor sunlight",
-          "sunlight floor"
-        ],
-        [
-          "morning work desk",
-          "desk morning"
-        ],
-        [
-          "hands working",
-          "desk"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-malam-tinjau",
-      "hook": "Bagaimana jika hari yang tidak pernah ditinjau, mudah mengulang kesalahannya tanpa kamu sadari?",
-      "script": "Bagaimana jika hari yang tidak pernah ditinjau, mudah mengulang kesalahannya tanpa kamu sadari? Tinjauan malam yang sehat itu singkat dan adil: cermin, bukan pengadilan. Yang terlihat, bisa diubah. Yang kamu sembunyikan dari dirimu, akan mengulangi dirinya. [[Lihat harimu dengan jujur, supaya esok tidak menyalin lukanya.]] Sebelum tidur, tiga kalimat apa yang akan kamu tulis: yang baik, yang berlebihan, dan yang akan kamu coba berbeda?",
-      "queries": [
-        "night window lamp",
-        "journal in bed light",
-        "moon over quiet house",
-        "candle night desk",
-        "city night from room"
-      ],
-      "segments": [
-        [
-          "night window lamp",
-          "night lamp window"
-        ],
-        [
-          "journal in bed light",
-          "journal night"
-        ],
-        [
-          "moon over quiet house",
-          "moon house"
-        ],
-        [
-          "candle night desk",
-          "candle desk"
-        ],
-        [
-          "city night from room",
-          "city night window"
-        ],
-        [
-          "journal",
-          "night window"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-menerima-lalu-bertindak",
-      "hook": "Bagaimana jika menerima fakta bukan menyerah, melainkan berhenti berdebat dengan yang sudah terjadi, agar kamu bisa bertindak?",
-      "script": "Bagaimana jika menerima fakta bukan menyerah, melainkan berhenti berdebat dengan yang sudah terjadi, agar kamu bisa bertindak? Menyangkal memakan tenaga. Mengutuk tanpa rencana juga. Penerimaan adalah pintu, bukan tempat tidur. Setelah pintu terbuka, kaki masih harus bergerak. [[Terima yang sudah terjadi. Lalu kerjakan yang masih bisa diubah.]] Fakta mana yang sedang kamu sangkal, yang sebenarnya tinggal dilewati agar perbaikan bisa dimulai?",
-      "queries": [
-        "waves on rocks",
-        "trees bending wind",
-        "person standing rain",
-        "river flowing stones",
-        "clouds passing mountain"
-      ],
-      "segments": [
-        [
-          "waves on rocks",
-          "waves rocks"
-        ],
-        [
-          "trees bending wind",
-          "trees wind"
-        ],
-        [
-          "person standing rain",
-          "person rain"
-        ],
-        [
-          "river flowing stones",
-          "river stones"
-        ],
-        [
-          "clouds passing mountain",
-          "clouds mountain"
-        ],
-        [
-          "waves",
-          "river"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-kasih-yang-teguh",
-      "hook": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik, tanpa dikendalikan pujian?",
-      "script": "Bagaimana jika hati yang teguh bukan hati yang menutup, melainkan hati yang tetap bisa berbuat baik, tanpa dikendalikan pujian? Kasih yang hanya hidup ketika dibalas, akan mati ketika orang lain gagal. Kamu bisa keras pada standar, dan tetap lembut pada manusia. Itu bukan lemah. Itu kendali. [[Jaga hatimu tetap mampu kasih, tanpa menyerahkan kendali pada pujian.]] Di rumahmu hari ini, di manakah kamu kehilangan batas, atau kehilangan kelembutan?",
-      "queries": [
-        "two silhouettes sunset",
-        "holding hands walking",
-        "family table warm light",
-        "helping hand lift",
-        "sunrise couple distance"
-      ],
-      "segments": [
-        [
-          "two silhouettes sunset",
-          "silhouette couple sunset"
-        ],
-        [
-          "holding hands walking",
-          "holding hands"
-        ],
-        [
-          "family table warm light",
-          "dinner table light"
-        ],
-        [
-          "helping hand lift",
-          "helping hands"
-        ],
-        [
-          "sunrise couple distance",
-          "sunrise silhouette"
-        ],
-        [
-          "sunset silhouette",
-          "holding hands"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-marcus-pagi",
-      "hook": "Bagaimana jika pengingat yang paling kamu butuhkan, bukan untuk dipamerkan, melainkan untuk merendah ketika kamu sedang punya kuasa?",
-      "script": "Bagaimana jika pengingat yang paling kamu butuhkan, bukan untuk dipamerkan, melainkan untuk merendah ketika kamu sedang punya kuasa? Marcus Aurelius menulis catatan untuk dirinya sendiri, agar tidak sombong di tengah urusan negara. Sejarah lebih rumit daripada kutipan indah. Tetapi menulis untuk diri sendiri, tetap latihan yang merendahkan ego. [[Tulis untuk merendah, bukan untuk dipamerkan.]] Ketika kuasamu hari ini hanya atas sebuah rumah atau sebuah tim, pengingat apa yang kamu butuhkan agar tidak merasa berhak?",
-      "queries": [
-        "old book parchment",
-        "sunrise writing desk",
-        "roman columns sunrise",
-        "candle journal",
-        "quiet palace window"
-      ],
-      "segments": [
-        [
-          "old book parchment",
-          "old book"
-        ],
-        [
-          "sunrise writing desk",
-          "sunrise desk"
-        ],
-        [
-          "roman columns sunrise",
-          "ancient columns"
-        ],
-        [
-          "candle journal",
-          "candle writing"
-        ],
-        [
-          "quiet palace window",
-          "window sunrise"
-        ],
-        [
-          "old book",
-          "columns"
-        ]
-      ]
-    },
-    {
-      "id": "stoik-cukup-hari-ini",
-      "hook": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat?",
-      "script": "Bagaimana jika kamu tidak harus menyelesaikan seluruh hidupmu hari ini, hanya merapikan satu hari dengan cukup hormat? Ambisi yang besar menolong, sampai setiap sore terasa gagal karena dunia belum selesai diubah. Hidup yang panjang dibangun dari banyak hari yang cukup, bukan dari satu hari yang merampok istirahat dan orang yang kamu cintai. [[Selesaikan hari ini dengan hormat. Jangan menagih dirimu menjadi dewa sebelum malam.]] Apa yang bisa kamu kerjakan dengan baik hari ini, tanpa merampok orang yang menunggumu pulang?",
-      "queries": [
-        "sunset village road",
-        "evening tea window",
-        "person walking home dusk",
-        "lamp warm room",
-        "moon rising quiet"
-      ],
-      "segments": [
-        [
-          "sunset village road",
-          "village sunset"
-        ],
-        [
-          "evening tea window",
-          "tea window"
-        ],
-        [
-          "person walking home dusk",
-          "walking dusk"
-        ],
-        [
-          "lamp warm room",
-          "warm lamp"
-        ],
-        [
-          "moon rising quiet",
-          "moon rise"
-        ],
-        [
-          "sunset",
-          "warm lamp"
+          "old window glass",
+          "old window glass"
         ]
       ]
     }
