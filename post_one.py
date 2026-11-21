@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -133,6 +133,63 @@ def ts() -> str:
 
 def iso_now() -> str:
     return now_wita().isoformat(timespec="seconds")
+
+
+# Two guaranteed slots per WITA day. Morning covers a late GitHub cron
+# (today's 06:43 job arrived at 11:27). Evening after midnight still
+# belongs to the previous night, so a 00:30 late run cannot double-post.
+SLOT_MORNING_START = 5   # 05:00 inclusive
+SLOT_EVENING_START = 16  # 16:00 inclusive
+
+
+def parse_posted_time(value: object) -> datetime | None:
+    if not value:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        ts = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=ZONE)
+    return ts.astimezone(ZONE)
+
+
+def post_slot(ts: datetime) -> str:
+    """Return 'YYYY-MM-DD-pagi' or 'YYYY-MM-DD-malam' in WITA."""
+    local = ts.astimezone(ZONE)
+    hour = local.hour
+    if SLOT_MORNING_START <= hour < SLOT_EVENING_START:
+        return f"{local.date().isoformat()}-pagi"
+    if hour >= SLOT_EVENING_START:
+        return f"{local.date().isoformat()}-malam"
+    prev = (local.date() - timedelta(days=1)).isoformat()
+    return f"{prev}-malam"
+
+
+def successful_facebook_post(record: dict) -> bool:
+    return bool(record.get("reel_url") or record.get("reel_id") or record.get("reel_post_id"))
+
+
+def posts_in_slot(records: list[dict], slot: str) -> list[dict]:
+    found: list[dict] = []
+    for rec in records:
+        if not successful_facebook_post(rec):
+            continue
+        ts = parse_posted_time(rec.get("timestamp"))
+        if ts is None:
+            continue
+        if post_slot(ts) == slot:
+            found.append(rec)
+    return found
+
+
+def current_slot_post(records: list[dict], now: datetime | None = None) -> dict | None:
+    slot = post_slot(now or now_wita())
+    found = posts_in_slot(records, slot)
+    return found[-1] if found else None
 
 
 _SECRETS_TO_SCRUB: list[str] = []
@@ -1569,8 +1626,23 @@ def main(argv: list[str] | None = None) -> int:
         token = load_token()
         api_key = load_pixabay_key()
         records = load_posted()
+        existing = current_slot_post(records)
+        if existing:
+            slot = post_slot(now_wita())
+            log(
+                "INFO",
+                f"Skipping upload; slot {slot} already posted "
+                f"fact={existing.get('fact_id')} at {existing.get('timestamp')} "
+                f"reel={existing.get('reel_url')}",
+            )
+            print("SLOT_SKIP=1", flush=True)
+            print(f"SLOT={slot}", flush=True)
+            print(f"FACT_ID={existing.get('fact_id') or ''}", flush=True)
+            print(f"REEL_URL={existing.get('reel_url') or ''}", flush=True)
+            print(f"POSTED_AT={existing.get('timestamp') or ''}", flush=True)
+            return 0
         theme = pick_theme(args.theme)
-        log("INFO", f"Starting post_one; already posted={len(posted_ids(records))} theme={theme}")
+        log("INFO", f"Starting post_one; already posted={len(posted_ids(records))} theme={theme} slot={post_slot(now_wita())}")
 
         last_error = "unknown error"
         for idx in (1, 2):

@@ -58,6 +58,7 @@ jobs:
             python post_one.py --dry-run
           else
             echo "Mode: unggah Reel + Story + YouTube Short (TikTok jika rahasia ada)"
+            git pull --ff-only origin main || true
             python post_one.py
           fi
 
