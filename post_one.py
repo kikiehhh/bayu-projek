@@ -192,6 +192,28 @@ def current_slot_post(records: list[dict], now: datetime | None = None) -> dict 
     return found[-1] if found else None
 
 
+def successful_tiktok_post(record: dict) -> bool:
+    ttk = record.get("tiktok") if isinstance(record.get("tiktok"), dict) else {}
+    if not ttk or ttk.get("skipped") and not ttk.get("ok"):
+        return False
+    return bool(ttk.get("ok") and (ttk.get("publish_id") or ttk.get("url")))
+
+
+def current_slot_tiktok(records: list[dict], now: datetime | None = None) -> dict | None:
+    """Last successful TikTok in this WITA slot, if any."""
+    slot = post_slot(now or now_wita())
+    found: list[dict] = []
+    for rec in records:
+        if not successful_tiktok_post(rec):
+            continue
+        ts = parse_posted_time(rec.get("timestamp"))
+        if ts is None:
+            continue
+        if post_slot(ts) == slot:
+            found.append(rec)
+    return found[-1] if found else None
+
+
 _SECRETS_TO_SCRUB: list[str] = []
 
 
@@ -1420,7 +1442,14 @@ def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: s
         api_key = load_pixabay_key()
         records = load_posted()
         theme_name = pick_theme(theme)
-        log("INFO", f"Starting dry-run theme={theme_name} already_posted={len(posted_ids(records))}")
+        import tiktok_upload
+        log(
+            "INFO",
+            f"Starting dry-run theme={theme_name} already_posted={len(posted_ids(records))} "
+            f"tiktok_enabled={int(tiktok_upload.tiktok_enabled())} "
+            f"tiktok_privacy={tiktok_upload.requested_privacy()} "
+            f"tiktok_audited={int(tiktok_upload.tiktok_audited())}",
+        )
         last_error = "unknown error"
         for idx in (1, 2):
             try:
@@ -1529,7 +1558,23 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
             yt.get("error") or "Refresh token Google gagal. Periksa OAuth (youtube.upload, youtube.readonly, gmail.send).",
         )
     title = youtube_upload.yt_title(hook)
-    tt = tiktok_upload.publish_tiktok(video, title)
+    already_tt = current_slot_tiktok(load_posted())
+    if already_tt:
+        ttk = already_tt.get("tiktok") or {}
+        slot = post_slot(now_wita())
+        log(
+            "INFO",
+            f"Skipping TikTok; slot {slot} already has publish_id={ttk.get('publish_id') or ttk.get('url')}",
+        )
+        tt = {
+            "ok": False,
+            "skipped": True,
+            "kind": "slot",
+            "error": f"Slot {slot} already has a TikTok post",
+            "publish_id": ttk.get("publish_id"),
+        }
+    else:
+        tt = tiktok_upload.publish_tiktok(video, title)
     return yt, tt
 
 

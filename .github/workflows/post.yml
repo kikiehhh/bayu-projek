@@ -56,8 +56,9 @@ jobs:
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
         run: |
           set -euo pipefail
+          echo "TikTok flags: enabled=${TIKTOK_ENABLED:-} privacy=${TIKTOK_PRIVACY:-} audited=${TIKTOK_AUDITED:-}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            echo "Mode: dry-run (tidak mengunggah)"
+            echo "Mode: dry-run (tidak mengunggah ke Facebook/YouTube/TikTok)"
             python post_one.py --dry-run
           else
             echo "Mode: unggah Reel + Story + YouTube Short (TikTok hanya jika TIKTOK_ENABLED=1 dan token ada)"
