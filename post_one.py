@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one inspirational 9:16 episode and publish it as a Facebook Reel+Story, plus YouTube Short (TikTok optional)."""
+"""Build one inspirational 9:16 episode and publish it as a Facebook Reel+Story, plus YouTube Short (TikTok and Instagram optional)."""
 
 from __future__ import annotations
 
@@ -205,6 +205,28 @@ def current_slot_tiktok(records: list[dict], now: datetime | None = None) -> dic
     found: list[dict] = []
     for rec in records:
         if not successful_tiktok_post(rec):
+            continue
+        ts = parse_posted_time(rec.get("timestamp"))
+        if ts is None:
+            continue
+        if post_slot(ts) == slot:
+            found.append(rec)
+    return found[-1] if found else None
+
+
+def successful_instagram_post(record: dict) -> bool:
+    ig = record.get("instagram") if isinstance(record.get("instagram"), dict) else {}
+    if not ig or (ig.get("skipped") and not ig.get("ok")):
+        return False
+    return bool(ig.get("ok") and (ig.get("media_id") or ig.get("url") or ig.get("id")))
+
+
+def current_slot_instagram(records: list[dict], now: datetime | None = None) -> dict | None:
+    """Last successful Instagram Reel in this WITA slot, if any."""
+    slot = post_slot(now or now_wita())
+    found: list[dict] = []
+    for rec in records:
+        if not successful_instagram_post(rec):
             continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
@@ -1443,12 +1465,14 @@ def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: s
         records = load_posted()
         theme_name = pick_theme(theme)
         import tiktok_upload
+        import ig_upload
         log(
             "INFO",
             f"Starting dry-run theme={theme_name} already_posted={len(posted_ids(records))} "
             f"tiktok_enabled={int(tiktok_upload.tiktok_enabled())} "
             f"tiktok_privacy={tiktok_upload.requested_privacy()} "
-            f"tiktok_audited={int(tiktok_upload.tiktok_audited())}",
+            f"tiktok_audited={int(tiktok_upload.tiktok_audited())} "
+            f"ig_enabled={int(ig_upload.ig_enabled())}",
         )
         last_error = "unknown error"
         for idx in (1, 2):
@@ -1534,10 +1558,21 @@ def _fact_by_id(fact_id: str | None) -> dict | None:
     return None
 
 
-def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
-    """YouTube + optional TikTok. Never raise; never break a Facebook success."""
+def _instagram_caption(meta: dict) -> str:
+    caption = str(meta.get("caption") or "").strip()
+    if caption:
+        return caption
+    theme = str(meta.get("theme") or "")
+    hook = str(meta.get("hook") or "").strip() or "Rahasia Dunia"
+    tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
+    return f"{hook}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
+
+
+def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict]:
+    """YouTube + optional TikTok + optional Instagram. Never raise; never break a Facebook success."""
     import youtube_upload
     import tiktok_upload
+    import ig_upload
     import mailer
 
     youtube_upload.log = log
@@ -1545,6 +1580,9 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
     youtube_upload.scrub = scrub
     tiktok_upload.log = log
     tiktok_upload.register_secret = register_secret
+    ig_upload.log = log
+    ig_upload.register_secret = register_secret
+    ig_upload.scrub = scrub
 
     hook = str(meta.get("hook") or "")
     script = str(meta.get("script") or "")
@@ -1575,7 +1613,30 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict]:
         }
     else:
         tt = tiktok_upload.publish_tiktok(video, title)
-    return yt, tt
+
+    already_ig = current_slot_instagram(load_posted())
+    if already_ig:
+        prev = already_ig.get("instagram") or {}
+        slot = post_slot(now_wita())
+        log(
+            "INFO",
+            f"Skipping Instagram; slot {slot} already has media_id={prev.get('media_id') or prev.get('url')}",
+        )
+        ig = {
+            "ok": False,
+            "skipped": True,
+            "kind": "slot",
+            "error": f"Slot {slot} already has an Instagram Reel",
+            "media_id": prev.get("media_id"),
+            "url": prev.get("url"),
+        }
+    else:
+        try:
+            ig = ig_upload.publish_instagram_reel(video, _instagram_caption(meta))
+        except Exception as exc:  # noqa: BLE001
+            log("WARN", f"Instagram share failed (other platforms already attempted): {exc}")
+            ig = {"ok": False, "kind": "upload", "error": f"{type(exc).__name__}: {exc}"}
+    return yt, tt, ig
 
 
 def _youtube_only(video: Path, fact_id: str | None) -> int:
@@ -1611,7 +1672,7 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
                 break
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     meta = {"hook": hook, "script": script, "theme": theme, "fact_id": fact_id}
-    yt, tt = _share_to_other_platforms(video, meta)
+    yt, tt, ig = _share_to_other_platforms(video, meta)
     print(f"YT_OK={int(bool(yt.get('ok')))}", flush=True)
     print(f"YT_URL={yt.get('url') or ''}", flush=True)
     print(f"YT_ID={yt.get('video_id') or ''}", flush=True)
@@ -1623,8 +1684,14 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
         print(f"TIKTOK_OK={int(bool(tt.get('ok')))}", flush=True)
         if tt.get("error"):
             print(f"TIKTOK_ERROR={tt.get('error')}", flush=True)
+    if ig.get("ok") or not ig.get("skipped"):
+        print(f"IG_OK={int(bool(ig.get('ok')))}", flush=True)
+        if ig.get("url"):
+            print(f"IG_URL={ig.get('url')}", flush=True)
+        if ig.get("error"):
+            print(f"IG_ERROR={ig.get('error')}", flush=True)
     # Record on the existing fact entry when possible; otherwise append a note-only record.
-    if yt.get("ok") or (tt.get("ok")):
+    if yt.get("ok") or tt.get("ok") or ig.get("ok"):
         records = load_posted()
         updated = False
         if fact_id:
@@ -1633,6 +1700,8 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
                     rec["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
                     if tt.get("ok") or not tt.get("skipped"):
                         rec["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+                    if ig.get("ok") or not ig.get("skipped"):
+                        rec["instagram"] = {k: v for k, v in ig.items() if k != "raw"}
                     updated = True
                     break
         if updated:
@@ -1646,6 +1715,8 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
             rec["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
             if tt.get("ok") or not tt.get("skipped"):
                 rec["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+            if ig.get("ok") or not ig.get("skipped"):
+                rec["instagram"] = {k: v for k, v in ig.items() if k != "raw"}
             rec["note"] = "youtube-only"
             append_record(records, rec)
     return 0 if yt.get("ok") or yt.get("skipped") else 1
@@ -1703,12 +1774,14 @@ def main(argv: list[str] | None = None) -> int:
             reel, story_result = publish_pair(token, dest, meta["caption"])
             record = record_from_meta(meta, reel, story_result)
             try:
-                yt, tt = _share_to_other_platforms(dest, meta)
+                yt, tt, ig = _share_to_other_platforms(dest, meta)
                 record["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
                 if tt.get("ok") or not tt.get("skipped"):
                     record["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
+                if ig.get("ok") or not ig.get("skipped"):
+                    record["instagram"] = {k: v for k, v in ig.items() if k != "raw"}
             except Exception as exc:  # noqa: BLE001
-                log("WARN", f"YouTube/TikTok share failed (Facebook already posted): {exc}")
+                log("WARN", f"YouTube/TikTok/Instagram share failed (Facebook already posted): {exc}")
             append_record(records, record)
             if story_result.get("ok"):
                 log("INFO", f"Done. Reel {record.get('reel_url')} fact={record.get('fact_id')} yt={record.get('youtube', {}).get('url')}")
@@ -1720,6 +1793,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"THEME={record.get('theme')}", flush=True)
                 print(f"YT_URL={record.get('youtube', {}).get('url') or ''}", flush=True)
                 print(f"YT_PRIVACY={record.get('youtube', {}).get('privacy_status') or ''}", flush=True)
+                ig_rec = record.get("instagram") or {}
+                if ig_rec.get("ok") or not ig_rec.get("skipped", True):
+                    print(f"IG_OK={int(bool(ig_rec.get('ok')))}", flush=True)
+                    print(f"IG_URL={ig_rec.get('url') or ''}", flush=True)
                 return 0
             last_error = f"Reel published but Story failed for fact={record.get('fact_id')}"
             print(f"REEL_URL={record.get('reel_url') or ''}", flush=True)

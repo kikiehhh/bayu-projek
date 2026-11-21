@@ -242,6 +242,9 @@ def format_report(fb: dict, yt: dict, posts: list[dict], token: str, day: dateti
             ttk = rec.get("tiktok") or {}
             if ttk.get("publish_id") or ttk.get("url"):
                 lines.append(f"  TikTok: {ttk.get('url') or ttk.get('publish_id')}")
+            ig = rec.get("instagram") or {}
+            if ig.get("url") or ig.get("media_id"):
+                lines.append(f"  Instagram: {ig.get('url') or ig.get('media_id')}")
             stats = fb_stats(token, rec)
             if stats:
                 lines.append(f"  Statistik FB: {stats}")

@@ -1,6 +1,6 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok bersifat opsional, dimatikan secara default, dan dilewati jika `TIKTOK_ENABLED` belum aktif atau rahasianya belum diisi.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok dan Instagram Reels bersifat opsional, dimatikan secara default, dan dilewati jika flag-nya belum aktif atau akunnya belum siap.
 
 Gaya visual tetap sinematik: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Isi episode kembali ke **fakta dunia yang menarik** (hewan, alam, luar angkasa, sejarah, tempat, tubuh manusia, dan sains), dalam nada yang sama dengan video gurita yang sudah tayang.
 
@@ -20,7 +20,7 @@ Isi setiap episode:
 
 Tema dipilih acak: **space**, **mystery** (sejarah dan tempat), **nature**, **ocean**, **tubuh**, dan **sains**. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json`. Topik yang sudah tayang tidak diulang: `ocean-gurita`, `mystery-tentara-terakota`, dan `mystery-petra`. Jika narasi atau musik latar gagal terdengar di hasil mix, proses **dibatalkan** dan tidak ada unggahan. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang. Tiap hari WITA ada dua slot (pagi 05.00–15.59, malam 16.00–04.59 hari berikutnya). Jika slot itu sudah ada Reel yang sukses, unggahan berikutnya dilewati supaya jadwal GitHub yang telat atau cadangan tidak dobel-posting.
 
-Jika unggahan YouTube gagal, unggahan Facebook yang sudah berhasil **tetap dihitung sukses** (job tetap hijau, peringatan tampil di ringkasan job). TikTok juga tidak boleh menggagalkan Facebook atau YouTube.
+Jika unggahan YouTube gagal, unggahan Facebook yang sudah berhasil **tetap dihitung sukses** (job tetap hijau, peringatan tampil di ringkasan job). TikTok dan Instagram juga tidak boleh menggagalkan Facebook, YouTube, atau satu sama lain. Jika slot WITA yang sama sudah punya Reel Instagram yang sukses, unggahan Instagram berikutnya dilewati.
 
 Jadwal di GitHub Actions (gratis, tanpa Grok):
 
@@ -55,6 +55,13 @@ Opsional TikTok Content Posting API (tetap dilewati sampai flag-nya diaktifkan; 
 
 Sebelum audit, TikTok hanya mengizinkan unggahan `SELF_ONLY` ke akun yang sedang Private. Jangan set `TIKTOK_AUDITED` atau `PUBLIC_TO_EVERYONE` sebelum audit lolos. Alur login, teks formulir review, dan langkah yang harus dilakukan pemilik akun ada di `TIKTOK_SETUP.md`. Tukar kode OAuth dengan `python tiktok_oauth.py exchange 'URL_CALLBACK'` (tanpa menampilkan token).
 
+Opsional Instagram Reels (tetap dilewati sampai flag-nya diaktifkan; kegagalan Instagram tidak membatalkan Facebook/YouTube/TikTok):
+
+- Variabel: `IG_ENABLED` (set `1` hanya setelah akun Instagram Professional tertaut ke halaman Rahasia dunia dan page token punya izin `instagram_basic` + `instagram_content_publish`), `IG_USER_ID` (opsional), `IG_VIDEO_URL` (opsional; URL publik yang bisa diunduh Instagram. Jika kosong, video diunggah lewat rupload resumable).
+- Token yang dipakai tetap `FB_PAGE_TOKEN` (page token yang sama).
+- Cek kesiapan tanpa unggah: `python ig_upload.py --check`
+- Login ulang Facebook untuk menambah izin Instagram: `python ig_oauth.py url`, lalu `python ig_oauth.py exchange 'URL_CALLBACK'` (tanpa menampilkan token). Redirect yang dipakai sama dengan TikTok: `https://kikiehhh.github.io/callback/`
+
 Jangan pernah menaruh token, kunci, atau app password di `config.json`, di README, atau di commit.
 
 ### Catatan YouTube (mode Testing)
@@ -65,7 +72,7 @@ Aplikasi Google masih di mode Testing, jadi **refresh token biasanya kedaluwarsa
 
 ## Menjalankan manual
 
-Di tab **Actions** → **Post to Facebook, YouTube, and optional TikTok** → **Run workflow**:
+Di tab **Actions** → **Post to Facebook, YouTube, and optional TikTok/Instagram** → **Run workflow**:
 
 - Biarkan **dry_run** tercentang untuk tes (unduh + narasi + ffmpeg + musik, **tidak** unggah).
 - Hilangkan centang dry_run hanya jika Anda memang ingin mengunggah sekarang.
@@ -91,7 +98,7 @@ python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python post_one.py --dry-run                 # tes, tidak unggah
 .venv/bin/python post_one.py --dry-run --output test_inspire.mp4
-.venv/bin/python post_one.py                           # unggah Reel + Story + YouTube
+.venv/bin/python post_one.py                           # unggah Reel + Story + YouTube (TikTok/IG jika flag on)
 .venv/bin/python post_one.py --youtube-only --video file.mp4 --fact ID
 .venv/bin/python daily_report.py                       # laporan harian (email jika rahasia ada)
 ```

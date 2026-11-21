@@ -1,4 +1,4 @@
-name: Post to Facebook, YouTube, and optional TikTok
+name: Post to Facebook, YouTube, and optional TikTok/Instagram
 
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render saja, jangan unggah ke Facebook/YouTube/TikTok"
+        description: "Render saja, jangan unggah ke Facebook/YouTube/TikTok/Instagram"
         type: boolean
         default: true
 
@@ -54,14 +54,18 @@ jobs:
           TIKTOK_ENABLED: ${{ vars.TIKTOK_ENABLED }}
           TIKTOK_AUDITED: ${{ vars.TIKTOK_AUDITED }}
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          IG_ENABLED: ${{ vars.IG_ENABLED }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_VIDEO_URL: ${{ vars.IG_VIDEO_URL }}
         run: |
           set -euo pipefail
           echo "TikTok flags: enabled=${TIKTOK_ENABLED:-} privacy=${TIKTOK_PRIVACY:-} audited=${TIKTOK_AUDITED:-}"
+          echo "Instagram flags: enabled=${IG_ENABLED:-}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            echo "Mode: dry-run (tidak mengunggah ke Facebook/YouTube/TikTok)"
+            echo "Mode: dry-run (tidak mengunggah ke Facebook/YouTube/TikTok/Instagram)"
             python post_one.py --dry-run
           else
-            echo "Mode: unggah Reel + Story + YouTube Short (TikTok hanya jika TIKTOK_ENABLED=1 dan token ada)"
+            echo "Mode: unggah Reel + Story + YouTube Short (TikTok/Instagram hanya jika flag-nya 1 dan akun siap)"
             git pull --ff-only origin main || true
             python post_one.py
           fi
