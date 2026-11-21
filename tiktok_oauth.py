@@ -21,15 +21,15 @@ TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
 DEFAULT_REDIRECT = "https://kikiehhh.github.io/callback/"
 DEFAULT_SCOPES = "user.info.basic,video.upload,video.publish"
 DEFAULT_STATE = "rd1"
-LOGIN_PAGE = "https://kikiehhh.github.io/tiktok/"
+LOGIN_PAGE = "https://kikiehhh.github.io/tiktok/?v=20261121s"
+SANDBOX_CLIENT_KEY = "sbawx7uhwo8w4m25hw"
 
 BASE = Path(__file__).resolve().parent
 SECRETS = BASE / "secrets"
 
 
-def _load_client() -> dict:
-    key = (os.environ.get("TIKTOK_CLIENT_KEY") or os.environ.get("TIKTOK_CLIENT_ID") or "").strip()
-    secret = (os.environ.get("TIKTOK_CLIENT_SECRET") or "").strip()
+def _file_client() -> dict:
+    out = {"client_key": "", "client_secret": ""}
     for name in ("tiktok_client.json", "tiktok_token.json"):
         path = SECRETS / name
         if not path.is_file():
@@ -40,9 +40,31 @@ def _load_client() -> dict:
             continue
         if not isinstance(data, dict):
             continue
-        key = key or str(data.get("client_key") or data.get("client_id") or "").strip()
-        secret = secret or str(data.get("client_secret") or "").strip()
-    return {"client_key": key, "client_secret": secret}
+        out["client_key"] = out["client_key"] or str(data.get("client_key") or data.get("client_id") or "").strip()
+        out["client_secret"] = out["client_secret"] or str(data.get("client_secret") or "").strip()
+    return out
+
+
+def _load_client() -> dict:
+    """Prefer sandbox credentials.
+
+    The box env may still hold production values in TIKTOK_CLIENT_KEY/SECRET
+    while the live app is Draft. Use TIKTOK_SANDBOX_CLIENT_SECRET or a
+    sandbox tiktok_client.json first.
+    """
+    files = _file_client()
+    sandbox_secret = (os.environ.get("TIKTOK_SANDBOX_CLIENT_SECRET") or "").strip()
+    sandbox_key = (os.environ.get("TIKTOK_SANDBOX_CLIENT_KEY") or "").strip() or SANDBOX_CLIENT_KEY
+    if sandbox_secret:
+        return {"client_key": sandbox_key, "client_secret": sandbox_secret, "mode": "sandbox"}
+    if files["client_key"] == SANDBOX_CLIENT_KEY and files["client_secret"]:
+        return {"client_key": files["client_key"], "client_secret": files["client_secret"], "mode": "sandbox"}
+    key = (os.environ.get("TIKTOK_CLIENT_KEY") or os.environ.get("TIKTOK_CLIENT_ID") or "").strip()
+    secret = (os.environ.get("TIKTOK_CLIENT_SECRET") or "").strip()
+    key = key or files["client_key"]
+    secret = secret or files["client_secret"]
+    mode = "sandbox" if key == SANDBOX_CLIENT_KEY else "production"
+    return {"client_key": key, "client_secret": secret, "mode": mode}
 
 
 def _save_tokens(client: dict, token: dict) -> Path:
@@ -155,12 +177,13 @@ def cmd_url(args: argparse.Namespace) -> int:
         return 1
     state = args.state or DEFAULT_STATE
     url = auth_url(client["client_key"], args.redirect, args.scope, state)
+    print(f"MODE={client.get('mode') or 'unknown'}")
     print(f"LOGIN_PAGE={LOGIN_PAGE}")
     print(f"REDIRECT_URI={args.redirect}")
     print(f"STATE={state}")
     print(f"AUTH_URL={url}")
     print(
-        "Buka LOGIN_PAGE atau AUTH_URL, login dengan akun TikTok Rahasia Dunia "
+        "Buka LOGIN_PAGE atau AUTH_URL, login dengan akun TikTok target sandbox "
         "(akun harus Private untuk mode unaudited), lalu kirim seluruh URL callback ke Bao."
     )
     return 0

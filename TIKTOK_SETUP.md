@@ -4,12 +4,12 @@ Dokumen ini merangkum status, teks formulir review yang siap disalin, dan langka
 
 ## Status saat dokumen ini ditulis (21 Nov 2026, WITA)
 
-- Aplikasi TikTok sudah dibuat; `TIKTOK_CLIENT_KEY` dan `TIKTOK_CLIENT_SECRET` sudah ada sebagai GitHub secret (ditambahkan 20 Nov 2026). Nilainya tidak dicetak di sini dan tidak bisa dibaca balik dari GitHub.
+- Aplikasi produksi ('tiktik') masih Draft, jadi login produksi ditolak (`unauthorized_client` / `client_key`). Sekarang yang dipakai adalah **Sandbox**: `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` di GitHub sudah diisi nilai sandbox (21 Nov 2026). Nilai produksi disimpan terpisah sebagai `TIKTOK_PROD_CLIENT_KEY` / `TIKTOK_PROD_CLIENT_SECRET`. Tidak ada nilai yang dicetak di sini.
 - `TIKTOK_REFRESH_TOKEN` **belum** ada. Login OAuth belum selesai, jadi unggahan otomatis masih mustahil.
 - Status audit Content Posting API di portal tidak bisa dicek tanpa login ke [TikTok for Developers](https://developers.tiktok.com/apps). Dari sisi repo: belum ada token, dan kode lama masih mencoba `PUBLIC_TO_EVERYONE` (itu akan ditolak sebelum audit). Artinya aplikasi hampir pasti masih **unaudited**.
 - Situs publik untuk OAuth dan verifikasi URL sudah hidup:
   - Situs: https://kikiehhh.github.io/
-  - Login: https://kikiehhh.github.io/tiktok/
+  - Login (sandbox, buka URL ini): https://kikiehhh.github.io/tiktok/?v=20261121s
   - Callback: https://kikiehhh.github.io/callback/
   - Privasi: https://kikiehhh.github.io/privacy.html
   - Ketentuan: https://kikiehhh.github.io/terms.html
@@ -26,7 +26,7 @@ Dokumen resmi:
 ## Alur login (setelah langkah di bawah selesai)
 
 1. Pastikan akun TikTok **Rahasia Dunia** sedang **Private**.
-2. Buka https://kikiehhh.github.io/tiktok/ dan login, izinkan cakupan `user.info.basic`, `video.upload`, dan `video.publish`.
+2. Buka https://kikiehhh.github.io/tiktok/?v=20261121s dan login dengan akun target sandbox, izinkan cakupan `user.info.basic`, `video.upload`, dan `video.publish`.
 3. Setelah diarahkan ke `https://kikiehhh.github.io/callback/`, salin **seluruh URL** di address bar (ada `code=` dan `state=rd1`) dan kirim ke Bao. Jangan bagikan URL itu di tempat publik; kodenya sekali pakai.
 4. Bao menukar kode itu lewat `python tiktok_oauth.py exchange 'URL_CALLBACK'` setelah Client Key/Secret tersedia di `secrets/tiktok_client.json` (gitignore) atau env, lalu memasang `TIKTOK_REFRESH_TOKEN` sebagai GitHub secret tanpa menampilkan nilainya.
 5. Unggahan tetap mati sampai variabel repositori `TIKTOK_ENABLED=1` disetel dengan sadar. Jangan nyalakan flag itu sebelum refresh token aman dan akun masih Private.
