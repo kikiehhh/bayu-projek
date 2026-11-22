@@ -1,3 +1,29 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "timestamp": "2026-11-22T08:17:48+08:00",
+      "date_wita": "2026-11-22",
+      "theme": "mystery",
+      "fact_ids": [
+        "mystery-sanxingdui",
+        "mystery-pompeii",
+        "mystery-stonehenge",
+        "mystery-wow-signal",
+        "mystery-borobudur",
+        "mystery-batu-rosetta",
+        "mystery-machu-picchu",
+        "mystery-lascaux",
+        "mystery-angkor",
+        "mystery-gobekli-tepe",
+        "mystery-garis-nazca",
+        "mystery-tunguska"
+      ],
+      "title": "Rahasia Dunia: Misteri Dunia yang Belum Selesai Dijelaskan",
+      "video_id": "XBbw-MFqOd4",
+      "url": "https://www.youtube.com/watch?v=XBbw-MFqOd4",
+      "duration_sec": 816.667,
+      "privacy": "public",
+      "music": "island-mystery.mp3"
+    }
+  ]
 }
