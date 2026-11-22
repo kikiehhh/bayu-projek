@@ -370,5 +370,64 @@
       "container_id": "18116242586163351",
       "status_code": "IN_PROGRESS"
     }
+  },
+  {
+    "id": 43258,
+    "clip_ids": [
+      43258,
+      189421,
+      135785,
+      393,
+      161884,
+      182946,
+      72582,
+      126180,
+      43258,
+      189421,
+      135785,
+      393
+    ],
+    "n_clips": 12,
+    "theme": "nature",
+    "query": "crow,raven,crow close up,crow forest,raven bird,black bird,crow,crow",
+    "fact_id": "nature-gagak-alat",
+    "hook": "Beberapa gagak bisa membuat alat... lalu memakainya untuk mengambil makanan.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "when-trees-complain.mp3",
+    "vo_duration": 59.98,
+    "timestamp": "2026-11-23T02:45:18+08:00",
+    "caption": "Beberapa gagak bisa membuat alat... lalu memakainya untuk mengambil makanan.\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "3563548953809539",
+    "reel_post_id": "122104813233552728",
+    "reel_url": "https://www.facebook.com/reel/3563548953809539/",
+    "story": {
+      "ok": true,
+      "video_id": "2141203539870265",
+      "post_id": "1113293794873542"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "BFyg1qqQwU8",
+      "url": "https://www.youtube.com/shorts/BFyg1qqQwU8",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7711068528731768838",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Container IG status_code=IN_PROGRESS Container 18116380328163351 did not reach FINISHED in time",
+      "container_id": "18116380328163351",
+      "status_code": "IN_PROGRESS"
+    }
   }
 ]
