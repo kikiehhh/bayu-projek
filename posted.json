@@ -311,5 +311,64 @@
       "locked_private": false,
       "upload_status": "uploaded"
     }
+  },
+  {
+    "id": 31721,
+    "clip_ids": [
+      31721,
+      108595,
+      189290,
+      343906,
+      384309,
+      36992,
+      36728,
+      46348,
+      31721,
+      108595,
+      189290,
+      343906
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "old window glass,glass window,historic window,sunlight window,cathedral window,old window glass,old window glass,old window glass",
+    "fact_id": "sains-kaca-bukan-cair",
+    "hook": "Kaca jendela yang lebih tebal di bagian bawah... bukan bukti bahwa kaca adalah cairan yang mengalir.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "ambient-spaced-out.mp3",
+    "vo_duration": 59.99,
+    "timestamp": "2026-11-22T10:46:44+08:00",
+    "caption": "Kaca jendela yang lebih tebal di bagian bawah... bukan bukti bahwa kaca adalah cairan yang mengalir.\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "1812762376722723",
+    "reel_post_id": "122104109301552728",
+    "reel_url": "https://www.facebook.com/reel/1812762376722723/",
+    "story": {
+      "ok": true,
+      "video_id": "1923666595675887",
+      "post_id": "2083358969032554"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "gCu8J9M-i5g",
+      "url": "https://www.youtube.com/shorts/gCu8J9M-i5g",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7710821581303449601",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Container IG status_code=IN_PROGRESS Container 18116242586163351 did not reach FINISHED in time",
+      "container_id": "18116242586163351",
+      "status_code": "IN_PROGRESS"
+    }
   }
 ]
