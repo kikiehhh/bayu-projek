@@ -24,6 +24,32 @@
       "duration_sec": 816.667,
       "privacy": "public",
       "music": "island-mystery.mp3"
+    },
+    {
+      "timestamp": "2026-11-23T10:00:41+08:00",
+      "date_wita": "2026-11-23",
+      "theme": "ocean",
+      "fact_ids": [
+        "ocean-udang-mantis",
+        "ocean-terumbu-karang",
+        "ocean-coelacanth",
+        "ocean-paus-biru",
+        "ocean-kuda-laut-ayah",
+        "ocean-fitoplankton",
+        "ocean-palung-mariana",
+        "ocean-arus-dunia",
+        "ocean-terumbu-suara",
+        "ocean-ventilasi-hidrotermal",
+        "ocean-bioluminesensi",
+        "ocean-cumi-raksasa",
+        "ocean-es-laut"
+      ],
+      "title": "Rahasia Dunia: Lautan yang Lebih Asing dari Planet Lain",
+      "video_id": "469m49sbJHU",
+      "url": "https://www.youtube.com/watch?v=469m49sbJHU",
+      "duration_sec": 812.767,
+      "privacy": "public",
+      "music": "bavarian-seascape.mp3"
     }
   ]
 }
