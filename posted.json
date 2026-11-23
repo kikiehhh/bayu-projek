@@ -488,5 +488,68 @@
       "container_id": "18116432159163351",
       "status_code": "IN_PROGRESS"
     }
+  },
+  {
+    "id": 33154,
+    "clip_ids": [
+      33154,
+      24623,
+      354095,
+      278199,
+      257464,
+      24243,
+      15297,
+      159087,
+      33154,
+      24623,
+      354095,
+      278199,
+      257464,
+      24243
+    ],
+    "n_clips": 14,
+    "theme": "sains",
+    "query": "cosmic microwave,universe,deep space,star field,big bang illustration,cosmic microwave,cosmic microwave,cosmic microwave",
+    "fact_id": "sains-latar-gelombang-mikro",
+    "hook": "Langit masih menyimpan cahaya redup... dari alam semesta yang baru lahir.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "space-explorers.mp3",
+    "vo_duration": 59.98,
+    "timestamp": "2026-11-24T07:01:43+08:00",
+    "caption": "Langit masih menyimpan cahaya redup... dari alam semesta yang baru lahir.\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "reel_id": "2381852652581255",
+    "reel_post_id": "122105874573552728",
+    "reel_url": "https://www.facebook.com/reel/2381852652581255/",
+    "story": {
+      "ok": true,
+      "video_id": "1431656025795065",
+      "post_id": "1858366965412054"
+    },
+    "youtube": {
+      "ok": true,
+      "video_id": "uCmSSl5bZM8",
+      "url": "https://www.youtube.com/shorts/uCmSSl5bZM8",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7711505962502359047",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": true,
+      "platform": "instagram",
+      "media_id": "18095040293204540",
+      "container_id": "18116600624163351",
+      "url": "https://www.instagram.com/reel/DgGg3VmjP6-/",
+      "ig_user_id": "17841434900525771",
+      "username": "riplexyzrd"
+    }
   }
 ]
