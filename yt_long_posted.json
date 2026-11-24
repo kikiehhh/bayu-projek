@@ -50,6 +50,32 @@
       "duration_sec": 812.767,
       "privacy": "public",
       "music": "bavarian-seascape.mp3"
+    },
+    {
+      "timestamp": "2026-11-24T13:57:59+08:00",
+      "date_wita": "2026-11-24",
+      "theme": "nature",
+      "fact_ids": [
+        "nature-bunglon",
+        "nature-tarian-lebah",
+        "nature-platipus",
+        "nature-pohon-berkomunikasi",
+        "nature-bambu",
+        "nature-gunung-api-tanah",
+        "nature-axolotl",
+        "nature-pando",
+        "nature-burung-migrasi",
+        "nature-aurora",
+        "nature-lumut-es",
+        "nature-tardigrada",
+        "nature-kupu-kupu-monark"
+      ],
+      "title": "Rahasia Dunia: Keajaiban Makhluk dan Alam",
+      "video_id": "EMAUM3hja8Y",
+      "url": "https://www.youtube.com/watch?v=EMAUM3hja8Y",
+      "duration_sec": 826.6,
+      "privacy": "public",
+      "music": "forest-night.mp3"
     }
   ]
 }
