@@ -56,8 +56,12 @@ def _id_units(w: str) -> list[tuple[str, str]]:
     return out
 
 
+_ID_RESPELL = {"syssi": "sisi", "family": "femili", "kids": "kids"}
+
+
 def g2p_id(word: str) -> list[list[str]]:
     w = re.sub(r"[^a-zé]", "", word.lower())
+    w = _ID_RESPELL.get(w, w)
     if not w:
         return []
     taling = w in _TALING
@@ -89,7 +93,7 @@ def g2p_id(word: str) -> list[list[str]]:
 
 # ----------------------------------------------------------------- G2P (EN)
 _EXTRA_EN = {
-    "kiki": ["K", "IY1", "K", "IY0"],
+    "loki": ["L", "OW1", "K", "IY0"],
     "naila": ["N", "AY1", "L", "AH0"],
     "syssi": ["S", "IH1", "S", "IY0"],
     "yummy": ["Y", "AH1", "M", "IY0"],

@@ -173,6 +173,51 @@ def _sing_syllables(word: str, lang: str) -> list[tuple[str, list[str]]]:
     return [(word if i == 0 else "", q) for i, q in enumerate(ph)]
 
 
+def build_chant(lines_text: list[str], lang: str, root: int = 60, bpm: float = 104.0, key: str = "chant") -> dict:
+    """A short sung greeting/goodbye: 1 intro bar, 2 bars per line, 1 outro bar."""
+    song = {"id": key, "title": "", "root": root, "bpm": bpm, "lang": lang,
+            "verses": [lines_text], "chorus": lines_text}
+    beat = 60.0 / bpm
+    bar = beat * 4
+    slot = beat / 2
+    rng = random.Random(key)
+    shapes = [[2, 4, 3, 2, 3], [3, 4, 5, 3, 1], [2, 3, 4, 2, 1], [4, 3, 2, 1, 0]]
+    t = 0.0
+    bars, lines = [{"t": 0.0, "chord": "I", "sec": "intro1"}], []
+    t += bar
+    chs = [("I", "IV"), ("V", "I"), ("IV", "V"), ("V", "I")]
+    for li, line in enumerate(lines_text):
+        words = re.sub(r"[^a-zA-Z' ]", " ", line).split()
+        sylls, finals = [], []
+        for wi, w in enumerate(words):
+            ss = _sing_syllables(w, lang)
+            for si, sy in enumerate(ss):
+                sylls.append((wi, si, sy))
+                finals.append(si == len(ss) - 1)
+        n = len(sylls)
+        dur = _rhythm(n, finals, rng)
+        anchors = shapes[li % len(shapes)] if li < len(lines_text) - 1 else shapes[3]
+        notes, pos = [], 0
+        for k, (wi, si, sy) in enumerate(sylls):
+            idx = int(round(_interp(anchors, k / max(n - 1, 1)))) if k < n - 1 else anchors[-1]
+            notes.append({"word": wi, "sidx": si, "text": sy[0], "ph": sy[1], "midi": pent_pitch(root, idx),
+                          "t0": t + pos * slot, "t1": t + (pos + dur[k]) * slot})
+            pos += dur[k]
+        wl = []
+        for wi, w in enumerate(words):
+            ns = [x for x in notes if x["word"] == wi]
+            wl.append({"text": w, "t0": ns[0]["t0"], "t1": ns[-1]["t1"], "syl": ns})
+        lines.append({"t0": t, "t1": notes[-1]["t1"], "sec": "C", "chorus": True, "words": wl, "notes": notes,
+                      "text": " ".join(words), "li": li})
+        for b in range(2):
+            bars.append({"t": t, "chord": chs[li % 4][b], "sec": "C"})
+            t += bar
+    bars.append({"t": t, "chord": "I", "sec": "outro1"})
+    t += bar
+    return {"song": song, "root": root, "bpm": bpm, "beat": beat, "bar": bar, "kind": "chant", "bars": bars,
+            "lines": lines, "dur": t, "cycle": 0, "lang": lang}
+
+
 def build_plan(song: dict, cycle: int, kind: str) -> dict:
     lang = song.get("lang", "id")
     root, bpm = song_params(song, cycle)

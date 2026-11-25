@@ -1,8 +1,8 @@
 name: Kids Family daily (YouTube long + Short)
 
 on:
-  # PAUSED (user request): no schedule until the upgraded quality is approved.
-  # Previous slot was cron "27 21 * * *" (05:27 WITA).
+  schedule:
+    - cron: "27 21 * * *"   # 05:27 WITA daily
   workflow_dispatch:
     inputs:
       lang:

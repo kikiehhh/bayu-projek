@@ -19,16 +19,12 @@ BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "kids_assets"
 FONT = ASSETS / "fonts" / "Chewy-Regular.ttf"
 CHARS = ("bear", "bunny", "chick")
-NAMES = {"id": {"bear": "Kiki", "bunny": "Naila", "chick": "Syssi"}, "en": {"bear": "Kiki", "bunny": "Naila", "chick": "Syssi"}}
+NAMES = {"id": {"bear": "Loki", "bunny": "Naila", "chick": "Syssi"}, "en": {"bear": "Loki", "bunny": "Naila", "chick": "Syssi"}}
 PALETTE = [(255, 90, 140), (255, 160, 30), (250, 205, 20), (70, 190, 90), (50, 150, 240), (150, 90, 220)]
 
 # face landmarks in sprite pixels (kids_assets/<name>3d.png)
-FACE = {
-    "bear": {"eyes": [(219, 251, 36, 40), (397, 227, 34, 39)], "mouth": (320, 318, 100), "kind": "muzzle", "h": 0.50},
-    "bunny": {"eyes": [(125, 383, 30, 33), (271, 365, 29, 33)], "mouth": (206, 428, 66), "kind": "muzzle", "h": 0.55},
-    "chick": {"eyes": [(140, 233, 34, 38), (299, 251, 36, 37)], "beak": (156, 255, 258, 322), "split": 296,
-              "kind": "beak", "h": 0.44},
-}
+from kids_rig import CHAR as FACE  # noqa: E402
+import kids_rig as kr  # noqa: E402
 VOWEL_SHAPE = {"a": 0, "aa": 0, "ae": 0, "ah": 0, "ay": 0, "aw": 0, "ax": 0, "er": 1,
                "i": 1, "e": 1, "iy": 1, "ih": 1, "eh": 1, "ey": 1,
                "o": 2, "u": 2, "ow": 2, "uw": 2, "uh": 2, "ao": 2, "oy": 2}
@@ -185,12 +181,12 @@ class Cartoon:
         self.bg_cache: dict[str, Image.Image] = {}
         k = 0.68 if self.vertical else 1.12
         self.ground = int(H * (0.79 if self.vertical else 0.965))
-        self.src = {n: Image.open(ASSETS / f"{n}3d.png").convert("RGBA") for n in CHARS}
-        self.scale = {n: H * FACE[n]["h"] * k / self.src[n].height for n in CHARS}
+        self.rigs = {n: kr.Rig(n, H * FACE[n]["h"] * k) for n in CHARS}
         self.var: dict[tuple, Image.Image] = {}
         xs = (0.22, 0.5, 0.78) if self.vertical else (0.24, 0.5, 0.76)
         self.pos = dict(zip(CHARS, xs))
         self.logo_small = circle_logo(int(min(W, H) * 0.14))
+        self.logo_card = circle_logo(int(min(W, H) * (0.3 if not self.vertical else 0.36)))
         self.logo_big = circle_logo(int(min(W, H) * (0.36 if not self.vertical else 0.5)))
         self.font_l = _font(int(W * (0.085 if self.vertical else 0.052)))
         self.font_t = _font(int(W * (0.11 if self.vertical else 0.072)))
@@ -236,17 +232,6 @@ class Cartoon:
                     w = int(im.width * h / im.height)
             self.bg_cache[theme] = im.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 40, 2))
         return self.bg_cache[theme]
-
-    def char_sprite(self, n: str, lvl: int, shape: int, blink: bool) -> Image.Image:
-        key = (n, lvl, shape if lvl else 0, blink)
-        if key not in self.var:
-            im = self.src[n]
-            im = draw_mouth(im, n, lvl, shape)
-            if blink:
-                im = draw_blink(im, n)
-            s = self.scale[n]
-            self.var[key] = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-        return self.var[key]
 
     # ---- text
     def layout(self, words, font, maxw):
@@ -342,7 +327,8 @@ class Cartoon:
         bgi = self.bg(theme)
         # camera: slow drift + gentle bounce on chorus beats
         mx, my = bgi.width - W, bgi.height - H
-        u = 0.5 + 0.5 * math.sin(gt * 0.07 + hash(theme) % 7)
+        walking = (seg.get("action") or kr.song_action((seg.get("plan") or {}).get("song", {}).get("id"), theme)) == "walk"
+        u = 0.5 + 0.5 * math.sin(gt * (0.22 if walking else 0.07) + len(theme))
         v = 0.5 + 0.35 * math.sin(gt * 0.05 + 1.3)
         f = bgi.crop((int(mx * u), int(my * v), int(mx * u) + W, int(my * v) + H)).convert("RGBA")
         # floating bubbles and stars (behind characters)
@@ -376,41 +362,78 @@ class Cartoon:
                             lv = env * (1.15 - 0.45 * prog)
                             mouth[s] = (int(np.clip(round(lv * 4.5), 1, 4)), VOWEL_SHAPE.get(vow, 0))
                     break
-        # characters
-        order = sorted(CHARS, key=lambda n: active[n])  # active singer drawn on top
+        # characters: song-matching actions on the cut-out rig
+        sact = seg.get("action") or kr.song_action(plan["song"].get("id") if plan else None, theme)
+        act, prev_act, w = sact, sact, 1.0
+        if line is not None:
+            act = kr.line_action(line["text"], sact)
+            li = plan["lines"].index(line)
+            prev_act = kr.line_action(plan["lines"][li - 1]["text"], sact) if li > 0 else sact
+            w = min(1.0, max(0.0, (lt - (line["t0"] - 0.45)) / 0.4))
+        order = sorted(CHARS, key=lambda n: active[n])
         shadow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         sd = ImageDraw.Draw(shadow_layer)
-        placed = []
+        placed, fxs, flights = [], [], []
         for j, n in enumerate(CHARS):
+            rig = self.rigs[n]
             a = active[n]
-            hop_amp = (0.02 + (0.045 if chorus else 0.0) + 0.02 * a) * H * (0.7 if self.vertical else 1.0)
+            pz = kr.pose_for(rig, act, lt, beat, j, a)
+            if w < 1 and prev_act != act:
+                pz = kr.blend(kr.pose_for(rig, prev_act, lt, beat, j, a), pz, w)
+            hop_amp = (0.012 + 0.03 * pz["hop"] + (0.015 if chorus else 0.0)) * H * (0.7 if self.vertical else 1.0)
             ph = (phase + 0.17 * j) % 1.0
             hop = abs(math.sin(math.pi * ph)) * hop_amp
-            land = math.exp(-((ph if ph < 0.5 else 1 - ph) / 0.08) ** 2)
-            sx = 1.0 + 0.045 * land - 0.02 * (1 - land)
-            sy = 1.0 - 0.05 * land + 0.025 * (1 - land)
-            rot = math.sin(2 * math.pi * (lt / (beat * 2)) + j * 1.7) * (2.0 + 3.0 * a)
-            if kind == "card":
-                rot += math.sin(gt * 3 + j) * 3
-            sc = 1.0 + 0.07 * a
-            blink = self.blinking(n, gt)
+            land = math.exp(-((ph if ph < 0.5 else 1 - ph) / 0.08) ** 2) * min(1.0, pz["hop"] + 0.2)
+            sx = 1.0 + 0.04 * land - 0.015 * (1 - land) - pz["breath"] * 0.5
+            sy = 1.0 - 0.045 * land + 0.02 * (1 - land) + pz["breath"]
+            rot = pz["tilt"] + math.sin(2 * math.pi * (lt / (beat * 2)) + j * 1.7) * 1.5
+            sc = 1.0 + 0.06 * a
+            blink = self.blinking(n, gt) or pz["eyes_closed"]
             lvl, shp = mouth[n]
-            spr = self.char_sprite(n, lvl, shp, blink)
-            w2, h2 = int(spr.width * sx * sc), int(spr.height * sy * sc)
-            spr2 = spr.resize((w2, h2), Image.BILINEAR)
+            can, (ax, ay) = rig.render(pz, lvl, shp, blink, _face)
+            w2, h2 = int(can.width * sx * sc), int(can.height * sy * sc)
+            can = can.resize((w2, h2), Image.BILINEAR)
+            ax, ay = ax * sx * sc, ay * sy * sc
             if abs(rot) > 0.3:
-                spr2 = spr2.rotate(rot, resample=Image.BICUBIC, expand=True, center=(w2 / 2, h2))
+                can = can.rotate(rot, resample=Image.BILINEAR, center=(ax, ay))
             cx = int(self.pos[n] * W)
             yb = self.ground - hop
-            placed.append((n, spr2, cx - spr2.width // 2, int(yb - spr2.height + (spr2.height - h2) * 0.5)))
-            sw = w2 * (0.62 - 0.25 * hop / max(hop_amp, 1))
-            sd.ellipse((cx - sw / 2, self.ground - sw * 0.09, cx + sw / 2, self.ground + sw * 0.09), fill=(30, 40, 30, 70))
-        f.alpha_composite(shadow_layer.filter(ImageFilter.GaussianBlur(6)) if False else shadow_layer)
+            placed.append((n, can, int(cx - ax), int(yb - ay)))
+            bw = rig.Wb * rig.s * sc
+            shw = bw * (0.75 - 0.25 * hop / max(hop_amp, 1))
+            sd.ellipse((cx - shw / 2, self.ground - shw * 0.08, cx + shw / 2, self.ground + shw * 0.08), fill=(30, 40, 30, 70))
+            k_s = rig.s * sc
+            to_screen = (lambda X0, Y0, KS, AX, AY: (lambda p: (X0 + (p[0] + rig.pad / rig.s) * KS - AX + 0 * AY,
+                                                                Y0 + (p[1] + rig.pad / rig.s) * KS - AY)))(cx, yb, k_s, ax, ay)
+            if pz["fx"]:
+                fxs.append((pz["fx"], to_screen, k_s / 0.6))
+            if "ball_flight" in pz and j == 0:
+                flights.append(pz["ball_flight"])
+        f.alpha_composite(shadow_layer)
         for n in order:
-            _, spr2, x, y = next(p for p in placed if p[0] == n)
-            f.alpha_composite(spr2, (x, y)) if x >= 0 and y >= 0 else f.paste(spr2, (x, y), spr2)
+            _, can, x, y = next(p for p in placed if p[0] == n)
+            if x >= 0 and y >= 0:
+                f.alpha_composite(can, (x, y))
+            else:
+                f.paste(can, (x, y), can)
+        for fx, ts, scl in fxs:
+            kr.draw_fx(f, fx, ts, min(1.6, scl * (0.8 if self.vertical else 1.0)), gt)
+        for holder, recv, u in flights:
+            if u >= 0.5:
+                q = (u - 0.5) / 0.5
+                p0 = (self.pos[CHARS[holder]] * W, self.ground - self.rigs[CHARS[holder]].Hb * self.rigs[CHARS[holder]].s * 0.45)
+                p1 = (self.pos[CHARS[recv]] * W, self.ground - self.rigs[CHARS[recv]].Hb * self.rigs[CHARS[recv]].s * 0.62)
+                bx = p0[0] + (p1[0] - p0[0]) * q
+                by = p0[1] + (p1[1] - p0[1]) * q - math.sin(math.pi * q) * H * 0.28
+                bi = kr.prop_img("ball")
+                bs = int(min(W, H) * 0.09)
+                bimg = bi.resize((bs, int(bi.height * bs / bi.width)), Image.BILINEAR).rotate(-q * 540, resample=Image.BILINEAR)
+                f.alpha_composite(bimg, (int(bx - bimg.width / 2), max(0, int(by - bimg.height / 2))))
         # lyrics / titles
         ly = int(H * (0.12 if self.vertical else 0.05))
+        if seg.get("card"):
+            lg = self.logo_card
+            f.alpha_composite(lg, ((W - lg.width) // 2, int(H * (0.27 if self.vertical else 0.19))))
         if kind == "song":
             if line is not None:
                 img = self.line_image(line, k)
@@ -428,6 +451,11 @@ class Cartoon:
         lg = self.logo_small
         f.alpha_composite(lg, (W - lg.width - 16, 14) if not self.vertical else (W - lg.width - 16, int(H * 0.035)))
         return f
+
+
+def _face(src, name, lvl, shape, blink):
+    im = draw_mouth(src, name, lvl, shape)
+    return draw_blink(im, name) if blink else im
 
 
 def iris(f: Image.Image, p: float) -> Image.Image:
@@ -501,19 +529,19 @@ def make_thumbnail(theme: str, title: str, lang: str, out: Path) -> Path:
     bg = cart.bg(theme)
     f = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H)).convert("RGBA")
     f = Image.blend(f, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.08)
-    big = {"bear": 0.78, "bunny": 0.84, "chick": 0.68}
-    xs = {"bear": 0.17, "bunny": 0.5, "chick": 0.83}
-    for n, shape in (("bear", 0), ("chick", 0), ("bunny", 0)):
-        src = draw_mouth(cart.src[n], n, 4, shape)
-        s = H * big[n] / src.height
-        im = src.resize((int(src.width * s), int(src.height * s)), Image.LANCZOS)
-        im = im.rotate({"bear": 6, "bunny": 0, "chick": -6}[n], resample=Image.BICUBIC, expand=True)
-        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        sh.putalpha(im.getchannel("A").point(lambda v: v * 0.35))
+    big = {"bear": 0.74, "bunny": 0.80, "chick": 0.64}
+    xs = {"bear": 0.18, "bunny": 0.5, "chick": 0.82}
+    for j, n in enumerate(("bear", "chick", "bunny")):
+        rig = kr.Rig(n, H * big[n])
+        pz = kr.pose_for(rig, "wave" if n != "bunny" else "dance", 0.35 + j * 0.2, 0.6, j, 1.0)
+        can, (ax, ay) = rig.render(pz, 4, 0, False, _face)
+        can = can.rotate({"bear": 5, "bunny": 0, "chick": -5}[n], resample=Image.BICUBIC, center=(ax, ay))
+        sh = Image.new("RGBA", can.size, (0, 0, 0, 0))
+        sh.putalpha(can.getchannel("A").point(lambda v: v * 0.35))
         sh = sh.filter(ImageFilter.GaussianBlur(10))
-        x, y = int(xs[n] * W - im.width / 2), int(H * 1.04 - im.height)
-        f.alpha_composite(sh, (x + 10, y + 12)) if x + 10 >= 0 else f.paste(sh, (x + 10, y + 12), sh)
-        f.alpha_composite(im, (x, y)) if x >= 0 else f.paste(im, (x, y), im)
+        x, y = int(xs[n] * W - ax), int(H * 1.03 - ay)
+        f.paste(sh, (x + 10, y + 12), sh)
+        f.paste(can, (x, y), can)
     # title band
     font = _font(118 if len(title) <= 14 else 92)
     words = title.split()

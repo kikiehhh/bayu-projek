@@ -35,25 +35,23 @@ SHORT_MAX = 57.0
 LIB = {"id": SONGS, "en": SONGS_EN}
 TXT = {
     "id": {
-        "greet_say": "Halo teman teman! Ayo bernyanyi bersama Kiki, Naila, dan Syssi!",
-        "bye_say": "Terima kasih sudah bernyanyi bersama kami. Sampai jumpa besok, dadah!",
+        "greet_sing": ["Halo halo teman teman", "Mari bernyanyi bersama", "Loki Naila dan Syssi", "Ayo kita mulai"],
+        "bye_sing": ["Terima kasih teman teman", "Sudah bernyanyi bersama", "Sampai jumpa besok lagi", "Dadah dadah semua"],
         "greet_card": "Halo teman teman! Ayo bernyanyi!", "bye_card": "Terima kasih! Sampai jumpa besok!",
         "subtitle": "Lagu baru Kids Family", "follow": "Ikuti Kids Family ya!",
-        "voice": "id-ID-GadisNeural",
     },
     "en": {
-        "greet_say": "Hello friends! Let's sing along with Kiki, Naila, and Syssi!",
-        "bye_say": "Thank you for singing with us. See you tomorrow, bye bye!",
+        "greet_sing": ["Hello hello all my friends", "Come and sing a song with us", "Loki Naila and Syssi", "Here we go let's start"],
+        "bye_sing": ["Thank you thank you all my friends", "For singing songs with us today", "See you again tomorrow", "Bye bye bye for now"],
         "greet_card": "Hello friends! Let's sing!", "bye_card": "Thank you! See you tomorrow!",
         "subtitle": "A new Kids Family song", "follow": "Follow Kids Family!",
-        "voice": "en-US-AnaNeural",
     },
 }
 CHANNEL_TAGS = {
     "id": ["lagu anak", "lagu anak indonesia", "lagu anak anak", "kids family", "kartun anak", "lagu anak original",
-           "lagu anak terbaru", "lagu anak ceria", "kartun lagu anak", "kiki naila syssi"],
+           "lagu anak terbaru", "lagu anak ceria", "kartun lagu anak", "loki naila syssi"],
     "en": ["kids songs", "nursery rhymes", "songs for kids", "kids family", "cartoon for kids", "original kids songs",
-           "preschool songs", "toddler songs", "sing along", "kiki naila syssi"],
+           "preschool songs", "toddler songs", "sing along", "loki naila syssi"],
 }
 
 
@@ -192,7 +190,7 @@ def mmss(t: float) -> str:
 
 
 def pick_long(cursor: int, forced: list[str] | None, lang: str) -> list[tuple[dict, int, int]]:
-    out, total, n = [], 11.5, cursor
+    out, total, n = [], 2 * ka.build_chant(TXT[lang]["greet_sing"], lang).get("dur"), cursor
     if forced:
         byid = {s["id"]: s for s in LIB[lang]}
         return [(byid[i], 0, cursor + k) for k, i in enumerate(forced)]
@@ -232,23 +230,27 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
     T = TXT[lang]
     plans = [ka.build_plan(s, c, kind) for s, c, _ in picks]
     segments, offsets = [], []
+    all_plans = []
     t = 0.0
-    greet = bye = None
     if long:
-        greet = ka.speak(T["greet_say"], voice=T["voice"])
-        bye = ka.speak(T["bye_say"], voice=T["voice"])
-        gd = max(4.5, len(greet) / ka.SR + 1.4)
-        segments.append({"type": "card", "t0": 0.0, "theme": "sunrise", "text": T["greet_card"], "dur": gd})
-        t = gd
+        g = ka.build_chant(T["greet_sing"], lang, key=f"greet-{lang}")
+        segments.append({"type": "song", "card": False, "t0": 0.0, "theme": "sunrise", "plan": g, "title": None,
+                         "action": "wave", "dur": g["dur"]})
+        all_plans.append((g, 0.0))
+        t = g["dur"]
     for (s, c, _), p in zip(picks, plans):
         offsets.append(t)
         segments.append({"type": "song", "t0": t, "theme": s["theme"], "plan": p, "title": s["title"],
-                         "subtitle": T["subtitle"], "outro_text": T["follow"] if not long else None, "dur": p["dur"]})
+                         "subtitle": T["subtitle"], "outro_text": T["follow"] if not long else None, "dur": p["dur"],
+                         "action": s.get("action")})
+        all_plans.append((p, t))
         t += p["dur"]
     if long:
-        bd = max(5.0, len(bye) / ka.SR + 1.6)
-        segments.append({"type": "card", "t0": t, "theme": "meadow", "text": T["bye_card"], "dur": bd})
-        total = t + bd
+        b = ka.build_chant(T["bye_sing"], lang, root=59, bpm=96, key=f"bye-{lang}")
+        segments.append({"type": "song", "card": False, "t0": t, "theme": "meadow", "plan": b, "title": None,
+                         "action": "wave", "dur": b["dur"]})
+        all_plans.append((b, t))
+        total = t + b["dur"]
     else:
         total = t
     log(f"{kind}/{lang}: {len(plans)} songs, total {total:.1f}s ({mmss(total)})")
@@ -262,7 +264,7 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
 
     n = int((total + 3.0) * ka.SR)
     inst = np.zeros(n)
-    for p, off in zip(plans, offsets):
+    for p, off in all_plans:
         if off >= total:
             continue
         x = ka.render_instrumental(p, melody_gain=0.12)
@@ -272,7 +274,7 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
     sung = True
     stats = {}
     try:
-        keep = [(p, o) for p, o in zip(plans, offsets) if o < total]
+        keep = [(p, o) for p, o in all_plans if o < total]
         voc, stats = ka.render_vocals([p for p, _ in keep], [o for _, o in keep], total + 2.0, work, progress=log)
         voc_dry = voc
         voc = ka.vocal_fx(voc, work)
@@ -280,15 +282,8 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
         log(f"WARN singing failed ({type(exc).__name__}: {exc}); falling back to karaoke-only audio")
         voc = voc_dry = np.zeros(n)
         sung = False
-    speech = np.zeros(n)
-    if long:
-        ka._add(speech, 0.5, greet, 1.0)
-        if segments[-1]["t0"] < total:
-            ka._add(speech, segments[-1]["t0"] + 0.6, bye, 1.0)
-            ka._add(inst, segments[-1]["t0"], ka.bed(segments[-1]["dur"], 60), 0.9)
-        ka._add(inst, 0.0, ka.bed(segments[0]["dur"], 60), 0.9)
-    L = min(len(inst), len(voc), len(speech))
-    mix = np.tanh(1.05 * (voc[:L] * (1.0 if sung else 0) + 0.45 * inst[:L] + 0.95 * speech[:L]))
+    L = min(len(inst), len(voc))
+    mix = np.tanh(1.05 * (voc[:L] * (1.0 if sung else 0) + 0.45 * inst[:L]))
     wav = work / "mix.wav"
     ka.write_wav(wav, mix)
     fps = 24
@@ -325,10 +320,10 @@ def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
     if len(title) > 100:
         title = f"{head} | Kids Family"
     if lang == "id":
-        lines = ["Nyanyi bareng Kiki si beruang, Naila si kelinci, dan Syssi si anak ayam! "
+        lines = ["Nyanyi bareng Loki si beruang, Naila si kelinci, dan Syssi si anak ayam! "
                  "Kumpulan lagu anak Indonesia ceria dari Kids Family.", "", "Daftar lagu:"]
     else:
-        lines = ["Sing along with Kiki the bear, Naila the bunny, and Syssi the chick! "
+        lines = ["Sing along with Loki the bear, Naila the bunny, and Syssi the chick! "
                  "A playlist of happy original kids songs from Kids Family.", "", "Songs:"]
     for seg in res["segments"]:
         if seg["type"] == "song":
@@ -349,12 +344,12 @@ def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
 def short_meta(song: dict, lang: str) -> tuple[str, str, list[str]]:
     if lang == "id":
         title = f"{song['title']} | Lagu Anak Original #Shorts"
-        desc = (f"{song['title']} - lagu anak original dari Kids Family. Nyanyi bareng Kiki, Naila, dan Syssi!\n\n"
+        desc = (f"{song['title']} - lagu anak original dari Kids Family. Nyanyi bareng Loki, Naila, dan Syssi!\n\n"
                 f"Lagu, lirik, dan musik original Kids Family (dibuat dengan bantuan komputer/AI).\n{CREDIT}\n"
                 "Video ini dibuat untuk anak-anak.\n\n#Shorts #LaguAnak #KidsFamily #KartunAnak")
     else:
         title = f"{song['title']} | Original Kids Song #Shorts"
-        desc = (f"{song['title']} - an original kids song from Kids Family. Sing along with Kiki, Naila, and Syssi!\n\n"
+        desc = (f"{song['title']} - an original kids song from Kids Family. Sing along with Loki, Naila, and Syssi!\n\n"
                 f"Original song, lyrics, and music by Kids Family (made with computer/AI tools).\n{CREDIT}\n"
                 "This video is made for kids.\n\n#Shorts #KidsSongs #NurseryRhymes #KidsFamily")
     return title, desc, CHANNEL_TAGS[lang] + ["shorts"]
