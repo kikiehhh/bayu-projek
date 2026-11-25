@@ -1,11 +1,8 @@
 name: Kids Family daily (YouTube long + Short)
 
 on:
-  schedule:
-    # 05:27 WITA (21:27 UTC): 12 menit setelah job panjang Rahasia Dunia (21:15 UTC)
-    # supaya tidak tabrakan di runner/kuota. Antrean GitHub biasanya membuat
-    # video tayang sekitar 07:00 WITA.
-    - cron: "27 21 * * *"
+  # PAUSED (user request): no schedule until the upgraded quality is approved.
+  # Previous slot was cron "27 21 * * *" (05:27 WITA).
   workflow_dispatch:
     inputs:
       kind:
