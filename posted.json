@@ -551,5 +551,61 @@
       "ig_user_id": "17841434900525771",
       "username": "riplexyzrd"
     }
+  },
+  {
+    "id": 145577,
+    "clip_ids": [
+      145577,
+      139586,
+      212024,
+      6439,
+      43275,
+      145577,
+      139586,
+      212024,
+      6439,
+      43275,
+      145577,
+      139586,
+      212024
+    ],
+    "n_clips": 13,
+    "theme": "space",
+    "query": "black hole,galaxy,black hole,galaxy core,deep space,galaxy core,black hole,black hole",
+    "fact_id": "space-lubang-hitam",
+    "hook": "Di lubang hitam... bahkan cahaya pun tidak bisa lepas.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "space-explorers.mp3",
+    "vo_duration": 59.99,
+    "timestamp": "2026-11-25T22:36:42+08:00",
+    "caption": "Di lubang hitam... bahkan cahaya pun tidak bisa lepas.\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A1KKkrpIdFEm-ea1KQPy4VJ\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A1KKkrpIdFEm-ea1KQPy4VJ\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "ER0iYP9NQTo",
+      "url": "https://www.youtube.com/shorts/ER0iYP9NQTo",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7712116723213912085",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
