@@ -888,30 +888,17 @@ def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font:
     music = episode.resolve_music(music)
     work = Path(tempfile.mkdtemp(prefix="ytlong_mux_"))
     try:
-        prepared = work / "music_norm.m4a"
+        prepared = work / "music_bed.m4a"
         try:
-            episode._run_ffmpeg([
-                "ffmpeg", "-y", "-i", str(music),
-                "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
-                str(prepared),
-            ], timeout=180)
-            if prepared.is_file() and prepared.stat().st_size > 1000:
-                music = prepared
-        except RuntimeError:
-            pass
+            music = episode.loop_music_to_duration(music, prepared, out_dur + 1.0)
+            log("INFO", f"Music bed ready duration={episode.ffprobe_duration(music):.1f}s")
+        except Exception as exc:  # noqa: BLE001
+            log("WARN", f"Music bed loop fallback: {exc}")
 
         mixed = work / "mixed.m4a"
-        afilt = (
-            f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={episode.VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
-            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={episode.MUSIC_DUCK_DB}dB,"
-            f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
-            f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
-            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=220:level_sc=1[ducked];"
-            f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
-        )
+        afilt = episode.music_voice_mix_filter(out_dur, fade, fade_out_st)
         episode._run_ffmpeg([
-            "ffmpeg", "-y", "-i", str(voice), "-stream_loop", "-1", "-i", str(music),
+            "ffmpeg", "-y", "-i", str(voice), "-i", str(music),
             "-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed),
         ], timeout=240)
@@ -1047,7 +1034,7 @@ def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list
     if vo_dur < TARGET_MIN and vo_dur >= REFUSE_MIN - 30:
         # Only pad with silence if we are close; do not invent extra chapters.
         need = TARGET_MIN - vo_dur
-        extra_each = min(8.0, max(0.0, need / 7.0))
+        extra_each = min(12.0, max(0.0, need / 7.0))
         gap = 1.6 + extra_each
         log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.1f}s")
         voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap_pad", item_gap=gap)

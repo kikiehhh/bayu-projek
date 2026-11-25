@@ -12,12 +12,12 @@ import subprocess
 from pathlib import Path
 
 # Style: fascinating world-fact narration (edge-tts). Never clones a real person.
-# Default narrator matches the posted gurita episode: id-ID-ArdiNeural at -13% / -10Hz.
-# Delivery is phrase-by-phrase with Zenwil-style pauses and pitch/rate variation.
-# Never clones a real person.
+# Default narrator: id-ID-ArdiNeural, slightly brighter and more energetic than
+# the older gurita-era -13% / -10Hz delivery. Phrase-by-phrase rate/pitch
+# variation, not a clone of any real person.
 BASE = Path(__file__).resolve().parent
 NARRATOR_VOICE = "id-ID-ArdiNeural"
-FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only, same as the gurita-era pipeline
+FALLBACK_VOICE = "id-ID-GadisNeural"  # fallback only if Ardi fails
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
 # Signature two-beat follow-CTA. Exact wording requested 25 Nov 2026.
@@ -71,7 +71,7 @@ TARGET_CLIPS = (4, 8)
 MIN_CLIPS = 4
 MAX_CLIPS = 8
 FADE_SEC = 1.2  # music fade-in only; picture cuts are hard
-MUSIC_DUCK_DB = -12.0  # user-picked bed level (gurita/v4 was -20 dB, v4b -15 dB)
+MUSIC_DUCK_DB = -11.0  # bed under the voice; sidechain ducks further, with a dry floor
 MUSIC_SWELL_GAIN = 1.55  # ~+4 dB swell under the logo
 VOICE_VOL = 1.0
 # High-pass muddy rumble and carve 1-4 kHz so the voice stays crisp.
@@ -83,20 +83,32 @@ MUSIC_EQ = (
     "treble=g=1.0:f=8000:width_type=h:width=3000"
 )
 
-# Zenwil-style pauses: short at commas, longer at periods, a dramatic stop before a key fact.
-COMMA_GAP = 0.45
-PERIOD_GAP = 1.00
-PUNCH_PRE_GAP = 1.65
+# Gentler than the old ratio=8 / release=220 chain, which could bury the bed
+# in pauses. mix<1 keeps a floor of unducked music so a quiet loop point
+# cannot drop the bed to silence (the ~0:56 dip on a 57s track).
+SIDECHAIN_COMPRESS = (
+    "sidechaincompress=threshold=0.08:ratio=4.5:attack=25:release=150:"
+    "level_sc=1:makeup=1.2:mix=0.82"
+)
+
+# Conversational pauses: a short breath at commas, a beat at periods,
+# a slightly longer hold before a reveal. Outro keeps a slower cadence.
+COMMA_GAP = 0.32
+PERIOD_GAP = 0.72
+PUNCH_PRE_GAP = 0.95
+OUTRO_COMMA_GAP = 0.45
+OUTRO_PERIOD_GAP = 0.90
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
 
-# Exact voice chain from the posted gurita episode (commit 9fe63a5 / Ardi -13% -10Hz).
+# Brighter, tighter chain: light warmth, presence lift, quicker compression.
+# No hall/echo that flattens the delivery.
 FACT_FX = (
     "highpass=f=80,"
-    "lowpass=f=10000,"
-    "bass=g=2.5:f=130:width_type=h:width=180,"
-    "treble=g=-1:f=6500,"
-    "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=180:makeup=1.5,"
-    "aecho=0.9:0.85:40:0.08,"
+    "lowpass=f=11000,"
+    "equalizer=f=130:t=q:w=0.9:g=1.0,"
+    "equalizer=f=3500:t=q:w=1.0:g=2.2,"
+    "treble=g=0.8:f=7000:width_type=h:width=3000,"
+    "acompressor=threshold=-16dB:ratio=2.2:attack=10:release=120:makeup=2,"
     "alimiter=limit=0.95,"
     "loudnorm=I=-14:TP=-1.5:LRA=11"
 )
@@ -142,7 +154,7 @@ VOICE_PRESETS = {
 }
 
 VOICE_CANDIDATES = {
-    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-13%", "pitch": "-10Hz", "fx": FACT_FX},
+    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-6%", "pitch": "+2Hz", "fx": FACT_FX},
     "v3": {"voice": "fr-FR-RemyMultilingualNeural", "rate": "-8%", "pitch": "+0Hz", "fx": STYLE_FX},
 }
 
@@ -196,7 +208,7 @@ def apply_voice_preset(name: str) -> str:
 
 
 def apply_voice_candidate(name: str) -> str:
-    """Select a narrator: v1 Ardi (gurita default) or v3 Remy (optional). Returns the name."""
+    """Select a narrator: v1 Ardi (default) or v3 Remy (optional). Returns the name."""
     global TTS_RATE, TTS_PITCH, PITCH_RATIO, VOICE_FX, NARRATOR_PRESET
     global NARRATOR_CANDIDATE, NARRATOR_VOICE
     if name not in VOICE_CANDIDATES:
@@ -420,6 +432,99 @@ def resolve_music(music: Path | None) -> Path:
     raise RuntimeError("No background music file available; refusing to render without music.")
 
 
+def _trim_music_edges(src: Path, dest: Path) -> Path:
+    """Drop leading/trailing near-silence so a loop does not dip at the join."""
+    try:
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(src),
+            "-af",
+            "silenceremove=start_periods=1:start_duration=0.15:start_threshold=-34dB:"
+            "stop_periods=1:stop_duration=0.25:stop_threshold=-34dB,"
+            "afade=t=in:st=0:d=0.04,alimiter=limit=0.98",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            str(dest),
+        ], timeout=120)
+        if dest.is_file() and dest.stat().st_size > 8000 and ffprobe_duration(dest) >= 3.0:
+            return dest
+    except Exception:
+        pass
+    return src
+
+
+def loop_music_to_duration(src: Path, dest: Path, duration: float, overlap: float = 1.2) -> Path:
+    """Build a bed long enough for the voice, crossfading loops so joins stay audible.
+
+    Hard -stream_loop on a ~57s track (e.g. ambient-anxiety) went quiet around 0:56
+    at the file end/loop point. Overlapped acrossfade avoids that dip.
+    """
+    duration = max(2.0, float(duration))
+    src = Path(src)
+    trimmed = dest.with_name(dest.stem + "_trim.m4a")
+    prepared = _trim_music_edges(src, trimmed)
+    src_dur = ffprobe_duration(prepared)
+    if src_dur < 2.0:
+        raise RuntimeError(f"Music too short to loop ({prepared})")
+    overlap = min(max(0.4, overlap), src_dur * 0.2)
+    # If the source already covers the take (plus a little headroom), just trim.
+    if src_dur >= duration + 0.4:
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(prepared),
+            "-t", f"{duration:.3f}",
+            "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            str(dest),
+        ], timeout=180)
+        return dest
+    step = max(1.0, src_dur - overlap)
+    n = int((duration + overlap) / step) + 2
+    n = max(2, min(n, 40))
+    cmd = ["ffmpeg", "-y"]
+    for _ in range(n):
+        cmd += ["-i", str(prepared)]
+    filt: list[str] = []
+    prev = "0"
+    for i in range(1, n):
+        out = "out" if i == n - 1 else f"xf{i}"
+        filt.append(f"[{prev}][{i}]acrossfade=d={overlap:.3f}:c1=tri:c2=tri[{out}]")
+        prev = out
+    raw = dest.with_name(dest.stem + "_xfade.m4a")
+    cmd += [
+        "-filter_complex", ";".join(filt),
+        "-map", "[out]",
+        "-t", f"{duration + 0.5:.3f}",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+        str(raw),
+    ]
+    _run_ffmpeg(cmd, timeout=240)
+    if not raw.is_file() or raw.stat().st_size < 8000:
+        raise RuntimeError("Failed to build looped music bed")
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(raw),
+        "-t", f"{duration:.3f}",
+        "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ], timeout=180)
+    if not dest.is_file() or dest.stat().st_size < 8000:
+        raise RuntimeError("Failed to normalize looped music bed")
+    return dest
+
+
+def music_voice_mix_filter(out_dur: float, fade: float, fade_out_st: float) -> str:
+    """Voice + ducked music, with a dry-music floor so the bed never vanishes."""
+    return (
+        f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,"
+        f"volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
+        f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,"
+        f"volume={MUSIC_DUCK_DB}dB,"
+        f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
+        f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
+        f"[mus][vo]{SIDECHAIN_COMPRESS}[ducked];"
+        f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+        f"alimiter=limit=0.95[a]"
+    )
+
+
 def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
     """Fail if the mix has no clearly audible music bed (gurita-like presence)."""
     if not music.is_file() or music.stat().st_size < 10_000:
@@ -450,11 +555,14 @@ def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
         if window is not None:
             if quietest is None or window < quietest:
                 quietest = window
-            # v4 gaps sat around -36 to -41 dB; with a +5–8 dB louder bed,
-            # fail only if a gap still falls below -38 dB (was -42).
-            if window < -38:
+            # Check the low band (music bed), not just the full-mix mean, so a
+            # narration pause is not mistaken for a missing bed.
+            band, _ = _ffmpeg_volume(mixed, ss=ss, dur=1.0, extra_af="highpass=f=80,lowpass=f=250")
+            level = band if band is not None else window
+            if level < -42:
                 raise RuntimeError(
-                    f"Background music drops out around {ss:.0f}s (mean={window} dB); "
+                    f"Background music drops out around {ss:.0f}s "
+                    f"(low-band={band} dB, mix={window} dB); "
                     "refusing to render a video whose bed is not clearly audible."
                 )
         ss += 2.0
@@ -571,53 +679,75 @@ def _as_rate_pct(rate: str) -> int:
     try:
         return int(str(rate).replace("%", "").strip())
     except ValueError:
-        return -13
+        return -6
 
 
 def _as_pitch_hz(pitch: str) -> int:
     try:
         return int(str(pitch).replace("Hz", "").replace("hz", "").strip())
     except ValueError:
-        return -10
+        return 2
+
+
+_NUMBER_RE = re.compile(
+    r"(?i)\b(?:\d+[.,]?\d*|tujuh|enam|lima|empat|tiga|dua|satu|"
+    r"pertama|kedua|ketiga|keempat|kelima|keenam|ketujuh|puluh|ratus|ribu)\b"
+)
+_REVEAL_RE = re.compile(
+    r"(?i)\b(?:ternyata|bahkan|justru|malah|yang lebih|tunggu|rahasi|"
+    r"tidak ada yang|hampir tidak)\b"
+)
 
 
 def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
-    """Vary rate and pitch around the gurita base so delivery is not monotone.
+    """Vary rate and pitch so delivery feels engaged, not monotone.
 
-    Hook/questions rise slightly; statement endings fall and slow; punchlines
-    are slower with a lower landing pitch. Mid phrases wobble a little.
+    Hooks and questions lift and move a bit faster; numbers and reveals get a
+    short emphasis; statement endings settle; punchlines land with weight;
+    the outro stays slower and unhurried. Never clones a real person.
     """
     base_rate = _as_rate_pct(TTS_RATE)
     base_pitch = _as_pitch_hz(TTS_PITCH)
     text = str(unit.get("text") or "").strip()
     kind = unit.get("kind") or "speech"
     is_question = text.endswith("?")
+    is_exclaim = text.endswith("!")
     is_end = bool(re.search(r"[.!?…]$|\.{3}$", text))
+    has_number = bool(_NUMBER_RE.search(text))
+    has_reveal = bool(_REVEAL_RE.search(text))
     rate = base_rate
     pitch = base_pitch
+    if kind == "outro":
+        # Keep the CTA unhurried, independent of the livelier body range.
+        rate = min(base_rate, -12) - (2 if is_end else 0)
+        pitch = min(base_pitch, 0) - (3 if is_end else 1)
+        rate = max(-18, min(-8, rate))
+        pitch = max(-12, min(+2, pitch))
+        return (f"{rate:+d}%", f"{pitch:+d}Hz")
     if kind == "punchline":
-        rate = base_rate - 5
-        pitch = base_pitch - 4
-    elif kind == "outro":
         rate = base_rate - 3
         pitch = base_pitch - 2
-        if is_end:
-            rate = base_rate - 5
-            pitch = base_pitch - 4
-        elif text.endswith(",") or text.endswith(";"):
-            rate = base_rate - 2
+        if has_number or has_reveal:
+            pitch += 2
     elif index == 0 or is_question:
+        rate = base_rate + 6
+        pitch = base_pitch + 7
+    elif is_exclaim:
+        rate = base_rate + 4
+        pitch = base_pitch + 6
+    elif has_number or has_reveal:
         rate = base_rate + 3
         pitch = base_pitch + 5
     elif is_end:
-        rate = base_rate - 3
-        pitch = base_pitch - 4
+        rate = base_rate - 2
+        pitch = base_pitch - 3
     else:
-        rate = base_rate + (1 if index % 2 == 0 else -1)
-        pitch = base_pitch + ((index % 3) - 1) * 2
-    rate = max(-20, min(-8, rate))
-    pitch = max(-18, min(-2, pitch))
-    return (f"{rate}%", f"{pitch:+d}Hz")
+        rate = base_rate + (2 if index % 2 == 0 else -1)
+        pitch = base_pitch + ((index % 4) - 1) * 2
+    # Body may go slightly faster/brighter than the base; never drag like the old -20% floor.
+    rate = max(-14, min(+4, rate))
+    pitch = max(-8, min(+12, pitch))
+    return (f"{rate:+d}%", f"{pitch:+d}Hz")
 
 
 def _gap_after(unit: dict, nxt: dict | None) -> float:
@@ -626,11 +756,15 @@ def _gap_after(unit: dict, nxt: dict | None) -> float:
     if nxt.get("kind") == "punchline":
         return PUNCH_PRE_GAP
     text = str(unit.get("text") or "")
-    if re.search(r"[.!?…]$|\.\.\.$", text):
-        return PERIOD_GAP
+    outro = (unit.get("kind") == "outro") or (nxt.get("kind") == "outro")
+    if re.search(r"[.!?…]$|\.{3}$", text) or text.endswith("..."):
+        gap = OUTRO_PERIOD_GAP if outro else PERIOD_GAP
+        if text.endswith("?"):
+            gap += 0.08
+        return gap
     if text.endswith(",") or text.endswith(";") or text.endswith(":"):
-        return COMMA_GAP
-    return PERIOD_GAP
+        return OUTRO_COMMA_GAP if outro else COMMA_GAP
+    return OUTRO_PERIOD_GAP if outro else PERIOD_GAP
 
 
 def phrase_captions(text: str, start: float, end: float) -> list[tuple[float, float, str]]:
@@ -1390,19 +1524,12 @@ def mux_voice_music_captions(
     logo_at = float(logo_ev["start"]) if logo_ev else max(0.0, out_dur - LOGO_DUR)
     music = resolve_music(music)
     work = Path(tempfile.mkdtemp(prefix="mux_"))
-    prepared = work / "music_norm.m4a"
+    prepared = work / "music_bed.m4a"
     try:
-        _run_ffmpeg([
-            "ffmpeg", "-y", "-i", str(music),
-            "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
-            str(prepared),
-        ])
-        if prepared.is_file() and prepared.stat().st_size > 1000:
-            music = prepared
-            print("MUSIC_PRENORM=1", flush=True)
-    except RuntimeError:
-        pass
+        music = loop_music_to_duration(music, prepared, out_dur + 1.0)
+        print(f"MUSIC_BED=1 dur={ffprobe_duration(music):.1f}s", flush=True)
+    except Exception as exc:
+        print(f"MUSIC_BED_FALLBACK={exc}", flush=True)
     mixed = work / "mixed.m4a"
     captioned = work / "captioned.mp4"
     ass = work / "captions.ass"
@@ -1422,16 +1549,7 @@ def mux_voice_music_captions(
         acmd += ["-stream_loop", "-1", "-i", str(music)]
         # IMPORTANT: sidechaincompress outputs ducked *music only*.
         # The voice must be amixed back in, or the final file is music-only.
-        # Louder than v4/gurita: music prenorm -15 LUFS, then -12 dB duck
-        # (was -18 LUFS and -20 dB). No mid-scoop EQ; sidechain still protects the voice.
-        afilt = (
-            f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={VOICE_VOL},apad,atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[vo];"
-            f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume={MUSIC_DUCK_DB}dB,"
-            f"afade=t=in:st=0:d={fade:.3f},afade=t=out:st={fade_out_st:.3f}:d={fade:.3f},"
-            f"atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS[mus];"
-            f"[mus][vo]sidechaincompress=threshold=0.05:ratio=8:attack=20:release=220:level_sc=1[ducked];"
-            f"[vo][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]"
-        )
+        afilt = music_voice_mix_filter(out_dur, fade, fade_out_st)
         acmd += ["-t", f"{out_dur:.3f}", "-filter_complex", afilt, "-map", "[a]",
                  "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", str(mixed)]
         try:
