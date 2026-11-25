@@ -81,7 +81,9 @@ jobs:
             --details "Workflow Post di repositori kikiehhh/fb-auto-poster gagal. Periksa tab Actions. Jika token Facebook atau YouTube bermasalah, perbarui rahasia atau ulangi OAuth (aplikasi Google sudah mode Production; invalid_grant biasanya berarti otorisasi dicabut)."
 
       - name: Commit posted.json and keepalive
-        if: success()
+        # Must still record a failed Facebook attempt so YT/TikTok results are
+        # saved and the slot is not retried for Facebook later.
+        if: success() || failure()
         run: |
           set -euo pipefail
           mkdir -p .github

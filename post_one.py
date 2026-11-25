@@ -173,11 +173,18 @@ def successful_facebook_post(record: dict) -> bool:
     return bool(record.get("reel_url") or record.get("reel_id") or record.get("reel_post_id"))
 
 
-def posts_in_slot(records: list[dict], slot: str) -> list[dict]:
+def facebook_attempted(record: dict) -> bool:
+    """True if this slot already tried Facebook (success or recorded failure)."""
+    if successful_facebook_post(record):
+        return True
+    if record.get("facebook_attempted") or record.get("facebook_error"):
+        return True
+    story = record.get("story") if isinstance(record.get("story"), dict) else {}
+    return bool(story)
+
+def records_in_slot(records: list[dict], slot: str) -> list[dict]:
     found: list[dict] = []
     for rec in records:
-        if not successful_facebook_post(rec):
-            continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
             continue
@@ -186,9 +193,41 @@ def posts_in_slot(records: list[dict], slot: str) -> list[dict]:
     return found
 
 
+def posts_in_slot(records: list[dict], slot: str) -> list[dict]:
+    return [rec for rec in records_in_slot(records, slot) if successful_facebook_post(rec)]
+
+
 def current_slot_post(records: list[dict], now: datetime | None = None) -> dict | None:
     slot = post_slot(now or now_wita())
     found = posts_in_slot(records, slot)
+    return found[-1] if found else None
+
+
+def current_slot_attempt(records: list[dict], now: datetime | None = None) -> dict | None:
+    """Last record in this WITA slot, including a failed Facebook attempt."""
+    found = records_in_slot(records, post_slot(now or now_wita()))
+    return found[-1] if found else None
+
+
+def successful_youtube_post(record: dict) -> bool:
+    yt = record.get("youtube") if isinstance(record.get("youtube"), dict) else {}
+    if not yt or (yt.get("skipped") and not yt.get("ok")):
+        return False
+    return bool(yt.get("ok") and (yt.get("video_id") or yt.get("url")))
+
+
+def current_slot_youtube(records: list[dict], now: datetime | None = None) -> dict | None:
+    """Last successful YouTube Short in this WITA slot, if any."""
+    slot = post_slot(now or now_wita())
+    found: list[dict] = []
+    for rec in records:
+        if not successful_youtube_post(rec):
+            continue
+        ts = parse_posted_time(rec.get("timestamp"))
+        if ts is None:
+            continue
+        if post_slot(ts) == slot:
+            found.append(rec)
     return found[-1] if found else None
 
 
@@ -1558,7 +1597,113 @@ def _fact_by_id(fact_id: str | None) -> dict | None:
     return None
 
 
+def _clean_platform(result: dict | None) -> dict:
+    if not isinstance(result, dict):
+        return {}
+    return {k: v for k, v in result.items() if k != "raw"}
+
+
+def _print_platform_results(record: dict) -> None:
+    print(f"REEL_URL={record.get('reel_url') or ''}", flush=True)
+    print(f"REEL_ID={record.get('reel_id') or ''}", flush=True)
+    story = record.get("story") if isinstance(record.get("story"), dict) else {}
+    print(f"STORY_ID={story.get('post_id') or story.get('video_id') or ''}", flush=True)
+    print(f"STORY_OK={int(bool(story.get('ok')))}", flush=True)
+    print(f"FB_OK={int(bool(successful_facebook_post(record)))}", flush=True)
+    if record.get("facebook_error"):
+        print(f"FB_ERROR={record.get('facebook_error')}", flush=True)
+    print(f"FACT_ID={record.get('fact_id') or ''}", flush=True)
+    print(f"CLIPS={','.join(str(i) for i in record.get('clip_ids') or [])}", flush=True)
+    print(f"THEME={record.get('theme') or ''}", flush=True)
+    yt = record.get("youtube") if isinstance(record.get("youtube"), dict) else {}
+    print(f"YT_OK={int(bool(yt.get('ok')))}", flush=True)
+    print(f"YT_URL={yt.get('url') or ''}", flush=True)
+    print(f"YT_ID={yt.get('video_id') or ''}", flush=True)
+    print(f"YT_PRIVACY={yt.get('privacy_status') or ''}", flush=True)
+    if yt.get("error"):
+        print(f"YT_ERROR={yt.get('error')}", flush=True)
+    ttk = record.get("tiktok") if isinstance(record.get("tiktok"), dict) else {}
+    if ttk:
+        print(f"TIKTOK_OK={int(bool(ttk.get('ok')))}", flush=True)
+        print(f"TIKTOK_PUBLISH_ID={ttk.get('publish_id') or ''}", flush=True)
+        if ttk.get("url"):
+            print(f"TIKTOK_URL={ttk.get('url')}", flush=True)
+        if ttk.get("error"):
+            print(f"TIKTOK_ERROR={ttk.get('error')}", flush=True)
+        if ttk.get("privacy_level") or ttk.get("privacy"):
+            print(f"TIKTOK_PRIVACY={ttk.get('privacy_level') or ttk.get('privacy')}", flush=True)
+    ig = record.get("instagram") if isinstance(record.get("instagram"), dict) else {}
+    if ig:
+        print(f"IG_OK={int(bool(ig.get('ok')))}", flush=True)
+        print(f"IG_URL={ig.get('url') or ''}", flush=True)
+        if ig.get("error"):
+            print(f"IG_ERROR={ig.get('error')}", flush=True)
+
+
+def _write_job_summary(record: dict, fb_failed: bool) -> None:
+    lines = ["## Poster result"]
+    if successful_facebook_post(record):
+        lines.append(f"- Facebook Reel: OK {record.get('reel_url') or record.get('reel_id')}")
+    else:
+        lines.append(f"- Facebook Reel: FAILED {record.get('facebook_error') or 'no reel published'}")
+    story = record.get("story") if isinstance(record.get("story"), dict) else {}
+    if story.get("ok"):
+        lines.append(f"- Facebook Story: OK {story.get('post_id') or story.get('video_id') or ''}")
+    elif story or record.get("facebook_error"):
+        lines.append(f"- Facebook Story: FAILED {story.get('error') or record.get('facebook_error') or ''}")
+    yt = record.get("youtube") if isinstance(record.get("youtube"), dict) else {}
+    if yt.get("ok"):
+        lines.append(f"- YouTube Short: OK {yt.get('url') or yt.get('video_id')}")
+    elif yt.get("skipped"):
+        lines.append(f"- YouTube Short: skipped {yt.get('error') or ''}")
+    else:
+        lines.append(f"- YouTube Short: FAILED {yt.get('error') or 'not attempted'}")
+    ttk = record.get("tiktok") if isinstance(record.get("tiktok"), dict) else {}
+    if ttk.get("ok"):
+        lines.append(f"- TikTok: OK {ttk.get('publish_id') or ttk.get('url')}")
+    elif ttk.get("skipped"):
+        lines.append(f"- TikTok: skipped {ttk.get('error') or ''}")
+    elif ttk:
+        lines.append(f"- TikTok: FAILED {ttk.get('error') or ''}")
+    ig = record.get("instagram") if isinstance(record.get("instagram"), dict) else {}
+    if ig.get("ok"):
+        lines.append(f"- Instagram: OK {ig.get('url') or ig.get('media_id')}")
+    elif ig.get("skipped"):
+        lines.append(f"- Instagram: skipped {ig.get('error') or ''}")
+    elif ig:
+        lines.append(f"- Instagram: FAILED {ig.get('error') or ''}")
+    if fb_failed:
+        lines.append("")
+        lines.append("Job marked failed because Facebook Reel or Story failed after other platforms were attempted.")
+    summary = "\n".join(lines) + "\n"
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        try:
+            with open(path, "a", encoding="utf-8") as fh:
+                fh.write(summary)
+        except OSError:
+            pass
+    marker = BASE / "platform_failures.txt"
+    if fb_failed:
+        marker.write_text(
+            "Facebook Reel or Story failed after other platforms were attempted. "
+            f"{record.get('facebook_error') or ''}\n",
+            encoding="utf-8",
+        )
+    elif marker.is_file():
+        marker.unlink(missing_ok=True)
+
+
+def _attach_shares(record: dict, yt: dict, tt: dict, ig: dict) -> None:
+    record["youtube"] = _clean_platform(yt)
+    if tt.get("ok") or not tt.get("skipped"):
+        record["tiktok"] = _clean_platform(tt)
+    if ig.get("ok") or not ig.get("skipped"):
+        record["instagram"] = _clean_platform(ig)
+
+
 def _instagram_caption(meta: dict) -> str:
+
     caption = str(meta.get("caption") or "").strip()
     if caption:
         return caption
@@ -1588,8 +1733,27 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     script = str(meta.get("script") or "")
     theme = str(meta.get("theme") or "")
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
-    yt = youtube_upload.publish_youtube_short(BASE, video, hook, script, tags)
-    youtube_upload.write_job_summary(yt)
+    already_yt = current_slot_youtube(load_posted())
+    if already_yt:
+        prev = already_yt.get("youtube") or {}
+        slot = post_slot(now_wita())
+        log(
+            "INFO",
+            f"Skipping YouTube Short; slot {slot} already has id={prev.get('video_id') or prev.get('url')}",
+        )
+        yt = {
+            "ok": False,
+            "skipped": True,
+            "kind": "slot",
+            "error": f"Slot {slot} already has a YouTube Short",
+            "video_id": prev.get("video_id"),
+            "url": prev.get("url"),
+            "privacy_status": prev.get("privacy_status"),
+        }
+        youtube_upload.write_job_summary(yt)
+    else:
+        yt = youtube_upload.publish_youtube_short(BASE, video, hook, script, tags)
+        youtube_upload.write_job_summary(yt)
     if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
         mailer.send_alert(
             "Token YouTube bermasalah",
@@ -1739,26 +1903,57 @@ def main(argv: list[str] | None = None) -> int:
 
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-"))
     try:
-        token = load_token()
+        fb_preload_error = ""
+        token = ""
+        try:
+            token = load_token()
+        except PostError as exc:
+            fb_preload_error = str(exc)
+            log("ERROR", f"Facebook token unavailable; continuing with other platforms: {exc}")
+            try:
+                import mailer
+                mailer.send_alert("Facebook token tidak tersedia", fb_preload_error)
+            except Exception:
+                pass
         api_key = load_pixabay_key()
         records = load_posted()
-        existing = current_slot_post(records)
-        if existing:
-            slot = post_slot(now_wita())
+        slot = post_slot(now_wita())
+        existing_fb = current_slot_post(records)
+        existing_any = current_slot_attempt(records)
+        if existing_fb:
             log(
                 "INFO",
                 f"Skipping upload; slot {slot} already posted "
-                f"fact={existing.get('fact_id')} at {existing.get('timestamp')} "
-                f"reel={existing.get('reel_url')}",
+                f"fact={existing_fb.get('fact_id')} at {existing_fb.get('timestamp')} "
+                f"reel={existing_fb.get('reel_url')}",
             )
             print("SLOT_SKIP=1", flush=True)
             print(f"SLOT={slot}", flush=True)
-            print(f"FACT_ID={existing.get('fact_id') or ''}", flush=True)
-            print(f"REEL_URL={existing.get('reel_url') or ''}", flush=True)
-            print(f"POSTED_AT={existing.get('timestamp') or ''}", flush=True)
+            print(f"FACT_ID={existing_fb.get('fact_id') or ''}", flush=True)
+            print(f"REEL_URL={existing_fb.get('reel_url') or ''}", flush=True)
+            print(f"POSTED_AT={existing_fb.get('timestamp') or ''}", flush=True)
+            return 0
+        if existing_any:
+            # Slot already ran (Facebook may have failed). Do not post Facebook
+            # for this missed/attempted slot when the token comes back, and do
+            # not render a second Short/TikTok for the same slot.
+            log(
+                "INFO",
+                f"Skipping upload; slot {slot} already attempted "
+                f"fact={existing_any.get('fact_id')} at {existing_any.get('timestamp')} "
+                f"fb_ok={int(successful_facebook_post(existing_any))} "
+                f"yt={((existing_any.get('youtube') or {}).get('url') or '')} "
+                f"facebook_error={existing_any.get('facebook_error') or ''}",
+            )
+            print("SLOT_SKIP=1", flush=True)
+            print(f"SLOT={slot}", flush=True)
+            print(f"FACT_ID={existing_any.get('fact_id') or ''}", flush=True)
+            print(f"REEL_URL={existing_any.get('reel_url') or ''}", flush=True)
+            print(f"POSTED_AT={existing_any.get('timestamp') or ''}", flush=True)
+            _print_platform_results(existing_any)
             return 0
         theme = pick_theme(args.theme)
-        log("INFO", f"Starting post_one; already posted={len(posted_ids(records))} theme={theme} slot={post_slot(now_wita())}")
+        log("INFO", f"Starting post_one; already posted={len(posted_ids(records))} theme={theme} slot={slot}")
 
         last_error = "unknown error"
         for idx in (1, 2):
@@ -1771,45 +1966,51 @@ def main(argv: list[str] | None = None) -> int:
                 last_error = str(exc)
                 log("ERROR", f"Attempt {idx} failed before upload: {exc}")
                 continue
-            reel, story_result = publish_pair(token, dest, meta["caption"])
-            record = record_from_meta(meta, reel, story_result)
+
+            fb_error = fb_preload_error
+            reel: dict = {}
+            story_result: dict = {"ok": False}
+            if token:
+                try:
+                    reel, story_result = publish_pair(token, dest, meta["caption"])
+                except PostError as exc:
+                    fb_error = scrub(str(exc))
+                    log("ERROR", f"Facebook Reel/Story failed; continuing with YouTube/TikTok/Instagram: {fb_error}")
+                    reel, story_result = {}, {"ok": False, "error": fb_error}
+                    try:
+                        import mailer
+                        mailer.send_alert("Facebook Reel/Story gagal", fb_error)
+                    except Exception:
+                        pass
+            else:
+                story_result = {"ok": False, "error": fb_error or "Facebook token unavailable"}
+                log("ERROR", "Skipping Facebook Reel/Story; token unavailable")
+
+            record = record_from_meta(meta, reel or None, story_result)
+            record["facebook_attempted"] = True
+            if fb_error and not successful_facebook_post(record):
+                record["facebook_error"] = fb_error
             try:
                 yt, tt, ig = _share_to_other_platforms(dest, meta)
-                record["youtube"] = {k: v for k, v in yt.items() if k != "raw"}
-                if tt.get("ok") or not tt.get("skipped"):
-                    record["tiktok"] = {k: v for k, v in tt.items() if k != "raw"}
-                if ig.get("ok") or not ig.get("skipped"):
-                    record["instagram"] = {k: v for k, v in ig.items() if k != "raw"}
+                _attach_shares(record, yt, tt, ig)
             except Exception as exc:  # noqa: BLE001
-                log("WARN", f"YouTube/TikTok/Instagram share failed (Facebook already posted): {exc}")
+                log("WARN", f"YouTube/TikTok/Instagram share failed (continuing): {exc}")
             append_record(records, record)
-            if story_result.get("ok"):
+
+            story_ok = bool((record.get("story") or {}).get("ok"))
+            fb_ok = successful_facebook_post(record)
+            fb_failed = (not fb_ok) or (not story_ok)
+            _print_platform_results(record)
+            _write_job_summary(record, fb_failed)
+            if not fb_failed:
                 log("INFO", f"Done. Reel {record.get('reel_url')} fact={record.get('fact_id')} yt={record.get('youtube', {}).get('url')}")
-                print(f"REEL_URL={record.get('reel_url')}", flush=True)
-                print(f"REEL_ID={record.get('reel_id')}", flush=True)
-                print(f"STORY_ID={record.get('story', {}).get('post_id')}", flush=True)
-                print(f"FACT_ID={record.get('fact_id')}", flush=True)
-                print(f"CLIPS={','.join(str(i) for i in record.get('clip_ids') or [])}", flush=True)
-                print(f"THEME={record.get('theme')}", flush=True)
-                print(f"YT_URL={record.get('youtube', {}).get('url') or ''}", flush=True)
-                print(f"YT_PRIVACY={record.get('youtube', {}).get('privacy_status') or ''}", flush=True)
-                ig_rec = record.get("instagram") or {}
-                if ig_rec.get("ok") or not ig_rec.get("skipped", True):
-                    print(f"IG_OK={int(bool(ig_rec.get('ok')))}", flush=True)
-                    print(f"IG_URL={ig_rec.get('url') or ''}", flush=True)
                 return 0
-            last_error = f"Reel published but Story failed for fact={record.get('fact_id')}"
-            print(f"REEL_URL={record.get('reel_url') or ''}", flush=True)
-            print(f"REEL_ID={record.get('reel_id') or ''}", flush=True)
-            print("STORY_ID=", flush=True)
-            print(f"FACT_ID={record.get('fact_id')}", flush=True)
-            print(f"THEME={record.get('theme')}", flush=True)
+            if fb_ok and not story_ok:
+                last_error = f"Reel published but Story failed for fact={record.get('fact_id')}"
+            else:
+                last_error = f"Facebook Reel failed for fact={record.get('fact_id')}: {record.get('facebook_error') or 'no reel published'}"
             log("ERROR", last_error)
-            try:
-                import mailer
-                mailer.send_alert("Story Facebook gagal", last_error)
-            except Exception:
-                pass
+            print("PLATFORM_PARTIAL=1", flush=True)
             return 1
 
         log("ERROR", f"Both attempts failed: {last_error}")

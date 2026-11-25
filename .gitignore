@@ -21,3 +21,5 @@ test_outro*.wav
 # kids channel
 kids_cache/
 kids_out/
+
+platform_failures.txt
