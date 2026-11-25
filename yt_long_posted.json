@@ -101,6 +101,27 @@
       "duration_sec": 716.229,
       "privacy": "public",
       "music": "space-explorers.mp3"
+    },
+    {
+      "timestamp": "2026-11-25T22:13:49+08:00",
+      "date_wita": "2026-11-25",
+      "theme": "mystery",
+      "topic_id": "7-kota-kuno-hilang-ditemukan",
+      "fact_ids": [
+        "pompeii",
+        "machu-picchu",
+        "angkor",
+        "petra",
+        "troya-hisarlik",
+        "borobudur-terkubur",
+        "gobekli-tepe"
+      ],
+      "title": "7 Kota Kuno yang Hilang lalu Ditemukan Lagi",
+      "video_id": "b158E5U987k",
+      "url": "https://www.youtube.com/watch?v=b158E5U987k",
+      "duration_sec": 838.3,
+      "privacy": "public",
+      "music": "ambient-anxiety.mp3"
     }
   ]
 }
