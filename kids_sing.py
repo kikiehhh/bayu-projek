@@ -178,7 +178,7 @@ class Singer:
     def __init__(self, vb: Path, threads: int | None = None):
         import onnxruntime as ort
         so = ort.SessionOptions()
-        so.intra_op_num_threads = threads or (os.cpu_count() or 2)
+        so.intra_op_num_threads = threads or len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 2)
         so.log_severity_level = 3
         P = ["CPUExecutionProvider"]
         f = vb / "files"

@@ -472,7 +472,7 @@ def _render_chunk(args):
 
 def render_video(W, H, fps, lang, segments, total, env, audio_wav: Path, out: Path, progress=print, workers=None) -> None:
     n = int(total * fps)
-    workers = workers or max(1, os.cpu_count() or 1)
+    workers = workers or max(1, len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1))
     step = math.ceil(n / workers)
     tmp = out.parent / (out.stem + "_parts")
     tmp.mkdir(parents=True, exist_ok=True)
