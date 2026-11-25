@@ -12,6 +12,14 @@ on:
         description: "Render saja, jangan unggah ke YouTube"
         type: boolean
         default: true
+      force:
+        description: "Unggah meski hari ini sudah ada video panjang (hanya untuk tes format baru)"
+        type: boolean
+        default: false
+      topic:
+        description: "Opsional: id topik di listicles.json"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -50,12 +58,24 @@ jobs:
         run: |
           set -euo pipefail
           echo "Mode: YouTube long-form (bukan Shorts)"
+          TOPIC="${{ inputs.topic }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             echo "Dry-run: render tanpa unggah"
-            python yt_long.py --dry-run
+            if [ -n "$TOPIC" ]; then
+              python yt_long.py --dry-run --topic "$TOPIC"
+            else
+              python yt_long.py --dry-run
+            fi
           else
             git pull --ff-only origin main || true
-            python yt_long.py
+            ARGS=()
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+              ARGS+=(--force)
+            fi
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$TOPIC" ]; then
+              ARGS+=(--topic "$TOPIC")
+            fi
+            python yt_long.py "${ARGS[@]}"
           fi
 
       - name: Email alert if long-form failed

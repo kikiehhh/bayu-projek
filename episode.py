@@ -20,8 +20,30 @@ NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # last resort only, same as the gurita-era pipeline
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
-# Signature two-beat follow-CTA, original wording (kept short).
+# Signature two-beat follow-CTA. Exact wording requested 25 Nov 2026.
+# Spoken phrase-by-phrase (commas and periods) so it is not rushed.
 OUTRO_LINES = (
+    "Jika kalian belum mengikuti kami, mungkin ini akan jadi terakhir kita bertemu.",
+    "Tapi jika kalian sudah mengikuti kami, selamat, anda sedang berkembang setiap saat.",
+)
+OUTRO_TEXT = " ".join(OUTRO_LINES)
+OUTRO_CAPTIONS = (
+    (
+        "Jika kalian belum\n"
+        "mengikuti kami,\n"
+        "mungkin ini akan jadi\n"
+        "terakhir kita bertemu."
+    ),
+    (
+        "Tapi jika kalian sudah\n"
+        "mengikuti kami,\n"
+        "selamat, anda sedang\n"
+        "berkembang setiap saat."
+    ),
+)
+# Previous outros, stripped from any leftover script text and still
+# recognized as outro captions if they appear.
+LEGACY_OUTRO_LINES = (
     (
         "Jika kamu belum mengikuti Rahasia Dunia, "
         "siapa tahu ini kali terakhir kita bertemu."
@@ -30,26 +52,13 @@ OUTRO_LINES = (
         "Jika kamu sudah bersama Rahasia Dunia, "
         "selamat... kamu sedang tumbuh, setiap hari."
     ),
-)
-OUTRO_TEXT = " ".join(OUTRO_LINES)
-OUTRO_CAPTIONS = (
-    (
-        "Jika kamu belum mengikuti\n"
-        "Rahasia Dunia,\n"
-        "siapa tahu ini kali terakhir\n"
-        "kita bertemu."
-    ),
-    (
-        "Jika kamu sudah bersama\n"
-        "Rahasia Dunia,\n"
-        "selamat... kamu sedang tumbuh,\n"
-        "setiap hari."
-    ),
+    "Jika kamu belum mengikuti Rahasia Dunia, siapa tahu ini kali terakhir kita bertemu.",
+    "Jika kamu sudah bersama Rahasia Dunia, selamat... kamu sedang tumbuh, setiap hari.",
 )
 OUTRO_LINE_1 = OUTRO_LINES[0]
 OUTRO_CAPTION = OUTRO_CAPTIONS[0]
-OUTRO_GAP = 0.85
-OUTRO_LINE_GAP = 0.75
+OUTRO_GAP = 1.05
+OUTRO_LINE_GAP = 1.10
 
 # Spoken budget leaves room for a silent cinematic logo hold.
 LOGO_DUR = 3.6
@@ -589,6 +598,14 @@ def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]
     if kind == "punchline":
         rate = base_rate - 5
         pitch = base_pitch - 4
+    elif kind == "outro":
+        rate = base_rate - 3
+        pitch = base_pitch - 2
+        if is_end:
+            rate = base_rate - 5
+            pitch = base_pitch - 4
+        elif text.endswith(",") or text.endswith(";"):
+            rate = base_rate - 2
     elif index == 0 or is_question:
         rate = base_rate + 3
         pitch = base_pitch + 5
@@ -666,9 +683,14 @@ def render_script_with_pauses(
     voice: str,
     work: Path,
     prefix: str,
+    default_kind: str | None = None,
 ) -> tuple[Path, str, float, list[dict]]:
     """TTS each phrase, join with style gaps. Returns wav, srt, duration, timeline."""
     units = parse_script_units(text) or [{"text": (text or "").strip(), "kind": "speech"}]
+    if default_kind:
+        for unit in units:
+            if unit.get("kind") == "speech":
+                unit["kind"] = default_kind
     wavs: list[Path] = []
     cues: list[tuple[float, float, str]] = []
     timeline: list[dict] = []
@@ -745,6 +767,49 @@ def load_timeline(srt_or_voice: Path) -> list[dict]:
     return []
 
 
+
+def render_outro_audio(
+    voice: str,
+    work: Path,
+    prefix: str = "outro",
+) -> tuple[Path, list[tuple[float, float, str]], list[dict], float]:
+    """Speak the signature outro with comma and period pauses, not rushed."""
+    parts: list[Path] = []
+    cues: list[tuple[float, float, str]] = []
+    timeline: list[dict] = []
+    cursor = 0.0
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    for i, line in enumerate(OUTRO_LINES):
+        sub = work / f"{prefix}_line{i}"
+        if sub.exists():
+            shutil.rmtree(sub, ignore_errors=True)
+        sub.mkdir(parents=True)
+        wav, srt, dur, tl = render_script_with_pauses(
+            line, voice, sub, f"{prefix}{i}", default_kind="outro",
+        )
+        if dur < 1.2 or not wav.is_file() or wav.stat().st_size < 1000:
+            raise RuntimeError(f"outro line {i+1} TTS too short")
+        parts.append(wav)
+        for ev in tl:
+            ev = dict(ev)
+            ev["kind"] = "outro"
+            ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+            ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+            timeline.append(ev)
+        for start, end, tx in _parse_srt_cues(srt):
+            cues.append((start + cursor, end + cursor, tx))
+        cursor += dur
+        if i < len(OUTRO_LINES) - 1 and OUTRO_LINE_GAP > 0:
+            gap = work / f"{prefix}_gap{i}.wav"
+            _make_silence(gap, OUTRO_LINE_GAP)
+            parts.append(gap)
+            cursor += OUTRO_LINE_GAP
+    dest = work / f"{prefix}_all.wav"
+    _concat_wavs(parts, dest)
+    return dest, cues, timeline, ffprobe_duration(dest)
+
+
 def synthesize_voice(
     text: str,
     dest_mp3: Path,
@@ -819,36 +884,18 @@ def synthesize_voice(
                     _make_silence(silence, gap)
                     parts_wav.append(silence)
                     cursor += gap
-                    line_gap = OUTRO_LINE_GAP if len(OUTRO_LINES) > 1 else 0.0
-                    outro_cues: list[tuple[float, float, str]] = []
-                    rel = 0.0
-                    for i, line in enumerate(OUTRO_LINES):
-                        omp3 = work / f"outro{i}.mp3"
-                        osrt = work / f"outro{i}.srt"
-                        _tts_to(line, candidate, omp3, osrt)
-                        odur = ffprobe_duration(omp3)
-                        if odur < 1.5 or omp3.stat().st_size < 1000:
-                            raise RuntimeError(f"outro line {i+1} TTS too short")
-                        owav = work / f"outro{i}.wav"
-                        _pcm(omp3, owav)
-                        parts_wav.append(owav)
-                        timeline.append({
-                            "start": round(cursor, 3),
-                            "end": round(cursor + odur, 3),
-                            "text": line,
-                            "kind": "outro",
-                        })
-                        for s, e, cap in phrase_captions(line, rel, rel + odur):
-                            outro_cues.append((s, e, cap))
-                        cursor += odur
-                        rel += odur
-                        if i < len(OUTRO_LINES) - 1 and line_gap > 0:
-                            mid = work / f"ogap{i}.wav"
-                            _make_silence(mid, line_gap)
-                            parts_wav.append(mid)
-                            cursor += line_gap
-                            rel += line_gap
+                    owav, outro_cues, outro_tl, odur = render_outro_audio(
+                        candidate, work / "outro_parts", "outro",
+                    )
+                    parts_wav.append(owav)
+                    for ev in outro_tl:
+                        ev = dict(ev)
+                        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+                        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+                        timeline.append(ev)
+                    outro_cues = [(s, e, tx) for s, e, tx in outro_cues]
                     srt_outro = _format_srt(outro_cues)
+                    cursor += odur
                     outro_dur = cursor - fact_dur
 
                     spoken = cursor
@@ -1120,7 +1167,12 @@ def _normalize_cue_text(text: str) -> str:
 def _is_outro_cue(text: str) -> bool:
     n = _normalize_cue_text(text)
     return (
-        "belum mengikuti rahasia dunia" in n
+        "belum mengikuti kami" in n
+        or "sudah mengikuti kami" in n
+        or "terakhir kita bertemu" in n
+        or "sedang berkembang setiap saat" in n
+        or "anda sedang berkembang" in n
+        or "belum mengikuti rahasia dunia" in n
         or "sudah bersama rahasia dunia" in n
         or "tidak mengikuti rahasia dunia" in n
         or "sudah mengikuti rahasia dunia" in n
@@ -1134,7 +1186,7 @@ def _strip_known_outros(text: str) -> str:
     t = (text or "").strip()
     if not t:
         return ""
-    for line in (*OUTRO_LINES, OUTRO_TEXT):
+    for line in (*OUTRO_LINES, OUTRO_TEXT, *LEGACY_OUTRO_LINES):
         t = re.sub(re.escape(line), " ", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" .")
     return t

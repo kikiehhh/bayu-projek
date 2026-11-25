@@ -12,9 +12,9 @@ Isi setiap episode:
 
 - **4–8 klip Pixabay** yang cocok dengan narasi, digabung jadi satu video vertikal
 - **Narasi bahasa Indonesia** yang jelas dan mengalir, menjelaskan satu fakta dengan sebab yang bisa dicek, bukan motivasi puitis
-- **Teks di layar** (judul *Rahasia dunia* + caption yang sinkron dengan narasi), dan **dua outro** di akhir setiap video, diucapkan dengan suara yang sama:
-  1. *Jika kamu belum mengikuti Rahasia Dunia, siapa tahu ini kali terakhir kita bertemu.*
-  2. *Jika kamu sudah bersama Rahasia Dunia, selamat... kamu sedang tumbuh, setiap hari.*
+- **Teks di layar** (caption yang sinkron dengan narasi, plus logo singkat di akhir), dan **outro** di akhir setiap video, diucapkan pelan dengan jeda di koma dan titik:
+  1. *Jika kalian belum mengikuti kami, mungkin ini akan jadi terakhir kita bertemu.*
+  2. *Tapi jika kalian sudah mengikuti kami, selamat, anda sedang berkembang setiap saat.*
 - **Musik latar** (CC0, sesuai tema) yang selalu ada dan tetap kedengaran di sela narasi
 - **Keterangan Facebook** memakai hook fakta tersebut; judul YouTube memakai hook yang sama plus `#Shorts`
 
@@ -117,4 +117,4 @@ GitHub menonaktifkan workflow terjadwal jika repositori tidak ada aktivitas sela
 
 ## Video YouTube panjang (harian)
 
-Selain Shorts, workflow terpisah `.github/workflows/yt_long.yml` merakit **satu video 16:9 sekitar 13.5–14.75 menit** (ketat di bawah 15:00) dari banyak fakta bertema sama, lalu mengunggahnya ke YouTube sebagai video biasa, bukan Shorts. Jadwal cron mulai **05:15 WITA** agar setelah render dan antre GitHub, video tayang sekitar **07:00 WITA**. Kegagalan workflow ini tidak membatalkan postingan Facebook/Shorts/TikTok/Instagram. Satu video per hari WITA; topik yang sudah dipakai tercatat di `yt_long_posted.json`.
+Selain Shorts, workflow terpisah `.github/workflows/yt_long.yml` merakit **satu video 16:9 sekitar 14–14.75 menit** (ketat di bawah 15:00) dari topik listicle acak bertipe 'Top 7' (misalnya *7 Misteri Alam yang Belum Terpecahkan*). Judul YouTube adalah judul topik itu saja, tanpa awalan `Rahasia Dunia:`. Naskah dan kueri klip ada di `listicles.json`. Jadwal cron mulai **05:15 WITA** agar setelah render dan antre GitHub, video tayang sekitar **07:00 WITA**. Kegagalan workflow ini tidak membatalkan postingan Facebook/Shorts/TikTok/Instagram. Satu video per hari WITA; topik yang sudah dipakai dicatat di `yt_long_posted.json` dan tidak diulang.

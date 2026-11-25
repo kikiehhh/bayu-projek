@@ -535,6 +535,14 @@ def publish_youtube_short(
         return {"ok": False, "kind": "upload", "error": _scrub(str(exc))}
 
 
+
+def strip_channel_title_prefix(title: str) -> str:
+    """Remove a leading 'Rahasia Dunia:' (or similar) from a long-form title."""
+    text = re.sub(r"\s+", " ", (title or "").strip())
+    text = re.sub(r"^(Rahasia Dunia)\s*[:\-–—]\s*", "", text, flags=re.I)
+    return text.strip() or text
+
+
 def publish_youtube_long(
     base: Path,
     video: Path,

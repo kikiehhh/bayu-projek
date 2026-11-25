@@ -13,3 +13,7 @@ last_vid
 test_with_music.mp4
 test_upgrade.mp4
 *.pyc
+
+# local previews
+test_outro*.mp3
+test_outro*.wav

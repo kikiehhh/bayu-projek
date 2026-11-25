@@ -25,12 +25,15 @@ import youtube_upload
 
 BASE = Path(__file__).resolve().parent
 POSTED_PATH = BASE / "yt_long_posted.json"
+LISTICLES_PATH = BASE / "listicles.json"
 ZONE = post_one.ZONE
+ITEM_ORDINALS = ("pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "ketujuh")
 
 # Unverified YouTube channels cannot upload 15:00 or longer.
-TARGET_MIN = 13 * 60 + 30  # 13:30
+TARGET_MIN = 14 * 60       # 14:00
 TARGET_MAX = 14 * 60 + 45  # 14:45
 HARD_MAX = 15 * 60 - 1     # 14:59
+REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
 WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0
 LONG_MIN_PIECE = 3.0
@@ -439,16 +442,52 @@ def todays_video(data: dict) -> dict | None:
 
 
 def used_topic_ids(data: dict) -> set[str]:
+    """Listicle topic ids already used (plus legacy fact_ids, unused by the new bank)."""
     used: set[str] = set()
-    used |= set(episode.EXCLUDED_FACT_IDS)
-    used |= episode.used_fact_ids(post_one.load_posted())
     for rec in data.get("videos") or []:
         if not isinstance(rec, dict):
             continue
-        for fid in rec.get("fact_ids") or []:
-            if fid:
-                used.add(str(fid))
+        tid = rec.get("topic_id")
+        if tid:
+            used.add(str(tid))
     return used
+
+
+def load_listicles() -> list[dict]:
+    if not LISTICLES_PATH.is_file():
+        raise post_one.PostError(f"Tidak ada {LISTICLES_PATH.name}")
+    raw = json.loads(LISTICLES_PATH.read_text(encoding="utf-8"))
+    topics = raw.get("topics") if isinstance(raw, dict) else raw
+    if not isinstance(topics, list) or not topics:
+        raise post_one.PostError("Bank listicle kosong.")
+    out: list[dict] = []
+    for row in topics:
+        if not isinstance(row, dict):
+            continue
+        items = row.get("items") if isinstance(row.get("items"), list) else []
+        if not row.get("id") or not row.get("title") or len(items) < 7:
+            continue
+        topic = dict(row)
+        topic["items"] = [dict(it) for it in items[:7] if isinstance(it, dict)]
+        out.append(topic)
+    if not out:
+        raise post_one.PostError("Tidak ada topik listicle yang valid.")
+    return out
+
+
+def pick_listicle(used: set[str], forced: str | None = None) -> dict:
+    topics = load_listicles()
+    by_id = {str(t.get("id")): t for t in topics}
+    if forced:
+        topic = by_id.get(forced)
+        if not topic:
+            raise post_one.PostError(f"Topik tidak dikenal: {forced}")
+        return topic
+    unused = [t for t in topics if str(t.get("id")) not in used]
+    if not unused:
+        raise post_one.PostError("Semua topik listicle sudah pernah dipakai. Tambahkan topik baru di listicles.json.")
+    random.shuffle(unused)
+    return unused[0]
 
 
 def all_theme_facts() -> dict[str, list[dict]]:
@@ -495,6 +534,7 @@ def pick_theme_and_facts(used: set[str], forced: str | None = None) -> tuple[str
 
 def clean_script(text: str) -> str:
     t = episode._strip_known_outros(text or "")
+    t = re.sub(r"\[\[|\]\]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
 
@@ -514,48 +554,73 @@ def build_body(theme: str, facts: list[dict]) -> tuple[str, list[str]]:
     return " ".join(parts), ids
 
 
-def render_voice(body: str, work: Path) -> tuple[Path, Path, list[dict], float]:
+def render_listicle_voice(topic: dict, work: Path, item_gap: float = 1.6) -> tuple[Path, Path, list[dict], float]:
+    """Intro + seven items + shared outro, with pauses between chapters."""
     episode.apply_voice_candidate("v1")
     voice_name = episode.NARRATOR_VOICE
-    body_wav, body_srt, body_dur, timeline = episode.render_script_with_pauses(
-        body, voice_name, work, "body",
-    )
-    if body_dur < 60:
-        raise post_one.PostError(f"Narasi terlalu pendek ({body_dur:.1f}s)")
+    parts: list[Path] = []
+    timeline: list[dict] = []
+    cues: list[tuple[float, float, str]] = []
+    cursor = 0.0
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
 
-    parts = [body_wav]
-    cursor = body_dur
-    gap = episode.OUTRO_GAP
-    sil = work / "outro_gap.wav"
-    episode._make_silence(sil, gap)
-    parts.append(sil)
-    cursor += gap
-    outro_cues: list[tuple[float, float, str]] = []
-    rel = 0.0
-    for i, line in enumerate(episode.OUTRO_LINES):
-        mp3 = work / f"outro{i}.mp3"
-        srt = work / f"outro{i}.srt"
-        episode._tts_to(line, voice_name, mp3, srt)
-        wav = work / f"outro{i}.wav"
-        episode._pcm(mp3, wav)
-        odur = episode.ffprobe_duration(wav)
+    def _append(text: str, prefix: str, default_kind: str | None = None) -> float:
+        nonlocal cursor
+        sub = work / prefix
+        if sub.exists():
+            shutil.rmtree(sub, ignore_errors=True)
+        sub.mkdir(parents=True)
+        wav, srt, dur, tl = episode.render_script_with_pauses(
+            text, voice_name, sub, prefix, default_kind=default_kind,
+        )
+        if dur < 1.0:
+            raise post_one.PostError(f"Narasi {prefix} terlalu pendek ({dur:.1f}s)")
         parts.append(wav)
-        timeline.append({
-            "start": round(cursor, 3),
-            "end": round(cursor + odur, 3),
-            "text": line,
-            "kind": "outro",
-        })
-        for s, e, cap in episode.phrase_captions(line, rel, rel + odur):
-            outro_cues.append((s + cursor - rel, e + cursor - rel, cap))
-        cursor += odur
-        rel += odur
-        if i < len(episode.OUTRO_LINES) - 1:
-            mid = work / f"ogap{i}.wav"
-            episode._make_silence(mid, episode.OUTRO_LINE_GAP)
-            parts.append(mid)
-            cursor += episode.OUTRO_LINE_GAP
-            rel += episode.OUTRO_LINE_GAP
+        for ev in tl:
+            ev = dict(ev)
+            ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+            ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+            timeline.append(ev)
+        for start, end, tx in episode._parse_srt_cues(srt):
+            cues.append((start + cursor, end + cursor, tx))
+        cursor += dur
+        return dur
+
+    intro = clean_script(str(topic.get("intro") or ""))
+    if not intro:
+        raise post_one.PostError("Intro listicle kosong.")
+    _append(intro, "intro")
+    items = [it for it in (topic.get("items") or []) if isinstance(it, dict)][:7]
+    if len(items) < 7:
+        raise post_one.PostError("Topik harus punya 7 bagian.")
+    for i, it in enumerate(items):
+        if item_gap > 0:
+            sil = work / f"item_gap_{i}.wav"
+            episode._make_silence(sil, item_gap)
+            parts.append(sil)
+            cursor += item_gap
+        ordinal = ITEM_ORDINALS[i] if i < len(ITEM_ORDINALS) else str(i + 1)
+        title = clean_script(str(it.get("title") or f"bagian {i+1}"))
+        body = clean_script(str(it.get("script") or ""))
+        if not body:
+            raise post_one.PostError(f"Naskah kosong pada bagian {i+1}.")
+        _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
+
+    sil = work / "outro_gap.wav"
+    episode._make_silence(sil, episode.OUTRO_GAP)
+    parts.append(sil)
+    cursor += episode.OUTRO_GAP
+    owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
+    parts.append(owav)
+    for ev in otl:
+        ev = dict(ev)
+        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+        timeline.append(ev)
+    for start, end, tx in ocues:
+        cues.append((start + cursor, end + cursor, tx))
+    cursor += odur
 
     spoken = work / "spoken.wav"
     episode._concat_wavs(parts, spoken)
@@ -576,8 +641,6 @@ def render_voice(body: str, work: Path) -> tuple[Path, Path, list[dict], float]:
     dest_mp3 = work / "voice.mp3"
     episode.process_voice(spoken, dest_mp3)
     dest_srt = work / "voice.srt"
-    cues = episode._parse_srt_cues(body_srt)
-    cues.extend(outro_cues)
     dest_srt.write_text(episode._format_srt(cues), encoding="utf-8")
     episode.write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
     vo_dur = episode.ffprobe_duration(dest_mp3)
@@ -931,25 +994,28 @@ def enforce_duration(video: Path) -> float:
     return dur
 
 
-def build_title(theme: str) -> str:
-    title = f"Rahasia Dunia: {THEME_TITLES.get(theme) or theme.title()}"
+def build_title(topic: dict) -> str:
+    """YouTube title is the listicle theme only — no 'Rahasia Dunia:' prefix."""
+    title = youtube_upload.strip_channel_title_prefix(str(topic.get("title") or "").strip())
+    title = title or "7 Fakta yang Jarang Disadari"
     return title[:100]
 
 
-def build_description(theme: str, facts: list[dict], used_ids: list[str]) -> tuple[str, list[str]]:
-    heading = THEME_TITLES.get(theme) or theme
+def build_description(topic: dict) -> tuple[str, list[str]]:
+    heading = build_title(topic)
     lines = [
-        f"Rahasia Dunia merangkai fakta tentang {heading.lower()}.",
+        heading,
         "Semua kisah dalam video ini disusun dari fakta yang bisa dilacak, dengan narasi berbahasa Indonesia.",
         "",
-        "Topik dalam episode ini:",
+        "Bagian dalam episode ini:",
     ]
-    by_id = {str(f.get("id")): f for f in facts}
-    for fid in used_ids:
-        fact = by_id.get(fid) or {}
-        hook = str(fact.get("hook") or fid).strip()
-        lines.append(f"• {hook}")
-    tags_hash = post_one.HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
+    for i, it in enumerate(topic.get("items") or []):
+        if not isinstance(it, dict):
+            continue
+        name = str(it.get("title") or it.get("id") or f"Bagian {i+1}").strip()
+        lines.append(f"{i+1}. {name}")
+    music = str(topic.get("music") or "mystery")
+    tags_hash = post_one.HASHTAGS.get(music) or "#RahasiaDunia #FaktaDunia"
     tags_hash = re.sub(r"(?i)\s*#shorts\b", "", tags_hash).strip()
     lines += [
         "",
@@ -957,70 +1023,47 @@ def build_description(theme: str, facts: list[dict], used_ids: list[str]) -> tup
         "",
         "Video: Pixabay",
         "Musik: FreePD (CC0)",
-        "Kanal: Rahasia Dunia",
     ]
     desc = "\n".join(lines)
     tag_words = [
-        "Rahasia Dunia",
         "fakta dunia",
         "dokumenter pendek",
         "pengetahuan",
-        theme,
+        heading,
+        music,
         "Indonesia",
         "ilmu",
         "fakta menarik",
+        "top 7",
     ]
     return desc, tag_words
 
 
-def select_facts_for_duration(theme: str, pool: list[dict], work: Path) -> tuple[list[dict], Path, Path, list[dict], float]:
-    """Grow or shrink the fact list until narration is near the target window."""
-    renders: dict[int, tuple[Path, Path, list[dict], float]] = {}
-
-    def render_count(count: int) -> tuple[list[dict], Path, Path, list[dict], float]:
-        chosen = pool[:count]
-        sub = work / f"voice_{count}"
-        if count in renders and (sub / "voice.mp3").is_file():
-            voice, srt, timeline, vo_dur = renders[count]
-            return chosen, voice, srt, timeline, vo_dur
-        if sub.exists():
-            shutil.rmtree(sub, ignore_errors=True)
-        sub.mkdir()
-        log("INFO", f"Rendering narration with {count} facts...")
-        body, _ids = build_body(theme, chosen)
-        voice, srt, timeline, vo_dur = render_voice(body, sub)
-        log("INFO", f"Narration with {count} facts is {vo_dur:.1f}s")
-        renders[count] = (voice, srt, timeline, vo_dur)
-        return chosen, voice, srt, timeline, vo_dur
-
-    start = min(11, len(pool))
-    chosen, voice, srt, timeline, vo_dur = render_count(start)
-    count = start
-    while vo_dur < TARGET_MIN and count < len(pool):
-        count += 1
-        chosen, voice, srt, timeline, vo_dur = render_count(count)
-    while vo_dur > TARGET_MAX and count > 6:
-        prev = count - 1
-        chosen, voice, srt, timeline, vo_dur = render_count(prev)
-        count = prev
-        if vo_dur <= TARGET_MAX:
-            break
-        if vo_dur < TARGET_MIN:
-            # Last removal made it too short; prefer slightly long (trim later) if we can.
-            chosen, voice, srt, timeline, vo_dur = render_count(prev + 1)
-            count = prev + 1
-            break
-    if voice is None or srt is None:
-        raise post_one.PostError("Gagal merender narasi panjang.")
-    if vo_dur < 8 * 60:
-        raise post_one.PostError(f"Narasi masih terlalu pendek ({vo_dur:.1f}s).")
-    return chosen, voice, srt, timeline, vo_dur
+def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list[dict], float]:
+    """Render the fixed 7-item listicle; stretch chapter gaps if slightly short."""
+    gap = 1.6
+    voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap16", item_gap=gap)
+    log("INFO", f"Narration with gap={gap:.1f}s is {vo_dur:.1f}s")
+    if vo_dur < TARGET_MIN and vo_dur >= REFUSE_MIN - 30:
+        # Only pad with silence if we are close; do not invent extra chapters.
+        need = TARGET_MIN - vo_dur
+        extra_each = min(8.0, max(0.0, need / 7.0))
+        gap = 1.6 + extra_each
+        log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.1f}s")
+        voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap_pad", item_gap=gap)
+        log("INFO", f"Narration after padding is {vo_dur:.1f}s")
+    if vo_dur < REFUSE_MIN:
+        raise post_one.PostError(
+            f"Narasi masih terlalu pendek ({vo_dur:.1f}s); perpanjang naskah di listicles.json."
+        )
+    return voice, srt, timeline, vo_dur
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Render and upload one long-form Rahasia Dunia YouTube video")
     p.add_argument("--dry-run", action="store_true", help="Render only; do not upload")
-    p.add_argument("--theme", choices=sorted(THEME_TITLES), help="Force a theme")
+    p.add_argument("--topic", help="Force a listicle id from listicles.json")
+    p.add_argument("--force", action="store_true", help="Upload even if today already has a long video")
     p.add_argument("--output", help="Where to write the mp4 (optional)")
     return p.parse_args(argv)
 
@@ -1029,7 +1072,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     data = load_long_posted()
     existing = todays_video(data)
-    if existing and not args.dry_run:
+    if existing and not args.dry_run and not args.force:
         log(
             "INFO",
             f"Skipping long-form; {today_wita()} already has "
@@ -1045,11 +1088,14 @@ def main(argv: list[str] | None = None) -> int:
     work = Path(tempfile.mkdtemp(prefix="ytlong_"))
     try:
         used = used_topic_ids(data)
-        theme, pool = pick_theme_and_facts(used, args.theme)
-        log("INFO", f"Long-form theme={theme} unused_pool={len(pool)}")
-        chosen, voice, srt, timeline, vo_dur = select_facts_for_duration(theme, pool, work)
-        used_ids = [str(f.get("id")) for f in chosen]
-        log("INFO", f"Using facts: {', '.join(used_ids)}")
+        topic = pick_listicle(used, getattr(args, "topic", None))
+        theme = str(topic.get("music") or "mystery")
+        title = build_title(topic)
+        log("INFO", f"Long-form topic={topic.get('id')} title={title} music={theme}")
+        voice, srt, timeline, vo_dur = render_topic_for_duration(topic, work)
+        chosen = list(topic.get("items") or [])
+        used_ids = [str(it.get("id") or "") for it in chosen if isinstance(it, dict)]
+        log("INFO", f"Using items: {', '.join(used_ids)}")
 
         if vo_dur > HARD_MAX:
             log("WARN", f"Voice {vo_dur:.1f}s over cap; continuing and trimming the final mux")
@@ -1074,12 +1120,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"VIDEO_PATH={dest}", flush=True)
         if duration >= 15 * 60:
             raise post_one.PostError(f"Refusing to upload {duration:.1f}s video (limit 15:00).")
-        if duration < 8 * 60:
-            raise post_one.PostError(f"Refusing to upload {duration:.1f}s video (too short).")
+        if duration < REFUSE_MIN:
+            raise post_one.PostError(f"Refusing to upload {duration:.1f}s video (too short of the 14-minute target).")
 
-        title = build_title(theme)
-        description, tags = build_description(theme, chosen, used_ids)
+        description, tags = build_description(topic)
         print(f"YT_TITLE={title}", flush=True)
+        print(f"TOPIC_ID={topic.get('id')}", flush=True)
         if args.dry_run:
             log("INFO", "Dry-run: not uploading to YouTube")
             print("DRY_RUN=1", flush=True)
@@ -1100,6 +1146,7 @@ def main(argv: list[str] | None = None) -> int:
             "timestamp": post_one.iso_now(),
             "date_wita": today_wita(),
             "theme": theme,
+            "topic_id": topic.get("id"),
             "fact_ids": used_ids,
             "title": title,
             "video_id": result.get("video_id"),
