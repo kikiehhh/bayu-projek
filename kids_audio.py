@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import os
 import random
 import re
@@ -153,7 +154,27 @@ def _rhythm(n: int, finals: list[bool], rng: random.Random) -> list[int]:
     return d
 
 
+def _sing_syllables(word: str, lang: str) -> list[tuple[str, list[str]]]:
+    """(display text, DiffSinger phonemes) per sung syllable."""
+    try:
+        import kids_sing
+        ph = kids_sing.syllables(word, lang)
+    except Exception:
+        ph = []
+    if lang == "id":
+        txt = syllabify(word.replace("é", "e"))
+        if len(txt) != len(ph):
+            txt = [word] * len(ph) if ph else txt
+        if not ph:
+            ph = [[] for _ in txt]
+        return list(zip(txt, ph))
+    if not ph:
+        raise ValueError(f"no English pronunciation for {word!r}")
+    return [(word if i == 0 else "", q) for i, q in enumerate(ph)]
+
+
 def build_plan(song: dict, cycle: int, kind: str) -> dict:
+    lang = song.get("lang", "id")
     root, bpm = song_params(song, cycle)
     beat = 60.0 / bpm
     bar = beat * 4
@@ -177,10 +198,10 @@ def build_plan(song: dict, cycle: int, kind: str) -> dict:
         shapes = (cset[0], cset[1], cset[0], cset[2]) if chorus else (vset[0], vset[1], vset[0], vset[2])
         chs = CHORUS_CH if chorus else VERSE_CH
         for li, line in enumerate(text):
-            words = re.sub(r"[^a-zA-Z ]", " ", line).split()
+            words = re.sub(r"[^a-zA-Z' ]", " ", line).split()
             sylls, finals, widx = [], [], []
             for wi, w in enumerate(words):
-                ss = syllabify(w)
+                ss = _sing_syllables(w, lang)
                 for si, s in enumerate(ss):
                     sylls.append((wi, si, s))
                     finals.append(si == len(ss) - 1)
@@ -196,7 +217,7 @@ def build_plan(song: dict, cycle: int, kind: str) -> dict:
                 if k == n - 1:
                     idx = anchors[-1]
                 notes.append({
-                    "word": wi, "sidx": si, "text": s, "midi": pent_pitch(root, idx),
+                    "word": wi, "sidx": si, "text": s[0], "ph": s[1], "midi": pent_pitch(root, idx),
                     "t0": line_t + pos * slot, "t1": line_t + (pos + dur[k]) * slot,
                 })
                 pos += dur[k]
@@ -213,7 +234,7 @@ def build_plan(song: dict, cycle: int, kind: str) -> dict:
             })
     return {
         "song": song, "root": root, "bpm": bpm, "beat": beat, "bar": bar, "kind": kind,
-        "bars": bars, "lines": lines, "dur": t + 0.0, "cycle": cycle,
+        "bars": bars, "lines": lines, "dur": t + 0.0, "cycle": cycle, "lang": lang,
     }
 
 
@@ -375,7 +396,7 @@ def write_wav(path: Path, x: np.ndarray) -> None:
         w.writeframes((y * 32767).astype(np.int16).tobytes())
 
 
-async def _tts_many(items: list[tuple[str, Path]], rate: str) -> None:
+async def _tts_many(items: list[tuple[str, Path]], rate: str, voice: str = VOICE) -> None:
     import edge_tts
     sem = asyncio.Semaphore(6)
 
@@ -383,7 +404,7 @@ async def _tts_many(items: list[tuple[str, Path]], rate: str) -> None:
         for attempt in range(4):
             try:
                 async with sem:
-                    await edge_tts.Communicate(text, VOICE, rate=rate).save(str(out))
+                    await edge_tts.Communicate(text, voice, rate=rate).save(str(out))
                 if out.is_file() and out.stat().st_size > 500:
                     return
             except Exception:
@@ -393,19 +414,19 @@ async def _tts_many(items: list[tuple[str, Path]], rate: str) -> None:
     await asyncio.gather(*(one(t, p) for t, p in items))
 
 
-def tts_words(texts: list[str], rate: str = "-8%") -> dict[str, np.ndarray]:
+def tts_words(texts: list[str], rate: str = "-8%", voice: str = VOICE) -> dict[str, np.ndarray]:
     """Return mono 44.1k arrays for each text (cached on disk)."""
     d = CACHE / "tts"
     d.mkdir(parents=True, exist_ok=True)
     todo, paths = [], {}
     for t in texts:
-        key = hashlib.md5(f"{VOICE}|{rate}|{t}".encode()).hexdigest()
+        key = hashlib.md5(f"{voice}|{rate}|{t}".encode()).hexdigest()
         wav = d / f"{key}.wav"
         paths[t] = wav
         if not wav.is_file():
             todo.append((t, d / f"{key}.mp3"))
     if todo:
-        asyncio.run(_tts_many(todo, rate))
+        asyncio.run(_tts_many(todo, rate, voice))
         for t, mp3 in todo:
             _ffmpeg(["-i", str(mp3), "-ar", str(SR), "-ac", "1", str(paths[t])])
             mp3.unlink(missing_ok=True)
@@ -523,8 +544,53 @@ def _pitch_stretch(chunk: np.ndarray, ratio: float, tempo: float, work: Path) ->
     return out
 
 
-def render_vocals(plans: list[dict], offsets: list[float], total_len: float, work: Path) -> tuple[np.ndarray, dict]:
-    """Sing every line of every plan. Returns (vocal track, stats)."""
+VB_CACHE = Path(os.environ.get("KIDS_VB_DIR", str(BASE / "kids_cache" / "vb")))
+_SINGER = None
+
+
+def get_singer():
+    global _SINGER
+    if _SINGER is None:
+        import kids_sing
+        _SINGER = kids_sing.Singer(kids_sing.ensure_voicebank(VB_CACHE))
+    return _SINGER
+
+
+def render_vocals(plans: list[dict], offsets: list[float], total_len: float, work: Path, progress=None) -> tuple[np.ndarray, dict]:
+    """Sing every line with DiffSinger (Chiaki). Returns (vocal track, stats)."""
+    sg = get_singer()
+    voc = np.zeros(int(total_len * SR) + 2 * SR)
+    cache: dict[str, tuple[np.ndarray, float]] = {}
+    n_lines = 0
+    total_lines = sum(len(p["lines"]) for p in plans)
+    for p, off in zip(plans, offsets):
+        lang = p.get("lang", "id")
+        for ln in p["lines"]:
+            notes = [{"ph": nt["ph"], "midi": nt["midi"], "t0": nt["t0"] - ln["t0"] + 1.0, "t1": nt["t1"] - ln["t0"] + 1.0}
+                     for nt in ln["notes"] if nt.get("ph")]
+            if not notes:
+                continue
+            key = hashlib.md5(json.dumps([lang, [(n["ph"], n["midi"], round(n["t0"], 3), round(n["t1"], 3)) for n in notes]]).encode()).hexdigest()
+            if key not in cache:
+                cache[key] = sg.render_phrase(notes, lang)
+            wav, ts = cache[key]
+            start = off + ln["t0"] + (ts - 1.0)
+            y = wav.copy()
+            fade = int(0.03 * SR)
+            y[:fade] *= np.linspace(0, 1, fade)
+            y[-fade:] *= np.linspace(1, 0, fade)
+            _add(voc, start, y, 1.0)
+            n_lines += 1
+            if progress and n_lines % 10 == 0:
+                progress(f"sang {n_lines}/{total_lines} lines")
+    pk = np.abs(voc).max()
+    if pk > 1e-4:
+        voc *= 0.85 / pk
+    return voc, {"engine": "diffsinger-chiaki", "lines": n_lines, "unique_phrases": len(cache)}
+
+
+def render_vocals_tts(plans: list[dict], offsets: list[float], total_len: float, work: Path) -> tuple[np.ndarray, dict]:
+    """Old fallback: edge-tts syllables pitch-shifted. Indonesian only."""
     words = sorted({w["text"].lower() for p in plans for ln in p["lines"] for w in ln["words"]})
     wav = tts_words(words)
     prepared: dict[str, list[tuple[np.ndarray, float | None]]] = {}
@@ -612,7 +678,7 @@ def vocal_fx(voc: np.ndarray, work: Path) -> np.ndarray:
     a, b = work / "voc_in.wav", work / "voc_out.wav"
     write_wav(a, voc)
     _ffmpeg(["-i", str(a), "-af",
-             "highpass=f=140,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,aecho=0.8:0.6:55|120:0.22|0.12,volume=1.0",
+             "highpass=f=120,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,aecho=0.8:0.7:60|130:0.14|0.07,volume=1.0",
              "-ar", str(SR), "-ac", "1", str(b)])
     out = read_wav(b)
     if len(out) < len(voc):
@@ -620,6 +686,6 @@ def vocal_fx(voc: np.ndarray, work: Path) -> np.ndarray:
     return out[: len(voc)]
 
 
-def speak(text: str, rate: str = "-4%") -> np.ndarray:
-    x = tts_words([text], rate=rate)[text]
+def speak(text: str, rate: str = "-4%", voice: str = VOICE) -> np.ndarray:
+    x = tts_words([text], rate=rate, voice=voice)[text]
     return trim_silence(x)

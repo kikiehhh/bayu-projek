@@ -94,7 +94,7 @@ SONGS = [
     {
         "id": "selamat-tidur-bulan", "title": "Selamat Tidur Bulan", "root": 60, "bpm": 88, "theme": "night",
         "verses": [
-            ["Bulan datang di langit malam", "Menyinari jendela kamarku", "Bintang kecil berkedip pelan", "Waktunya aku tidur"],
+            ["Bulan datang di langit malam", "Menyinari jendela kamarku", "Bintang bintang berkedip pelan", "Waktunya aku tidur"],
             ["Boneka beruang kupeluk", "Selimut hangat kutarik", "Ibu mengusap rambutku", "Mataku mulai terpejam"],
             ["Burung hantu menjaga malam", "Jangkrik bernyanyi lembut", "Angin berbisik pelan pelan", "Aku tertidur lelap"],
         ],
@@ -119,3 +119,7 @@ SONGS = [
         "chorus": ["Prok prok prok tepuk tangan", "Hentak kaki satu dua", "Prok prok prok bersama", "Menari penuh tawa"],
     },
 ]
+
+from kids_songs_id2 import SONGS_ID2  # noqa: E402
+
+SONGS = SONGS + SONGS_ID2
