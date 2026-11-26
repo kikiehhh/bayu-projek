@@ -37,15 +37,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      langs: ${{ steps.set.outputs.langs }}
+    steps:
+      - id: set
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.lang }}" != "both" ] && [ -n "${{ inputs.lang }}" ]; then
+            echo 'langs=["${{ inputs.lang }}"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'langs=["id","en"]' >> "$GITHUB_OUTPUT"
+          fi
+
   kids:
+    needs: pick
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        lang: [id, en]
-    # Schedule always runs both languages. Dispatch can pick id, en, or both.
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.lang == 'both' || inputs.lang == matrix.lang }}
+        lang: ${{ fromJson(needs.pick.outputs.langs) }}
     steps:
       - uses: actions/checkout@v4
 
