@@ -47,19 +47,5 @@
         }
       }
     }
-  },
-  "pending_delete": [
-    {
-      "id": "hqDIjpULKc4",
-      "url": "https://www.youtube.com/watch?v=hqDIjpULKc4",
-      "title": "Lagu Anak Indonesia Ceria | Pagi Ceria, Sikat Gigi Bersama, Warna Warni Hari Ini | Kids Family",
-      "reason": "test upload, user asked to delete (needs youtube.force-ssl re-auth)"
-    },
-    {
-      "id": "YjSvHabtRGw",
-      "url": "https://www.youtube.com/shorts/YjSvHabtRGw",
-      "title": "Bus Kecil Jalan Jalan | Lagu Anak Original #Shorts",
-      "reason": "test upload, user asked to delete (needs youtube.force-ssl re-auth)"
-    }
-  ]
+  }
 }

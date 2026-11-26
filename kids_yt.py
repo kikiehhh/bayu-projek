@@ -409,6 +409,8 @@ def main() -> int:
                 log(f"title: {title} | duration {res['duration']:.1f}s | sung={res['sung']} stats={res['stats']}")
                 if args.dry_run:
                     continue
+                # Refresh just before upload: a long render can outlast the 1-hour access token.
+                tok = access_token()
                 up = upload(res["path"], title, desc, tags, tok, args.privacy, lang)
                 vs = video_status(tok, up["id"])
                 log(f"UPLOADED {slot}: {up['url']} status={vs}")

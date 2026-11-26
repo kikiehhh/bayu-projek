@@ -40,6 +40,12 @@ jobs:
   kids:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [id, en]
+    # Schedule always runs both languages. Dispatch can pick id, en, or both.
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.lang == 'both' || inputs.lang == matrix.lang }}
     steps:
       - uses: actions/checkout@v4
 
@@ -72,8 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           KIND="${{ inputs.kind }}"; KIND="${KIND:-both}"
-          LANGS="${{ inputs.lang }}"; LANGS="${LANGS:-both}"
-          ARGS=(--kind "$KIND" --lang "$LANGS")
+          LANG="${{ matrix.lang }}"
+          ARGS=(--kind "$KIND" --lang "$LANG")
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
             if [ "${{ inputs.force }}" = "true" ]; then ARGS+=(--force); fi
@@ -86,7 +92,7 @@ jobs:
         if: ${{ always() && inputs.dry_run }}
         uses: actions/upload-artifact@v4
         with:
-          name: kids-renders
+          name: kids-renders-${{ matrix.lang }}
           path: |
             kids_out/*.mp4
             kids_out/*.jpg
@@ -100,17 +106,32 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
           python daily_report.py --alert \
-            --title "Workflow Kids Family gagal" \
-            --details "Workflow Kids Family daily di kikiehhh/fb-auto-poster gagal. Jadwal Rahasia Dunia tidak terpengaruh. Periksa tab Actions." || true
+            --title "Workflow Kids Family gagal (${{ matrix.lang }})" \
+            --details "Workflow Kids Family daily di kikiehhh/fb-auto-poster gagal (bahasa ${{ matrix.lang }}). Jadwal Rahasia Dunia tidak terpengaruh. Periksa tab Actions." || true
 
       - name: Commit kids_posted.json
         if: always()
         run: |
           set -euo pipefail
+          REF="${{ github.ref_name }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kids_posted.json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "Tidak ada perubahan state."; exit 0; fi
-          git commit -m "chore: record Kids Family upload"
-          git pull --rebase origin "${{ github.ref_name }}"
-          git push origin "HEAD:${{ github.ref_name }}"
+          cp -f kids_posted.json /tmp/kids_posted.local.json
+          for i in 1 2 3 4 5 6; do
+            git fetch origin "$REF"
+            git reset --hard "origin/$REF"
+            cp -f /tmp/kids_posted.local.json kids_posted.json
+            python kids_merge_state.py "$REF"
+            git add kids_posted.json
+            if git diff --cached --quiet; then
+              echo "Tidak ada perubahan state."
+              exit 0
+            fi
+            git commit -m "chore: record Kids Family upload"
+            if git push origin "HEAD:$REF"; then
+              exit 0
+            fi
+            sleep $((i * 3))
+          done
+          echo "Gagal push kids_posted.json setelah beberapa percobaan."
+          exit 1
