@@ -1,7 +1,53 @@
 {
-  "long_cursor": 0,
-  "short_cursor": 6,
-  "days": {},
+  "long_cursor": 6,
+  "short_cursor": 7,
+  "days": {
+    "2026-11-26": {
+      "long": {
+        "id": "InS-Rz887NI",
+        "url": "https://www.youtube.com/watch?v=InS-Rz887NI",
+        "title": "Lagu Anak Indonesia Ceria | Pagi Ceria, Sikat Gigi Bersama, Warna Warni Hari Ini | Kids Family",
+        "duration": 798.9,
+        "songs": [
+          "pagi-ceria",
+          "sikat-gigi",
+          "warna-warni",
+          "hitung-bintang",
+          "si-meong",
+          "kebun-sayur"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Anak Indonesia Ceria | Pagi Ceria, Sikat Gigi Bersama, Warna Warni Hari Ini | Kids Family"
+        }
+      },
+      "short": {
+        "id": "pGbGhfs2ibo",
+        "url": "https://www.youtube.com/shorts/pGbGhfs2ibo",
+        "title": "Bus Kecil Jalan Jalan | Lagu Anak Original #Shorts",
+        "duration": 41.5,
+        "songs": [
+          "bus-kecil"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Bus Kecil Jalan Jalan | Lagu Anak Original #Shorts"
+        }
+      }
+    }
+  },
   "pending_delete": [
     {
       "id": "hqDIjpULKc4",
