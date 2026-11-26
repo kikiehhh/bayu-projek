@@ -45,7 +45,52 @@
           "duration": "P0D",
           "title": "Bus Kecil Jalan Jalan | Lagu Anak Original #Shorts"
         }
+      },
+      "long_en": {
+        "id": "PuNLRt7UXAU",
+        "url": "https://www.youtube.com/watch?v=PuNLRt7UXAU",
+        "title": "Fun Kids Songs | Good Morning Sun, Brush Brush Teeth, Wash My Hands & More | Kids Family",
+        "duration": 800.5,
+        "songs": [
+          "good-morning-sun",
+          "brush-brush-teeth",
+          "wash-my-hands",
+          "rainbow-colors",
+          "counting-stars",
+          "little-bus"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Fun Kids Songs | Good Morning Sun, Brush Brush Teeth, Wash My Hands & More | Kids Family"
+        }
+      },
+      "short_en": {
+        "id": "nq0oEH0FU2E",
+        "url": "https://www.youtube.com/shorts/nq0oEH0FU2E",
+        "title": "Farm Friends | Original Kids Song #Shorts",
+        "duration": 41.5,
+        "songs": [
+          "farm-friends"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Farm Friends | Original Kids Song #Shorts"
+        }
       }
     }
-  }
+  },
+  "long_cursor_en": 6,
+  "short_cursor_en": 7
 }
