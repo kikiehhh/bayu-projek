@@ -554,7 +554,7 @@ def build_body(theme: str, facts: list[dict]) -> tuple[str, list[str]]:
     return " ".join(parts), ids
 
 
-def render_listicle_voice(topic: dict, work: Path, item_gap: float = 1.6) -> tuple[Path, Path, list[dict], float]:
+def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.85) -> tuple[Path, Path, list[dict], float]:
     """Intro + seven items + shared outro, with pauses between chapters."""
     episode.apply_voice_candidate("v1")
     voice_name = episode.NARRATOR_VOICE
@@ -608,9 +608,10 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 1.6) -> tup
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
 
     sil = work / "outro_gap.wav"
-    episode._make_silence(sil, episode.OUTRO_GAP)
+    outro_gap = episode.OUTRO_GAP / max(episode.OUTRO_SPEED, 0.5)
+    episode._make_silence(sil, outro_gap)
     parts.append(sil)
-    cursor += episode.OUTRO_GAP
+    cursor += outro_gap
     owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
     parts.append(owav)
     for ev in otl:
@@ -1028,14 +1029,15 @@ def build_description(topic: dict) -> tuple[str, list[str]]:
 
 def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list[dict], float]:
     """Render the fixed 7-item listicle; stretch chapter gaps if slightly short."""
-    gap = 1.6
-    voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap16", item_gap=gap)
+    gap = 0.85
+    voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap", item_gap=gap)
     log("INFO", f"Narration with gap={gap:.1f}s is {vo_dur:.1f}s")
     if vo_dur < TARGET_MIN and vo_dur >= REFUSE_MIN - 30:
         # Only pad with silence if we are close; do not invent extra chapters.
         need = TARGET_MIN - vo_dur
-        extra_each = min(12.0, max(0.0, need / 7.0))
-        gap = 1.6 + extra_each
+        # Tiny chapter-gap nudge only; length must come from the script, not silence.
+        extra_each = min(2.0, max(0.0, need / 7.0))
+        gap = 0.85 + extra_each
         log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.1f}s")
         voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap_pad", item_gap=gap)
         log("INFO", f"Narration after padding is {vo_dur:.1f}s")

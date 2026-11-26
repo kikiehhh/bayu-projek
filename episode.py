@@ -64,7 +64,7 @@ OUTRO_LINE_GAP = 1.10
 LOGO_DUR = 3.6
 VOICE_BUDGET = 56.2
 MAX_TOTAL = 60.0
-MIN_TOTAL = 50.0
+MIN_TOTAL = 22.0
 MIN_PIECE = 2.0
 MAX_PIECE = 7.0
 TARGET_CLIPS = (4, 8)
@@ -166,6 +166,13 @@ TTS_RATE = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["rate"]
 TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
 PITCH_RATIO = 1.0
 VOICE_FX = FACT_FX
+
+# Playback speed applied after TTS (atempo, pitch preserved) relative to the
+# previous "after" delivery (Ardi -6% / +2Hz with conversational pauses).
+# Body is 2x that delivery. Outro stays a bit slower than the body so the CTA
+# stays clear, but is still faster than the old unhurried outro.
+VOICE_SPEED = 2.0
+OUTRO_SPEED = 1.55
 
 # Cleaner cinematic piano/strings (CC0). Avoid muddy low drones under the voice.
 PREFERRED_MUSIC = (
@@ -606,6 +613,52 @@ def _offset_srt(srt: str, offset: float) -> str:
     return _format_srt(cues)
 
 
+def _atempo_chain(tempo: float) -> str:
+    """Build an atempo filter chain. Each stage must stay within 0.5–2.0."""
+    tempo = float(tempo)
+    if tempo <= 0:
+        raise ValueError(f"tempo must be positive, got {tempo}")
+    filters: list[str] = []
+    left = tempo
+    while left > 2.0 + 1e-6:
+        filters.append("atempo=2.0")
+        left /= 2.0
+    while left < 0.5 - 1e-6:
+        filters.append("atempo=0.5")
+        left /= 0.5
+    filters.append(f"atempo={left:.4f}")
+    return ",".join(filters)
+
+
+def _scale_timeline(timeline: list[dict], factor: float) -> list[dict]:
+    out: list[dict] = []
+    for ev in timeline:
+        ev = dict(ev)
+        ev["start"] = round(float(ev.get("start") or 0) * factor, 3)
+        ev["end"] = round(float(ev.get("end") or 0) * factor, 3)
+        out.append(ev)
+    return out
+
+
+def apply_playback_speed(
+    wav: Path,
+    cues: list[tuple[float, float, str]],
+    timeline: list[dict],
+    tempo: float,
+) -> tuple[Path, list[tuple[float, float, str]], list[dict], float]:
+    """Speed a voice take with atempo (pitch preserved) and scale timings."""
+    tempo = float(tempo)
+    if abs(tempo - 1.0) < 0.01:
+        return wav, cues, timeline, ffprobe_duration(wav)
+    dest = wav.with_name(f"{wav.stem}_x{tempo:.2f}.wav")
+    _pcm(wav, dest, extra_af=_atempo_chain(tempo))
+    old_dur = ffprobe_duration(wav)
+    new_dur = ffprobe_duration(dest)
+    factor = (new_dur / old_dur) if old_dur else (1.0 / tempo)
+    new_cues = [(s * factor, e * factor, tx) for s, e, tx in cues]
+    return dest, new_cues, _scale_timeline(timeline, factor), new_dur
+
+
 def _pcm(src: Path, dest: Path, extra_af: str | None = None) -> None:
     af = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
     if extra_af:
@@ -857,6 +910,9 @@ def render_script_with_pauses(
             cursor += gap
     dest = work / f"{prefix}_joined.wav"
     _concat_wavs(wavs, dest)
+    # Outro lines are sped later, after their inter-line gaps are joined.
+    if default_kind != "outro" and VOICE_SPEED and abs(VOICE_SPEED - 1.0) >= 0.01:
+        dest, cues, timeline, _ = apply_playback_speed(dest, cues, timeline, VOICE_SPEED)
     return dest, _format_srt(cues), ffprobe_duration(dest), timeline
 
 
@@ -941,6 +997,8 @@ def render_outro_audio(
             cursor += OUTRO_LINE_GAP
     dest = work / f"{prefix}_all.wav"
     _concat_wavs(parts, dest)
+    if OUTRO_SPEED and abs(OUTRO_SPEED - 1.0) >= 0.01:
+        dest, cues, timeline, _ = apply_playback_speed(dest, cues, timeline, OUTRO_SPEED)
     return dest, cues, timeline, ffprobe_duration(dest)
 
 
@@ -952,7 +1010,7 @@ def synthesize_voice(
     include_outro: bool = True,
     include_logo: bool = True,
 ) -> str:
-    """Generate slow dramatic male VO, short spoken outros, pad for logo hold."""
+    """Generate energetic Indonesian VO, a slightly slower CTA outro, and a logo hold."""
     fact = _strip_known_outros(text or "")
     fact = PUNCH_RE.sub(lambda m: f" [[{m.group(1).strip()}]] ", fact)
     fact = re.sub(r"\s+", " ", fact).strip()
@@ -998,7 +1056,7 @@ def synthesize_voice(
                     last_exc = RuntimeError(f"empty audio from {candidate}")
                     continue
                 plain_len = len(PUNCH_RE.sub(r"\1", fact))
-                if fact_dur < 8 and plain_len >= 180:
+                if fact_dur < 4 and plain_len >= 180:
                     print(
                         f"TTS_EMPTY_SHORT voice={candidate} candidate={name} dur={fact_dur:.2f}s",
                         flush=True,
@@ -1013,7 +1071,7 @@ def synthesize_voice(
                 cursor = fact_dur
 
                 if include_outro:
-                    gap = OUTRO_GAP
+                    gap = OUTRO_GAP / max(OUTRO_SPEED, 0.5)
                     silence = work / "gap.wav"
                     _make_silence(silence, gap)
                     parts_wav.append(silence)
@@ -1104,7 +1162,7 @@ def synthesize_voice(
                 shutil.copyfile(processed, dest_mp3)
                 dest_srt.write_text(srt_joined, encoding="utf-8")
                 write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
-                min_vo = 16.0 if include_outro else 8.0
+                min_vo = 12.0 if include_outro else 6.0
                 assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
                 return candidate
             except Exception as exc:  # noqa: BLE001
