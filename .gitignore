@@ -27,3 +27,4 @@ platform_failures.txt
 # Pararel Story (horror cartoon) local runtime cache (assets in horror_assets/ are committed)
 horror_cache/
 horror_out/
+drama_cache/

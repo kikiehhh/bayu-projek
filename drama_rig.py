@@ -1,0 +1,841 @@
+#!/usr/bin/env python3
+"""Flat-vector cut-out character rig for the drama channel (drama_yt.py).
+
+Every character is ORIGINAL to this project (Pak Harjo, Bu Ningsih, Bayu,
+Kang Ujang, Mbak Dewi). Nothing here is traced from or modelled on another
+channel's cast. Characters are built from separate parts so they can move:
+
+  legs (walk cycle / sitting), torso (lean, breathing), two-bone arms with
+  IK hand targets (gestures), hands, head (turn, tilt, eyes, brows, blink,
+  4 mouth shapes for lip sync, expressions) and props (phone, box, cup).
+
+Units: a standing character is ~100 units tall, origin at the feet,
+y grows downward (image convention).
+"""
+from __future__ import annotations
+
+import math
+from functools import lru_cache
+
+from PIL import Image, ImageDraw, ImageFilter
+
+SS = 2  # supersample factor for part sprites
+INK = (38, 28, 30)
+
+# ---------------------------------------------------------------- helpers
+
+def shade(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c[:3])
+
+
+def mix(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+_LUT = [0] * 256
+for _i in range(256):
+    _LUT[_i] = 0 if _i < 3 else (255 if _i > 14 else int((_i - 3) * 255 / 11))
+
+
+class Cv:
+    """Unit-space drawing canvas (origin anywhere), supersampled."""
+
+    def __init__(self, x0, y0, x1, y1, ppu):
+        self.k = ppu * SS
+        self.x0, self.y0 = x0, y0
+        self.W = max(4, int((x1 - x0) * self.k) + 4)
+        self.H = max(4, int((y1 - y0) * self.k) + 4)
+        self.im = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.im)
+        self.ppu = ppu
+
+    def p(self, x, y):
+        return ((x - self.x0) * self.k, (y - self.y0) * self.k)
+
+    def s(self, v):
+        return v * self.k
+
+    def ell(self, cx, cy, rx, ry, fill, outline=None, w=0.0):
+        a = self.p(cx - rx, cy - ry)
+        b = self.p(cx + rx, cy + ry)
+        self.d.ellipse([a, b], fill=fill, outline=outline,
+                       width=max(1, int(self.s(w))) if outline else 0)
+
+    def poly(self, pts, fill, outline=None, w=0.0):
+        P = [self.p(x, y) for x, y in pts]
+        self.d.polygon(P, fill=fill)
+        if outline:
+            self.line(pts + [pts[0]], outline, w)
+
+    def line(self, pts, fill, w):
+        P = [self.p(x, y) for x, y in pts]
+        ww = max(1, int(self.s(w)))
+        self.d.line(P, fill=fill, width=ww, joint="curve")
+        r = ww / 2
+        for x, y in (P[0], P[-1]):
+            self.d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+    def rrect(self, x0, y0, x1, y1, r, fill, outline=None, w=0.0):
+        a = self.p(x0, y0)
+        b = self.p(x1, y1)
+        self.d.rounded_rectangle([a, b], radius=self.s(r), fill=fill, outline=outline,
+                                 width=max(1, int(self.s(w))) if outline else 0)
+
+    def arc(self, cx, cy, rx, ry, a0, a1, fill, w):
+        a = self.p(cx - rx, cy - ry)
+        b = self.p(cx + rx, cy + ry)
+        self.d.arc([a, b], a0, a1, fill=fill, width=max(1, int(self.s(w))))
+
+    def shade_in(self, draw_fn, color, alpha=255, clip=None):
+        """Draw `draw_fn(cv)` clipped to what is already painted (or to `clip` polygon)."""
+        layer = Cv.__new__(Cv)
+        layer.__dict__.update(self.__dict__)
+        layer.im = Image.new("RGBA", self.im.size, (0, 0, 0, 0))
+        layer.d = ImageDraw.Draw(layer.im)
+        draw_fn(layer, color)
+        base_a = self.im.getchannel("A")
+        if clip is not None:
+            base_a = Image.new("L", self.im.size, 0)
+            ImageDraw.Draw(base_a).polygon([self.p(x, y) for x, y in clip], fill=255)
+        la = layer.im.getchannel("A")
+        from PIL import ImageChops
+        m = ImageChops.multiply(base_a, la)
+        if alpha < 255:
+            m = m.point(lambda v: v * alpha // 255)
+        solid = Image.new("RGBA", self.im.size, color + (255,))
+        self.im.paste(solid, (0, 0), m)
+
+    def finish(self, outline=0.9, ink=INK, pivot=(0.0, 0.0)):
+        im = self.im
+        if outline > 0:
+            sig = max(0.6, self.s(outline) / 2.0)
+            a = im.getchannel("A").filter(ImageFilter.GaussianBlur(sig)).point(_LUT)
+            base = Image.new("RGBA", im.size, ink + (0,))
+            base.putalpha(a)
+            base.alpha_composite(im)
+            im = base
+        out = im.resize((max(1, im.width // SS), max(1, im.height // SS)), Image.LANCZOS)
+        px, py = self.p(*pivot)
+        return out, (px / SS, py / SS)
+
+
+# ---------------------------------------------------------------- cast
+
+CAST = {
+    "harjo": dict(
+        name="Pak Harjo", skin=(196, 138, 96), hair=(170, 168, 162), face="wide",
+        top="batik", top_c=(156, 84, 44), top_c2=(232, 186, 96), sleeve="short",
+        lower="sarung", low_c=(36, 104, 84), low_c2=(214, 196, 120), shoe=(110, 72, 50),
+        head_wear="peci", stache="gray", belly=True, height=0.97, width=1.12,
+        voice=("jv-ID-DimasNeural", "-8Hz", "-6%"),
+        desc="Bapak 56 th, pensiunan pegawai kelurahan. Gengsian, keras kepala, aslinya baik.",
+    ),
+    "ningsih": dict(
+        name="Bu Ningsih", skin=(214, 160, 118), face="oval",
+        top="gamis", top_c=(212, 92, 112), top_c2=(240, 200, 120), sleeve="long",
+        lower="dress", low_c=(212, 92, 112), low_c2=(190, 70, 92), shoe=(120, 60, 60),
+        head_wear="hijab", hijab=(36, 140, 142), hijab2=(26, 108, 112), blush=True,
+        height=0.93, width=1.02,
+        voice=("id-ID-GadisNeural", "-6Hz", "+6%"),
+        desc="Ibu 50 th, pemilik warung. Cerewet, teliti soal duit, paling tegas di rumah.",
+    ),
+    "bayu": dict(
+        name="Bayu", skin=(208, 156, 112), hair=(30, 24, 22), face="young",
+        top="hoodie", top_c=(246, 190, 44), top_c2=(220, 150, 30), sleeve="long",
+        lower="pants", low_c=(62, 86, 140), shoe=(240, 240, 236), shoe2=(214, 60, 60),
+        head_wear="spiky", height=1.0, width=0.96,
+        voice=("id-ID-ArdiNeural", "+10Hz", "+12%"),
+        desc="Anak 22 th, 'konten kreator' dengan 7 subscriber. Percaya diri tingkat dewa.",
+    ),
+    "ujang": dict(
+        name="Kang Ujang", skin=(170, 112, 76), hair=(26, 20, 18), face="long",
+        top="vest", top_c=(236, 116, 36), top_c2=(70, 74, 84), sleeve="long",
+        lower="pants", low_c=(70, 70, 78), shoe=(40, 36, 36),
+        head_wear="cap", cap=(200, 44, 52), stache="thin", height=1.02, width=0.98,
+        voice=("su-ID-JajangNeural", "+0Hz", "+4%"),
+        desc="Kurir paket langganan gang. Ramah, logat Sunda, selalu buru-buru.",
+    ),
+    "dewi": dict(
+        name="Mbak Dewi", skin=(226, 180, 140), hair=(36, 26, 26), face="oval",
+        top="blouse", top_c=(96, 168, 98), top_c2=(240, 236, 220), sleeve="short",
+        lower="skirt", low_c=(48, 60, 104), low_c2=(38, 48, 86), shoe=(60, 40, 40),
+        head_wear="ponytail", glasses=True, blush=True, height=0.95, width=0.95,
+        voice=("su-ID-TutiNeural", "+12Hz", "+8%"),
+        desc="Tetangga sebelah, ratu gosip grup WA RT. Kepo tapi setia kawan.",
+    ),
+}
+
+# expression table: eye open, pupil r, brow (lift, tilt), default mouth
+EXPR = {
+    "normal": dict(eye=1.0, pup=1.55, brow=(0, 0), mouth="smile0"),
+    "happy": dict(eye=0.0, pup=1.5, brow=(1.2, 0), mouth="grin"),
+    "shock": dict(eye=1.25, pup=0.95, brow=(3.0, -4), mouth="o"),
+    "angry": dict(eye=0.85, pup=1.4, brow=(-1.0, 16), mouth="frown"),
+    "sad": dict(eye=0.85, pup=1.5, brow=(0.8, -14), mouth="frown"),
+    "smug": dict(eye=0.55, pup=1.45, brow=(0.5, 6), mouth="smirk"),
+    "worried": dict(eye=1.0, pup=1.3, brow=(1.5, -12), mouth="wavy"),
+    "talk": dict(eye=1.0, pup=1.55, brow=(0.6, 0), mouth="smile0"),
+}
+
+
+def _face_pts(kind, cx, cy, rx, ry, n=48):
+    pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        c, s = math.cos(a), math.sin(a)
+        e = {"wide": 2.6, "oval": 2.1, "young": 2.25, "long": 2.2}.get(kind, 2.2)
+        x = rx * (abs(c) ** (2 / e)) * (1 if c >= 0 else -1)
+        y = ry * (abs(s) ** (2 / e)) * (1 if s >= 0 else -1)
+        if s > 0:  # lower half: chin taper
+            taper = {"wide": 0.06, "oval": 0.2, "young": 0.16, "long": 0.14}.get(kind, 0.15)
+            x *= 1 - taper * s ** 2
+            if kind == "long":
+                y *= 1.08
+        pts.append((cx + x, cy + y))
+    return pts
+
+
+# ---------------------------------------------------------------- head
+
+@lru_cache(maxsize=160)
+def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.0, layer="front"):
+    """Head with neck-joint pivot. look/turn in [-1,1] (quantised by caller).
+
+    layer="back" returns only long hair that must sit behind the torso."""
+    ch = CAST[cid]
+    skin = ch["skin"]
+    sk2 = shade(skin, 0.86)
+    E = EXPR.get(expr, EXPR["normal"])
+    cv = Cv(-28, -42, 28, 26, ppu)
+    hx, hy = 0.0, -14.0
+    rx, ry = (13.6, 14.2) if ch["face"] == "wide" else (12.4, 14.0)
+    if ch["face"] == "long":
+        rx, ry = 11.8, 14.4
+    T = turn
+    fx = T * 3.2  # feature shift
+    hw = ch.get("head_wear")
+
+    # --- back layers
+    if hw == "hijab":
+        hc, hc2 = ch["hijab"], ch["hijab2"]
+        # cape over shoulders
+        cv.poly([(-9, 2), (9, 2), (19, 16), (14, 22), (-14, 22), (-19, 16)], hc)
+        cv.ell(0 + fx * 0.25, hy - 0.5, rx + 3.4, ry + 3.6, hc)
+        cv.poly([(-rx - 2.5, hy + 6), (rx + 2.5, hy + 6), (10, 6), (-10, 6)], hc)
+    if layer == "back":
+        if hw == "ponytail":
+            hc = ch["hair"]
+            cv.poly([(-rx - 1.5, hy), (rx + 1.5, hy), (rx + 2.5, hy + 22), (-rx - 2.5, hy + 22)], hc)
+            cv.ell(-fx * 0.5, hy - 1, rx + 1.6, ry + 1.2, hc)
+        return cv.finish(outline=0.9, pivot=(0, 0))
+    if hw == "ponytail":
+        hc = ch["hair"]
+        cv.ell(-fx * 0.5, hy - 1, rx + 1.6, ry + 1.2, hc)
+        # ponytail swish on the side
+        cv.ell(rx + 3.5 - fx * 0.6, hy - 6, 3.8, 6.5, hc)
+    # neck
+    if hw != "hijab":
+        cv.rrect(-4.2, -6, 4.2, 2, 2, sk2)
+    # ears
+    if hw != "hijab":
+        for s in (-1, 1):
+            ex = s * (rx - 0.4) - T * 2.2
+            vis = 1.0 if s * T <= 0.35 else 0.0
+            if vis:
+                cv.ell(ex, hy + 1, 2.6, 3.6, skin)
+                cv.ell(ex, hy + 1, 1.2, 2.0, sk2)
+
+    # --- face
+    face = _face_pts(ch["face"], hx + fx * 0.15, hy, rx, ry)
+    cv.poly(face, skin)
+    # cheek shading on the far side
+    def _sh(c2, col):
+        side = 1 if T <= 0 else -1
+        c2.ell(hx + side * (rx + 3.2) + fx * 0.3, hy + 5, 4.4, ry + 1, col)
+    cv.shade_in(_sh, sk2, clip=face)
+
+    # --- hair / headwear front
+    if hw == "peci":
+        # gray side hair
+        for s in (-1, 1):
+            cv.poly([(s * (rx - 0.6) - T * 1.5, hy - 7), (s * (rx + 0.6) - T * 1.5, hy - 4),
+                     (s * (rx - 0.4) - T * 1.5, hy + 1.5), (s * (rx - 2.0) - T * 1.5, hy - 4)], ch["hair"])
+        pc = (28, 26, 30)
+        cv.rrect(-rx + 0.6 + fx * 0.3, hy - ry - 3.2, rx - 0.6 + fx * 0.3, hy - ry + 6.2, 2.2, pc)
+        cv.line([(-rx + 1.5 + fx * 0.3, hy - ry + 1.5), (rx - 1.5 + fx * 0.3, hy - ry + 1.5)], (64, 60, 70), 0.6)
+        # forehead wrinkles
+        cv.arc(fx, hy - ry + 10.5, 4.5, 1.6, 200, 340, sk2, 0.45)
+    elif hw == "spiky":
+        hc = ch["hair"]
+        base_y = hy - ry + 6
+        spikes = [(-rx - 1, base_y + 3), (-rx + 1, hy - ry - 4), (-7, hy - ry + 0.5), (-4, hy - ry - 7),
+                  (0, hy - ry - 1), (3, hy - ry - 8.5), (6, hy - ry - 0.5), (10, hy - ry - 6),
+                  (rx + 0.5, hy - ry + 1), (rx + 1.5, base_y + 4)]
+        spikes = [(x + fx * 0.35, y) for x, y in spikes]
+        cv.poly(spikes + [(rx - 1 + fx * 0.3, base_y + 1.5), (2 + fx * 0.5, base_y - 1.2), (-5 + fx * 0.5, base_y + 1.5), (-rx + 1 + fx * 0.3, base_y + 1)], hc)
+        for s in (-1, 1):  # sideburns
+            cv.poly([(s * (rx - 0.2) - T * 1.4, base_y), (s * (rx + 0.3) - T * 1.4, base_y + 7),
+                     (s * (rx - 2.2) - T * 1.4, base_y + 6)], hc)
+    elif hw == "cap":
+        hc = ch["hair"]
+        for s in (-1, 1):
+            cv.poly([(s * (rx - 0.2) - T * 1.4, hy - 6), (s * (rx + 0.5) - T * 1.4, hy + 3),
+                     (s * (rx - 2.4) - T * 1.4, hy + 2)], hc)
+        cc = ch["cap"]
+        cv.ell(fx * 0.3, hy - ry + 0.6, rx + 0.6, 7.0, cc)
+        cv.poly([(-rx - 0.4 + fx * 0.3, hy - ry + 3.0), (rx + 0.4 + fx * 0.3, hy - ry + 3.0),
+                 (rx + 0.4 + fx * 0.3, hy - ry + 5.6), (-rx - 0.4 + fx * 0.3, hy - ry + 5.6)], shade(cc, 0.8))
+        # backwards brim peeking out behind
+        cv.ell(-rx * 0.85 - fx * 0.6 - 2.5, hy - ry + 3.0, 3.5, 1.5, shade(cc, 0.7))
+        cv.ell(fx * 0.3, hy - ry - 5.6, 1.4, 0.9, shade(cc, 0.75))
+    elif hw == "ponytail":
+        hc = ch["hair"]
+        cv.poly([(-rx - 1 + fx * 0.3, hy + 1), (-rx + 0.5 + fx * 0.3, hy - ry + 2), (-2 + fx * 0.4, hy - ry - 1.5),
+                 (rx - 0.5 + fx * 0.3, hy - ry + 2), (rx + 1 + fx * 0.3, hy + 1), (rx - 3 + fx * 0.4, hy - ry + 6),
+                 (1 + fx * 0.5, hy - ry + 4.2), (-4 + fx * 0.5, hy - ry + 6.8), (-rx + 2.5 + fx * 0.3, hy - ry + 6.5)], hc)
+        cv.ell(rx - 0.5 - fx * 0.2, hy - ry + 2.5, 1.6, 1.2, (230, 90, 120))  # hair tie
+    elif hw == "hijab":
+        hc, hc2 = ch["hijab"], ch["hijab2"]
+        # rim framing the face
+        cv.d.arc([cv.p(hx - rx - 1 + fx * 0.15, hy - ry - 1.2), cv.p(hx + rx + 1 + fx * 0.15, hy + ry + 1.5)],
+                 170, 370, fill=hc, width=int(cv.s(2.6)))
+        cv.poly([(-rx + 0.6 + fx * 0.2, hy + 5), (-rx - 2 + fx * 0.2, hy + 9), (-6 + fx * 0.3, hy + ry + 3.5),
+                 (6 + fx * 0.3, hy + ry + 3.5), (rx + 2 + fx * 0.2, hy + 9), (rx - 0.6 + fx * 0.2, hy + 5),
+                 (rx + 3.4, hy + 16), (-rx - 3.4, hy + 16)], hc)
+        cv.line([(-6 + fx * 0.3, hy + ry + 3.2), (6 + fx * 0.3, hy + ry + 3.2)], hc2, 0.7)
+        cv.ell(rx - 2 + fx * 0.3, hy + ry + 1.5, 1.3, 1.3, (244, 214, 110))  # brooch
+
+    # --- eyes
+    ey = hy - 0.5
+    eo = E["eye"]
+    for s in (-1, 1):
+        ex = s * 5.0 + fx
+        far = (s * T) < 0  # eye on the side away from turn
+        wsc = 1.0 - (0.22 * abs(T) if far else 0.0)
+        erx, ery = 3.3 * wsc, 4.1
+        if blink:
+            cv.arc(ex, ey + 0.8, erx, 1.4, 10, 170, INK, 0.75)
+        elif eo == 0.0:  # happy ^^
+            cv.arc(ex, ey + 1.6, erx, 2.8, 200, 340, INK, 0.9)
+        else:
+            ery2 = ery * eo
+            cv.ell(ex, ey, erx * (1.08 if eo > 1.1 else 1.0), ery2, (252, 252, 250), INK, 0.6)
+            pr = E["pup"]
+            px = ex + look * 1.3 * wsc + T * 0.6
+            py = ey + (0.4 if expr in ("sad", "worried") else 0.2)
+            cv.ell(px, py, pr * wsc, pr * 1.15, INK)
+            cv.ell(px + 0.5, py - 0.6, pr * 0.35, pr * 0.35, (255, 255, 255))
+            if eo < 0.8:  # heavy lid
+                lid_top = ey - ery2 - 0.4
+                cv.poly([(ex - erx - 0.6, lid_top), (ex + erx + 0.6, lid_top),
+                         (ex + erx + 0.6, ey - ery2 * 0.1), (ex - erx - 0.6, ey - ery2 * 0.1)], skin)
+                cv.line([(ex - erx - 0.2, ey - ery2 * 0.1), (ex + erx + 0.2, ey - ery2 * 0.1)], INK, 0.7)
+        if ch.get("glasses"):
+            cv.ell(ex, ey, erx + 1.4, 4.6, None, (70, 50, 46), 0.55)
+        # brows
+        lift, tilt = E["brow"]
+        by = ey - 5.6 - lift
+        inner = s * 1.6 + fx
+        outer = s * 8.2 + fx
+        t = math.radians(tilt)
+        bc = (60, 56, 56) if cid == "harjo" else ch.get("hair", (40, 30, 28))
+        if cid == "ningsih":
+            bc = (52, 36, 30)
+        cv.line([(inner, by + math.sin(t) * 1.8), (outer, by - math.sin(t) * 1.2 - 0.6)], bc,
+                1.5 if cid in ("harjo", "ujang") else 1.1)
+    if ch.get("glasses"):
+        cv.line([(-1.7 + fx, ey - 0.5), (1.7 + fx, ey - 0.5)], (70, 50, 46), 0.5)
+
+    # --- nose
+    nx = fx * 1.25
+    cv.arc(nx, hy + 3.6, 1.6, 1.2, 20, 160, shade(skin, 0.7), 0.6)
+    if ch.get("blush"):
+        for s in (-1, 1):
+            cv.ell(s * 7.2 + fx, hy + 5, 2.2, 1.2, mix(skin, (236, 110, 110), 0.45))
+
+    # --- mouth
+    mx, my = fx * 1.15, hy + 8.0
+    mfill = (120, 36, 44)
+    tongue = (226, 104, 110)
+    base = E["mouth"]
+    if mouth == 0:
+        if base == "smile0":
+            cv.arc(mx, my - 1.0, 2.8, 1.6, 20, 160, INK, 0.7)
+        elif base == "grin":
+            cv.poly([(mx - 4.2, my - 1.2), (mx + 4.2, my - 1.2), (mx + 2.6, my + 2.4), (mx - 2.6, my + 2.4)], mfill, INK, 0.55)
+            cv.poly([(mx - 3.8, my - 1.0), (mx + 3.8, my - 1.0), (mx + 3.2, my + 0.2), (mx - 3.2, my + 0.2)], (255, 255, 255))
+        elif base == "o":
+            cv.ell(mx, my + 0.6, 1.9, 2.6, mfill, INK, 0.55)
+        elif base == "frown":
+            cv.arc(mx, my + 1.4, 2.8, 1.6, 200, 340, INK, 0.7)
+        elif base == "smirk":
+            cv.line([(mx - 2.6, my), (mx + 1.0, my - 0.2), (mx + 3.0, my - 1.4)], INK, 0.65)
+        elif base == "wavy":
+            cv.line([(mx - 3, my), (mx - 1.5, my - 0.7), (mx, my), (mx + 1.5, my - 0.7), (mx + 3, my)], INK, 0.6)
+    else:
+        w = [0, 2.3, 3.0, 3.6][mouth] * (1.15 if base == "grin" else 1.0)
+        h = [0, 1.4, 2.6, 3.8][mouth] * (1.25 if base in ("o",) else 1.0)
+        if base in ("frown", "wavy", "o"):
+            cv.ell(mx, my + 0.8, w * (0.8 if base == "o" else 0.9), h * 0.9, mfill, INK, 0.55)
+            if mouth >= 2:
+                cv.ell(mx, my + 0.8 + h * 0.45, w * 0.5, h * 0.3, tongue)
+        else:
+            cv.poly([(mx - w, my - h * 0.35), (mx + w, my - h * 0.35), (mx + w * 0.6, my + h * 0.75),
+                     (mx, my + h), (mx - w * 0.6, my + h * 0.75)], mfill, INK, 0.55)
+            if mouth >= 2:
+                cv.ell(mx, my + h * 0.55, w * 0.55, h * 0.32, tongue)
+            if mouth >= 2:
+                cv.poly([(mx - w * 0.9, my - h * 0.3), (mx + w * 0.9, my - h * 0.3),
+                         (mx + w * 0.8, my - h * 0.02), (mx - w * 0.8, my - h * 0.02)], (255, 255, 255))
+    if ch.get("stache") == "gray":
+        cv.poly([(mx - 4.6, my - 1.6), (mx - 0.5, my - 3.6), (mx + 0.5, my - 3.6), (mx + 4.6, my - 1.6),
+                 (mx + 3.6, my - 0.6), (mx, my - 2.2), (mx - 3.6, my - 0.6)], (196, 194, 188))
+    elif ch.get("stache") == "thin":
+        cv.line([(mx - 3.4, my - 1.4), (mx, my - 2.3), (mx + 3.4, my - 1.4)], (40, 30, 26), 0.7)
+    return cv.finish(outline=0.9, pivot=(0, 0))
+
+
+# ---------------------------------------------------------------- body parts
+
+@lru_cache(maxsize=96)
+def torso_sprite(cid, ppu, seated=False):
+    """Torso from hip (0,0) up to neck (0,-34). Pivot at hip."""
+    ch = CAST[cid]
+    W = ch["width"]
+    c, c2 = ch["top_c"], ch["top_c2"]
+    cv = Cv(-24, -40, 24, 36 if ch["lower"] in ("dress",) and not seated else 6, ppu)
+    sh = 13.0 * W
+    wa = 11.0 * W
+    top = ch["top"]
+    body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + (2.5 if ch.get("belly") else 0), -8),
+            (wa, 1), (-wa, 1), (-wa - (2.5 if ch.get("belly") else 0), -8), (-sh, -20), (-sh - 0.6, -30)]
+    if top == "gamis" and not seated:
+        # long dress continues to the ankles
+        body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
+                (wa + 6, 31), (-wa - 6, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
+    cv.poly(body, c)
+
+    def _side(c2v, col):
+        c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 34), (wa * 0.4, 34)], col)
+    cv.shade_in(_side, shade(c, 0.85))
+
+    if top == "batik":
+        # original kawung-ish dot motif
+        for yy in range(-30, 0, 6):
+            for xx in range(-14, 15, 6):
+                ox = 3 if (yy // 6) % 2 else 0
+                def _m(c2v, col, X=xx + ox, Y=yy):
+                    c2v.ell(X, Y, 1.5, 1.0, col)
+                    c2v.ell(X, Y, 0.55, 0.55, shade(c, 0.6))
+                cv.shade_in(_m, c2)
+        cv.poly([(-4, -34), (0, -28), (4, -34)], shade(c, 0.7))
+        for yy in (-27, -20, -13, -6):
+            cv.ell(0, yy, 0.7, 0.7, (240, 230, 210))
+        cv.line([(0, -28), (0, 0)], shade(c, 0.6), 0.45)
+    elif top == "hoodie":
+        cv.ell(0, -33, 9.5, 3.4, shade(c, 0.82))  # hood collar
+        cv.rrect(-7, -14, 7, -4, 2.2, shade(c, 0.9), INK, 0.4)  # pocket
+        cv.line([(-2.4, -31), (-2.8, -21)], (250, 250, 240), 0.55)
+        cv.line([(2.4, -31), (2.8, -21)], (250, 250, 240), 0.55)
+        cv.rrect(-wa - 0.5, -3, wa + 0.5, 1, 1, shade(c, 0.78))
+    elif top == "vest":
+        # undershirt sleeves colour visible at the neck
+        cv.poly([(-4, -34), (0, -27), (4, -34)], c2)
+        cv.line([(-sh + 1, -14), (sh - 1, -14)], (236, 236, 224), 1.4)  # reflective strip
+        cv.line([(-sh + 1, -14), (sh - 1, -14)], (180, 190, 200), 0.4)
+        cv.rrect(3, -27, 9, -21, 0.8, (250, 246, 230), INK, 0.3)  # name badge
+        cv.line([(0, -27), (0, 1)], shade(c, 0.7), 0.5)
+    elif top == "blouse":
+        cv.poly([(-5, -34), (-1, -29), (0, -31), (1, -29), (5, -34), (3, -35), (-3, -35)], c2)
+        for yy in (-25, -18, -11):
+            cv.ell(0, yy, 0.6, 0.6, c2)
+        cv.line([(-wa, -3), (wa, -3)], shade(c, 0.75), 0.6)
+    elif top == "gamis":
+        cv.line([(-wa - 1, -5), (wa + 1, -5)], shade(c, 0.72), 0.9)  # belt line
+        for xx in (-6, 0, 6):
+            cv.line([(xx, -2), (xx * 1.4, 30)], shade(c, 0.86), 0.5)  # folds
+        cv.rrect(-wa - 6, 27.5, wa + 6, 31, 1, c2)
+    out = cv.finish(outline=0.85, pivot=(0, 0))
+    return out
+
+
+@lru_cache(maxsize=96)
+def arm_seg_sprite(cid, ppu, seg, length):
+    """Arm segment pointing straight down from pivot (0,0). seg: upper|fore."""
+    ch = CAST[cid]
+    sleeve = ch["sleeve"]
+    c = ch["top_c"] if ch["top"] not in ("vest",) else ch["top_c2"]
+    if ch["top"] == "gamis":
+        c = ch["top_c"]
+    skin = ch["skin"]
+    r = 3.4 if seg == "upper" else 3.0
+    L = length
+    cv = Cv(-L - 4, -L - 4, L + 4, L + 4, ppu)
+    if seg == "upper":
+        col = c
+        cv.rrect(-r, -r, r, L + r * 0.6, r, col)
+        if ch["top"] == "vest":
+            cv.rrect(-r, -r, r, 4.5, r * 0.6, ch["top_c"])  # vest shoulder
+    else:
+        col = c if sleeve == "long" else skin
+        cv.rrect(-r, -r * 0.8, r, L, r * 0.9, col)
+        if sleeve == "long":
+            cv.rrect(-r - 0.3, L - 2.2, r + 0.3, L + 0.4, 0.8, shade(col, 0.82))
+    if seg == "upper" and sleeve == "short":
+        cv.rrect(-r - 0.2, L * 0.45, r + 0.2, L * 0.45 + 1.4, 0.6, shade(c, 0.8))
+        cv.rrect(-r + 0.3, L * 0.45 + 1.2, r - 0.3, L + r * 0.4, r * 0.8, skin)
+    return cv.finish(outline=0.8, pivot=(0, 0))
+
+
+@lru_cache(maxsize=96)
+def hand_sprite(cid, ppu, kind="fist"):
+    ch = CAST[cid]
+    skin = ch["skin"]
+    cv = Cv(-6, -6, 6, 6, ppu)
+    if kind == "open":
+        cv.ell(0, 0.5, 3.0, 3.4, skin)
+        for i, a in enumerate((-40, -15, 10, 35)):
+            t = math.radians(a)
+            cv.line([(math.sin(t) * 1.5, 1.0), (math.sin(t) * 4.2, 1 + math.cos(t) * 3.2 + 0.4)], skin, 1.3)
+        cv.line([(-2.4, 0), (-4.5, -1.5)], skin, 1.3)
+    else:
+        cv.ell(0, 0.6, 3.1, 3.0, skin)
+        cv.line([(-1.2, -0.6), (-3.2, -2.0)], skin, 1.4)  # thumb
+        cv.line([(-1.0, 2.2), (1.6, 2.2)], shade(skin, 0.75), 0.35)
+    return cv.finish(outline=0.75, pivot=(0, 0))
+
+
+@lru_cache(maxsize=96)
+def leg_sprite(cid, ppu, seated=False):
+    """One leg from hip pivot (0,0) down to sole (0,34). Front view."""
+    ch = CAST[cid]
+    low = ch["lower"]
+    c = ch["low_c"]
+    L = 34.0
+    cv = Cv(-10, -4, 10, L + 4, ppu)
+    if low == "pants":
+        if seated:
+            cv.rrect(-4.8, -2, 4.8, 9, 3.5, c)  # foreshortened thigh
+            cv.rrect(-4.0, 7, 4.0, L - 2.5, 3.0, shade(c, 0.92))
+        else:
+            cv.rrect(-4.6, -2, 4.6, L - 2.5, 3.6, c)
+            cv.line([(1.8, 3), (1.6, L - 5)], shade(c, 0.85), 0.45)
+    else:
+        # legs hidden by sarung/dress/skirt: only ankles
+        skin = ch["skin"]
+        if low == "skirt":
+            cv.rrect(-2.4, 16, 2.4, L - 2, 2.0, skin)
+        else:
+            cv.rrect(-2.4, 24, 2.4, L - 2, 2.0, skin)
+    # shoe / sandal
+    s = ch["shoe"]
+    if low == "pants":
+        cv.ell(0.8, L - 1.8, 5.2, 2.8, s)
+        if ch.get("shoe2"):
+            cv.line([(-3.2, L - 2.6), (4.6, L - 2.6)], ch["shoe2"], 0.8)
+        cv.rrect(-4.2, L - 1.0, 5.8, L + 0.6, 0.6, shade(s, 0.75))
+    else:
+        cv.ell(0.6, L - 0.9, 4.0, 1.7, s)
+        cv.line([(-1.4, L - 2.6), (2.4, L - 1.2)], shade(s, 0.6), 0.8)
+    return cv.finish(outline=0.8, pivot=(0, 0))
+
+
+@lru_cache(maxsize=64)
+def lower_cover_sprite(cid, ppu, seated=False):
+    """Sarung / skirt tube from waist (0,0). None for pants/gamis."""
+    ch = CAST[cid]
+    low = ch["lower"]
+    if low not in ("sarung", "skirt"):
+        return None
+    c, c2 = ch["low_c"], ch["low_c2"]
+    W = ch["width"]
+    wa = 11.0 * W
+    cv = Cv(-24, -4, 24, 36, ppu)
+    if seated:
+        # shins (in the shadow under the lap) first, then the lap with knees
+        shin = shade(c, 0.78)
+        cv.poly([(-wa - 1.5, 6), (wa + 1.5, 6), (wa + 0.5, 23.5), (-wa - 0.5, 23.5)], shin)
+        cv.line([(0, 9), (0, 23)], shade(c, 0.6), 0.5)
+        lap = [(-wa - 1, -1), (wa + 1, -1), (wa + 5.5, 4), (wa + 5, 9), (-wa - 5, 9), (-wa - 5.5, 4)]
+        cv.poly(lap, c)
+        for sx in (-1, 1):
+            cv.ell(sx * (wa * 0.5 + 1.5), 7.8, wa * 0.55 + 1.5, 2.6, c)
+        pts = None
+    else:
+        bot = 26 if low == "sarung" else 18
+        pts = [(-wa - 0.5, -1), (wa + 0.5, -1), (wa + 4, bot), (-wa - 4, bot)]
+    if pts is not None:
+        cv.poly(pts, c)
+    if low == "sarung":
+        def _check(c2v, col):
+            for xx in range(-20, 21, 5):
+                c2v.line([(xx, -2), (xx, 30)], col, 1.1)
+            for yy in range(2, 30, 5):
+                c2v.line([(-22, yy), (22, yy)], col, 1.1)
+        cv.shade_in(_check, shade(c, 0.78))
+        def _check2(c2v, col):
+            for xx in range(-20, 21, 10):
+                c2v.line([(xx + 2.5, -2), (xx + 2.5, 30)], col, 0.4)
+        cv.shade_in(_check2, c2)
+        cv.rrect(-wa - 0.8, -2, wa + 0.8, 1.5, 0.8, shade(c, 0.7))
+        if not seated:
+            cv.poly([(-2, 0), (2, 0), (4, 9), (-1, 7)], shade(c, 0.66))  # knot fold
+        else:
+            cv.line([(-wa - 4, 9.2), (wa + 4, 9.2)], shade(c, 0.6), 0.6)
+    else:
+        cv.line([(-3, 2), (-5, 17)], c2, 0.5)
+        cv.line([(4, 2), (6, 17)], c2, 0.5)
+    return cv.finish(outline=0.85, pivot=(0, 0))
+
+
+# ---------------------------------------------------------------- props
+
+@lru_cache(maxsize=64)
+def prop_sprite(kind, ppu, var=0):
+    if kind == "phone":
+        cv = Cv(-5, -8, 5, 8, ppu)
+        cv.rrect(-3.0, -5.6, 3.0, 5.6, 0.9, (40, 44, 56))
+        cv.rrect(-2.4, -5.0, 2.4, 5.0, 0.6, (70, 150, 220) if var else (52, 56, 70))
+        cv.ell(-1.4, -4.0, 0.7, 0.7, (20, 20, 24))
+        cv.ell(-1.4, -4.0, 0.35, 0.35, (120, 160, 220))
+        if var:  # recording dot
+            cv.ell(1.4, -4.1, 0.55, 0.55, (230, 40, 40))
+        return cv.finish(outline=0.5, pivot=(0, 0))
+    if kind == "cup":
+        cv = Cv(-6, -7, 7, 5, ppu)
+        cv.rrect(-3.4, -4.6, 3.4, 3.2, 1.0, (246, 244, 236))
+        cv.arc(3.6, -0.8, 2.0, 2.0, 270, 90, (246, 244, 236), 0.8)
+        cv.ell(0, -4.4, 3.2, 0.9, (110, 66, 40))
+        cv.line([(-3, -1.2), (3, -1.2)], (200, 60, 60), 0.6)
+        return cv.finish(outline=0.55, pivot=(0, 0))
+    if kind == "box":
+        cv = Cv(-16, -26, 16, 2, ppu)
+        bc = (200, 150, 92)
+        cv.poly([(-13, -16), (-7, -22), (15, -22), (13, -16)], shade(bc, 1.12))  # top
+        cv.poly([(13, -16), (15, -22), (15, -4), (13, 0)], shade(bc, 0.82))  # side
+        cv.rrect(-13, -16, 13, 0, 0.4, bc)
+        cv.line([(-13, -8.5), (13, -8.5)], (236, 210, 150), 1.6)  # tape
+        cv.line([(0, -16), (0, 0)], (236, 210, 150), 1.6)
+        cv.rrect(-11, -14.5, -2.5, -10.5, 0.4, (252, 252, 248), INK, 0.25)  # label
+        for yy in (-13.6, -12.6, -11.6):
+            cv.line([(-10.2, yy), (-4.0, yy)], (140, 140, 150), 0.3)
+        cv.rrect(3, -5.5, 11, -1.8, 0.5, (226, 48, 48))  # COD sticker
+        return cv.finish(outline=0.8, pivot=(0, 0))
+    raise KeyError(kind)
+
+
+# ---------------------------------------------------------------- poses
+
+GESTURES = {
+    # hand targets relative to feet origin (x screen, y up negative), (R, L)
+    # R = screen-right hand, L = screen-left hand
+    "idle": ((16.5, -37), (-16.5, -37)),
+    "akimbo": ((15.5, -41), (-15.5, -41)),
+    "point_r": ((40, -64), (-16.5, -37)),
+    "point_l": ((16.5, -37), (-40, -64)),
+    "wave_r": ((26, -92), (-16.5, -37)),
+    "shrug": ((29, -64), (-29, -64)),
+    "shock": ((25, -96), (-25, -96)),
+    "think_r": ((5.5, -70), (-16, -38)),
+    "facepalm_r": ((3, -82), (-16.5, -37)),
+    "phone_r": ((24, -86), (-16.5, -37)),
+    "phone_low": ((13, -48), (-16.5, -37)),
+    "hold_box": ((13.5, -47), (-13.5, -47)),
+    "cross": ((-5, -50), (5, -50)),
+    "clasp": ((2.5, -45), (-2.5, -45)),
+    "sip": ((5.5, -73), (-14, -46)),
+    "cup_low": ((15, -47), (-14, -46)),
+    "explain": ((30, -58), (-17, -40)),
+    "both_out": ((34, -58), (-34, -58)),
+    "fist_up": ((22, -88), (-16.5, -37)),
+    "phone_wave": ((24, -86), (-27, -92)),
+    "cup_explain": ((15, -47), (-31, -60)),
+    "cup_shrug": ((29, -62), (-29, -64)),
+}
+HAND_KIND = {"wave_r": ("open", "fist"), "phone_wave": ("fist", "open"), "cup_explain": ("fist", "open"),
+             "cup_shrug": ("fist", "open"), "point_l": ("fist", "fist"), "shrug": ("open", "open"), "shock": ("open", "open"),
+             "explain": ("open", "fist"), "both_out": ("open", "open"), "point_r": ("fist", "fist"),
+             "facepalm_r": ("open", "fist"), "clasp": ("fist", "fist")}
+
+
+def ik(sx, sy, tx, ty, L1, L2, side):
+    dx, dy = tx - sx, ty - sy
+    d = math.hypot(dx, dy)
+    d = max(1e-3, min(d, L1 + L2 - 0.05))
+    a = math.atan2(dy, dx)
+    cosb = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)
+    b = math.acos(max(-1, min(1, cosb)))
+    best = None
+    for sgn in (1, -1):
+        ang = a + sgn * b
+        ex, ey = sx + L1 * math.cos(ang), sy + L1 * math.sin(ang)
+        score = side * ex + 0.25 * ey  # elbows out and slightly down
+        if best is None or score > best[0]:
+            best = (score, ex, ey)
+    _, ex, ey = best
+    # actual hand position (clamped)
+    hx = ex + (tx - ex) / max(1e-3, math.hypot(tx - ex, ty - ey)) * L2
+    hy = ey + (ty - ey) / max(1e-3, math.hypot(tx - ex, ty - ey)) * L2
+    return (ex, ey), (hx, hy)
+
+
+def seg_angle(x0, y0, x1, y1):
+    """PIL rotate() angle (deg, CCW) that maps a down-pointing sprite onto the vector."""
+    return math.degrees(math.atan2(x1 - x0, y1 - y0))
+
+
+# ---------------------------------------------------------------- compositing
+
+def _paste_rot(frame, sprite, pivot, angle, at):
+    im, (px, py) = sprite, pivot
+    if abs(angle) > 0.05:
+        ow, oh = im.size
+        im2 = im.rotate(angle, resample=Image.BICUBIC, expand=True)
+        t = math.radians(angle)
+        dx, dy = px - ow / 2, py - oh / 2
+        nx = dx * math.cos(t) + dy * math.sin(t)
+        ny = -dx * math.sin(t) + dy * math.cos(t)
+        px, py = im2.width / 2 + nx, im2.height / 2 + ny
+        im = im2
+    frame.paste(im, (int(round(at[0] - px)), int(round(at[1] - py))), im)
+
+
+def _rot(x, y, ang_deg, ox, oy):
+    """Rotate point around origin visually CCW (image coords)."""
+    t = math.radians(ang_deg)
+    dx, dy = x - ox, y - oy
+    return ox + dx * math.cos(t) + dy * math.sin(t), oy - dx * math.sin(t) + dy * math.cos(t)
+
+
+def draw_character(frame, cid, ppu, fx, fy, st):
+    """Draw character on RGB `frame`. (fx, fy) = feet position in screen px.
+
+    st keys: pose(stand|sit|walk), phase, hands((Rx,Ry),(Lx,Ly)), hand_kind,
+    expr, mouth, blink, look, turn, tilt, bob, lean, prop(None|phone|phone_rec|cup),
+    box(bool), box_dy, flip(bool)
+    """
+    ch = CAST[cid]
+    k = ppu * ch["height"]
+    pose = st.get("pose", "stand")
+    seated = pose == "sit"
+    W = ch["width"]
+    bob = st.get("bob", 0.0)
+    lean = st.get("lean", 0.0)
+    phase = st.get("phase", 0.0)
+
+    def S(x, y):  # unit -> screen
+        return fx + x * k, fy + y * k
+
+    hip_y = -34.0 + bob
+    if seated:
+        hip_y = -25.0 + bob
+    walk = pose == "walk"
+    swing = math.sin(phase * 2 * math.pi) if walk else 0.0
+    if walk:
+        hip_y -= abs(math.cos(phase * 2 * math.pi)) * 1.4
+
+    # legs
+    kk = round(k, 2)
+    leg = leg_sprite(cid, kk, seated)
+    lower = ch["lower"]
+    hip_dx = 5.6 * W
+    for s in (-1, 1):
+        ang = 0.0
+        lx = s * hip_dx
+        if walk:
+            ang = s * swing * 16.0 if lower == "pants" else 0.0
+            if lower != "pants":
+                lx = s * (hip_dx - 2) + s * swing * 3.0
+        ly = hip_y
+        if seated:
+            lx = s * (hip_dx + 0.8)
+            ly = hip_y + 0.0
+        sprite, piv = leg
+        if seated and lower == "pants":
+            _paste_rot(frame, sprite, piv, 0, S(lx, ly - 1 + 26 - 34 + 9))
+        elif seated:
+            _paste_rot(frame, sprite, piv, 0, S(lx, ly - 9 + 0))
+        else:
+            lift = (max(0, s * swing) * 1.6) if (walk and lower != "pants") else 0
+            _paste_rot(frame, sprite, piv, ang, S(lx, ly - lift))
+    cover = lower_cover_sprite(cid, kk, seated)
+    if cover is not None:
+        _paste_rot(frame, cover[0], cover[1], swing * 2.0, S(0, hip_y))
+
+    q = lambda v: round(v * 4) / 4
+    if ch.get("head_wear") == "ponytail":
+        hb = head_sprite(cid, kk, "normal", 0, False, 0.0, q(st.get("turn", 0.0)), "back")
+        _paste_rot(frame, hb[0], hb[1], st.get("tilt", 0.0) + lean, S(0, hip_y - 34.0 + 1.5))
+    # torso
+    tor = torso_sprite(cid, kk, seated)
+    tilt_t = lean + (swing * 1.2 if walk else 0)
+    _paste_rot(frame, tor[0], tor[1], tilt_t, S(0, hip_y))
+    if seated and lower == "dress":
+        # lap/legs of the gamis
+        lap = Cv(-24, -4, 24, 30, kk)
+        wa = 11.0 * W
+        lap.poly([(-wa - 1, -1), (wa + 1, -1), (wa + 4, 8), (wa + 3, 23), (-wa - 3, 23), (-wa - 4, 8)], ch["top_c"])
+        lap.rrect(-wa - 3, 20, wa + 3, 23.5, 1, ch["top_c2"])
+        im, pv = lap.finish(outline=0.85)
+        _paste_rot(frame, im, pv, 0, S(0, hip_y))
+
+    # shoulders / neck in torso space (rotate with lean)
+    neck_y = hip_y - 34.0
+    def T(x, y):  # torso-local -> unit (rotated)
+        return _rot(x, y, tilt_t, 0, hip_y)
+
+    sh_y = hip_y - 30.5
+    sh_x = 12.0 * W
+    L1, L2 = 15.5, 14.5
+    hands = st.get("hands", GESTURES["idle"])
+    hk = st.get("hand_kind", ("fist", "fist"))
+    arm_draws = []
+    for idx, s in ((0, 1), (1, -1)):
+        sx, sy = T(s * sh_x, sh_y)
+        tx, ty = hands[idx]
+        # targets are relative to a standing body; shift with hip height
+        ty = ty + (hip_y + 34.0)
+        if walk and hands is GESTURES["idle"]:
+            tx += -s * 0  # keep
+        if walk:
+            ty += 0
+            tx += swing * 4.0 * (-1 if idx == 0 else 1) * 0.0
+        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, L1, L2, s)
+        if walk and st.get("arm_swing", True):
+            # swing arms opposite to legs
+            sw = -s * swing * 14.0 * (1 if idx == 0 else -1)
+            ex, ey = _rot(ex, ey, sw, sx, sy)
+            hx, hy = _rot(hx, hy, sw * 1.3, sx, sy)
+        arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx]))
+    up = arm_seg_sprite(cid, kk, "upper", L1)
+    fo = arm_seg_sprite(cid, kk, "fore", L2)
+    for sx, sy, ex, ey, hx, hy, _ in arm_draws:
+        _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
+        _paste_rot(frame, fo[0], fo[1], seg_angle(ex, ey, hx, hy), S(ex, ey))
+
+    # head
+    nx, ny = T(0, neck_y)
+    tilt = st.get("tilt", 0.0) + tilt_t
+    hd = head_sprite(cid, kk, st.get("expr", "normal"), int(st.get("mouth", 0)), bool(st.get("blink", False)),
+                     q(st.get("look", 0.0)), q(st.get("turn", 0.0)))
+    _paste_rot(frame, hd[0], hd[1], tilt, S(nx, ny + 1.5))
+
+    # props
+    box = st.get("box")
+    if box:
+        b = prop_sprite("box", kk)
+        bdx, bdy = box if isinstance(box, tuple) else (0.0, 0.0)
+        _paste_rot(frame, b[0], b[1], 0, S(0 + bdx, hip_y - 4 + bdy))
+    prop = st.get("prop")
+    for i, (sx, sy, ex, ey, hx, hy, kind) in enumerate(arm_draws):
+        if prop and i == 0:
+            if prop.startswith("phone"):
+                p = prop_sprite("phone", kk, 1 if prop == "phone_rec" else 0)
+                _paste_rot(frame, p[0], p[1], 0, S(hx - 1.0, hy - 4.0))
+            elif prop == "cup":
+                p = prop_sprite("cup", kk)
+                _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 1.5))
+        h = hand_sprite(cid, kk, kind)
+        ang = seg_angle(ex, ey, hx, hy)
+        _paste_rot(frame, h[0], h[1], ang, S(hx, hy))
+    return {"head": S(nx, ny - 14), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6)}
