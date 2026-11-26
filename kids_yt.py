@@ -48,11 +48,106 @@ TXT = {
     },
 }
 CHANNEL_TAGS = {
-    "id": ["lagu anak", "lagu anak indonesia", "lagu anak anak", "kids family", "kartun anak", "lagu anak original",
-           "lagu anak terbaru", "lagu anak ceria", "kartun lagu anak", "loki naila syssi"],
-    "en": ["kids songs", "nursery rhymes", "songs for kids", "kids family", "cartoon for kids", "original kids songs",
-           "preschool songs", "toddler songs", "sing along", "loki naila syssi"],
+    "id": ["lagu anak", "lagu anak indonesia", "lagu sikat gigi anak", "lagu tidur bayi", "lagu belajar angka",
+           "lagu anak anak", "kids family", "kartun anak", "lagu anak original", "lagu anak terbaru",
+           "lagu anak ceria", "kartun lagu anak", "loki naila syssi"],
+    "en": ["nursery rhymes", "kids songs", "toddler songs", "bedtime song", "brush teeth song",
+           "songs for kids", "kids family", "cartoon for kids", "original kids songs",
+           "preschool songs", "sing along", "loki naila syssi"],
 }
+
+# Themed playlists, one set per language. Keys are stored in kids_posted.json.
+PLAYLIST_DEFS = {
+    "id": [
+        ("pagi", "Lagu Pagi | Lagu Anak Indonesia | Kids Family",
+         "Kumpulan lagu anak untuk pagi hari dari Kids Family. Nyanyi bareng Loki, Naila, dan Syssi. "
+         "Lagu anak Indonesia original, ceria, dan dibuat untuk anak-anak."),
+        ("tidur", "Lagu Tidur Bayi | Lagu Anak Indonesia | Kids Family",
+         "Kumpulan lagu tidur bayi dan lagu anak yang lembut dari Kids Family. "
+         "Cocok untuk waktu tidur, nyanyi pelan bareng Loki, Naila, dan Syssi. Lagu anak original."),
+        ("belajar", "Belajar Angka & Warna | Lagu Anak Indonesia | Kids Family",
+         "Lagu belajar angka, warna, huruf, dan bentuk dari Kids Family. "
+         "Lagu anak Indonesia original untuk balita dan anak prasekolah."),
+        ("kebiasaan", "Kebiasaan Baik | Lagu Sikat Gigi & Cuci Tangan | Kids Family",
+         "Lagu sikat gigi anak, cuci tangan, mandi, dan kebiasaan baik lainnya dari Kids Family. "
+         "Lagu anak Indonesia original, dibuat untuk anak-anak."),
+        ("semua", "Semua Lagu Anak Indonesia | Kids Family",
+         "Semua lagu anak Indonesia original di channel Kids Family. "
+         "Nyanyi bareng Loki, Naila, dan Syssi. Lagu, lirik, dan musik karya Kids Family."),
+    ],
+    "en": [
+        ("morning", "Morning Songs | Nursery Rhymes & Kids Songs | Kids Family",
+         "Morning songs and nursery rhymes from Kids Family. Sing along with Loki, Naila, and Syssi. "
+         "Original kids songs and toddler songs, made for kids."),
+        ("bedtime", "Bedtime Songs | Nursery Rhymes & Kids Songs | Kids Family",
+         "Gentle bedtime songs and nursery rhymes from Kids Family. "
+         "Original kids songs for winding down with Loki, Naila, and Syssi."),
+        ("learning", "Learning Numbers & Colors | Kids Songs | Kids Family",
+         "Toddler songs about numbers, colors, letters, and shapes from Kids Family. "
+         "Original kids songs and nursery rhymes, made for kids."),
+        ("habits", "Good Habits | Brush Teeth Song & More | Kids Family",
+         "Brush teeth songs, wash-hands songs, and other good-habits kids songs from Kids Family. "
+         "Original nursery rhymes and toddler songs, made for kids."),
+        ("all", "All Kids Songs | Nursery Rhymes | Kids Family",
+         "All original kids songs and nursery rhymes on the Kids Family channel. "
+         "Sing along with Loki, Naila, and Syssi."),
+    ],
+}
+
+_MORNING = ("pagi", "morning", "sunrise", "good morning", "hello hello", "halo halo", "bangun")
+_BED = ("tidur", "bedtime", "bulan", "moon", "bintang", "stars", "selamat tidur", "nyenyak", "lullaby")
+_LEARN = ("warna", "angka", "hitung", "counting", "rainbow", "huruf", "abc", "bentuk", "shape",
+          "opposites", "lawan", "belajar", "letters", "weather", "cuaca", "musim", "seasons",
+          "kepala", "head to", "body")
+_HABIT = ("sikat", "cuci", "mandi", "brush", "wash", "bath", "sabun", "beres", "tidy",
+          "dokter", "doctor", "berbagi", "sharing", "please and thank", "kata ajaib",
+          "rajin", "helping", "gentle hands", "snack", "sayur", "veggies")
+
+
+def _song_blob(song: dict) -> str:
+    return " ".join([song.get("id", ""), song.get("title", ""), song.get("theme", "")]).lower()
+
+
+def playlist_keys_for(songs: list[dict], lang: str) -> list[str]:
+    keys = {"semua" if lang == "id" else "all"}
+    for s in songs:
+        blob = _song_blob(s)
+        theme = (s.get("theme") or "").lower()
+        if theme == "sunrise" or any(w in blob for w in _MORNING):
+            keys.add("pagi" if lang == "id" else "morning")
+        if theme == "night" or any(w in blob for w in _BED):
+            keys.add("tidur" if lang == "id" else "bedtime")
+        if theme == "rainbow" or any(w in blob for w in _LEARN):
+            keys.add("belajar" if lang == "id" else "learning")
+        if theme == "bubbles" or any(w in blob for w in _HABIT):
+            keys.add("kebiasaan" if lang == "id" else "habits")
+    order = [k for k, *_ in PLAYLIST_DEFS[lang]]
+    return [k for k in order if k in keys]
+
+
+def extra_tags_for(songs: list[dict], lang: str) -> list[str]:
+    """Per-video tags drawn from the actual songs, capped later at 25."""
+    tags: list[str] = []
+    keys = set(playlist_keys_for(songs, lang))
+    if lang == "id":
+        if "pagi" in keys:
+            tags += ["lagu pagi anak", "lagu anak pagi hari"]
+        if "tidur" in keys:
+            tags += ["lagu tidur bayi", "lagu tidur anak", "lagu anak sebelum tidur"]
+        if "belajar" in keys:
+            tags += ["lagu belajar angka", "lagu warna anak", "lagu anak belajar"]
+        if "kebiasaan" in keys:
+            tags += ["lagu sikat gigi anak", "lagu cuci tangan", "lagu anak kebiasaan baik"]
+    else:
+        if "morning" in keys:
+            tags += ["morning songs", "good morning song"]
+        if "bedtime" in keys:
+            tags += ["bedtime song", "bedtime songs", "lullaby for kids"]
+        if "learning" in keys:
+            tags += ["learning songs", "colors song", "counting songs"]
+        if "habits" in keys:
+            tags += ["brush teeth song", "washing hands song"]
+    return tags
 
 
 def log(msg: str) -> None:
@@ -190,13 +285,17 @@ def mmss(t: float) -> str:
 
 
 def pick_long(cursor: int, forced: list[str] | None, lang: str) -> list[tuple[dict, int, int]]:
-    out, total, n = [], 2 * ka.build_chant(TXT[lang]["greet_sing"], lang).get("dur"), cursor
+    greet_arr = ka.arrangement_for(f"greet-{lang}", 0, theme="sunrise")
+    total = 2 * ka.build_chant(TXT[lang]["greet_sing"], lang, key=f"greet-{lang}", arr=greet_arr).get("dur")
+    out, n = [], cursor
+    prev = greet_arr
     if forced:
         byid = {s["id"]: s for s in LIB[lang]}
         return [(byid[i], 0, cursor + k) for k, i in enumerate(forced)]
     while total < LONG_TARGET:
         s, c = song_at(n, lang)
-        d = ka.song_duration(s, c, "long")
+        arr = ka.arrangement_for(s["id"], c, prev=prev, theme=s.get("theme"))
+        d = ka.song_duration(s, c, "long", arr)
         if total + d > LONG_MAX:
             if total >= LONG_MIN:
                 break
@@ -204,6 +303,7 @@ def pick_long(cursor: int, forced: list[str] | None, lang: str) -> list[tuple[di
             continue
         out.append((s, c, n))
         total += d
+        prev = arr
         n += 1
         if len(out) > 14:
             break
@@ -228,29 +328,40 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
     work.mkdir(parents=True, exist_ok=True)
     long = kind == "long"
     T = TXT[lang]
-    plans = [ka.build_plan(s, c, kind) for s, c, _ in picks]
     segments, offsets = [], []
     all_plans = []
+    plans = []
     t = 0.0
+    prev_arr = None
     if long:
-        g = ka.build_chant(T["greet_sing"], lang, key=f"greet-{lang}")
+        g_arr = ka.arrangement_for(f"greet-{lang}", 0, theme="sunrise")
+        g = ka.build_chant(T["greet_sing"], lang, key=f"greet-{lang}", arr=g_arr, theme="sunrise")
         segments.append({"type": "song", "card": False, "t0": 0.0, "theme": "sunrise", "plan": g, "title": None,
                          "action": "wave", "dur": g["dur"]})
         all_plans.append((g, 0.0))
         t = g["dur"]
-    for (s, c, _), p in zip(picks, plans):
+        prev_arr = g_arr
+        log(f"arr greet: {g_arr['label']}")
+    for s, c, _ in picks:
+        arr = ka.arrangement_for(s["id"], c, prev=prev_arr, theme=s.get("theme"))
+        p = ka.build_plan(s, c, kind, arr=arr)
+        plans.append(p)
         offsets.append(t)
         segments.append({"type": "song", "t0": t, "theme": s["theme"], "plan": p, "title": s["title"],
                          "subtitle": T["subtitle"], "outro_text": T["follow"] if not long else None, "dur": p["dur"],
                          "action": s.get("action")})
         all_plans.append((p, t))
         t += p["dur"]
+        prev_arr = arr
+        log(f"arr {s['id']}: {arr['label']}")
     if long:
-        b = ka.build_chant(T["bye_sing"], lang, root=59, bpm=96, key=f"bye-{lang}")
+        b_arr = ka.arrangement_for(f"bye-{lang}", 0, prev=prev_arr, theme="meadow")
+        b = ka.build_chant(T["bye_sing"], lang, root=59, bpm=96, key=f"bye-{lang}", arr=b_arr, theme="meadow")
         segments.append({"type": "song", "card": False, "t0": t, "theme": "meadow", "plan": b, "title": None,
                          "action": "wave", "dur": b["dur"]})
         all_plans.append((b, t))
         total = t + b["dur"]
+        log(f"arr bye: {b_arr['label']}")
     else:
         total = t
     log(f"{kind}/{lang}: {len(plans)} songs, total {total:.1f}s ({mmss(total)})")
@@ -309,50 +420,268 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
 CREDIT = "Vocal: Chiaki (DiffSinger voicebank, https://chiaki.ch)"
 
 
-def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
-    titles = [s["title"] for s, _, _ in picks]
-    head = "Lagu Anak Indonesia Ceria" if lang == "id" else "Fun Kids Songs"
-    more = "& Lainnya" if lang == "id" else "& More"
-    title = f"{head} | " + ", ".join(titles[:3]) + f" {more} | Kids Family"
-    while len(title) > 100 and len(titles) > 1:
-        titles = titles[:-1]
-        title = f"{head} | " + ", ".join(titles[:3]) + " | Kids Family"
-    if len(title) > 100:
-        title = f"{head} | Kids Family"
+def _long_title(picks, lang: str) -> str:
+    """Honest title under 100 chars, front-loaded with parent search terms that match the songs."""
+    songs = [s for s, _, _ in picks]
+    titles = [s["title"] for s in songs]
+    keys = set(playlist_keys_for(songs, lang))
     if lang == "id":
-        lines = ["Nyanyi bareng Loki si beruang, Naila si kelinci, dan Syssi si anak ayam! "
-                 "Kumpulan lagu anak Indonesia ceria dari Kids Family.", "", "Daftar lagu:"]
+        head = "Lagu Anak Indonesia"
+        hooks = []
+        if "kebiasaan" in keys and any("sikat" in _song_blob(s) or "brush" in _song_blob(s) for s in songs):
+            hooks.append("Lagu Sikat Gigi Anak")
+        if "tidur" in keys:
+            hooks.append("Lagu Tidur Bayi")
+        if "belajar" in keys:
+            hooks.append("Lagu Belajar Angka")
+        # Keep at least one real song title so the headline stays specific and honest.
+        named = [t for t in titles if t.lower() not in {h.lower() for h in hooks}][:2]
+        mid = ", ".join((hooks + named)[:3])
+        title = f"{head} | {mid} | Kids Family" if mid else f"{head} | Kids Family"
     else:
-        lines = ["Sing along with Loki the bear, Naila the bunny, and Syssi the chick! "
-                 "A playlist of happy original kids songs from Kids Family.", "", "Songs:"]
+        head = "Nursery Rhymes & Kids Songs"
+        hooks = []
+        if "habits" in keys and any("brush" in _song_blob(s) or "sikat" in _song_blob(s) for s in songs):
+            hooks.append("Brush Teeth Song")
+        if "bedtime" in keys:
+            hooks.append("Bedtime Song")
+        if "learning" in keys:
+            hooks.append("Toddler Songs")
+        named = [t for t in titles if t.lower() not in {h.lower() for h in hooks}][:2]
+        mid = ", ".join((hooks + named)[:3])
+        title = f"{head} | {mid} | Kids Family" if mid else f"{head} | Kids Family"
+    if len(title) > 100:
+        title = title[:97].rsplit(" ", 1)[0] + "…"
+    return title
+
+
+def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
+    songs = [s for s, _, _ in picks]
+    title = _long_title(picks, lang)
+    keys = set(playlist_keys_for(songs, lang))
+    if lang == "id":
+        bits = []
+        if "kebiasaan" in keys:
+            bits.append("lagu sikat gigi anak" if any("sikat" in _song_blob(x) for x in songs) else "lagu kebiasaan baik")
+        if "tidur" in keys:
+            bits.append("lagu tidur bayi")
+        if "belajar" in keys:
+            bits.append("lagu belajar angka dan warna")
+        if "pagi" in keys:
+            bits.append("lagu pagi")
+        hook = ("Kumpulan lagu anak Indonesia ceria: " + ", ".join(bits) + ".") if bits else "Kumpulan lagu anak Indonesia ceria dari Kids Family."
+        lines = [
+            "Lagu anak Indonesia dari Kids Family. Nyanyi bareng Loki si beruang, Naila si kelinci, dan Syssi si anak ayam!",
+            hook, "", "Daftar lagu:",
+        ]
+    else:
+        bits = []
+        if "habits" in keys:
+            bits.append("a brush teeth song" if any("brush" in _song_blob(x) for x in songs) else "good-habits songs")
+        if "bedtime" in keys:
+            bits.append("a bedtime song")
+        if "learning" in keys:
+            bits.append("learning songs")
+        if "morning" in keys:
+            bits.append("morning songs")
+        hook = ("A compilation of original toddler songs, including " + ", ".join(bits) + ".") if bits else "A compilation of original toddler songs and nursery rhymes."
+        lines = [
+            "Nursery rhymes and kids songs from Kids Family. Sing along with Loki the bear, Naila the bunny, and Syssi the chick!",
+            hook, "", "Songs:",
+        ]
     for seg in res["segments"]:
-        if seg["type"] == "song":
+        if seg["type"] == "song" and seg.get("title"):
             lines.append(f"{mmss(seg['t0'])} {seg['title']}")
     if lang == "id":
         lines += ["", "Semua lagu, lirik, dan musik di channel ini adalah karya original Kids Family. "
                   "Suara menyanyi dan musik dibuat dengan bantuan komputer/AI, dan tidak memakai lagu orang lain.",
                   CREDIT, "", "Video ini dibuat untuk anak-anak.", "",
-                  "#LaguAnak #LaguAnakIndonesia #KidsFamily #KartunAnak"]
+                  " ".join(["#LaguAnak", "#LaguAnakIndonesia", "#KidsFamily"]
+                           + (["#LaguSikatGigiAnak"] if "kebiasaan" in keys else [])
+                           + (["#LaguTidurBayi"] if "tidur" in keys else [])
+                           + (["#LaguBelajarAngka"] if "belajar" in keys else []))]
     else:
         lines += ["", "All songs, lyrics, and music on this channel are original Kids Family works. "
                   "The singing voice and music are made with computer/AI tools and do not use anyone else's songs.",
                   CREDIT, "", "This video is made for kids.", "",
-                  "#KidsSongs #NurseryRhymes #KidsFamily #SingAlong"]
-    return title, "\n".join(lines), CHANNEL_TAGS[lang]
+                  " ".join(["#NurseryRhymes", "#KidsSongs", "#ToddlerSongs", "#KidsFamily"]
+                           + (["#BedtimeSong"] if "bedtime" in keys else [])
+                           + (["#BrushTeethSong"] if "habits" in keys else []))]
+    tags = CHANNEL_TAGS[lang] + extra_tags_for(songs, lang)
+    # De-dupe, keep order, upload() already slices to 25.
+    seen, out = set(), []
+    for t in tags:
+        k = t.lower()
+        if k not in seen:
+            seen.add(k)
+            out.append(t)
+    return title, "\n".join(lines), out
 
 
 def short_meta(song: dict, lang: str) -> tuple[str, str, list[str]]:
+    keys = set(playlist_keys_for([song], lang))
     if lang == "id":
-        title = f"{song['title']} | Lagu Anak Original #Shorts"
-        desc = (f"{song['title']} - lagu anak original dari Kids Family. Nyanyi bareng Loki, Naila, dan Syssi!\n\n"
-                f"Lagu, lirik, dan musik original Kids Family (dibuat dengan bantuan komputer/AI).\n{CREDIT}\n"
-                "Video ini dibuat untuk anak-anak.\n\n#Shorts #LaguAnak #KidsFamily #KartunAnak")
+        hook = "Lagu Anak Indonesia"
+        if "kebiasaan" in keys and ("sikat" in _song_blob(song) or "brush" in _song_blob(song)):
+            hook = "Lagu Sikat Gigi Anak"
+        elif "tidur" in keys:
+            hook = "Lagu Tidur Bayi"
+        elif "belajar" in keys:
+            hook = "Lagu Belajar Angka"
+        elif "kebiasaan" in keys:
+            hook = "Lagu Anak Indonesia"
+        title = f"{song['title']} | {hook} #Shorts"
+        desc = (f"{song['title']} — lagu anak Indonesia original dari Kids Family. "
+                "Nyanyi bareng Loki, Naila, dan Syssi!\n\n"
+                f"{hook}. Lagu, lirik, dan musik original Kids Family (dibuat dengan bantuan komputer/AI).\n{CREDIT}\n"
+                "Video ini dibuat untuk anak-anak.\n\n"
+                "#Shorts #LaguAnak #LaguAnakIndonesia #KidsFamily #KartunAnak")
     else:
-        title = f"{song['title']} | Original Kids Song #Shorts"
-        desc = (f"{song['title']} - an original kids song from Kids Family. Sing along with Loki, Naila, and Syssi!\n\n"
-                f"Original song, lyrics, and music by Kids Family (made with computer/AI tools).\n{CREDIT}\n"
-                "This video is made for kids.\n\n#Shorts #KidsSongs #NurseryRhymes #KidsFamily")
-    return title, desc, CHANNEL_TAGS[lang] + ["shorts"]
+        hook = "Kids Songs"
+        if "habits" in keys and "brush" in _song_blob(song):
+            hook = "Brush Teeth Song"
+        elif "bedtime" in keys:
+            hook = "Bedtime Song"
+        elif "learning" in keys:
+            hook = "Toddler Songs"
+        elif "morning" in keys:
+            hook = "Kids Songs"
+        title = f"{song['title']} | {hook} #Shorts"
+        desc = (f"{song['title']} — an original kids song and nursery rhyme from Kids Family. "
+                "Sing along with Loki, Naila, and Syssi!\n\n"
+                f"{hook}. Original song, lyrics, and music by Kids Family (made with computer/AI tools).\n{CREDIT}\n"
+                "This video is made for kids.\n\n"
+                "#Shorts #KidsSongs #NurseryRhymes #ToddlerSongs #KidsFamily")
+    if len(title) > 100:
+        title = f"{song['title'][:60]} | {hook} #Shorts"
+        if len(title) > 100:
+            title = title[:100]
+    tags = CHANNEL_TAGS[lang] + extra_tags_for([song], lang) + ["shorts"]
+    seen, out = set(), []
+    for t in tags:
+        k = t.lower()
+        if k not in seen:
+            seen.add(k)
+            out.append(t)
+    return title, desc, out
+
+
+
+def _api_json(method: str, url: str, tok: str, payload: dict | None = None) -> tuple[int, dict]:
+    data = None if payload is None else json.dumps(payload).encode()
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    code, body, _ = _http(req)
+    try:
+        parsed = json.loads(body or b"{}")
+    except json.JSONDecodeError:
+        parsed = {"raw": (body or b"")[:200].decode("utf-8", "replace")}
+    return code, parsed
+
+
+def list_channel_playlists(tok: str) -> list[dict]:
+    out, page = [], ""
+    for _ in range(10):
+        url = ("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50"
+               + (f"&pageToken={page}" if page else ""))
+        code, body = _api_json("GET", url, tok)
+        if code != 200:
+            log(f"playlists.list HTTP {code}: {str(body)[:200]}")
+            break
+        out.extend(body.get("items") or [])
+        page = body.get("nextPageToken") or ""
+        if not page:
+            break
+    return out
+
+
+def ensure_playlists(tok: str, st: dict) -> dict[str, dict[str, str]]:
+    """Create themed playlists if needed. Returns {lang: {key: playlistId}} and updates state.
+
+    playlists.insert / playlistItems.insert need youtube or youtube.force-ssl.
+    youtube.upload + youtube.readonly is not enough; we log and leave a re-auth note.
+    """
+    store = st.setdefault("playlists", {})
+    existing = {((it.get("snippet") or {}).get("title") or ""): it["id"] for it in list_channel_playlists(tok)}
+    out: dict[str, dict[str, str]] = {"id": dict(store.get("id") or {}), "en": dict(store.get("en") or {})}
+    missing_scope = False
+    for lang, defs in PLAYLIST_DEFS.items():
+        for key, title, desc in defs:
+            pid = out[lang].get(key) or existing.get(title)
+            if not pid:
+                code, body = _api_json("POST", "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", tok, {
+                    "snippet": {"title": title, "description": desc[:4900], "defaultLanguage": lang},
+                    "status": {"privacyStatus": "public"},
+                })
+                if code in (200, 201) and (body.get("id")):
+                    pid = body["id"]
+                    log(f"playlist created {lang}/{key}: {title} ({pid})")
+                else:
+                    err = str((body.get("error") or body))[:240]
+                    log(f"playlist create {lang}/{key} HTTP {code}: {err}")
+                    if code in (401, 403):
+                        missing_scope = True
+                    continue
+            out[lang][key] = pid
+    st["playlists"] = out
+    save_state(st)
+    if missing_scope:
+        log("playlists need youtube.force-ssl (token is upload+readonly only). Re-auth required; uploads still proceed.")
+    return out
+
+
+def playlist_has_video(tok: str, playlist_id: str, video_id: str) -> bool:
+    page = ""
+    for _ in range(20):
+        url = ("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50"
+               f"&playlistId={playlist_id}" + (f"&pageToken={page}" if page else ""))
+        code, body = _api_json("GET", url, tok)
+        if code != 200:
+            return False
+        for it in body.get("items") or []:
+            rid = ((it.get("snippet") or {}).get("resourceId") or {})
+            if rid.get("videoId") == video_id:
+                return True
+        page = body.get("nextPageToken") or ""
+        if not page:
+            return False
+    return False
+
+
+def add_to_playlists(tok: str, st: dict, lang: str, songs: list[dict], video_id: str) -> None:
+    ids = ensure_playlists(tok, st)
+    keys = playlist_keys_for(songs, lang)
+    for key in keys:
+        pid = (ids.get(lang) or {}).get(key)
+        if not pid:
+            continue
+        if playlist_has_video(tok, pid, video_id):
+            log(f"playlist {lang}/{key}: already has {video_id}")
+            continue
+        code, body = _api_json("POST", "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", tok, {
+            "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}},
+        })
+        if code in (200, 201):
+            log(f"playlist {lang}/{key}: added {video_id}")
+        else:
+            err = str((body.get("error") or body))[:240]
+            log(f"playlist {lang}/{key} add {video_id} HTTP {code}: {err}")
+
+
+def sync_existing_playlists(tok: str, st: dict) -> None:
+    """Create themed playlists and add every recorded upload (idempotent)."""
+    ensure_playlists(tok, st)
+    for day, slots in (st.get("days") or {}).items():
+        for slot, rec in (slots or {}).items():
+            if not rec or not rec.get("id"):
+                continue
+            lang = "en" if slot.endswith("_en") else "id"
+            song_ids = rec.get("songs") or []
+            lib = {x["id"]: x for x in LIB[lang]}
+            songs = [lib[i] for i in song_ids if i in lib]
+            if not songs:
+                songs = [{"id": i, "title": i, "theme": ""} for i in song_ids] or [{"id": "", "title": rec.get("title") or "", "theme": ""}]
+            add_to_playlists(tok, st, lang, songs, rec["id"])
 
 
 def set_thumbnail(tok: str, vid: str, path: Path) -> str:
@@ -374,6 +703,8 @@ def main() -> int:
     ap.add_argument("--songs", default="", help="comma-separated song ids (testing)")
     ap.add_argument("--max-seconds", type=float, default=None, help="cut the render (samples only, implies dry run)")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--sync-playlists", action="store_true",
+                    help="create themed playlists and add already-recorded uploads, then exit")
     args = ap.parse_args()
     if args.max_seconds:
         args.dry_run = True
@@ -384,12 +715,22 @@ def main() -> int:
     day = st["days"].setdefault(today, {})
     forced = [x for x in args.songs.split(",") if x] or None
     tok = None
-    if not args.dry_run:
+    if not args.dry_run or args.sync_playlists:
         tok = access_token()
         ch = channel_check(tok)
         log(f"channel: {ch['title']} {ch['handle']} ({ch['id']})")
         if ch["handle"] and "kidsfamily" not in ch["handle"].lower():
             raise RuntimeError(f"Token points at the wrong channel: {ch}")
+    if args.sync_playlists:
+        if not tok:
+            log("sync-playlists needs a YouTube token")
+            return 1
+        try:
+            sync_existing_playlists(tok, st)
+        except Exception as exc:
+            log(f"ERROR sync-playlists: {type(exc).__name__}: {exc}")
+            return 1
+        return 0
     rc = 0
     kinds = ["long", "short"] if args.kind == "both" else [args.kind]
     langs = ["id", "en"] if args.lang == "both" else [args.lang]
@@ -421,6 +762,10 @@ def main() -> int:
                              "songs": [s["id"] for s, _, _ in picks], "sung": res["sung"], "status": vs}
                 st[ck] = (picks[-1][2] if kind == "long" else picks[0][2]) + 1
                 save_state(st)
+                try:
+                    add_to_playlists(tok, st, lang, [s for s, _, _ in picks], up["id"])
+                except Exception as exc:
+                    log(f"WARN playlist add failed ({type(exc).__name__}: {exc})")
             except Exception as exc:  # one slot failing must not block the others
                 log(f"ERROR {slot}: {type(exc).__name__}: {exc}")
                 rc = 1

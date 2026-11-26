@@ -1,12 +1,11 @@
-"""Audio engine for Kids Family: original melody + backing synth + 'sung' TTS.
+"""Audio engine for Kids Family: original melody + varied backing + Chiaki vocals.
 
 * Melody is generated per song (seeded) on a major pentatonic scale.
-* Backing is synthesised with numpy (plucked guitar/ukulele, music box, bass,
-  soft drums). No samples, no soundfonts, no copyrighted material.
-* Singing is best-effort: each lyric word is spoken by a free neural TTS voice
-  (edge-tts, Indonesian), cut into syllables, pitch-shifted to the melody note
-  and time-stretched to the note length with rubberband (ffmpeg). If TTS is
-  unavailable the song still renders as an instrumental karaoke track.
+* Backing is a numpy-only band (kids_band): each song gets a deterministic
+  palette, groove, drum kit, intro/outro and chord progression. No samples,
+  no copyrighted material.
+* Vocals are sung by the Chiaki DiffSinger voicebank (credit: Vocal: Chiaki).
+  If singing is unavailable the song still renders as an instrumental karaoke track.
 """
 from __future__ import annotations
 
@@ -24,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
+
+import kids_band as kb
 
 SR = 44100
 VOICE = "id-ID-GadisNeural"
@@ -92,10 +93,11 @@ CHORUS_SETS = [
     ([3, 5, 6, 5, 3], [5, 6, 5, 4, 2], [4, 3, 2, 1, 0]),
     ([5, 6, 5, 4, 5], [6, 5, 4, 3, 2], [4, 2, 1, 0, 0]),
 ]
-# chords (semitone offsets from key root)
-CH = {"I": [0, 4, 7], "IV": [5, 9, 12], "V": [7, 11, 14], "vi": [9, 12, 16]}
-VERSE_CH = [("I", "vi"), ("IV", "V"), ("I", "vi"), ("V", "I")]
-CHORUS_CH = [("I", "IV"), ("V", "vi"), ("I", "IV"), ("V", "I")]
+# chords / progressions live in kids_band (I, ii, iii, IV, V, vi, bVII, …)
+CH = kb.CH
+VERSE_CH = kb.PROGS[1][1]
+CHORUS_CH = kb.PROGS[1][2]
+arrangement_for = kb.arrangement_for
 
 
 def pent_pitch(root: int, idx: int) -> int:
@@ -107,10 +109,12 @@ def hz(m: float) -> float:
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
-def song_params(song: dict, cycle: int) -> tuple[int, float]:
-    root = song["root"] + [0, -2, 2, -1][cycle % 4]
-    root = max(55, min(62, root))
-    bpm = song["bpm"] + [0, -4, 4, -2][cycle % 4]
+def song_params(song: dict, cycle: int, arr: dict | None = None) -> tuple[int, float]:
+    if arr is None:
+        arr = kb.arrangement_for(song["id"], cycle, theme=song.get("theme"))
+    root = song["root"] + [0, -2, 2, -1][cycle % 4] + int(arr.get("key_shift", 0))
+    root = max(53, min(65, root))
+    bpm = (song["bpm"] + [0, -4, 4, -2][cycle % 4]) * float(arr.get("tempo_mul", 1.0))
     return root, float(bpm)
 
 
@@ -120,8 +124,8 @@ def structure(kind: str) -> list[str]:
     return ["intro2", "V0", "C", "V1", "C", "V2", "C", "outro2"]
 
 
-def song_duration(song: dict, cycle: int, kind: str) -> float:
-    _, bpm = song_params(song, cycle)
+def song_duration(song: dict, cycle: int, kind: str, arr: dict | None = None) -> float:
+    _, bpm = song_params(song, cycle, arr)
     bar = 240.0 / bpm
     bars = 0
     for s in structure(kind):
@@ -173,10 +177,15 @@ def _sing_syllables(word: str, lang: str) -> list[tuple[str, list[str]]]:
     return [(word if i == 0 else "", q) for i, q in enumerate(ph)]
 
 
-def build_chant(lines_text: list[str], lang: str, root: int = 60, bpm: float = 104.0, key: str = "chant") -> dict:
-    """A short sung greeting/goodbye: 1 intro bar, 2 bars per line, 1 outro bar."""
+def build_chant(lines_text: list[str], lang: str, root: int = 60, bpm: float = 104.0,
+                key: str = "chant", arr: dict | None = None, theme: str | None = None) -> dict:
+    """A short sung greeting/goodbye: 1 intro bar, 2 bars per line, 1 outro bar.
+
+    Tempo stays fixed (duration-stable for pick_long). Palette/groove still vary.
+    """
     song = {"id": key, "title": "", "root": root, "bpm": bpm, "lang": lang,
-            "verses": [lines_text], "chorus": lines_text}
+            "verses": [lines_text], "chorus": lines_text, "theme": theme or ""}
+    arr = arr or kb.arrangement_for(key, 0, theme=theme)
     beat = 60.0 / bpm
     bar = beat * 4
     slot = beat / 2
@@ -215,12 +224,13 @@ def build_chant(lines_text: list[str], lang: str, root: int = 60, bpm: float = 1
     bars.append({"t": t, "chord": "I", "sec": "outro1"})
     t += bar
     return {"song": song, "root": root, "bpm": bpm, "beat": beat, "bar": bar, "kind": "chant", "bars": bars,
-            "lines": lines, "dur": t, "cycle": 0, "lang": lang}
+            "lines": lines, "dur": t, "cycle": 0, "lang": lang, "arr": arr}
 
 
-def build_plan(song: dict, cycle: int, kind: str) -> dict:
+def build_plan(song: dict, cycle: int, kind: str, arr: dict | None = None) -> dict:
     lang = song.get("lang", "id")
-    root, bpm = song_params(song, cycle)
+    arr = arr or kb.arrangement_for(song["id"], cycle, theme=song.get("theme"))
+    root, bpm = song_params(song, cycle, arr)
     beat = 60.0 / bpm
     bar = beat * 4
     slot = beat / 2
@@ -241,7 +251,7 @@ def build_plan(song: dict, cycle: int, kind: str) -> dict:
         chorus = sec == "C"
         text = song["chorus"] if chorus else song["verses"][int(sec[1:])]
         shapes = (cset[0], cset[1], cset[0], cset[2]) if chorus else (vset[0], vset[1], vset[0], vset[2])
-        chs = CHORUS_CH if chorus else VERSE_CH
+        chs = arr["chorus_ch"] if chorus else arr["verse_ch"]
         for li, line in enumerate(text):
             words = re.sub(r"[^a-zA-Z' ]", " ", line).split()
             sylls, finals, widx = [], [], []
@@ -279,7 +289,7 @@ def build_plan(song: dict, cycle: int, kind: str) -> dict:
             })
     return {
         "song": song, "root": root, "bpm": bpm, "beat": beat, "bar": bar, "kind": kind,
-        "bars": bars, "lines": lines, "dur": t + 0.0, "cycle": cycle, "lang": lang,
+        "bars": bars, "lines": lines, "dur": t + 0.0, "cycle": cycle, "lang": lang, "arr": arr,
     }
 
 
@@ -354,47 +364,8 @@ def shaker(rng: np.random.Generator) -> np.ndarray:
     return nz * np.exp(-t * 70) * 0.28
 
 
-def render_instrumental(plan: dict, melody_gain: float = 0.28) -> np.ndarray:
-    rng = np.random.default_rng(int(hashlib.md5(plan["song"]["id"].encode()).hexdigest()[:8], 16))
-    n = int((plan["dur"] + 2.5) * SR)  # tail for the last chord ring
-    mix = np.zeros(n)
-    root, beat, bar = plan["root"], plan["beat"], plan["bar"]
-    for bi, b in enumerate(plan["bars"]):
-        sec = b["sec"]
-        is_c = sec == "C"
-        is_intro = sec.startswith("intro")
-        is_outro = sec.startswith("outro")
-        offs = CH[b["chord"]]
-        t0 = b["t"]
-        # bass on 1 and 3 (and walking 5th on 4 in chorus)
-        broot = root + offs[0] - 24
-        _add(mix, t0, bass_note(hz(broot)), 0.9)
-        _add(mix, t0 + 2 * beat, bass_note(hz(broot + (7 if is_c else 0))), 0.8)
-        # strum on 2 and 4
-        if not is_outro or bi == len(plan["bars"]) - 1:
-            for k in (1, 3):
-                for j, o in enumerate(offs):
-                    _add(mix, t0 + k * beat + j * 0.012, pluck(hz(root + o - 12), beat * 1.6, rng), 0.33)
-        # music-box arpeggio eighths
-        arp = [offs[0], offs[1], offs[2], offs[1] + 0, offs[0] + 12, offs[2], offs[1], offs[0] + 12]
-        if is_intro or is_c or is_outro:
-            for k, o in enumerate(arp):
-                _add(mix, t0 + k * beat / 2, musicbox(hz(root + o + 12)), 0.16 if not is_c else 0.2)
-        # drums
-        for k in range(8):
-            _add(mix, t0 + k * beat / 2, shaker(rng), 0.8 if k % 2 else 0.5)
-        if not is_outro:
-            for k in (0, 2):
-                _add(mix, t0 + k * beat, kick(), 0.6)
-            if is_c or sec in ("V1", "V2"):
-                for k in (1, 3):
-                    _add(mix, t0 + k * beat, clap(rng), 0.45)
-    # doubled melody (music box) so the tune stays clear even if the voice is weak
-    for ln in plan["lines"]:
-        for nt in ln["notes"]:
-            d = min(1.2, nt["t1"] - nt["t0"] + 0.25)
-            _add(mix, nt["t0"], musicbox(hz(nt["midi"]), d + 0.3), melody_gain * (1.2 if ln["chorus"] else 1.0))
-    return mix
+def render_instrumental(plan: dict, melody_gain: float = 0.20) -> np.ndarray:
+    return kb.render_instrumental(plan, melody_gain=melody_gain)
 
 
 def bed(duration: float, root: int = 60) -> np.ndarray:
