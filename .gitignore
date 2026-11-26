@@ -23,3 +23,7 @@ kids_cache/
 kids_out/
 
 platform_failures.txt
+
+# Kisah Klasik (horror cartoon) local cache
+horror_cache/
+horror_out/

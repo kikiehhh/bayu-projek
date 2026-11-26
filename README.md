@@ -118,3 +118,19 @@ GitHub menonaktifkan workflow terjadwal jika repositori tidak ada aktivitas sela
 ## Video YouTube panjang (harian)
 
 Selain Shorts, workflow terpisah `.github/workflows/yt_long.yml` merakit **satu video 16:9 sekitar 14–14.75 menit** (ketat di bawah 15:00) dari topik listicle acak bertipe 'Top 7' (misalnya *7 Misteri Alam yang Belum Terpecahkan*). Tempo bicara video panjang diselaraskan ke kecepatan efektif Short yang sudah tayang (setelah pas 60 dtk). Jeda antar bab dibuat pendek (setara napas koma/titik di Shorts, tanpa jeda bab 1,6–9,6 dtk). Naskah di `listicles.json` cukup panjang supaya durasi tetap di target itu tanpa padding sunyi. Judul YouTube adalah judul topik itu saja, tanpa awalan `Rahasia Dunia:`. Jadwal cron mulai **05:15 WITA** agar setelah render dan antre GitHub, video tayang sekitar **07:00 WITA**. Kegagalan workflow ini tidak membatalkan postingan Facebook/Shorts/TikTok/Instagram. Satu video per hari WITA; topik yang sudah dipakai dicatat di `yt_long_posted.json` dan tidak diulang.
+
+## Channel Kisah Klasik (kartun horor YouTube)
+
+Modul terpisah `horror_yt.py` + `horror_cartoon.py` merakit **kartun hantu Indonesia 2D sederhana** untuk channel baru **Kisah Klasik**: dialog beberapa tokoh (bukan slideshow foto), ending twist, horor-misteri campur horor-komedi. Naskah original (LLM Gemini/Groq/OpenRouter, dengan naskah cadangan), suara `edge-tts` (Ardi, Gadis, plus pitch-shift untuk tuyul/anak; tanpa kloning suara), animasi cut-out terbatas (mulut, kedip, gestur, hop pocong, kamera, jump-scare). Bukan alur, tokoh, atau gambar dari channel kartun hantu lain.
+
+- Workflow: `.github/workflows/horror_yt.yml`. **Cron dimatikan** dan **dry-run default true** sampai token channel ada.
+- Video panjang target 13–20 menit (16:9) + Short vertikal ~60 detik.
+- Judul: `JUDUL KAPITAL - hook | Kartun Hantu, Animasi Horor #HORORMISTERI`.
+- `madeForKids=false`. Tidak ada gore. Tidak menyentuh token Rosa (`YT_REFRESH_TOKEN`) atau Kids Family (`YT_KIDS_REFRESH_TOKEN`).
+
+### Menghubungkan channel (sekali)
+
+1. Buat channel YouTube **Kisah Klasik** di akun Google Rizky.
+2. Buka URL dari `python horror_yt.py auth-url` (state `horror_channel`, redirect `https://kikiehhh.github.io/callback/`, cakupan `youtube.upload`, `youtube.readonly`, `youtube.force-ssl`). Pilih channel Kisah Klasik, bukan Rosa atau Kids Family.
+3. Kirim seluruh URL callback ke alat ini, lalu jalankan `python horror_yt.py exchange 'URL_CALLBACK'`. Token tersimpan di `secrets/yt_horror_token.json` (gitignore).
+4. Pasang GitHub secret **`YT_HORROR_REFRESH_TOKEN`** (bukan `YT_REFRESH_TOKEN`). Aktifkan cron di `horror_yt.yml` dan jalankan workflow dengan dry-run mati.
