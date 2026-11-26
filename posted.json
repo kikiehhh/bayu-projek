@@ -607,5 +607,58 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 211787,
+    "clip_ids": [
+      211787,
+      208576,
+      208281,
+      379155,
+      211787,
+      208576,
+      208281,
+      379155,
+      211787,
+      208576,
+      208281,
+      379155,
+      211787
+    ],
+    "n_clips": 13,
+    "theme": "space",
+    "query": "supernova,deep space,neutron star,galaxy,stars,deep space stars,neutron star,neutron star",
+    "fact_id": "space-bintang-neutron",
+    "hook": "Satu sendok materi bintang neutron... bisa seberat sebuah gunung.",
+    "voice": "id-ID-ArdiNeural",
+    "music": "space-explorers.mp3",
+    "vo_duration": 59.98,
+    "timestamp": "2026-11-26T12:34:26+08:00",
+    "caption": "Satu sendok materi bintang neutron... bisa seberat sebuah gunung.\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AxqxYTILqudEaHBNGu0EwVn\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AxqxYTILqudEaHBNGu0EwVn\"}}",
+    "youtube": {
+      "ok": false,
+      "skipped": false,
+      "kind": "invalid_grant",
+      "error": "Refresh token Google tidak berlaku lagi (invalid_grant). Aplikasi sudah mode Production, jadi ini biasanya berarti otorisasi dicabut atau token lama. Perlu OAuth ulang dengan cakupan youtube.upload, youtube.readonly, dan gmail.send."
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7712333571117090834",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
