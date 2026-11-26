@@ -1,0 +1,139 @@
+{
+  "chars": {
+    "raka_normal": {
+      "file": "chars/raka_normal.png",
+      "w": 360,
+      "h": 1093,
+      "bytes": 417195
+    },
+    "raka_talk": {
+      "file": "chars/raka_talk.png",
+      "w": 362,
+      "h": 1097,
+      "bytes": 373139
+    },
+    "raka_kaget": {
+      "file": "chars/raka_kaget.png",
+      "w": 542,
+      "h": 1075,
+      "bytes": 499062
+    },
+    "raka_takut": {
+      "file": "chars/raka_takut.png",
+      "w": 383,
+      "h": 1068,
+      "bytes": 407122
+    },
+    "raka_ketawa": {
+      "file": "chars/raka_ketawa.png",
+      "w": 362,
+      "h": 1099,
+      "bytes": 382284
+    },
+    "mira_normal": {
+      "file": "chars/mira_normal.png",
+      "w": 363,
+      "h": 1092,
+      "bytes": 442784
+    },
+    "mira_talk": {
+      "file": "chars/mira_talk.png",
+      "w": 365,
+      "h": 1100,
+      "bytes": 416062
+    },
+    "mira_kaget": {
+      "file": "chars/mira_kaget.png",
+      "w": 467,
+      "h": 1070,
+      "bytes": 488430
+    },
+    "mira_takut": {
+      "file": "chars/mira_takut.png",
+      "w": 381,
+      "h": 1089,
+      "bytes": 435142
+    },
+    "mira_ketawa": {
+      "file": "chars/mira_ketawa.png",
+      "w": 368,
+      "h": 1098,
+      "bytes": 419622
+    },
+    "pocong_normal": {
+      "file": "chars/pocong_normal.png",
+      "w": 418,
+      "h": 1048,
+      "bytes": 478548
+    },
+    "pocong_talk": {
+      "file": "chars/pocong_talk.png",
+      "w": 420,
+      "h": 1049,
+      "bytes": 469886
+    },
+    "pocong_kaget": {
+      "file": "chars/pocong_kaget.png",
+      "w": 415,
+      "h": 1048,
+      "bytes": 459132
+    },
+    "lestari_normal": {
+      "file": "chars/lestari_normal.png",
+      "w": 348,
+      "h": 1086,
+      "bytes": 673033
+    },
+    "nyai_normal": {
+      "file": "chars/nyai_normal.png",
+      "w": 379,
+      "h": 1115,
+      "bytes": 344554
+    },
+    "cilik_normal": {
+      "file": "chars/cilik_normal.png",
+      "w": 457,
+      "h": 1120,
+      "bytes": 556158
+    },
+    "rang_normal": {
+      "file": "chars/rang_normal.png",
+      "w": 370,
+      "h": 1136,
+      "bytes": 584533
+    }
+  },
+  "bg": {
+    "kos": {
+      "file": "bg/kos.jpg",
+      "w": 2400,
+      "h": 1350,
+      "bytes": 463445
+    },
+    "lorong": {
+      "file": "bg/lorong.jpg",
+      "w": 2400,
+      "h": 1350,
+      "bytes": 480831
+    },
+    "kampung": {
+      "file": "bg/kampung.jpg",
+      "w": 2400,
+      "h": 1350,
+      "bytes": 502461
+    },
+    "rumah_tua": {
+      "file": "bg/rumah_tua.jpg",
+      "w": 2400,
+      "h": 1350,
+      "bytes": 488952
+    },
+    "kuburan": {
+      "file": "bg/kuburan.jpg",
+      "w": 2400,
+      "h": 1350,
+      "bytes": 573003
+    }
+  },
+  "note": "Original Pararel Story sheets. Not sourced from any existing YouTube cartoon."
+}

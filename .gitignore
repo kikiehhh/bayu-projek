@@ -24,6 +24,6 @@ kids_out/
 
 platform_failures.txt
 
-# Kisah Klasik (horror cartoon) local cache
+# Pararel Story (horror cartoon) local runtime cache (assets in horror_assets/ are committed)
 horror_cache/
 horror_out/

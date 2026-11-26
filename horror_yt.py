@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Kisah Klasik: daily original Indonesian horror-comedy cartoon for YouTube.
+"""Pararel Story: daily original Indonesian horror-comedy cartoon for YouTube.
 
 Separate from Rahasia Dunia (Rosa) and Kids Family. Never reads or writes
 YT_REFRESH_TOKEN / YT_KIDS_REFRESH_TOKEN, secrets/yt_token.json, or
-secrets/yt_kids_token.json. Uploads stay dry-run until a dedicated
-YT_HORROR_REFRESH_TOKEN (or secrets/yt_horror_token.json) exists.
+secrets/yt_kids_token.json. Uploads use only YT_HORROR_REFRESH_TOKEN
+(or secrets/yt_horror_token.json) and abort unless the token belongs to
+channel UCsYXONkxl1DxkmvkLUdhmnA (@pararelstory). Cron stays off and
+dry-run stays on until a v2 sample is approved.
 
 Stories are original folklore-flavored plots with character dialogue,
 a twist ending, and multiple free edge-tts voices (no voice cloning).
@@ -36,7 +38,10 @@ POSTED_PATH = BASE / "horror_posted.json"
 SECRETS = BASE / "secrets"
 HORROR_TOKEN_FILE = SECRETS / "yt_horror_token.json"
 ZONE = timezone(timedelta(hours=8))  # WITA
-CHANNEL = "Kisah Klasik"
+CHANNEL = "Pararel Story"
+EXPECTED_CHANNEL_ID = "UCsYXONkxl1DxkmvkLUdhmnA"
+TITLE_DUR = 1.65
+END_DUR = 2.40
 
 # Same Google OAuth client as the other channels; refresh token MUST be separate.
 OAUTH_CLIENT_ID = "980224986806-jtai43rd79s0cisu7ann59bn7ap09kla.apps.googleusercontent.com"
@@ -51,8 +56,8 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 CATEGORY_ENTERTAINMENT = "24"
 
-# Target durations. Sample path is 60-90s. Daily long-form 13-20 minutes.
-SAMPLE_MIN, SAMPLE_MAX = 60.0, 90.0
+# Target durations. Sample path is 90-150s. Daily long-form 13-20 minutes.
+SAMPLE_MIN, SAMPLE_MAX = 90.0, 150.0
 LONG_MIN, LONG_MAX = 13 * 60, 20 * 60
 SHORT_TARGET = 58.0
 
@@ -93,7 +98,7 @@ HORROR_MUSIC = (
 SEO_TAGS = [
     "kartun hantu", "animasi horor", "cerita horor indonesia", "horor misteri",
     "kartun horor", "cerita misteri", "pocong", "kuntilanak", "tuyul", "leak",
-    "kisah klasik", "horor komedi", "cerita hantu indonesia", "urban legend indonesia",
+    "pararel story", "horor komedi", "cerita hantu indonesia", "urban legend indonesia",
     "HORORMISTERI",
 ]
 
@@ -283,7 +288,7 @@ def llm_chat(system: str, user: str, max_tokens: int = 2500) -> str:
 
 # ---------------------------------------------------------------- stories
 
-SYSTEM_PROMPT = """Kamu penulis naskah channel YouTube 'Kisah Klasik': kartun hantu Indonesia 2D sederhana.
+SYSTEM_PROMPT = """Kamu penulis naskah channel YouTube 'Pararel Story': kartun hantu Indonesia 2D sederhana.
 Genre: horor-misteri campur horor-komedi. Cerita DIDORONG DIALOG tokoh (bukan narasi panjang).
 Selalu ada ending twist. Bahasa Indonesia percakapan, natural, tidak kaku.
 
@@ -318,6 +323,7 @@ Output HANYA JSON valid, tanpa markdown:
   ],
   "twist": "penjelasan twist singkat"
 }
+Hook WAJIB di 10 detik pertama (kejutan, ketukan, atau pertanyaan aneh — jangan pembukaan narasi lambat).
 Satu baris = satu giliran bicara. Untuk video pendek, 12-20 baris. Untuk video panjang, cukup dialog
 agar durasi 13-20 menit (banyak babak, tapi tetap padat)."""
 
@@ -325,8 +331,7 @@ agar durasi 13-20 menit (banyak babak, tapi tetap padat)."""
 def fallback_story(sample: bool = True) -> dict:
     """Original sample/fallback: kosan knock, twist that the pocong is a paying tenant."""
     lines = [
-        {"who": "narrator", "text": "Di kosan lantai tiga, malam itu terasa lebih sunyi dari biasanya.", "bg": "kos", "action": "idle"},
-        {"who": "raka", "text": "Mira. Kamu dengar nggak? Ada yang ngetuk dari atas.", "bg": "kos", "action": "scared"},
+        {"who": "raka", "text": "Mira! Kamu dengar nggak? Ada yang ngetuk dari atas!", "bg": "kos", "action": "scared", "sfx": "knock"},
         {"who": "mira", "text": "Atas? Raka, lantai tiga ini lantai paling atas. Kecuali kamu hitung tandon air sebagai tetangga.", "bg": "kos", "action": "talk"},
         {"who": "raka", "text": "Tandon air nggak biasa minta dibukain pintu jam dua pagi.", "bg": "kos", "action": "talk"},
         {"who": "narrator", "text": "Ketukan itu datang lagi. Tiga kali. Pelan. Sabar.", "bg": "lorong", "action": "idle", "sfx": "knock"},
@@ -460,7 +465,52 @@ def yt_title(story: dict, short: bool = False) -> str:
     return base[:100]
 
 
-def yt_description(story: dict, short: bool = False) -> str:
+def yt_chapters(events: list[dict], duration: float) -> list[str]:
+    """YouTube chapter lines for long-form descriptions."""
+    marks: list[tuple[float, str]] = [(0.0, "Hook")]
+    # first setting change after the hook
+    first_bg = (events[0].get("bg") if events else "") or ""
+    for ev in events:
+        bg = ev.get("bg") or first_bg
+        if bg and bg != first_bg and ev.get("start", 0) >= 8:
+            marks.append((ev["start"], "Babak 1"))
+            break
+    ghost_kinds = {"pocong", "nyai", "cilik", "rang"}
+    for ev in events:
+        if ev.get("who") in ghost_kinds:
+            marks.append((max(0.0, ev["start"] - 0.4), "Pertemuan"))
+            break
+    for ev in events:
+        if ev.get("scare"):
+            tmark = ev["start"]
+            if all(abs(tmark - m[0]) > 5 for m in marks):
+                marks.append((tmark, "Kejutan"))
+            break
+    if duration > 40:
+        twist_t = duration * 0.72
+        if all(abs(twist_t - m[0]) > 8 for m in marks):
+            marks.append((twist_t, "Twist"))
+        if duration > TITLE_DUR + END_DUR + 8:
+            marks.append((max(0.0, duration - END_DUR), "Penutup"))
+    # unique, sorted, in range
+    out: list[tuple[float, str]] = []
+    seen = set()
+    for when, label in sorted(marks, key=lambda x: x[0]):
+        if when < 0 or when >= duration:
+            continue
+        key = int(when)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append((when, label))
+    lines = []
+    for when, label in out:
+        sec = max(0, int(when))
+        lines.append(f"{sec // 60}:{sec % 60:02d} {label}")
+    return lines
+
+
+def yt_description(story: dict, short: bool = False, chapters: list[str] | None = None) -> str:
     hook = story.get("hook") or ""
     logline = story.get("logline") or ""
     kind = "Short" if short else "kartun horor"
@@ -471,16 +521,19 @@ def yt_description(story: dict, short: bool = False) -> str:
         "",
         f"Cerita {kind} original dari channel {CHANNEL}. Horor-misteri dengan bumbu komedi, tokoh tetap, dan ending twist.",
         "",
+    ]
+    if chapters and not short:
+        lines += ["Babak:", *chapters, ""]
+    lines += [
         "Video ini menampilkan naskah, suara, dan animasi yang dibuat dengan bantuan komputer/AI, "
         "lalu disunting untuk channel ini. Suaranya memakai teks-ke-suara gratis, bukan kloning suara orang sungguhan. "
         "Cerita bersifat fiksi.",
         "",
         "Musik latar: FreePD (CC0).",
         "",
-        "#KartunHantu #AnimasiHoror #HORORMISTERI #CeritaHororIndonesia #KisahKlasik",
+        "#KartunHantu #AnimasiHoror #HORORMISTERI #CeritaHororIndonesia #PararelStory",
     ]
     return "\n".join(lines)
-
 
 def yt_tags(story: dict) -> list[str]:
     extra = []
@@ -612,14 +665,14 @@ def _concat_wavs(parts: list[Path], dest: Path) -> None:
 
 def build_sfx(work: Path, kind: str) -> Path:
     dest = work / f"sfx_{kind}.wav"
+    if dest.is_file() and dest.stat().st_size > 400:
+        return dest
     if kind == "knock":
-        # three soft knocks
         _run([
             "ffmpeg", "-y",
             "-f", "lavfi", "-i", "anoisesrc=r=44100:a=0.4:color=brown:d=1.2",
             "-filter_complex",
             "highpass=f=200,lowpass=f=900,volume=3,"
-            "aloop=loop=0,"
             "aecho=0.8:0.7:40:0.3,"
             "afade=t=in:st=0:d=0.02,afade=t=out:st=0.12:d=0.08,"
             "asplit=3[a][b][c];"
@@ -627,7 +680,7 @@ def build_sfx(work: Path, kind: str) -> Path:
             "[a1][b1][c1]amix=inputs=3:dropout_transition=0,volume=1.4,alimiter=limit=0.9",
             "-t", "1.1", "-ac", "2", str(dest),
         ], timeout=30)
-    elif kind == "scare":
+    elif kind in {"scare", "sting"}:
         _run([
             "ffmpeg", "-y",
             "-f", "lavfi", "-i", "sine=frequency=70:duration=0.55",
@@ -638,6 +691,34 @@ def build_sfx(work: Path, kind: str) -> Path:
             "[a][b][c]amix=inputs=3,afade=t=out:st=0.25:d=0.3,alimiter=limit=0.95",
             "-t", "0.6", "-ac", "2", str(dest),
         ], timeout=30)
+    elif kind == "wind":
+        _run([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "anoisesrc=r=44100:a=0.25:color=pink:d=2.4",
+            "-af", "bandpass=f=400:width_type=h:w=500,afade=t=in:d=0.3,afade=t=out:st=1.8:d=0.5,volume=0.55",
+            "-t", "2.4", "-ac", "2", str(dest),
+        ], timeout=30)
+    elif kind == "footsteps":
+        _run([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "anoisesrc=r=44100:a=0.35:color=brown:d=2.0",
+            "-filter_complex",
+            "highpass=f=250,lowpass=f=800,volume=2.2,afade=t=in:d=0.02,afade=t=out:st=0.08:d=0.06,"
+            "asplit=4[a][b][c][d];"
+            "[a]adelay=0|0[a1];[b]adelay=320|320[b1];[c]adelay=640|640[c1];[d]adelay=980|980[d1];"
+            "[a1][b1][c1][d1]amix=inputs=4:dropout_transition=0,volume=1.1,alimiter=limit=0.9",
+            "-t", "1.6", "-ac", "2", str(dest),
+        ], timeout=30)
+    elif kind == "creak":
+        _run([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "sine=frequency=220:duration=0.9",
+            "-f", "lavfi", "-i", "anoisesrc=r=44100:a=0.2:color=brown:d=0.9",
+            "-filter_complex",
+            "[0]vibrato=f=6:d=0.6,volume=0.35[a];[1]bandpass=f=600:width_type=h:w=400,volume=0.4[b];"
+            "[a][b]amix=inputs=2,afade=t=in:d=0.1,afade=t=out:st=0.55:d=0.3",
+            "-t", "0.9", "-ac", "2", str(dest),
+        ], timeout=30)
     else:  # whoosh / hop
         _run([
             "ffmpeg", "-y",
@@ -646,7 +727,6 @@ def build_sfx(work: Path, kind: str) -> Path:
             "-t", "0.35", "-ac", "2", str(dest),
         ], timeout=30)
     return dest
-
 
 def pick_music() -> Path:
     candidates = [BASE / "music" / rel for rel in HORROR_MUSIC]
@@ -768,143 +848,242 @@ def revealed_cast(events: list[dict], t: float, story: dict) -> list[str]:
     return humans + ghosts
 
 
-def layout_for(names: list[str], vertical: bool, speaker: str) -> dict[str, dict]:
-    """x,y,h fractions / pixels later. Keep speaker slightly forward."""
+def layout_for(names: list[str], vertical: bool, speaker: str, shot: str = "medium") -> dict[str, dict]:
+    """Place characters for a shot. Generated sheets already face camera; avoid default flips."""
     n = max(1, len(names))
     out: dict[str, dict] = {}
-    if vertical:
-        if n <= 2:
-            xs, ys = [0.28, 0.72], [0.80, 0.80]
+    if shot in {"close", "reaction"} and n >= 1:
+        # tight bust: feet below the frame so the face fills the shot
+        if vertical:
+            xs, ys, h = [0.50], [0.98], 0.82
         else:
-            xs, ys = [0.22, 0.78, 0.50, 0.32, 0.68], [0.82, 0.82, 0.68, 0.82, 0.82]
-        h = 0.40
-    else:
-        if n == 1:
-            xs, ys = [0.50], [0.92]
-        elif n == 2:
-            xs, ys = [0.32, 0.68], [0.92, 0.92]
+            # Keep a little headroom (y - h_frac ≈ 0.04) so hair is not cropped.
+            xs, ys, h = [0.52], [1.32], 1.28
+        names = names[:1]
+    elif shot == "medium":
+        if vertical:
+            xs, ys, h = ([0.50] if n == 1 else [0.30, 0.72]), ([0.84] if n == 1 else [0.84, 0.84]), (0.55 if n == 1 else 0.50)
         else:
-            xs, ys = [0.22, 0.50, 0.78, 0.36, 0.64], [0.92, 0.92, 0.92, 0.92, 0.92]
-        h = 0.70
+            xs, ys, h = ([0.50] if n == 1 else [0.32, 0.70]), ([0.98] if n == 1 else [0.98, 0.98]), (0.88 if n == 1 else 0.82)
+        names = names[:2]
+    elif shot == "insert_door":
+        return {}
+    else:  # wide
+        if vertical:
+            xs, ys, h = [0.24, 0.76, 0.50, 0.36, 0.64], [0.84, 0.84, 0.72, 0.84, 0.84], 0.42
+        else:
+            xs, ys, h = [0.22, 0.50, 0.78, 0.36, 0.64], [0.94, 0.94, 0.94, 0.94, 0.94], 0.62
     for i, name in enumerate(names):
         out[name] = {
             "x": xs[i % len(xs)],
             "y": ys[i % len(ys)],
-            "h_frac": h * (1.06 if name == speaker else 1.0) * (0.85 if cartoon.CHARS.get(name, {}).get("kind") == "tuyul" else 1.0),
-            "flip": i == 1 or name in {"nyai", "mira"},
+            "h_frac": h * (1.05 if name == speaker else 1.0) * (0.85 if cartoon.CHARS.get(name, {}).get("kind") == "tuyul" else 1.0),
+            "flip": False,
         }
     return out
+
+def _cam_for(shot: str, focus_x: float, scare: bool, idx: int, t0: float, t1: float, bg: str) -> dict:
+    # Alternate push-in / pull-out so no shot sits still.
+    inward = (idx % 2 == 0)
+    if shot == "close" or shot == "reaction":
+        z0, z1 = (1.20, 1.30) if inward else (1.28, 1.18)
+        cx, cy = focus_x if focus_x else 0.50, 0.40
+        dx, dy = 0.03, 0.02
+    elif shot == "insert_door":
+        z0, z1 = 1.22, 1.34
+        if bg == "kos":
+            cx, cy = 0.18, 0.42
+        else:
+            cx, cy = 0.50, 0.42
+        dx, dy = 0.02, 0.015
+    elif shot == "wide":
+        z0, z1 = (1.05, 1.12) if inward else (1.12, 1.05)
+        cx, cy, dx, dy = 0.50, 0.50, 0.04, 0.02
+    else:
+        z0, z1 = (1.10, 1.18) if inward else (1.18, 1.10)
+        cx, cy = focus_x if focus_x else 0.50, 0.46
+        dx, dy = 0.03, 0.02
+    cam = {
+        "t0": t0, "t1": t1,
+        "zoom0": z0, "zoom1": z1,
+        "cx0": cx - dx / 2, "cx1": cx + dx / 2,
+        "cy0": cy - dy / 2, "cy1": cy + dy / 2,
+        "punch": 1.22 if scare else 1.0,
+        "shake": 1.0 if scare else 0.0,
+    }
+    return cam
+
+
+def _shot_cast(shot: str, focus: str | None, revealed: list[str], speaker: str) -> list[str]:
+    if shot == "insert_door":
+        return []
+    if shot in {"close", "reaction"}:
+        if focus and focus in revealed:
+            return [focus]
+        if speaker in revealed:
+            return [speaker]
+        return revealed[:1]
+    if shot == "medium":
+        names = []
+        if focus and focus in revealed:
+            names.append(focus)
+        for n in revealed:
+            if n not in names:
+                names.append(n)
+            if len(names) == 2:
+                break
+        return names or revealed[:2]
+    return list(revealed)
+
+
+def _split_shots(ev: dict, idx: int, revealed: list[str], has_knock: bool) -> list[dict]:
+    """Break one dialogue line into 2-5s cinematic shots."""
+    t0, t1 = ev["start"], ev["end"]
+    dur = max(0.2, t1 - t0)
+    who = ev.get("who") or "narrator"
+    scare = bool(ev.get("scare"))
+    text = (ev.get("text") or "").lower()
+    shots: list[tuple[float, float, str, str | None, bool]] = []
+    humans = [n for n in revealed if cartoon.CHARS.get(n, {}).get("kind") == "human"]
+    reactor = next((n for n in humans if n != who), (humans[0] if humans else None))
+
+    # Door inserts only on narrator beats, so character dialogue (especially the hook) stays on screen.
+    if has_knock and who == "narrator":
+        mid = t0 + min(1.4, max(0.9, dur * 0.35))
+        shots.append((t0, mid, "insert_door", None, False))
+        t0 = mid
+
+    if t0 >= t1 - 0.05:
+        return [{"t0": ev["start"], "t1": ev["end"], "shot": "medium", "focus": who if who != "narrator" else None, "scare": scare}]
+
+    if scare:
+        mid = t0 + min(2.2, max(1.6, (t1 - t0) * 0.5))
+        shots.append((t0, mid, "close", who if who != "narrator" else (revealed[-1] if revealed else None), True))
+        if mid < t1 - 0.3 and reactor:
+            shots.append((mid, t1, "reaction", reactor, False))
+        else:
+            shots.append((mid, t1, "medium", who if who != "narrator" else None, False))
+    elif who == "narrator":
+        shots.append((t0, t1, "wide", None, False))
+    elif dur >= 3.2:
+        cut = t0 + max(2.0, min(4.0, dur * 0.55))
+        first = "close" if idx % 2 == 0 else "medium"
+        shots.append((t0, cut, first, who, False))
+        shots.append((cut, t1, "reaction" if reactor else "medium", reactor or who, False))
+    else:
+        kind = "close" if idx % 3 == 0 else "medium"
+        shots.append((t0, t1, kind, who, False))
+
+    # hard-split anything longer than 5s
+    final = []
+    for a, b, kind, focus, sc in shots:
+        if b - a <= 5.0:
+            final.append({"t0": a, "t1": b, "shot": kind, "focus": focus, "scare": sc})
+            continue
+        mid = a + (b - a) / 2
+        final.append({"t0": a, "t1": mid, "shot": kind, "focus": focus, "scare": sc})
+        alt = "reaction" if kind == "close" and reactor else ("close" if kind != "close" else "medium")
+        final.append({"t0": mid, "t1": b, "shot": alt, "focus": (reactor or focus), "scare": False})
+    return final
 
 
 def build_plans(story: dict, events: list[dict], total: float, fps: int, W: int, H: int,
                 mouth: dict[str, list[int]]) -> list[dict]:
     vertical = H > W
-    title_dur = 3.2 if total > 40 else 2.4
-    end_dur = 2.8 if total > 40 else 2.0
+    title_dur = TITLE_DUR
+    end_dur = END_DUR
     plans: list[dict] = []
+    first_bg = (events[0].get("bg") if events else None) or story.get("setting") or "kos"
     plans.append({
         "kind": "title", "t0": 0.0, "t1": title_dur,
-        "title": story["title"], "hook": story["hook"], "vertical": vertical,
+        "title": story["title"], "hook": story["hook"], "vertical": vertical, "bg": first_bg,
     })
-    cast = present_cast(story)
-    for ev in events:
-        t0, t1 = ev["start"], ev["end"]
+    for i, ev in enumerate(events):
         who = ev["who"]
-        scare = bool(ev.get("scare"))
         bg = ev.get("bg") or story.get("setting") or "kos"
-        # camera: punch speaker, scare zoom+shake
-        cam = {"zoom": 1.07, "cx": 0.50, "cy": 0.52, "pan": 0.015, "punch": 1.0, "shake": 0.0}
-        if who != "narrator":
-            cam["punch"] = 1.08
-            lay = layout_for(cast, vertical, who)
-            if who in lay:
-                cam["cx"] = 0.5 + (lay[who]["x"] - 0.5) * 0.25
-        if scare:
-            cam["punch"] = 1.22
-            cam["shake"] = 1.0
-        # character states — we store a template; per-frame mouth is applied in expand
-        ev_plan = {
-            "kind": "scene", "t0": t0, "t1": t1, "bg": bg, "vertical": vertical,
-            "cam": cam, "speaker": who, "line": ev["text"], "scare": scare,
-            "action": ev.get("action") or DEFAULT_ACTIONS.get(who, "talk"),
-            "cast": revealed_cast(events, t0, story), "who": who,
-        }
-        plans.append(ev_plan)
-    # fill any gap before end card with last scene hold
+        revealed = revealed_cast(events, ev["start"], story)
+        text = ev.get("text") or ""
+        has_knock = bool(ev.get("sfx") == "knock" or "ketuk" in text.lower() or "ngetuk" in text.lower())
+        for s_i, shot in enumerate(_split_shots(ev, i, revealed, has_knock)):
+            st0, st1 = shot["t0"], shot["t1"]
+            kind = shot["shot"]
+            focus = shot["focus"]
+            scare_shot = bool(shot["scare"])
+            names = _shot_cast(kind, focus, revealed, who)
+            lay = layout_for(names, vertical, who if who != "narrator" else "", shot=kind)
+            focus_x = lay.get(focus or "", {}).get("x", 0.50)
+            cam = _cam_for(kind, focus_x, scare_shot, i * 10 + s_i, st0, st1, bg)
+            step = 2 / fps
+            t = st0
+            while t < st1 - 1e-6:
+                tn = min(st1, t + step)
+                mid = 0.5 * (t + tn)
+                fi = min(len(next(iter(mouth.values()), [])) - 1, max(0, int(mid * fps)))
+                scare_now = bool(scare_shot and (mid - ev["start"]) < 0.7)
+                flash = 0.0
+                if scare_shot and (mid - ev["start"]) < 0.12:
+                    flash = 1.0 - (mid - ev["start"]) / 0.12
+                cam_now = dict(cam)
+                if scare_now:
+                    cam_now["punch"] = 1.22
+                    cam_now["shake"] = 1.0
+                elif mid - ev["start"] > 0.7 and ev.get("scare"):
+                    cam_now["punch"] = 1.06
+                    cam_now["shake"] = 0.0
+                chars = []
+                for name in names:
+                    lvl = 0
+                    shape = 0
+                    if name == who and who in mouth and 0 <= fi < len(mouth[who]):
+                        lvl = mouth[who][fi]
+                        shape = vowel_shape(ev["text"])
+                    action = ev.get("action") or DEFAULT_ACTIONS.get(name, "idle")
+                    if name != who:
+                        # listener reaction: stay tense around knocks and scares
+                        if scare_now or ev.get("scare") or ev.get("action") in {"scared", "scare"}:
+                            action = "scared" if name in {"raka", "mira", "lestari"} else "idle"
+                        elif ev.get("sfx") == "knock" or "ketuk" in (ev.get("text") or "").lower() or "ngetuk" in (ev.get("text") or "").lower():
+                            action = "scared" if name in {"raka", "mira"} else "idle"
+                        else:
+                            action = "idle"
+                    if scare_now and name == who:
+                        action = "scare"
+                    loc = lay.get(name, {"x": 0.5, "y": 0.96, "h_frac": 0.8, "flip": False})
+                    chars.append({
+                        "name": name,
+                        "x": loc["x"],
+                        "y": loc["y"],
+                        "h": H * loc["h_frac"],
+                        "lvl": lvl,
+                        "shape": shape,
+                        "blink": blink_at(mid, name) and not scare_now,
+                        "scare": scare_now and name == who,
+                        "action": action,
+                        "flip": loc["flip"],
+                    })
+                plans.append({
+                    "kind": "scene", "t0": t, "t1": tn, "bg": bg, "vertical": vertical,
+                    "cam": cam_now, "speaker": who, "line": ev["text"], "flash": flash,
+                    "chars": chars, "shot": kind,
+                })
+                t = tn
     last_t = plans[-1]["t1"] if plans else title_dur
+    last_bg = first_bg
+    for ev in reversed(events):
+        if ev.get("bg"):
+            last_bg = ev["bg"]
+            break
     end_t0 = max(last_t, total - end_dur)
     if end_t0 < total:
-        plans.append({"kind": "end", "t0": end_t0, "t1": total, "vertical": vertical})
-    # Expand scene plans into short slices so mouth/blink/flash can change
-    # without sending huge arrays through every frame lookup.
-    expanded: list[dict] = []
-    for plan in plans:
-        if plan["kind"] != "scene":
-            expanded.append(plan)
-            continue
-        t0, t1 = plan["t0"], plan["t1"]
-        who = plan["who"]
-        cast = plan["cast"]
-        step = 2 / fps  # on twos
-        t = t0
-        while t < t1 - 1e-6:
-            tn = min(t1, t + step)
-            mid = 0.5 * (t + tn)
-            fi = min(len(next(iter(mouth.values()), [])) - 1, max(0, int(mid * fps)))
-            scare_now = bool(plan["scare"] and (mid - t0) < 0.7)
-            flash = 0.0
-            if plan["scare"] and (mid - t0) < 0.12:
-                flash = 1.0 - (mid - t0) / 0.12
-            cam = dict(plan["cam"])
-            if scare_now:
-                cam["punch"] = 1.22
-                cam["shake"] = 1.0
-            elif mid - t0 > 0.7 and plan["scare"]:
-                cam["punch"] = 1.08
-                cam["shake"] = 0.0
-            lay = layout_for(cast, vertical, who if who != "narrator" else "")
-            chars = []
-            for name in cast:
-                lvl = 0
-                shape = 0
-                if name == who and who in mouth and 0 <= fi < len(mouth[who]):
-                    lvl = mouth[who][fi]
-                    shape = vowel_shape(plan["line"])
-                action = plan["action"] if name == who else "idle"
-                if scare_now and name == who:
-                    action = "scare"
-                elif scare_now and name in {"raka", "mira", "lestari"}:
-                    action = "scared"
-                loc = lay.get(name, {"x": 0.5, "y": 0.92, "h_frac": 0.7, "flip": False})
-                chars.append({
-                    "name": name,
-                    "x": loc["x"],
-                    "y": loc["y"],
-                    "h": H * loc["h_frac"],
-                    "lvl": lvl,
-                    "shape": shape,
-                    "blink": blink_at(mid, name) and not scare_now,
-                    "scare": scare_now and name == who,
-                    "action": action,
-                    "flip": loc["flip"],
-                })
-            expanded.append({
-                "kind": "scene", "t0": t, "t1": tn, "bg": plan["bg"], "vertical": vertical,
-                "cam": cam, "speaker": who, "line": plan["line"], "flash": flash,
-                "chars": chars,
-            })
-            t = tn
-    return expanded
-
-
-# ---------------------------------------------------------------- render pipeline
+        plans.append({"kind": "end", "t0": end_t0, "t1": total, "vertical": vertical, "bg": last_bg})
+    return plans
 
 def render_dialogue(story: dict, work: Path, fps: int = 24, vertical: bool = False,
                     max_seconds: float | None = None) -> tuple[Path, Path, float, list[dict]]:
     """TTS all lines, mix audio, render cartoon. Returns video, audio, duration, events."""
     work.mkdir(parents=True, exist_ok=True)
-    title_dur = 3.2
-    end_dur = 2.8
+    title_dur = TITLE_DUR
+    end_dur = END_DUR
     parts: list[Path] = []
     events: list[dict] = []
     # opening silence under the title card
@@ -914,6 +1093,12 @@ def render_dialogue(story: dict, work: Path, fps: int = 24, vertical: bool = Fal
     cursor = title_dur
     sfx_events: list[tuple[float, Path]] = []
     sfx_cache: dict[str, Path] = {}
+    # Hook sting/knock under the title so the first 10s already move
+    first = (story.get("lines") or [{}])[0]
+    hook_kind = first.get("sfx") or ("knock" if any(w in (first.get("text") or "").lower() for w in ("ketuk", "ngetuk")) else "")
+    if hook_kind:
+        sfx_cache[hook_kind] = build_sfx(work, hook_kind)
+        sfx_events.append((0.28, sfx_cache[hook_kind]))
 
     for i, line in enumerate(story["lines"]):
         if max_seconds and cursor > max_seconds - end_dur - 2:
@@ -938,17 +1123,33 @@ def render_dialogue(story: dict, work: Path, fps: int = 24, vertical: bool = Fal
             "wav": str(wav),
         })
         sfx_kind = line.get("sfx") or ""
+        low = (line.get("text") or "").lower()
+        if not sfx_kind:
+            if line.get("scare"):
+                sfx_kind = "scare"
+            elif any(w in low for w in ("ketuk", "ngetuk", "ketukan")):
+                sfx_kind = "knock"
+            elif any(w in low for w in ("pintu", "engsel", "creak")):
+                sfx_kind = "creak"
+            elif any(w in low for w in ("naik", "langkah", "jalan")):
+                sfx_kind = "footsteps"
+        # hallway atmosphere
+        if (line.get("bg") == "lorong") and i > 0 and story["lines"][i - 1].get("bg") != "lorong":
+            if "wind" not in sfx_cache:
+                sfx_cache["wind"] = build_sfx(work, "wind")
+            sfx_events.append((cursor, sfx_cache["wind"]))
         if sfx_kind:
             if sfx_kind not in sfx_cache:
                 sfx_cache[sfx_kind] = build_sfx(work, sfx_kind)
             when = cursor if sfx_kind != "scare" else cursor
-            # knock slightly before the line if narrator mentions it; otherwise on start
-            sfx_events.append((max(title_dur, when - (0.15 if sfx_kind == "scare" else 0.0)), sfx_cache[sfx_kind]))
+            sfx_events.append((max(0.0, when - (0.12 if sfx_kind == "scare" else 0.0)), sfx_cache[sfx_kind]))
         parts.append(wav)
         cursor += dur
-        gap = 0.55 if line.get("scare") else 0.28
+        gap = 0.62 if line.get("scare") else 0.32
         if i + 1 < len(story["lines"]) and story["lines"][i + 1].get("scare"):
-            gap = 0.7
+            gap = 0.85
+        elif i == 0:
+            gap = 0.38
         sil = work / f"gap_{i:03d}.wav"
         _make_silence(sil, gap)
         parts.append(sil)
@@ -1020,7 +1221,7 @@ def consent_url() -> str:
 
 
 def load_horror_credentials() -> dict | None:
-    """Load the Kisah Klasik refresh token only. Never falls back to Rosa/Kids tokens."""
+    """Load the Pararel Story refresh token only. Never falls back to Rosa/Kids tokens."""
     cid, csec = _client_secret()
     env_refresh = (os.environ.get("YT_HORROR_REFRESH_TOKEN") or "").strip()
     file_refresh = ""
@@ -1052,7 +1253,7 @@ def exchange_callback(callback: str) -> Path:
         raise SystemExit("URL callback tidak berisi parameter code.")
     if state and state != OAUTH_STATE:
         log("WARN", f"state callback ({state}) beda dari yang diharapkan ({OAUTH_STATE}).")
-    work = Path(tempfile.mkdtemp(prefix="kk_ex_"))
+    work = Path(tempfile.mkdtemp(prefix="ps_ex_"))
     try:
         body = work / "body"
         out = work / "out"
@@ -1092,7 +1293,7 @@ def exchange_callback(callback: str) -> Path:
     finally:
         shutil.rmtree(work, ignore_errors=True)
     print(
-        "Refresh token channel Kisah Klasik disimpan di secrets/yt_horror_token.json (tidak di-commit). "
+        "Refresh token channel Pararel Story disimpan di secrets/yt_horror_token.json (tidak di-commit). "
         "Pasang sebagai GitHub secret YT_HORROR_REFRESH_TOKEN — jangan pakai YT_REFRESH_TOKEN atau YT_KIDS_REFRESH_TOKEN. "
         "Contoh (nilai tidak ditampilkan):\n"
         "  python -c \"import json;from pathlib import Path;print(json.loads(Path('secrets/yt_horror_token.json').read_text())['refresh_token'], end='')\" | gh secret set YT_HORROR_REFRESH_TOKEN",
@@ -1101,17 +1302,67 @@ def exchange_callback(callback: str) -> Path:
     return HORROR_TOKEN_FILE
 
 
+def verify_horror_channel(access_token: str) -> dict:
+    """Abort uploads unless the token is the Pararel Story channel."""
+    work = Path(tempfile.mkdtemp(prefix="ps_ch_"))
+    try:
+        hdr = work / "hdr"
+        out = work / "out"
+        hdr.write_text(f"Authorization: Bearer {access_token}\n", encoding="utf-8")
+        hdr.chmod(0o600)
+        proc = subprocess.run(
+            [
+                "curl", "-sS", "-L",
+                "https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true",
+                "-H", f"@{hdr}",
+                "-o", str(out), "-w", "%{http_code}",
+            ],
+            capture_output=True, text=True, timeout=45,
+        )
+        http = (proc.stdout or "0").strip()
+        raw = out.read_text(encoding="utf-8") if out.is_file() else ""
+        try:
+            data = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            data = {}
+        items = data.get("items") if isinstance(data, dict) else []
+        if proc.returncode != 0 or not items:
+            return {
+                "ok": False,
+                "error": f"Gagal memverifikasi channel Pararel Story (HTTP {http or '?'}). Upload dibatalkan.",
+            }
+        item = items[0] if isinstance(items[0], dict) else {}
+        cid = str(item.get("id") or "")
+        title = str((item.get("snippet") or {}).get("title") or "")
+        handle = str((item.get("snippet") or {}).get("customUrl") or "")
+        if cid != EXPECTED_CHANNEL_ID:
+            return {
+                "ok": False,
+                "error": (
+                    f"Token YouTube bukan channel Pararel Story ({EXPECTED_CHANNEL_ID}). "
+                    f"Dapat id={cid or 'unknown'}. Upload dibatalkan. Tidak memakai token Rosa/Kids."
+                ),
+            }
+        log("INFO", f"Channel guard OK: {EXPECTED_CHANNEL_ID} {title} {handle}".strip())
+        return {"ok": True, "id": cid, "title": title}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def publish_horror(video: Path, title: str, description: str, tags: list[str], as_short: bool) -> dict:
     creds = load_horror_credentials()
     if not creds:
         return {
             "ok": False, "skipped": True, "kind": "missing",
-            "error": "Token channel Kisah Klasik belum ada (YT_HORROR_REFRESH_TOKEN / secrets/yt_horror_token.json).",
+            "error": "Token channel Pararel Story belum ada (YT_HORROR_REFRESH_TOKEN / secrets/yt_horror_token.json).",
         }
     import youtube_upload
     access, err = youtube_upload.refresh_access_token(creds)
     if not access:
         return err if isinstance(err, dict) else {"ok": False, "kind": "auth", "error": "Gagal refresh token horror."}
+    guard = verify_horror_channel(access)
+    if not guard.get("ok"):
+        return {"ok": False, "skipped": True, "kind": "channel_guard", "error": guard.get("error") or "Channel guard gagal."}
     return youtube_upload.upload_short(
         video, title, description,
         category_id=CATEGORY_ENTERTAINMENT,
@@ -1122,11 +1373,8 @@ def publish_horror(video: Path, title: str, description: str, tags: list[str], a
         tags=tags,
     )
 
-
-# ---------------------------------------------------------------- CLI
-
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Render (and optionally upload) one Kisah Klasik cartoon")
+    p = argparse.ArgumentParser(description="Render (and optionally upload) one Pararel Story cartoon")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("auth-url", help="Print the Google consent URL (state=horror_channel)")
     p_ex = sub.add_parser("exchange", help="Exchange a callback URL for secrets/yt_horror_token.json")
@@ -1165,7 +1413,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.sample and not args.force and not args.dry_run:
         rec = already_today(posted)
         if rec:
-            log("INFO", f"Sudah ada unggahan Kisah Klasik hari ini ({rec.get('id')}); lewati.")
+            log("INFO", f"Sudah ada unggahan Pararel Story hari ini ({rec.get('id')}); lewati.")
             return 0
 
     used = used_story_ids(posted)
@@ -1175,16 +1423,17 @@ def main(argv: list[str] | None = None) -> int:
         story = generate_story(sample=bool(args.sample), used=used)
     log("INFO", f"Using story {story['id']}: {story['title']} — {story['hook']}")
 
-    work = Path(tempfile.mkdtemp(prefix="kisah_klasik_"))
-    long_out = Path(args.out) if args.out else Path("/workspace/horror_sample.mp4" if args.sample else work / "kisah_klasik.mp4")
+    work = Path(tempfile.mkdtemp(prefix="pararel_story_"))
+    long_out = Path(args.out) if args.out else Path("/workspace/horror_sample_v2.mp4" if args.sample else work / "pararel_story.mp4")
     short_out = Path(args.short_out) if args.short_out else (
-        Path("/workspace/horror_short_sample.mp4") if args.sample else work / "kisah_klasik_short.mp4"
+        Path("/workspace/horror_short_sample_v2.mp4") if args.sample else work / "pararel_story_short.mp4"
     )
 
     try:
+        long_ev: list[dict] = []
         if not args.short_only:
             max_s = SAMPLE_MAX if args.sample else None
-            video, _audio, dur, _ev = render_dialogue(story, work / "long", fps=24, vertical=False, max_seconds=max_s)
+            video, _audio, dur, long_ev = render_dialogue(story, work / "long", fps=24, vertical=False, max_seconds=max_s)
             long_out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(video, long_out)
             log("INFO", f"Wrote {long_out} ({dur:.1f}s)")
@@ -1201,12 +1450,12 @@ def main(argv: list[str] | None = None) -> int:
             log("INFO", f"Wrote {short_out} ({dur:.1f}s)")
 
         if args.dry_run:
-            log("INFO", "Dry-run: tidak unggah ke YouTube (default sampai token channel Kisah Klasik ada).")
+            log("INFO", "Dry-run: tidak unggah ke YouTube (default sampai sample v2 disetujui).")
             return 0
 
         creds = load_horror_credentials()
         if not creds:
-            log("WARN", "Upload diminta, tapi token Kisah Klasik belum ada. Tidak unggah. Tidak menyentuh token Rosa/Kids.")
+            log("WARN", "Upload diminta, tapi token Pararel Story belum ada. Tidak unggah. Tidak menyentuh token Rosa/Kids.")
             return 0
 
         results = []
@@ -1215,7 +1464,8 @@ def main(argv: list[str] | None = None) -> int:
             dur = ffprobe_duration(long_out)
             if dur >= 15 * 60:
                 log("WARN", f"Video {dur:.1f}s mungkin ditolak kanal belum terverifikasi (batas 15:00). Tetap mencoba jika --upload.")
-            res = publish_horror(long_out, yt_title(story, short=False), yt_description(story, short=False), yt_tags(story), as_short=False)
+            chapters = yt_chapters(long_ev, dur) if long_ev else []
+            res = publish_horror(long_out, yt_title(story, short=False), yt_description(story, short=False, chapters=chapters), yt_tags(story), as_short=False)
             log("INFO", f"Upload long ok={res.get('ok')} skipped={res.get('skipped')} error={res.get('error') or ''}")
             results.append(("long", res))
         if (args.sample or args.short_only) and short_out.is_file():

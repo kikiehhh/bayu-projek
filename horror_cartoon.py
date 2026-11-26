@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Simple 2D cut-out cartoon renderer for the Kisah Klasik channel.
+"""2D cut-out cartoon renderer for the Pararel Story channel.
 
 Original Indonesian human + folklore-spirit designs (not copies of any
-existing YouTube cast). Limited animation in the same spirit as the Kids
-Family articulated rig: procedural bodies, IK-ish arms, lip flap, blinks,
-hops/floats, camera pans/zooms, and jump-scare punches.
-
-This is Flash-like limited animation, not hand-drawn studio 2D.
+existing YouTube cast). Prefers cached generated character sheets and
+painted background plates in horror_assets/, with a procedural fallback.
+Limited animation: expression swaps, lip flap, hops, bob/breathing,
+Ken Burns camera, flicker, fog, and jump-scare punches.
 """
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ FONT_UI = Path("/usr/share/fonts/truetype/sand-box/google/Sarabun/Sarabun-Bold.t
 FONT_BODY = Path("/usr/share/fonts/truetype/sand-box/google/Sarabun/Sarabun-Medium.ttf")
 FONT_FALLBACK = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
-CHANNEL = "Kisah Klasik"
+CHANNEL = "Pararel Story"
 
 # Display names (original; not taken from any existing cartoon).
 NAMES = {
@@ -92,6 +91,52 @@ CHARS = {
 }
 
 BACKGROUNDS = ("kos", "lorong", "kampung", "rumah_tua", "kuburan")
+
+ASSET_DIR = BASE / "horror_assets"
+EXPRS = ("normal", "talk", "kaget", "takut", "ketawa")
+
+
+def _asset_cutout_path(name: str, expr: str) -> Path | None:
+    for key in (f"{name}_{expr}", f"{name}_normal"):
+        path = ASSET_DIR / "chars" / f"{key}.png"
+        if path.is_file():
+            return path
+    return None
+
+
+@lru_cache(maxsize=64)
+def _asset_cutout(name: str, expr: str) -> Image.Image | None:
+    path = _asset_cutout_path(name, expr)
+    if path is None:
+        return None
+    return Image.open(path).convert("RGBA")
+
+
+@lru_cache(maxsize=16)
+def _asset_bg(name: str) -> Image.Image | None:
+    path = ASSET_DIR / "bg" / f"{name}.jpg"
+    if not path.is_file():
+        path = ASSET_DIR / "bg" / f"{name}.png"
+    if path.is_file():
+        return Image.open(path).convert("RGB")
+    return None
+
+
+def expr_for(action: str, lvl: int = 0, scare: bool = False) -> str:
+    if scare or action in {"scare", "kaget"}:
+        return "kaget"
+    if action in {"scared", "takut"}:
+        return "takut"
+    if action in {"laugh", "ketawa"}:
+        return "ketawa"
+    if lvl >= 2 or action in {"talk", "point", "wave"}:
+        return "talk"
+    return "normal"
+
+
+def has_asset(name: str, expr: str = "normal") -> bool:
+    return _asset_cutout_path(name, expr) is not None
+
 
 
 def _font(path: Path, size: int) -> ImageFont.FreeTypeFont:
@@ -356,11 +401,11 @@ def draw_background(name: str, W: int, H: int, t: float = 0.0) -> Image.Image:
 
 @lru_cache(maxsize=16)
 def background_plate(name: str, W: int, H: int) -> Image.Image:
-    # Static plate (lorong flicker is applied later as a multiply).
+    # Prefer painted cache plates (kept large for Ken Burns). Fallback is procedural.
+    asset = _asset_bg(name if name in BACKGROUNDS else "kos")
+    if asset is not None:
+        return asset
     return draw_background(name, W, H, t=0.0)
-
-
-# ---------------------------------------------------------------- characters
 
 def _mouth_box(mx, my, lvl: int, shape: int, scare: bool = False):
     """shape 0=open A, 1=wide E/I, 2=round O/U. lvl 0..4."""
@@ -909,10 +954,20 @@ def pose_for(name: str, action: str, t: float, speaking: bool) -> dict:
 @lru_cache(maxsize=1024)
 def cached_character(name: str, height_px: int, lvl: int, shape: int, blink: bool,
                      scare: bool, action: str, flip: bool, tick: int) -> Image.Image:
-    """Cache poses at 8 ticks/sec so daily renders stay tractable."""
+    """Prefer generated cutouts; fall back to procedural poses."""
+    expr = expr_for(action, lvl, scare)
+    cut = _asset_cutout(name, expr)
+    if cut is None and expr != "normal":
+        cut = _asset_cutout(name, "normal")
+    if cut is not None:
+        height_px = max(8, int(height_px))
+        k = height_px / float(cut.height)
+        im = cut.resize((max(1, int(cut.width * k)), height_px), Image.LANCZOS)
+        if flip:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        return im
     return draw_character(name, float(height_px), lvl, shape, blink, scare,
                           pose=None, flip=flip, action=action, t=tick / 8.0)
-
 
 def draw_character(name: str, height_px: float, lvl: int = 0, shape: int = 0, blink: bool = False,
                    scare: bool = False, pose: dict | None = None, flip: bool = False, action: str = "idle", t: float = 0.0) -> Image.Image:
@@ -939,18 +994,29 @@ def draw_character(name: str, height_px: float, lvl: int = 0, shape: int = 0, bl
 # ---------------------------------------------------------------- scene + camera
 
 def camera_crop(plate: Image.Image, W: int, H: int, t: float, cam: dict) -> Image.Image:
-    """cam: zoom (>=1), cx/cy in 0-1 of plate, shake, punch."""
-    zoom = float(cam.get("zoom") or 1.06)
-    zoom *= float(cam.get("punch") or 1.0)
-    cx = float(cam.get("cx", 0.5)) + math.sin(t * 0.15) * float(cam.get("pan", 0.02))
-    cy = float(cam.get("cy", 0.52))
+    """Ken Burns + optional shake/punch. cam may include zoom0/zoom1 and cx0/cx1."""
+    t0 = float(cam.get("t0", t))
+    t1 = float(cam.get("t1", t + 0.001))
+    u = 0.0 if t1 <= t0 else max(0.0, min(1.0, (t - t0) / (t1 - t0)))
+    u = u * u * (3.0 - 2.0 * u)
+    zoom0 = float(cam.get("zoom0", cam.get("zoom", 1.08)))
+    zoom1 = float(cam.get("zoom1", zoom0 + float(cam.get("pan", 0.03))))
+    zoom = (zoom0 + (zoom1 - zoom0) * u) * float(cam.get("punch") or 1.0)
+    zoom = max(1.02, min(1.55, zoom))
+    cx0 = float(cam.get("cx0", cam.get("cx", 0.50)))
+    cx1 = float(cam.get("cx1", cx0))
+    cy0 = float(cam.get("cy0", cam.get("cy", 0.48)))
+    cy1 = float(cam.get("cy1", cy0))
+    cx = cx0 + (cx1 - cx0) * u
+    cy = cy0 + (cy1 - cy0) * u
+    if "cx1" not in cam and "cx0" not in cam:
+        cx += math.sin(t * 0.17) * float(cam.get("pan", 0.02))
     shake = float(cam.get("shake") or 0.0)
     if shake:
-        cx += shake * 0.01 * math.sin(t * 70)
-        cy += shake * 0.01 * math.cos(t * 63)
+        cx += shake * 0.012 * math.sin(t * 70)
+        cy += shake * 0.010 * math.cos(t * 63)
     pw, ph = plate.size
     cw, ch = int(W * zoom), int(H * zoom)
-    # If plate isn't big enough, scale it
     if pw < cw or ph < ch:
         k = max(cw / pw, ch / ph)
         plate = plate.resize((int(pw * k) + 2, int(ph * k) + 2), Image.LANCZOS)
@@ -964,12 +1030,14 @@ def camera_crop(plate: Image.Image, W: int, H: int, t: float, cam: dict) -> Imag
         crop = crop.resize((W, H), Image.LANCZOS)
     return crop
 
-
 def _paste_char(frame: Image.Image, sprite: Image.Image, foot_x: float, foot_y: float) -> None:
     x = int(foot_x - sprite.width / 2)
     y = int(foot_y - sprite.height)
+    sw = max(8, int(sprite.width * 0.28))
+    sh = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((int(foot_x - sw), int(foot_y - 8), int(foot_x + sw), int(foot_y + 16)), fill=(0, 0, 0, 90))
+    frame.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
     frame.alpha_composite(sprite, (x, y))
-
 
 def _subtitle(frame: Image.Image, speaker: str, text: str, vertical: bool) -> None:
     if not text:
@@ -1014,26 +1082,28 @@ def _subtitle(frame: Image.Image, speaker: str, text: str, vertical: bool) -> No
         d.text((pad + 8, ty + i * line_h), line, font=font, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
 
 
-def _title_card(W: int, H: int, title: str, hook: str, t: float, dur: float) -> Image.Image:
-    im = Image.new("RGB", (W, H), (6, 6, 12))
-    d = ImageDraw.Draw(im)
-    _stars(d, W, H, 70, 7)
-    _moon(d, int(W * 0.82), int(H * 0.18), int(min(W, H) * 0.08), (12, 10, 16), 3)
-    # ground silhouette
-    d.polygon([(0, H), (0, int(H * 0.78)), (int(W * 0.2), int(H * 0.70)), (int(W * 0.45), int(H * 0.78)), (W, int(H * 0.68)), (W, H)], fill=(8, 12, 10))
+def _title_card(W: int, H: int, title: str, hook: str, t: float, dur: float, bg: str = "kos") -> Image.Image:
+    plate = background_plate(bg or "kos", W, H)
+    cam = {
+        "t0": 0.0, "t1": max(dur, 0.2),
+        "zoom0": 1.08, "zoom1": 1.16,
+        "cx0": 0.46, "cx1": 0.54, "cy0": 0.48, "cy1": 0.46,
+    }
+    rgb = camera_crop(plate, W, H, t, cam)
+    frame = Image.alpha_composite(rgb.convert("RGBA"), Image.new("RGBA", (W, H), (0, 0, 0, 145)))
+    d = ImageDraw.Draw(frame)
     fade = 1.0
-    if t < 0.4:
-        fade = t / 0.4
-    if t > dur - 0.5:
-        fade = max(0.0, (dur - t) / 0.5)
-    title_font = _font(FONT_TITLE, 74 if H < W else 64)
-    hook_font = _font(FONT_UI, 32 if H < W else 30)
-    ch_font = _font(FONT_UI, 24)
-    d.text((W // 2, int(H * 0.22)), CHANNEL.upper(), font=ch_font, fill=(255, 210, 90), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
-    # wrap title
+    if t < 0.25:
+        fade = t / 0.25
+    if t > dur - 0.35:
+        fade = max(0.0, (dur - t) / 0.35)
+    title_font = _font(FONT_TITLE, 72 if H < W else 62)
+    hook_font = _font(FONT_UI, 34 if H < W else 32)
+    ch_font = _font(FONT_UI, 26)
+    d.text((W // 2, int(H * 0.18)), CHANNEL.upper(), font=ch_font, fill=(255, 210, 90), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
     words = title.split()
     lines, cur = [], ""
-    max_w = int(W * 0.86)
+    max_w = int(W * 0.88)
     for w in words:
         trial = (cur + " " + w).strip()
         if d.textlength(trial, font=title_font) <= max_w:
@@ -1044,48 +1114,66 @@ def _title_card(W: int, H: int, title: str, hook: str, t: float, dur: float) -> 
             cur = w
     if cur:
         lines.append(cur)
-    y = int(H * 0.42)
+    y = int(H * 0.40)
     for line in lines[:3]:
         d.text((W // 2, y), line, font=title_font, fill=(255, 250, 240), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
-        y += 82
+        y += 80
     if hook:
-        d.text((W // 2, y + 16), hook, font=hook_font, fill=(210, 200, 190), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+        d.text((W // 2, y + 10), hook, font=hook_font, fill=(230, 220, 200), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+    im = frame.convert("RGB")
     if fade < 1:
-        black = Image.new("RGB", (W, H), (0, 0, 0))
-        im = Image.blend(black, im, fade)
+        im = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), im, fade)
     return im
 
-
-def _end_card(W: int, H: int, t: float, dur: float) -> Image.Image:
-    im = Image.new("RGB", (W, H), (6, 6, 12))
-    d = ImageDraw.Draw(im)
-    _stars(d, W, H, 50, 3)
+def _end_card(W: int, H: int, t: float, dur: float, bg: str = "kos") -> Image.Image:
+    plate = background_plate(bg or "kos", W, H)
+    cam = {"t0": 0.0, "t1": max(dur, 0.2), "zoom0": 1.10, "zoom1": 1.16, "cx0": 0.50, "cx1": 0.52, "cy0": 0.48, "cy1": 0.46}
+    rgb = camera_crop(plate, W, H, t, cam)
+    frame = Image.alpha_composite(rgb.convert("RGBA"), Image.new("RGBA", (W, H), (0, 0, 0, 155)))
+    d = ImageDraw.Draw(frame)
     font = _font(FONT_TITLE, 64)
     sub = _font(FONT_UI, 30)
     d.text((W // 2, int(H * 0.42)), CHANNEL.upper(), font=font, fill=(255, 250, 240), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
     d.text((W // 2, int(H * 0.56)), "Cerita berikutnya, besok malam.", font=sub, fill=(255, 210, 90), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
-    return im
+    return frame.convert("RGB")
 
+
+def _fog_layer(W: int, H: int, t: float, bg: str) -> Image.Image:
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if bg not in {"lorong", "kuburan", "kampung", "rumah_tua"}:
+        return layer
+    d = ImageDraw.Draw(layer)
+    n = 7 if bg == "kuburan" else 5
+    for i in range(n):
+        seed = (i + 1) * 17.3
+        x = int((0.1 + 0.8 * ((t * 0.03 + seed * 0.11) % 1.0)) * W)
+        y = int(H * (0.62 + 0.08 * math.sin(t * 0.4 + seed)))
+        rw = int(W * (0.12 + 0.05 * (i % 3)))
+        rh = int(H * 0.05)
+        d.ellipse((x - rw, y - rh, x + rw, y + rh), fill=(210, 220, 230, 28 if bg == "kuburan" else 18))
+    return layer.filter(ImageFilter.GaussianBlur(8))
 
 def frame_from_plan(plan: dict, W: int, H: int, t: float) -> Image.Image:
     kind = plan.get("kind") or "scene"
-    if kind == "title":
-        return _title_card(W, H, plan.get("title") or "", plan.get("hook") or "", t - plan["t0"], plan["t1"] - plan["t0"])
-    if kind == "end":
-        return _end_card(W, H, t - plan["t0"], plan["t1"] - plan["t0"])
     bg_name = plan.get("bg") or "kos"
+    if kind == "title":
+        return _title_card(W, H, plan.get("title") or "", plan.get("hook") or "", t - plan["t0"], plan["t1"] - plan["t0"], bg=bg_name)
+    if kind == "end":
+        return _end_card(W, H, t - plan["t0"], plan["t1"] - plan["t0"], bg=bg_name)
     plate = background_plate(bg_name, W, H)
     if bg_name == "lorong":
-        # apply flicker by blending a dim layer
-        flick = 0.85 + 0.15 * math.sin(t * 11.0) * math.sin(t * 3.7)
+        flick = 0.86 + 0.14 * math.sin(t * 11.0) * math.sin(t * 3.7)
         if flick < 0.97:
             dark = Image.new("RGB", plate.size, (0, 0, 0))
-            plate = Image.blend(dark, plate, max(0.7, flick))
-    cam = plan.get("cam") or {}
+            plate = Image.blend(dark, plate, max(0.72, flick))
+    cam = dict(plan.get("cam") or {})
+    cam.setdefault("t0", plan.get("t0", t))
+    cam.setdefault("t1", plan.get("t1", t + 0.2))
     rgb = camera_crop(plate, W, H, t, cam)
     frame = rgb.convert("RGBA")
-    ground = int(H * (0.90 if not plan.get("vertical") else 0.80))
-    # place characters (list of dicts)
+    frame = Image.alpha_composite(frame, _fog_layer(W, H, t, bg_name))
+    vertical = bool(plan.get("vertical"))
+    ground = int(H * (0.90 if not vertical else 0.80))
     for c in plan.get("chars") or []:
         nm = c["name"]
         if nm not in CHARS:
@@ -1101,14 +1189,23 @@ def frame_from_plan(plan: dict, W: int, H: int, t: float) -> Image.Image:
             bool(c.get("flip")),
             int(t * 8),
         )
-        _paste_char(frame, sprite, float(c.get("x", 0.5)) * W, float(c.get("y", 0.9)) * H if c.get("y") else ground)
+        fy = float(c.get("y", 0.9)) * H if c.get("y") else ground
+        fy += math.sin(t * 2.4 + (hash(nm) % 11) * 0.5) * (5.0 if nm != "pocong" else 2.0)
+        action = str(c.get("action") or "idle")
+        if nm == "pocong":
+            phase = (t * 1.55) % 1.0
+            if action == "hop" or (action == "talk" and phase < 0.5):
+                u = min(1.0, phase / 0.45) if action == "hop" else (phase / 0.50)
+                fy -= math.sin(u * math.pi) * (52 if vertical else 44)
+        if c.get("scare") and (t - plan.get("t0", t)) < 0.6:
+            fy += math.sin(t * 55) * 6
+        _paste_char(frame, sprite, float(c.get("x", 0.5)) * W, fy)
     if plan.get("flash"):
         white = Image.new("RGBA", (W, H), (255, 255, 255, int(220 * float(plan["flash"]))))
         frame = Image.alpha_composite(frame, white)
     if plan.get("line"):
-        _subtitle(frame, plan.get("speaker") or "", plan["line"], bool(plan.get("vertical")))
+        _subtitle(frame, plan.get("speaker") or "", plan["line"], vertical)
     return frame.convert("RGB")
-
 
 def _render_chunk(args):
     W, H, fps, plans, i0, i1, out = args
@@ -1185,18 +1282,18 @@ def preview_frame(path: Path, bg: str = "kos", names: tuple[str, ...] = ("raka",
     W, H = (1080, 1920) if vertical else (1920, 1080)
     plan = {
         "kind": "scene", "t0": 0, "t1": 1, "bg": bg, "vertical": vertical,
-        "cam": {"zoom": 1.08, "cx": 0.5, "cy": 0.52, "pan": 0.0},
+        "cam": {"zoom0": 1.08, "zoom1": 1.12, "cx0": 0.48, "cx1": 0.52, "cy0": 0.50, "cy1": 0.48, "t0": 0, "t1": 1},
         "speaker": "raka", "line": "Suara itu... dari kamar atas, ya?",
         "chars": [],
     }
     xs = [0.28, 0.52, 0.78] if not vertical else [0.28, 0.70, 0.50]
-    ys = [0.92, 0.92, 0.92] if not vertical else [0.78, 0.78, 0.62]
-    hs = [0.70, 0.68, 0.72] if not vertical else [0.42, 0.40, 0.38]
+    ys = [0.96, 0.96, 0.96] if not vertical else [0.82, 0.82, 0.70]
+    hs = [0.78, 0.76, 0.80] if not vertical else [0.50, 0.48, 0.46]
     for i, n in enumerate(names):
         plan["chars"].append({
             "name": n, "x": xs[i % len(xs)], "y": ys[i % len(ys)],
             "h": H * hs[i % len(hs)], "lvl": 3 if i == 0 else 0, "shape": 0,
-            "action": "talk" if i == 0 else "idle", "flip": i == 2,
+            "action": "talk" if i == 0 else "idle", "flip": False,
         })
     im = frame_from_plan(plan, W, H, 0.4)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1205,6 +1302,6 @@ def preview_frame(path: Path, bg: str = "kos", names: tuple[str, ...] = ("raka",
 
 
 if __name__ == "__main__":
-    dest = Path("/tmp/kisah_klasik_preview.png")
+    dest = Path("/tmp/pararel_story_preview.png")
     preview_frame(dest)
     print(dest)

@@ -1,7 +1,9 @@
-name: Kisah Klasik YouTube (horror cartoon)
+name: Pararel Story YouTube (horror cartoon)
 
-# Cron is left disabled until the Kisah Klasik channel OAuth token exists
-# (GitHub secret YT_HORROR_REFRESH_TOKEN). Manual runs default to dry-run.
+# Cron stays disabled and dry-run stays default-true until the owner
+# approves the v2 sample. Token YT_HORROR_REFRESH_TOKEN is already set
+# for channel UCsYXONkxl1DxkmvkLUdhmnA (@pararelstory); do not enable
+# uploads or the schedule from this change.
 on:
   # schedule:
   #   # 06:15 WITA — uncomment after the channel token is saved.
@@ -9,11 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render saja, jangan unggah (default true sampai token channel ada)"
+        description: "Render saja, jangan unggah (default true sampai sample v2 disetujui)"
         type: boolean
         default: true
       sample:
-        description: "Render cuplikan pendek 60-90 detik (plus Short)"
+        description: "Render cuplikan pendek 90-150 detik (plus Short)"
         type: boolean
         default: false
       force:
@@ -29,11 +31,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: horror-yt-kisah-klasik
+  group: horror-yt-pararel-story
   cancel-in-progress: false
 
 jobs:
-  kisah-klasik:
+  pararel-story:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -51,7 +53,7 @@ jobs:
       - name: Install Python deps
         run: python -m pip install --upgrade pip && python -m pip install -r horror_requirements.txt
 
-      - name: Render Kisah Klasik cartoon
+      - name: Render Pararel Story cartoon
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -63,7 +65,7 @@ jobs:
           YT_HORROR_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
         run: |
           set -euo pipefail
-          echo "Mode: Kisah Klasik (kartun horor). Tidak memakai token Rosa atau Kids Family."
+          echo "Mode: Pararel Story (kartun horor). Tidak memakai token Rosa atau Kids Family."
           ARGS=()
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.sample }}" = "true" ]; then
             ARGS+=(--sample)
@@ -75,7 +77,7 @@ jobs:
             ARGS+=(--fallback)
           fi
           # Default is dry-run. Only pass --upload when a human explicitly turns dry_run off
-          # AND we are not on the (still disabled) schedule until a token exists.
+          # AND only after the owner has approved the v2 sample and turned dry_run off.
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "false" ]; then
             echo "Upload diminta; akan dilewati otomatis jika YT_HORROR_REFRESH_TOKEN kosong."
             python horror_yt.py --upload "${ARGS[@]}"
@@ -95,6 +97,6 @@ jobs:
             echo "Tidak ada perubahan horror_posted.json."
             exit 0
           fi
-          git commit -m "chore: record Kisah Klasik upload"
+          git commit -m "chore: record Pararel Story upload"
           git pull --rebase origin main || true
           git push origin HEAD
