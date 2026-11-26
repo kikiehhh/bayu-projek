@@ -169,10 +169,10 @@ VOICE_FX = FACT_FX
 
 # Playback speed applied after TTS (atempo, pitch preserved) relative to the
 # previous "after" delivery (Ardi -6% / +2Hz with conversational pauses).
-# Body is 2x that delivery. Outro stays a bit slower than the body so the CTA
+# Body is 1.5x that delivery. Outro stays a bit slower than the body so the CTA
 # stays clear, but is still faster than the old unhurried outro.
-VOICE_SPEED = 2.0
-OUTRO_SPEED = 1.55
+VOICE_SPEED = 1.5
+OUTRO_SPEED = 1.25
 
 # Cleaner cinematic piano/strings (CC0). Avoid muddy low drones under the voice.
 PREFERRED_MUSIC = (
