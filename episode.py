@@ -12,9 +12,8 @@ import subprocess
 from pathlib import Path
 
 # Style: fascinating world-fact narration (edge-tts). Never clones a real person.
-# Default narrator: id-ID-ArdiNeural, slightly brighter and more energetic than
-# the older gurita-era -13% / -10Hz delivery. Phrase-by-phrase rate/pitch
-# variation, not a clone of any real person.
+# Default narrator matches already-uploaded YT Shorts: id-ID-ArdiNeural at -13% / -10Hz
+# (gurita chain). Phrase-by-phrase rate/pitch variation, not a clone of any real person.
 BASE = Path(__file__).resolve().parent
 NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # fallback only if Ardi fails
@@ -64,7 +63,7 @@ OUTRO_LINE_GAP = 1.10
 LOGO_DUR = 3.6
 VOICE_BUDGET = 56.2
 MAX_TOTAL = 60.0
-MIN_TOTAL = 22.0
+MIN_TOTAL = 50.0
 MIN_PIECE = 2.0
 MAX_PIECE = 7.0
 TARGET_CLIPS = (4, 8)
@@ -93,22 +92,23 @@ SIDECHAIN_COMPRESS = (
 
 # Conversational pauses: a short breath at commas, a beat at periods,
 # a slightly longer hold before a reveal. Outro keeps a slower cadence.
-COMMA_GAP = 0.32
-PERIOD_GAP = 0.72
-PUNCH_PRE_GAP = 0.95
+# Match already-uploaded YT Shorts (e.g. space-lubang-hitam, 25 Nov 2026).
+COMMA_GAP = 0.45
+PERIOD_GAP = 1.00
+PUNCH_PRE_GAP = 1.65
 OUTRO_COMMA_GAP = 0.45
-OUTRO_PERIOD_GAP = 0.90
+OUTRO_PERIOD_GAP = 1.00
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
 
-# Brighter, tighter chain: light warmth, presence lift, quicker compression.
-# No hall/echo that flattens the delivery.
+# Exact voice chain from the posted gurita / later YT Shorts
+# (Ardi -13% / -10Hz), including the short room echo.
 FACT_FX = (
     "highpass=f=80,"
-    "lowpass=f=11000,"
-    "equalizer=f=130:t=q:w=0.9:g=1.0,"
-    "equalizer=f=3500:t=q:w=1.0:g=2.2,"
-    "treble=g=0.8:f=7000:width_type=h:width=3000,"
-    "acompressor=threshold=-16dB:ratio=2.2:attack=10:release=120:makeup=2,"
+    "lowpass=f=10000,"
+    "bass=g=2.5:f=130:width_type=h:width=180,"
+    "treble=g=-1:f=6500,"
+    "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=180:makeup=1.5,"
+    "aecho=0.9:0.85:40:0.08,"
     "alimiter=limit=0.95,"
     "loudnorm=I=-14:TP=-1.5:LRA=11"
 )
@@ -154,7 +154,7 @@ VOICE_PRESETS = {
 }
 
 VOICE_CANDIDATES = {
-    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-6%", "pitch": "+2Hz", "fx": FACT_FX},
+    "v1": {"voice": "id-ID-ArdiNeural", "rate": "-13%", "pitch": "-10Hz", "fx": FACT_FX},
     "v3": {"voice": "fr-FR-RemyMultilingualNeural", "rate": "-8%", "pitch": "+0Hz", "fx": STYLE_FX},
 }
 
@@ -167,16 +167,12 @@ TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
 PITCH_RATIO = 1.0
 VOICE_FX = FACT_FX
 
-# Playback speed applied after TTS (atempo, pitch preserved) relative to the
-# previous "after" delivery (Ardi -6% / +2Hz with conversational pauses).
-# Body is 1.5x that delivery. Outro stays a bit slower than the body so the CTA
-# stays clear, but is still faster than the old unhurried outro.
-# All Rahasia Dunia voice paths must use these constants: Shorts / FB Reels /
-# IG Reels / TikTok (synthesize_voice) and YouTube long-form (render_listicle_voice
-# via render_script_with_pauses + render_outro_audio). Do not add a parallel TTS
-# path that skips apply_playback_speed.
-VOICE_SPEED = 1.5
-OUTRO_SPEED = 1.25
+# No extra atempo on top of the uploaded-Short delivery (Ardi -13% / -10Hz
+# with the gurita phrase gaps). 1.0 keeps all paths — Shorts, FB/IG Reels,
+# TikTok, and long-form — at the same speaking speed as the last public
+# YT Shorts. apply_playback_speed is a no-op at 1.0.
+VOICE_SPEED = 1.0
+OUTRO_SPEED = 1.0
 
 # Cleaner cinematic piano/strings (CC0). Avoid muddy low drones under the voice.
 PREFERRED_MUSIC = (
@@ -757,55 +753,43 @@ _REVEAL_RE = re.compile(
 
 
 def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
-    """Vary rate and pitch so delivery feels engaged, not monotone.
+    """Vary rate and pitch around the gurita base so delivery is not monotone.
 
-    Hooks and questions lift and move a bit faster; numbers and reveals get a
-    short emphasis; statement endings settle; punchlines land with weight;
-    the outro stays slower and unhurried. Never clones a real person.
+    Hook/questions rise slightly; statement endings fall and slow; punchlines
+    are slower with a lower landing pitch. Mid phrases wobble a little.
+    Clamps stay in the same range as the already-uploaded YT Shorts.
     """
     base_rate = _as_rate_pct(TTS_RATE)
     base_pitch = _as_pitch_hz(TTS_PITCH)
     text = str(unit.get("text") or "").strip()
     kind = unit.get("kind") or "speech"
     is_question = text.endswith("?")
-    is_exclaim = text.endswith("!")
     is_end = bool(re.search(r"[.!?…]$|\.{3}$", text))
-    has_number = bool(_NUMBER_RE.search(text))
-    has_reveal = bool(_REVEAL_RE.search(text))
     rate = base_rate
     pitch = base_pitch
-    if kind == "outro":
-        # Keep the CTA unhurried, independent of the livelier body range.
-        rate = min(base_rate, -12) - (2 if is_end else 0)
-        pitch = min(base_pitch, 0) - (3 if is_end else 1)
-        rate = max(-18, min(-8, rate))
-        pitch = max(-12, min(+2, pitch))
-        return (f"{rate:+d}%", f"{pitch:+d}Hz")
     if kind == "punchline":
+        rate = base_rate - 5
+        pitch = base_pitch - 4
+    elif kind == "outro":
         rate = base_rate - 3
         pitch = base_pitch - 2
-        if has_number or has_reveal:
-            pitch += 2
+        if is_end:
+            rate = base_rate - 5
+            pitch = base_pitch - 4
+        elif text.endswith(",") or text.endswith(";"):
+            rate = base_rate - 2
     elif index == 0 or is_question:
-        rate = base_rate + 6
-        pitch = base_pitch + 7
-    elif is_exclaim:
-        rate = base_rate + 4
-        pitch = base_pitch + 6
-    elif has_number or has_reveal:
         rate = base_rate + 3
         pitch = base_pitch + 5
     elif is_end:
-        rate = base_rate - 2
-        pitch = base_pitch - 3
+        rate = base_rate - 3
+        pitch = base_pitch - 4
     else:
-        rate = base_rate + (2 if index % 2 == 0 else -1)
-        pitch = base_pitch + ((index % 4) - 1) * 2
-    # Body may go slightly faster/brighter than the base; never drag like the old -20% floor.
-    rate = max(-14, min(+4, rate))
-    pitch = max(-8, min(+12, pitch))
+        rate = base_rate + (1 if index % 2 == 0 else -1)
+        pitch = base_pitch + ((index % 3) - 1) * 2
+    rate = max(-20, min(-8, rate))
+    pitch = max(-18, min(-2, pitch))
     return (f"{rate:+d}%", f"{pitch:+d}Hz")
-
 
 def _gap_after(unit: dict, nxt: dict | None) -> float:
     if nxt is None:
@@ -1099,14 +1083,28 @@ def synthesize_voice(
                     outro_dur = cursor - fact_dur
 
                     spoken = cursor
-                    # Do not apply a second atempo here. Shorts must stay at VOICE_SPEED
-                    # / OUTRO_SPEED; if the take is slightly long, trim the logo hold later.
-                    if spoken > VOICE_BUDGET:
-                        print(
-                            f"TTS_BUDGET spoken={spoken:.2f}s budget={VOICE_BUDGET:.2f}s "
-                            f"(keeping body {VOICE_SPEED}x / outro {OUTRO_SPEED}x)",
-                            flush=True,
-                        )
+                    # Same gentle squeeze the already-uploaded YT Shorts used to stay
+                    # under 60s with a full outro. This is part of the reference pace.
+                    if spoken > VOICE_BUDGET and fact_dur > 8:
+                        target = max(8.0, VOICE_BUDGET - (spoken - fact_dur))
+                        tempo = min(1.15, max(1.01, fact_dur / target))
+                        if tempo > 1.02:
+                            sped = work / "fact_sped.wav"
+                            _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
+                            parts_wav[0] = sped
+                            fact_dur = ffprobe_duration(sped)
+                            scale = 1.0 / tempo
+                            srt_fact = _scale_srt(srt_fact, scale)
+                            body = [e for e in timeline if e.get("kind") in ("speech", "punchline")]
+                            rest = [e for e in timeline if e.get("kind") not in ("speech", "punchline")]
+                            for e in body:
+                                e["start"] = round(e["start"] * scale, 3)
+                                e["end"] = round(e["end"] * scale, 3)
+                            timeline = body + rest
+                            print(
+                                f"TTS_BUDGET_SQUEEZE tempo={tempo:.3f} fact={fact_dur:.2f}s",
+                                flush=True,
+                            )
 
                 concat_wav = work / "concat.wav"
                 _concat_wavs(parts_wav, concat_wav)
@@ -1166,7 +1164,7 @@ def synthesize_voice(
                             flush=True,
                         )
                         processed_dur = ffprobe_duration(processed)
-                # Last resort only: never a default path, so 1.5x / 1.25x stay intact.
+                # Same 60s cap the uploaded Shorts used if the take is still long after logo trim.
                 if processed_dur > MAX_TOTAL + 0.4:
                     print(
                         f"TTS_SPEED_SQUEEZE last-resort dur={processed_dur:.2f}s > {MAX_TOTAL:.2f}s",
@@ -1255,7 +1253,7 @@ def merge_srt(srt: str, max_chars: int = 42, max_dur: float = 2.6) -> str:
 
 
 def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
-    """How many seconds to take from each clip so the film follows the VO and stays under 60s."""
+    """How many seconds to take from each clip so the film is ~55-60s and close to the VO."""
     target = min(MAX_TOTAL, max(MIN_TOTAL, vo_dur + 0.5))
     usable = [min(MAX_PIECE, max(0.0, d)) for d in clip_durs]
     # drop clips that are too short if we still have at least MIN_CLIPS

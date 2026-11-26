@@ -34,6 +34,13 @@ TARGET_MIN = 14 * 60       # 14:00
 TARGET_MAX = 14 * 60 + 45  # 14:45
 HARD_MAX = 15 * 60 - 1     # 14:59
 REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
+# Match the effective pace of already-uploaded YT Shorts (gurita -13%/-10Hz
+# after the 60s budget fit). Measured on space-lubang-hitam / ER0iYP9NQTo:
+# unsqueezed body ~64.6s → fitted body 42.48s (≈1.52x); outro only takes
+# the final fit (≈1.32x). Shorts keep episode.VOICE_SPEED=1.0 and the
+# original squeeze path so they stay identical to the posted ones.
+LISTICLE_VOICE_SPEED = 1.52
+LISTICLE_OUTRO_SPEED = 1.32
 WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0
 LONG_MIN_PIECE = 3.0
@@ -554,11 +561,15 @@ def build_body(theme: str, facts: list[dict]) -> tuple[str, list[str]]:
     return " ".join(parts), ids
 
 
-def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.85) -> tuple[Path, Path, list[dict], float]:
+def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tuple[Path, Path, list[dict], float]:
     """Intro + seven items + shared outro, with pauses between chapters."""
     episode.apply_voice_candidate("v1")
     voice_name = episode.NARRATOR_VOICE
-    log("INFO", f"TTS_SPEED body={episode.VOICE_SPEED} outro={episode.OUTRO_SPEED}")
+    log(
+        "INFO",
+        f"TTS_SPEED body={episode.VOICE_SPEED} outro={episode.OUTRO_SPEED} "
+        f"listicle_body={LISTICLE_VOICE_SPEED} listicle_outro={LISTICLE_OUTRO_SPEED}",
+    )
     parts: list[Path] = []
     timeline: list[dict] = []
     cues: list[tuple[float, float, str]] = []
@@ -575,6 +586,12 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.85) -> tu
         wav, srt, dur, tl = episode.render_script_with_pauses(
             text, voice_name, sub, prefix, default_kind=default_kind,
         )
+        if LISTICLE_VOICE_SPEED and abs(LISTICLE_VOICE_SPEED - 1.0) >= 0.01:
+            cues_u = episode._parse_srt_cues(srt)
+            wav, cues_u, tl, dur = episode.apply_playback_speed(
+                wav, cues_u, tl, LISTICLE_VOICE_SPEED,
+            )
+            srt = episode._format_srt(cues_u)
         if dur < 1.0:
             raise post_one.PostError(f"Narasi {prefix} terlalu pendek ({dur:.1f}s)")
         parts.append(wav)
@@ -609,11 +626,15 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.85) -> tu
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
 
     sil = work / "outro_gap.wav"
-    outro_gap = episode.OUTRO_GAP / max(episode.OUTRO_SPEED, 0.5)
+    outro_gap = episode.OUTRO_GAP / max(LISTICLE_OUTRO_SPEED, 0.5)
     episode._make_silence(sil, outro_gap)
     parts.append(sil)
     cursor += outro_gap
     owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
+    if LISTICLE_OUTRO_SPEED and abs(LISTICLE_OUTRO_SPEED - 1.0) >= 0.01:
+        owav, ocues, otl, odur = episode.apply_playback_speed(
+            owav, ocues, otl, LISTICLE_OUTRO_SPEED,
+        )
     parts.append(owav)
     for ev in otl:
         ev = dict(ev)
@@ -1030,16 +1051,18 @@ def build_description(topic: dict) -> tuple[str, list[str]]:
 
 def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list[dict], float]:
     """Render the fixed 7-item listicle; stretch chapter gaps if slightly short."""
-    gap = 0.85
+    # Shorts have no chapter hold — only a period-sized breath (~0.45s) between items.
+    gap = 0.45
     voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap", item_gap=gap)
     log("INFO", f"Narration with gap={gap:.1f}s is {vo_dur:.1f}s")
     if vo_dur < TARGET_MIN and vo_dur >= REFUSE_MIN - 30:
         # Only pad with silence if we are close; do not invent extra chapters.
         need = TARGET_MIN - vo_dur
         # Tiny chapter-gap nudge only; length must come from the script, not silence.
-        extra_each = min(2.0, max(0.0, need / 7.0))
-        gap = 0.85 + extra_each
-        log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.1f}s")
+        # Tiny breath only. Length must come from the script, not chapter silences.
+        extra_each = min(0.25, max(0.0, need / 7.0))
+        gap = 0.45 + extra_each
+        log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.2f}s (no long holds)")
         voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap_pad", item_gap=gap)
         log("INFO", f"Narration after padding is {vo_dur:.1f}s")
     if vo_dur < REFUSE_MIN:
