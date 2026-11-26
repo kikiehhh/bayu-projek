@@ -558,6 +558,7 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.85) -> tu
     """Intro + seven items + shared outro, with pauses between chapters."""
     episode.apply_voice_candidate("v1")
     voice_name = episode.NARRATOR_VOICE
+    log("INFO", f"TTS_SPEED body={episode.VOICE_SPEED} outro={episode.OUTRO_SPEED}")
     parts: list[Path] = []
     timeline: list[dict] = []
     cues: list[tuple[float, float, str]] = []

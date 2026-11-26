@@ -1534,6 +1534,8 @@ def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: s
                 print(f"VOICE={meta.get('voice')}", flush=True)
                 print(f"TTS_RATE={episode.TTS_RATE}", flush=True)
                 print(f"TTS_PITCH={episode.TTS_PITCH}", flush=True)
+                print(f"VOICE_SPEED={episode.VOICE_SPEED}", flush=True)
+                print(f"OUTRO_SPEED={episode.OUTRO_SPEED}", flush=True)
 
                 print(f"MUSIC={meta.get('music')}", flush=True)
                 print(f"VO_DURATION={meta.get('vo_duration')}", flush=True)

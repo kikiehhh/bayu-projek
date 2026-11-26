@@ -171,6 +171,10 @@ VOICE_FX = FACT_FX
 # previous "after" delivery (Ardi -6% / +2Hz with conversational pauses).
 # Body is 1.5x that delivery. Outro stays a bit slower than the body so the CTA
 # stays clear, but is still faster than the old unhurried outro.
+# All Rahasia Dunia voice paths must use these constants: Shorts / FB Reels /
+# IG Reels / TikTok (synthesize_voice) and YouTube long-form (render_listicle_voice
+# via render_script_with_pauses + render_outro_audio). Do not add a parallel TTS
+# path that skips apply_playback_speed.
 VOICE_SPEED = 1.5
 OUTRO_SPEED = 1.25
 
@@ -1016,6 +1020,10 @@ def synthesize_voice(
     fact = re.sub(r"\s+", " ", fact).strip()
     if not fact:
         raise RuntimeError("Narration text is empty")
+    print(
+        f"TTS_SPEED body={VOICE_SPEED} outro={OUTRO_SPEED} include_outro={include_outro}",
+        flush=True,
+    )
 
     start_name = NARRATOR_CANDIDATE
     if voice:
@@ -1091,25 +1099,14 @@ def synthesize_voice(
                     outro_dur = cursor - fact_dur
 
                     spoken = cursor
-                    if spoken > VOICE_BUDGET and fact_dur > 8:
-                        # Prefer not to crush pauses; only a gentle squeeze if needed.
-                        target = max(8.0, VOICE_BUDGET - (spoken - fact_dur))
-                        tempo = min(1.15, max(1.01, fact_dur / target))
-                        if tempo > 1.02:
-                            sped = work / "fact_sped.wav"
-                            _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
-                            parts_wav[0] = sped
-                            fact_dur = ffprobe_duration(sped)
-                            scale = 1.0 / tempo
-                            srt_fact = _scale_srt(srt_fact, scale)
-                            body = [e for e in timeline if e.get("kind") in ("speech", "punchline")]
-                            rest = [e for e in timeline if e.get("kind") not in ("speech", "punchline")]
-                            for e in body:
-                                e["start"] = round(e["start"] * scale, 3)
-                                e["end"] = round(e["end"] * scale, 3)
-                            shift = fact_dur - (body[-1]["end"] if body else 0)
-                            # Recompute outro starts after scaled body: easier to rebuild cursor later.
-                            timeline = body + rest
+                    # Do not apply a second atempo here. Shorts must stay at VOICE_SPEED
+                    # / OUTRO_SPEED; if the take is slightly long, trim the logo hold later.
+                    if spoken > VOICE_BUDGET:
+                        print(
+                            f"TTS_BUDGET spoken={spoken:.2f}s budget={VOICE_BUDGET:.2f}s "
+                            f"(keeping body {VOICE_SPEED}x / outro {OUTRO_SPEED}x)",
+                            flush=True,
+                        )
 
                 concat_wav = work / "concat.wav"
                 _concat_wavs(parts_wav, concat_wav)
@@ -1148,8 +1145,33 @@ def synthesize_voice(
                         for s, e, tx in _parse_srt_cues(srt_outro)
                     )
                 srt_joined = _format_srt(cues)
-                # Do not atempo the logo hold; only squeeze if the whole file is wildly long.
-                if ffprobe_duration(processed) > MAX_TOTAL + 0.4:
+                processed_dur = ffprobe_duration(processed)
+                logo_ev = next((e for e in reversed(timeline) if e.get("kind") == "logo"), None)
+                if processed_dur > MAX_TOTAL + 0.05 and logo_ev:
+                    logo_len = float(logo_ev["end"]) - float(logo_ev["start"])
+                    overflow = processed_dur - MAX_TOTAL
+                    # Keep at least 1s of logo; this cuts silence, not speech or the CTA.
+                    if overflow <= max(0.0, logo_len - 1.0) + 0.05:
+                        trimmed = work / "logo_trimmed.mp3"
+                        _run_ffmpeg([
+                            "ffmpeg", "-y", "-i", str(processed),
+                            "-t", f"{MAX_TOTAL:.3f}",
+                            "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
+                            str(trimmed),
+                        ])
+                        processed = trimmed
+                        logo_ev["end"] = round(float(logo_ev["start"]) + max(1.0, logo_len - overflow), 3)
+                        print(
+                            f"TTS_LOGO_TRIM overflow={overflow:.2f}s new_logo={logo_ev['end']-logo_ev['start']:.2f}s",
+                            flush=True,
+                        )
+                        processed_dur = ffprobe_duration(processed)
+                # Last resort only: never a default path, so 1.5x / 1.25x stay intact.
+                if processed_dur > MAX_TOTAL + 0.4:
+                    print(
+                        f"TTS_SPEED_SQUEEZE last-resort dur={processed_dur:.2f}s > {MAX_TOTAL:.2f}s",
+                        flush=True,
+                    )
                     fitted = work / "fitted.mp3"
                     processed, srt_joined = fit_voice_budget(
                         processed, fitted, srt_joined, MAX_TOTAL,
@@ -1233,7 +1255,7 @@ def merge_srt(srt: str, max_chars: int = 42, max_dur: float = 2.6) -> str:
 
 
 def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
-    """How many seconds to take from each clip so the film is ~55-60s and close to the VO."""
+    """How many seconds to take from each clip so the film follows the VO and stays under 60s."""
     target = min(MAX_TOTAL, max(MIN_TOTAL, vo_dur + 0.5))
     usable = [min(MAX_PIECE, max(0.0, d)) for d in clip_durs]
     # drop clips that are too short if we still have at least MIN_CLIPS
