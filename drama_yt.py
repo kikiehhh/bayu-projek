@@ -191,7 +191,7 @@ class Track:
         return self.keys[j][0], (self.keys[j - 1][1] if j > 0 else self.keys[0][1]), self.keys[j][1]
 
 
-ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor", "kos_teras": "outdoor"}
+ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor", "kos_teras": "outdoor", "gudang": "indoor"}
 
 
 def _gap_after(text, o, same_next=False):
@@ -231,6 +231,22 @@ def compile_episode(ep):
         if kind == "title":
             S["t1"] = t + sc["dur"]
             sfx += [(t + 0.15, "whoosh"), (t + 0.55, "pop"), (t + 1.1, "pop")]
+            t = S["t1"]
+            scenes.append(S)
+            continue
+        S["grade"] = sc.get("grade")
+        if kind == "card":
+            S["text"] = sc["text"]
+            S["t1"] = t + sc["dur"]
+            if sc.get("sfx"):
+                sfx.append((t + 0.1, sc["sfx"]))
+            sfx.append((t + 0.05, "whoosh"))
+            t = S["t1"]
+            scenes.append(S)
+            continue
+        if kind == "end" and not sc.get("narration"):
+            S["t1"] = t + sc.get("dur", 5.0)
+            sfx += [(t + 0.2, "whoosh"), (t + 0.7, "pop"), (t + 1.0, "pop")]
             t = S["t1"]
             scenes.append(S)
             continue
@@ -274,7 +290,8 @@ def compile_episode(ep):
                 _, kindfx, target, dur, params = b
                 S["fx"].append(dict(kind=kindfx, target=target, t0=t, t1=t + dur, p=params))
             elif op == "walk":
-                _, cid, x1, dur = b
+                cid, x1, dur = b[1], b[2], b[3]
+                advance = b[4] if len(b) > 4 else True   # False: walk in parallel with the next beats
                 x0 = actor_x(S, cid, t)
                 S["walks"][cid].append((t, t + dur, x0, x1))
                 stride = STRIDE * PPU * R.CAST[cid]["height"]
@@ -286,7 +303,8 @@ def compile_episode(ep):
                     if int(ph * 2 + 0.5) != int(prev * 2 + 0.5):
                         sfx.append((tt, "step"))
                     prev = ph
-                t += dur
+                if advance:
+                    t += dur
             elif op == "say":
                 _, cid, text, o = b
                 if "cam" in o:
@@ -359,7 +377,7 @@ def since_walk_end(S, cid, t):
 
 
 FAST = {"shock", "fist_up", "point_r", "point_l"}
-HEAD_G = {"think_r", "facepalm_r", "sip", "scratch_r"}
+HEAD_G = {"think_r", "facepalm_r", "sip", "scratch_r", "eat_pop"}
 SHOULDER = {0: (12.0, -64.5), 1: (-12.0, -64.5)}
 
 
@@ -1005,10 +1023,11 @@ def render_end(t, S):
     fr = bg_view(S["bg"], 960, 540, 1.0).filter(ImageFilter.GaussianBlur(6))
     d = ImageDraw.Draw(fr, "RGBA")
     d.rectangle([0, 0, W, H], fill=(20, 16, 30, 110))
+    endm = ((_EP or {}).get("meta") or {}).get("end")
     f = _font(FONT_T, 96)
-    _outlined_text(d, (W / 2, 200), "ISI PAKETNYA APA, YA?", f, (255, 214, 70), 9)
+    _outlined_text(d, (W / 2, 200), endm["title"] if endm else "ISI PAKETNYA APA, YA?", f, (255, 214, 70), 9)
     f2 = _font(FONT_B, 50)
-    _outlined_text(d, (W / 2, 320), "Tulis tebakanmu di kolom komentar!", f2, (255, 255, 255), 5)
+    _outlined_text(d, (W / 2, 320), endm["sub"] if endm else "Tulis tebakanmu di kolom komentar!", f2, (255, 255, 255), 5)
     # subscribe + like buttons (generic, animated)
     pulse = 1 + 0.06 * math.sin(u * 6)
     bw, bh = 420 * pulse, 110 * pulse
@@ -1017,17 +1036,72 @@ def render_end(t, S):
     d.rounded_rectangle([W / 2 + 30, 430, W / 2 + 30 + bw * 0.7, 430 + bh], radius=30, fill=(40, 120, 200), outline=(20, 16, 18), width=6)
     _outlined_text(d, (W / 2 + 30 + bw * 0.35, 430 + bh / 2), "LIKE", _font(FONT_T, 64 * pulse), (255, 255, 255), 4)
     # box + cast
-    order = [("harjo", "worried"), ("ningsih", "smug"), ("bayu", "happy"), ("dewi", "smug"), ("ujang", "normal")]
+    order = endm["cast"] if endm else [("harjo", "worried"), ("ningsih", "smug"), ("bayu", "happy"), ("dewi", "smug"), ("ujang", "normal")]
     for i, (cid, e) in enumerate(order):
-        x = 300 + i * 330
+        x = W / 2 + (i - (len(order) - 1) / 2) * (330 if len(order) > 4 else 420)
         v = 0.0
-        R.draw_character(fr, cid, PPU * 0.7, x, H + 60, dict(expr=e, hands=R.GESTURES["idle"], turn=0.0,
+        R.draw_character(fr, cid, PPU * (0.92 if endm else 0.7), x, H + (150 if endm else 60), dict(expr=e, hands=R.GESTURES["idle"], turn=0.0,
                                                              bob=0.6 * math.sin(u * 4 + i)))
-    spr = R.prop_sprite("box", round(PPU * 1.6, 2))
-    R._paste_rot(fr, spr[0], spr[1], 6 * math.sin(u * 20) if (u % 2) < 0.5 else 0, (W / 2, 850))
-    f3 = _font(FONT_T, 90)
-    _outlined_text(d, (W / 2 + 120, 700), "?", f3, (255, 214, 70), 7)
+    if not endm:
+        spr = R.prop_sprite("box", round(PPU * 1.6, 2))
+        R._paste_rot(fr, spr[0], spr[1], 6 * math.sin(u * 20) if (u % 2) < 0.5 else 0, (W / 2, 850))
+        f3 = _font(FONT_T, 90)
+        _outlined_text(d, (W / 2 + 120, 700), "?", f3, (255, 214, 70), 7)
     return fr
+
+
+def render_card(t, S):
+    """Time-skip card ("MALAM HARINYA...") over the blurred, graded set."""
+    u = t - S["t0"]
+    dur = S["t1"] - S["t0"]
+    fr = bg_view(S["bg"], 960, 540, 1.0 + 0.02 * u)
+    if S.get("grade"):
+        fr = apply_grade(fr, S, (960, 540, 1.0 + 0.02 * u), {}, {})
+    fr = fr.filter(ImageFilter.GaussianBlur(5))
+    d = ImageDraw.Draw(fr, "RGBA")
+    a = min(1.0, u / 0.35) * min(1.0, (dur - u) / 0.35)
+    d.rectangle([0, 0, W, H], fill=(10, 8, 20, int(90 * a)))
+    pop = ease_out_back(min(1.0, u / 0.45))
+    _outlined_text(d, (W / 2, H / 2), S["text"], _font(FONT_T, int(120 * pop) + 1), (255, 214, 70), 10)
+    return fr
+
+
+LAMPS = {"kos_teras": (1000, 212), "gudang": (960, 222)}
+
+
+def apply_grade(fr, S, cam, states, anchors):
+    """Night / dim-room lighting: cool dark grade, warm glow around the set's lamp and a
+    flashlight beam from any actor holding the 'senter' (applied in base-camera space)."""
+    g = S.get("grade")
+    if not g:
+        return fr
+    cx, cy, z = cam
+    a = np.asarray(fr, dtype=np.float32)
+    h, w = a.shape[:2]
+    mul = np.array((0.38, 0.44, 0.70) if g == "night" else (0.72, 0.70, 0.78), np.float32)
+    out = a * mul
+    yy, xx = np.mgrid[0:h:4, 0:w:4]
+    lx, ly = LAMPS.get(S["bg"], (960, 200))
+    sx, sy = (lx - cx) * z + W / 2, (ly - cy) * z + H / 2
+    r = (420 if g == "night" else 700) * z
+    glow = np.exp(-(((xx - sx) ** 2 + (yy - sy) ** 2) / (r * r)))
+    beam = np.zeros_like(glow)
+    for cid, st in states.items():
+        if st.get("prop") == "senter" and cid in anchors:
+            hx, hy = anchors[cid]["hand_r"]
+            dirn = 1.0 if st.get("look", 1.0) >= 0 else -1.0
+            dx, dy = (xx - hx) * dirn, yy - hy
+            ang = np.abs(np.arctan2(dy, np.maximum(dx, 1e-3)))
+            L = np.hypot(dx, dy)
+            m = (dx > 0) * np.clip((0.26 - ang) / 0.08, 0, 1) * np.clip(1.0 - L / (1500 * z), 0, 1)
+            beam = np.maximum(beam, m)
+    glow = np.repeat(np.repeat(glow, 4, 0), 4, 1)[:h, :w, None]
+    beam = np.repeat(np.repeat(beam, 4, 0), 4, 1)[:h, :w, None]
+    warm = np.array((255, 214, 150), np.float32)
+    lit = a * (1.0 if g == "night" else 1.02)
+    out = out * (1 - glow * 0.55) + lit * glow * 0.55 + warm * glow * (0.10 if g == "night" else 0.05)
+    out = out * (1 - beam * 0.75) + (lit * 1.04 + 18) * beam * 0.75
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
 def render_scene(t, S, info=None):
@@ -1046,6 +1120,7 @@ def render_scene(t, S, info=None):
     items.sort(key=lambda it: it[0])
     draw_fx_overlay(fr, S, t, {}, cam, layer="back")
     anchors = {}
+    states = {}
     for y, typ, ident, st, x in items:
         if typ == "p":
             draw_prop_world(fr, S, ident, t, cam)
@@ -1055,8 +1130,11 @@ def render_scene(t, S, info=None):
             continue
         an = R.draw_character(fr, ident, round(PPU * z, 2), sx, sy, st)
         anchors[ident] = an
+        states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
             fast = True
+    if S.get("grade"):
+        fr = apply_grade(fr, S, cam, states, anchors)
     fr = post_cam(fr, post)
     if post[0] > 1.0005:
         pz = post[0]
@@ -1097,6 +1175,8 @@ def render_frame(i):
         fr = render_title(t, S)
     elif S["kind"] == "end":
         fr = render_end(t, S)
+    elif S["kind"] == "card":
+        fr = render_card(t, S)
     else:
         info = {}
         fr = render_scene(t, S, info)
@@ -1123,7 +1203,7 @@ def render_frame(i):
             d = ImageDraw.Draw(fr)
             x = -W * 0.3 + u * (W * 1.6)
             d.polygon([(x - 700, 0), (x + 300, 0), (x + 700, H), (x - 300, H)], fill=(255, 214, 70), outline=(20, 16, 18), width=10)
-            _outlined_text(d, (x, H / 2), "GANG KENARI", _font(FONT_T, 90), (220, 50, 50), 6)
+            _outlined_text(d, (x, H / 2), (_EP.get("meta") or {}).get("logo", "GANG KENARI"), _font(FONT_T, 90), (220, 50, 50), 6)
     return fr.tobytes()
 
 
@@ -1255,6 +1335,20 @@ def make_sfx(name):
             s0 = int(i * 0.5 * SR)
             out[s0:s0 + len(tone)] += tone
         return 0.22 * out
+    if name == "hum":  # "ngung-ngung": compressor motor of a freezer, two swells
+        d = 2.4
+        tt = np.arange(int(SR * d)) / SR
+        f0 = 98 + 4 * np.sin(2 * np.pi * 0.7 * tt)
+        x = sum(_tone(f0 * k, d) / k for k in (1, 2, 3, 5))
+        am = 0.35 + 0.65 * (0.5 - 0.5 * np.cos(2 * np.pi * tt / 1.2)) ** 1.5
+        return 0.35 * _lp_fast(x, 700) * am * _env(len(x), 0.15, 0.4)
+    if name == "creak":  # old door creak
+        d = 1.1
+        tt = np.arange(int(SR * d)) / SR
+        f = 380 + 160 * np.sin(2 * np.pi * 1.3 * tt) + 60 * np.sin(2 * np.pi * 7 * tt)
+        pulses = (np.sin(2 * np.pi * np.cumsum(f) / SR) > 0.6).astype(float)
+        x = _lp_fast(pulses * _bp_noise(d, 600, 3000, 21)[:len(tt)] * 2 + 0.4 * _tone(f, d, "saw"), 2500)
+        return 0.32 * x * _env(len(x), 0.05, 0.25)
     if name == "gulp":
         d = 0.32
         tt = np.arange(int(SR * d)) / SR
@@ -1389,7 +1483,7 @@ def main():
     VOICE_ENGINE = getattr(EP1, "VOICE_ENGINE", "edge")
     EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
                   logo=getattr(EP1, "LOGO", "GANG KENARI"), cast=getattr(EP1, "TITLE_CAST", None) or
-                  ["ujang", "ningsih", "harjo", "bayu", "dewi"])
+                  ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None))
     epc = compile_episode(EP1.EPISODE)
     if MISSING_LINES:
         log(f"WARNING: {len(MISSING_LINES)} voice lines missing (silent placeholders)")

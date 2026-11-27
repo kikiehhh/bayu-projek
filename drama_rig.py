@@ -802,6 +802,19 @@ def prop_sprite(kind, ppu, var=0):
         cv.ell(0, -4.4, 3.2, 0.9, (110, 66, 40))
         cv.line([(-3, -1.2), (3, -1.2)], (200, 60, 60), 0.6)
         return cv.finish(outline=0.55, pivot=(0, 0))
+    if kind == "eslilin":  # ice pop in a plastic tube, held at the bottom
+        cv = Cv(-3, -16, 3, 3, ppu)
+        cv.rrect(-1.5, -14.5, 1.5, 1.5, 1.4, (246, 150, 186))
+        cv.rrect(-0.9, -13.6, 0.0, -2.0, 0.4, (255, 214, 228))
+        cv.line([(-1.5, -9), (1.5, -9.6)], (255, 255, 255), 0.35)
+        return cv.finish(outline=0.5, pivot=(0, 0))
+    if kind == "senter":  # flashlight, lens pointing +x
+        cv = Cv(-6, -4, 9, 4, ppu)
+        cv.rrect(-5, -1.6, 4, 1.6, 0.8, (60, 64, 76))
+        cv.poly([(4, -1.8), (7.5, -3.0), (7.5, 3.0), (4, 1.8)], (210, 60, 50))
+        cv.ell(7.5, 0, 0.9, 3.0, (255, 246, 190))
+        cv.rrect(-1.5, -2.0, 0.5, -1.4, 0.3, (240, 200, 60))
+        return cv.finish(outline=0.5, pivot=(0, 0))
     if kind == "box":
         cv = Cv(-16, -26, 16, 2, ppu)
         bc = (200, 150, 92)
@@ -833,6 +846,7 @@ GESTURES = {
     "think_r": ((3.5, -66.0), (-15.1, -34.8)),
     "facepalm_r": ((5.5, -76), (-15.1, -34.8)),
     "scratch_r": ((9.5, -84), (-15.1, -34.8)),
+    "eat_pop": ((5.5, -57.5), (-15.1, -34.8)),
     "phone_r": ((24, -86), (-15.1, -34.8)),
     "phone_low": ((13, -48), (-15.1, -34.8)),
     "hold_box": ((13.5, -47), (-13.5, -47)),
@@ -1096,6 +1110,12 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             elif prop == "cup":
                 p = prop_sprite("cup", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 1.5))
+            elif prop == "eslilin":
+                p = prop_sprite("eslilin", kk)
+                _paste_rot(frame, p[0], p[1], 0, S(hx - 0.3, hy - 1.0))
+            elif prop == "senter":
+                p = prop_sprite("senter", kk)
+                _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 0.8))
         h = hand_sprite(cid, kk, kind)
         _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
     return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6 + head_dy)}

@@ -444,11 +444,91 @@ def set_kos_teras(p):
     p.ell(1658, 995, 170, 14, (180, 160, 136), None)
 
 
+def set_gudang(p):
+    """Back storeroom of Kos Darmi at night: bare bulb, shelves of junk, old bike, gas tank,
+    and Pak Karto's secret chest freezer (glowing, humming)."""
+    wall = (128, 120, 132)
+    p.rect(0, 0, 1920, 860, wall, None)
+    rnd = random.Random(7)
+    for _ in range(90):  # rough plaster patches + cracks
+        x, y = rnd.uniform(0, 1920), rnd.uniform(60, 760)
+        p.ell(x, y, rnd.uniform(10, 40), rnd.uniform(5, 16), shade(wall, rnd.uniform(0.9, 0.97)), None)
+    p.line([(1320, 120), (1350, 190), (1335, 240), (1370, 300)], shade(wall, 0.7), 3)
+    p.line([(260, 520), (300, 560), (290, 610)], shade(wall, 0.7), 3)
+    # ceiling beam + bare bulb on a cord
+    p.rect(0, 0, 1920, 60, (88, 70, 60), INK, 5)
+    p.line([(960, 60), (960, 190)], INK, 4)
+    p.rect(948, 186, 972, 204, (90, 90, 96), INK, 3)
+    p.ell(960, 222, 22, 26, (255, 238, 170), INK, 3)
+    # entrance door (left), ajar
+    p.rect(110, 330, 330, 862, (70, 56, 50), INK, 6)
+    p.poly([(130, 350), (300, 380), (300, 842), (130, 842)], (24, 22, 30), None)
+    p.poly([(300, 350), (380, 330), (380, 870), (300, 842)], (132, 94, 64), INK, 5)
+    p.ell(362, 610, 8, 8, (210, 180, 90), INK, 3)
+    # wooden shelves with junk (left/centre)
+    for y in (420, 560, 700):
+        p.rect(460, y, 900, y + 18, (150, 106, 66), INK, 4)
+    for x in (470, 880):
+        p.rect(x, 380, x + 16, 860, (130, 90, 56), INK, 4)
+    p.rect(490, 350, 600, 420, (198, 150, 96), INK, 4)          # cardboard boxes
+    p.line([(490, 380), (600, 380)], (230, 200, 140), 6)
+    p.rect(620, 370, 700, 420, (176, 130, 84), INK, 4)
+    for i, c in enumerate(((210, 70, 60), (70, 120, 190), (230, 200, 80))):   # paint cans
+        p.rect(500 + i * 70, 500, 555 + i * 70, 560, c, INK, 4)
+        p.ell(527 + i * 70, 500, 27, 7, shade(c, 1.15), INK, 3)
+    p.rect(720, 490, 860, 560, (96, 140, 110), INK, 4)          # tool box
+    p.rect(760, 476, 820, 492, (60, 60, 64), INK, 3)
+    p.ell(560, 690, 45, 12, (80, 80, 86), INK, 3)                # old fan base
+    p.line([(560, 690), (560, 620)], INK, 5)
+    p.ell(560, 600, 52, 52, (200, 210, 220), INK, 4)
+    p.ell(560, 600, 12, 12, (90, 96, 104), INK, 3)
+    p.rect(700, 630, 860, 700, (190, 176, 150), INK, 4)          # stacked newspapers
+    p.line([(700, 655), (860, 655)], (150, 140, 120), 3)
+    # gas tank (melon green 3 kg)
+    p.ell(1020, 790, 52, 70, (120, 180, 70), INK, 4)
+    p.rect(1000, 700, 1040, 728, (110, 160, 64), INK, 3)
+    # chest freezer (Pak Karto's secret)
+    fx0, fx1, ft = 1090, 1460, 690
+    p.rect(fx0, ft, fx1, 862, (236, 240, 242), INK, 6, 10)
+    p.rect(fx0 + 10, ft + 30, fx1 - 10, ft + 42, (200, 206, 210), None)
+    p.rect(fx1 - 90, ft + 70, fx1 - 30, ft + 92, (80, 200, 120), INK, 3, 4)
+    p.text(fx1 - 60, ft + 81, "-18", 16, (20, 60, 30), font=FONT_BOLD)
+    p.rect(fx0 + 30, ft + 120, fx0 + 190, ft + 150, (60, 120, 200), INK, 3, 6)
+    p.text(fx0 + 110, ft + 135, "ES LILIN", 20, (255, 255, 255), font=FONT_BOLD)
+    # open lid leaning back + cold glow
+    p.poly([(fx0 + 6, ft), (fx1 - 6, ft), (fx1 - 20, ft - 150), (fx0 + 20, ft - 150)], (226, 232, 236), INK, 5)
+    p.poly([(fx0 + 30, ft - 12), (fx1 - 30, ft - 12), (fx1 - 40, ft - 130), (fx0 + 40, ft - 130)], (200, 230, 246), None)
+    rnd = random.Random(11)
+    for i in range(16):  # es lilin sticking out of the freezer
+        x = fx0 + 30 + i * 21 + rnd.uniform(-4, 4)
+        c = ((240, 120, 160), (120, 200, 120), (250, 200, 80), (190, 140, 90))[i % 4]
+        p.rect(x, ft - 28 - rnd.uniform(0, 14), x + 14, ft + 6, c, INK, 2, 4)
+    # power strip + cable snaking from the kos wiring (the culprit)
+    p.line([(1460, 820), (1560, 830), (1600, 600), (1640, 300), (1700, 60)], (30, 30, 34), 6)
+    p.rect(1548, 818, 1620, 842, (240, 240, 240), INK, 3, 4)
+    # old bicycle leaning on the right wall
+    bx = 1760
+    p.ell(bx - 70, 790, 62, 62, None, INK, 7)
+    p.ell(bx + 90, 790, 62, 62, None, INK, 7)
+    p.line([(bx - 70, 790), (bx, 720), (bx + 90, 790), (bx + 20, 790), (bx - 70, 790)], (180, 50, 50), 7)
+    p.line([(bx, 720), (bx + 20, 790)], (180, 50, 50), 7)
+    p.line([(bx + 70, 700), (bx + 90, 790)], (180, 50, 50), 7)
+    p.line([(bx + 55, 700), (bx + 100, 690)], INK, 6)
+    p.rect(bx - 20, 706, bx + 20, 716, (40, 40, 40), INK, 3)
+    # concrete floor
+    p.rect(0, 860, 1920, 1080, (150, 142, 136), None)
+    p.line([(0, 860), (1920, 860)], INK, 5)
+    for x in range(-600, 2600, 340):
+        p.line([(960 + (x - 960) * 0.25, 860), (x, 1080)], (136, 128, 122), 3)
+    p.line([(0, 950), (1920, 950)], (136, 128, 122), 3)
+    p.ell(1275, 900, 230, 16, (130, 124, 120), None)
+
+
 SETS = {"ruang_tamu": set_ruang_tamu, "warung": set_warung, "kamar": set_kamar, "jalan": set_jalan,
-        "kos_teras": set_kos_teras}
+        "kos_teras": set_kos_teras, "gudang": set_gudang}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=6)
 def plate(name, scale=3.0):
     p = P(scale)
     SETS[name](p)

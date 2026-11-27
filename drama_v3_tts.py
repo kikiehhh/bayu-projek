@@ -1,6 +1,10 @@
 """Gemini TTS helper for drama v3: PREBUILT voices only (no cloning). The API key is read from the env and never printed."""
 import base64, json, os, sys, time, urllib.request, urllib.error, wave
 
+LAST_HTTP = None
+REQUESTS = []   # (keyvar, ok) per HTTP request made in this process
+
+
 def tts(text, voice, out_wav, model="gemini-2.5-flash-preview-tts", keyvar="GEMINI_API_KEY_3"):
     key = os.environ[keyvar]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -8,12 +12,17 @@ def tts(text, voice, out_wav, model="gemini-2.5-flash-preview-tts", keyvar="GEMI
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
+    REQUESTS.append(keyvar)
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             d = json.load(r)
     except urllib.error.HTTPError as e:
+        global LAST_HTTP
+        LAST_HTTP = e.code
         msg = e.read().decode()[:400]
         print("HTTP", e.code, msg.replace(key, "***")); return False
+    except Exception as e:  # network/timeout: report without the key
+        print("ERR", type(e).__name__, str(e).replace(key, "***")[:200]); return False
     part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
     pcm = base64.b64decode(part["data"])
     with wave.open(out_wav, "wb") as w:
@@ -119,3 +128,144 @@ def gen_character(cid, voice, persona, directions, lines, keyvar="GEMINI_API_KEY
     for t, p in zip(lines, parts):
         _write(line_path(cid, t), trim(p))
     return "generated"
+
+
+# ---------------------------------------------------------------- v2: chunked + ASR-verified
+_NUM = {"3": "tiga", "9": "sembilan", "12": "dua belas", "60": "enam puluh", "40": "empat puluh", "50": "lima puluh"}
+_WM = None
+
+
+def _whisper():
+    global _WM
+    if _WM is None:
+        from faster_whisper import WhisperModel
+        _WM = WhisperModel("small", device="cpu", compute_type="float32")   # int8 is broken on this box
+    return _WM
+
+
+def _norm_words(s):
+    import re
+    s = s.lower()
+    s = re.sub(r"\d+", lambda m: " " + _NUM.get(m.group(0), m.group(0)) + " ", s)
+    s = s.replace("-", " ")
+    return re.findall(r"[a-z]+", s)
+
+
+def _to16(x):
+    n = int(len(x) * 16000 / SR_G)
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+
+
+def asr(x):
+    segs, _ = _whisper().transcribe(_to16(x), language="id", beam_size=5, condition_on_previous_text=False)
+    return " ".join(s.text.strip() for s in segs)
+
+
+def sim(a, b):
+    import difflib
+    wa, wb = _norm_words(a), _norm_words(b)
+    if not wa or not wb:
+        return 0.0
+    return difflib.SequenceMatcher(None, wa, wb).ratio()
+
+
+def align_split(x, lines):
+    """Split a multi-line take at the line boundaries found by Whisper word timestamps."""
+    import difflib
+    segs, _ = _whisper().transcribe(_to16(x), language="id", beam_size=5, word_timestamps=True,
+                                    condition_on_previous_text=False)
+    words = []
+    for sg in segs:
+        for w in (sg.words or []):
+            for t in _norm_words(w.word):
+                words.append((t, w.start, w.end))
+    tgt, owner = [], []
+    for i, l in enumerate(lines):
+        for t in _norm_words(l):
+            tgt.append(t); owner.append(i)
+    sm = difflib.SequenceMatcher(None, tgt, [w[0] for w in words], autojunk=False)
+    m = {}
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            m[a + k] = b + k
+    ends, starts = {}, {}
+    for ti, wi in m.items():
+        li = owner[ti]
+        ends[li] = max(ends.get(li, 0), words[wi][2])
+        starts[li] = min(starts.get(li, 1e9), words[wi][1])
+    hop = int(0.01 * SR_G)
+    e = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2) + 1e-12) for i in range(0, len(x) - hop, hop)])
+    cuts = []
+    for i in range(len(lines) - 1):
+        if i not in ends or (i + 1) not in starts:
+            raise ValueError("alignment incomplete")
+        a, b = ends[i], starts[i + 1]
+        if b < a:
+            a, b = b, a
+        fa, fb = int(a * 100), max(int(a * 100) + 1, int(b * 100))
+        fb = min(fb, len(e))
+        k = fa + int(np.argmin(e[fa:fb])) if fb > fa else fa
+        cuts.append(k * hop)
+    bounds = [0] + cuts + [len(x)]
+    return [x[bounds[i]:bounds[i + 1]] for i in range(len(lines))]
+
+
+def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print):
+    """Generate only the MISSING lines of one character, in chunks of <= max_per_req lines per
+    request. Each take is split by silences; if any piece does not match its text (Whisper),
+    the take is re-split with Whisper word alignment. Returns list of (text, status, score)."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    todo = [(t, d) for t, d in items if not line_path(cid, t).exists()]
+    out = [(t, "cached", None) for t, d in items if line_path(cid, t).exists()]
+    chunks = [todo[i:i + max_per_req] for i in range(0, len(todo), max_per_req)]
+    for ch in chunks:
+        lines = [t for t, _ in ch]
+        dirs = [d for _, d in ch]
+        if len(lines) == 1:
+            prompt = f"{persona} {dirs[0]} Ucapkan persis kalimat ini saja:\n{lines[0]}"
+        else:
+            dd = " ".join(f"Kalimat ke-{i + 1}: {d}" for i, d in enumerate(dirs))
+            prompt = (f"{persona} Bacakan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
+                      f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
+                      "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(lines))
+        raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
+        if not raw.exists():
+            ok = False
+            for kv in keyvars:
+                if kv in DEAD_KEYS:
+                    continue
+                ok = tts(prompt, voice, str(raw), keyvar=kv)
+                if ok:
+                    break
+                if LAST_HTTP == 429:
+                    DEAD_KEYS.add(kv)
+                    log(f"  quota exhausted on {kv}")
+            if not ok:
+                out += [(t, "failed", None) for t in lines]
+                continue
+            time.sleep(6)
+        x = _read(raw)
+        best = None
+        for meth in ("silence", "align"):
+            try:
+                parts = [x] if len(lines) == 1 else (split_on_silence(x, len(lines)) if meth == "silence" else align_split(x, lines))
+            except Exception as ex:
+                log(f"  {cid}: {meth} split failed: {ex}")
+                continue
+            parts = [trim(p) for p in parts]
+            sc = [sim(asr(p), t) for p, t in zip(parts, lines)]
+            log(f"  {cid}: {meth} split scores {[round(v, 2) for v in sc]}")
+            if best is None or min(sc) > min(best[1]):
+                best = (parts, sc)
+            if min(sc) >= 0.6 or len(lines) == 1:
+                break
+        if best is None:
+            out += [(t, "failed", None) for t in lines]
+            continue
+        for t, p, v in zip(lines, best[0], best[1]):
+            _write(line_path(cid, t), p)
+            out.append((t, "generated", round(v, 2)))
+    return out
+
+
+DEAD_KEYS = set()
