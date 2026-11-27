@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 import drama_rig as R
 import drama_sets as SETS
+import drama_voice as V
 
 BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "drama_assets"
@@ -39,7 +40,7 @@ FONT_T = ASSETS / "fonts" / "LuckiestGuy-Regular.ttf"
 FONT_B = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
 FONT_M = ASSETS / "fonts" / "Poppins-Bold.ttf"
 
-W, H, FPS = 1920, 1080, 25
+W, H, FPS = 1920, 1080, 30
 SR = 44100
 FLOOR = 1000.0
 PPU = 6.4  # world px per rig unit (character ~640 px tall in a wide shot)
@@ -59,111 +60,152 @@ def _run(cmd, **kw):
     return subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, **kw)
 
 
-async def _tts(text, voice, pitch, rate, volume, dest_mp3):
-    import edge_tts
-    comm = edge_tts.Communicate(text, voice, pitch=pitch, rate=rate, volume=volume)
-    await comm.save(str(dest_mp3))
+def voice_base(cid):
+    return NARRATOR_VOICE if cid == "narrator" else R.CAST[cid]["voice"]
 
 
-def tts(text, cid, whisper=False):
-    if cid == "narrator":
-        voice, pitch, rate = NARRATOR_VOICE
-    else:
-        voice, pitch, rate = R.CAST[cid]["voice"]
-    volume = "+0%"
-    if whisper:
-        rate = f"{int(rate.rstrip('%')) - 14:+d}%"
-        volume = "-25%"
-    key = hashlib.sha1(f"{text}|{voice}|{pitch}|{rate}|{volume}".encode()).hexdigest()[:16]
-    d = CACHE / "tts"
-    d.mkdir(parents=True, exist_ok=True)
-    wav = d / f"{key}.wav"
-    if not wav.is_file():
-        mp3 = d / f"{key}.mp3"
-        for attempt in range(4):
-            try:
-                asyncio.run(_tts(text, voice, pitch, rate, volume, mp3))
-                break
-            except Exception as exc:  # noqa: BLE001
-                log("tts retry", attempt, exc)
-                if attempt == 3:
-                    raise
-        _run(["ffmpeg", "-y", "-i", str(mp3), "-af",
-              "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,"
-              "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
-              "highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80",
-              "-ar", str(SR), "-ac", "1", str(wav)])
-    with wave.open(str(wav)) as w:
-        n = w.getnframes()
-        data = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
-    return data
+def tts(text, cid, expr="normal", whisper=False):
+    sm, _ = V.line_audio(text, voice_base(cid), expr, whisper, CACHE / "tts2")
+    return sm
 
 
 def envelope(samples):
+    """Mouth-open envelope at FPS (fast attack, slower release, light blur)."""
     hop = SR // FPS
     n = max(1, len(samples) // hop)
     rms = np.array([np.sqrt(np.mean(samples[i * hop:(i + 1) * hop] ** 2) + 1e-9) for i in range(n)])
-    peak = np.percentile(rms, 95) + 1e-6
-    return np.clip(rms / peak, 0, 1.2)
+    peak = np.percentile(rms, 92) + 1e-6
+    e = np.clip(rms / peak, 0, 1.2)
+    out = np.zeros_like(e)
+    acc = 0.0
+    for i, v in enumerate(e):
+        acc = v if v > acc else acc * 0.62 + v * 0.38
+        out[i] = acc
+    k = np.array([0.25, 0.5, 0.25])
+    return np.convolve(out, k, mode="same")
+
+
+def emphasis_peaks(env, t0):
+    """Times of stressed syllables (local maxima of the envelope)."""
+    sm = np.convolve(env, np.ones(5) / 5, mode="same")
+    peaks, last = [], -1.0
+    for i in range(2, len(sm) - 2):
+        if sm[i] >= 0.72 and sm[i] == max(sm[i - 2:i + 3]):
+            tp = t0 + i / FPS
+            if tp - last >= 0.32:
+                peaks.append(tp)
+                last = tp
+    return peaks
+
+
+# ------------------------------------------------------------------ easing
+
+def ease(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def ease_io_cubic(u):
+    u = max(0.0, min(1.0, u))
+    return 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
+
+
+def ease_io_back(u, c=1.25):
+    """Anticipation (small wind-up) + overshoot/settle (follow-through)."""
+    u = max(0.0, min(1.0, u))
+    c2 = c * 1.525
+    if u < 0.5:
+        return ((2 * u) ** 2 * ((c2 + 1) * 2 * u - c2)) / 2
+    return ((2 * u - 2) ** 2 * ((c2 + 1) * (u * 2 - 2) + c2) + 2) / 2
+
+
+def ease_out_back(u, c=1.6):
+    u = max(0.0, min(1.0, u))
+    return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2
+
+
+def noise1(t, seed=0.0):
+    """Cheap smooth noise in [-1, 1] (sum of incommensurate sines)."""
+    return (math.sin(t * 1.31 + seed) * 0.5 + math.sin(t * 2.17 + seed * 1.7) * 0.3
+            + math.sin(t * 3.73 + seed * 2.3) * 0.2)
 
 
 # ------------------------------------------------------------------ timeline
 
 class Track:
-    """Step keyframes: value holds until next key."""
+    """Keyframes: value holds until the next key."""
 
     def __init__(self, v0):
         self.keys = [(-1e9, v0)]
 
     def set(self, t, v):
         self.keys.append((t, v))
+        self.keys.sort(key=lambda kv: kv[0])
+
+    def index(self, t):
+        j = 0
+        for i, (tk, _) in enumerate(self.keys):
+            if tk <= t:
+                j = i
+            else:
+                break
+        return j
 
     def at(self, t):
-        v = self.keys[0][1]
-        for tk, vk in self.keys:
-            if tk <= t:
-                v = vk
-            else:
-                break
-        return v
+        return self.keys[self.index(t)][1]
 
-    def prev_change(self, t):
-        """(time of last change <= t, previous value)"""
-        prev = self.keys[0][1]
-        last_t, cur = -1e9, self.keys[0][1]
-        for tk, vk in self.keys:
-            if tk <= t:
-                prev, cur, last_t = cur, vk, tk
-            else:
-                break
-        return last_t, prev, cur
+    def last_change(self, t):
+        j = self.index(t)
+        return self.keys[j][0], (self.keys[j - 1][1] if j > 0 else self.keys[0][1]), self.keys[j][1]
 
 
-ATTRS = ("pose", "gesture", "expr", "prop", "box", "look", "turn")
+ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor"}
+
+
+def _gap_after(text, o, same_next=False):
+    if "gap" in o:
+        return o["gap"]
+    t = text.rstrip()
+    g = 0.24
+    if t.endswith("?!") or t.endswith("!"):
+        g = 0.17
+    elif t.endswith("?"):
+        g = 0.3
+    elif t.endswith(("...", "…")):
+        g = 0.42
+    return g + random.Random(text).uniform(-0.04, 0.05)
+
+
+def walk_profile(u, dur):
+    """Normalised distance along a walk with eased start/stop (trapezoid speed)."""
+    a = min(0.38, 0.32 / max(dur, 0.1))
+    u = max(0.0, min(1.0, u))
+    vmax = 1 / (1 - a)
+    if u < a:
+        return vmax * u * u / (2 * a)
+    if u < 1 - a:
+        return vmax * (u - a / 2)
+    return 1 - vmax * (1 - u) ** 2 / (2 * a)
 
 
 def compile_episode(ep):
-    scenes = []
-    speech = []   # (t0, t1, cid, env, samples, scene_idx, off)
-    sfx = []      # (t, name)
+    scenes, speech, sfx = [], [], []
     t = 0.0
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), actors={}, props={},
-                 cams=[], fx=[], walks={}, subs=[])
+                 cams=[], fx=[], walks={}, subs=[], speaking=[], peaks={}, blinks={})
+        room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
-            sfx.append((t + 0.15, "whoosh"))
-            sfx.append((t + 0.55, "pop"))
-            sfx.append((t + 1.1, "pop"))
+            sfx += [(t + 0.15, "whoosh"), (t + 0.55, "pop"), (t + 1.1, "pop")]
             t = S["t1"]
             scenes.append(S)
             continue
         if kind == "end":
-            sm = tts(sc["narration"], "narrator")
-            env = envelope(sm)
+            sm = tts(sc["narration"], "narrator", "happy")
             dur = len(sm) / SR
-            speech.append((t + 0.6, t + 0.6 + dur, "narrator", env, sm, si, True))
+            speech.append(dict(t0=t + 0.6, t1=t + 0.6 + dur, cid="narrator", sm=sm, room="dry", off=True))
             S["subs"].append((t + 0.6, t + 0.6 + dur, "narrator", sc["narration"], True))
             S["t1"] = t + 0.6 + dur + 1.6
             sfx.append((t + 0.2, "whoosh"))
@@ -178,16 +220,13 @@ def compile_episode(ep):
             A["y"] = a.get("y", FLOOR)
             S["actors"][cid] = A
             S["walks"][cid] = []
+            S["peaks"][cid] = []
         for pid, pa in sc.get("props", {}).items():
             S["props"][pid] = dict(kind=pa["kind"], x=pa["x"], y=pa["y"], vis=Track(pa.get("visible", True)))
-        S["speaking"] = []
-        if t == S["t0"]:
-            pass
-        last_speaker = None
         for b in sc["beats"]:
             op = b[0]
             if op == "cam":
-                S["cams"].append((t, b[1]))
+                S["cams"].append((t, b[1], b[2] if len(b) > 2 else 0.0))
             elif op == "wait":
                 t += b[1]
             elif op == "sfx":
@@ -206,38 +245,57 @@ def compile_episode(ep):
                 _, cid, x1, dur = b
                 x0 = actor_x(S, cid, t)
                 S["walks"][cid].append((t, t + dur, x0, x1))
-                # footsteps
-                stride = 46 * PPU * R.CAST[cid]["height"] / 2
-                steps = int(abs(x1 - x0) / stride)
-                for i in range(steps):
-                    sfx.append((t + dur * (i + 0.5) / max(1, steps), "step"))
+                stride = STRIDE * PPU * R.CAST[cid]["height"]
+                # footstep at each contact (phase crosses 0 / 0.5)
+                prev = 0.0
+                for i in range(1, int(dur * 100) + 1):
+                    tt = t + i / 100
+                    ph = abs(x1 - x0) * walk_profile(i / 100 / dur, dur) / stride
+                    if int(ph * 2 + 0.5) != int(prev * 2 + 0.5):
+                        sfx.append((tt, "step"))
+                    prev = ph
                 t += dur
             elif op == "say":
                 _, cid, text, o = b
                 if "cam" in o:
-                    S["cams"].append((t, o["cam"]))
+                    S["cams"].append((t, o["cam"], o.get("cam_dur", 0.0)))
+                expr = o.get("expr", "normal")
                 if cid in S["actors"]:
                     A = S["actors"][cid]
                     for k in ("expr", "gesture", "prop", "look", "turn"):
                         if k in o:
                             A[k].set(t, o[k])
-                sm = tts(text, cid, o.get("whisper", False))
+                    expr = A["expr"].at(t)
+                sm = tts(text, cid, expr, o.get("whisper", False))
                 env = envelope(sm)
                 dur = len(sm) / SR
                 off = o.get("off", False) or cid not in S["actors"]
-                speech.append((t, t + dur, cid, env, sm, si, off))
+                speech.append(dict(t0=t, t1=t + dur, cid=cid, sm=sm, room="offscreen" if off else room, off=off))
                 S["speaking"].append((t, t + dur, cid, env))
+                if cid in S["peaks"]:
+                    S["peaks"][cid] += emphasis_peaks(env, t)
                 S["subs"].append((t, t + dur, cid, text, off))
-                last_speaker = cid
-                t += dur + 0.28
+                t += dur + _gap_after(text, o)
         S["t1"] = t + 0.15
+        # blink schedules
+        for cid in S["actors"]:
+            rnd = random.Random(int(hashlib.md5(f"{cid}|{si}".encode()).hexdigest()[:6], 16))
+            bt, lst = S["t0"] + rnd.uniform(0.3, 2.0), []
+            while bt < S["t1"]:
+                lst.append(bt)
+                if rnd.random() < 0.15:
+                    lst.append(bt + 0.28)  # double blink
+                bt += rnd.uniform(2.2, 4.8)
+            S["blinks"][cid] = lst
         t = S["t1"]
         scenes.append(S)
-    # scene transition wipes (between regular scenes)
     for a, b in zip(scenes, scenes[1:]):
         if a["kind"] == "scene" and b["kind"] == "scene":
             sfx.append((b["t0"] - 0.12, "whoosh"))
     return dict(scenes=scenes, speech=speech, sfx=sfx, total=t)
+
+
+STRIDE = 40.0  # rig units per full walk cycle (two steps)
 
 
 def actor_x(S, cid, t):
@@ -247,34 +305,57 @@ def actor_x(S, cid, t):
         if t >= t1:
             x = x1
         elif t >= t0:
-            u = (t - t0) / (t1 - t0)
-            return x0 + (x1 - x0) * u
+            return x0 + (x1 - x0) * walk_profile((t - t0) / (t1 - t0), t1 - t0)
     return x
 
 
 def walking(S, cid, t):
     for (t0, t1, x0, x1) in S["walks"][cid]:
         if t0 <= t < t1:
-            u = (t - t0) / (t1 - t0)
-            dist = abs(x1 - x0) * u
-            return True, dist, (1 if x1 > x0 else -1)
-    return False, 0.0, 0
+            d = abs(x1 - x0) * walk_profile((t - t0) / (t1 - t0), t1 - t0)
+            return True, d, (1 if x1 > x0 else -1), t - t0, t1 - t
+    return False, 0.0, 0, 0.0, 0.0
 
 
-def ease(u):
-    u = max(0.0, min(1.0, u))
-    return u * u * (3 - 2 * u)
+def since_walk_end(S, cid, t):
+    best = None
+    for (t0, t1, x0, x1) in S["walks"][cid]:
+        if t >= t1:
+            best = t - t1
+    return best
 
 
-def blend_gesture(track, t, dur=0.24):
-    last_t, prev, cur = track.prev_change(t)
-    g1 = R.GESTURES.get(cur, R.GESTURES["idle"])
-    if t - last_t >= dur:
-        return g1, cur
-    g0 = R.GESTURES.get(prev, R.GESTURES["idle"])
-    u = ease((t - last_t) / dur)
-    out = tuple(tuple(g0[i][j] + (g1[i][j] - g0[i][j]) * u for j in range(2)) for i in range(2))
-    return out, cur
+FAST = {"shock", "fist_up", "point_r", "point_l", "facepalm_r"}
+SHOULDER = {0: (12.0, -64.5), 1: (-12.0, -64.5)}
+
+
+def _arc_lerp(p0, p1, u_ang, u_rad, side):
+    sx, sy = SHOULDER[side]
+    a0, r0 = math.atan2(p0[1] - sy, p0[0] - sx), math.hypot(p0[0] - sx, p0[1] - sy)
+    a1, r1 = math.atan2(p1[1] - sy, p1[0] - sx), math.hypot(p1[0] - sx, p1[1] - sy)
+    da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+    a = a0 + da * u_ang
+    r = r0 + (r1 - r0) * u_rad
+    return sx + r * math.cos(a), sy + r * math.sin(a)
+
+
+def gesture_pose(track, t, j=None):
+    """Hands for the gesture track at time t, tweened along arcs from wherever the
+    hands actually were when the change happened (no snaps on quick changes)."""
+    if j is None:
+        j = track.index(t)
+    tk, name = track.keys[j]
+    target = R.GESTURES.get(name, R.GESTURES["idle"])
+    if j == 0:
+        return target, name
+    start, _ = gesture_pose(track, tk - 1e-4, j - 1)
+    dur = 0.3 if name in FAST else 0.46
+    u = (t - tk) / dur
+    if u >= 1:
+        return target, name
+    ua, ur = ease_io_back(u, 1.15), ease_io_cubic(u)
+    out = tuple(_arc_lerp(start[i], target[i], ua, ur, i) for i in range(2))
+    return out, name
 
 
 def actor_head_world(S, cid, t):
@@ -315,39 +396,74 @@ def clamp_cam(cx, cy, z):
     return cx, cy, z
 
 
+def _similar_cam(a, b):
+    za, zb = a[2], b[2]
+    if abs(math.log(za / zb)) > 0.2:
+        return False
+    return math.hypot(a[0] - b[0], a[1] - b[1]) < 0.22 * W / max(za, zb)
+
+
 def camera(S, t):
-    """Returns (base_cam, post) where base_cam is constant during a hold (so sprite
-    caches hit) and post=(zoom, ox, oy) is applied to the composited frame."""
-    cams = [c for c in S["cams"] if c[0] <= t + 1e-6]
-    if not cams:
-        spec, ts = "wide", S["t0"]
+    """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
+    post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
+    cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
+    allc = S["cams"]
+    idx = [i for i, c in enumerate(allc) if c[0] <= t + 1e-6]
+    moving = False
+    carry = 1.0
+    if not idx:
+        ts, base = S["t0"], clamp_cam(*cam_for(S, "wide", S["t0"]))
     else:
-        ts, spec = cams[-1]
-    cx, cy, z = clamp_cam(*cam_for(S, spec, ts))
-    hold = t - ts
-    pz = 1.0 + min(hold, 6.0) * 0.006  # slow push-in keeps holds alive
+        i = idx[-1]
+        ts, spec, mdur = allc[i]
+        base = clamp_cam(*cam_for(S, spec, ts))
+        prev = prev_ts = None
+        if i > 0:
+            prev_ts, pspec, pdur = allc[i - 1]
+            prev = clamp_cam(*cam_for(S, pspec, prev_ts))
+            if mdur <= 0 and _similar_cam(prev, base):
+                mdur = 0.75  # near-identical framing: glide instead of a jump cut
+        if mdur > 0 and t < ts + mdur:
+            if prev is None:
+                prev = clamp_cam(960, 540, 1.0)
+            u = ease_io_cubic((t - ts) / mdur)
+            base = tuple(prev[k] + (base[k] - prev[k]) * u for k in range(3))
+            moving = True
+            if prev_ts is not None:  # keep the previous push-in and release it smoothly
+                pd = allc[i - 1][2]
+                ph = max(0.0, ts - (prev_ts + pd))
+                carry = 1.0 + (0.035 * ease_io_cubic(min(ph / 6.0, 1.0))) * (1 - u)
+        ts = ts + mdur
+    hold = max(0.0, t - ts)
+    pz = 1.0 + 0.035 * ease_io_cubic(min(hold / 6.0, 1.0))  # gentle push-in
+    if moving:
+        pz = carry
     ox = oy = 0.0
+    fast = moving
     for f in S["fx"]:
-        if f["t0"] <= t < f["t1"]:
+        if f["t0"] <= t < f["t1"] + 0.3:
             u = (t - f["t0"]) / (f["t1"] - f["t0"])
             if f["kind"] == "punch":
-                pz *= 1.0 + 0.12 * math.sin(math.pi * min(1, u * 1.6)) * (1 - u * 0.3)
-            elif f["kind"] == "shake":
-                amp = 16 * (1 - u)
-                ox += amp * math.sin(t * 90.0)
-                oy += amp * math.cos(t * 77.0)
-    return (cx, cy, z), (pz, ox, oy)
+                if u < 0.22:
+                    pz *= 1.0 + 0.13 * ease_io_cubic(u / 0.22)
+                else:
+                    pz *= 1.0 + 0.13 * (1 - ease_out_back(min(1, (u - 0.22) / 0.78), 1.2)) + 0.0
+                fast = fast or u < 0.5
+            elif f["kind"] == "shake" and u < 1:
+                amp = 15 * (1 - u) ** 1.5
+                ox += amp * noise1(t * 38, 1.0)
+                oy += amp * noise1(t * 41, 4.0)
+                fast = True
+    return base, (max(1.0, pz), ox, oy), fast
 
 
 def post_cam(fr, post):
     pz, ox, oy = post
-    if pz <= 1.0005 and abs(ox) < 0.5 and abs(oy) < 0.5:
+    if pz <= 1.0005 and abs(ox) < 0.3 and abs(oy) < 0.3:
         return fr
     vw, vh = W / pz, H / pz
-    x0 = (W - vw) / 2 + ox
-    y0 = (H - vh) / 2 + oy
-    x0 = min(max(0, x0), W - vw)
-    y0 = min(max(0, y0), H - vh)
+    x0 = min(max(0, (W - vw) / 2 + ox), W - vw)
+    y0 = min(max(0, (H - vh) / 2 + oy), H - vh)
     return fr.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + vw, y0 + vh))
 
 
@@ -371,7 +487,7 @@ def bg_view(name, cx, cy, z):
         return pl.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + vw, y0 + vh))
     pl = get_plate(name, PLATE_SCALE)
     s = PLATE_SCALE
-    return pl.resize((W, H), Image.BICUBIC, box=(x0 * s, y0 * s, (x0 + vw) * s, (y0 + vh) * s), reducing_gap=None)
+    return pl.resize((W, H), Image.BICUBIC, box=(x0 * s, y0 * s, (x0 + vw) * s, (y0 + vh) * s))
 
 
 def _font(path, size):
@@ -381,70 +497,56 @@ def _font(path, size):
 def speaking_level(S, cid, t):
     for (t0, t1, c, env) in S["speaking"]:
         if c == cid and t0 <= t < t1:
-            i = int((t - t0) * FPS)
-            v = float(env[min(i, len(env) - 1)])
-            return v, True
+            x = (t - t0) * FPS
+            i = int(x)
+            f = x - i
+            a = float(env[min(i, len(env) - 1)])
+            b = float(env[min(i + 1, len(env) - 1)])
+            return a + (b - a) * f, True
     return 0.0, False
+
+
+def talk_activity(S, cid, t, win=0.3):
+    """0..1, eased ramp in/out of speaking (for blending talk gestures)."""
+    best = 0.0
+    for (t0, t1, c, env) in S["speaking"]:
+        if c != cid:
+            continue
+        if t0 - win <= t <= t1 + win:
+            a = ease((t - (t0 - win * 0.5)) / win) * ease(((t1 + win * 0.8) - t) / win)
+            best = max(best, a)
+    return best
 
 
 def current_speaker(S, t):
     best = None
     for (t0, t1, c, env) in S["speaking"]:
-        if t0 - 0.05 <= t <= t1 + 0.6 and c in S["actors"]:
+        if t0 - 0.1 <= t <= t1 + 0.5 and c in S["actors"]:
             best = c
     return best
 
 
+MOUTH_T = (0.08, 0.2, 0.36, 0.54, 0.76)
+
+
 def mouth_level(v):
-    if v < 0.12:
-        return 0
-    if v < 0.38:
-        return 1
-    if v < 0.7:
-        return 2
-    return 3
+    return sum(1 for th in MOUTH_T if v >= th)
 
 
-def actor_state(S, cid, t):
+def _nod(dt, length=0.42):
+    if dt < 0 or dt > length:
+        return 0.0
+    u = dt / length
+    return math.sin(math.pi * u) * (1 - 0.35 * u)
+
+
+def gaze_raw(S, cid, t):
     A = S["actors"][cid]
-    ch = R.CAST[cid]
-    st = {}
-    pose = A["pose"].at(t)
-    isw, dist, dirn = walking(S, cid, t)
-    hands, gname = blend_gesture(A["gesture"], t)
-    st["hands"] = hands
-    st["hand_kind"] = R.HAND_KIND.get(gname, ("fist", "fist"))
-    st["expr"] = A["expr"].at(t)
-    st["prop"] = A["prop"].at(t)
-    st["box"] = A["box"].at(t)
-    v, talking = speaking_level(S, cid, t)
-    st["mouth"] = mouth_level(v) if talking else 0
-    seed = sum(map(ord, cid))
-    st["blink"] = ((t + seed * 0.37) % 3.6) < 0.12 and st["expr"] != "happy"
-    # breathing / talking bob
-    st["bob"] = 0.35 * math.sin(2 * math.pi * (t / 3.1 + seed * 0.1))
-    st["tilt"] = 0.0
-    if talking:
-        st["tilt"] = 3.0 * math.sin(2 * math.pi * 1.6 * t) * min(1.0, v + 0.2)
-        st["bob"] += 0.6 * v
-        # little hand beats while talking
-        if gname in ("idle", "explain", "cup_explain", "both_out", "akimbo", "shrug"):
-            j = 1.6 * v * math.sin(2 * math.pi * 2.2 * t)
-            (rx, ry), (lx, ly) = st["hands"]
-            st["hands"] = ((rx, ry - j), (lx, ly + j * 0.5))
-    if gname == "wave_r" or gname == "phone_wave":
-        (rx, ry), (lx, ly) = st["hands"]
-        w = 4.0 * math.sin(2 * math.pi * 2.6 * t)
-        if gname == "wave_r":
-            st["hands"] = ((rx + w, ry), (lx, ly))
-        else:
-            st["hands"] = ((rx, ry), (lx - w, ly))
-    if st["expr"] == "shock" and not talking:
-        st["bob"] -= 0.8 * abs(math.sin(t * 30)) * 0  # freeze-y
-    # gaze
     x = actor_x(S, cid, t)
     look = A["look"].at(t)
-    turn = A["turn"].at(t)
+    isw, _, dirn, _, _ = walking(S, cid, t)
+    if isw:
+        return float(dirn), float(dirn) * 0.7
     target = None
     if look == "box" and "box" in S["props"]:
         target = S["props"]["box"]["x"]
@@ -462,18 +564,169 @@ def actor_state(S, cid, t):
         lk = max(-1.0, min(1.0, (target - x) / 260.0))
     else:
         lk = 0.0
-    if isw:
-        lk = float(dirn)
+    turn = A["turn"].at(t)
     tn = 0.45 * lk if turn == "auto" else float(turn)
-    if isw:
-        tn = 0.7 * dirn
+    return lk, tn
+
+
+def gaze(S, cid, t):
+    """Eyes lead (short smoothing), head follows (longer smoothing)."""
+    def avg(win, n, idx):
+        tot = wsum = 0.0
+        for i in range(n):
+            u = i / (n - 1)
+            w = 1 - abs(u - 0.5) * 1.6
+            tot += gaze_raw(S, cid, t - win * u)[idx] * w
+            wsum += w
+        return tot / wsum
+    return avg(0.14, 4, 0), avg(0.42, 7, 1), avg(0.7, 7, 1)
+
+
+def blink_level(S, cid, t):
+    for bt in S["blinks"].get(cid, []):
+        dt = t - bt
+        if 0 <= dt < 0.16:
+            return 1 if dt < 0.04 or dt >= 0.11 else 2
+    # blink on big head turns
+    a = gaze_raw(S, cid, t - 0.04)[1]
+    b = gaze_raw(S, cid, t - 0.12)[1]
+    if abs(a - b) > 0.35:
+        return 1
+    return 0
+
+
+def actor_state(S, cid, t):
+    A = S["actors"][cid]
+    ch = R.CAST[cid]
+    seed = (sum(map(ord, cid)) % 17) * 0.7
+    st = {}
+    pose = A["pose"].at(t)
+    isw, dist, dirn, w_in, w_left = walking(S, cid, t)
+    hands, gname = gesture_pose(A["gesture"], t)
+    st["hand_kind"] = R.HAND_KIND.get(gname, ("fist", "fist"))
+    st["expr"] = A["expr"].at(t)
+    st["prop"] = A["prop"].at(t)
+    st["box"] = A["box"].at(t)
+    v, talking = speaking_level(S, cid, t)
+    st["mouth"] = mouth_level(v) if talking else 0
+    st["blink"] = 0 if st["expr"] == "happy" else blink_level(S, cid, t)
+
+    # --- idle life: breathing, weight shift, head drift
+    br = math.sin(2 * math.pi * (t / 3.4) + seed)
+    st["bob"] = 0.42 * br
+    st["sway"] = 0.0 if pose == "sit" else 0.9 * math.sin(2 * math.pi * t / 6.3 + seed)
+    st["lean"] = 0.8 * math.sin(2 * math.pi * t / 6.3 + seed + 1.3)
+    tilt = 1.3 * noise1(t * 0.55, seed) + st["lean"] * 0.5
+    head_dy = 0.22 * math.sin(2 * math.pi * ((t - 0.25) / 3.4) + seed)  # head lags the breath
+
+    # --- talking: head motion scaled by loudness, nods on stressed syllables
+    act = talk_activity(S, cid, t)
+    if act > 0:
+        tilt += act * (1.8 * noise1(t * 1.6, seed + 3) + 1.1 * v)
+        st["bob"] += 0.35 * v * act
+    nod = 0.0
+    for i, tp in enumerate(S["peaks"].get(cid, [])):
+        n = _nod(t - tp)
+        if n:
+            nod = max(nod, n)
+            tilt += (2.2 if i % 2 else -2.2) * n
+    # listeners nod a little on the speaker's stresses
+    spk = current_speaker(S, t)
+    if spk and spk != cid and not isw:
+        for i, tp in enumerate(S["peaks"].get(spk, [])):
+            if i % 3 == 1:
+                nod = max(nod, 0.45 * _nod(t - tp - 0.12, 0.5))
+    head_dy += 1.25 * nod
+    st["bob"] += 0.3 * nod
+
+    # --- auto talk gesture (open-palm beats) when the character has no gesture
+    talk_pose = R.GESTURES["talk_r"] if (sum(map(ord, cid)) % 2 == 0) else R.GESTURES["talk_l"]
+    if gname == "idle" and act > 0 and not isw:
+        u = ease(act)
+        hands = tuple((hands[i][0] + (talk_pose[i][0] - hands[i][0]) * u,
+                       hands[i][1] + (talk_pose[i][1] - hands[i][1]) * u) for i in range(2))
+        if u > 0.5:
+            st["hand_kind"] = ("open", "fist") if talk_pose is R.GESTURES["talk_r"] else ("fist", "open")
+    beat_ok = gname in ("idle", "explain", "cup_explain", "both_out", "akimbo", "shrug", "cup_shrug", "think_r")
+    if beat_ok:
+        hb = 0.0
+        for tp in S["peaks"].get(cid, []):
+            hb = max(hb, _nod(t - tp + 0.06, 0.36))  # hands lead the stress slightly
+        amp = 3.2 if gname in ("idle", "explain", "cup_explain", "both_out") else 1.4
+        (rx, ry), (lx, ly) = hands
+        hands = ((rx + 0.6 * hb, ry - amp * hb), (lx - 0.3 * hb, ly - amp * 0.45 * hb))
+    # hands never freeze: slow drift (both hands together when they carry the box)
+    (rx, ry), (lx, ly) = hands
+    if gname in ("hold_box", "box_offer"):
+        hb = 0.0
+        if not isw:
+            for tp in S["peaks"].get(cid, []):
+                hb = max(hb, _nod(t - tp + 0.06, 0.4))
+        dx, dy = 0.5 * noise1(t * 0.7, seed + 5), 0.5 * noise1(t * 0.8, seed + 6) - 1.6 * hb
+        hands = ((rx + dx, ry + dy), (lx + dx, ly + dy))
+    else:
+        hands = ((rx + 0.6 * noise1(t * 0.7, seed + 5), ry + 0.6 * noise1(t * 0.8, seed + 6)),
+                 (lx + 0.6 * noise1(t * 0.75, seed + 7), ly + 0.6 * noise1(t * 0.65, seed + 8)))
+    if gname in ("wave_r", "phone_wave"):
+        w = 4.0 * math.sin(2 * math.pi * 2.2 * t)
+        (rx, ry), (lx, ly) = hands
+        hands = ((rx + w, ry), (lx, ly)) if gname == "wave_r" else ((rx, ry), (lx - w, ly - abs(w) * 0.3))
+    st["hands"] = hands
+    FREE = {"idle": (True, True), "talk_r": (False, True), "talk_l": (True, False), "phone_low": (False, True),
+            "cup_low": (False, True), "akimbo": (False, False), "hold_box": (False, False), "box_offer": (False, False)}
+    st["arm_free"] = FREE.get(gname, (False, True))
+
+    # --- expression "takes": shock pops up with anticipation, angry leans in
+    te, prev_e, cur_e = A["expr"].last_change(t)
+    dt = t - te
+    hs = 1.0
+    if cur_e != prev_e and 0 <= dt < 0.5:
+        if cur_e == "shock":
+            if dt < 0.07:
+                st["bob"] += 1.2 * math.sin(math.pi * dt / 0.07)      # anticipation dip
+            else:
+                u = (dt - 0.07) / 0.43
+                st["bob"] -= 3.0 * math.sin(math.pi * u) * (1 - 0.3 * u)  # hop
+                hs = 1 + 0.07 * math.sin(math.pi * min(1, u * 1.4))
+                head_dy -= 1.0 * math.sin(math.pi * u)
+        elif cur_e == "angry":
+            u = dt / 0.5
+            st["lean"] += 3.0 * math.sin(math.pi * u) * (1 if gaze_raw(S, cid, t)[0] < 0 else -1)
+            hs = 1 + 0.04 * math.sin(math.pi * u)
+        elif cur_e in ("happy", "smug"):
+            u = dt / 0.5
+            head_dy -= 0.8 * math.sin(math.pi * u)
+        elif cur_e in ("sad", "worried"):
+            u = min(1, dt / 0.5)
+            head_dy += 1.0 * ease(u)
+    elif cur_e in ("sad", "worried"):
+        head_dy += 1.0
+    st["head_scale"] = hs
+
+    # --- gaze: eyes lead, head follows; ponytail follows through
+    lk, tn, tn_slow = gaze(S, cid, t)
     st["look"], st["turn"] = lk, tn
+    st["tail"] = 10.0 * (tn_slow - tn) + 1.5 * math.sin(2 * math.pi * t / 6.3 + seed)
+    tilt += 2.5 * (tn - tn_slow)  # head dips into the turn
+
+    x = actor_x(S, cid, t)
     if isw:
         st["pose"] = "walk"
-        stride = 46 * PPU * ch["height"]
-        st["phase"] = dist / stride
+        st["dirn"] = dirn
+        st["phase"] = dist / (STRIDE * PPU * ch["height"])
+        st["sway"] = 0.0
+        st["tail"] += -dirn * 6.0
+        # ease the walk energy in/out
+        en = ease(min(w_in, w_left) / 0.25)
+        st["bob"] *= 1.0
+        tilt += -dirn * 1.5 * en
     else:
         st["pose"] = pose
+        ew = since_walk_end(S, cid, t)
+        if ew is not None and ew < 0.4:
+            st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
+    st["tilt"] = tilt
+    st["head_dy"] = head_dy
     return st, x
 
 
@@ -677,9 +930,12 @@ def render_end(t, S):
     return fr
 
 
-def render_scene(t, S):
-    cam, post = camera(S, t)
+def render_scene(t, S, info=None):
+    cam, post, fast = camera(S, t)
     cx, cy, z = cam
+    for f in S["fx"]:
+        if f["kind"] in ("hop", "spit") and f["t0"] <= t < f["t1"]:
+            fast = True
     fr = bg_view(S["bg"], cx, cy, z)
     items = []
     for cid in S["actors"]:
@@ -699,6 +955,8 @@ def render_scene(t, S):
             continue
         an = R.draw_character(fr, ident, round(PPU * z, 2), sx, sy, st)
         anchors[ident] = an
+        if st.get("pose") == "walk" and -200 < sx < W + 200:
+            fast = True
     fr = post_cam(fr, post)
     if post[0] > 1.0005:
         pz = post[0]
@@ -711,6 +969,8 @@ def render_scene(t, S):
             return None
     draw_logo(fr)
     draw_subs(fr, S, t)
+    if info is not None:
+        info["fast"] = fast
     return fr
 
 
@@ -737,7 +997,17 @@ def render_frame(i):
     elif S["kind"] == "end":
         fr = render_end(t, S)
     else:
-        fr = render_scene(t, S)
+        info = {}
+        fr = render_scene(t, S, info)
+        if fr is not None and info.get("fast"):
+            # motion blur: 180-degree shutter, 3 sub-frames
+            acc = np.asarray(fr, dtype=np.float32) * 0.5
+            for dt, w in ((-0.25 / FPS, 0.25), (0.25 / FPS, 0.25)):
+                sub = render_scene(t + dt, S)
+                if sub is None:
+                    sub = fr
+                acc += np.asarray(sub, dtype=np.float32) * w
+            fr = Image.fromarray(np.clip(acc + 0.5, 0, 255).astype(np.uint8))
         if fr is None:
             fb = [f for f in S["fx"] if f["kind"] == "bersambung"][0]
             base = render_scene(fb["t0"] - 0.5 / FPS, S) if fb["t0"] > S["t0"] else None
@@ -899,9 +1169,10 @@ def build_audio(epc, dest):
     total = epc["total"]
     N = int(total * SR) + SR
     voice = np.zeros(N, np.float32)
-    for (t0, t1, cid, env, sm, si, off) in epc["speech"]:
-        s0 = int(t0 * SR)
-        g = 0.78 if off and cid != "narrator" else 1.0
+    for sp in epc["speech"]:
+        s0 = int(sp["t0"] * SR)
+        sm = sp["sm"] if sp["room"] == "dry" else V.apply_room(sp["sm"], sp["room"])
+        g = 0.85 if sp["off"] and sp["cid"] != "narrator" else 1.0
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
     fx = np.zeros(N, np.float32)
     cache = {}
@@ -957,25 +1228,31 @@ def build_audio(epc, dest):
 
 # ------------------------------------------------------------------ main
 
-def render(epc, out, workers=8, stills=None):
+def render(epc, out, workers=8, t_start=0.0, t_end=None):
     total = epc["total"]
-    nfr = int(total * FPS)
+    t_end = total if t_end is None else min(t_end, total)
+    f0, f1 = int(t_start * FPS), int(t_end * FPS)
     CACHE.mkdir(exist_ok=True)
     audio = CACHE / "mix.wav"
-    log(f"duration {total:.1f}s, {nfr} frames; building audio")
+    log(f"rendering {t_start:.1f}-{t_end:.1f}s ({f1 - f0} frames @ {FPS} fps); building audio")
     build_audio(epc, audio)
     vid = CACHE / "video.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                            "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(epc,)) as ex:
-        for i, buf in enumerate(ex.map(render_frame, range(nfr), chunksize=12)):
+        for i, buf in enumerate(ex.map(render_frame, range(f0, f1), chunksize=10)):
             ff.stdin.write(buf)
-            if i % 250 == 0:
-                log(f"frame {i}/{nfr}")
+            if i % 300 == 0:
+                log(f"frame {i}/{f1 - f0}")
     ff.stdin.close()
     ff.wait()
-    _run(["ffmpeg", "-y", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+    dur = (f1 - f0) / FPS
+    afilt = "anull"
+    if t_start > 0 or t_end < total:
+        afilt = f"afade=t=in:d=0.25,afade=t=out:st={max(0, dur - 0.5):.2f}:d=0.5"
+    _run(["ffmpeg", "-y", "-i", str(vid), "-ss", f"{t_start:.3f}", "-t", f"{dur:.3f}", "-i", str(audio),
+          "-map", "0:v", "-map", "1:a", "-af", afilt, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
           "-shortest", "-movflags", "+faststart", str(out)])
     log("wrote", out)
 
@@ -986,6 +1263,8 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--frames", default="", help="comma list of seconds to dump as PNG instead of rendering")
     ap.add_argument("--frame-dir", default="/workspace")
+    ap.add_argument("--start", type=float, default=0.0)
+    ap.add_argument("--end", type=float, default=None)
     args = ap.parse_args()
     import drama_episode1 as EP1
     epc = compile_episode(EP1.EPISODE)
@@ -1002,7 +1281,7 @@ def main():
             i = int(float(s) * FPS)
             Image.frombytes("RGB", (W, H), render_frame(i)).save(Path(args.frame_dir) / f"dbg_{float(s):06.2f}.png")
         return
-    render(epc, Path(args.out), args.workers)
+    render(epc, Path(args.out), args.workers, args.start, args.end)
 
 
 if __name__ == "__main__":

@@ -313,7 +313,7 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         far = (s * T) < 0  # eye on the side away from turn
         wsc = 1.0 - (0.22 * abs(T) if far else 0.0)
         erx, ery = 3.3 * wsc, 4.1
-        if blink:
+        if blink == 2 or blink is True:
             cv.arc(ex, ey + 0.8, erx, 1.4, 10, 170, INK, 0.75)
         elif eo == 0.0:  # happy ^^
             cv.arc(ex, ey + 1.6, erx, 2.8, 200, 340, INK, 0.9)
@@ -325,11 +325,15 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             py = ey + (0.4 if expr in ("sad", "worried") else 0.2)
             cv.ell(px, py, pr * wsc, pr * 1.15, INK)
             cv.ell(px + 0.5, py - 0.6, pr * 0.35, pr * 0.35, (255, 255, 255))
-            if eo < 0.8:  # heavy lid
-                lid_top = ey - ery2 - 0.4
+            lidf = 0.55 if eo < 0.8 else 0.0
+            if blink == 1:
+                lidf = max(lidf, 0.6) + (0.15 if lidf else 0.0)
+            if lidf:  # eyelid (heavy-lidded look or half blink)
+                lid_top = ey - ery2 - 0.5
+                lid_y = ey - ery2 + 2 * ery2 * lidf
                 cv.poly([(ex - erx - 0.6, lid_top), (ex + erx + 0.6, lid_top),
-                         (ex + erx + 0.6, ey - ery2 * 0.1), (ex - erx - 0.6, ey - ery2 * 0.1)], skin)
-                cv.line([(ex - erx - 0.2, ey - ery2 * 0.1), (ex + erx + 0.2, ey - ery2 * 0.1)], INK, 0.7)
+                         (ex + erx + 0.6, lid_y), (ex - erx - 0.6, lid_y)], skin)
+                cv.line([(ex - erx - 0.2, lid_y), (ex + erx + 0.2, lid_y)], INK, 0.7)
         if ch.get("glasses"):
             cv.ell(ex, ey, erx + 1.4, 4.6, None, (70, 50, 46), 0.55)
         # brows
@@ -373,16 +377,17 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         elif base == "wavy":
             cv.line([(mx - 3, my), (mx - 1.5, my - 0.7), (mx, my), (mx + 1.5, my - 0.7), (mx + 3, my)], INK, 0.6)
     else:
-        w = [0, 2.3, 3.0, 3.6][mouth] * (1.15 if base == "grin" else 1.0)
-        h = [0, 1.4, 2.6, 3.8][mouth] * (1.25 if base in ("o",) else 1.0)
+        mouth = min(5, mouth)
+        w = [0, 1.9, 2.4, 2.9, 3.3, 3.7][mouth] * (1.15 if base == "grin" else 1.0)
+        h = [0, 0.9, 1.7, 2.5, 3.2, 3.9][mouth] * (1.25 if base in ("o",) else 1.0)
         if base in ("frown", "wavy", "o"):
             cv.ell(mx, my + 0.8, w * (0.8 if base == "o" else 0.9), h * 0.9, mfill, INK, 0.55)
-            if mouth >= 2:
+            if mouth >= 3:
                 cv.ell(mx, my + 0.8 + h * 0.45, w * 0.5, h * 0.3, tongue)
         else:
             cv.poly([(mx - w, my - h * 0.35), (mx + w, my - h * 0.35), (mx + w * 0.6, my + h * 0.75),
                      (mx, my + h), (mx - w * 0.6, my + h * 0.75)], mfill, INK, 0.55)
-            if mouth >= 2:
+            if mouth >= 3:
                 cv.ell(mx, my + h * 0.55, w * 0.55, h * 0.32, tongue)
             if mouth >= 2:
                 cv.poly([(mx - w * 0.9, my - h * 0.3), (mx + w * 0.9, my - h * 0.3),
@@ -641,6 +646,7 @@ GESTURES = {
     "phone_r": ((24, -86), (-16.5, -37)),
     "phone_low": ((13, -48), (-16.5, -37)),
     "hold_box": ((13.5, -47), (-13.5, -47)),
+    "box_offer": ((20.5, -53), (-6.5, -53.5)),
     "cross": ((-5, -50), (5, -50)),
     "clasp": ((2.5, -45), (-2.5, -45)),
     "sip": ((5.5, -73), (-14, -46)),
@@ -649,6 +655,8 @@ GESTURES = {
     "both_out": ((34, -58), (-34, -58)),
     "fist_up": ((22, -88), (-16.5, -37)),
     "phone_wave": ((24, -86), (-27, -92)),
+    "talk_r": ((25, -55), (-16, -38)),
+    "talk_l": ((16, -38), (-25, -55)),
     "cup_explain": ((15, -47), (-31, -60)),
     "cup_shrug": ((29, -62), (-29, -64)),
 }
@@ -710,9 +718,12 @@ def _rot(x, y, ang_deg, ox, oy):
 def draw_character(frame, cid, ppu, fx, fy, st):
     """Draw character on RGB `frame`. (fx, fy) = feet position in screen px.
 
-    st keys: pose(stand|sit|walk), phase, hands((Rx,Ry),(Lx,Ly)), hand_kind,
-    expr, mouth, blink, look, turn, tilt, bob, lean, prop(None|phone|phone_rec|cup),
-    box(bool), box_dy, flip(bool)
+    All motion values are continuous (the caller eases/smooths them):
+      pose stand|sit|walk, phase (walk cycle 0..1), dirn (+1 right / -1 left)
+      hands ((Rx,Ry),(Lx,Ly)) IK targets in standing-body units, hand_kind
+      expr, mouth 0..5, blink 0/1/2, look, turn (-1..1)
+      tilt (head deg), head_dy (units), head_scale, bob (units, + = down),
+      sway (hip x units), lean (torso deg), tail (ponytail deg), prop, box
     """
     ch = CAST[cid]
     k = ppu * ch["height"]
@@ -721,68 +732,77 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     W = ch["width"]
     bob = st.get("bob", 0.0)
     lean = st.get("lean", 0.0)
+    sway = st.get("sway", 0.0)
     phase = st.get("phase", 0.0)
+    dirn = st.get("dirn", 1)
+    walk = pose == "walk"
 
     def S(x, y):  # unit -> screen
         return fx + x * k, fy + y * k
 
-    hip_y = -34.0 + bob
-    if seated:
-        hip_y = -25.0 + bob
-    walk = pose == "walk"
-    swing = math.sin(phase * 2 * math.pi) if walk else 0.0
+    hip_y = (-25.0 if seated else -34.0) + bob
+    hip_x = 0.0 if seated else sway
+    w2 = 2 * math.pi * phase
     if walk:
-        hip_y -= abs(math.cos(phase * 2 * math.pi)) * 1.4
+        # body rises while a foot swings, settles on each contact; lean into travel
+        hip_y -= 1.4 * abs(math.sin(w2))
+        lean += -dirn * 2.5 + 1.3 * math.sin(w2)
 
-    # legs
     kk = round(k, 2)
-    leg = leg_sprite(cid, kk, seated)
     lower = ch["lower"]
     hip_dx = 5.6 * W
-    for s in (-1, 1):
-        ang = 0.0
-        lx = s * hip_dx
-        if walk:
-            ang = s * swing * 16.0 if lower == "pants" else 0.0
-            if lower != "pants":
-                lx = s * (hip_dx - 2) + s * swing * 3.0
-        ly = hip_y
+    leg = leg_sprite(cid, kk, seated)
+    sprite, piv = leg
+    order = (-1, 1)
+    if walk:  # the planted (stance) leg is drawn first, the swinging leg on top
+        order = (1, -1) if math.sin(w2) > 0 else (-1, 1)
+    for s in order:
         if seated:
             lx = s * (hip_dx + 0.8)
-            ly = hip_y + 0.0
-        sprite, piv = leg
-        if seated and lower == "pants":
-            _paste_rot(frame, sprite, piv, 0, S(lx, ly - 1 + 26 - 34 + 9))
-        elif seated:
-            _paste_rot(frame, sprite, piv, 0, S(lx, ly - 9 + 0))
+            if lower == "pants":
+                _paste_rot(frame, sprite, piv, 0, S(lx, hip_y - 1 + 26 - 34 + 9))
+            else:
+                _paste_rot(frame, sprite, piv, 0, S(lx, hip_y - 9))
+            continue
+        lift = fx_off = 0.0
+        if walk:
+            th = w2 + (0 if s == 1 else math.pi)
+            lift = 4.4 * max(0.0, math.sin(th)) ** 1.2      # foot lifts on its swing (knee bend)
+            fx_off = -dirn * 2.6 * math.cos(th)            # forward on swing, back on stance (no skating)
+        if lower == "pants":
+            lx = hip_x * 0.6 + s * hip_dx
+            _paste_rot(frame, sprite, piv, fx_off * 1.7, S(lx, hip_y - lift))
         else:
-            lift = (max(0, s * swing) * 1.6) if (walk and lower != "pants") else 0
-            _paste_rot(frame, sprite, piv, ang, S(lx, ly - lift))
+            lx = hip_x * 0.4 + s * (hip_dx - 2) + fx_off
+            _paste_rot(frame, sprite, piv, 0, S(lx, hip_y - lift * 0.8))
     cover = lower_cover_sprite(cid, kk, seated)
     if cover is not None:
-        _paste_rot(frame, cover[0], cover[1], swing * 2.0, S(0, hip_y))
+        sw = (math.sin(w2) * 2.0) if walk else -sway * 0.8
+        _paste_rot(frame, cover[0], cover[1], sw, S(hip_x, hip_y))
 
-    q = lambda v: round(v * 4) / 4
+    q = lambda v: round(v * 20) / 20
+    turn_q = q(st.get("turn", 0.0))
+    tilt_t = lean
+    tilt = st.get("tilt", 0.0) + tilt_t * 0.6
+    head_dy = st.get("head_dy", 0.0)
+
+    def T(x, y):  # torso-local -> unit (rotated around the hip)
+        return _rot(hip_x + x, y, tilt_t, hip_x, hip_y)
+
+    neck_y = hip_y - 34.0
     if ch.get("head_wear") == "ponytail":
-        hb = head_sprite(cid, kk, "normal", 0, False, 0.0, q(st.get("turn", 0.0)), "back")
-        _paste_rot(frame, hb[0], hb[1], st.get("tilt", 0.0) + lean, S(0, hip_y - 34.0 + 1.5))
-    # torso
+        hb = head_sprite(cid, kk, "normal", 0, 0, 0.0, turn_q, "back")
+        nbx, nby = T(0, neck_y + 1.5 + head_dy)
+        _paste_rot(frame, hb[0], hb[1], tilt + st.get("tail", 0.0), S(nbx, nby))
     tor = torso_sprite(cid, kk, seated)
-    tilt_t = lean + (swing * 1.2 if walk else 0)
-    _paste_rot(frame, tor[0], tor[1], tilt_t, S(0, hip_y))
+    _paste_rot(frame, tor[0], tor[1], tilt_t, S(hip_x, hip_y))
     if seated and lower == "dress":
-        # lap/legs of the gamis
         lap = Cv(-24, -4, 24, 30, kk)
         wa = 11.0 * W
         lap.poly([(-wa - 1, -1), (wa + 1, -1), (wa + 4, 8), (wa + 3, 23), (-wa - 3, 23), (-wa - 4, 8)], ch["top_c"])
         lap.rrect(-wa - 3, 20, wa + 3, 23.5, 1, ch["top_c2"])
         im, pv = lap.finish(outline=0.85)
         _paste_rot(frame, im, pv, 0, S(0, hip_y))
-
-    # shoulders / neck in torso space (rotate with lean)
-    neck_y = hip_y - 34.0
-    def T(x, y):  # torso-local -> unit (rotated)
-        return _rot(x, y, tilt_t, 0, hip_y)
 
     sh_y = hip_y - 30.5
     sh_x = 12.0 * W
@@ -793,19 +813,15 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     for idx, s in ((0, 1), (1, -1)):
         sx, sy = T(s * sh_x, sh_y)
         tx, ty = hands[idx]
-        # targets are relative to a standing body; shift with hip height
+        tx = tx + hip_x
         ty = ty + (hip_y + 34.0)
-        if walk and hands is GESTURES["idle"]:
-            tx += -s * 0  # keep
-        if walk:
-            ty += 0
-            tx += swing * 4.0 * (-1 if idx == 0 else 1) * 0.0
+        if walk and st.get("arm_free", (True, True))[idx]:
+            th = w2 + (0 if s == 1 else math.pi)
+            # arm swings opposite to the same-side leg, elbow bends on the forward swing
+            sw = dirn * 3.2 * math.cos(th)
+            tx += sw
+            ty -= 1.8 * max(0.0, dirn * sw / 3.2) + 0.6 * abs(math.sin(th))
         (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, L1, L2, s)
-        if walk and st.get("arm_swing", True):
-            # swing arms opposite to legs
-            sw = -s * swing * 14.0 * (1 if idx == 0 else -1)
-            ex, ey = _rot(ex, ey, sw, sx, sy)
-            hx, hy = _rot(hx, hy, sw * 1.3, sx, sy)
         arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx]))
     up = arm_seg_sprite(cid, kk, "upper", L1)
     fo = arm_seg_sprite(cid, kk, "fore", L2)
@@ -813,19 +829,21 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
         _paste_rot(frame, fo[0], fo[1], seg_angle(ex, ey, hx, hy), S(ex, ey))
 
-    # head
     nx, ny = T(0, neck_y)
-    tilt = st.get("tilt", 0.0) + tilt_t
-    hd = head_sprite(cid, kk, st.get("expr", "normal"), int(st.get("mouth", 0)), bool(st.get("blink", False)),
-                     q(st.get("look", 0.0)), q(st.get("turn", 0.0)))
-    _paste_rot(frame, hd[0], hd[1], tilt, S(nx, ny + 1.5))
+    hs = st.get("head_scale", 1.0)
+    hk2 = round(kk * hs, 2) if abs(hs - 1.0) > 0.004 else kk
+    hd = head_sprite(cid, hk2, st.get("expr", "normal"), int(st.get("mouth", 0)), int(st.get("blink", 0)),
+                     q(st.get("look", 0.0)), turn_q)
+    _paste_rot(frame, hd[0], hd[1], tilt, S(nx, ny + 1.5 + head_dy))
 
-    # props
     box = st.get("box")
     if box:
         b = prop_sprite("box", kk)
         bdx, bdy = box if isinstance(box, tuple) else (0.0, 0.0)
-        _paste_rot(frame, b[0], b[1], 0, S(0 + bdx, hip_y - 4 + bdy))
+        # the box rides on the hands (so lifts/offers/walk bob carry it)
+        mx = (arm_draws[0][4] + arm_draws[1][4]) / 2
+        my = (arm_draws[0][5] + arm_draws[1][5]) / 2
+        _paste_rot(frame, b[0], b[1], (arm_draws[1][5] - arm_draws[0][5]) * 1.2, S(mx + bdx, my + 9 + bdy))
     prop = st.get("prop")
     for i, (sx, sy, ex, ey, hx, hy, kind) in enumerate(arm_draws):
         if prop and i == 0:
@@ -836,6 +854,5 @@ def draw_character(frame, cid, ppu, fx, fy, st):
                 p = prop_sprite("cup", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 1.5))
         h = hand_sprite(cid, kk, kind)
-        ang = seg_angle(ex, ey, hx, hy)
-        _paste_rot(frame, h[0], h[1], ang, S(hx, hy))
-    return {"head": S(nx, ny - 14), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6)}
+        _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
+    return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6 + head_dy)}
