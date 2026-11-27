@@ -119,6 +119,46 @@ class Cv:
         return out, (px / SS, py / SS)
 
 
+def spline(pts, n=10, closed=True):
+    """Catmull-Rom spline through control points -> smooth polygon."""
+    P = list(pts)
+    m = len(P)
+    out = []
+    rng = range(m) if closed else range(m - 1)
+    for i in rng:
+        p0 = P[(i - 1) % m] if closed or i > 0 else P[0]
+        p1, p2 = P[i], P[(i + 1) % m]
+        p3 = P[(i + 2) % m] if closed or i + 2 < m else P[-1]
+        for j in range(n):
+            t = j / n
+            t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2
+                                    + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3) for k in range(2)))
+    if not closed:
+        out.append(P[-1])
+    return out
+
+
+def mirror_pts(half):
+    """Right-half control points (top->bottom, x>=0) -> closed symmetric outline."""
+    left = [(-x, y) for x, y in reversed(half) if abs(x) > 1e-6]
+    return half + left
+
+
+def hijab_outline(rx, ry, hy, fx, style="bergo"):
+    """Soft khimar/bergo silhouette: dome over the head, close at the cheeks,
+    flowing over the shoulders to a rounded hem on the chest."""
+    sx = fx * 0.22
+    top = hy - ry - 3.6
+    half = [(0, top), (rx * 0.72, top + 1.3), (rx + 2.2, hy - ry * 0.45), (rx + 3.0, hy + 0.5),
+            (rx + 2.0, hy + 8.5), (rx + 1.0, hy + 12.8), (rx + 4.0, hy + 17.0), (rx + 5.0, hy + 22.0),
+            (rx + 3.2, hy + 27.8), (rx * 0.6, hy + 31.6), (0, hy + 32.6)]
+    if style == "pashmina":  # shorter drape, slightly pointed front
+        half = half[:7] + [(rx + 5.2, hy + 22.0), (rx + 2.8, hy + 27.5), (rx * 0.5, hy + 31.5), (0, hy + 33.5)]
+    pts = mirror_pts(half)
+    return [(x + sx, y) for x, y in spline(pts, 8)]
+
+
 # ---------------------------------------------------------------- cast
 
 CAST = {
@@ -134,7 +174,7 @@ CAST = {
         name="Bu Ningsih", skin=(214, 160, 118), face="oval",
         top="gamis", top_c=(212, 92, 112), top_c2=(240, 200, 120), sleeve="long",
         lower="dress", low_c=(212, 92, 112), low_c2=(190, 70, 92), shoe=(120, 60, 60),
-        head_wear="hijab", hijab=(36, 140, 142), hijab2=(26, 108, 112), blush=True,
+        head_wear="hijab", hijab=(36, 140, 142), hijab2=(236, 228, 210), blush=True,
         height=0.93, width=1.02,
         voice=("id-ID-GadisNeural", "-6Hz", "+6%"),
         desc="Ibu 50 th, pemilik warung. Cerewet, teliti soal duit, paling tegas di rumah.",
@@ -162,6 +202,22 @@ CAST = {
         head_wear="ponytail", glasses=True, blush=True, height=0.95, width=0.95,
         voice=("su-ID-TutiNeural", "+12Hz", "+8%"),
         desc="Tetangga sebelah, ratu gosip grup WA RT. Kepo tapi setia kawan.",
+    ),
+    "darmi": dict(
+        name="Bu Darmi", skin=(205, 148, 104), face="wide",
+        top="gamis", print="floral", top_c=(222, 160, 64), top_c2=(150, 52, 48), sleeve="long",
+        lower="dress", low_c=(222, 160, 64), low_c2=(196, 132, 44), shoe=(96, 52, 42),
+        head_wear="hijab", hijab=(124, 34, 60), hijab2=(46, 32, 36), pin=(240, 206, 96),
+        brow_c=(42, 28, 26), brow_w=1.75, mole=True, stern=7, belly=True, height=0.94, width=1.14,
+        desc="Ibu kos 52 th. Galak, judes, hafal tanggal jatuh tempo semua anak kos.",
+    ),
+    "karto": dict(
+        name="Pak Karto", skin=(180, 122, 84), hair=(204, 202, 196), face="wide",
+        top="singlet", top_c=(246, 244, 236), top_c2=(214, 210, 200), sleeve="none",
+        lower="sarung", low_c=(112, 72, 50), low_c2=(230, 200, 124), shoe=(64, 46, 38),
+        head_wear="bald", stache="thick", belly=True, towel=True, height=0.98, width=1.1,
+        brow_c=(190, 188, 182), brow_w=1.6,
+        desc="Suami Bu Darmi, 58 th, pensiunan satpam. Santai, pecinta burung perkutut.",
     ),
 }
 
@@ -218,10 +274,28 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     # --- back layers
     if hw == "hijab":
         hc, hc2 = ch["hijab"], ch["hijab2"]
-        # cape over shoulders
-        cv.poly([(-9, 2), (9, 2), (19, 16), (14, 22), (-14, 22), (-19, 16)], hc)
-        cv.ell(0 + fx * 0.25, hy - 0.5, rx + 3.4, ry + 3.6, hc)
-        cv.poly([(-rx - 2.5, hy + 6), (rx + 2.5, hy + 6), (10, 6), (-10, 6)], hc)
+        hout = hijab_outline(rx, ry, hy, fx, ch.get("hijab_style", "bergo"))
+        _main_im, _main_d = cv.im, cv.d
+        cv.im = Image.new("RGBA", _main_im.size, (0, 0, 0, 0))
+        cv.d = ImageDraw.Draw(cv.im)
+        cv.poly(hout, hc)
+        # fabric shading: far-side shadow band, folds falling from the chin, crown highlight
+        def _hs(c2, col):
+            side = 1 if T <= 0 else -1
+            c2.poly([(side * (rx - 1.0), hy - ry), (side * (rx + 9), hy - ry), (side * (rx + 9), hy + 40),
+                     (side * (rx * 0.35), hy + 40), (side * (rx + 0.5), hy + 10)], col)
+        cv.shade_in(_hs, shade(hc, 0.86), clip=hout)
+        def _hl(c2, col):
+            c2.ell(-3.5 + fx * 0.3, hy - ry - 0.8, rx * 0.55, 2.6, col)
+        cv.shade_in(_hl, mix(hc, (255, 255, 255), 0.13), clip=hout)
+        def _folds(c2, col):
+            for xs, x1, y1 in ((-0.38, -0.55, 33.0), (0.0, 0.05, 34.0), (0.42, 0.62, 33.0)):
+                c2.line(spline([(rx * xs + fx * 0.3, hy + 15.5), (rx * (xs + x1) * 0.5 + fx * 0.25, hy + 24),
+                                (rx * x1 + fx * 0.2, hy + y1)], 6, closed=False), col, 0.45)
+        cv.shade_in(_folds, shade(hc, 0.8), clip=hout)
+        hijab_layer = cv.im
+        cv.im, cv.d = _main_im, _main_d
+        cv.im.alpha_composite(hijab_layer)
     if layer == "back":
         if hw == "ponytail":
             hc = ch["hair"]
@@ -265,6 +339,17 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         cv.line([(-rx + 1.5 + fx * 0.3, hy - ry + 1.5), (rx - 1.5 + fx * 0.3, hy - ry + 1.5)], (64, 60, 70), 0.6)
         # forehead wrinkles
         cv.arc(fx, hy - ry + 10.5, 4.5, 1.6, 200, 340, sk2, 0.45)
+    elif hw == "bald":
+        hc = ch["hair"]
+        for sd in (-1, 1):  # gray hair ring around the sides
+            cv.poly(spline([(sd * (rx - 2.2) - T * 1.5, hy - 9.5), (sd * (rx + 0.9) - T * 1.5, hy - 7.5),
+                            (sd * (rx + 1.2) - T * 1.5, hy - 2), (sd * (rx - 0.2) - T * 1.5, hy + 2.5),
+                            (sd * (rx - 1.6) - T * 1.5, hy - 2.5)], 6), hc, INK, 0.4)
+        def _shine(c2, col):
+            c2.ell(-3.2 + fx * 0.4, hy - ry + 3.6, 3.4, 1.6, col)
+        cv.shade_in(_shine, mix(skin, (255, 255, 255), 0.35), clip=face)
+        cv.arc(fx, hy - ry + 9.5, 4.8, 1.6, 200, 340, shade(skin, 0.78), 0.45)
+        cv.arc(fx, hy - ry + 11.6, 3.6, 1.2, 205, 335, shade(skin, 0.78), 0.4)
     elif hw == "spiky":
         hc = ch["hair"]
         base_y = hy - ry + 6
@@ -296,14 +381,29 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         cv.ell(rx - 0.5 - fx * 0.2, hy - ry + 2.5, 1.6, 1.2, (230, 90, 120))  # hair tie
     elif hw == "hijab":
         hc, hc2 = ch["hijab"], ch["hijab2"]
-        # rim framing the face
-        cv.d.arc([cv.p(hx - rx - 1 + fx * 0.15, hy - ry - 1.2), cv.p(hx + rx + 1 + fx * 0.15, hy + ry + 1.5)],
-                 170, 370, fill=hc, width=int(cv.s(2.6)))
-        cv.poly([(-rx + 0.6 + fx * 0.2, hy + 5), (-rx - 2 + fx * 0.2, hy + 9), (-6 + fx * 0.3, hy + ry + 3.5),
-                 (6 + fx * 0.3, hy + ry + 3.5), (rx + 2 + fx * 0.2, hy + 9), (rx - 0.6 + fx * 0.2, hy + 5),
-                 (rx + 3.4, hy + 16), (-rx - 3.4, hy + 16)], hc)
-        cv.line([(-6 + fx * 0.3, hy + ry + 3.2), (6 + fx * 0.3, hy + ry + 3.2)], hc2, 0.7)
-        cv.ell(rx - 2 + fx * 0.3, hy + ry + 1.5, 1.3, 1.3, (244, 214, 110))  # brooch
+        hout = hijab_outline(rx, ry, hy, fx, ch.get("hijab_style", "bergo"))
+        # face opening: soft oval from the forehead to under the chin; cheeks tucked in
+        ocx, ocy, orx, ory = fx * 0.15, hy + 1.6, rx - 1.5, ry - 0.7
+        from PIL import ImageChops
+        m = Image.new("L", cv.im.size, 0)
+        ImageDraw.Draw(m).polygon([cv.p(x, y) for x, y in hout], fill=255)
+        hole = Image.new("L", cv.im.size, 0)
+        ImageDraw.Draw(hole).ellipse([cv.p(ocx - orx, ocy - ory), cv.p(ocx + orx, ocy + ory)], fill=255)
+        m = ImageChops.subtract(m, hole)
+        m = ImageChops.multiply(m, hijab_layer.getchannel("A"))
+        cv.im.paste(hijab_layer, (0, 0), m)
+        def _rim(c2, col):  # shadow the fabric right around the face so it reads as wrapping
+            c2.ell(ocx, ocy, orx + 1.6, ory + 1.4, col)
+        sh = Image.new("RGBA", cv.im.size, (0, 0, 0, 0))
+        cv2 = Cv.__new__(Cv); cv2.__dict__.update(cv.__dict__); cv2.im = sh; cv2.d = ImageDraw.Draw(sh)
+        _rim(cv2, shade(hc, 0.84) + (255,))
+        sm = ImageChops.multiply(sh.getchannel("A"), m)
+        cv.im.paste(Image.new("RGBA", cv.im.size, shade(hc, 0.84) + (255,)), (0, 0), sm)
+        # inner cap (ciput) band peeking at the forehead
+        cv.arc(ocx, ocy, orx + 0.2, ory + 0.2, 206, 334, hc2, 1.5)
+        cv.arc(ocx, ocy, orx, ory, 0, 360, INK, 0.5)
+        # shoulder/chin seam + pin
+        cv.ell(ocx - orx * 0.32, ocy + ory + 1.6, 1.1, 1.1, ch.get("pin", (244, 214, 110)), INK, 0.3)
 
     # --- eyes
     ey = hy - 0.5
@@ -338,6 +438,9 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.ell(ex, ey, erx + 1.4, 4.6, None, (70, 50, 46), 0.55)
         # brows
         lift, tilt = E["brow"]
+        if ch.get("stern") and expr not in ("happy", "sad", "worried", "shock"):
+            tilt += ch["stern"]
+            lift -= 0.4
         by = ey - 5.6 - lift
         inner = s * 1.6 + fx
         outer = s * 8.2 + fx
@@ -345,8 +448,15 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         bc = (60, 56, 56) if cid == "harjo" else ch.get("hair", (40, 30, 28))
         if cid == "ningsih":
             bc = (52, 36, 30)
-        cv.line([(inner, by + math.sin(t) * 1.8), (outer, by - math.sin(t) * 1.2 - 0.6)], bc,
-                1.5 if cid in ("harjo", "ujang") else 1.1)
+        bc = ch.get("brow_c", bc)
+        bw = ch.get("brow_w", 1.5 if cid in ("harjo", "ujang") else 1.1)
+        b0 = (inner, by + math.sin(t) * 1.8)
+        b1 = (outer, by - math.sin(t) * 1.2 - 0.6)
+        if bw > 1.55:  # thick, slightly arched brow
+            mid = ((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2 - 0.7)
+            cv.line(spline([b0, mid, b1], 5, closed=False), bc, bw)
+        else:
+            cv.line([b0, b1], bc, bw)
     if ch.get("glasses"):
         cv.line([(-1.7 + fx, ey - 0.5), (1.7 + fx, ey - 0.5)], (70, 50, 46), 0.5)
 
@@ -357,6 +467,8 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         for s in (-1, 1):
             cv.ell(s * 7.2 + fx, hy + 5, 2.2, 1.2, mix(skin, (236, 110, 110), 0.45))
 
+    if ch.get("mole"):
+        cv.ell(4.6 + fx * 1.15, hy + 8.4, 0.42, 0.42, (70, 44, 36))
     # --- mouth
     mx, my = fx * 1.15, hy + 8.0
     mfill = (120, 36, 44)
@@ -395,6 +507,13 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     if ch.get("stache") == "gray":
         cv.poly([(mx - 4.6, my - 1.6), (mx - 0.5, my - 3.6), (mx + 0.5, my - 3.6), (mx + 4.6, my - 1.6),
                  (mx + 3.6, my - 0.6), (mx, my - 2.2), (mx - 3.6, my - 0.6)], (196, 194, 188))
+    elif ch.get("stache") == "thick":
+        sc = ch.get("hair", (200, 200, 196))
+        pts = spline([(mx - 5.6, my - 0.4), (mx - 3.2, my - 3.4), (mx, my - 3.0), (mx + 3.2, my - 3.4),
+                      (mx + 5.6, my - 0.4), (mx + 2.8, my - 1.4), (mx, my - 1.9), (mx - 2.8, my - 1.4)], 6)
+        cv.poly(pts, sc, INK, 0.45)
+        for xx in (-3.0, -1.2, 1.2, 3.0):
+            cv.line([(mx + xx, my - 2.8), (mx + xx * 1.15, my - 1.6)], shade(sc, 0.8), 0.3)
     elif ch.get("stache") == "thin":
         cv.line([(mx - 3.4, my - 1.4), (mx, my - 2.3), (mx + 3.4, my - 1.4)], (40, 30, 26), 0.7)
     return cv.finish(outline=0.9, pivot=(0, 0))
@@ -455,11 +574,48 @@ def torso_sprite(cid, ppu, seated=False):
         for yy in (-25, -18, -11):
             cv.ell(0, yy, 0.6, 0.6, c2)
         cv.line([(-wa, -3), (wa, -3)], shade(c, 0.75), 0.6)
+    elif top == "singlet":
+        skin = ch["skin"]
+        # skin shoulders/chest under a white tank top
+        cv.poly([(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh - 1, -22), (-sh + 1, -22), (-sh - 0.6, -30)], skin)
+        tank = spline([(-sh + 4.5, -34.5), (-3.8, -34.5), (0, -27.5), (3.8, -34.5), (sh - 4.5, -34.5), (sh - 2.5, -24),
+                       (wa + (2.5 if ch.get("belly") else 0), -8), (wa, 1), (-wa, 1),
+                       (-wa - (2.5 if ch.get("belly") else 0), -8), (-sh + 2.5, -24)], 4)
+        cv.poly(tank, c, INK, 0.45)
+        cv.shade_in(lambda c2v, col: c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 4), (wa * 0.4, 4)], col),
+                    shade(c, 0.9), clip=tank)
+        cv.arc(0, -9, 6.5, 3.0, 20, 160, shade(c, 0.86), 0.4)  # belly crease
     elif top == "gamis":
         cv.line([(-wa - 1, -5), (wa + 1, -5)], shade(c, 0.72), 0.9)  # belt line
         for xx in (-6, 0, 6):
             cv.line([(xx, -2), (xx * 1.4, 30)], shade(c, 0.86), 0.5)  # folds
         cv.rrect(-wa - 6, 27.5, wa + 6, 31, 1, c2)
+    if ch.get("print") == "floral":  # original daster print: small 5-petal flowers + leaves
+        import random as _r
+        rng = _r.Random(7)
+        def _fl(c2v, col):
+            for yy in range(-31, 30, 6):
+                for xx in range(-20, 21, 6):
+                    X = xx + (3 if (yy // 6) % 2 else 0) + rng.uniform(-0.8, 0.8)
+                    Y = yy + rng.uniform(-0.8, 0.8)
+                    for a in range(5):
+                        t = math.radians(a * 72 + yy * 7)
+                        c2v.ell(X + math.cos(t) * 0.95, Y + math.sin(t) * 0.95, 0.75, 0.75, col)
+        cv.shade_in(_fl, c2)
+        def _ct(c2v, col):
+            for yy in range(-31, 30, 6):
+                for xx in range(-20, 21, 6):
+                    c2v.ell(xx + (3 if (yy // 6) % 2 else 0), yy, 0.42, 0.42, col)
+        cv.shade_in(_ct, (246, 220, 140))
+    if ch.get("towel"):  # small striped towel over the left shoulder
+        tw = (250, 250, 246)
+        x0 = -sh + 4.2
+        tp = spline([(x0, -35.8), (x0 + 6.0, -35.2), (x0 + 5.6, -22), (x0 + 4.4, -15.5), (x0 + 1.0, -16.2),
+                     (x0 - 0.4, -26)], 4)
+        cv.poly(tp, tw, INK, 0.45)
+        for yy in (-30, -27.6):
+            cv.line([(x0 + 0.1, yy), (x0 + 5.8, yy + 0.3)], (70, 130, 190), 0.6)
+        cv.line([(x0 + 1.2, -18.6), (x0 + 4.8, -18.2)], (70, 130, 190), 0.6)
     out = cv.finish(outline=0.85, pivot=(0, 0))
     return out
 
@@ -473,22 +629,38 @@ def arm_seg_sprite(cid, ppu, seg, length):
     if ch["top"] == "gamis":
         c = ch["top_c"]
     skin = ch["skin"]
-    r = 3.4 if seg == "upper" else 3.0
     L = length
     cv = Cv(-L - 4, -L - 4, L + 4, L + 4, ppu)
+    # tapered limb segments (shoulder > elbow > wrist) so the arm reads as
+    # upper arm + forearm with a joint, not a rubber hose
+    r0, r1 = (3.5, 2.85) if seg == "upper" else (2.85, 2.3)
+
+    def taper(y0, y1, a, b, col):
+        cv.ell(0, y0, a, a, col)
+        cv.ell(0, y1, b, b, col)
+        cv.poly([(-a, y0), (a, y0), (b, y1), (-b, y1)], col)
+
     if seg == "upper":
-        col = c
-        cv.rrect(-r, -r, r, L + r * 0.6, r, col)
+        col = skin if sleeve == "none" else c
+        taper(0, L, r0, r1, col)
         if ch["top"] == "vest":
-            cv.rrect(-r, -r, r, 4.5, r * 0.6, ch["top_c"])  # vest shoulder
+            cv.rrect(-r0, -r0, r0, 4.5, r0 * 0.6, ch["top_c"])  # vest shoulder
+        if sleeve == "short":
+            taper(L * 0.5 + 1.0, L, r0 - 0.35, r1 - 0.1, skin)
+            cv.poly([(-r0 - 0.25, L * 0.42), (r0 + 0.25, L * 0.42), (r0 + 0.1, L * 0.5 + 1.2), (-r0 - 0.1, L * 0.5 + 1.2)],
+                    shade(c, 0.8))
+        # soft muscle shade on the inner side
+        def _sh(c2, colr):
+            c2.poly([(r0 * 0.35, -r0), (r0 + 1, -r0), (r1 + 1, L + r1), (r1 * 0.3, L + r1)], colr)
+        cv.shade_in(_sh, shade(col, 0.88))
     else:
         col = c if sleeve == "long" else skin
-        cv.rrect(-r, -r * 0.8, r, L, r * 0.9, col)
+        taper(0, L, r0, r1, col)
+        def _sh(c2, colr):
+            c2.poly([(r0 * 0.35, -r0), (r0 + 1, -r0), (r1 + 1, L + r1), (r1 * 0.3, L + r1)], colr)
+        cv.shade_in(_sh, shade(col, 0.88))
         if sleeve == "long":
-            cv.rrect(-r - 0.3, L - 2.2, r + 0.3, L + 0.4, 0.8, shade(col, 0.82))
-    if seg == "upper" and sleeve == "short":
-        cv.rrect(-r - 0.2, L * 0.45, r + 0.2, L * 0.45 + 1.4, 0.6, shade(c, 0.8))
-        cv.rrect(-r + 0.3, L * 0.45 + 1.2, r - 0.3, L + r * 0.4, r * 0.8, skin)
+            cv.poly([(-r1 - 0.35, L - 2.3), (r1 + 0.35, L - 2.3), (r1 + 0.35, L + 0.3), (-r1 - 0.35, L + 0.3)], shade(col, 0.82))
     return cv.finish(outline=0.8, pivot=(0, 0))
 
 
@@ -634,29 +806,29 @@ def prop_sprite(kind, ppu, var=0):
 GESTURES = {
     # hand targets relative to feet origin (x screen, y up negative), (R, L)
     # R = screen-right hand, L = screen-left hand
-    "idle": ((16.5, -37), (-16.5, -37)),
+    "idle": ((15.1, -34.8), (-15.1, -34.8)),
     "akimbo": ((15.5, -41), (-15.5, -41)),
-    "point_r": ((40, -64), (-16.5, -37)),
-    "point_l": ((16.5, -37), (-40, -64)),
-    "wave_r": ((26, -92), (-16.5, -37)),
+    "point_r": ((41.3, -60.5), (-15.1, -34.8)),
+    "point_l": ((15.1, -34.8), (-41.3, -60.5)),
+    "wave_r": ((24.5, -91), (-15.1, -34.8)),
     "shrug": ((29, -64), (-29, -64)),
-    "shock": ((25, -96), (-25, -96)),
-    "think_r": ((5.5, -70), (-16, -38)),
-    "facepalm_r": ((3, -82), (-16.5, -37)),
-    "phone_r": ((24, -86), (-16.5, -37)),
-    "phone_low": ((13, -48), (-16.5, -37)),
+    "shock": ((23, -91), (-23, -91)),
+    "think_r": ((5.5, -70), (-15.1, -34.8)),
+    "facepalm_r": ((3, -82), (-15.1, -34.8)),
+    "phone_r": ((24, -86), (-15.1, -34.8)),
+    "phone_low": ((13, -48), (-15.1, -34.8)),
     "hold_box": ((13.5, -47), (-13.5, -47)),
     "box_offer": ((20.5, -53), (-6.5, -53.5)),
     "cross": ((-5, -50), (5, -50)),
     "clasp": ((2.5, -45), (-2.5, -45)),
     "sip": ((5.5, -73), (-14, -46)),
     "cup_low": ((15, -47), (-14, -46)),
-    "explain": ((30, -58), (-17, -40)),
-    "both_out": ((34, -58), (-34, -58)),
-    "fist_up": ((22, -88), (-16.5, -37)),
-    "phone_wave": ((24, -86), (-27, -92)),
-    "talk_r": ((25, -55), (-16, -38)),
-    "talk_l": ((16, -38), (-25, -55)),
+    "explain": ((33, -52), (-15.1, -34.8)),
+    "both_out": ((37, -54), (-37, -54)),
+    "fist_up": ((22, -88), (-15.1, -34.8)),
+    "phone_wave": ((24, -86), (-24.5, -91)),
+    "talk_r": ((24, -45), (-15.1, -34.8)),
+    "talk_l": ((15.1, -34.8), (-24, -45)),
     "cup_explain": ((15, -47), (-31, -60)),
     "cup_shrug": ((29, -62), (-29, -64)),
 }
@@ -677,7 +849,8 @@ def ik(sx, sy, tx, ty, L1, L2, side):
     for sgn in (1, -1):
         ang = a + sgn * b
         ex, ey = sx + L1 * math.cos(ang), sy + L1 * math.sin(ang)
-        score = side * ex + 0.25 * ey  # elbows out and slightly down
+        # natural elbows: hang down (gravity) for side/forward reaches, point out for overhead ones
+        score = side * ex + (0.25 if ty < sy - 12 else 3.0) * ey
         if best is None or score > best[0]:
             best = (score, ex, ey)
     _, ex, ey = best
