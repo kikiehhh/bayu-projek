@@ -1,7 +1,7 @@
 import sys, numpy as np, librosa, warnings; warnings.filterwarnings("ignore")
 sys.path.insert(0, '/workspace/fbreels-drama')
 from faster_whisper import WhisperModel
-m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=8)
+m = WhisperModel("medium", device="cpu", compute_type="float32", cpu_threads=8)
 for f in sys.argv[1:]:
     y, sr = librosa.load(f, sr=16000)
     pad = np.zeros(16000, np.float32)

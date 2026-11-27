@@ -337,7 +337,115 @@ def set_jalan(p):
     _plant(p, 1660, 840, 0.8)
 
 
-SETS = {"ruang_tamu": set_ruang_tamu, "warung": set_warung, "kamar": set_kamar, "jalan": set_jalan}
+METER_XY = (600, 470)  # world position of the prepaid electricity meter (used by the "meter" fx)
+
+
+def _door(p, x0, x1, y0, y1, col, num=None):
+    p.rect(x0 - 14, y0 - 14, x1 + 14, y1, (236, 230, 214), INK, 5)  # frame
+    p.rect(x0, y0, x1, y1, col, INK, 5)
+    for yy in (y0 + 40, y0 + (y1 - y0) * 0.55):
+        p.rect(x0 + 22, yy, x1 - 22, yy + (y1 - y0) * 0.3 - 30, shade(col, 0.9), shade(col, 0.7), 3, 6)
+    p.ell(x1 - 26, (y0 + y1) / 2 + 20, 9, 9, (230, 196, 90), INK, 3)
+    if num is not None:
+        cx = (x0 + x1) / 2
+        p.rect(cx - 30, y0 - 70, cx + 30, y0 - 22, (250, 250, 244), INK, 4, 8)
+        p.text(cx, y0 - 46, str(num), 36, (60, 60, 60), font=FONT_BOLD)
+
+
+def _window(p, x0, y0, x1, y1, curtain=(214, 120, 96)):
+    p.rect(x0 - 12, y0 - 12, x1 + 12, y1 + 16, (236, 230, 214), INK, 5)
+    p.rect(x0, y0, x1, y1, (170, 214, 236), INK, 5)
+    p.line([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], INK, 4)
+    p.line([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], INK, 4)
+    w = (x1 - x0) * 0.32
+    p.poly([(x0, y0), (x0 + w, y0), (x0 + w * 0.55, y1), (x0, y1)], curtain, INK, 3)
+    p.poly([(x1, y0), (x1 - w, y0), (x1 - w * 0.55, y1), (x1, y1)], curtain, INK, 3)
+
+
+def set_kos_teras(p):
+    """Front terrace of Kos Darmi: three tenant doors, prepaid meter, bird cage, bench."""
+    wall, dado = (196, 226, 210), (150, 190, 172)
+    p.rect(0, 0, 1920, 840, wall, None)
+    # subtle wall texture
+    rnd = random.Random(3)
+    for _ in range(140):
+        x, y = rnd.uniform(0, 1920), rnd.uniform(150, 620)
+        p.ell(x, y, rnd.uniform(6, 18), rnd.uniform(3, 8), shade(wall, 0.97), None)
+    p.rect(0, 640, 1920, 840, dado, INK, 4)
+    for x in range(0, 1920, 120):
+        p.line([(x, 640), (x, 840)], shade(dado, 0.88), 3)
+    p.line([(0, 700), (1920, 700)], shade(dado, 0.88), 3)
+    # terrace roof underside + fascia
+    p.rect(0, 0, 1920, 120, (150, 102, 66), INK, 5)
+    for x in range(0, 1960, 96):
+        p.line([(x, 0), (x, 112)], (128, 86, 56), 4)
+    p.rect(0, 104, 1920, 132, (196, 96, 70), INK, 5)
+    # hanging lamp
+    p.line([(1000, 132), (1000, 175)], INK, 4)
+    p.poly([(970, 175), (1030, 175), (1046, 205), (954, 205)], (240, 240, 230), INK, 4)
+    p.ell(1000, 212, 14, 11, (255, 236, 160), INK, 3)
+    # sign
+    p.rect(150, 180, 560, 300, (250, 244, 226), INK, 6, 14)
+    p.text(355, 228, "KOS DARMI", 58, (190, 50, 60), stroke=3)
+    p.text(355, 276, "Putra • Putri • Bulanan", 24, (70, 60, 60), font=FONT_BOLD)
+    # doors 1..3 and windows
+    _door(p, 250, 420, 380, 830, (150, 96, 64), 1)
+    _door(p, 820, 990, 380, 830, (128, 84, 58), 2)
+    _door(p, 1180, 1350, 380, 830, (150, 96, 64), 3)
+    _window(p, 1440, 400, 1640, 600)
+    # calendar with the due date circled
+    p.rect(1050, 330, 1130, 440, (250, 250, 246), INK, 4, 4)
+    p.rect(1050, 330, 1130, 356, (210, 60, 60), INK, 4, 4)
+    for r in range(4):
+        for c in range(4):
+            p.rect(1058 + c * 18, 364 + r * 18, 1070 + c * 18, 374 + r * 18, (200, 200, 196), None)
+    p.ell(1094, 387, 14, 11, None, (220, 40, 40), 4)
+    # prepaid electricity meter (token)
+    mx, my = METER_XY
+    p.line([(mx, 132), (mx, my - 62)], (40, 40, 40), 5)
+    p.rect(mx - 40, my - 62, mx + 40, my + 62, (226, 228, 230), INK, 5, 10)
+    p.rect(mx - 28, my - 46, mx + 28, my - 14, (120, 170, 120), INK, 3, 4)
+    p.text(mx, my - 30, "0,4", 22, (30, 60, 30), font=FONT_BOLD)
+    for r in range(4):
+        for c in range(3):
+            p.rect(mx - 26 + c * 19, my - 4 + r * 14, mx - 12 + c * 19, my + 6 + r * 14, (90, 96, 104), None)
+    p.ell(mx + 26, my - 54, 4, 4, (90, 200, 90), None)
+    # shoe rack + sandals by door 1
+    p.rect(470, 770, 640, 830, (130, 90, 60), INK, 4)
+    p.line([(470, 800), (640, 800)], INK, 3)
+    for i, c in enumerate(((60, 120, 200), (220, 80, 60), (60, 60, 60))):
+        p.ell(500 + i * 52, 790, 20, 7, c, INK, 2)
+    # potted plants
+    _plant(p, 90, 840, 0.9)
+    _plant(p, 1080, 840, 0.75)
+    # bird cage hanging from the eave (Si Jambul)
+    cx_, cy_ = 1700, 270
+    p.line([(cx_, 132), (cx_, cy_ - 90)], INK, 4)
+    p.ell(cx_, cy_ - 90, 14, 14, None, INK, 4)
+    p.poly([(cx_ - 70, cy_ - 30), (cx_, cy_ - 80), (cx_ + 70, cy_ - 30)], (200, 160, 96), INK, 4)
+    p.rect(cx_ - 70, cy_ - 30, cx_ + 70, cy_ + 70, None, (170, 120, 60), 4)
+    for x in range(int(cx_ - 56), int(cx_ + 70), 14):
+        p.line([(x, cy_ - 30), (x, cy_ + 70)], (176, 128, 70), 3)
+    p.rect(cx_ - 80, cy_ + 66, cx_ + 80, cy_ + 82, (160, 110, 60), INK, 4)
+    # the bird
+    p.ell(cx_ - 4, cy_ + 34, 22, 17, (188, 174, 156), INK, 3)
+    p.ell(cx_ + 16, cy_ + 16, 12, 11, (196, 184, 168), INK, 3)
+    p.ell(cx_ + 19, cy_ + 13, 2.5, 2.5, INK, None)
+    p.poly([(cx_ + 27, cy_ + 16), (cx_ + 37, cy_ + 19), (cx_ + 27, cy_ + 22)], (60, 56, 56), INK, 2)
+    p.line([(cx_ - 24, cy_ + 40), (cx_ - 44, cy_ + 50)], (150, 136, 120), 6)
+    # terrace floor tiles + step edge
+    _tiles(p, 840, (214, 196, 170), (190, 170, 146))
+    p.rect(0, 832, 1920, 848, (170, 150, 126), INK, 4)
+    # wooden bench (bale) for Pak Karto: seat top matches the seated hip height
+    p.rect(1505, 842, 1810, 868, (150, 98, 60), INK, 5, 6)
+    p.rect(1505, 866, 1810, 878, (120, 78, 48), INK, 3)
+    for x in (1525, 1770):
+        p.rect(x, 878, x + 22, 990, (124, 80, 50), INK, 4)
+    p.ell(1658, 995, 170, 14, (180, 160, 136), None)
+
+
+SETS = {"ruang_tamu": set_ruang_tamu, "warung": set_warung, "kamar": set_kamar, "jalan": set_jalan,
+        "kos_teras": set_kos_teras}
 
 
 @lru_cache(maxsize=4)

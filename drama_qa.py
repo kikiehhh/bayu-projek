@@ -18,7 +18,7 @@ import drama_voice as V
 
 def _model():
     from faster_whisper import WhisperModel
-    return WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=8)
+    return WhisperModel("medium", device="cpu", compute_type="float32", cpu_threads=8)  # int8 kernels give empty/garbled output on this box
 
 
 def _norm_words(s):

@@ -24,7 +24,7 @@ INFO = {
               "logat Jawa (\"to\", \"lho\", \"piye\"). Andalan: \"Token bunyi lagi?!\"",
         exprs=[("normal", 0, "Judes"), ("angry", 3, "Ngomel"), ("shock", 2, "Kaget"), ("happy", 0, "Senyum")],
         pose=dict(hands=R.GESTURES["akimbo"], expr="angry", turn=0.55, look=0.6, mouth=2),
-        accent=(124, 34, 60), voice="Gemini TTS \"Gacrux\" (suara bawaan, bukan kloning)"),
+        accent=(124, 34, 60), voice="Gemini TTS \"Pulcherrima\" (suara bawaan, bukan kloning)"),
     "karto": dict(
         title="Pak Karto", age="58 tahun", role="Suami Bu Darmi, pensiunan satpam",
         pers="Santai, kalem, humoris. Pecinta burung perkutut \"Si Jambul\". "

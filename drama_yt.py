@@ -47,7 +47,9 @@ PPU = 6.4  # world px per rig unit (character ~640 px tall in a wide shot)
 PLATE_SCALE = 2.0
 NARRATOR_VOICE = ("id-ID-ArdiNeural", "-2Hz", "+4%")
 NAME_COL = {"harjo": (156, 84, 44), "ningsih": (36, 140, 142), "bayu": (220, 160, 20),
-            "ujang": (236, 116, 36), "dewi": (96, 168, 98), "narrator": (90, 90, 110)}
+            "ujang": (236, 116, 36), "dewi": (96, 168, 98), "narrator": (90, 90, 110),
+            "darmi": (124, 34, 60), "karto": (112, 72, 50)}
+VOICE_ENGINE = "edge"  # set from the episode module (VOICE_ENGINE = "gemini" for v3)
 
 
 def log(*a):
@@ -64,7 +66,37 @@ def voice_base(cid):
     return NARRATOR_VOICE if cid == "narrator" else R.CAST[cid]["voice"]
 
 
+MISSING_LINES = []
+
+
+def _gemini_line(text, cid):
+    """Pre-generated Gemini line (drama_v3_gen_audio.py), resampled to SR. None if missing."""
+    import drama_v3_tts as G
+    p = G.line_path(cid, text)
+    if not p.exists():  # fall back to the archived copies committed with the episode
+        import glob
+        hits = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "drama_assets", "v3", "audio", "*", p.name))
+        if not hits:
+            return None
+        p = Path(hits[0])
+    x = G._read(p)
+    n = int(len(x) * SR / G.SR_G)
+    y = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+    # gentle level match: RMS of voiced part to about -19 dBFS, peaks kept below -2 dBFS
+    v = y[np.abs(y) > 0.02]
+    rms = float(np.sqrt(np.mean(v ** 2))) if len(v) else 0.1
+    y *= min(0.112 / max(rms, 1e-4), 0.79 / max(1e-4, float(np.max(np.abs(y)))))
+    return y
+
+
 def tts(text, cid, expr="normal", whisper=False):
+    if VOICE_ENGINE == "gemini" and cid != "narrator":
+        y = _gemini_line(text, cid)
+        if y is not None:
+            return y
+        MISSING_LINES.append((cid, text))
+        log(f"MISSING gemini line for {cid}: {text!r} -> 1 s placeholder silence")
+        return np.zeros(int(SR * 1.0), np.float32)
     sm, _ = V.line_audio(text, voice_base(cid), expr, whisper, CACHE / "tts2")
     return sm
 
@@ -159,7 +191,7 @@ class Track:
         return self.keys[j][0], (self.keys[j - 1][1] if j > 0 else self.keys[0][1]), self.keys[j][1]
 
 
-ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor"}
+ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor", "kos_teras": "outdoor"}
 
 
 def _gap_after(text, o, same_next=False):
@@ -292,10 +324,11 @@ def compile_episode(ep):
     for a, b in zip(scenes, scenes[1:]):
         if a["kind"] == "scene" and b["kind"] == "scene":
             sfx.append((b["t0"] - 0.12, "whoosh"))
-    return dict(scenes=scenes, speech=speech, sfx=sfx, total=t)
+    return dict(scenes=scenes, speech=speech, sfx=sfx, total=t, meta=dict(EPMETA))
 
 
 STRIDE = 40.0  # rig units per full walk cycle (two steps)
+EPMETA = {}
 
 
 def actor_x(S, cid, t):
@@ -672,6 +705,18 @@ def actor_state(S, cid, t):
         (rx, ry), (lx, ly) = hands
         hands = ((rx + w, ry), (lx, ly)) if gname == "wave_r" else ((rx, ry), (lx - w, ly - abs(w) * 0.3))
     st["hands"] = hands
+    # elbow side: low-pass the IK preference over the last 0.3 s of the gesture track so
+    # elbows glide smoothly instead of flipping when a tween crosses the decision boundary
+    ews = []
+    for side in (0, 1):
+        sxs, sys_ = SHOULDER[side]
+        acc = 0.0
+        smp = (0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3)
+        for dt in smp:
+            hp, _ = gesture_pose(A["gesture"], max(S["t0"], t - dt))
+            acc += R.elbow_pref(sxs, sys_, hp[side][0], hp[side][1], 15.5, 14.5, 1 if side == 0 else -1)
+        ews.append(acc / len(smp))
+    st["elbow_w"] = tuple(ews)
     FREE = {"idle": (True, True), "talk_r": (False, True), "talk_l": (True, False), "phone_low": (False, True),
             "cup_low": (False, True), "akimbo": (False, False), "hold_box": (False, False), "box_offer": (False, False)}
     st["arm_free"] = FREE.get(gname, (False, True))
@@ -789,8 +834,10 @@ def draw_subs(frame, S, t):
 def draw_logo(frame):
     d = ImageDraw.Draw(frame)
     f = _font(FONT_T, 34)
-    d.rounded_rectangle([28, 24, 270, 76], radius=24, fill=(255, 214, 70), outline=(20, 16, 18), width=4)
-    d.text((149, 52), "GANG KENARI", font=f, fill=(220, 50, 50), anchor="mm", stroke_width=2, stroke_fill=(20, 16, 18))
+    txt = ((_EP or {}).get("meta") or {}).get("logo", "GANG KENARI")
+    w = d.textlength(txt, font=f) + 50
+    d.rounded_rectangle([28, 24, 28 + w, 76], radius=24, fill=(255, 214, 70), outline=(20, 16, 18), width=4)
+    d.text((28 + w / 2, 52), txt, font=f, fill=(220, 50, 50), anchor="mm", stroke_width=2, stroke_fill=(20, 16, 18))
 
 
 def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
@@ -849,6 +896,21 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 pop = min(1.0, u * 5)
                 f2 = _font(FONT_T, int(110 * pop * z) + 1)
                 _outlined_text(d, (hx, hy - 150 * z), "!", f2, (255, 214, 70), int(6 * z))
+        elif k == "meter":
+            mx, my = SETS.METER_XY
+            pz = S.get("_post", (1.0, 0, 0))[0]
+            sx = ((mx - cx) * z) * pz + W / 2
+            sy = ((my - cy) * z) * pz + H / 2
+            sc = z * pz
+            on = (t - f["t0"]) % 0.5 < 0.28
+            if on:
+                d.rounded_rectangle([sx - 28 * sc, sy - 46 * sc, sx + 28 * sc, sy - 14 * sc], radius=int(4 * sc),
+                                    fill=(240, 70, 60, 255), outline=(20, 16, 18, 255), width=max(1, int(3 * sc)))
+                d.text((sx, sy - 30 * sc), "0,0", font=_font(FONT_B, int(22 * sc) + 1), fill=(255, 240, 230, 255), anchor="mm")
+                n = int((t - f["t0"]) / 0.5)
+                pop = min(1.0, ((t - f["t0"]) % 0.5) / 0.08)
+                ft = _font(FONT_T, int(64 * sc * (0.7 + 0.3 * pop)) + 1)
+                _outlined_text(d, (sx + (90 + 40 * (n % 2)) * sc, sy - (90 + 30 * n) * sc), "TIT!", ft, (255, 90, 70), max(2, int(5 * sc)))
         elif k == "text":
             f2 = _font(FONT_B, 54)
             a = int(255 * min(1, u * 4) * min(1, (1 - u) * 4))
@@ -877,26 +939,31 @@ def render_title(t, S):
     d = ImageDraw.Draw(fr, "RGBA")
     d.rectangle([0, 0, W, H], fill=(20, 16, 30, 90))
     p1 = ease(min(1, u / 0.5))
-    f = _font(FONT_T, int(170 * (0.6 + 0.4 * p1)))
-    _outlined_text(d, (W / 2, 380), "PAKET MISTERIUS", f, (255, 214, 70), 12)
+    meta = (_EP or {}).get("meta") or {}
+    ttl = meta.get("title", "Paket Misterius").upper()
+    fs = 170
+    while fs > 60 and ImageDraw.Draw(Image.new("L", (1, 1))).textlength(ttl, font=_font(FONT_T, fs)) > W - 160:
+        fs -= 6
+    f = _font(FONT_T, int(fs * (0.6 + 0.4 * p1)))
+    _outlined_text(d, (W / 2, 380), ttl, f, (255, 214, 70), 12)
     if u > 0.5:
         p2 = ease(min(1, (u - 0.5) / 0.4))
         f2 = _font(FONT_T, int(90 * p2) + 1)
-        _outlined_text(d, (W / 2, 540), "PART 1", f2, (255, 255, 255), 8)
+        _outlined_text(d, (W / 2, 540), f"PART {meta.get('part', 1)}", f2, (255, 255, 255), 8)
     if u > 1.0:
         # cast pop-in line-up
-        order = ["ujang", "ningsih", "harjo", "bayu", "dewi"]
+        order = meta.get("cast", ["ujang", "ningsih", "harjo", "bayu", "dewi"])
         for i, cid in enumerate(order):
             pu = ease(min(1, (u - 1.0 - i * 0.12) / 0.3))
             if pu <= 0:
                 continue
-            x = 420 + i * 270
+            x = W / 2 + (i - (len(order) - 1) / 2) * 300
             R.draw_character(fr, cid, PPU * 0.62, x, H - 6 + (1 - pu) * 420,
                              dict(expr="happy" if i % 2 == 0 else "normal", hands=R.GESTURES["wave_r" if i == 3 else "idle"],
                                   hand_kind=("open", "fist") if i == 3 else ("fist", "fist"), turn=0.0,
                                   blink=False))
     f3 = _font(FONT_B, 40)
-    _outlined_text(d, (W / 2, 640), "Animasi Drama Komedi • Gang Kenari", f3, (255, 255, 255), 5)
+    _outlined_text(d, (W / 2, 640), f"Animasi Drama Komedi • {meta.get('series', 'Gang Kenari')}", f3, (255, 255, 255), 5)
     return fr
 
 
@@ -962,6 +1029,7 @@ def render_scene(t, S, info=None):
         pz = post[0]
         anchors = {k: {n: ((x - W / 2) * pz + W / 2, (y - H / 2) * pz + H / 2) for n, (x, y) in v.items()}
                    for k, v in anchors.items()}
+    S["_post"] = post
     draw_fx_overlay(fr, S, t, anchors, cam)
     for f in S["fx"]:
         if f["kind"] == "bersambung" and f["t0"] <= t:
@@ -1145,6 +1213,21 @@ def make_sfx(name):
             s0 = int(st * SR)
             out[s0:s0 + len(tone)] += tone[: len(out) - s0]
         return 0.35 * out
+    if name == "token_beep":  # prepaid meter alarm: four short square beeps
+        out = np.zeros(int(SR * 1.8))
+        for i in range(4):
+            tt = np.arange(int(SR * 0.14)) / SR
+            tone = np.sign(np.sin(2 * np.pi * 2350 * tt)) * 0.5 + 0.5 * np.sin(2 * np.pi * 2350 * tt)
+            tone = _lp_fast(tone, 5000) * _env(len(tone), 0.004, 0.02)
+            s0 = int(i * 0.5 * SR)
+            out[s0:s0 + len(tone)] += tone
+        return 0.22 * out
+    if name == "gulp":
+        d = 0.32
+        tt = np.arange(int(SR * d)) / SR
+        f = 260 - 150 * (tt / d)
+        x = _tone(f, d) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 2
+        return 0.5 * _lp_fast(x, 900)
     if name == "giggle":
         out = np.zeros(int(SR * 0.9))
         for i in range(5):
@@ -1265,9 +1348,18 @@ def main():
     ap.add_argument("--frame-dir", default="/workspace")
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=None)
+    ap.add_argument("--episode", default="drama_episode1")
     args = ap.parse_args()
-    import drama_episode1 as EP1
+    import importlib
+    global VOICE_ENGINE
+    EP1 = importlib.import_module(args.episode)
+    VOICE_ENGINE = getattr(EP1, "VOICE_ENGINE", "edge")
+    EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
+                  logo=getattr(EP1, "LOGO", "GANG KENARI"), cast=getattr(EP1, "TITLE_CAST", None) or
+                  ["ujang", "ningsih", "harjo", "bayu", "dewi"])
     epc = compile_episode(EP1.EPISODE)
+    if MISSING_LINES:
+        log(f"WARNING: {len(MISSING_LINES)} voice lines missing (silent placeholders)")
     log(f"compiled: {epc['total']:.1f}s, {len(epc['speech'])} lines")
     for S in epc["scenes"]:
         log(f"  scene {S['idx']} {S['kind']:6s} {S['bg']:11s} {S['t0']:6.1f}-{S['t1']:6.1f}")

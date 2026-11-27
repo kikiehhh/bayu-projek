@@ -838,22 +838,36 @@ HAND_KIND = {"wave_r": ("open", "fist"), "phone_wave": ("fist", "open"), "cup_ex
              "facepalm_r": ("open", "fist"), "clasp": ("fist", "fist")}
 
 
-def ik(sx, sy, tx, ty, L1, L2, side):
+def elbow_pref(sx, sy, tx, ty, L1, L2, side):
+    """-1..1: which of the two IK elbow solutions looks natural (soft, continuous).
+    Natural elbows hang down (gravity) for side/forward reaches and point outward
+    for overhead ones."""
+    dx, dy = tx - sx, ty - sy
+    d = max(1e-3, min(math.hypot(dx, dy), L1 + L2 - 0.05))
+    a = math.atan2(dy, dx)
+    b = math.acos(max(-1, min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
+    over = max(0.0, min(1.0, ((sy - 12) - ty) / 8.0 + 0.5))
+    wy = 3.0 + (0.25 - 3.0) * over
+    sc = []
+    for sgn in (1, -1):
+        ang = a + sgn * b
+        sc.append(side * (sx + L1 * math.cos(ang)) + wy * (sy + L1 * math.sin(ang)))
+    return math.tanh((sc[0] - sc[1]) / 6.0)
+
+
+def ik(sx, sy, tx, ty, L1, L2, side, w=None):
+    """Two-bone IK. `w` (-1..1) picks/blends the elbow solution; callers pass a
+    time-smoothed value so the elbow glides instead of flipping during tweens."""
     dx, dy = tx - sx, ty - sy
     d = math.hypot(dx, dy)
     d = max(1e-3, min(d, L1 + L2 - 0.05))
     a = math.atan2(dy, dx)
     cosb = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)
     b = math.acos(max(-1, min(1, cosb)))
-    best = None
-    for sgn in (1, -1):
-        ang = a + sgn * b
-        ex, ey = sx + L1 * math.cos(ang), sy + L1 * math.sin(ang)
-        # natural elbows: hang down (gravity) for side/forward reaches, point out for overhead ones
-        score = side * ex + (0.25 if ty < sy - 12 else 3.0) * ey
-        if best is None or score > best[0]:
-            best = (score, ex, ey)
-    _, ex, ey = best
+    if w is None:
+        w = elbow_pref(sx, sy, tx, ty, L1, L2, side)
+    ang = a + b * w
+    ex, ey = sx + L1 * math.cos(ang), sy + L1 * math.sin(ang)
     # actual hand position (clamped)
     hx = ex + (tx - ex) / max(1e-3, math.hypot(tx - ex, ty - ey)) * L2
     hy = ey + (ty - ey) / max(1e-3, math.hypot(tx - ex, ty - ey)) * L2
@@ -994,7 +1008,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             sw = dirn * 3.2 * math.cos(th)
             tx += sw
             ty -= 1.8 * max(0.0, dirn * sw / 3.2) + 0.6 * abs(math.sin(th))
-        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, L1, L2, s)
+        ew = st.get("elbow_w")
+        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, L1, L2, s, None if ew is None else ew[idx])
         arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx]))
     up = arm_seg_sprite(cid, kk, "upper", L1)
     fo = arm_seg_sprite(cid, kk, "fore", L2)

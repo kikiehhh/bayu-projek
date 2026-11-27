@@ -20,7 +20,7 @@ kipas angin, dan speaker kicau 24 jam.)
 ## Pemeran
 | Karakter | Umur | Peran | Suara (Gemini TTS, suara bawaan) |
 |---|---|---|---|
-| Bu Darmi | 52 | ibu kos galak, judes, perhitungan | Gacrux — rendah, berat, tegas |
+| Bu Darmi | 52 | ibu kos galak, judes, perhitungan | Pulcherrima (alt1, dipilih owner) — penuh, matang, tegas, tidak cempreng |
 | Pak Karto | 58 | suami Bu Darmi, pensiunan satpam, pecinta perkutut | Rasalgethi — serak, hangat, santai |
 | Bayu | 22 | anak kos kamar 3, vlogger, langganan telat bayar | Fenrir — cepat, panik tapi pede |
 | Mbak Dewi | 23 | anak kos kamar 2, admin olshop, ratu gosip | Laomedeia — ceria, kepo |
