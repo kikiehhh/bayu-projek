@@ -351,16 +351,33 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         cv.arc(fx, hy - ry + 9.5, 4.8, 1.6, 200, 340, shade(skin, 0.78), 0.45)
         cv.arc(fx, hy - ry + 11.6, 3.6, 1.2, 205, 335, shade(skin, 0.78), 0.4)
     elif hw == "spiky":
+        # neat short textured cut: rounded crown with a little volume, side-swept fringe,
+        # tidy tapered sideburns (kept Bayu's black hair + youthful quiff, no messy spikes)
         hc = ch["hair"]
         base_y = hy - ry + 6
-        spikes = [(-rx - 1, base_y + 3), (-rx + 1, hy - ry - 4), (-7, hy - ry + 0.5), (-4, hy - ry - 7),
-                  (0, hy - ry - 1), (3, hy - ry - 8.5), (6, hy - ry - 0.5), (10, hy - ry - 6),
-                  (rx + 0.5, hy - ry + 1), (rx + 1.5, base_y + 4)]
-        spikes = [(x + fx * 0.35, y) for x, y in spikes]
-        cv.poly(spikes + [(rx - 1 + fx * 0.3, base_y + 1.5), (2 + fx * 0.5, base_y - 1.2), (-5 + fx * 0.5, base_y + 1.5), (-rx + 1 + fx * 0.3, base_y + 1)], hc)
-        for s in (-1, 1):  # sideburns
-            cv.poly([(s * (rx - 0.2) - T * 1.4, base_y), (s * (rx + 0.3) - T * 1.4, base_y + 7),
-                     (s * (rx - 2.2) - T * 1.4, base_y + 6)], hc)
+        top = hy - ry
+        o = fx * 0.35
+        crown = [(-rx - 0.7, base_y + 3.0), (-rx - 0.3, top + 2.6), (-rx + 3.2, top - 1.8),
+                 (-3.5, top - 3.4), (1.5, top - 5.2), (6.0, top - 6.0), (9.5, top - 4.2),
+                 (rx + 0.6, top + 1.6), (rx + 0.9, base_y + 3.4),
+                 # fringe edge: swept from the parting (left, high) down to the right temple
+                 (rx - 1.2, base_y + 1.6), (rx - 3.6, base_y - 0.4), (rx - 5.6, base_y + 0.6),
+                 (2.0, base_y - 1.6), (-1.5, base_y - 2.4), (-5.0, base_y - 3.0), (-rx + 1.4, base_y - 1.0)]
+        crown = [(x + o, y) for x, y in crown]
+        hair_poly = spline(crown, 5, closed=True)
+        cv.poly(hair_poly, hc)
+        cv.line(spline([(x, y) for x, y in crown[8:]] + [crown[0]], 5, closed=False), INK, 0.55)
+        hl = mix(hc, (255, 255, 255), 0.2)
+        # parting + comb lines + soft shine on the crown
+        cv.line(spline([(-4.4 + o, top - 2.4), (-5.0 + o, top + 1.2), (-5.0 + o, base_y - 3.2)], 5, closed=False), shade(hc, 0.55), 0.5)
+        for dx in (0.0, 4.2):
+            cv.line(spline([(-1.6 + dx + o, top - 3.0 - dx * 0.2), (2.2 + dx + o, top - 0.2), (4.6 + dx * 0.8 + o, base_y - 2.2)], 5, closed=False), shade(hc, 0.6), 0.4)
+        cv.arc(2.5 + o, top - 1.2, 5.0, 2.0, 205, 300, hl, 0.7)
+        for sd in (-1, 1):  # tidy sideburns (only on the visible side, like the ears)
+            if sd * T > 0.35:
+                continue
+            cv.poly([(sd * (rx - 0.2) - T * 1.4, base_y + 1.0), (sd * (rx + 0.25) - T * 1.4, base_y + 6.0),
+                     (sd * (rx - 1.6) - T * 1.4, base_y + 5.4)], hc)
     elif hw == "cap":
         hc = ch["hair"]
         for s in (-1, 1):
@@ -813,15 +830,16 @@ GESTURES = {
     "wave_r": ((24.5, -91), (-15.1, -34.8)),
     "shrug": ((29, -64), (-29, -64)),
     "shock": ((23, -91), (-23, -91)),
-    "think_r": ((5.5, -70), (-15.1, -34.8)),
-    "facepalm_r": ((3, -82), (-15.1, -34.8)),
+    "think_r": ((3.5, -66.0), (-15.1, -34.8)),
+    "facepalm_r": ((5.5, -76), (-15.1, -34.8)),
+    "scratch_r": ((9.5, -84), (-15.1, -34.8)),
     "phone_r": ((24, -86), (-15.1, -34.8)),
     "phone_low": ((13, -48), (-15.1, -34.8)),
     "hold_box": ((13.5, -47), (-13.5, -47)),
     "box_offer": ((20.5, -53), (-6.5, -53.5)),
     "cross": ((-5, -50), (5, -50)),
     "clasp": ((2.5, -45), (-2.5, -45)),
-    "sip": ((5.5, -73), (-14, -46)),
+    "sip": ((6.0, -68.0), (-14, -46)),
     "cup_low": ((15, -47), (-14, -46)),
     "explain": ((33, -52), (-15.1, -34.8)),
     "both_out": ((37, -54), (-37, -54)),
@@ -835,7 +853,7 @@ GESTURES = {
 HAND_KIND = {"wave_r": ("open", "fist"), "phone_wave": ("fist", "open"), "cup_explain": ("fist", "open"),
              "cup_shrug": ("fist", "open"), "point_l": ("fist", "fist"), "shrug": ("open", "open"), "shock": ("open", "open"),
              "explain": ("open", "fist"), "both_out": ("open", "open"), "point_r": ("fist", "fist"),
-             "facepalm_r": ("open", "fist"), "clasp": ("fist", "fist")}
+             "facepalm_r": ("open", "fist"), "scratch_r": ("open", "fist"), "clasp": ("fist", "fist")}
 
 
 def elbow_pref(sx, sy, tx, ty, L1, L2, side):
@@ -847,6 +865,11 @@ def elbow_pref(sx, sy, tx, ty, L1, L2, side):
     a = math.atan2(dy, dx)
     b = math.acos(max(-1, min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
     over = max(0.0, min(1.0, ((sy - 12) - ty) / 8.0 + 0.5))
+    # hand brought to the face on the inner side of the shoulder (chin, mouth, eyes): the elbow
+    # stays low in front of the chest; only reaches above the brow (head scratch) lift it out
+    inner = _smooth01((-side * (tx - sx) + 1.0) / 4.0)
+    over_in = max(0.0, min(1.0, ((sy - 17) - ty) / 5.0 + 0.5))
+    over = over + (over_in - over) * inner
     wy = 3.0 + (0.25 - 3.0) * over
     sc = []
     for sgn in (1, -1):
@@ -893,6 +916,11 @@ def _paste_rot(frame, sprite, pivot, angle, at):
         px, py = im2.width / 2 + nx, im2.height / 2 + ny
         im = im2
     frame.paste(im, (int(round(at[0] - px)), int(round(at[1] - py))), im)
+
+
+def _smooth01(v):
+    v = max(0.0, min(1.0, v))
+    return v * v * (3 - 2 * v)
 
 
 def _rot(x, y, ang_deg, ox, oy):
@@ -996,33 +1024,60 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     L1, L2 = 15.5, 14.5
     hands = st.get("hands", GESTURES["idle"])
     hk = st.get("hand_kind", ("fist", "fist"))
+    nx, ny = T(0, neck_y)
+    head_tilt = st.get("tilt", 0.0) + tilt_t * 0.6
     arm_draws = []
     for idx, s in ((0, 1), (1, -1)):
         sx, sy = T(s * sh_x, sh_y)
-        tx, ty = hands[idx]
-        tx = tx + hip_x
-        ty = ty + (hip_y + 34.0)
+        tx0, ty0 = hands[idx]
+        tx = tx0 + hip_x
+        ty = ty0 + (hip_y + 34.0)
+        # hand-to-head gestures (chin, mouth, forehead, scratch): the target is defined relative
+        # to the head, so the hand stays glued to the face while the head nods/tilts/bobs and
+        # when the character sits (no sliding or jitter against the face).
+        hf = _smooth01((-55.0 - ty0) / 6.0) * _smooth01((sh_x + 2.0 - s * tx0) / 4.0)
+        if hf > 0:
+            rx, ry = tx0, ty0 + 68.0                       # offset from the standing neck point
+            gx, gy = _rot(nx + rx, ny + head_dy + ry, head_tilt, nx, ny)
+            tx, ty = tx + (gx - tx) * hf, ty + (gy - ty) * hf
         if walk and st.get("arm_free", (True, True))[idx]:
             th = w2 + (0 if s == 1 else math.pi)
             # arm swings opposite to the same-side leg, elbow bends on the forward swing
             sw = dirn * 3.2 * math.cos(th)
             tx += sw
             ty -= 1.8 * max(0.0, dirn * sw / 3.2) + 0.6 * abs(math.sin(th))
+        # foreshortening: a hand brought up to the face comes toward the camera, so the arm is
+        # drawn shorter instead of folding into a tight "V" (keeps the arm straight-looking)
+        d = math.hypot(tx - sx, ty - sy)
+        f = 1.0 - hf * (1.0 - max(0.62, min(1.0, d / 18.5)))
+        l1, l2 = round(L1 * f * 4) / 4, round(L2 * f * 4) / 4
         ew = st.get("elbow_w")
-        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, L1, L2, s, None if ew is None else ew[idx])
-        arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx]))
-    up = arm_seg_sprite(cid, kk, "upper", L1)
-    fo = arm_seg_sprite(cid, kk, "fore", L2)
-    for sx, sy, ex, ey, hx, hy, _ in arm_draws:
+        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, l1, l2, s, None if ew is None else ew[idx])
+        # arm in front of the head when the hand is raised on the inner side of the shoulder
+        # (forearm/hand over the face or hijab instead of the forearm vanishing behind it)
+        af = st.get("arm_front")
+        front = af[idx] if af is not None else (ty0 < -60.0 and s * tx0 < sh_x - 1.0)
+        arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx], l1, l2, front))
+
+    def _draw_arm(a):
+        sx, sy, ex, ey, hx, hy, _, l1, l2, _f = a
+        up = arm_seg_sprite(cid, kk, "upper", l1)
+        fo = arm_seg_sprite(cid, kk, "fore", l2)
         _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
         _paste_rot(frame, fo[0], fo[1], seg_angle(ex, ey, hx, hy), S(ex, ey))
 
-    nx, ny = T(0, neck_y)
+    for a in arm_draws:
+        if not a[9]:
+            _draw_arm(a)
+
     hs = st.get("head_scale", 1.0)
     hk2 = round(kk * hs, 2) if abs(hs - 1.0) > 0.004 else kk
     hd = head_sprite(cid, hk2, st.get("expr", "normal"), int(st.get("mouth", 0)), int(st.get("blink", 0)),
                      q(st.get("look", 0.0)), turn_q)
     _paste_rot(frame, hd[0], hd[1], tilt, S(nx, ny + 1.5 + head_dy))
+    for a in arm_draws:
+        if a[9]:
+            _draw_arm(a)
 
     box = st.get("box")
     if box:
@@ -1033,7 +1088,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         my = (arm_draws[0][5] + arm_draws[1][5]) / 2
         _paste_rot(frame, b[0], b[1], (arm_draws[1][5] - arm_draws[0][5]) * 1.2, S(mx + bdx, my + 9 + bdy))
     prop = st.get("prop")
-    for i, (sx, sy, ex, ey, hx, hy, kind) in enumerate(arm_draws):
+    for i, (sx, sy, ex, ey, hx, hy, kind, _l1, _l2, _fr) in enumerate(arm_draws):
         if prop and i == 0:
             if prop.startswith("phone"):
                 p = prop_sprite("phone", kk, 1 if prop == "phone_rec" else 0)

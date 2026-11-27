@@ -358,7 +358,8 @@ def since_walk_end(S, cid, t):
     return best
 
 
-FAST = {"shock", "fist_up", "point_r", "point_l", "facepalm_r"}
+FAST = {"shock", "fist_up", "point_r", "point_l"}
+HEAD_G = {"think_r", "facepalm_r", "sip", "scratch_r"}
 SHOULDER = {0: (12.0, -64.5), 1: (-12.0, -64.5)}
 
 
@@ -367,6 +368,13 @@ def _arc_lerp(p0, p1, u_ang, u_rad, side):
     a0, r0 = math.atan2(p0[1] - sy, p0[0] - sx), math.hypot(p0[0] - sx, p0[1] - sy)
     a1, r1 = math.atan2(p1[1] - sy, p1[0] - sx), math.hypot(p1[0] - sx, p1[1] - sy)
     da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+    if abs(da) > math.radians(120):
+        # a big swing (e.g. hand from the hip up to the head): go round the OUTER side of the
+        # shoulder instead of sweeping the arm across the face/chest
+        alt = da - math.copysign(2 * math.pi, da)
+        out_dir = 1.0 if side == 0 else -1.0
+        if out_dir * math.cos(a0 + alt / 2) > out_dir * math.cos(a0 + da / 2):
+            da = alt
     a = a0 + da * u_ang
     r = r0 + (r1 - r0) * u_rad
     return sx + r * math.cos(a), sy + r * math.sin(a)
@@ -382,11 +390,27 @@ def gesture_pose(track, t, j=None):
     if j == 0:
         return target, name
     start, _ = gesture_pose(track, tk - 1e-4, j - 1)
-    dur = 0.3 if name in FAST else 0.46
+    prev_name = track.keys[j - 1][1]
+    to_head = name in HEAD_G or prev_name in HEAD_G
+    dur = 0.3 if name in FAST else (0.5 if to_head else 0.46)
     u = (t - tk) / dur
     if u >= 1:
         return target, name
-    ua, ur = ease_io_back(u, 1.15), ease_io_cubic(u)
+    # no overshoot when the hand travels to/from the face (it would poke into the head)
+    if to_head and "scratch_r" not in (name, prev_name):
+        # hand to/from the face (chin, mouth, eyes): travel in front of the chest on a soft
+        # curve that dips slightly outward/below, so the elbow stays low the whole way and the
+        # forearm never sweeps across the face; eased in/out without overshoot
+        e = ease_io_cubic(u)
+        out = []
+        for i in range(2):
+            (x0, y0), (x1, y1) = start[i], target[i]
+            sg = 1.0 if i == 0 else -1.0
+            cx, cy = (x0 + x1) / 2 + sg * 4.0, (y0 + y1) / 2 + 3.0
+            out.append(((1 - e) ** 2 * x0 + 2 * (1 - e) * e * cx + e * e * x1,
+                        (1 - e) ** 2 * y0 + 2 * (1 - e) * e * cy + e * e * y1))
+        return tuple(out), name
+    ua, ur = (ease_io_cubic(u) if to_head else ease_io_back(u, 1.15)), ease_io_cubic(u)
     out = tuple(_arc_lerp(start[i], target[i], ua, ur, i) for i in range(2))
     return out, name
 
@@ -705,18 +729,27 @@ def actor_state(S, cid, t):
         (rx, ry), (lx, ly) = hands
         hands = ((rx + w, ry), (lx, ly)) if gname == "wave_r" else ((rx, ry), (lx - w, ly - abs(w) * 0.3))
     st["hands"] = hands
-    # elbow side: low-pass the IK preference over the last 0.3 s of the gesture track so
+    # elbow side: low-pass the IK preference over a 0.3 s window of the gesture track so
     # elbows glide smoothly instead of flipping when a tween crosses the decision boundary
     ews = []
     for side in (0, 1):
         sxs, sys_ = SHOULDER[side]
         acc = 0.0
-        smp = (0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3)
+        smp = (-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15)   # centred window: no lag behind the hand
         for dt in smp:
             hp, _ = gesture_pose(A["gesture"], max(S["t0"], t - dt))
             acc += R.elbow_pref(sxs, sys_, hp[side][0], hp[side][1], 15.5, 14.5, 1 if side == 0 else -1)
         ews.append(acc / len(smp))
     st["elbow_w"] = tuple(ews)
+    # layering: during a hand-to-face gesture (and its whole tween in/out) the right arm is
+    # drawn in front of the head/hijab; the switch happens while the hand is still at its
+    # rest pose, so the hand never floats over the face with the arm hidden behind the head
+    gtr = A["gesture"]
+    jg = gtr.index(t)
+    tkg, gcur = gtr.keys[jg]
+    gprev = gtr.keys[jg - 1][1] if jg > 0 else gcur
+    fr = gcur in HEAD_G or (gprev in HEAD_G and t - tkg < 0.5)
+    st["arm_front"] = (fr, False)
     FREE = {"idle": (True, True), "talk_r": (False, True), "talk_l": (True, False), "phone_low": (False, True),
             "cup_low": (False, True), "akimbo": (False, False), "hold_box": (False, False), "box_offer": (False, False)}
     st["arm_free"] = FREE.get(gname, (False, True))
