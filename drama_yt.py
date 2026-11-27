@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 import drama_rig as R
 import drama_sets as SETS
+import drama_sets_extra as SETS_X
 import drama_voice as V
 
 BASE = Path(__file__).resolve().parent
@@ -192,6 +193,7 @@ class Track:
 
 
 ROOM = {"kamar": "indoor", "ruang_tamu": "indoor", "warung": "outdoor", "jalan": "outdoor", "kos_teras": "outdoor", "gudang": "indoor"}
+ROOM.update(SETS_X.ROOMS)
 
 
 def _gap_after(text, o, same_next=False):
@@ -980,7 +982,7 @@ def bersambung(frame, u):
     _outlined_text(d, (x, H / 2 - 40), "BERSAMBUNG...", f, (255, 214, 70), 10)
     if u > 0.35:
         f2 = _font(FONT_B, 54)
-        _outlined_text(d, (W / 2, H / 2 + 100), "Nantikan Part 2!", f2, (255, 255, 255), 6)
+        _outlined_text(d, (W / 2, H / 2 + 100), EPMETA.get("next") or "Nantikan Part 2!", f2, (255, 255, 255), 6)
 
 
 def render_title(t, S):
@@ -1024,8 +1026,13 @@ def render_end(t, S):
     d = ImageDraw.Draw(fr, "RGBA")
     d.rectangle([0, 0, W, H], fill=(20, 16, 30, 110))
     endm = ((_EP or {}).get("meta") or {}).get("end")
-    f = _font(FONT_T, 96)
-    _outlined_text(d, (W / 2, 200), endm["title"] if endm else "ISI PAKETNYA APA, YA?", f, (255, 214, 70), 9)
+    _et = endm["title"] if endm else "ISI PAKETNYA APA, YA?"
+    _sz = 96
+    f = _font(FONT_T, _sz)
+    while d.textlength(_et, font=f) > W - 160 and _sz > 52:
+        _sz -= 4
+        f = _font(FONT_T, _sz)
+    _outlined_text(d, (W / 2, 200), _et, f, (255, 214, 70), 9)
     f2 = _font(FONT_B, 50)
     _outlined_text(d, (W / 2, 320), endm["sub"] if endm else "Tulis tebakanmu di kolom komentar!", f2, (255, 255, 255), 5)
     # subscribe + like buttons (generic, animated)
@@ -1067,6 +1074,7 @@ def render_card(t, S):
 
 
 LAMPS = {"kos_teras": (1000, 212), "gudang": (960, 222)}
+LAMPS.update(SETS_X.LAMPS)
 
 
 def apply_grade(fr, S, cam, states, anchors):
@@ -1476,17 +1484,20 @@ def main():
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--episode", default="drama_episode1")
+    ap.add_argument("--strict", action="store_true", help="abort if any voice line is missing (no silent/robotic fallback)")
     args = ap.parse_args()
     import importlib
     global VOICE_ENGINE
     EP1 = importlib.import_module(args.episode)
     VOICE_ENGINE = getattr(EP1, "VOICE_ENGINE", "edge")
     EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
-                  logo=getattr(EP1, "LOGO", "GANG KENARI"), cast=getattr(EP1, "TITLE_CAST", None) or
+                  logo=getattr(EP1, "LOGO", "GANG KENARI"), next=getattr(EP1, "NEXT", None), cast=getattr(EP1, "TITLE_CAST", None) or
                   ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None))
     epc = compile_episode(EP1.EPISODE)
     if MISSING_LINES:
         log(f"WARNING: {len(MISSING_LINES)} voice lines missing (silent placeholders)")
+        if args.strict:
+            raise SystemExit(f"strict: {len(MISSING_LINES)} voice lines missing -> not rendering")
     log(f"compiled: {epc['total']:.1f}s, {len(epc['speech'])} lines")
     for S in epc["scenes"]:
         log(f"  scene {S['idx']} {S['kind']:6s} {S['bg']:11s} {S['t0']:6.1f}-{S['t1']:6.1f}")

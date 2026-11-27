@@ -213,3 +213,28 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def retry_thumbnails(download) -> None:
+    """Re-try custom thumbnails that failed earlier (e.g. 403 before the channel was phone-verified).
+    download(ep_id) -> Path | None returns the local thumbnail file."""
+    pub = json.loads(PUBLISHED.read_text(encoding="utf-8")) if PUBLISHED.exists() else {"videos": []}
+    todo = [v for v in pub["videos"] if v.get("thumbnail") not in ("ok", None) and v.get("thumb_tries", 0) < 60]
+    if not todo:
+        return
+    c = cfg()
+    tok = access_token()
+    channel_guard(tok, c["channel_id"])
+    for v in todo:
+        p = download(v["episode_id"])
+        if not p:
+            continue
+        st, js, _ = http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={v['video_id']}", tok,
+                         raw=Path(p).read_bytes(), headers={"Content-Type": "image/png"})
+        v["thumb_tries"] = v.get("thumb_tries", 0) + 1
+        v["thumbnail"] = "ok" if st == 200 else f"HTTP {st}"
+        log(f"thumbnail retry {v['episode_id']}: {v['thumbnail']}")
+        if st == 403:
+            log("  -> channel still not allowed to set custom thumbnails (verify the channel at youtube.com/verify)")
+            break
+    PUBLISHED.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

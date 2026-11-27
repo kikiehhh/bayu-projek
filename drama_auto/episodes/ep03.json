@@ -1,0 +1,447 @@
+{
+  "title": "ES LILIN KOS DARMI VIRAL DI TIKTOK",
+  "yt_title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis!",
+  "thumb_text": "ES LILIN DARMI VIRAL!",
+  "description": "Video live streaming Bayu di gudang malam hari mendadak viral di TikTok. Bu Darmi yang tadinya ngamuk mau mukul Bayu pakai sapu ijuk malah berbalik senang karena usaha es lilin Pak Karto kebanjiran pesanan dari tetangga!",
+  "tags": [
+    "bayu vlog",
+    "pararel story",
+    "kartun lucu",
+    "es lilin viral",
+    "ibu kos galak",
+    "komedi kosan",
+    "animasi indonesia",
+    "vlogger pemula"
+  ],
+  "end_question": "MENURUTMU SURAT APA YANG DATANG KE KOS?",
+  "summary": "Video live gudang Bayu mendadak viral di TikTok dan mendatangkan banyak pembeli es lilin Pak Karto. Bu Darmi batal marah pada Bayu setelah menerima keuntungan bagi hasil enam puluh persen, bahkan meminta Bayu tidak menghapus videonya.",
+  "cliffhanger": "Seorang kurir misterius membawa surat besar ke Kos Darmi tepat saat meteran listrik kembali berbunyi.",
+  "facts": [
+    "Video live Bayu viral di TikTok dan ditonton ribuan orang",
+    "Es lilin Pak Karto kebanjiran pesanan gara-gara vlog Bayu",
+    "Bu Darmi menunjuk Bayu secara tidak resmi sebagai pemasar es lilin kos"
+  ],
+  "scenes": [
+    {
+      "set": "kamar_bayu",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Halo guys! Rekaman uji nyali kemarin meledak! Penontonku tembus sepuluh ribu!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "ceria bersemangat",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bayu! Kamu masih sempat-sempatnya bikin intro vlog?!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "panik setengah berbisik",
+          "sfx": "sting",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kenapa sih, Mbak Dewi? Ini sejarah baru channel Bayu Vlog!",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "bangga membela diri",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bu Darmi lagi nyari kamu bawa sapu ijuk! Video gudang kemarin viral di mana-mana!",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "ketakutan membocorkan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Lho, kan bagus! Kos Darmi jadi terkenal, aku calon jutawan subscriber!",
+          "emo": "smug",
+          "gesture": "fist_up",
+          "dir": "pede tingkat dewa",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Masalahnya, rahasia es lilin sama kelakuan Bu Darmi kesebar semua!",
+          "emo": "shock",
+          "gesture": "facepalm_r",
+          "dir": "menepuk jidat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang, Mbak. Konten kreatif itu butuh pengorbanan.",
+          "emo": "talk",
+          "gesture": "shrug",
+          "dir": "santai sok bijak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Pengorbanan kepala kamu! Tuh denger langkah kakinya di tangga!",
+          "emo": "worried",
+          "gesture": "point_l",
+          "dir": "panik menunjuk pintu",
+          "sfx": "thump",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Waduh! Kamera tetep nyala, ini bakalan jadi konten kabur terbaik!",
+          "emo": "shock",
+          "gesture": "phone_wave",
+          "dir": "panik tapi tetep merekam",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Aku nggak ikut-ikut ya! Selamat berjuang, calon jutawan!",
+          "emo": "talk",
+          "gesture": "wave_r",
+          "dir": "kabur duluan",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "darmi",
+        "bayu",
+        "karto",
+        "sumi"
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "BAYUUU! Sini kamu! Berani-beraninya videoin saya malam-malam!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "berteriak marah",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sabar, Bu Darmi! Ini demi kemajuan UMKM dan branding kos kita!",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "gemetaran mundur",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to, Bu... Ngopi dulu biar emosinya adem.",
+          "emo": "talk",
+          "gesture": "cup_low",
+          "dir": "santai menenangkan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Diam kamu, Pak Karto! Kelakuan kamu nyolong listrik freezer juga kelihatan!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "membentak suami",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "sumi",
+          "text": "Permisi! Eh, Jeng Darmi! Benar di sini tempat es lilin viral yang di TikTok itu?",
+          "emo": "happy",
+          "gesture": "talk_r",
+          "dir": "kepo bersemangat",
+          "sfx": "giggle",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Hah? Es lilin viral apa, Jeng Sumi?",
+          "emo": "shock",
+          "gesture": "scratch_r",
+          "dir": "bingung mendadak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "sumi",
+          "text": "Itu lho, video Bayu! Katanya es lilin Pak Karto rasanya enak banget sampai bikin ketagihan!",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "heboh menceritakan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "sumi",
+          "text": "Saya mau borong lima puluh biji buat arisan RT sore ini! Ada nggak?",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "antusias pesan banyak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Wong es lilin kacang ijo sama ketan hitam ready banyak kok, Jeng.",
+          "emo": "happy",
+          "gesture": "talk_l",
+          "dir": "tersenyum bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Nah kan, Bu! Vlog saya bawa rezeki pesanan membludak!",
+          "emo": "smug",
+          "gesture": "point_r",
+          "dir": "tersenyum kemenangan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Lima puluh biji? Berarti untungnya... sebentar, hitung dulu.",
+          "emo": "talk",
+          "gesture": "think_r",
+          "dir": "mata langsung hijau mikir uang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Jeng Sumi, totalnya jadi lima puluh ribu rupiah! Langsung dibungkus!",
+          "emo": "happy",
+          "gesture": "clasp",
+          "dir": "semangat jualan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "sumi",
+          "text": "Siap, Jeng! Jangan lupa persenan viewer TikTok-nya ya, Bayu!",
+          "emo": "talk",
+          "gesture": "wave_r",
+          "dir": "tertawa pamit",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        },
+        {
+          "who": "darmi",
+          "text": "Bayu... video tadi jangan dihapus ya. Edit dikit biar tambah rame!",
+          "emo": "smug",
+          "gesture": "talk_r",
+          "dir": "mendadak baik dan berbisik",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Lho, tadi katanya mau mukul pakai sapu ijuk, Bu?",
+          "emo": "shock",
+          "gesture": "scratch_r",
+          "dir": "kebingungan heran",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "SORE HARINYA...",
+      "cast": [
+        "karto",
+        "darmi",
+        "dewi",
+        "bayu"
+      ],
+      "lines": [
+        {
+          "who": "karto",
+          "text": "Alhamdulillah, es lilin hari ini laku seratus biji, Bu.",
+          "emo": "happy",
+          "gesture": "cup_low",
+          "dir": "bersyukur sambil kipas-kipas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Mantap! Enam puluh persen buat saya, empat puluh persen buat Bapak!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "ceria menghitung uang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bu Darmi, aku minta bagian es lilin kacang ijo gratis dong!",
+          "emo": "happy",
+          "gesture": "clasp",
+          "dir": "merengek minta gratisan",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Enak saja! Bayar lima ratus perak! Nggak ada yang gratis!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "pelit kumat lagi",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bu, kan saya manajer pemasaran digitalnya. Komisi saya mana?",
+          "emo": "talk",
+          "gesture": "shrug",
+          "dir": "menagih hak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Komisi kamu itu dipotong tunggakan uang kos bulan lalu!",
+          "emo": "talk",
+          "gesture": "point_r",
+          "dir": "melempar alasan telak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aduh... tetep aja minus. Tapi penonton live saya naik jadi seratus!",
+          "emo": "sad",
+          "gesture": "phone_low",
+          "dir": "lesu tapi bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Sing sabar, Bayu. Bakul es lilin iku pancen kudu kuwat atine.",
+          "emo": "talk",
+          "gesture": "cup_explain",
+          "dir": "mengelus dada sok bijak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Eh, lihat tuh di depan gang! Ada bapak-bapak bawa surat besar!",
+          "emo": "shock",
+          "gesture": "point_l",
+          "dir": "menunjuk ke arah jalanan",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Surat apa lagi itu? Tagihan listrik tambahan karena freezer?!",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "mendadak cemas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Guys, kira-kira surat itu kabar baik atau musibah baru buat Kos Darmi?",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "dir": "bicara ke kamera vlog",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Walah... token listriknya bunyi maneh, Bu!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "kaget menunjuk meteran",
+          "sfx": "token_beep",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tulis di kolom komentar ya! JANGAN LUPA SUBSCRIBE!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "pamit heboh penutup video",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    }
+  ],
+  "id": "ep03",
+  "status": "script",
+  "premise": "Lanjutan Eps.2: rekaman live Bayu di gudang ('hantunya Pak Karto', es lilin, nyolong listrik) ternyata viral. Bu Darmi murka nama kosnya jadi bahan ketawa, Bayu dikejar-kejar suruh hapus video, tapi pesanan es lilin Pak Karto malah membludak dan Bu Darmi diam-diam menikmati bagi hasilnya.",
+  "written_wita": "2026-11-27 23:29"
+}

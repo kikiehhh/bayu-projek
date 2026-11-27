@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Automatic producer for "Bayu Vlog" episodes (runs in GitHub Actions, no bot needed).
+
+Per run, until the ready-buffer target is met (or quota/time runs out):
+  1. continue the oldest unfinished episode in drama_auto/episodes/, else write a new script (LLM)
+  2. generate MISSING voice lines with fixed per-character Gemini voices (cached + committed, so
+     work resumes across days when the free TTS quota runs out; never a robotic fallback)
+  3. when every line exists: build the episode, render (strict: aborts if any line is missing),
+     QA, thumbnail, metadata -> push video+thumb to the "drama-queue" release, mark ready.
+Upload is done separately by drama_auto_publish.py at the publish slots.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+A = ROOT / "drama_auto"
+EPS = A / "episodes"
+OUT = ROOT / "drama_out"
+AUDIO = ROOT / "drama_assets" / "v3" / "audio"
+WITA = timezone(timedelta(hours=8))
+QUEUE_TAG = "drama-queue"
+T_START = time.time()
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def jload(p, default=None):
+    p = Path(p)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def jsave(p, obj):
+    Path(p).parent.mkdir(parents=True, exist_ok=True)
+    Path(p).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def gh(*args, check=True):
+    r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"gh {args[0]} {args[1] if len(args) > 1 else ''} failed: {r.stderr[:300]}")
+    return r.stdout
+
+
+def queue_assets(offline=False) -> set[str]:
+    if offline:
+        return set()
+    try:
+        return {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets")).get("assets", [])}
+    except Exception as e:  # noqa
+        log("WARN cannot list queue:", e)
+        return set()
+
+
+# ------------------------------------------------------------------ episode -> renderer format
+REST = {"bayu": "phone_low"}
+DAY_MUSIC = ["managing-mischief", "silly-boy", "happy-whistling-ukulele", "busybody"]
+NIGHT_MUSIC = ["fright-night-twist", "monsters-in-hotel"]
+SLOTS = {1: [960], 2: [700, 1240], 3: [520, 960, 1400], 4: [400, 800, 1180, 1560]}
+
+
+def _prop_for(cid, gesture):
+    if gesture in ("sip", "cup_low", "cup_explain", "cup_shrug"):
+        return "cup"
+    if gesture == "eat_pop":
+        return "eslilin"
+    if gesture.startswith("phone"):
+        return "phone_rec" if gesture == "phone_r" and cid == "bayu" else "phone"
+    return "phone" if cid == "bayu" else None
+
+
+def build_module(ep: dict, num: int, roster: dict, path: Path):
+    """Turn the writer JSON into a drama_yt episode module (auto staging, camera and props)."""
+    scenes = []
+    music_i = num
+    first_set = ep["scenes"][0]["set"]
+    for si, sc in enumerate(ep["scenes"]):
+        night = sc.get("time") == "night"
+        grade = "night" if night else None
+        music = NIGHT_MUSIC[music_i % 2] if night else DAY_MUSIC[music_i % len(DAY_MUSIC)]
+        music_i += 1
+        if si == 0:
+            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
+        if sc.get("card"):
+            scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.0, text=sc["card"].upper()[:30],
+                               sfx="crickets" if night else None, music=music))
+        cast = list(sc["cast"])[:4]
+        xs = SLOTS[len(cast)]
+        pos = {c: xs[i] for i, c in enumerate(cast)}
+        entering = {l["who"] for l in sc["lines"] if l.get("enter")}
+        actors = {}
+        for c in cast:
+            x = pos[c]
+            if c in entering:
+                x = -220 if pos[c] < 960 else 2140
+            rest = REST.get(c, "idle")
+            actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+        beats = [("cam", "wide"), ("wait", 0.4)]
+        prev = None
+        for li, l in enumerate(sc["lines"]):
+            c = l["who"]
+            if c not in pos:
+                continue
+            if l.get("enter") and actors[c]["x"] != pos[c]:
+                beats += [("cam", "wide"), ("walk", c, pos[c], 1.5)]
+            if l.get("sfx"):
+                beats.append(("sfx", l["sfx"]))
+            emo, g = l["emo"], l["gesture"]
+            if li % 6 == 5 and prev and prev != c:
+                cam = ("two", c, prev)
+            elif emo == "shock" or (emo == "angry" and li % 2 == 0):
+                cam = ("close", c)
+            else:
+                cam = ("med", c)
+            o = dict(expr=emo if emo != "talk" else "normal", gesture=g, prop=_prop_for(c, g), cam=cam, dir=l["dir"])
+            if emo == "angry" and li % 3 == 0:
+                beats.append(("fx", "anger", c, 2.6, {}))
+            if emo == "worried" and li % 3 == 1:
+                beats.append(("fx", "sweat", c, 2.6, {}))
+            beats.append(("say", c, l["text"], o))
+            rest = REST.get(c, "idle")
+            beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
+            if l.get("exit"):
+                off = -260 if pos[c] < 960 else 2180
+                beats += [("cam", "wide"), ("walk", c, off, 1.6, False)]
+            prev = c
+        if si == len(ep["scenes"]) - 1:
+            beats += [("wait", 0.5), ("fx", "bersambung", None, 3.0, {}), ("wait", 3.0)]
+        else:
+            beats.append(("wait", 0.6))
+        scenes.append(dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats))
+    last = ep["scenes"][-1]
+    allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s["lines"]]))
+    scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=DAY_MUSIC[num % len(DAY_MUSIC)]))
+    voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
+    end = dict(title=ep["end_question"], sub="Tulis jawabanmu di kolom komentar!",
+               cast=[(c, ("happy", "smug", "worried", "shock")[i % 4]) for i, c in enumerate(allc[:4])])
+    src = (
+        "# AUTO-GENERATED by drama_auto_produce.py from drama_auto/episodes/ep%02d.json - do not edit by hand\n" % num
+        + f"SERIES = {json.dumps('Bayu Vlog')}\nTITLE = {json.dumps(ep['title'], ensure_ascii=False)}\n"
+        + f"PART = {json.dumps(f'EPISODE {num}')}\nLOGO = 'BAYU VLOG'\nVOICE_ENGINE = 'gemini'\nNEXT = 'Nantikan episode berikutnya!'\n"
+        + f"TITLE_CAST = {allc[:5]!r}\nVOICES = {voices!r}\nEND = {end!r}\nEPISODE = {scenes!r}\n")
+    path.write_text(src, encoding="utf-8")
+    return path
+
+
+def lines_by_char(ep):
+    out = {}
+    for sc in ep["scenes"]:
+        for l in sc["lines"]:
+            out.setdefault(l["who"], [])
+            if (l["text"], l["dir"]) not in out[l["who"]]:
+                out[l["who"]].append((l["text"], l["dir"]))
+    return out
+
+
+# ------------------------------------------------------------------ voices
+def voices_stage(epid, ep, roster, cfg, budget):
+    import drama_v3_tts as G
+    keys = [k for k in cfg.get("tts_keys", ["GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]) if os.environ.get(k)]
+    dest = AUDIO / epid
+    dest.mkdir(parents=True, exist_ok=True)
+    by = lines_by_char(ep)
+    # restore archived lines into the working cache
+    for cid, items in by.items():
+        for t, _ in items:
+            p = G.line_path(cid, t)
+            if not p.exists() and (dest / p.name).exists():
+                G.CACHE.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(dest / p.name, p)
+    report = {}
+    for cid, items in by.items():
+        missing = [(t, d) for t, d in items if not G.line_path(cid, t).exists()]
+        if not missing:
+            continue
+        left = budget - len(G.REQUESTS)
+        if left <= 0 or len(G.DEAD_KEYS) >= len(keys):
+            log(f"  quota/budget exhausted; {cid}: {len(missing)} lines wait for the next run")
+            break
+        take = missing[: left * 7]
+        voice, persona = roster[cid]["voice"], roster[cid]["voice_style"]
+        log(f"  {cid} ({voice}): generating {len(take)} of {len(missing)} missing lines")
+        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=7, log=log)
+        report[cid] = res
+    # archive (committed) + count missing
+    missing_total, low = 0, []
+    for cid, items in by.items():
+        for t, _ in items:
+            p = G.line_path(cid, t)
+            if p.exists():
+                if not (dest / p.name).exists():
+                    shutil.copy2(p, dest / p.name)
+            else:
+                missing_total += 1
+        for t, st, sc in report.get(cid, []):
+            if sc is not None and sc < 0.35:
+                low.append(dict(cid=cid, text=t, asr_score=sc))
+    return missing_total, low, len(G.REQUESTS)
+
+
+# ------------------------------------------------------------------ render + QA + thumbnail
+def ffprobe_dur(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                                capture_output=True, text=True).stdout.strip() or 0)
+
+
+def loudness(p):
+    r = subprocess.run(["ffmpeg", "-i", str(p), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+    for ln in reversed(r.stderr.splitlines()):
+        if ln.strip().startswith("I:"):
+            return float(ln.split()[1])
+    return None
+
+
+def thumbnail(ep, num, out):
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    import drama_rig as R
+    import drama_sets as S
+    import drama_sets_extra  # noqa: F401  (registers extra sets)
+    W, H = 1920, 1080
+    sc = max(ep["scenes"], key=lambda s: len(s["lines"]))
+    bg = S.plate(sc["set"], 1.0).copy().resize((W, H)).filter(ImageFilter.GaussianBlur(3))
+    d = ImageDraw.Draw(bg, "RGBA")
+    d.rectangle([0, 0, W, H], fill=(20, 10, 30, 50 if sc.get("time") != "night" else 120))
+    for r, a in ((900, 40), (650, 50), (420, 60)):
+        d.ellipse([W * 0.5 - r, H * 0.62 - r * 0.7, W * 0.5 + r, H * 0.62 + r * 0.7], fill=(255, 200, 80, a))
+    cnt = {}
+    for s in ep["scenes"]:
+        for l in s["lines"]:
+            cnt[l["who"]] = cnt.get(l["who"], 0) + 1
+    other = [c for c in sorted(cnt, key=cnt.get, reverse=True) if c != "bayu"][:2]
+    ppu = 11.5
+    poses = [("angry", "point_r", 1.0), ("worried", "scratch_r", -1.0)]
+    for i, c in enumerate(other):
+        ex, g, lk = poses[i]
+        x = 1440 if i == 0 else 980
+        st = dict(expr=ex, hands=R.GESTURES[g], look=-1.0, turn=-0.35)
+        if g == "scratch_r":
+            st["arm_front"] = (True, False)
+        R.draw_character(bg, c, ppu * (0.95 if i == 0 else 0.8), x, 1200, st)
+    R.draw_character(bg, "bayu", ppu * 1.05, 470, 1230, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec",
+                                                              look=1.0, turn=0.35))
+    d = ImageDraw.Draw(bg, "RGBA")
+    F = str(S.FONT_SIGN)
+
+    def txt(xy, s, size, fill, stroke=14):
+        f = ImageFont.truetype(F, size)
+        while d.textlength(s, font=f) > W - 120 and size > 60:
+            size -= 6
+            f = ImageFont.truetype(F, size)
+        d.text(xy, s, font=f, fill=fill, anchor="mm", stroke_width=stroke, stroke_fill=(20, 14, 18))
+    txt((W / 2, 125), ep["thumb_text"], 140, (255, 220, 60))
+    d.rounded_rectangle([40, 950, 640, 1050], radius=26, fill=(255, 214, 70), outline=(20, 14, 18), width=7)
+    txt((340, 1000), f"BAYU VLOG EPS. {num}", 50, (200, 40, 50), 5)
+    bg = bg.convert("RGB")
+    bg.resize((1280, 720), Image.LANCZOS).save(out)
+    return out
+
+
+def finish_episode(epid, num, ep, roster, cfg, offline):
+    import importlib
+    build = ROOT / "drama_auto_build"
+    build.mkdir(exist_ok=True)
+    (build / "__init__.py").write_text("")
+    mod = build_module(ep, num, roster, build / f"auto_{epid}.py")
+    OUT.mkdir(exist_ok=True)
+    mp4 = OUT / f"{epid}.mp4"
+    workers = str(max(2, os.cpu_count() or 2))
+    log(f"  rendering {epid} with {workers} workers ...")
+    r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{epid}", "--strict",
+                        "--out", str(mp4), "--workers", workers], cwd=ROOT)
+    if r.returncode or not mp4.exists():
+        raise RuntimeError(f"render failed for {epid}")
+    dur, lufs = ffprobe_dur(mp4), loudness(mp4)
+    qa = dict(episode=epid, duration_s=round(dur, 1), loudness_lufs=lufs, ok=True, problems=[])
+    if not 70 <= dur <= 420:
+        qa["problems"].append(f"duration {dur:.0f}s out of range")
+    if lufs is None or not -20 <= lufs <= -11:
+        qa["problems"].append(f"loudness {lufs} LUFS out of range")
+    qa["ok"] = not qa["problems"]
+    thumb = thumbnail(ep, num, OUT / f"{epid}_thumb.png")
+    jsave(OUT / f"{epid}_qa.json", qa)
+    log(f"  QA {epid}: {qa}")
+    if not qa["ok"]:
+        raise RuntimeError(f"QA failed: {qa['problems']}")
+    meta = dict(episode_id=epid,
+                title=f"{ep['yt_title'][:70]} | Bayu Vlog Eps. {num}",
+                description=(ep["description"] + "\n\n" + ep["end_question"].capitalize() + " Tulis di kolom komentar!\n\n"
+                             "Bayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos "
+                             "galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\n"
+                             "Cerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, "
+                             "bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia"),
+                tags=list(dict.fromkeys(["Bayu Vlog", "Kos Bu Darmi", "kartun lucu", "animasi indonesia", "komedi indonesia",
+                                         "Pararel Story"] + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:20],
+                playlist=cfg.get("playlist", "Bayu Vlog"))
+    jsave(A / "meta" / f"{epid}.json", meta)
+    if not offline:
+        shutil.copy2(thumb, OUT / f"{epid}_thumb.png")
+        gh("release", "upload", QUEUE_TAG, str(mp4), str(OUT / f"{epid}_thumb.png"), "--clobber")
+        log(f"  {epid} queued in release {QUEUE_TAG}")
+    return qa
+
+
+def selftest():
+    OUT.mkdir(exist_ok=True)
+    res = {}
+    r = subprocess.run([sys.executable, "drama_yt.py", "--episode", "drama_episode_kos1_full", "--strict", "--start", "0",
+                        "--end", "20", "--out", str(OUT / "selftest_ep02_20s.mp4"), "--workers", str(max(2, os.cpu_count() or 2))],
+                       cwd=ROOT)
+    res["render_ok"] = r.returncode == 0 and (OUT / "selftest_ep02_20s.mp4").exists()
+    if res["render_ok"]:
+        res["duration_s"] = round(ffprobe_dur(OUT / "selftest_ep02_20s.mp4"), 1)
+        res["loudness_lufs"] = loudness(OUT / "selftest_ep02_20s.mp4")
+    pend = sorted(p for p in EPS.glob("ep*.json") if jload(p).get("status") != "ready")
+    if pend:
+        ep = jload(pend[0])
+        roster = {c["id"]: c for c in jload(A / "roster.json")["cast"]}
+        build = ROOT / "drama_auto_build"
+        build.mkdir(exist_ok=True)
+        (build / "__init__.py").write_text("")
+        build_module(ep, int(pend[0].stem[2:]), roster, build / f"auto_{pend[0].stem}.py")
+        thumbnail(ep, int(pend[0].stem[2:]), OUT / f"selftest_{pend[0].stem}_thumb.png")
+        by = lines_by_char(ep)
+        res["next_episode"] = dict(id=pend[0].stem, title=ep["title"], lines=sum(len(v) for v in by.values()),
+                                   cast=list(by), tts_requests_needed=sum(math.ceil(len(v) / 7) for v in by.values()))
+    import drama_v3_tts  # noqa: F401  (imports whisper helpers)
+    import faster_whisper  # noqa: F401
+    res["whisper_import_ok"] = True
+    jsave(OUT / "selftest.json", res)
+    log(json.dumps(res, ensure_ascii=False))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("### Bayu Vlog selftest\n```\n" + json.dumps(res, indent=1, ensure_ascii=False) + "\n```\n")
+    return 0 if res["render_ok"] else 1
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="no gh/release (local test)")
+    ap.add_argument("--max-episodes", type=int, default=2)
+    ap.add_argument("--no-render", action="store_true", help="script + voices only")
+    ap.add_argument("--plan-only", action="store_true", help="write script, count TTS requests, spend no TTS quota")
+    ap.add_argument("--selftest", action="store_true",
+                    help="CI check without TTS quota: plan the next episode + render a 20 s excerpt of Eps.2 from archived voices + QA")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    cfg, roster = jload(A / "config.json"), {c["id"]: c for c in jload(A / "roster.json")["cast"]}
+    if not cfg.get("enabled", True):
+        log("config.enabled=false -> nothing to do"); return 0
+    pub = jload(A / "published.json", {"videos": []})
+    done = {v["episode_id"] for v in pub["videos"]}
+    assets = queue_assets(a.offline)
+    elog = jload(A / "episodes_log.json")
+    budget = int(cfg.get("tts_max_requests_per_run", 18))
+    target = int(cfg.get("ready_buffer_target", 3))
+    summary = []
+    for _ in range(a.max_episodes):
+        ready = [e["id"] for e in elog["episodes"] if e["id"] not in done and f"{e['id']}.mp4" in assets]
+        if len(ready) >= target and not a.plan_only:
+            log(f"buffer full ({len(ready)} ready: {ready})"); break
+        EPS.mkdir(parents=True, exist_ok=True)
+        pending = sorted(p for p in EPS.glob("ep*.json") if jload(p).get("status") != "ready")
+        if pending:
+            path = pending[0]
+            ep = jload(path)
+            log(f"continuing {path.stem} ({ep.get('status')})")
+        else:
+            nums = [int(e["id"][2:]) for e in elog["episodes"]] + [int(p.stem[2:]) for p in EPS.glob("ep*.json")]
+            num = max(nums) + 1
+            state = jload(A / "state.json", {"premises_used": []})
+            unused = [q for q in cfg.get("premise_queue", []) if q not in state["premises_used"]]
+            premise = unused[0] if unused else None
+            import drama_auto_writer as Wr
+            log(f"writing ep{num:02d} (premise: {premise[:80] + '...' if premise else 'free'})")
+            ep = Wr.write_episode(num, premise, log=log)
+            ep.update(id=f"ep{num:02d}", status="script", premise=premise,
+                      written_wita=datetime.now(WITA).strftime("%Y-%m-%d %H:%M"))
+            path = EPS / f"ep{num:02d}.json"
+            jsave(path, ep)
+            if premise:
+                state["premises_used"].append(premise)
+                jsave(A / "state.json", state)
+        epid, num = path.stem, int(path.stem[2:])
+        nlines = sum(len(s["lines"]) for s in ep["scenes"])
+        by = lines_by_char(ep)
+        need = sum(math.ceil(len(v) / 7) for v in by.values())
+        log(f"{epid}: '{ep['title']}' {len(ep['scenes'])} scenes, {nlines} lines, cast {list(by)}; ~{need} TTS requests")
+        if a.plan_only:
+            summary.append(dict(episode=epid, status="planned", lines=nlines, tts_requests_needed=need))
+            break
+        missing, low, used = voices_stage(epid, ep, roster, cfg, budget)
+        ep["voice_missing"], ep["voice_low_asr"] = missing, low
+        if missing:
+            ep["status"] = "voices_pending"
+            jsave(path, ep)
+            log(f"{epid}: {missing} lines still missing -> resume next run (TTS quota resets 16:00 WITA)")
+            summary.append(dict(episode=epid, status="voices_pending", missing=missing, tts_requests=used))
+            break
+        ep["status"] = "voiced"
+        jsave(path, ep)
+        if a.no_render:
+            summary.append(dict(episode=epid, status="voiced")); break
+        if time.time() - T_START > 3.3 * 3600:
+            log("time budget used -> render next run"); break
+        qa = finish_episode(epid, num, ep, roster, cfg, a.offline)
+        ep["status"] = "ready"
+        jsave(path, ep)
+        elog["episodes"].append(dict(id=epid, title=ep["yt_title"], status="ready",
+                                     cast=list(by), sets=[s["set"] for s in ep["scenes"]], summary=ep["summary"],
+                                     cliffhanger=ep.get("cliffhanger", ""), facts=ep.get("facts", [])[:6]))
+        jsave(A / "episodes_log.json", elog)
+        assets.add(f"{epid}.mp4")
+        summary.append(dict(episode=epid, status="ready", qa=qa))
+    jsave(OUT / "produce_summary.json", summary)
+    log(json.dumps(summary, ensure_ascii=False))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("### Bayu Vlog produce\n```\n" + json.dumps(summary, indent=1, ensure_ascii=False) + "\n```\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

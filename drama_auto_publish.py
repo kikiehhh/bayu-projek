@@ -32,6 +32,21 @@ def main() -> int:
     ev = os.environ.get("EVENT", "")
     if not cfg.get("upload_enabled") or not cfg.get("enabled", True):
         print("Uploads are switched off in drama_auto/config.json"); return 0
+    import drama_publish
+    w = ROOT / "drama_out" / "publish"
+    w.mkdir(parents=True, exist_ok=True)
+
+    def _thumb(e):
+        try:
+            gh("release", "download", QUEUE_TAG, "-p", f"{e}_thumb.png", "-D", str(w), "--clobber")
+            return w / f"{e}_thumb.png"
+        except SystemExit:
+            return None
+    try:
+        drama_publish.retry_thumbnails(_thumb)
+    except SystemExit as e:
+        print("thumbnail retry skipped:", e)
+    pub = json.loads((A / "published.json").read_text())
     if ev == "schedule" and n_today >= int(cfg.get("episodes_per_day", 2)):
         print(f"Already {n_today} episode(s) today (WITA) -> nothing to do."); return 0
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
@@ -45,11 +60,8 @@ def main() -> int:
         print(f"{ep} already published."); return 0
     if f"{ep}.mp4" not in assets:
         raise SystemExit(f"{ep}.mp4 not found in release {QUEUE_TAG}")
-    w = ROOT / "drama_out" / "publish"
-    w.mkdir(parents=True, exist_ok=True)
     pats = ["-p", f"{ep}.mp4"] + (["-p", f"{ep}_thumb.png"] if f"{ep}_thumb.png" in assets else [])
     gh("release", "download", QUEUE_TAG, *pats, "-D", str(w), "--clobber")
-    import drama_publish
     args = ["--video", str(w / f"{ep}.mp4"), "--meta", str(A / "meta" / f"{ep}.json")]
     if (w / f"{ep}_thumb.png").exists():
         args += ["--thumb", str(w / f"{ep}_thumb.png")]

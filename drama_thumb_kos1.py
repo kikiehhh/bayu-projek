@@ -19,7 +19,7 @@ R.draw_character(bg, "karto", ppu * 0.98, 1430, 1180, dict(expr="worried", hands
                  hand_kind=("fist", "fist"), prop="eslilin", look=-1.0, turn=-0.35))
 R.draw_character(bg, "darmi", ppu, 650, 1200, dict(expr="angry", hands=R.GESTURES["point_r"],
                  hand_kind=("fist", "fist"), look=1.0, turn=0.4))
-R.draw_character(bg, "bayu", ppu * 0.62, 150, 1110, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec", look=1.0, turn=0.3))
+R.draw_character(bg, "bayu", ppu * 0.8, 170, 1130, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec", look=1.0, turn=0.3))
 d = ImageDraw.Draw(bg, "RGBA")
 F = str(SETS.FONT_SIGN)
 def txt(xy, s, size, fill, stroke=14, anchor="mm"):
@@ -36,7 +36,7 @@ d.rounded_rectangle([1615, 890, 1845, 980], radius=10, fill=(240, 70, 60), outli
 d.text((1730, 935), "0,0", font=ImageFont.truetype(str(SETS.FONT_BOLD), 64), fill=(255, 240, 230), anchor="mm")
 txt((1730, 1010), "TOKEN!", 40, (255, 90, 70), 6)
 d.rounded_rectangle([40, 950, 560, 1050], radius=26, fill=(255, 214, 70), outline=(20, 14, 18), width=7)
-txt((300, 1000), "KOS BU DARMI", 58, (200, 40, 50), 5)
+txt((300, 1000), "BAYU VLOG EPS. 2", 50, (200, 40, 50), 5)
 bg.convert("RGB").save(out)
 bg.convert("RGB").resize((1280, 720), Image.LANCZOS).save(out.replace(".png", "_1280.png"))
 print(out)

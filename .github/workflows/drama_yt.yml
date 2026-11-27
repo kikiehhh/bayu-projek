@@ -5,9 +5,9 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
 on:
   schedule:
-    - cron: "30 8 * * *"    # 16:30 WITA  produksi: naskah + suara + render episode untuk besok
-    - cron: "45 2 * * *"    # 10:45 WITA  upload slot 1
-    - cron: "45 9 * * *"    # 17:45 WITA  upload slot 2
+    - cron: "30 8 * * *"    # 16:30 WITA  produksi (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
+    - cron: "0 3 * * *"     # 11:00 WITA  upload slot 1
+    - cron: "0 11 * * *"    # 19:00 WITA  upload slot 2
   push:
     branches: [drama-yt]
     paths:
@@ -17,6 +17,9 @@ on:
       task:
         description: "produce | publish | both"
         default: "produce"
+      mode:
+        description: "(produce) full | plan | selftest"
+        default: "full"
       episode:
         description: "(publish) id episode tertentu, mis. ep02; kosong = berikutnya"
         default: ""
@@ -34,6 +37,7 @@ jobs:
     outputs:
       task: ${{ steps.p.outputs.task }}
       episode: ${{ steps.p.outputs.episode }}
+      mode: ${{ steps.p.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,9 +46,9 @@ jobs:
       - id: p
         run: |
           set -euo pipefail
-          TASK=none; EP=""
+          TASK=none; EP=""; MODE=full
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"
+            TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"; MODE="${{ inputs.mode }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "30 8 * * *" ]; then TASK=produce; else TASK=publish; fi
           else
@@ -53,12 +57,14 @@ jobs:
             if [ -n "$F" ] && [ -f "$F" ]; then
               TASK=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('task','none'))" "$F")
               EP=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('episode',''))" "$F")
+              MODE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('mode','full'))" "$F")
             fi
           fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
           if [ "$ON" != "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then TASK=none; fi
-          echo "task=$TASK" >> "$GITHUB_OUTPUT"; echo "episode=$EP" >> "$GITHUB_OUTPUT"
-          echo "task=$TASK episode=$EP event=${{ github.event_name }}"
+          case "$MODE" in full|plan|selftest) ;; *) MODE=full ;; esac
+          echo "task=$TASK" >> "$GITHUB_OUTPUT"; echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "task=$TASK episode=$EP mode=$MODE event=${{ github.event_name }}"
 
   produce:
     needs: plan
@@ -89,14 +95,21 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-        run: python drama_auto_produce.py
+          MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            plan) python drama_auto_produce.py --plan-only ;;
+            selftest) python drama_auto_produce.py --selftest ;;
+            *) python drama_auto_produce.py ;;
+          esac
       - name: Save state (scripts, voice cache, episode log)
         if: always()
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drama_auto drama_assets/v3/audio || true
+          git add drama_auto/episodes drama_auto/meta drama_auto/episodes_log.json drama_auto/state.json drama_assets/v3/audio || true
           git diff --cached --quiet && exit 0
           git commit -m "drama: produce state $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase origin drama-yt && git push origin HEAD:drama-yt && break; sleep 5; done

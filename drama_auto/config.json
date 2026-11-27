@@ -10,8 +10,8 @@
   "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
   "episodes_per_day": 2,
   "publish_slots_wita": [
-    "11:30",
-    "18:30"
+    "11:00",
+    "19:00"
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
@@ -64,5 +64,6 @@
     "Kevin, influencer saingan Bayu, pindah ke kos sebelah. Bayu dan Kevin adu konten, Bu Darmi dan Bu Sumi jadi juri dadakan."
   ],
   "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos, pede, banyak alasan, semua dijadikan konten). Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai sehari-hari, sedikit logat Jawa untuk Bu Darmi & Pak Karto. Lanjutkan kontinuitas dari episodes_log.json (cliffhanger episode terakhir wajib dibahas di awal).",
-  "protagonist": "bayu"
+  "protagonist": "bayu",
+  "ready_buffer_target": 3
 }

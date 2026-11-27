@@ -29,3 +29,5 @@ horror_cache/
 horror_out/
 drama_cache/
 !drama_auto/config.json
+drama_auto_build/
+drama_out/

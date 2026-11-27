@@ -1,0 +1,287 @@
+{
+  "_help": "Daftar pemeran. voice = suara bawaan Gemini TTS (bukan kloning), satu suara tetap per karakter; JANGAN diganti setelah karakter tampil (biar konsisten). Desain gambar ada di drama_rig.py (CAST/BACKUP_CAST).",
+  "cast": [
+    {
+      "id": "bayu",
+      "name": "Bayu",
+      "tier": "main",
+      "age": 22,
+      "role": "TOKOH UTAMA. Anak kos kamar 3, vlogger 'Bayu Vlog'",
+      "bio": "Pede tingkat dewa, banyak alasan, langganan telat bayar kos. Semua kejadian dijadikan konten; mimpinya 1 juta subscriber (penonton live terbanyak baru 12). Aslinya baik dan setia kawan.",
+      "catchphrases": [
+        "Halo guys, balik lagi sama Bayu!",
+        "Sumpah, Bu, bukan saya!",
+        "Ini konten, Bu, konten!"
+      ],
+      "voice": "Fenrir",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, anak kos dan vlogger yang banyak alasan; bicara cepat, santai, logat Jakarta, natural seperti anak muda Indonesia asli.",
+      "props": [
+        "phone",
+        "phone_rec"
+      ]
+    },
+    {
+      "id": "darmi",
+      "name": "Bu Darmi",
+      "tier": "main",
+      "age": 52,
+      "role": "Ibu kos, pemilik Kos Darmi",
+      "bio": "Galak, judes, perhitungan, hafal tanggal jatuh tempo semua anak kos. Aslinya peduli. Sekarang dapat bagi hasil 60% usaha es lilin Pak Karto.",
+      "catchphrases": [
+        "Token bunyi lagi?!",
+        "BAYUUU!",
+        "Yang punya listrik siapa?"
+      ],
+      "voice": "Pulcherrima",
+      "voice_style": "Kamu ibu kos Jawa berumur lima puluh dua tahun yang galak dan berwibawa. Suaramu penuh, matang, rendah dan tegas seperti ibu-ibu yang disegani; TIDAK melengking, TIDAK cempreng, TIDAK menjerit. Bicara natural seperti ibu kos Indonesia asli.",
+      "props": [
+        "senter"
+      ]
+    },
+    {
+      "id": "karto",
+      "name": "Pak Karto",
+      "tier": "main",
+      "age": 58,
+      "role": "Suami Bu Darmi, pensiunan satpam, juragan es lilin",
+      "bio": "Santai, kalem, humoris, suka peribahasa ngawur. Punya usaha rahasia es lilin di freezer gudang.",
+      "catchphrases": [
+        "Sabar to, Bu...",
+        "Nggih, Bu...",
+        "Ngopi dulu, ngopi."
+      ],
+      "voice": "Rasalgethi",
+      "voice_style": "Kamu bapak-bapak Jawa umur hampir enam puluh, santai, kalem, suka bercanda, suaranya agak serak dan hangat. Bicara natural seperti bapak-bapak Indonesia asli.",
+      "props": [
+        "cup",
+        "eslilin"
+      ]
+    },
+    {
+      "id": "dewi",
+      "name": "Mbak Dewi",
+      "tier": "main",
+      "age": 23,
+      "role": "Anak kos kamar 2, admin olshop",
+      "bio": "Kepo, ceria, ratu gosip kos, penakut tapi selalu ikut. Suka es lilin kacang ijo.",
+      "catchphrases": [
+        "Eh, tau nggak?",
+        "Ih, Bu...",
+        "Aku ikut juga deh!"
+      ],
+      "voice": "Laomedeia",
+      "voice_style": "Kamu cewek Indonesia umur dua puluh tiga, anak kos yang kepo dan suka bergosip; ceria, ekspresif, bicara cepat, logat Jakarta, natural seperti cewek Indonesia asli.",
+      "props": [
+        "phone"
+      ]
+    },
+    {
+      "id": "sumi",
+      "name": "Bu Sumi",
+      "tier": "backup",
+      "age": 48,
+      "role": "Tetangga sebelah, biang gosip se-RT",
+      "bio": "Tahu semua kabar sebelum kejadian. Hobi nongkrong di tukang sayur, sahabat-sekaligus-saingan Bu Darmi. Semua info selalu 'katanya'.",
+      "catchphrases": [
+        "Eh, eh, udah denger belum?",
+        "Katanya lho, ya... katanya!",
+        "Aduh, saya mah nggak mau ikut campur, tapi..."
+      ],
+      "voice": "Callirrhoe",
+      "voice_style": "Kamu ibu-ibu tetangga Indonesia umur empat puluhan akhir yang hobi bergosip; bicara cepat, berbisik-bisik heboh, penuh rasa ingin tahu, ramah tapi lebay. Suara ibu-ibu yang hangat, tidak melengking. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "gondo",
+      "name": "Pak Gondo",
+      "tier": "backup",
+      "age": 60,
+      "role": "Juragan kos sebelah (Kos Gondo), saingan pelit Bu Darmi",
+      "bio": "Pelit kelas berat, suka pamer, selalu cari cara merebut anak kos Bu Darmi dengan promo-promo akal-akalan.",
+      "catchphrases": [
+        "Gratis? Di dunia ini nggak ada yang gratis!",
+        "Kos saya ada wifinya, lho...",
+        "Hitung-hitungan itu penting!"
+      ],
+      "voice": "Algenib",
+      "voice_style": "Kamu bapak-bapak juragan kos umur enam puluh yang pelit dan suka pamer; suara berat, agak serak, bicara lambat penuh perhitungan dan sok berwibawa, sesekali tertawa licik pendek. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "joko",
+      "name": "Mas Joko",
+      "tier": "backup",
+      "age": 30,
+      "role": "Driver ojol langganan gang",
+      "bio": "Ramah, sabar, selalu bawa kabar dari jalanan. Sering jadi korban order fiktif anak kos, tapi tetap senyum.",
+      "catchphrases": [
+        "Sesuai aplikasi ya, Kak!",
+        "Bintang limanya, ya!",
+        "Saya udah di depan, Kak!"
+      ],
+      "voice": "Achird",
+      "voice_style": "Kamu driver ojek online Indonesia umur tiga puluh, ramah, sopan dan sabar; bicara santai dengan logat Jawa ringan, nada bersahabat dan sedikit capek. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "rara",
+      "name": "Rara",
+      "tier": "backup",
+      "age": 20,
+      "role": "Anak kos baru kamar 5, mahasiswi super lebay",
+      "bio": "Drama queen: masalah kecil jadi tragedi. Sering curhat panjang, gampang nangis dan gampang ketawa lagi.",
+      "catchphrases": [
+        "Ya ampun, hidup aku hancur!",
+        "Aku tuh nggak kuat, tau nggak?!",
+        "Pokoknya ini hari terburuk sepanjang masa!"
+      ],
+      "voice": "Autonoe",
+      "voice_style": "Kamu mahasiswi Indonesia umur dua puluh yang sangat dramatis dan lebay; bicara dengan emosi berlebihan, kadang merengek, kadang berbisik tragis, logat Jakarta. Suara muda dan cerah tapi tidak cempreng. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "wiryo",
+      "name": "Mbah Wiryo",
+      "tier": "backup",
+      "age": 78,
+      "role": "Kakek pensiunan, warga paling sepuh di gang",
+      "bio": "Pendengarannya kurang, sering salah dengar dan nyambung ke cerita zaman dulu. Bijak tapi ngawur.",
+      "catchphrases": [
+        "Hah? Opo?",
+        "Jaman Mbah dulu...",
+        "Wis, wis, sing sabar."
+      ],
+      "voice": "Enceladus",
+      "voice_style": "Kamu kakek Jawa umur tujuh puluh delapan; suara tua, pelan, sedikit bergetar dan berdesah, bicara lambat dengan logat Jawa medok, sering bingung tapi hangat. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "bambang",
+      "name": "Pak RT Bambang",
+      "tier": "backup",
+      "age": 50,
+      "role": "Ketua RT, suka rapat dan pengumuman",
+      "bio": "Serius, birokratis, semua harus lewat musyawarah dan stempel. Diam-diam fans berat vlog Bayu.",
+      "catchphrases": [
+        "Sesuai hasil musyawarah warga...",
+        "Mohon perhatian, bapak-ibu!",
+        "Nanti kita bahas di rapat."
+      ],
+      "voice": "Charon",
+      "voice_style": "Kamu ketua RT Indonesia umur lima puluh yang serius dan resmi; suara bapak-bapak yang jelas, mantap, berwibawa, bicara seperti memberi pengumuman, sesekali kaku. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "asep",
+      "name": "Kang Asep",
+      "tier": "backup",
+      "age": 35,
+      "role": "Tukang bakso keliling asal Sunda",
+      "bio": "Ceria, ramah, suka ngutang-in pelanggan, tahu semua rahasia gang karena lewat tiap sore.",
+      "catchphrases": [
+        "Baksooo! Mangga, mangga!",
+        "Atuh, Neng, kumaha?",
+        "Teu nanaon, bayarnya besok aja."
+      ],
+      "voice": "Sadachbia",
+      "voice_style": "Kamu tukang bakso keliling asal Sunda umur tiga puluh lima; ceria, bersemangat, logat Sunda yang kental ('atuh', 'mah', 'teh'), nada riang dan ramah. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "doni",
+      "name": "Doni",
+      "tier": "backup",
+      "age": 24,
+      "role": "Anak kos kamar 4, maniak gym",
+      "bio": "Semua masalah dijawab dengan olahraga dan protein. Pamer otot, tapi takut kecoa.",
+      "catchphrases": [
+        "Protein dulu, bro!",
+        "Ini namanya disiplin, bro!",
+        "Satu set lagi!"
+      ],
+      "voice": "Orus",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh empat yang maniak gym; suara laki-laki tegas dan bersemangat, bicara mantap seperti pelatih, logat Jakarta santai. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "ucup",
+      "name": "Ucup",
+      "tier": "backup",
+      "age": 21,
+      "role": "Anak kos kamar 1, gamer pendiam",
+      "bio": "Jarang keluar kamar, hemat kata, jenius teknologi. Sering jadi tukang benerin wifi dan editor dadakan video Bayu.",
+      "catchphrases": [
+        "Bentar, lagi push rank...",
+        "Hmm. Bisa sih.",
+        "Wifinya bukan lemot, kalian yang kebanyakan."
+      ],
+      "voice": "Umbriel",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh satu, gamer pendiam dan kalem; bicara pelan, datar, santai dan agak malas, tapi sesekali menyindir dengan lucu. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "ratna",
+      "name": "Bu Ratna",
+      "tier": "backup",
+      "age": 50,
+      "role": "Ketua arisan RT, sosialita kompleks",
+      "bio": "Elegan, suka pamer barang baru, bahasa campur Inggris. Sering adu gengsi dengan Bu Darmi.",
+      "catchphrases": [
+        "Arisan bulan ini di rumah saya, ya, Jeng!",
+        "Ini barang limited edition, lho.",
+        "Duh, so sweet banget sih."
+      ],
+      "voice": "Gacrux",
+      "voice_style": "Kamu ibu sosialita Indonesia umur lima puluh yang elegan dan suka pamer; suara matang, anggun dan lembut, bicara pelan dengan gaya manja, sesekali menyelipkan kata bahasa Inggris. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "tole",
+      "name": "Tole",
+      "tier": "backup",
+      "age": 8,
+      "role": "Keponakan Bu Darmi, bocah SD",
+      "bio": "Iseng, polos, banyak tanya, jago bikin semua orang kena masalah. Fans berat Bayu.",
+      "catchphrases": [
+        "Bude, minta duit jajan!",
+        "Mas Bayu, aku masuk vlog, ya?",
+        "Kenapa? Kenapa? Kenapa?"
+      ],
+      "voice": "Leda",
+      "voice_style": "Kamu anak laki-laki Indonesia umur delapan tahun; suara anak kecil yang ceria, polos dan cepat, banyak bertanya, nada tinggi alami seperti bocah, logat Jawa ringan. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "tari",
+      "name": "Tari",
+      "tier": "backup",
+      "age": 19,
+      "role": "Anak kos baru dari desa di Klaten",
+      "bio": "Polos, sopan, rajin, logat Jawa medok. Kaget dengan kehidupan kota dan konten-kontenan Bayu.",
+      "catchphrases": [
+        "Nggih, Mas...",
+        "Wah, di kota kok ngoten, nggih?",
+        "Ndak papa, saya bisa sendiri."
+      ],
+      "voice": "Sulafat",
+      "voice_style": "Kamu gadis desa Jawa umur sembilan belas yang polos dan sopan; suara lembut dan hangat, bicara pelan dengan logat Jawa medok, sedikit malu-malu. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin",
+      "tier": "backup",
+      "age": 23,
+      "role": "Influencer saingan Bayu, pindah ke Kos Gondo",
+      "bio": "Sok keren, followers banyak (katanya), selalu menantang Bayu adu konten. Aslinya kesepian.",
+      "catchphrases": [
+        "Jangan lupa follow, ya!",
+        "Konten itu soal estetika, bro.",
+        "Followers gue udah sejuta... hampir."
+      ],
+      "voice": "Zubenelgenubi",
+      "voice_style": "Kamu influencer Indonesia umur dua puluh tiga yang sok keren dan narsis; bicara santai, pelan, penuh gaya, logat Jakarta gaul, sedikit meremehkan. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    }
+  ]
+}
