@@ -1,0 +1,4 @@
+numpy
+pillow
+faster-whisper
+edge-tts

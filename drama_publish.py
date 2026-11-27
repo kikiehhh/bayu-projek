@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Upload one finished "Kos Bu Darmi" episode to the Pararel Story YouTube channel.
+
+Safety:
+- Uses ONLY YT_CLIENT_ID / YT_CLIENT_SECRET / YT_HORROR_REFRESH_TOKEN (Pararel Story token).
+- Channel guard: aborts unless channels.list(mine=true) returns the expected Pararel Story id.
+- De-dup: skips if the episode id is already in drama_auto/published.json.
+- Secrets are never printed (scrubbed from every log/error line).
+
+Usage: python drama_publish.py --video ep.mp4 --thumb thumb.png --meta meta.json [--dry-run]
+meta.json: {"episode_id","title","description","tags":[...],"playlist"}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONFIG = ROOT / "drama_auto" / "config.json"
+PUBLISHED = ROOT / "drama_auto" / "published.json"
+WITA = timezone(timedelta(hours=8))
+_SECRETS: list[str] = []
+
+
+def scrub(s: str) -> str:
+    for v in _SECRETS:
+        if v:
+            s = s.replace(v, "***")
+    return s
+
+
+def log(msg: str) -> None:
+    print(scrub(str(msg)), flush=True)
+
+
+def cfg() -> dict:
+    return json.loads(CONFIG.read_text(encoding="utf-8"))
+
+
+def http(method: str, url: str, token: str | None = None, body=None, headers=None, raw: bytes | None = None,
+         timeout: int = 120):
+    h = dict(headers or {})
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    data = raw
+    if body is not None:
+        data = json.dumps(body).encode()
+        h.setdefault("Content-Type", "application/json; charset=UTF-8")
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            txt = r.read().decode() or "{}"
+            return r.status, json.loads(txt) if txt.strip().startswith(("{", "[")) else {}, dict(r.headers)
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode(errors="replace")[:600]
+        return e.code, {"error": scrub(txt)}, dict(e.headers or {})
+
+
+def access_token() -> str:
+    cid = os.environ.get("YT_CLIENT_ID", "").strip()
+    sec = os.environ.get("YT_CLIENT_SECRET", "").strip()
+    ref = os.environ.get("YT_HORROR_REFRESH_TOKEN", "").strip()
+    _SECRETS.extend([cid, sec, ref])
+    if not (cid and sec and ref):
+        raise SystemExit("Pararel Story credentials missing (YT_CLIENT_ID/YT_CLIENT_SECRET/YT_HORROR_REFRESH_TOKEN).")
+    data = urllib.parse.urlencode({"client_id": cid, "client_secret": sec, "refresh_token": ref,
+                                   "grant_type": "refresh_token"}).encode()
+    st, js, _ = http("POST", "https://oauth2.googleapis.com/token", raw=data,
+                     headers={"Content-Type": "application/x-www-form-urlencoded"})
+    tok = js.get("access_token") if st == 200 else None
+    if not tok:
+        raise SystemExit(f"Token refresh failed (HTTP {st}): {scrub(json.dumps(js))[:300]}")
+    _SECRETS.append(tok)
+    return tok
+
+
+def channel_guard(tok: str, expected: str) -> dict:
+    st, js, _ = http("GET", "https://www.googleapis.com/youtube/v3/channels?part=id,snippet,contentDetails&mine=true", tok)
+    items = js.get("items") or []
+    if st != 200 or not items:
+        raise SystemExit(f"Channel check failed (HTTP {st}). Upload aborted.")
+    ch = items[0]
+    if ch.get("id") != expected:
+        raise SystemExit(f"Channel guard: token belongs to {ch.get('id')} not {expected}. Upload aborted.")
+    log(f"Channel guard OK: {ch['id']} '{ch['snippet'].get('title')}' {ch['snippet'].get('customUrl', '')}")
+    return ch
+
+
+def find_or_create_playlist(tok: str, name: str, desc: str, privacy: str) -> str | None:
+    page = ""
+    while True:
+        st, js, _ = http("GET", "https://www.googleapis.com/youtube/v3/playlists?part=id,snippet&mine=true&maxResults=50"
+                         + (f"&pageToken={page}" if page else ""), tok)
+        if st != 200:
+            log(f"WARN playlists.list HTTP {st}")
+            return None
+        for it in js.get("items", []):
+            if it["snippet"]["title"].strip().lower() == name.strip().lower():
+                return it["id"]
+        page = js.get("nextPageToken") or ""
+        if not page:
+            break
+    st, js, _ = http("POST", "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", tok,
+                     body={"snippet": {"title": name, "description": desc, "defaultLanguage": "id"},
+                           "status": {"privacyStatus": privacy}})
+    if st not in (200, 201):
+        log(f"WARN playlist create HTTP {st}: {json.dumps(js)[:300]}")
+        return None
+    log(f"Playlist created: {name} ({js['id']})")
+    return js["id"]
+
+
+def playlist_titles(tok: str, pid: str) -> set[str]:
+    out, page = set(), ""
+    while True:
+        st, js, _ = http("GET", f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId={pid}"
+                         + (f"&pageToken={page}" if page else ""), tok)
+        if st != 200:
+            return out
+        out |= {it["snippet"]["title"].strip() for it in js.get("items", [])}
+        page = js.get("nextPageToken") or ""
+        if not page:
+            return out
+
+
+def upload(tok: str, video: Path, meta: dict, privacy: str) -> str:
+    snippet = {"title": meta["title"][:100], "description": meta["description"][:4900],
+               "tags": meta.get("tags", [])[:30], "categoryId": "24", "defaultLanguage": "id",
+               "defaultAudioLanguage": "id"}
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}
+    size = video.stat().st_size
+    st, js, hd = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                      tok, body={"snippet": snippet, "status": status},
+                      headers={"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    loc = hd.get("Location") or hd.get("location")
+    if st != 200 or not loc:
+        raise SystemExit(f"Upload session failed (HTTP {st}): {json.dumps(js)[:400]}")
+    for attempt in range(5):
+        st, js, _ = http("PUT", loc, tok, raw=video.read_bytes(), headers={"Content-Type": "video/mp4"}, timeout=1800)
+        if st in (200, 201) and js.get("id"):
+            return js["id"]
+        log(f"WARN upload attempt {attempt + 1} HTTP {st}: {json.dumps(js)[:300]}")
+        time.sleep(10 * (attempt + 1))
+    raise SystemExit("Upload failed after retries.")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--thumb")
+    ap.add_argument("--meta", required=True)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    c = cfg()
+    meta = json.loads(Path(a.meta).read_text(encoding="utf-8"))
+    epid = meta["episode_id"]
+    pub = json.loads(PUBLISHED.read_text(encoding="utf-8")) if PUBLISHED.exists() else {"videos": []}
+    if any(v.get("episode_id") == epid for v in pub["videos"]):
+        log(f"{epid} already published -> skip (no double post).")
+        return 0
+    if not c.get("upload_enabled"):
+        log("upload_enabled=false in drama_auto/config.json -> skip upload.")
+        return 0
+    video = Path(a.video)
+    log(f"Episode {epid}: {meta['title']} ({video.stat().st_size / 1e6:.1f} MB)")
+    if a.dry_run:
+        log("dry-run: not uploading.")
+        return 0
+    tok = access_token()
+    ch = channel_guard(tok, c["channel_id"])
+    pl_name = meta.get("playlist") or c.get("playlist", "Kos Bu Darmi")
+    pid = find_or_create_playlist(tok, pl_name, c.get("playlist_description", ""), c.get("privacy", "public"))
+    existing = set()
+    up = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads")
+    if up:
+        existing |= playlist_titles(tok, up)
+    if pid:
+        existing |= playlist_titles(tok, pid)
+    log(f"channel has {len(existing)} known video title(s)")
+    if meta["title"][:100].strip() in existing:
+        log("Same title already on the channel -> skip (no double post).")
+        return 0
+    vid = upload(tok, video, meta, c.get("privacy", "public"))
+    url = f"https://youtu.be/{vid}"
+    log(f"UPLOADED {url}")
+    rec = {"episode_id": epid, "video_id": vid, "url": url, "title": meta["title"],
+           "published_wita": datetime.now(WITA).strftime("%Y-%m-%d %H:%M")}
+    if a.thumb and Path(a.thumb).exists():
+        st, js, _ = http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", tok,
+                         raw=Path(a.thumb).read_bytes(), headers={"Content-Type": "image/png"})
+        rec["thumbnail"] = "ok" if st == 200 else f"HTTP {st}"
+        log(f"thumbnail: {rec['thumbnail']} {'' if st == 200 else json.dumps(js)[:300]}")
+    if pid:
+        st, js, _ = http("POST", "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", tok,
+                         body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+        rec["playlist"] = pid if st in (200, 201) else f"HTTP {st}"
+        log(f"playlist add: {rec['playlist']}")
+    pub["videos"].append(rec)
+    PUBLISHED.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(f"### Uploaded {epid}\n{meta['title']}\n\n{url}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

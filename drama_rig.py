@@ -221,6 +221,95 @@ CAST = {
     ),
 }
 
+# --- backup cast ("Kos Bu Darmi" extended universe). Original designs, same rig/art style.
+BACKUP_CAST = {
+    "sumi": dict(
+        name="Bu Sumi", skin=(212, 156, 114), face="oval",
+        top="gamis", print="dots", top_c=(84, 136, 196), top_c2=(246, 246, 240), sleeve="long",
+        lower="dress", low_c=(84, 136, 196), low_c2=(64, 112, 170), shoe=(120, 70, 60),
+        head_wear="hijab", hijab_style="pashmina", hijab=(226, 116, 148), hijab2=(250, 228, 234), pin=(250, 250, 250),
+        blush=True, height=0.92, width=1.06,
+    ),
+    "gondo": dict(
+        name="Pak Gondo", skin=(186, 128, 88), hair=(58, 52, 50), temple=(176, 172, 166), face="long",
+        top="kemeja", top_c=(128, 40, 46), top_c2=(214, 172, 82), collar=(150, 52, 56), sleeve="long",
+        lower="pants", low_c=(48, 44, 44), shoe=(30, 26, 26),
+        head_wear="short", stache="thin", brow_w=1.6, brow_c=(40, 34, 32), belly=True, stern=5,
+        height=0.99, width=1.08,
+    ),
+    "joko": dict(
+        name="Mas Joko", skin=(176, 118, 80), hair=(26, 22, 20), face="young",
+        top="jacket", top_c=(30, 118, 138), top_c2=(250, 198, 60), sleeve="long",
+        lower="pants", low_c=(50, 54, 64), shoe=(34, 34, 36),
+        head_wear="helmet", helmet=(30, 118, 138), helmet2=(250, 198, 60), beard="stubble",
+        height=1.0, width=1.0,
+    ),
+    "rara": dict(
+        name="Rara", skin=(226, 178, 138), hair=(58, 38, 32), face="young",
+        top="kaos", graphic="star", top_c=(236, 128, 170), top_c2=(255, 236, 120), sleeve="short",
+        lower="pants", low_c=(72, 102, 162), shoe=(248, 248, 246), shoe2=(236, 110, 160),
+        head_wear="long", hair_clip=(250, 210, 90), blush=True, height=0.92, width=0.9,
+    ),
+    "wiryo": dict(
+        name="Mbah Wiryo", skin=(178, 122, 86), hair=(222, 222, 216), face="long",
+        top="kemeja", top_c=(170, 196, 164), top_c2=(150, 176, 146), sleeve="long",
+        lower="sarung", low_c=(96, 64, 118), low_c2=(214, 190, 120), shoe=(80, 56, 44),
+        head_wear="peci", stache="gray", brow_c=(214, 212, 206), brow_w=1.6,
+        height=0.9, width=0.98,
+    ),
+    "bambang": dict(
+        name="Pak RT Bambang", skin=(196, 140, 98), hair=(34, 28, 26), face="wide",
+        top="kemeja", top_c=(196, 170, 112), top_c2=(170, 140, 86), badge=(240, 202, 92), pen=True, sleeve="short",
+        lower="pants", low_c=(72, 66, 60), shoe=(36, 30, 28),
+        head_wear="short", glasses=True, glasses_c=(30, 30, 32), stache="thin", belly=True,
+        height=0.98, width=1.1,
+    ),
+    "asep": dict(
+        name="Kang Asep", skin=(190, 130, 90), hair=(24, 20, 18), face="wide",
+        top="kaos", graphic="stripe", top_c=(244, 244, 238), top_c2=(214, 64, 60), sleeve="short",
+        lower="pants", low_c=(98, 76, 54), shoe=(60, 44, 34),
+        head_wear="cap", cap=(40, 110, 190), height=1.0, width=1.04,
+    ),
+    "doni": dict(
+        name="Doni", skin=(200, 142, 100), hair=(20, 18, 18), face="long",
+        top="kaos", graphic="dumbbell", top_c=(42, 46, 54), top_c2=(242, 192, 62), sleeve="short",
+        lower="pants", low_c=(124, 124, 130), shoe=(240, 92, 52), shoe2=(250, 250, 250),
+        head_wear="short", beard="goatee", height=1.03, width=1.14,
+    ),
+    "ucup": dict(
+        name="Ucup", skin=(204, 150, 108), hair=(30, 22, 20), face="young",
+        top="hoodie", top_c=(62, 66, 96), top_c2=(46, 50, 74), sleeve="long",
+        lower="pants", low_c=(40, 40, 46), shoe=(246, 246, 244), shoe2=(70, 180, 120),
+        head_wear="curly", glasses=True, glasses_c=(24, 24, 28), height=0.97, width=0.92,
+    ),
+    "ratna": dict(
+        name="Bu Ratna", skin=(230, 186, 148), face="oval",
+        top="gamis", top_c=(242, 236, 226), top_c2=(200, 168, 92), sleeve="long",
+        lower="dress", low_c=(242, 236, 226), low_c2=(220, 210, 196), shoe=(170, 130, 70),
+        head_wear="hijab", hijab_style="pashmina", hijab=(148, 88, 168), hijab2=(240, 222, 248), pin=(250, 214, 110),
+        glasses=True, glasses_c=(190, 150, 62), blush=True, height=0.95, width=1.0,
+    ),
+    "tole": dict(
+        name="Tole", skin=(204, 146, 102), hair=(22, 18, 16), face="young",
+        top="kaos", graphic="pad", top_c=(220, 62, 52), top_c2=(250, 222, 92), sleeve="short",
+        lower="pants", low_c=(62, 92, 150), shoe=(240, 240, 236), shoe2=(220, 62, 52),
+        head_wear="short", height=0.74, width=0.86, head_scale=1.2,
+    ),
+    "tari": dict(
+        name="Tari", skin=(198, 142, 100), hair=(40, 28, 24), face="oval",
+        top="blouse", top_c=(250, 234, 206), top_c2=(196, 108, 80), sleeve="short",
+        lower="skirt", low_c=(140, 92, 62), low_c2=(118, 76, 50), shoe=(110, 70, 50),
+        head_wear="bun", blush=True, height=0.9, width=0.92,
+    ),
+    "kevin": dict(
+        name="Kevin", skin=(232, 190, 150), hair=(150, 98, 54), face="young",
+        top="kaos", graphic="stripe", top_c=(250, 250, 248), top_c2=(30, 30, 34), sleeve="short",
+        lower="pants", low_c=(30, 30, 36), shoe=(250, 250, 250), shoe2=(40, 160, 222),
+        head_wear="short", height=1.02, width=0.95,
+    ),
+}
+CAST.update(BACKUP_CAST)
+
 # expression table: eye open, pupil r, brow (lift, tilt), default mouth
 EXPR = {
     "normal": dict(eye=1.0, pup=1.55, brow=(0, 0), mouth="smile0"),
@@ -297,6 +386,14 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         cv.im, cv.d = _main_im, _main_d
         cv.im.alpha_composite(hijab_layer)
     if layer == "back":
+        if hw == "long":
+            hc = ch["hair"]
+            cv.poly(spline([(-rx - 2.2, hy - 4), (-rx - 3.4, hy + 12), (-rx - 2.6, hy + 25), (-rx + 3, hy + 27),
+                            (rx - 3, hy + 27), (rx + 2.6, hy + 25), (rx + 3.4, hy + 12), (rx + 2.2, hy - 4)], 6), hc)
+            cv.ell(-fx * 0.5, hy - 1.5, rx + 2.0, ry + 1.4, hc)
+        elif hw == "bun":
+            hc = ch["hair"]
+            cv.ell(-fx * 0.5, hy - 1, rx + 1.2, ry + 1.0, hc)
         if hw == "ponytail":
             hc = ch["hair"]
             cv.poly([(-rx - 1.5, hy), (rx + 1.5, hy), (rx + 2.5, hy + 22), (-rx - 2.5, hy + 22)], hc)
@@ -396,6 +493,86 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                  (rx - 0.5 + fx * 0.3, hy - ry + 2), (rx + 1 + fx * 0.3, hy + 1), (rx - 3 + fx * 0.4, hy - ry + 6),
                  (1 + fx * 0.5, hy - ry + 4.2), (-4 + fx * 0.5, hy - ry + 6.8), (-rx + 2.5 + fx * 0.3, hy - ry + 6.5)], hc)
         cv.ell(rx - 0.5 - fx * 0.2, hy - ry + 2.5, 1.6, 1.2, (230, 90, 120))  # hair tie
+    elif hw == "short":
+        # neat short cut with a side parting (no spikes); optional grey temples
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        base_y = top + 6.5
+        cap = [(-rx - 0.6, base_y + 3.2), (-rx - 0.4, top + 2.4), (-rx + 3.5, top - 1.6), (-1.0, top - 3.0),
+               (5.0, top - 2.8), (rx - 1.5, top - 0.6), (rx + 0.6, top + 3.0), (rx + 0.8, base_y + 3.2),
+               (rx - 1.4, base_y + 0.8), (rx - 5.0, base_y - 1.2), (0.0, base_y - 2.0), (-4.5, base_y - 2.6),
+               (-rx + 1.6, base_y - 0.6)]
+        cap = [(x + o, y) for x, y in cap]
+        cv.poly(spline(cap, 5, closed=True), hc)
+        cv.line(spline([(-4.0 + o, top - 2.4), (-4.4 + o, base_y - 2.8)], 3, closed=False), shade(hc, 0.6), 0.5)
+        cv.arc(3.0 + o, top - 0.6, 4.6, 1.8, 205, 300, mix(hc, (255, 255, 255), 0.22), 0.6)
+        for sd in (-1, 1):
+            if sd * T > 0.35:
+                continue
+            cv.poly([(sd * (rx - 0.2) - T * 1.4, base_y + 1.0), (sd * (rx + 0.25) - T * 1.4, base_y + 5.4),
+                     (sd * (rx - 1.6) - T * 1.4, base_y + 4.8)], ch.get("temple", hc))
+    elif hw == "curly":
+        # soft round curls hugging the crown
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        curls = [(-rx + 0.2, top + 6.5), (-rx + 1.6, top + 2.2), (-rx + 5.0, top - 0.8), (-2.6, top - 2.2),
+                 (1.6, top - 2.6), (5.6, top - 1.4), (rx - 2.2, top + 1.4), (rx - 0.2, top + 5.6),
+                 (-4.5, top + 3.6), (0.0, top + 3.0), (4.2, top + 3.6)]
+        for i, (x, y) in enumerate(curls):
+            cv.ell(x + o, y, 3.4, 3.1, hc)
+        for i, (x, y) in enumerate(curls[:8]):
+            cv.arc(x + o, y, 2.0, 1.7, 200 + i * 23, 320 + i * 23, shade(hc, 0.6), 0.4)
+        cv.arc(-1.0 + o, top + 0.2, 3.0, 1.2, 205, 300, mix(hc, (255, 255, 255), 0.22), 0.5)
+    elif hw in ("long", "bun"):
+        # centre-parted hair framing the face (long: locks to the shoulders; bun: knot on top)
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        if hw == "bun":
+            cv.ell(-1.0 + o * 0.6, top - 4.2, 5.2, 4.2, hc, INK, 0.5)
+            cv.arc(-1.0 + o * 0.6, top - 4.2, 3.0, 2.2, 200, 330, shade(hc, 0.62), 0.45)
+        capp = [(-rx - 1.0, hy + 2.0), (-rx - 0.6, top + 2.0), (-rx + 4.0, top - 1.8), (0.5, top - 2.6),
+                (rx - 4.0, top - 1.8), (rx + 0.6, top + 2.0), (rx + 1.0, hy + 2.0), (rx - 1.4, hy - 2.0),
+                (rx - 2.6, top + 6.8), (2.4, top + 4.6), (0.6, top + 2.2), (-1.4, top + 4.6), (-rx + 2.6, top + 6.8),
+                (-rx + 1.4, hy - 2.0)]
+        capp = [(x + o, y) for x, y in capp]
+        cv.poly(spline(capp, 5, closed=True), hc)
+        cv.line(spline([(0.6 + o, top - 2.4), (0.6 + o, top + 2.2)], 2, closed=False), shade(hc, 0.6), 0.45)
+        cv.arc(-4.5 + o, top + 0.6, 3.6, 1.4, 205, 300, mix(hc, (255, 255, 255), 0.22), 0.55)
+        if hw == "long":
+            for sd in (-1, 1):  # locks falling in front of the shoulders
+                if sd * T > 0.45:
+                    continue
+                xo = sd * (rx + 0.6) + o * 0.5
+                cv.poly(spline([(xo - sd * 1.6, hy - 2.0), (xo + sd * 1.4, hy + 4.0), (xo + sd * 1.8, hy + 13.0),
+                                (xo - sd * 1.0, hy + 16.0), (xo - sd * 2.4, hy + 8.0)], 5), hc)
+        if ch.get("hair_clip"):
+            cv.rrect(-rx + 3.0 + o, top + 3.2, -rx + 6.4 + o, top + 4.6, 0.6, ch["hair_clip"], INK, 0.3)
+    elif hw == "helmet":
+        # open-face half helmet, visor flipped up (ojek look, no brand)
+        hc = ch.get("hair", (30, 24, 22))
+        for sd in (-1, 1):
+            if sd * T > 0.35:
+                continue
+            cv.poly([(sd * (rx - 0.2) - T * 1.4, hy - 6), (sd * (rx + 0.4) - T * 1.4, hy + 1.5),
+                     (sd * (rx - 2.0) - T * 1.4, hy + 1.0)], hc)
+        mc = ch["helmet"]
+        o = fx * 0.3
+        shell = spline([(-rx - 2.2, hy - 3.0), (-rx - 1.8, hy - ry), (-5, hy - ry - 6.0), (5, hy - ry - 6.0),
+                        (rx + 1.8, hy - ry), (rx + 2.2, hy - 3.0), (rx - 1.0, hy - 5.6), (0, hy - ry + 4.6),
+                        (-rx + 1.0, hy - 5.6)], 6)
+        shell = [(x + o, y) for x, y in shell]
+        cv.poly(shell, mc, INK, 0.55)
+        cv.shade_in(lambda c2v, col: c2v.ell(-4 + o, hy - ry - 3.2, 6.0, 2.0, col), mix(mc, (255, 255, 255), 0.3), clip=shell)
+        cv.line(spline([(-rx + 0.4 + o, hy - ry + 1.0), (o, hy - ry - 1.4), (rx - 0.4 + o, hy - ry + 1.0)], 5, closed=False),
+                ch.get("helmet2", (240, 240, 236)), 1.0)
+        cv.rrect(-rx + 1.5 + o, hy - ry - 4.8, rx - 1.5 + o, hy - ry - 2.6, 1.0, (150, 190, 214), INK, 0.35)  # visor up
+        for sd in (-1, 1):  # chin strap
+            if sd * T > 0.35:
+                continue
+            cv.line([(sd * (rx - 0.4) - T * 1.4, hy - 3.0), (sd * (rx - 3.0) - T * 1.0, hy + 11.0)], (40, 40, 44), 0.6)
     elif hw == "hijab":
         hc, hc2 = ch["hijab"], ch["hijab2"]
         hout = hijab_outline(rx, ry, hy, fx, ch.get("hijab_style", "bergo"))
@@ -452,7 +629,7 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                          (ex + erx + 0.6, lid_y), (ex - erx - 0.6, lid_y)], skin)
                 cv.line([(ex - erx - 0.2, lid_y), (ex + erx + 0.2, lid_y)], INK, 0.7)
         if ch.get("glasses"):
-            cv.ell(ex, ey, erx + 1.4, 4.6, None, (70, 50, 46), 0.55)
+            cv.ell(ex, ey, erx + 1.4, 4.6, None, ch.get("glasses_c", (70, 50, 46)), 0.55)
         # brows
         lift, tilt = E["brow"]
         if ch.get("stern") and expr not in ("happy", "sad", "worried", "shock"):
@@ -475,7 +652,7 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         else:
             cv.line([b0, b1], bc, bw)
     if ch.get("glasses"):
-        cv.line([(-1.7 + fx, ey - 0.5), (1.7 + fx, ey - 0.5)], (70, 50, 46), 0.5)
+        cv.line([(-1.7 + fx, ey - 0.5), (1.7 + fx, ey - 0.5)], ch.get("glasses_c", (70, 50, 46)), 0.5)
 
     # --- nose
     nx = fx * 1.25
@@ -533,6 +710,17 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.line([(mx + xx, my - 2.8), (mx + xx * 1.15, my - 1.6)], shade(sc, 0.8), 0.3)
     elif ch.get("stache") == "thin":
         cv.line([(mx - 3.4, my - 1.4), (mx, my - 2.3), (mx + 3.4, my - 1.4)], (40, 30, 26), 0.7)
+    if ch.get("beard") == "goatee":
+        bc = ch.get("hair", (40, 30, 26))
+        cv.poly(spline([(mx - 2.0, my + 3.6), (mx + 2.0, my + 3.6), (mx + 1.4, my + 6.6), (mx, my + 7.4),
+                        (mx - 1.4, my + 6.6)], 5), bc)
+    elif ch.get("beard") == "stubble":
+        for i in range(22):
+            a = math.radians(200 + i * 6.4)
+            for rr in (0.0, 1.3):
+                x = mx + math.cos(a) * (8.4 - rr) * -1
+                y = my - 1.0 + abs(math.sin(a)) * (6.2 - rr)
+                cv.ell(x, y, 0.28, 0.28, mix(skin, (60, 50, 50), 0.45))
     return cv.finish(outline=0.9, pivot=(0, 0))
 
 
@@ -607,6 +795,58 @@ def torso_sprite(cid, ppu, seated=False):
         for xx in (-6, 0, 6):
             cv.line([(xx, -2), (xx * 1.4, 30)], shade(c, 0.86), 0.5)  # folds
         cv.rrect(-wa - 6, 27.5, wa + 6, 31, 1, c2)
+    elif top == "kaos":
+        cv.arc(0, -34.5, 5.0, 2.6, 0, 180, shade(c, 0.72), 0.8)  # crew neck
+        g = ch.get("graphic")
+        if g == "star":
+            pts = []
+            for i in range(10):
+                a = math.radians(-90 + i * 36)
+                r = 4.6 if i % 2 == 0 else 2.0
+                pts.append((math.cos(a) * r, -19 + math.sin(a) * r))
+            cv.poly(pts, c2, INK, 0.35)
+        elif g == "stripe":
+            for yy in (-24, -19, -14):
+                cv.line([(-sh + 1, yy), (sh - 1, yy)], c2, 1.3)
+        elif g == "dumbbell":
+            cv.line([(-4.5, -19), (4.5, -19)], c2, 1.0)
+            for xx in (-5.2, 5.2):
+                cv.rrect(xx - 1.0, -22, xx + 1.0, -16, 0.5, c2)
+        elif g == "pad":
+            cv.rrect(-5.5, -22.5, 5.5, -15.5, 2.6, c2, INK, 0.35)
+            cv.ell(-2.8, -19, 1.0, 1.0, shade(c2, 0.6))
+            cv.ell(2.8, -19.8, 0.6, 0.6, shade(c2, 0.6))
+            cv.ell(3.8, -18.4, 0.6, 0.6, shade(c2, 0.6))
+        cv.line([(-wa, -1.5), (wa, -1.5)], shade(c, 0.78), 0.5)
+    elif top == "kemeja":
+        cc = ch.get("collar", c2)
+        cv.poly([(-6, -35), (-0.4, -29.5), (-2.6, -27.4), (-7.2, -31.8)], cc, INK, 0.35)
+        cv.poly([(6, -35), (0.4, -29.5), (2.6, -27.4), (7.2, -31.8)], cc, INK, 0.35)
+        cv.line([(0, -29.5), (0, 1)], shade(c, 0.66), 0.45)
+        for yy in (-25, -19, -13, -7):
+            cv.ell(0.9, yy, 0.55, 0.55, (240, 236, 226))
+        cv.rrect(-9.5, -26, -4.5, -20.5, 0.6, shade(c, 0.9), INK, 0.3)  # pocket
+        if ch.get("badge"):
+            cv.rrect(4.0, -26.5, 9.5, -22.5, 0.6, ch["badge"], INK, 0.3)
+        if ch.get("pen"):
+            cv.line([(-8.2, -28.5), (-8.2, -23.0)], (40, 70, 160), 0.6)
+    elif top == "jacket":
+        # riding jacket: high collar, centre zip, reflective chest band and a plain patch
+        cv.poly([(-7, -35.4), (7, -35.4), (6.2, -31.2), (-6.2, -31.2)], shade(c, 0.8), INK, 0.35)
+        cv.line([(0, -31), (0, 1)], (60, 60, 64), 0.6)
+        cv.line([(-sh + 1, -21), (sh - 1, -21)], c2, 1.6)
+        cv.line([(-sh + 1, -21), (sh - 1, -21)], (230, 232, 236), 0.4)
+        cv.rrect(3.4, -29.5, 9.2, -25.5, 0.8, (250, 248, 240), INK, 0.3)
+        cv.line([(4.4, -27.5), (8.2, -27.5)], c, 0.5)
+        for xx in (-7, 7):
+            cv.line([(xx, -14), (xx * 0.9, -7)], shade(c, 0.7), 0.5)  # pocket slits
+        cv.rrect(-wa - 0.5, -3, wa + 0.5, 1, 1, shade(c, 0.78))
+    if ch.get("print") == "dots":
+        def _dt(c2v, col):
+            for yy in range(-31, 30, 5):
+                for xx in range(-20, 21, 5):
+                    c2v.ell(xx + (2.5 if (yy // 5) % 2 else 0), yy, 0.8, 0.8, col)
+        cv.shade_in(_dt, c2)
     if ch.get("print") == "floral":  # original daster print: small 5-petal flowers + leaves
         import random as _r
         rng = _r.Random(7)
@@ -1019,8 +1259,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         return _rot(hip_x + x, y, tilt_t, hip_x, hip_y)
 
     neck_y = hip_y - 34.0
-    if ch.get("head_wear") == "ponytail":
-        hb = head_sprite(cid, kk, "normal", 0, 0, 0.0, turn_q, "back")
+    if ch.get("head_wear") in ("ponytail", "long", "bun"):
+        _hsb = ch.get("head_scale", 1.0)
+        hb = head_sprite(cid, round(kk * _hsb, 2), "normal", 0, 0, 0.0, turn_q, "back")
         nbx, nby = T(0, neck_y + 1.5 + head_dy)
         _paste_rot(frame, hb[0], hb[1], tilt + st.get("tail", 0.0), S(nbx, nby))
     tor = torso_sprite(cid, kk, seated)
@@ -1084,7 +1325,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         if not a[9]:
             _draw_arm(a)
 
-    hs = st.get("head_scale", 1.0)
+    hs = st.get("head_scale", 1.0) * ch.get("head_scale", 1.0)
     hk2 = round(kk * hs, 2) if abs(hs - 1.0) > 0.004 else kk
     hd = head_sprite(cid, hk2, st.get("expr", "normal"), int(st.get("mouth", 0)), int(st.get("blink", 0)),
                      q(st.get("look", 0.0)), turn_q)

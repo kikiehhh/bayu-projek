@@ -1000,7 +1000,7 @@ def render_title(t, S):
     if u > 0.5:
         p2 = ease(min(1, (u - 0.5) / 0.4))
         f2 = _font(FONT_T, int(90 * p2) + 1)
-        _outlined_text(d, (W / 2, 540), f"PART {meta.get('part', 1)}", f2, (255, 255, 255), 8)
+        _outlined_text(d, (W / 2, 540), (meta.get('part') if isinstance(meta.get('part'), str) else f"PART {meta.get('part', 1)}"), f2, (255, 255, 255), 8)
     if u > 1.0:
         # cast pop-in line-up
         order = meta.get("cast", ["ujang", "ningsih", "harjo", "bayu", "dewi"])

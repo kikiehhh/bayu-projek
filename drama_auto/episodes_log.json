@@ -1,0 +1,54 @@
+{
+  "_help": "Log kontinuitas. Penulis otomatis membaca ringkasan & cliffhanger episode terakhir supaya cerita nyambung.",
+  "episodes": [
+    {
+      "id": "ep01",
+      "title": "Paket COD 4,7 Juta Atas Nama Pak Harjo?! Kardusnya Gerak Sendiri",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "ningsih",
+        "harjo",
+        "dewi",
+        "ujang"
+      ],
+      "sets": [
+        "kamar",
+        "ruang_tamu",
+        "warung",
+        "jalan"
+      ],
+      "summary": "Di Gang Kenari, Bayu membuka vlog 'Bayu Vlog' (penonton baru 7 orang) dan dimarahi Bu Ningsih soal galon. Kang Ujang mengantar paket COD Rp4,7 juta atas nama Pak Harjo; Bu Ningsih ngamuk, Pak Harjo mengaku itu bukan pesanannya, Dewi siap bergosip.",
+      "cliffhanger": "Kardus paket mulai bergerak sendiri; isinya belum terungkap ('Isi paketnya apa, ya?').",
+      "facts": [
+        "Bayu punya channel 'Bayu Vlog', umur 22",
+        "Sebelum ngekos di Kos Darmi, Bayu tinggal di Gang Kenari dekat Warung Bu Ningsih",
+        "Misteri isi paket COD Pak Harjo belum terjawab (boleh disinggung sebagai lelucon/kilas balik)"
+      ]
+    },
+    {
+      "id": "ep02",
+      "title": "Token Listrik Bunyi Terus, Ternyata Pak Karto Biangnya!",
+      "status": "ready",
+      "cast": [
+        "darmi",
+        "karto",
+        "bayu",
+        "dewi"
+      ],
+      "sets": [
+        "kos_teras",
+        "gudang"
+      ],
+      "summary": "Token listrik Kos Darmi bunyi terus. Bu Darmi ronda malam ke gudang belakang untuk menangkap 'pencuri listrik'. Bayu ikut sambil live vlog uji nyali, Dewi ikut ketakutan, Pak Karto pura-pura masuk angin. Ternyata di gudang Pak Karto menyalakan freezer untuk usaha es lilin yang dijual ke SD depan. Bu Darmi mencicipi, lalu memutuskan bagi hasil 60:40 untuk dirinya. Pak Karto pasrah ('Nggih, Bu...').",
+      "cliffhanger": "Live vlog Bayu tembus 12 penonton ('Rekor!'); Bu Darmi berteriak 'BAYUUU!' karena seluruh kejadian memalukan di gudang (freezer, es lilin, nyolong listrik) tersiar live. Bayu: 'Bu, saya dari tadi di sini!' Bersambung.",
+      "facts": [
+        "Pak Karto punya usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
+        "Bagi hasil es lilin: 60% Bu Darmi, 40% Pak Karto",
+        "Dewi suka es lilin rasa kacang ijo",
+        "Bayu punya channel BayuVlog, penonton live terbanyak 12",
+        "Token listrik kos sering bunyi"
+      ]
+    }
+  ]
+}

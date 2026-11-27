@@ -9,6 +9,7 @@ import copy
 import drama_episode_kos1 as _s
 
 SERIES, TITLE, PART, LOGO = _s.SERIES, _s.TITLE, _s.PART, _s.LOGO
+PART = "EPISODE 2"
 VOICE_ENGINE = "gemini"
 TITLE_CAST = _s.TITLE_CAST
 VOICES = _s.VOICES
