@@ -28,3 +28,4 @@ platform_failures.txt
 horror_cache/
 horror_out/
 drama_cache/
+!drama_auto/config.json

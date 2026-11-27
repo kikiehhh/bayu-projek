@@ -1,0 +1,68 @@
+{
+  "_help": "Panel kontrol serial Kos Bu Darmi. Aman diedit (lihat drama_auto/README.md). Jangan taruh token/kunci di file ini.",
+  "series": "Bayu Vlog",
+  "enabled": true,
+  "upload_enabled": true,
+  "channel_id": "UCsYXONkxl1DxkmvkLUdhmnA",
+  "channel_name": "Pararel Story",
+  "privacy": "public",
+  "playlist": "Bayu Vlog",
+  "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
+  "episodes_per_day": 2,
+  "publish_slots_wita": [
+    "11:30",
+    "18:30"
+  ],
+  "max_cast_per_episode": 5,
+  "target_lines": [
+    34,
+    44
+  ],
+  "main_cast": [
+    "darmi",
+    "karto",
+    "bayu",
+    "dewi"
+  ],
+  "backup_cast_enabled": [
+    "sumi",
+    "gondo",
+    "joko",
+    "rara",
+    "wiryo",
+    "bambang",
+    "asep",
+    "doni",
+    "ucup",
+    "ratna",
+    "tole",
+    "tari",
+    "kevin"
+  ],
+  "max_new_backup_per_episode": 2,
+  "sets_enabled": [
+    "kos_teras",
+    "gudang",
+    "dapur_kos",
+    "kamar_bayu",
+    "gang_kos",
+    "pos_ronda",
+    "jemuran",
+    "warung_kopi"
+  ],
+  "tts_keys": [
+    "GEMINI_API_KEY_2",
+    "GEMINI_API_KEY_3",
+    "GEMINI_API_KEY"
+  ],
+  "tts_max_requests_per_run": 18,
+  "premise_queue": [
+    "Lanjutan Eps.2: rekaman live Bayu di gudang ('hantunya Pak Karto', es lilin, nyolong listrik) ternyata viral. Bu Darmi murka nama kosnya jadi bahan ketawa, Bayu dikejar-kejar suruh hapus video, tapi pesanan es lilin Pak Karto malah membludak dan Bu Darmi diam-diam menikmati bagi hasilnya.",
+    "Bayu nekat bikin konten 'sehari jadi ibu kos' dan Bu Darmi menantangnya beneran mengurus kos sehari: tagih uang kos, benerin keran, menghadapi Pak Gondo juragan kos sebelah.",
+    "Pak Gondo, juragan kos sebelah yang pelit, mau merebut Bayu sebagai anak kos dengan promo wifi gratis, padahal wifinya nyolong dari Kos Darmi. Bayu membongkarnya lewat live.",
+    "Tole, keponakan Bu Darmi, dititipkan seminggu; Bayu menjadikannya co-host vlog, sampai Tole lebih viral dari Bayu.",
+    "Kevin, influencer saingan Bayu, pindah ke kos sebelah. Bayu dan Kevin adu konten, Bu Darmi dan Bu Sumi jadi juri dadakan."
+  ],
+  "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos, pede, banyak alasan, semua dijadikan konten). Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai sehari-hari, sedikit logat Jawa untuk Bu Darmi & Pak Karto. Lanjutkan kontinuitas dari episodes_log.json (cliffhanger episode terakhir wajib dibahas di awal).",
+  "protagonist": "bayu"
+}
