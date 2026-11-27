@@ -248,7 +248,7 @@ def thumbnail(ep, num, out):
         if g == "scratch_r":
             st["arm_front"] = (True, False)
         R.draw_character(bg, c, ppu * (0.95 if i == 0 else 0.8), x, 1200, st)
-    R.draw_character(bg, "bayu", ppu * 1.05, 470, 1230, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec",
+    R.draw_character(bg, "bayu", ppu * 0.92, 450, 1190, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec",
                                                               look=1.0, turn=0.35))
     d = ImageDraw.Draw(bg, "RGBA")
     F = str(S.FONT_SIGN)
