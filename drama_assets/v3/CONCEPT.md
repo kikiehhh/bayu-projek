@@ -30,3 +30,12 @@ baru, dibuat dengan standar yang sama. Hijab digambar ulang total (bergo: kubah 
 bukaan wajah oval, ciput di dahi, jatuh lembut menutup bahu sampai dada, ada lipatan & bayangan).
 Lengan semua karakter: segmen lengan atas + lengan bawah yang meruncing, siku menekuk sedikit
 secara alami, siku jatuh ke bawah untuk gestur samping/depan (tidak "selang karet").
+
+## Audisi ulang suara Bu Darmi (Gacrux diganti)
+Kalimat sama, arahan: ibu kos Jawa 52 th, galak, suara penuh/matang/rendah/tegas, tidak cempreng.
+| File | Suara Gemini (bawaan) | median F0 |
+|---|---|---|
+| chars/darmi_voice_alt1.mp3 | Pulcherrima | ~163 Hz (paling rendah & penuh) |
+| chars/darmi_voice_alt2.mp3 | Vindemiatrix | ~203 Hz |
+| chars/darmi_voice_alt3.mp3 | Kore (arahan "nahan marah, suara dada") | ~230 Hz, paling dramatis |
+Juga dicoba tapi terlalu tinggi/cempreng (median 270–355 Hz): Kore (arahan awal), Despina, Erinome, Sulafat, Callirrhoe, Achernar.
