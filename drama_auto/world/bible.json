@@ -96,7 +96,9 @@
     "Channel 'Bayu Vlog' penonton live terbanyak 12, mimpi 1 juta subscriber",
     "Live uji nyali di gudang bocor ke TikTok dan viral (eps.2-3)",
     "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi",
-    "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten"
+    "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten",
+    "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos",
+    "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak"
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -104,7 +106,8 @@
   "darmi": {
    "memory": [
     "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
-    "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris"
+    "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
+    "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi"
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa"
@@ -112,7 +115,8 @@
   "karto": {
    "memory": [
     "Usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
-    "Terpaksa pasrah bagi hasil 60:40"
+    "Terpaksa pasrah bagi hasil 60:40",
+    "Es lilin kebanjiran pesanan, laku seratus biji sehari"
    ],
    "wants": "tenang, ngopi, usaha es lilin jalan",
    "fears": "Bu Darmi marah"
@@ -121,14 +125,16 @@
    "memory": [
     "Suka es lilin kacang ijo; penakut tapi selalu ikut Bayu",
     "Admin olshop, kuliah malam di Kampus Merdeka Jaya",
-    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak"
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak"
    ],
    "wants": "gosip terbaru dan followers",
    "fears": "hantu, kecoak"
   },
   "sumi": {
    "memory": [
-    "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan"
+    "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan",
+    "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
    ],
    "wants": "info pertama",
    "fears": "ketinggalan gosip"
@@ -166,7 +172,7 @@
   }
  },
  "relations": {
-  "bayu|darmi": "anak kos nunggak vs ibu kos galak; Bu Darmi diam-diam peduli",
+  "bayu|darmi": "Bu Darmi mengandalkan Bayu sebagai pemasar es lilin, tapi komisinya dipotong tunggakan",
   "bayu|dewi": "teman sebelah kamar; Dewi penakut tapi ikut semua konten Bayu",
   "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
   "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
@@ -184,6 +190,18 @@
   {
    "ep": "ep02",
    "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
+  },
+  {
+   "ep": "ep03",
+   "event": "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari"
+  },
+  {
+   "ep": "ep03",
+   "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
+  },
+  {
+   "ep": "ep03",
+   "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
   }
  ],
  "running_gags": [

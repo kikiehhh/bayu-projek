@@ -51,6 +51,39 @@
         "Token listrik kos sering bunyi"
       ],
       "url": "https://youtu.be/bMKglaj0t7A"
+    },
+    {
+      "id": "ep03",
+      "title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis!",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi",
+        "karto",
+        "sumi"
+      ],
+      "sets": [
+        "kamar_bayu",
+        "pasar",
+        "kos_teras",
+        "gudang",
+        "jemuran",
+        "kos_teras"
+      ],
+      "summary": "Video live gudang Bayu mendadak viral di TikTok dan mendatangkan banyak pembeli es lilin Pak Karto. Bu Darmi batal marah pada Bayu setelah menerima keuntungan bagi hasil enam puluh persen, bahkan meminta Bayu tidak menghapus videonya. Dewi dan Bayu juga menyinggung kardus COD Pak Harjo yang masih di warung dan masih bergerak, belum dibuka.",
+      "cliffhanger": "Seorang kurir misterius membawa surat besar ke Kos Darmi tepat saat meteran listrik kembali berbunyi.",
+      "facts": [
+        "Video live Bayu viral di TikTok dan ditonton ribuan orang",
+        "Es lilin Pak Karto kebanjiran pesanan gara-gara vlog Bayu",
+        "Bu Darmi menunjuk Bayu secara tidak resmi sebagai pemasar es lilin kos",
+        "Kardus COD Pak Harjo masih di warung Bu Ningsih dan masih bergerak; isinya belum dibuka"
+      ],
+      "arc": {
+        "id": "arc01",
+        "index": 2,
+        "total": 4
+      }
     }
   ]
 }

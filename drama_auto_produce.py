@@ -362,8 +362,10 @@ def finish_episode(epid, num, ep, roster, cfg, offline):
     except Exception as e:  # noqa
         log(f"  WARN short not made: {type(e).__name__}: {e}")
     if not offline:
-        shutil.copy2(thumb, OUT / f"{epid}_thumb.png")
-        gh("release", "upload", QUEUE_TAG, str(mp4), str(OUT / f"{epid}_thumb.png"), "--clobber")
+        dest = OUT / f"{epid}_thumb.png"
+        if Path(thumb).resolve() != dest.resolve():
+            shutil.copy2(thumb, dest)
+        gh("release", "upload", QUEUE_TAG, str(mp4), str(dest), "--clobber")
         if short_file:
             gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
         log(f"  {epid} queued in release {QUEUE_TAG}")
