@@ -242,7 +242,7 @@ SKEMA JSON:
     return system, user
 
 
-def validate(ep: dict) -> list[str]:
+def validate(ep: dict, min_est: float = 250.0) -> list[str]:
     import drama_auto_stage as ST
     cfg, roster = load("config.json"), {c["id"] for c in load("roster.json")["cast"]}
     allowed = (set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))) & roster & set(R.CAST)
@@ -298,7 +298,7 @@ def validate(ep: dict) -> list[str]:
     try:
         probe = sanitize(json.loads(json.dumps(ep)))
         est = est_seconds(probe)
-        if est < 250:
+        if est < min_est:
             errs.append(f"episode too short (~{est:.0f}s); add silent scenes/steps/reactions until ~270-400 s (4.5-6.5 min)")
         elif est > 500:
             errs.append(f"episode too long (~{est:.0f}s); trim silent steps to <= 420 s")
@@ -374,7 +374,7 @@ def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_c
         except Exception as e:  # noqa
             fb = f"\n\nPERCOBAAN SEBELUMNYA BUKAN JSON VALID ({type(e).__name__}). Balas JSON saja."
             continue
-        errs = validate(ep)
+        errs = validate(ep, 250.0 if a < 2 else 215.0)   # relax the length floor on late attempts rather than fail
         if not errs:
             return sanitize(ep)
         log(f"  attempt {a + 1}: {len(errs)} problems: {errs[:5]}")
