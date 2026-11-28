@@ -178,6 +178,14 @@ def voices_stage(epid, ep, roster, cfg, budget):
             if not p.exists() and (dest / p.name).exists():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(dest / p.name, p)
+    # delivery QA on lines already on disk: a line not marked "bisik" must not be whispered
+    for cid, items in by.items():
+        for t, d in items:
+            p = G.line_path(cid, t)
+            if p.exists() and not G.delivery_ok(d, G._read(p)):
+                log(f"  QA: {cid} line is whispered but not marked whisper -> discard and regenerate: {t[:40]!r}")
+                p.unlink(missing_ok=True)
+                (dest / p.name).unlink(missing_ok=True)
     report = {}
     for cid, items in by.items():
         missing = [(t, d) for t, d in items if not G.line_path(cid, t).exists()]
@@ -205,6 +213,12 @@ def voices_stage(epid, ep, roster, cfg, budget):
         for t, st, sc in report.get(cid, []):
             if sc is not None and sc < 0.35:
                 low.append(dict(cid=cid, text=t, asr_score=sc))
+    bad = sum(1 for cid, items in by.items() for t, d in items
+              if G.line_path(cid, t).exists() and not G.delivery_ok(d, G._read(G.line_path(cid, t))))
+    nwh = sum(1 for items in by.values() for t, d in items if G.delivery_class(d) == "whisper")
+    log(f"  delivery QA: {nwh} lines marked whisper, {bad} unmarked lines whispered (must be 0)")
+    if bad:
+        missing_total += bad
     return missing_total, low, len(G.REQUESTS)
 
 

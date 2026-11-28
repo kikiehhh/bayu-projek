@@ -210,22 +210,81 @@ def align_split(x, lines):
     return [x[bounds[i]:bounds[i + 1]] for i in range(len(lines))]
 
 
-def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print):
+# ---------------------------------------------------------------- delivery isolation + whisper QA
+import re as _re
+
+_WHISPER_RE = _re.compile(r"bisik|whisper|lirih|desis", _re.I)
+
+
+def delivery_class(direction):
+    """'whisper' only when the scene direction explicitly asks for it; everything else is 'normal'."""
+    return "whisper" if _WHISPER_RE.search(direction or "") else "normal"
+
+
+def voicing_stats(x, sr=SR_G):
+    """(voiced_fraction, active_frames). Whispered speech has no pitch -> voiced fraction near 0;
+    normal speech sits around 0.5-1.0 (measured on the Eps.2 takes: whispered lines were <= 0.11)."""
+    hop, win = int(sr * 0.02), int(sr * 0.04)
+    n = (len(x) - win) // hop
+    if n < 3:
+        return 1.0, 0
+    rms = np.array([np.sqrt(np.mean(x[i * hop:i * hop + win] ** 2) + 1e-12) for i in range(n)])
+    thr = max(0.01, 0.15 * float(np.percentile(rms, 95)))
+    act = np.where(rms > thr)[0]
+    lo, hi = int(sr / 400), int(sr / 70)
+    voiced = 0
+    for i in act:
+        f = x[i * hop:i * hop + win]
+        f = f - f.mean()
+        ac = np.correlate(f, f, "full")[len(f) - 1:]
+        if ac[0] > 0 and ac[lo:hi].max() / ac[0] > 0.45:
+            voiced += 1
+    return voiced / max(1, len(act)), len(act)
+
+
+WHISPER_VOICED_MAX = 0.25
+
+
+def is_whispered(x):
+    vf, nact = voicing_stats(x)
+    return nact >= 15 and vf < WHISPER_VOICED_MAX
+
+
+def delivery_ok(direction, x):
+    """False when a line that was NOT asked to be whispered came out whispered."""
+    return delivery_class(direction) == "whisper" or not is_whispered(x)
+
+
+
+def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print, _no_retry=False):
     """Generate only the MISSING lines of one character, in chunks of <= max_per_req lines per
     request. Each take is split by silences; if any piece does not match its text (Whisper),
     the take is re-split with Whisper word alignment. Returns list of (text, status, score)."""
     CACHE.mkdir(parents=True, exist_ok=True)
     todo = [(t, d) for t, d in items if not line_path(cid, t).exists()]
     out = [(t, "cached", None) for t, d in items if line_path(cid, t).exists()]
-    chunks = [todo[i:i + max_per_req] for i in range(0, len(todo), max_per_req)]
-    for ch in chunks:
+    # Delivery isolation: a whisper instruction in a shared prompt bleeds onto the following lines
+    # (Eps.2 whispered to the end). So whisper lines are batched ONLY with other whisper lines and
+    # normal lines ONLY with normal lines, and every prompt states the register explicitly.
+    redo = []
+    chunks = []
+    for cls in ("normal", "whisper"):
+        sub = [(t, d) for t, d in todo if delivery_class(d) == cls]
+        size = max_per_req if cls == "normal" else min(3, max_per_req)
+        chunks += [(cls, sub[i:i + size]) for i in range(0, len(sub), size)]
+    for cls, ch in chunks:
         lines = [t for t, _ in ch]
         dirs = [d for _, d in ch]
-        if len(lines) == 1:
-            prompt = f"{persona} {dirs[0]} Ucapkan persis kalimat ini saja:\n{lines[0]}"
+        if cls == "normal":
+            reg = ("SEMUA kalimat diucapkan dengan SUARA NORMAL yang bersuara penuh dan berintonasi (bukan berbisik, "
+                   "bukan desisan), volume percakapan biasa; emosi tiap kalimat hanya lewat nada dan tempo.")
         else:
-            dd = " ".join(f"Kalimat ke-{i + 1}: {d}" for i, d in enumerate(dirs))
-            prompt = (f"{persona} Bacakan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
+            reg = "Kalimat-kalimat ini DIBISIKKAN pelan (suara berbisik), tapi tetap jelas terdengar."
+        if len(lines) == 1:
+            prompt = f"{persona} {reg} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{lines[0]}"
+        else:
+            dd = " ".join(f"Kalimat ke-{i + 1}: {d}." for i, d in enumerate(dirs))
+            prompt = (f"{persona} {reg} Bacakan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
                       f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
                       "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(lines))
         raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
@@ -262,9 +321,20 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
         if best is None:
             out += [(t, "failed", None) for t in lines]
             continue
-        for t, p, v in zip(lines, best[0], best[1]):
+        for (t, d), p, v in zip(ch, best[0], best[1]):
+            if not delivery_ok(d, p):
+                vf, _ = voicing_stats(p)
+                log(f"  {cid}: line came out whispered (voiced {vf:.2f}) but was not marked whisper -> discarded, regenerated alone: {t[:40]!r}")
+                out.append((t, "whispered_discarded", round(v, 2)))
+                redo.append((t, d))
+                raw.unlink(missing_ok=True)  # never reuse a cached take that bled into whisper
+                continue
             _write(line_path(cid, t), p)
             out.append((t, "generated", round(v, 2)))
+    # isolated retry (one line per request, explicit normal register); one attempt per line
+    if redo and not _no_retry:
+        out = [o for o in out if o[1] != "whispered_discarded"]
+        out += gen_lines(cid, voice, persona, redo, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True)
     return out
 
 
