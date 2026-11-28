@@ -41,7 +41,7 @@ FONT_T = ASSETS / "fonts" / "LuckiestGuy-Regular.ttf"
 FONT_B = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
 FONT_M = ASSETS / "fonts" / "Poppins-Bold.ttf"
 
-W, H, FPS = 1920, 1080, 30
+W, H, FPS = 1920, 1080, 24
 SR = 44100
 FLOOR = 1000.0
 PPU = 6.4  # world px per rig unit (character ~640 px tall in a wide shot)
@@ -1460,7 +1460,7 @@ def render(epc, out, workers=8, t_start=0.0, t_end=None):
     build_audio(epc, audio)
     vid = CACHE / "video.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                            "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(epc,)) as ex:
         for i, buf in enumerate(ex.map(render_frame, range(f0, f1), chunksize=10)):

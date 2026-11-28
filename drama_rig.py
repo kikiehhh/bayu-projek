@@ -1158,11 +1158,23 @@ def seg_angle(x0, y0, x1, y1):
 
 # ---------------------------------------------------------------- compositing
 
+_ROT_CACHE = {}
+
+
 def _paste_rot(frame, sprite, pivot, angle, at):
     im, (px, py) = sprite, pivot
     if abs(angle) > 0.05:
         ow, oh = im.size
-        im2 = im.rotate(angle, resample=Image.BICUBIC, expand=True)
+        k = (id(im), round(angle * 4) / 4)
+        hit = _ROT_CACHE.get(k)
+        if hit is not None and hit[0] is im:
+            im2 = hit[1]
+        else:
+            im2 = im.rotate(k[1], resample=Image.BILINEAR, expand=True)
+            if len(_ROT_CACHE) > 600:
+                _ROT_CACHE.clear()
+            _ROT_CACHE[k] = (im, im2)
+        angle = k[1]
         t = math.radians(angle)
         dx, dy = px - ow / 2, py - oh / 2
         nx = dx * math.cos(t) + dy * math.sin(t)
