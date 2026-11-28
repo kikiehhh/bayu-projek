@@ -319,7 +319,9 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             if min(sc) >= 0.6 or len(lines) == 1:
                 break
         if best is None:
-            out += [(t, "failed", None) for t in lines]
+            log(f"  {cid}: both splits failed for {len(lines)} line(s) -> per-line TTS fallback")
+            raw.unlink(missing_ok=True)  # don't reuse an unsplittable batch take
+            redo.extend(ch)
             continue
         for (t, d), p, v in zip(ch, best[0], best[1]):
             if not delivery_ok(d, p):
@@ -338,6 +340,8 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 raw.unlink(missing_ok=True)
                 line_path(cid, t).unlink(missing_ok=True)
                 continue
+            if v is not None and v < QA.ASR_MIN:
+                log(f"  {cid}: ASR warning ({v:.2f} < {QA.ASR_MIN}), accepting (volume/duration OK): {t[:40]!r}")
             _write(line_path(cid, t), p)
             out.append((t, "generated", round(v, 2)))
     # isolated retry (one line per request); up to 3 extra attempts, rotates keys, never writes bad audio

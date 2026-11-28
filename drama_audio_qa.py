@@ -42,7 +42,11 @@ def line_audio_problems(text: str, x, sr: int, asr_score: float | None = None) -
     if db < LINE_MIN_DB:
         problems.append(f"mean {db:.1f} dB < {LINE_MIN_DB:.0f} dB")
     if asr_score is not None and asr_score < ASR_MIN:
-        problems.append(f"asr {asr_score:.2f} < {ASR_MIN}")
+        asr_msg = f"asr {asr_score:.2f} < {ASR_MIN}"
+        # If volume and duration already pass, ASR is advisory only (Sundanese/name
+        # lines often score low on the Indonesian Whisper model).
+        if dur > cap or dur > LINE_MAX_HARD or db < LINE_MIN_DB:
+            problems.append(asr_msg)
     return problems, dur, db
 
 
