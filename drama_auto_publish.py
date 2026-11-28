@@ -47,8 +47,15 @@ def main() -> int:
     except SystemExit as e:
         print("thumbnail retry skipped:", e)
     pub = json.loads((A / "published.json").read_text())
-    if ev == "schedule" and n_today >= int(cfg.get("episodes_per_day", 2)):
-        print(f"Already {n_today} episode(s) today (WITA) -> nothing to do."); return 0
+    if ev == "schedule":
+        # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
+        # Publish only if a configured slot (WITA) has already passed and has no episode yet.
+        now = datetime.now(WITA)
+        slots = cfg.get("publish_slots_wita") or ["11:00", "19:00"]
+        due = sum(1 for sl in slots if (now.hour, now.minute) >= tuple(int(x) for x in sl.split(":")))
+        due = min(due, int(cfg.get("episodes_per_day", 2)))
+        if n_today >= due:
+            print(f"{n_today} episode(s) published today, {due} slot(s) due -> nothing to do."); return 0
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
     ep = os.environ.get("EPISODE", "").strip()
     if not ep:
