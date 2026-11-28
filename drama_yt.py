@@ -898,6 +898,26 @@ def draw_logo(frame):
     d.text((28 + w / 2, 52), txt, font=f, fill=(220, 50, 50), anchor="mm", stroke_width=2, stroke_fill=(20, 16, 18))
 
 
+_WM = None
+
+
+def _channel_wm():
+    """Cached small 'Pararel Story' PNG (top-right, semi-transparent)."""
+    global _WM
+    if _WM is None:
+        path = ASSETS / "pararel_story_wm.png"
+        _WM = Image.open(path).convert("RGBA") if path.exists() else False
+    return _WM or None
+
+
+def draw_channel_wm(frame):
+    """Burn in a tasteful channel mark. Top-right, clear of subtitles (bottom) and the series badge (top-left)."""
+    wm = _channel_wm()
+    if not wm or frame is None:
+        return
+    frame.paste(wm, (frame.size[0] - wm.size[0] - 28, 22), wm)
+
+
 def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
     d = ImageDraw.Draw(frame, "RGBA")
     cx, cy, z = cam
@@ -1241,6 +1261,7 @@ def render_frame(i):
             x = -W * 0.3 + u * (W * 1.6)
             d.polygon([(x - 700, 0), (x + 300, 0), (x + 700, H), (x - 300, H)], fill=(255, 214, 70), outline=(20, 16, 18), width=10)
             _outlined_text(d, (x, H / 2), (_EP.get("meta") or {}).get("logo", "GANG KENARI"), _font(FONT_T, 90), (220, 50, 50), 6)
+    draw_channel_wm(fr)
     return fr.tobytes()
 
 

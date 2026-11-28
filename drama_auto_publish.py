@@ -93,7 +93,7 @@ def main() -> int:
         # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
         # Publish only if a configured slot (WITA) has already passed and has no episode yet.
         now = datetime.now(WITA)
-        slots = cfg.get("publish_slots_wita") or ["11:00", "19:00"]
+        slots = cfg.get("publish_slots_wita") or ["06:00", "19:00"]
         due = sum(1 for sl in slots if (now.hour, now.minute) >= tuple(int(x) for x in sl.split(":")))
         due = min(due, int(cfg.get("episodes_per_day", 2)))
         if n_today >= due:

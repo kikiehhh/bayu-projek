@@ -19,13 +19,15 @@ Kalau mengubah jadwal/workflow, ubah **kedua** salinan (main dan drama-yt).
 ## Jadwal (WITA)
 | Waktu | Job | Isi |
 |---|---|---|
-| 16:30 | produce | Kuota suara Gemini reset 16:00. Tulis naskah (sesuai arc), suara Gemini, render, QA, thumbnail, potong Short, masuk antrean |
-| 11:00 | publish | Upload episode 1 |
-| 18:00 | publish | Upload **Short** (dari episode yang sudah tayang, deskripsi berisi link episode lengkap) |
+| 16:30 | produce | Produksi utama setelah kuota suara Gemini reset 16:00: naskah (sesuai arc), suara, render, QA, thumbnail, potong Short, masuk antrean |
+| 22:30 | produce | Produksi lanjutan: lanjutkan naskah/suara/render yang belum selesai supaya episode jam 06:00 sudah ada di antrean. Kalau stok sudah penuh, job langsung selesai |
+| 06:00 | publish | Upload episode 1 |
+| 18:00 | publish | Upload **Short** (cuplikan lucu/teaser dari episode yang sudah tayang, deskripsi berisi link episode lengkap) |
 | 19:00 | publish | Upload episode 2 |
-| tiap jam (xx:20) | publish | Catch-up: hanya terbit kalau slot sudah lewat dan belum terisi (GitHub sering telat/menghilangkan cron) |
+| 06:20–09:20 dan 18:20–22:20 | publish | Catch-up tiap xx:20: hanya terbit kalau slot sudah lewat dan belum terisi (GitHub sering telat/menghilangkan cron) |
 
 Produksi 2 episode butuh sekitar 35-40 menit runner. Stok siap (`ready_buffer_target`) dijaga 3 episode.
+Watermark channel "Pararel Story" (kecil, semi-transparan, pojok kanan atas) dibakar ke setiap episode dan Short saat render. Tidak menimpa subtitle (bawah) atau lencana seri "BAYU VLOG" (kiri atas).
 
 ## Panel kontrol: `drama_auto/config.json` (boleh diedit pemilik / Loki)
 | Kunci | Arti |

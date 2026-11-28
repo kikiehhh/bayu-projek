@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FONT = ROOT / "drama_assets" / "fonts" / "Poppins-ExtraBold.ttf"
+WM = ROOT / "drama_assets" / "pararel_story_wm.png"
 
 
 def _global_index(ep: dict, scene: int, line: int) -> int:
@@ -52,9 +53,15 @@ def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log
           f"drawtext=fontfile={f}:textfile={tdir / 'short_hook.txt'}:fontsize=76:fontcolor=0xFFD646:borderw=8:bordercolor=0x261C1E:"
           "line_spacing=14:x=(w-text_w)/2:y=330,"
           f"drawtext=fontfile={f}:textfile={tdir / 'short_cta.txt'}:fontsize=52:fontcolor=white:borderw=6:bordercolor=0x261C1E:"
-          "line_spacing=12:x=(w-text_w)/2:y=1440[v]")
+          "line_spacing=12:x=(w-text_w)/2:y=1440[base]")
+    extras = []
+    if WM.exists():
+        vf += ";[base][1:v]overlay=W-w-36:40[v]"
+        extras = ["-i", str(WM)]
+    else:
+        vf = vf.replace("[base]", "[v]")
     dur = t1 - t0
-    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.2f}", "-t", f"{dur:.2f}", "-i", str(mp4), "-filter_complex", vf,
+    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.2f}", "-t", f"{dur:.2f}", "-i", str(mp4), *extras, "-filter_complex", vf,
            "-map", "[v]", "-map", "0:a", "-af", f"afade=t=in:d=0.2,afade=t=out:st={max(0, dur - 0.6):.2f}:d=0.6",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", "24",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
