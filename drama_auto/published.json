@@ -8,7 +8,7 @@
       "published_wita": "2026-11-27 23:13",
       "thumbnail": "HTTP 403",
       "playlist": "PLPFSZajMMVic",
-      "thumb_tries": 1
+      "thumb_tries": 2
     },
     {
       "episode_id": "ep02",
@@ -16,6 +16,15 @@
       "url": "https://youtu.be/bMKglaj0t7A",
       "title": "Token Listrik Bunyi Terus, Ternyata Pak Karto Biangnya! | Bayu Vlog Eps. 2",
       "published_wita": "2026-11-28 12:15",
+      "thumbnail": "HTTP 403",
+      "playlist": "PLPFSZajMMVic"
+    },
+    {
+      "episode_id": "ep03",
+      "video_id": "nntARHaZ3SM",
+      "url": "https://youtu.be/nntARHaZ3SM",
+      "title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis! | Bayu Vlog Eps. 3",
+      "published_wita": "2026-11-28 21:20",
       "thumbnail": "HTTP 403",
       "playlist": "PLPFSZajMMVic"
     }

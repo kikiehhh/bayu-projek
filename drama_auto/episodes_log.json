@@ -55,7 +55,7 @@
     {
       "id": "ep03",
       "title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis!",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "dewi",
@@ -83,7 +83,8 @@
         "id": "arc01",
         "index": 2,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/nntARHaZ3SM"
     }
   ]
 }
