@@ -98,6 +98,10 @@ def tts(text, cid, expr="normal", whisper=False):
         MISSING_LINES.append((cid, text))
         log(f"MISSING gemini line for {cid}: {text!r} -> 1 s placeholder silence")
         return np.zeros(int(SR * 1.0), np.float32)
+    # Owner rule (2026-11-28): the series only ever uses the approved Gemini per-character voices.
+    # No Edge / robotic fallback; legacy V2 renders must opt in explicitly with DRAMA_ALLOW_EDGE=1.
+    if os.environ.get("DRAMA_ALLOW_EDGE") != "1":
+        raise SystemExit(f"refusing non-Gemini voice for {cid!r}: Edge/robotic TTS is disabled in the drama pipeline")
     sm, _ = V.line_audio(text, voice_base(cid), expr, whisper, CACHE / "tts2")
     return sm
 
