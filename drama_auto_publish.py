@@ -16,6 +16,14 @@ WITA = timezone(timedelta(hours=8))
 QUEUE_TAG = "drama-queue"
 
 
+def _slot_gated(ev: str) -> bool:
+    """True for cron runs and for the main-branch scheduler kick (GATED=true).
+    Manual workflow_dispatch with a specific episode id stays immediate."""
+    if ev == "schedule":
+        return True
+    return os.environ.get("GATED", "").strip().lower() in ("1", "true", "yes")
+
+
 def gh(*args, check=True) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True)
     if check and r.returncode:
@@ -28,10 +36,14 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     import drama_publish
     n_short = sum(1 for v in pub["videos"] if str(v.get("episode_id", "")).startswith("short_")
                   and v.get("published_wita", "").startswith(today))
-    if ev == "schedule":
+    explicit = want == "short" or want.startswith("short_")
+    if _slot_gated(ev) and not explicit:
         now = datetime.now(WITA)
         sl = tuple(int(x) for x in str(cfg.get("short_slot_wita", "18:00")).split(":"))
-        if (now.hour, now.minute) < sl or n_short >= int(cfg.get("shorts_per_day", 1)):
+        # Window until 21:00 WITA: 18:20 catch-up still works; late-night kicks
+        # cannot post tomorrow's Short early.
+        if ((now.hour, now.minute) < sl or (now.hour, now.minute) >= (21, 0)
+                or n_short >= int(cfg.get("shorts_per_day", 1))):
             return 0
     done = {v["episode_id"] for v in pub["videos"]}
     urls = {v["episode_id"]: v["url"] for v in pub["videos"]}
@@ -40,6 +52,19 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     if want.startswith("short_"):
         cands = [c for c in cands if c == want]
     cands = [c for c in cands if json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode") in urls]
+    if _slot_gated(ev) and not (want == "short" or want.startswith("short_")):
+        pub_day = {v["episode_id"]: str(v.get("published_wita", ""))[:10] for v in pub["videos"]}
+        held = []
+        kept = []
+        for c in cands:
+            src = json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode")
+            if pub_day.get(src, "") == today:
+                held.append(c)
+            else:
+                kept.append(c)
+        if held:
+            print(f"Holding Short(s) {held} until tomorrow: source episode published today ({today}).")
+        cands = kept
     if not cands:
         print("No Short ready (or its source episode is not published yet).")
         return 0
@@ -80,7 +105,7 @@ def main() -> int:
     pub = json.loads((A / "published.json").read_text())
     want = os.environ.get("EPISODE", "").strip()
     rc_short = 0
-    if want == "short" or want.startswith("short_") or ev == "schedule":
+    if want == "short" or want.startswith("short_") or ev == "schedule" or _slot_gated(ev):
         try:
             rc_short = publish_short(cfg, pub, want, ev, today, w)
         except (SystemExit, Exception) as e:  # noqa  (a Short problem must never block the episode upload)
@@ -89,15 +114,18 @@ def main() -> int:
         if want == "short" or want.startswith("short_"):
             return rc_short
         pub = json.loads((A / "published.json").read_text())
-    if ev == "schedule":
+    explicit_ep = bool(want) and not want.startswith("short")
+    if _slot_gated(ev) and not explicit_ep:
         # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
+        # Also applies when drama_schedule.yml dispatches us with GATED=true.
         # Publish only if a configured slot (WITA) has already passed and has no episode yet.
         now = datetime.now(WITA)
         slots = cfg.get("publish_slots_wita") or ["06:00", "19:00"]
         due = sum(1 for sl in slots if (now.hour, now.minute) >= tuple(int(x) for x in sl.split(":")))
         due = min(due, int(cfg.get("episodes_per_day", 2)))
         if n_today >= due:
-            print(f"{n_today} episode(s) published today, {due} slot(s) due -> nothing to do."); return 0
+            print(f"{n_today} episode(s) published today, {due} slot(s) due -> nothing to do.")
+            return rc_short
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
     ep = os.environ.get("EPISODE", "").strip()
     if ep.startswith("short"):
