@@ -677,7 +677,7 @@
     }
   ],
   "id": "ep03",
-  "status": "script",
+  "status": "voiced",
   "premise": "Lanjutan Eps.2: rekaman live Bayu di gudang ('hantunya Pak Karto', es lilin, nyolong listrik) ternyata viral. Bu Darmi murka nama kosnya jadi bahan ketawa, Bayu dikejar-kejar suruh hapus video, tapi pesanan es lilin Pak Karto malah membludak dan Bu Darmi diam-diam menikmati bagi hasilnya.",
   "written_wita": "2026-11-27 23:29",
   "recap": "Live gudang Bayu bocor: Bu Darmi murka, Pak Karto pasrah",
@@ -729,5 +729,33 @@
     "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari",
     "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)",
     "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
+  ],
+  "voice_missing": 0,
+  "voice_low_asr": [
+    {
+      "cid": "bayu",
+      "text": "Kenapa sih, Mbak Dewi? Ini sejarah baru channel Bayu Vlog!",
+      "asr_score": 0.0
+    },
+    {
+      "cid": "bayu",
+      "text": "Lho, kan bagus! Kos Darmi jadi terkenal, aku calon jutawan subscriber!",
+      "asr_score": 0.0
+    },
+    {
+      "cid": "bayu",
+      "text": "Belum kebuka?! Nanti kita bongkar bareng, Mbak. Itu konten emas!",
+      "asr_score": 0.12
+    },
+    {
+      "cid": "bayu",
+      "text": "Tenang, Mbak. Konten kreatif itu butuh pengorbanan.",
+      "asr_score": 0.0
+    },
+    {
+      "cid": "darmi",
+      "text": "Surat apa lagi itu? Tagihan listrik tambahan karena freezer?!",
+      "asr_score": 0.0
+    }
   ]
 }
