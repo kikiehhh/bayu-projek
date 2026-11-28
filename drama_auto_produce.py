@@ -90,6 +90,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                            text=ep["recap"].upper()[:60], music=DAY_MUSIC[music_i % len(DAY_MUSIC)]))
     for si, sc in enumerate(ep["scenes"]):
         silent = sc.get("kind") == "silent"
+        if silent:
+            import drama_rig as R
+            ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES))
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
         grade = "night" if night else None
         music = NIGHT_MUSIC[music_i % 2] if night else DAY_MUSIC[music_i % len(DAY_MUSIC)]
@@ -157,9 +160,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                 beats += [("cam", "wide"), ("walk", c, off, 1.6, False)]
             prev = c
         if si == len(ep["scenes"]) - 1:
-            beats += [("wait", 0.5), ("fx", "bersambung", None, 3.0, {}), ("wait", 3.0)]
+            beats += [("sfx", "whoosh"), ("wait", 0.3), ("fx", "bersambung", None, 3.0, {}), ("wait", 2.2)]
         else:
-            beats.append(("wait", 0.6))
+            beats += [("sfx", "whoosh"), ("wait", 0.25)]
         scenes.append(dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
@@ -203,12 +206,24 @@ def voices_stage(epid, ep, roster, cfg, budget):
             if not p.exists() and (dest / p.name).exists():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(dest / p.name, p)
-    # delivery QA on lines already on disk: a line not marked "bisik" must not be whispered
+    # Voice QA on lines already on disk: reject whisper-bleed, hiss, or too-long takes (never keep bad audio)
+    import drama_audio_qa as QA
     for cid, items in by.items():
         for t, d in items:
             p = G.line_path(cid, t)
-            if p.exists() and not G.delivery_ok(d, G._read(p)):
+            if not p.exists():
+                continue
+            x = G._read(p)
+            drop = False
+            if not G.delivery_ok(d, x):
                 log(f"  QA: {cid} line is whispered but not marked whisper -> discard and regenerate: {t[:40]!r}")
+                drop = True
+            else:
+                probs, dur, db = QA.line_audio_problems(t, x, G.SR_G)
+                if probs:
+                    log(f"  QA: {cid} reject cached line ({'; '.join(probs)}): {t[:40]!r}")
+                    drop = True
+            if drop:
                 p.unlink(missing_ok=True)
                 (dest / p.name).unlink(missing_ok=True)
     report = {}
@@ -306,30 +321,39 @@ def thumbnail(ep, num, out):
     return out
 
 
-def finish_episode(epid, num, ep, roster, cfg, offline):
+def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True, make_short=True):
     import importlib
+    import drama_audio_qa as QA
+    import drama_v3_tts as G
+    out_id = release_name or epid
     build = ROOT / "drama_auto_build"
     build.mkdir(exist_ok=True)
     (build / "__init__.py").write_text("")
-    mod = build_module(ep, num, roster, build / f"auto_{epid}.py")
+    mod = build_module(ep, num, roster, build / f"auto_{out_id}.py")
     OUT.mkdir(exist_ok=True)
-    mp4 = OUT / f"{epid}.mp4"
+    mp4 = OUT / f"{out_id}.mp4"
     workers = str(max(2, os.cpu_count() or 2))
-    log(f"  rendering {epid} with {workers} workers ...")
-    r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{epid}", "--strict",
-                        "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{epid}_marks.json")], cwd=ROOT)
+    log(f"  rendering {out_id} with {workers} workers ...")
+    r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
+                        "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json")], cwd=ROOT)
     if r.returncode or not mp4.exists():
-        raise RuntimeError(f"render failed for {epid}")
+        raise RuntimeError(f"render failed for {out_id}")
     dur, lufs = ffprobe_dur(mp4), loudness(mp4)
-    qa = dict(episode=epid, duration_s=round(dur, 1), loudness_lufs=lufs, ok=True, problems=[])
+    qa = dict(episode=out_id, source=epid, duration_s=round(dur, 1), loudness_lufs=lufs, ok=True, problems=[])
     if not 150 <= dur <= 600:
         qa["problems"].append(f"duration {dur:.0f}s out of range")
     if lufs is None or not -20 <= lufs <= -11:
         qa["problems"].append(f"loudness {lufs} LUFS out of range")
+    voice_probs = QA.check_episode_voices(ep, AUDIO / epid, G.line_path, G.SR_G, G._read)
+    qa["problems"].extend(voice_probs)
+    gaps = QA.silence_scan(mp4, min_gap=QA.SILENCE_MAX_GAP)
+    qa["silence_gaps"] = gaps
+    if gaps:
+        qa["problems"].append("silence/hiss gaps >3s: " + QA.format_gaps(gaps))
     qa["ok"] = not qa["problems"]
-    thumb = thumbnail(ep, num, OUT / f"{epid}_thumb.png")
-    jsave(OUT / f"{epid}_qa.json", qa)
-    log(f"  QA {epid}: {qa}")
+    thumb = thumbnail(ep, num, OUT / f"{out_id}_thumb.png")
+    jsave(OUT / f"{out_id}_qa.json", qa)
+    log(f"  QA {out_id}: {qa}")
     if not qa["ok"]:
         raise RuntimeError(f"QA failed: {qa['problems']}")
     meta = dict(episode_id=epid,
@@ -342,14 +366,20 @@ def finish_episode(epid, num, ep, roster, cfg, offline):
                 tags=list(dict.fromkeys(["Bayu Vlog", "Kos Bu Darmi", "kartun lucu", "animasi indonesia", "komedi indonesia",
                                          "Pararel Story"] + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:20],
                 playlist=cfg.get("playlist", "Bayu Vlog"))
-    jsave(A / "meta" / f"{epid}.json", meta)
+    if write_meta:
+        jsave(A / "meta" / f"{epid}.json", meta)
+    else:
+        jsave(A / "meta" / f"{out_id}.json", dict(meta, episode_id=out_id, source_episode=epid, kind="fixed"))
     short_file = None
     try:   # Short/Reel cut from the funny moment (no TTS); failure must never block the episode
+        if not make_short:
+            raise RuntimeError("short skipped for repair render")
         import drama_auto_short as SH
-        sp = OUT / f"short_{epid}.mp4"
-        info = SH.make_short(ep, num, mp4, OUT / f"{epid}_marks.json", sp, log=log)
+        sp = OUT / f"short_{out_id}.mp4"
+        info = SH.make_short(ep, num, mp4, OUT / f"{out_id}_marks.json", sp, log=log)
         hook = info["hook"].title()
-        smeta = dict(episode_id=f"short_{epid}", source_episode=epid, kind="short",
+        sid = f"short_{out_id}"
+        smeta = dict(episode_id=sid, source_episode=epid if write_meta else out_id, kind="short",
                      title=f"{hook} | Bayu Vlog Eps. {num} #Shorts"[:100],
                      description=(f"{ep['description']}\n\nEpisode lengkap: {{FULL_URL}}\n\n"
                                   "Bayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n"
@@ -357,18 +387,20 @@ def finish_episode(epid, num, ep, roster, cfg, offline):
                      tags=list(dict.fromkeys(["Shorts", "Bayu Vlog", "kartun lucu", "komedi indonesia"]
                                              + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
                      playlist="Bayu Vlog Shorts", window=info)
-        jsave(A / "meta" / f"short_{epid}.json", smeta)
+        jsave(A / "meta" / f"{sid}.json", smeta)
         short_file = sp
     except Exception as e:  # noqa
         log(f"  WARN short not made: {type(e).__name__}: {e}")
     if not offline:
-        dest = OUT / f"{epid}_thumb.png"
+        dest = OUT / f"{out_id}_thumb.png"
         if Path(thumb).resolve() != dest.resolve():
             shutil.copy2(thumb, dest)
         gh("release", "upload", QUEUE_TAG, str(mp4), str(dest), "--clobber")
-        if short_file:
+        if short_file and write_meta:
             gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
-        log(f"  {epid} queued in release {QUEUE_TAG}")
+        elif short_file:
+            gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
+        log(f"  {out_id} queued in release {QUEUE_TAG}")
     return qa
 
 
@@ -405,6 +437,23 @@ def selftest():
     return 0 if res["render_ok"] else 1
 
 
+def repair_episode(epid, output_id, roster, cfg, offline, budget):
+    """Re-voice bad lines and re-render a published episode to {output_id}.mp4 (does not touch the live YouTube video)."""
+    src = EPS / f"{epid}.json"
+    if not src.exists():
+        log(f"repair: {epid} script missing"); return dict(episode=output_id, status="skipped")
+    ep = jload(src)
+    num = int(epid[2:])
+    log(f"repair {epid} -> {output_id}")
+    missing, low, used = voices_stage(epid, ep, roster, cfg, budget)
+    if missing:
+        log(f"  repair {epid}: {missing} lines still missing after voice QA / regen")
+        return dict(episode=output_id, status="voices_pending", missing=missing, tts_requests=used)
+    qa = finish_episode(epid, num, ep, roster, cfg, offline,
+                        release_name=output_id, write_meta=False, make_short=False)
+    return dict(episode=output_id, status="ready", qa=qa, tts_requests=used)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -414,6 +463,8 @@ def main():
     ap.add_argument("--plan-only", action="store_true", help="write script, count TTS requests, spend no TTS quota")
     ap.add_argument("--selftest", action="store_true",
                     help="CI check without TTS quota: plan the next episode + render a 20 s excerpt of Eps.2 from archived voices + QA")
+    ap.add_argument("--rerender", default="", help="existing episode id to re-voice/re-render (e.g. ep03)")
+    ap.add_argument("--output-id", default="", help="release/file id for --rerender (e.g. ep03_fixed)")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -427,6 +478,17 @@ def main():
     budget = int(cfg.get("tts_max_requests_per_run", 18))
     target = int(cfg.get("ready_buffer_target", 3))
     summary = []
+    # Re-render a published episode into *_fixed.mp4 (never touches the live YouTube video).
+    # Auto-repair ep03 once after the voice-QA fix if ep03_fixed is not yet in the queue.
+    rerender = (a.rerender or "").strip()
+    if not rerender and not a.plan_only and (EPS / "ep03.json").exists() and "ep03_fixed.mp4" not in assets:
+        rerender = "ep03"
+    if rerender and not a.plan_only:
+        out_id = (a.output_id or "").strip() or f"{rerender}_fixed"
+        rec = repair_episode(rerender, out_id, roster, cfg, a.offline, budget)
+        summary.append(rec)
+        if rec.get("status") == "ready":
+            assets.add(f"{out_id}.mp4")
     for _ in range(a.max_episodes):
         ready = [e["id"] for e in elog["episodes"] if e["id"] not in done and f"{e['id']}.mp4" in assets]
         if len(ready) >= target and not a.plan_only:

@@ -26,7 +26,7 @@
     {
       "set": "kamar_bayu",
       "time": "day",
-      "card": "",
+      "card": "KEESOKAN HARINYA...",
       "cast": [
         "bayu",
         "dewi"
@@ -185,27 +185,28 @@
           "do": "walk",
           "who": "karto",
           "to": "center",
-          "dur": 2.5
+          "dur": 2.0,
+          "sfx": "whoosh"
         },
         {
           "do": "react",
           "who": "karto",
           "emo": "smug",
           "gesture": "cup_explain",
-          "dur": 1.8
+          "dur": 1.6
         },
         {
           "do": "walk",
           "who": "sumi",
           "to": "right",
-          "dur": 2.2
+          "dur": 1.8
         },
         {
           "do": "react",
           "who": "sumi",
           "emo": "happy",
           "gesture": "both_out",
-          "dur": 1.8,
+          "dur": 1.6,
           "sfx": "giggle"
         },
         {
@@ -217,21 +218,8 @@
           "do": "react",
           "who": "karto",
           "emo": "worried",
-          "dur": 1.8,
+          "dur": 1.6,
           "sfx": "gulp"
-        },
-        {
-          "do": "walk",
-          "who": "dewi",
-          "to": "left",
-          "dur": 2.0
-        },
-        {
-          "do": "react",
-          "who": "dewi",
-          "emo": "happy",
-          "gesture": "wave_r",
-          "dur": 1.6
         }
       ],
       "lines": []
@@ -239,7 +227,7 @@
     {
       "set": "kos_teras",
       "time": "day",
-      "card": "",
+      "card": "KEMBALI DI KOS DARMI...",
       "cast": [
         "darmi",
         "bayu",
@@ -415,55 +403,48 @@
           "do": "walk",
           "who": "karto",
           "to": "left",
-          "dur": 2.0
+          "dur": 1.6,
+          "sfx": "whoosh"
         },
         {
           "do": "react",
           "who": "karto",
           "emo": "worried",
-          "dur": 1.8,
+          "dur": 1.5,
           "sfx": "gulp"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "center",
-          "dur": 2.0
+          "dur": 1.6
         },
         {
           "do": "react",
           "who": "bayu",
           "emo": "happy",
           "gesture": "phone_wave",
-          "dur": 1.8,
+          "dur": 1.5,
           "sfx": "ding"
+        },
+        {
+          "do": "caption",
+          "text": "UNTUNG BERLIPAT!",
+          "dur": 2.4
         },
         {
           "do": "walk",
           "who": "darmi",
           "to": "right",
-          "dur": 2.2
+          "dur": 1.6
         },
         {
           "do": "react",
           "who": "darmi",
           "emo": "smug",
           "gesture": "akimbo",
-          "dur": 2.2,
+          "dur": 1.5,
           "sfx": "ding"
-        },
-        {
-          "do": "caption",
-          "text": "UNTUNG BERLIPAT!",
-          "dur": 2.0
-        },
-        {
-          "do": "react",
-          "who": "karto",
-          "emo": "sad",
-          "gesture": "clasp",
-          "dur": 2.0,
-          "sfx": "sad_trombone"
         }
       ],
       "lines": []
@@ -484,33 +465,34 @@
           "do": "walk",
           "who": "bayu",
           "to": "center",
-          "dur": 2.2
+          "dur": 1.6,
+          "sfx": "whoosh"
         },
         {
           "do": "react",
           "who": "bayu",
           "emo": "happy",
           "gesture": "phone_wave",
-          "dur": 1.8,
+          "dur": 1.5,
           "sfx": "ding"
+        },
+        {
+          "do": "caption",
+          "text": "PENONTON LIVE: SERATUS!",
+          "dur": 2.4
         },
         {
           "do": "walk",
           "who": "dewi",
           "to": "left",
-          "dur": 2.0
-        },
-        {
-          "do": "caption",
-          "text": "PENONTON LIVE: SERATUS!",
-          "dur": 2.2
+          "dur": 1.6
         },
         {
           "do": "react",
           "who": "dewi",
           "emo": "happy",
           "gesture": "both_out",
-          "dur": 1.8,
+          "dur": 1.5,
           "sfx": "giggle"
         },
         {
@@ -518,7 +500,7 @@
           "who": "bayu",
           "emo": "smug",
           "gesture": "akimbo",
-          "dur": 2.0
+          "dur": 1.5
         }
       ]
     },

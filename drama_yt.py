@@ -1464,15 +1464,30 @@ def build_audio(epc, dest):
             tracks[name] = load_music(name)
             offs[name] = int(2.0 * SR) if name != "busybody" else 0
         m = tracks[name]
-        s0, s1 = int(S["t0"] * SR), min(N, int(S["t1"] * SR) + fade)
+        # Peek the next scene that has music so the same track stays continuous
+        # (no 0.5s fade-out hole at a cut). Only fade when the cue actually changes.
+        nxt_name = None
+        seen = False
+        for T in epc["scenes"]:
+            if not seen:
+                if T is S:
+                    seen = True
+                continue
+            if T.get("music"):
+                nxt_name = T.get("music")
+                break
+        same_next = nxt_name == name
+        s0 = int(S["t0"] * SR)
+        s1 = min(N, int(S["t1"] * SR) + (0 if same_next else fade))
         n = s1 - s0
-        o = offs[name] if name == prev else offs[name]
+        o = offs[name]
         seg = np.resize(m[o:], n) if o + n > len(m) else m[o:o + n]
         offs[name] = (o + int((S["t1"] - S["t0"]) * SR)) % max(1, len(m) - SR)
         e = np.ones(n, np.float32)
-        if name != prev:
-            e[:fade] = np.linspace(0, 1, fade)
-        e[-fade:] *= np.linspace(1, 0, fade)
+        if name != prev and n > 0:
+            e[:min(fade, n)] = np.linspace(0, 1, min(fade, n))
+        if not same_next and n > 0:
+            e[-min(fade, n):] *= np.linspace(1, 0, min(fade, n))
         music[s0:s1] += seg * e
         prev = name
     # duck under voice

@@ -152,7 +152,25 @@ def upload(tok: str, video: Path, meta: dict, privacy: str) -> str:
     raise SystemExit("Upload failed after retries.")
 
 
+def delete_video(tok: str, vid: str) -> None:
+    """Permanently delete a video on the guarded channel. Raises if the API rejects it."""
+    if not vid or not all(c.isalnum() or c in "-_" for c in vid):
+        raise SystemExit(f"refusing to delete invalid video id")
+    st, js, _ = http("DELETE", f"https://www.googleapis.com/youtube/v3/videos?id={vid}", tok)
+    if st not in (200, 204):
+        raise SystemExit(f"YouTube delete failed HTTP {st}: {json.dumps(js)[:300]}")
+    log(f"deleted YouTube video {vid}")
+
+
+def video_exists(tok: str, vid: str) -> bool:
+    st, js, _ = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=id&id={vid}", tok)
+    if st != 200:
+        raise SystemExit(f"YouTube videos.list failed HTTP {st}: {json.dumps(js)[:300]}")
+    return bool((js or {}).get("items"))
+
+
 def main(argv=None) -> int:
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True)
     ap.add_argument("--thumb")

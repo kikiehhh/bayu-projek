@@ -329,12 +329,33 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 redo.append((t, d))
                 raw.unlink(missing_ok=True)  # never reuse a cached take that bled into whisper
                 continue
+            import drama_audio_qa as QA
+            probs, dur, db = QA.line_audio_problems(t, p, SR_G, v)
+            if probs:
+                log(f"  {cid}: voice QA failed ({'; '.join(probs)}): {t[:40]!r}")
+                out.append((t, "qa_rejected", round(v, 2) if v is not None else None))
+                redo.append((t, d))
+                raw.unlink(missing_ok=True)
+                line_path(cid, t).unlink(missing_ok=True)
+                continue
             _write(line_path(cid, t), p)
             out.append((t, "generated", round(v, 2)))
-    # isolated retry (one line per request, explicit normal register); one attempt per line
+    # isolated retry (one line per request); up to 3 extra attempts, rotates keys, never writes bad audio
     if redo and not _no_retry:
-        out = [o for o in out if o[1] != "whispered_discarded"]
-        out += gen_lines(cid, voice, persona, redo, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True)
+        out = [o for o in out if o[1] not in ("whispered_discarded", "qa_rejected")]
+        left = redo
+        for attempt in range(3):
+            if not left:
+                break
+            log(f"  {cid}: isolated voice-QA retry {attempt + 1}/3 for {len(left)} line(s)")
+            # drop cached raws so a new key/take is used
+            more = gen_lines(cid, voice, persona, left, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True)
+            out += [o for o in more if o[1] not in ("whispered_discarded", "qa_rejected", "failed")]
+            have = {o[0] for o in out if line_path(cid, o[0]).exists()}
+            left = [(t, d) for t, d in left if t not in have]
+        if left:
+            log(f"  {cid}: giving up on {len(left)} line(s) after capped retries (will retry next run)")
+            out += [(t, "failed", None) for t, _ in left]
     return out
 
 

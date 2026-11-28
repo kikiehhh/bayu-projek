@@ -78,13 +78,13 @@ def _llm_once(system: str, user: str, log=print) -> str:
             except urllib.error.HTTPError as e:
                 errs.append(f"{model}/{kv}: HTTP {e.code}")
                 log(f"  LLM {model}/{kv}: HTTP {e.code}")
-                if e.code in (429, 403, 401):
-                    continue      # try the next key
-                break             # 404/503/5xx: model-wide problem -> next model
+                if e.code == 404:
+                    break         # model does not exist -> next model
+                continue          # 429/403/401/503/500 can be per-project; try the next key
             except Exception as e:  # noqa
                 errs.append(f"{model}/{kv}: {type(e).__name__}")
                 log(f"  LLM {model}/{kv}: {type(e).__name__}")
-                break
+                continue          # try the next key
     for kv, url, model in (("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
                            ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "google/gemini-2.5-flash")):
         key = os.environ.get(kv, "").strip()
@@ -206,8 +206,8 @@ Pemeran cadangan yang sudah pernah muncul: {', '.join(used_backup) or '-'}
 
 KETENTUAN:
 - Tokoh utama Bayu: dia muncul di setiap scene dialog dan punya dialog terbanyak. Karakter harus ingat kejadian lalu (lihat INGATAN) dan bersikap konsisten.
-- Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi adegan SILENT (reaksi, jalan, hantu, gag visual, pemandangan, caption lucu).
-- Struktur: 2-4 scene dialog + 2-3 scene silent (kind "silent", tiap scene silent 6-12 langkah, 15-35 detik, ganti latar yang menarik) = 4-8 scene. Total durasi langkah silent (semua scene silent + intro + after) minimal 100 detik. Boleh juga "intro" (langkah silent sebelum dialog scene) dan "after" (langkah silent setelah satu baris, mis. reaksi pendengar).
+- Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi beberapa adegan SILENT PENDEK (reaksi, jalan, hantu, gag visual) YANG SELALU PUNYA CARD + CAPTION + SFX — jangan ada jeda musik-saja atau hening di pergantian scene.
+- Struktur: 2-4 scene dialog + 3-6 scene silent (kind "silent", tiap scene silent 4-8 langkah, TOTAL 8-12 detik, WAJIB "card" seperti "SORE HARINYA..." dan minimal satu langkah caption + sfx) = 6-12 scene. JANGAN membuat satu scene silent/transisi lebih dari 12 detik. Boleh "intro" singkat (maks 8 detik, ada caption) dan "after" singkat (maks 4 detik, ada sfx) setelah baris dialog. Di setiap pindah scene harus ada suara (dialog, sfx, atau kartu caption), bukan musik saja.
 - {STEPS_DOC}
 - Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 4 di satu scene; maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
 - Setiap baris dialog maksimal 110 karakter, satu kalimat/ucapan pendek yang enak diucapkan. Tulis angka dengan huruf. Tanpa emoji, tanpa tanda kurung.
@@ -242,7 +242,7 @@ SKEMA JSON:
     return system, user
 
 
-def validate(ep: dict, min_est: float = 250.0) -> list[str]:
+def validate(ep: dict, min_est: float = 230.0) -> list[str]:
     import drama_auto_stage as ST
     cfg, roster = load("config.json"), {c["id"] for c in load("roster.json")["cast"]}
     allowed = (set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))) & roster & set(R.CAST)
@@ -256,18 +256,24 @@ def validate(ep: dict, min_est: float = 250.0) -> list[str]:
     sscenes = [s for s in scenes if s.get("kind") == "silent"]
     if not 2 <= len(dscenes) <= 4:
         errs.append(f"need 2-4 dialog scenes, got {len(dscenes)}")
-    if not 4 <= len(scenes) <= 8:
-        errs.append(f"need 4-8 scenes in total, got {len(scenes)}")
+    if not 5 <= len(scenes) <= 12:
+        errs.append(f"need 5-12 scenes in total, got {len(scenes)}")
     if len(sscenes) < 2:
-        errs.append("need at least 2 silent scenes (kind: silent) with 6-12 steps each")
+        errs.append("need at least 2 short silent scenes (kind: silent, 8-12s, with a card/caption)")
     cast, n, nb = set(), 0, {}
     lo, hi = cfg.get("target_lines", [26, 34])
     for si, sc in enumerate(scenes):
         if sc.get("set") not in sets:
             errs.append(f"scene {si}: unknown set {sc.get('set')}")
         if sc.get("kind") == "silent":
-            if len(sc.get("steps") or []) < 4:
-                errs.append(f"scene {si}: silent scene needs >= 6 steps")
+            steps = sc.get("steps") or []
+            if len(steps) < 3:
+                errs.append(f"scene {si}: silent scene needs at least 3 steps")
+            sdur = sum(float(x.get("dur", 1.5)) for x in steps if isinstance(x, dict))
+            if sdur > 12.5:
+                errs.append(f"scene {si}: silent scene too long ({sdur:.0f}s); cap at 8-12s and add a caption card")
+            if not (sc.get("card") or "").strip() and not any(isinstance(x, dict) and x.get("do") == "caption" and x.get("text") for x in steps):
+                errs.append(f"scene {si}: silent scene needs a card or caption so the transition is readable")
             continue
         lines = sc.get("lines") or []
         if not lines:
@@ -299,9 +305,9 @@ def validate(ep: dict, min_est: float = 250.0) -> list[str]:
         probe = sanitize(json.loads(json.dumps(ep)))
         est = est_seconds(probe)
         if est < min_est:
-            errs.append(f"episode too short (~{est:.0f}s); add silent scenes/steps/reactions until ~270-400 s (4.5-6.5 min)")
+            errs.append(f"episode too short (~{est:.0f}s); add more short 8-12s silent scenes with cards (target ~4-7 min), do not lengthen a single silent scene past 12s")
         elif est > 500:
-            errs.append(f"episode too long (~{est:.0f}s); trim silent steps to <= 420 s")
+            errs.append(f"episode too long (~{est:.0f}s); trim silent steps (each silent scene max 12s)")
     except Exception as e:  # noqa
         errs.append(f"structure error: {type(e).__name__}: {e}")
     return errs
@@ -336,7 +342,7 @@ def sanitize(ep: dict) -> dict:
             reac = [r for x in sc.get("steps") or [] if isinstance(x, dict) for r in (x.get("reactors") or [])]
             ids = [c for c in dict.fromkeys(extra + stepw + reac) if c in R.CAST][:4]
             sc["cast"] = ids or ["bayu"]
-            sc["steps"] = ST.sanitize_steps(sc.get("steps"), set(sc["cast"]), EMOS, gestures, max_total=40.0)
+            ST.prepare_silent_scene(sc, EMOS, gestures)
         else:
             sc["cast"] = list(dict.fromkeys(spoken + extra))[:4]
             sc["intro"] = ST.sanitize_steps(sc.get("intro"), set(sc["cast"]), EMOS, gestures, max_total=8.0)

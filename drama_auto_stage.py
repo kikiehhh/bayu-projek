@@ -22,7 +22,7 @@ def resolve_x(to, pos):
     return {"left": xs[0], "right": xs[-1], "center": 960, "mid": 960, "off_left": -260, "off_right": 2180}.get(to, 960)
 
 
-def sanitize_steps(steps, valid_ids, emos, gestures, max_total=40.0):
+def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
     """Keep only well-formed steps; clamp durations. Returns a clean list."""
     out, total = [], 0.0
     for st in steps or []:
@@ -53,6 +53,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=40.0):
             if not t:
                 continue
             d["text"] = t
+            d["dur"] = clamp(st.get("dur", 2.4), 2.0, 5.0, 2.4)
         if total + d["dur"] > max_total:
             break
         total += d["dur"]
@@ -122,3 +123,25 @@ def auto_reactions(lines, cast, every=3):
         emo = {"angry": "worried", "shock": "shock", "happy": "smug", "sad": "worried", "worried": "worried"}.get(l.get("emo"), "smug")
         out[li] = dict(do="react", who=who, emo=emo, dur=1.4)
     return out
+
+SILENT_SCENE_MAX = 12.0
+SILENT_SCENE_MIN = 6.0
+
+
+def prepare_silent_scene(sc, emos, gestures):
+    """Cap a silent/b-roll scene to ~8-12s and guarantee a readable caption + some SFX.
+
+    Music-only stretches without a card/caption confuse viewers (Ep.3 jemuran).
+    """
+    if not (sc.get("card") or "").strip():
+        sc["card"] = "MALAM ITU..." if sc.get("time") == "night" else "SEMENTARA ITU..."
+    sc["card"] = sc["card"].strip()[:60]
+    steps = list(sc.get("steps") or [])
+    if not any(isinstance(s, dict) and s.get("do") == "caption" and str(s.get("text", "")).strip() for s in steps):
+        steps.insert(0, dict(do="caption", text=sc["card"][:34], dur=2.4))
+    if not any(isinstance(s, dict) and s.get("sfx") for s in steps):
+        if steps and isinstance(steps[0], dict):
+            steps[0] = dict(steps[0])
+            steps[0]["sfx"] = "whoosh"
+    sc["steps"] = sanitize_steps(steps, set(sc.get("cast") or []), emos, gestures, max_total=SILENT_SCENE_MAX)
+    return sc

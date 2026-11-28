@@ -78,6 +78,88 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     return drama_publish.main(["--video", str(w / f"{sid}.mp4"), "--meta", str(mp)])
 
 
+def replace_live(cfg, pub, epid, asset_name, ev) -> int:
+    """Delete the live YouTube video for epid and upload asset_name from the queue in its place.
+
+    Used to swap a broken published episode (e.g. ep03) with a verified ep03_fixed.mp4.
+    Keeps episode_id so the next unpublished episode (Ep.4) still goes out at its slot.
+    """
+    import drama_audio_qa as QA
+    import drama_publish
+    recs = [v for v in pub["videos"] if v.get("episode_id") == epid]
+    if not recs:
+        raise SystemExit(f"replace: {epid} is not in published.json")
+    rec = recs[-1]
+    old_id = rec.get("video_id") or ""
+    w = ROOT / "drama_out" / "publish"
+    w.mkdir(parents=True, exist_ok=True)
+    assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
+    if asset_name not in assets:
+        raise SystemExit(f"replace: {asset_name} is not in release {QUEUE_TAG}")
+    gh("release", "download", QUEUE_TAG, "-p", asset_name, "-D", str(w), "--clobber")
+    video = w / asset_name
+    if not video.exists():
+        raise SystemExit(f"replace: failed to download {asset_name}")
+    gaps = QA.silence_scan(video, min_gap=QA.SILENCE_MAX_GAP)
+    if gaps:
+        raise SystemExit("replace: refusing to upload, silence/hiss gaps >3s: " + QA.format_gaps(gaps))
+    print(f"replace scan OK: no silence/hiss gap >{QA.SILENCE_MAX_GAP}s in {asset_name}")
+    meta_path = A / "meta" / f"{epid}.json"
+    if not meta_path.exists():
+        raise SystemExit(f"replace: missing {meta_path}")
+    tok = drama_publish.access_token()
+    ch = drama_publish.channel_guard(tok, cfg["channel_id"])
+    print("Channel guard OK:", ch.get("id"), ch.get("snippet", {}).get("title"))
+    if old_id:
+        if drama_publish.video_exists(tok, old_id):
+            print(f"Deleting live {epid} {old_id} ...")
+            drama_publish.delete_video(tok, old_id)
+        else:
+            print(f"Live {old_id} already gone")
+        if drama_publish.video_exists(tok, old_id):
+            raise SystemExit(f"delete did not take: {old_id} still exists")
+        print(f"Confirmed gone: {old_id}")
+    privacy = cfg.get("privacy", "public")
+    new_id = drama_publish.upload(tok, video, json.loads(meta_path.read_text()), privacy)
+    url = f"https://youtu.be/{new_id}"
+    print(f"UPLOADED {url}")
+    now = datetime.now(WITA).strftime("%Y-%m-%d %H:%M")
+    rec["video_id"] = new_id
+    rec["url"] = url
+    rec["published_wita"] = now
+    rec["replaced_from"] = old_id
+    rec["asset"] = asset_name
+    # write published.json
+    PUB = A / "published.json"
+    PUB.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n")
+    logf = A / "episodes_log.json"
+    if logf.exists():
+        log = json.loads(logf.read_text())
+        for e in log.get("episodes", []):
+            if e.get("id") == epid:
+                e["status"] = "published"
+                e["url"] = url
+        logf.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n")
+    # thumbs may 403; try but don't fail the replace
+    thumb = f"{Path(asset_name).stem}_thumb.png"
+    if thumb in assets:
+        try:
+            gh("release", "download", QUEUE_TAG, "-p", thumb, "-D", str(w), "--clobber")
+            tp = w / thumb
+            if tp.exists():
+                st, js, _ = drama_publish.http(
+                    "POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={new_id}",
+                    tok, raw=tp.read_bytes(),
+                    headers={"Content-Type": "image/png"})
+                print(f"thumbnail: HTTP {st}")
+                rec["thumbnail"] = "ok" if st in (200, 201) else f"HTTP {st}"
+        except Exception as e:  # noqa
+            print("thumbnail skipped:", type(e).__name__)
+    PUB.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n")
+    print(f"published.json updated: {epid} -> {url} (Ep.4 slot unchanged)")
+    return 0
+
+
 def main() -> int:
     cfg = json.loads((A / "config.json").read_text())
     pub = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {"videos": []}
@@ -88,6 +170,10 @@ def main() -> int:
     ev = os.environ.get("EVENT", "")
     if not cfg.get("upload_enabled") or not cfg.get("enabled", True):
         print("Uploads are switched off in drama_auto/config.json"); return 0
+    repl = os.environ.get("REPLACE", "").strip()
+    if repl:
+        asset = os.environ.get("REPLACE_ASSET", "").strip() or f"{repl}_fixed.mp4"
+        return replace_live(cfg, pub, repl, asset, ev)
     import drama_publish
     w = ROOT / "drama_out" / "publish"
     w.mkdir(parents=True, exist_ok=True)
