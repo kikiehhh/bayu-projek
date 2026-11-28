@@ -10,7 +10,6 @@ import re
 import subprocess
 from pathlib import Path
 
-import numpy as np
 
 LINE_MAX_HARD = 15.0          # episode-level: any single line above this fails
 LINE_MIN_DB = -32.0           # mean volume floor (dBFS); the Ep.3 hiss was ~-42 dB
@@ -20,6 +19,7 @@ SILENCE_MAX_GAP = 3.0         # seconds
 
 
 def mean_db(x) -> float:
+    import numpy as np  # lazy: the publish job has no numpy, only ffmpeg-based silence_scan runs there
     x = np.asarray(x, dtype=np.float64)
     rms = float(np.sqrt(np.mean(x * x) + 1e-12))
     return 20.0 * np.log10(rms)
