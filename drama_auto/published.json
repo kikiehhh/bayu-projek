@@ -21,12 +21,14 @@
     },
     {
       "episode_id": "ep03",
-      "video_id": "nntARHaZ3SM",
-      "url": "https://youtu.be/nntARHaZ3SM",
+      "video_id": "lQQXtxgomI4",
+      "url": "https://youtu.be/lQQXtxgomI4",
       "title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis! | Bayu Vlog Eps. 3",
-      "published_wita": "2026-11-28 21:20",
+      "published_wita": "2026-11-28 22:28",
       "thumbnail": "HTTP 403",
-      "playlist": "PLPFSZajMMVic"
+      "playlist": "PLPFSZajMMVic",
+      "replaced_from": "nntARHaZ3SM",
+      "asset": "ep03_fixed.mp4"
     }
   ]
 }
