@@ -1,0 +1,651 @@
+{
+  "title": "MISTERI KARDUS COD TERBONGKAR",
+  "yt_title": "UNBOXING PAKET COD 4,7 JUTA PAK HARJO! ISINYA BIKIN SATU GANG KETAWA!",
+  "thumb_text": "AKHIRNYA DIBUKA!",
+  "description": "Misteri kardus COD empat koma tujuh juta milik Pak Harjo yang bergetar sejak episode satu akhirnya dibongkar live oleh Bayu! Usaha es lilin Bu Darmi dan Pak Karto juga resmi berizin. Simak kejutan tak terduga di dalam kardus!",
+  "tags": [
+    "bayu vlog",
+    "pararel story",
+    "kartun lucu",
+    "animasi indonesia",
+    "unboxing paket",
+    "es lilin viral",
+    "komedi gang kenari",
+    "drama kosan"
+  ],
+  "end_question": "SIAPA YANG PERNAH KETIPU HARGA OLSHOP?",
+  "recap": "KARDUS COD DI GUDANG SEMAKIN BERGETAR KENCANG!",
+  "summary": "Izin PIRT es lilin resmi terbit dengan nama Es Lilin Darmi-Karto dan Bayu didapuk jadi duta merek. Kardus COD misterius Pak Harjo akhirnya dibuka bersama di teras kos, mengungkap rahasia radio karaoke portabel kado Mas Rian yang tertipu sistem olshop.",
+  "facts": [
+    "Es lilin resmi bernama Es Lilin Darmi-Karto dan sudah punya izin legal PIRT.",
+    "Bayu resmi menjadi duta merek Es Lilin Darmi-Karto meski komisinya tetap dipotong sewa kamar.",
+    "Misteri kardus COD selesai: berisi radio karaoke portabel Kenari Star kado dari Mas Rian.",
+    "Radio karaoke Kenari Star kini dipakai untuk memutar lagu promosi jualan es lilin Pak Karto.",
+    "Ada rumor tentang Gedung Bioskop Lama di ujung gang yang konon berhantu."
+  ],
+  "cliffhanger": "Semua konflik selesai damai, namun Bayu mendengar bisik-bisik warga soal uji nyali di bioskop tua.",
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT."
+    },
+    {
+      "who": "darmi",
+      "remembers": "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya."
+    },
+    {
+      "who": "harjo",
+      "remembers": "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
+    },
+    {
+      "who": "ningsih",
+      "remembers": "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "darmi",
+      "note": "Akur karena izin es lilin cair dan penjualan lancar jaya"
+    },
+    {
+      "a": "harjo",
+      "b": "ningsih",
+      "note": "Rukun kembali setelah kebenaran kado Mas Rian terungkap"
+    }
+  ],
+  "events": [
+    "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan.",
+    "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel.",
+    "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya.",
+    "Radio Kenari Star resmi beralih fungsi jadi pengeras suara keliling es lilin."
+  ],
+  "short": {
+    "scene": 4,
+    "from_line": 4,
+    "to_line": 8,
+    "hook": "UNBOXING PAKET EMPAT JUTA!"
+  },
+  "scenes": [
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "PAGI CERAH DI KOS DARMI...",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "happy",
+          "gesture": "clasp",
+          "sfx": "ding"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Halo guys! Hari bersejarah, surat izin PIRT es lilin kita akhirnya resmi keluar!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "semangat di depan kamera",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Namanya paten, Es Lilin Darmi Karto! Higienis, terdaftar, dan legal se-RT nol lima!",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "bangga berkacak pinggang",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to, Bu. Yang penting freezer aman, ndak ada yang nuduh nyolong listrik lagi.",
+          "emo": "happy",
+          "gesture": "sip",
+          "dir": "kalem menyeruput kopi",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Dan sebagai manajer digital, saya dinobatkan jadi Duta Es Lilin Kos Darmi!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "pamer bangga",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Duta boleh, tapi komisi tetap saya potong buat nyicil tunggakan kamarmu dua bulan!",
+          "emo": "angry",
+          "gesture": "explain",
+          "dir": "tegas tanpa ampun",
+          "sfx": "sad_trombone",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aduh, Bu Darmi mah hitung-hitungannya tajam banget kayak silet warung.",
+          "emo": "sad",
+          "gesture": "facepalm_r",
+          "dir": "meringis kecewa",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Tapi Bayu, kardus di gudang semalam joget lagi. Dengungnya bikin tandon air getar.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "agak cemas melirik belakang",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Nah! Hari ini juga kita panggil Pak Harjo sama Bu Ningsih buat buka kardus itu live!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "antusias berapi-api",
+          "sfx": "pop",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gang_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "KABAR BAIK MENYEBAR...",
+      "cast": [
+        "sumi",
+        "gondo"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "ding",
+          "text": "Bu Sumi pamer stiker es lilin!"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "sumi",
+          "emo": "happy",
+          "gesture": "talk_r"
+        },
+        {
+          "do": "react",
+          "dur": 3.0,
+          "who": "gondo",
+          "emo": "angry",
+          "gesture": "cross",
+          "sfx": "boing"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "gondo",
+          "emo": "normal",
+          "to": "off_left"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "warung",
+      "time": "day",
+      "card": "JEMPUT PAK HARJO...",
+      "cast": [
+        "bayu",
+        "ningsih",
+        "harjo"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Permisi, Pak Harjo, Bu Ningsih! Saatnya menuntaskan misteri kardus empat juta!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "ceria menyapa dari depan etalase",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Baguslah! Warung saya sudah tenang sejak kardus itu pindah, jangan dibawa balik!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "ketus melotot ke suaminya",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "harjo",
+          "text": "Loh, Bapak kan sudah bilang dari episode satu, Bapak ndak pernah beli barang gaib!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "membela diri dengan ngotot",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Kang Ujang kurir sudah setuju saksiin lewat video call. Ayo ke teras kos sekarang!",
+          "emo": "talk",
+          "gesture": "point_r",
+          "dir": "mengajak mendesak",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Awas ya kalau isinya batu akik mahal, uang pensiun bulan depan saya sita habis!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "mengancam galak",
+          "sfx": "thump",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "harjo",
+          "text": "Walah Bu, boro-boro akik, megang uang seratus ribu aja Bapak ndak pernah megah.",
+          "emo": "sad",
+          "gesture": "shrug",
+          "dir": "menghela napas pasrah",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang Pak, netizen saya sudah siap nonton momen unboxing paling menegangkan ini!",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "tersenyum yakin pada kamera",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gudang",
+      "time": "day",
+      "mood": "spooky",
+      "card": "OPERASI EVAKUASI KARDUS...",
+      "cast": [
+        "bayu",
+        "karto"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "creak",
+          "text": "Kardusnya masih gemetar pelan!"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "at": "right",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "bayu"
+          ]
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "shock",
+          "gesture": "shock",
+          "sfx": "gulp"
+        },
+        {
+          "do": "walk",
+          "dur": 3.0,
+          "who": "karto",
+          "emo": "normal",
+          "to": "off_right"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "DETIK-DETIK UNBOXING...",
+      "cast": [
+        "bayu",
+        "darmi",
+        "ningsih",
+        "harjo"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "harjo",
+          "emo": "worried",
+          "gesture": "clasp"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Tiga, dua, satu! Gunting masuk lakban, dan kita buka kardus kutukan ini, guys!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "heboh dramatis ala unboxer",
+          "sfx": "creak",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Awas ada ular pitonnya, Bayu! Mundur dikit, jangan dekat-dekat meteran listrik!",
+          "emo": "worried",
+          "gesture": "cross",
+          "dir": "panik waspada",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Loh? Kok bentuknya kotak ada antenanya begini? Lampu kedap-kedip warna-warni!",
+          "emo": "shock",
+          "gesture": "point_r",
+          "dir": "kaget melotot melihat isi kotak",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Ini radio karaoke portabel merek Kenari Star! Tombol demo pabriknya kepencet!",
+          "emo": "shock",
+          "gesture": "phone_wave",
+          "dir": "tercengang mengangkat speaker",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "harjo",
+          "text": "Ada suratnya itu di dalam gabus! Coba baca, Bayu, kacamata Bapak ketinggalan.",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "penasaran menunjuk amplop",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Selamat ulang tahun Bapak dari Rian di rantau. Semoga suka karaoke lagu lawas!",
+          "emo": "happy",
+          "gesture": "talk_r",
+          "dir": "membaca isi kartu dengan haru",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "harjo",
+          "text": "Ya ampun, si Rian anak Lanang... Dia ingat ulang tahun bapaknya minggu lalu.",
+          "emo": "sad",
+          "gesture": "clasp",
+          "dir": "mata berkaca-kaca terharu",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Tapi kenapa tagihan kurirnya sampai empat juta tujuh ratus ribu rupiah?!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "teriak melengking menuntut penjelasan",
+          "sfx": "boing",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Di struknya tertulis promo flash sale empat puluh tujuh ribu, tapi toko salah ketik nol dua!",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "menunjukkan layar HP dan resi",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Oalah Gusti! Empat puluh tujuh ribu jadi empat juta gara-gara admin olshop ngantuk!",
+          "emo": "shock",
+          "gesture": "facepalm_r",
+          "dir": "geleng-geleng kepala tertawa",
+          "sfx": "sad_trombone",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kang Ujang barusan chat, sistem pusat sudah membatalkan selisihnya, lunas!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "lega bersorak gembira",
+          "sfx": "pop",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "dapur_kos",
+      "time": "night",
+      "mood": "fun",
+      "card": "KARAOKE SYUKURAN...",
+      "cast": [
+        "harjo",
+        "ningsih"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "ding",
+          "text": "Pak Harjo duet lagu dangdut!"
+        },
+        {
+          "do": "react",
+          "dur": 3.0,
+          "who": "harjo",
+          "emo": "happy",
+          "gesture": "both_out"
+        },
+        {
+          "do": "react",
+          "dur": 3.0,
+          "who": "ningsih",
+          "emo": "happy",
+          "gesture": "clasp",
+          "sfx": "giggle"
+        },
+        {
+          "do": "wait",
+          "dur": 2.0,
+          "emo": "normal"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "kind": "silent",
+      "set": "jemuran",
+      "time": "night",
+      "mood": "fun",
+      "card": "MALAM DI ATAP KOS...",
+      "cast": [
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "ding",
+          "text": "Es lilin laris, kardus beres!"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "at": "center",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": [
+            "bayu"
+          ]
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_r"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "off_left"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "pos_ronda",
+      "time": "night",
+      "card": "EPILOG GANG KENARI...",
+      "cast": [
+        "harjo",
+        "bayu"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        }
+      ],
+      "lines": [
+        {
+          "who": "harjo",
+          "text": "Matur nuwun ya Yu, speaker hadiah Rian sekarang dipakai Pak Karto setel lagu es lilin.",
+          "emo": "happy",
+          "gesture": "think_r",
+          "dir": "ramah tersenyum tulus",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Sama-sama, Pak! Yang penting nama baik Bapak bersih dan Bu Ningsih ndak cemberut lagi.",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "puas tersenyum santai",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "harjo",
+          "text": "Iya, tapi dengar-dengar gedung bioskop tua di ujung jalan tadi sore ada suara gamelan loh.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "berbisik misterius memancing rasa penasaran",
+          "enter": false,
+          "exit": false,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Bioskop tua berhantu? Wah, calon konten uji nyali sejuta penonton nih guys!",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "mata berbinar menatap kamera",
+          "sfx": "pop",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    }
+  ],
+  "id": "ep05",
+  "status": "voices_pending",
+  "arc": {
+    "id": "arc01",
+    "title": "Es Lilin Kos Darmi Viral",
+    "index": 4,
+    "total": 4
+  },
+  "final": true,
+  "written_wita": "2026-11-29 00:17",
+  "voice_missing": 12,
+  "voice_low_asr": []
+}

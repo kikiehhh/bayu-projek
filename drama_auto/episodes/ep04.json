@@ -599,7 +599,7 @@
     }
   ],
   "id": "ep04",
-  "status": "voices_pending",
+  "status": "ready",
   "arc": {
     "id": "arc01",
     "title": "Es Lilin Kos Darmi Viral",
@@ -608,6 +608,6 @@
   },
   "final": false,
   "written_wita": "2026-11-28 23:31",
-  "voice_missing": 7,
+  "voice_missing": 0,
   "voice_low_asr": []
 }

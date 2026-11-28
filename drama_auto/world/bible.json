@@ -88,7 +88,7 @@
   "look": "hantu putih bulat berseprai, mata besar, pipi merah muda jika malu",
   "personality": "tidak bisa bicara, hanya 'huuu~', kesepian, penakut sama hal-hal biasa (kecoak, WiFi), suka ikut nonton Bayu Vlog dari balik layar",
   "rule": "selalu tampil lewat langkah silent 'ghost' (tanpa suara dialog)",
-  "first_seen": null
+  "first_seen": "ep04"
  },
  "characters": {
   "bayu": {
@@ -98,7 +98,8 @@
     "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi",
     "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten",
     "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos",
-    "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak"
+    "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak",
+    "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri."
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -107,7 +108,8 @@
    "memory": [
     "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
     "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
-    "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi"
+    "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
+    "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi."
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa"
@@ -165,7 +167,8 @@
   },
   "ujang": {
    "memory": [
-    "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai"
+    "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai",
+    "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
    ],
    "wants": "paket cepat selesai dan rating bagus",
    "fears": "paket COD ditolak terus"
@@ -180,7 +183,8 @@
   "darmi|gondo": "saingan juragan kos",
   "harjo|ningsih": "suami-istri; Bu Ningsih lebih tegas soal uang, Pak Harjo sering kalah",
   "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
-  "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik"
+  "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
+  "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang."
  },
  "timeline": [
   {
@@ -202,6 +206,14 @@
   {
    "ep": "ep03",
    "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
+  },
+  {
+   "ep": "ep04",
+   "event": "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin."
+  },
+  {
+   "ep": "ep04",
+   "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
   }
  ],
  "running_gags": [

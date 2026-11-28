@@ -85,6 +85,40 @@
         "total": 4
       },
       "url": "https://youtu.be/lQQXtxgomI4"
+    },
+    {
+      "id": "ep04",
+      "title": "Gara-Gara Es Lilin Viral Kena Sidak Kelurahan! Kardus COD Ikut Pindah!",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto",
+        "ujang",
+        "ningsih"
+      ],
+      "sets": [
+        "kos_teras",
+        "gang_kos",
+        "kelurahan",
+        "warung",
+        "gang_kos",
+        "dapur_kos",
+        "gudang"
+      ],
+      "summary": "Surat misterius ternyata panggilan dari pihak kelurahan terkait izin usaha es lilin Kos Darmi yang viral. Setelah repot mengurus surat izin bersama Pak Karto dan Bu Darmi, Kang Ujang datang membawa kardus COD Pak Harjo yang masih bergerak karena Bu Ningsih menolak menyimpannya lagi di warung. Kardus akhirnya diamankan di gudang kos.",
+      "cliffhanger": "Malam hari di gudang kos, kardus COD bergetar semakin kencang tepat di sebelah freezer es lilin.",
+      "facts": [
+        "Surat misterius di episode tiga berisi panggilan kelurahan mengenai legalitas usaha es lilin.",
+        "Kardus COD empat koma tujuh juta milik Pak Harjo resmi dipindahkan dari warung Bu Ningsih ke gudang Kos Darmi.",
+        "Kardus dilarang dibuka sebelum ada kejelasan pembayaran dari Pak Harjo."
+      ],
+      "arc": {
+        "id": "arc01",
+        "title": "Es Lilin Kos Darmi Viral",
+        "index": 3,
+        "total": 4
+      }
     }
   ]
 }
