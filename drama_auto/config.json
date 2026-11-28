@@ -15,8 +15,8 @@
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
-    34,
-    44
+    26,
+    34
   ],
   "main_cast": [
     "darmi",
@@ -48,22 +48,32 @@
     "gang_kos",
     "pos_ronda",
     "jemuran",
-    "warung_kopi"
+    "warung_kopi",
+    "warung",
+    "ruang_tamu",
+    "jalan",
+    "pasar",
+    "kampus",
+    "kelurahan",
+    "taman",
+    "gedung_tua"
   ],
   "tts_keys": [
     "GEMINI_API_KEY_2",
     "GEMINI_API_KEY_3",
     "GEMINI_API_KEY"
   ],
-  "tts_max_requests_per_run": 18,
-  "premise_queue": [
-    "Lanjutan Eps.2: rekaman live Bayu di gudang ('hantunya Pak Karto', es lilin, nyolong listrik) ternyata viral. Bu Darmi murka nama kosnya jadi bahan ketawa, Bayu dikejar-kejar suruh hapus video, tapi pesanan es lilin Pak Karto malah membludak dan Bu Darmi diam-diam menikmati bagi hasilnya.",
-    "Bayu nekat bikin konten 'sehari jadi ibu kos' dan Bu Darmi menantangnya beneran mengurus kos sehari: tagih uang kos, benerin keran, menghadapi Pak Gondo juragan kos sebelah.",
-    "Pak Gondo, juragan kos sebelah yang pelit, mau merebut Bayu sebagai anak kos dengan promo wifi gratis, padahal wifinya nyolong dari Kos Darmi. Bayu membongkarnya lewat live.",
-    "Tole, keponakan Bu Darmi, dititipkan seminggu; Bayu menjadikannya co-host vlog, sampai Tole lebih viral dari Bayu.",
-    "Kevin, influencer saingan Bayu, pindah ke kos sebelah. Bayu dan Kevin adu konten, Bu Darmi dan Bu Sumi jadi juri dadakan."
-  ],
-  "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos, pede, banyak alasan, semua dijadikan konten). Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai sehari-hari, sedikit logat Jawa untuk Bu Darmi & Pak Karto. Lanjutkan kontinuitas dari episodes_log.json (cliffhanger episode terakhir wajib dibahas di awal).",
+  "tts_max_requests_per_run": 16,
+  "premise_queue": [],
+  "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos, pede, banyak alasan, semua dijadikan konten). Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Dunia Gang Kenari adalah dunia nyata yang konsisten: karakter ingat kejadian lalu. Cerita berbentuk ARC 3-4 episode yang tamat sebelum arc baru. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai sehari-hari, sedikit logat Jawa untuk Bu Darmi & Pak Karto. Dialog hemat, banyak adegan visual (silent).",
   "protagonist": "bayu",
-  "ready_buffer_target": 3
+  "ready_buffer_target": 3,
+  "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
+  "shorts_per_day": 1,
+  "short_slot_wita": "18:00",
+  "arc_length": [
+    3,
+    4
+  ],
+  "alert_on_failure": true
 }

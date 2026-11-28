@@ -1,0 +1,387 @@
+{
+ "_help": "Bank arc cerita (3-4 episode, tamat sebelum arc berikutnya). Dipakai berurutan oleh drama_world.py. Bisa ditambah manual; kalau stok habis/menipis, Gemini membuat arc baru dari bible.json.",
+ "arcs": [
+  {
+   "id": "arc02",
+   "title": "Uji Nyali Gedung Bioskop Lama",
+   "eps": 4,
+   "logline": "Bayu dapat tantangan sponsor: vlog uji nyali satu malam di gedung bioskop tua yang katanya berhantu. Dewi terpaksa ikut. Mereka bertemu Hantu Kenari yang ternyata kesepian dan penakut kecoak.",
+   "beats": [
+    "Bayu menerima tantangan 'uji nyali sejuta views', Bu Darmi melarang, Dewi dipaksa ikut; persiapan di kos dan warung kopi, info seram dari Bu Sumi.",
+    "Malam di gedung tua: suasana seram, suara-suara, tangga berderit; adegan lucu silent; Bayu bertemu Hantu Kenari pertama kali.",
+    "Hantu Kenari mengikuti mereka pulang diam-diam; kekacauan di kos, Pak Karto mengira itu pocong es lilin; Bayu menyembunyikan hantu.",
+    "Bu Darmi bertemu hantu, semua panik lalu damai; hantu diterima jadi 'penghuni kamar 6 gratis'; arc tamat."
+   ],
+   "sets": [
+    "kos_teras",
+    "warung_kopi",
+    "gedung_tua",
+    "gang_kos",
+    "kamar_bayu"
+   ],
+   "ghost": true,
+   "new_cast": []
+  },
+  {
+   "id": "arc03",
+   "title": "Sehari Jadi Ibu Kos",
+   "eps": 3,
+   "logline": "Bayu menantang diri jadi pengurus kos sehari karena meremehkan kerja Bu Darmi. Ternyata mengurus kos itu kacau, dan Pak Gondo ikut mengganggu.",
+   "beats": [
+    "Bayu bertaruh dengan Bu Darmi: sehari jadi ibu kos, kalau berhasil utang kosnya lunas; hari pertama tagih uang kos dan kran bocor.",
+    "Kekacauan: tagihan salah, anak kos protes, Pak Gondo menggoda anak kos dengan promo; Bayu hampir menyerah.",
+    "Bayu belajar menghargai Bu Darmi; Bu Darmi diam-diam membantu; taruhan berakhir imbang dan lucu."
+   ],
+   "sets": [
+    "kos_teras",
+    "dapur_kos",
+    "kamar_bayu",
+    "gang_kos",
+    "kelurahan"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc04",
+   "title": "Perang Wifi Gondo",
+   "eps": 3,
+   "logline": "Pak Gondo membuka promo wifi gratis untuk merebut anak kos, padahal nyolong dari Kos Darmi. Bayu membongkarnya lewat live dengan cara kocak.",
+   "beats": [
+    "Anak kos tergiur wifi gratis Kos Gondo; Bu Darmi panas; Bayu menyelidiki.",
+    "Bayu dan Dewi menyamar masuk Kos Gondo, menemukan kabel colongan; kejar-kejaran lucu.",
+    "Live bongkar wifi, warga ketawa, Pak Gondo malu dan terpaksa berdamai dengan syarat konyol."
+   ],
+   "sets": [
+    "gang_kos",
+    "kos_teras",
+    "jemuran",
+    "pos_ronda"
+   ],
+   "ghost": false,
+   "new_cast": [
+    "gondo"
+   ]
+  },
+  {
+   "id": "arc05",
+   "title": "Tole Si Co-Host Dadakan",
+   "eps": 3,
+   "logline": "Tole keponakan Bu Darmi dititipkan seminggu dan menjadi co-host Bayu Vlog, lalu lebih viral dari Bayu.",
+   "beats": [
+    "Tole datang bawa tas besar dan kebiasaan aneh; Bayu mengajak jadi co-host.",
+    "Video Tole viral di taman dan pasar; Bayu iri; Dewi jadi manajer Tole.",
+    "Bayu belajar berbagi panggung; Tole pulang; channel bertambah subscriber; arc tamat."
+   ],
+   "sets": [
+    "kos_teras",
+    "taman",
+    "pasar",
+    "kamar_bayu"
+   ],
+   "ghost": false,
+   "new_cast": [
+    "tole"
+   ]
+  },
+  {
+   "id": "arc06",
+   "title": "Kevin Si Influencer Pindahan",
+   "eps": 4,
+   "logline": "Kevin, influencer saingan Bayu, pindah ke kos sebelah dan mengajak adu konten; Bu Darmi dan Bu Sumi jadi juri dadakan.",
+   "beats": [
+    "Kevin datang bawa mobil dan ring light besar; tantangan adu konten tiga ronde.",
+    "Ronde satu dan dua: tantangan di pasar dan kampus; Bayu kalah gaya tapi menang hati warga.",
+    "Kevin curang dan terbongkar; Dewi menyelamatkan Bayu; Pak Karto berperan juri tak terduga.",
+    "Final di taman kota; Kevin sadar konten asli lebih bernilai; mereka jadi rival sehat."
+   ],
+   "sets": [
+    "gang_kos",
+    "pasar",
+    "kampus",
+    "taman",
+    "kos_teras"
+   ],
+   "ghost": false,
+   "new_cast": [
+    "kevin"
+   ]
+  },
+  {
+   "id": "arc07",
+   "title": "Paket Misterius Pak Harjo",
+   "eps": 3,
+   "logline": "Misteri isi paket COD empat koma tujuh juta atas nama Pak Harjo dari awal Bayu Vlog akhirnya dikuak.",
+   "beats": [
+    "Bayu menemukan resi lama paket; Pak Harjo canggung; Bu Ningsih curiga.",
+    "Penelusuran ke kantor ekspedisi dan kelurahan; ternyata hadiah kejutan dari anak Pak Harjo.",
+    "Isi paket terungkap dan lucu; warga gang berkumpul; Bu Ningsih menangis tertawa."
+   ],
+   "sets": [
+    "warung",
+    "ruang_tamu",
+    "jalan",
+    "kelurahan"
+   ],
+   "ghost": false,
+   "new_cast": [
+    "ningsih",
+    "harjo",
+    "ujang"
+   ]
+  },
+  {
+   "id": "arc08",
+   "title": "Lomba 17-an Gang Kenari",
+   "eps": 4,
+   "logline": "Panitia RT 05 menggelar lomba tujuh belasan; Bayu jadi seksi dokumentasi dan semua lomba berakhir kacau lucu.",
+   "beats": [
+    "Rapat panitia di pos ronda; Bu Darmi ketua, Bayu seksi dokumentasi.",
+    "Lomba balap karung dan panjat pinang dadakan; Pak Karto nekat ikut.",
+    "Lomba makan kerupuk, kejutan tamu; Pak Gondo curang.",
+    "Pembagian hadiah, kejutan dari warga; foto bersama; tamat."
+   ],
+   "sets": [
+    "pos_ronda",
+    "gang_kos",
+    "taman",
+    "kos_teras"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc09",
+   "title": "Kos Darmi Banjir",
+   "eps": 3,
+   "logline": "Hujan deras membuat gang tergenang; anak kos dan warga bergotong royong mengungsikan barang dan menyelamatkan stok es lilin.",
+   "beats": [
+    "Hujan tak berhenti, air masuk teras; semua sibuk menyelamatkan barang.",
+    "Pak Karto menyelamatkan freezer; Bayu live darurat; Bu Sumi menyebarkan kabar yang salah.",
+    "Air surut; warga makan bersama; Bu Darmi mengakui kerja keras Bayu."
+   ],
+   "sets": [
+    "kos_teras",
+    "gang_kos",
+    "gudang",
+    "dapur_kos"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc10",
+   "title": "Dewi Ujian Skripsi",
+   "eps": 3,
+   "logline": "Dewi harus sidang skripsi tapi takut; Bayu dan penghuni kos membantu latihan dengan cara absurd.",
+   "beats": [
+    "Dewi panik jadwal sidang besok; Bayu menawarkan latihan sidang di jemuran.",
+    "Latihan makin kacau: Bu Darmi jadi dosen penguji galak, Pak Karto jadi penguji ngantuk.",
+    "Hari sidang di kampus; Dewi lulus; kejutan kecil dari semua penghuni kos."
+   ],
+   "sets": [
+    "jemuran",
+    "kos_teras",
+    "kampus",
+    "kamar_bayu"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc11",
+   "title": "Pasar Kenari Dikuasai Tikus Gosip",
+   "eps": 3,
+   "logline": "Hoaks dari Bu Sumi bahwa harga cabai akan naik membuat pasar panik; Bayu mengejar sumber hoaks.",
+   "beats": [
+    "Gosip cabai naik, ibu-ibu borong; Bayu mencium kejanggalan.",
+    "Penelusuran dari warung ke pasar ke pos ronda; semua versi gosip berbeda.",
+    "Sumber hoaks terungkap: salah dengar; Bu Sumi minta maaf dengan gorengan."
+   ],
+   "sets": [
+    "warung_kopi",
+    "pasar",
+    "pos_ronda",
+    "warung"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc12",
+   "title": "Surat Cinta untuk Bu Darmi",
+   "eps": 3,
+   "logline": "Bu Darmi menerima surat cinta anonim; Pak Karto cemburu diam-diam; Bayu menyelidiki pengirimnya.",
+   "beats": [
+    "Surat cinta anonim tiba; Bu Darmi salah tingkah, Pak Karto gelisah.",
+    "Bayu dan Dewi mencari pengirim; tersangka Pak Gondo, Pak RT, tukang sayur.",
+    "Ternyata dikirim Pak Karto sendiri untuk ulang tahun pernikahan; Bu Darmi luluh."
+   ],
+   "sets": [
+    "kos_teras",
+    "warung_kopi",
+    "pasar",
+    "jemuran"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc13",
+   "title": "Bayu Jadi Tukang Ojek Sehari",
+   "eps": 3,
+   "logline": "Uang kos menunggak, Bayu nekat jadi ojek online sehari dan penumpangnya ternyata orang-orang gang sendiri.",
+   "beats": [
+    "Bayu daftar ojek demi bayar kos; penumpang pertama Bu Sumi yang cerewet.",
+    "Penumpang kampus, pasar, taman; kesasar dan salah antar; Dewi jadi navigator.",
+    "Bayu dapat uang cukup dan pelajaran; Bu Darmi memberi diskon sambil pura-pura galak."
+   ],
+   "sets": [
+    "jalan",
+    "pasar",
+    "kampus",
+    "taman",
+    "kos_teras"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc14",
+   "title": "Misteri Kulkas JANGAN DIAMBIL",
+   "eps": 3,
+   "logline": "Makanan di kulkas bersama hilang terus; Bayu membuat investigasi vlog detektif.",
+   "beats": [
+    "Tempe goreng Dewi hilang; semua saling curiga; Bayu buka investigasi live.",
+    "Pasang kamera di dapur; terekam bayangan misterius.",
+    "Pelakunya Pak Karto yang lapar tengah malam, atau ternyata Hantu Kenari? Akhir lucu."
+   ],
+   "sets": [
+    "dapur_kos",
+    "kos_teras",
+    "gudang",
+    "kamar_bayu"
+   ],
+   "ghost": true,
+   "new_cast": []
+  },
+  {
+   "id": "arc15",
+   "title": "Pak RT Lupa Sambutan",
+   "eps": 3,
+   "logline": "Pak RT mendadak sakit sebelum acara syukuran; Bayu terpaksa jadi MC dan memimpin acara kampung.",
+   "beats": [
+    "Pak RT sakit, Bayu ditunjuk jadi MC; dia belum pernah bicara depan banyak orang.",
+    "Latihan dengan Dewi dan Pak Karto; Bu Darmi memberi syarat konyol.",
+    "Acara syukuran: Bayu salah-salah lucu tapi hangat; warga mengapresiasi."
+   ],
+   "sets": [
+    "pos_ronda",
+    "kos_teras",
+    "taman",
+    "jemuran"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc16",
+   "title": "Gerobak Es Lilin Goes Viral",
+   "eps": 4,
+   "logline": "Es lilin Pak Karto mendapat tawaran kerja sama dari toko modern; Bu Darmi dan Bayu berebut jadi manajer bisnis.",
+   "beats": [
+    "Tawaran kerja sama datang lewat DM; Bu Darmi dan Bayu berebut posisi manajer.",
+    "Rapat di warung kopi, uji rasa di pasar, pesaing muncul.",
+    "Kekacauan produksi di gudang; Pak Karto turun tangan.",
+    "Pertemuan dengan toko di kantor kelurahan; kesepakatan lucu; tamat."
+   ],
+   "sets": [
+    "gudang",
+    "warung_kopi",
+    "pasar",
+    "kelurahan"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc17",
+   "title": "Lomba Konten Antar Kampus",
+   "eps": 3,
+   "logline": "Bayu ikut lomba konten kreator kampus untuk hadiah sejuta; Dewi jadi tim sukses; saingannya mahasiswa profesional.",
+   "beats": [
+    "Pendaftaran lomba di kampus; Bayu bukan mahasiswa, harus menyamar.",
+    "Syuting di pasar dan taman; Hantu Kenari tidak sengaja muncul di video.",
+    "Final: Bayu menang kategori favorit penonton dengan konten apa adanya."
+   ],
+   "sets": [
+    "kampus",
+    "pasar",
+    "taman",
+    "kamar_bayu"
+   ],
+   "ghost": true,
+   "new_cast": []
+  },
+  {
+   "id": "arc18",
+   "title": "Malam Takbiran Kenari Tanpa Listrik",
+   "eps": 3,
+   "logline": "Listrik padam saat acara kampung; warga mengandalkan lampu senter, genset Pak Karto, dan kreativitas Bayu.",
+   "beats": [
+    "Listrik padam di seluruh gang; Bu Darmi panik karena token; Bayu live pakai power bank.",
+    "Pak Karto menyalakan genset es lilin; warga berkumpul di pos ronda.",
+    "Acara kampung berlangsung romantis lucu dengan lampu senter; listrik kembali; tamat."
+   ],
+   "sets": [
+    "kos_teras",
+    "pos_ronda",
+    "gang_kos",
+    "gudang"
+   ],
+   "ghost": false,
+   "new_cast": []
+  },
+  {
+   "id": "arc19",
+   "title": "Anak Kos Baru Kamar 5",
+   "eps": 4,
+   "logline": "Penghuni baru kamar 5 tampak misterius; Bayu curiga dia buronan; ternyata penulis novel yang riset.",
+   "beats": [
+    "Penghuni baru tak pernah keluar siang; Bayu mulai berspekulasi di vlog.",
+    "Dewi dan Bayu mengintip; salah paham dengan Bu Sumi; Pak Gondo ikut campur.",
+    "Penghuni baru ternyata penulis misteri yang menjadikan warga bahan cerita.",
+    "Semua jadi tokoh di novelnya; Bu Darmi minta bagian royalti; tamat."
+   ],
+   "sets": [
+    "kos_teras",
+    "jemuran",
+    "warung_kopi",
+    "gang_kos"
+   ],
+   "ghost": false,
+   "new_cast": [
+    "rara"
+   ]
+  },
+  {
+   "id": "arc20",
+   "title": "Bayu Ulang Tahun Tanpa Dirayakan",
+   "eps": 3,
+   "logline": "Semua orang pura-pura lupa ulang tahun Bayu demi kejutan, tapi Bayu mengira dirinya dikucilkan.",
+   "beats": [
+    "Pagi hari tidak ada yang menyapa; Bayu bingung dan mencurigai semua orang.",
+    "Bayu keliling pasar, kampus, taman mencari alasan; warga pura-pura sibuk.",
+    "Kejutan di jemuran dengan es lilin bentuk kue; Bayu menangis tertawa."
+   ],
+   "sets": [
+    "kos_teras",
+    "pasar",
+    "taman",
+    "jemuran"
+   ],
+   "ghost": false,
+   "new_cast": []
+  }
+ ]
+}

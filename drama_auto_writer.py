@@ -21,7 +21,10 @@ A = ROOT / "drama_auto"
 EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk"]
 GESTURES = sorted(g for g in R.GESTURES if g not in ("hold_box", "box_offer"))
 SFX = ["boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep"]
-SETS_DESC = {
+SETS_DESC = {   # fallback descriptions; the live list comes from drama_auto/world/bible.json places
+    "warung": "warung sembako Bu Ningsih", "ruang_tamu": "ruang tamu rumah warga", "jalan": "jalan raya depan gang",
+    "pasar": "pasar tradisional", "kampus": "halaman kampus", "kelurahan": "kantor RT/kelurahan", "taman": "taman kota",
+    "gedung_tua": "gedung bioskop tua terbengkalai (malam, seram-lucu)",
     "kos_teras": "teras depan Kos Darmi (pintu-pintu kamar, meteran token listrik, bangku panjang)",
     "gudang": "gudang belakang kos (freezer es lilin Pak Karto, rak barang bekas, bohlam) - cocok malam",
     "dapur_kos": "dapur bersama kos (kompor, rice cooker, kulkas bersama 'JANGAN DIAMBIL!', jadwal piket)",
@@ -58,8 +61,8 @@ def llm(system: str, user: str, log=print, rounds: int = 4) -> str:
 
 def _llm_once(system: str, user: str, log=print) -> str:
     errs = []
-    keys = [(kv, os.environ.get(kv, "").strip()) for kv in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")]
-    keys = [(kv, k) for kv, k in keys if k]
+    import drama_keys
+    keys = drama_keys.gemini_keys()
     for model in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
         for kv, key in keys:
             try:
@@ -107,19 +110,78 @@ def extract_json(txt: str) -> dict:
     return json.loads(txt[i:j + 1])
 
 
-def build_prompt(ep_num: int, premise: str | None):
+def _places(cfg):
+    import drama_world as Wd
+    out = {}
+    for p in Wd.bible().get("places", []):
+        out[p["id"]] = f"{p['name']} - {p['desc']}"
+    for k, v in SETS_DESC.items():
+        out.setdefault(k, v)
+    en = set(cfg.get("sets_enabled", out))
+    return {k: v for k, v in out.items() if k in en and k in R_SETS()}
+
+
+def R_SETS():
+    import drama_sets
+    import drama_sets_extra  # noqa: F401  (registers extra + world sets)
+    return set(drama_sets.SETS)
+
+
+STEPS_DOC = (
+    'Langkah SILENT (tanpa suara/dialog, tidak memakai kuota suara): {"do": "react|walk|ghost|caption|wait", "who": "id", '
+    '"emo": "...", "gesture": "...", "dur": detik 1-5, "sfx": "...", "to": "left|center|right|off_left|off_right" (walk), '
+    '"at": "left|center|right" (ghost), "mood": "spooky|cute|shy|angry" (ghost), "reactors": ["id"] (ghost), "text": "teks pendek maks 34 huruf" (caption)}. '
+    "react = ekspresi/reaksi karakter; walk = berjalan masuk/keluar/pindah; ghost = Hantu Kenari melayang muncul (lucu, tanpa bicara); "
+    "caption = teks lucu di layar; wait = jeda suasana."
+)
+
+
+def est_seconds(ep: dict) -> float:
+    """Rough runtime estimate: ~4 s per spoken line + silent steps + cards + fixed parts."""
+    t = 2.3 + 5.0 + 3.5 + (3.6 if ep.get("recap") else 0)
+    for sc in ep.get("scenes", []):
+        t += 2.2 if sc.get("card") else 0
+        lines = sc.get("lines") or []
+        t += 4.0 * len(lines)
+        t += sum(float(x.get("dur", 1.5)) for x in sc.get("steps") or []) + sum(float(x.get("dur", 1.5)) for x in sc.get("intro") or [])
+        t += sum(float(x.get("dur", 1.5)) for l in lines for x in l.get("after") or [])
+        if not any(l.get("after") for l in lines):
+            t += 1.4 * (len(lines) // 3)
+        t += 0.8
+    return t
+
+
+def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
+    import drama_world as Wd
     cfg, roster, log_ = load("config.json"), load("roster.json")["cast"], load("episodes_log.json")
     allowed = set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))
     cast_txt = "\n".join(
         f"- id={c['id']} | {c['name']} ({c['age']} th) | {c['role']} | {c['bio']} | ciri ucapan: " + " / ".join(c["catchphrases"])
         for c in roster if c["id"] in allowed)
-    sets = [s for s in cfg.get("sets_enabled", SETS_DESC) if s in SETS_DESC]
-    sets_txt = "\n".join(f"- {s}: {SETS_DESC[s]}" for s in sets)
-    eps = log_["episodes"][-4:]
+    places = _places(cfg)
+    sets_txt = "\n".join(f"- {s}: {d}" for s, d in places.items())
+    eps = log_["episodes"][-3:]
     hist = "\n".join(f"Eps.{int(e['id'][2:])} \"{e['title']}\": {e['summary']} CLIFFHANGER: {e.get('cliffhanger', '-')}" for e in eps)
-    facts = sorted({f for e in log_["episodes"] for f in e.get("facts", [])})
+    facts = sorted({f for e in log_["episodes"][-12:] for f in e.get("facts", [])})
     used_backup = sorted({c for e in log_["episodes"] for c in e.get("cast", []) if c in cfg.get("backup_cast_enabled", [])})
-    lo, hi = cfg.get("target_lines", [34, 44])
+    lo, hi = cfg.get("target_lines", [26, 34])
+    world = Wd.world_context(set(allowed))
+    if arc_ctx:
+        a, idx, total, last = arc_ctx["arc"], arc_ctx["index"], arc_ctx["total"], arc_ctx["is_last"]
+        beats = a.get("beats", [])
+        arc_txt = (f"ARC CERITA: \"{a['title']}\" - {a.get('logline', '')}\n"
+                   f"Ini episode {idx} dari {total} untuk arc ini (Eps.{ep_num}). RENCANA ARC: " +
+                   " || ".join(f"[{i + 1}] {b}" for i, b in enumerate(beats)) +
+                   f"\nTULIS HANYA bagian [{idx}]. " +
+                   ("INI EPISODE PENUNTAS: selesaikan SEMUA konflik arc, ending hangat dan lucu, JANGAN akhiri dengan cliffhanger; "
+                    "boleh teaser ringan untuk cerita baru berbeda di baris akhir." if last else
+                    "Akhiri dengan cliffhanger kecil yang menyambung ke bagian berikutnya; JANGAN selesaikan arc."))
+        if idx == 1 and ep_num > 2:
+            arc_txt += " Karena ini arc BARU, mulai dengan situasi baru (tidak perlu menyambung cliffhanger lama; boleh sebut singkat arc sebelumnya sudah beres)."
+        if a.get("ghost"):
+            arc_txt += " Arc ini boleh memunculkan Hantu Kenari lewat langkah silent 'ghost'."
+    else:
+        arc_txt = f"PREMIS EPISODE INI: {premise or 'Bebas, berpusat pada Bayu.'}"
     system = (
         "Kamu penulis naskah serial kartun komedi YouTube berbahasa Indonesia. Tulis naskah ORISINAL, lucu, natural, "
         "dengan dialog sehari-hari yang hidup (bukan bahasa baku/terjemahan). Jangan menjiplak karya/channel lain. "
@@ -127,31 +189,37 @@ def build_prompt(ep_num: int, premise: str | None):
     user = f"""SERIAL: {cfg['series']} (channel {cfg.get('channel_name', '')}). Episode ke-{ep_num}.
 ATURAN SERIAL: {cfg.get('notes_for_writer', '')}
 
+{world}
+
 PEMERAN (pakai id persis):
 {cast_txt}
 
-LATAR yang tersedia (pakai id persis):
+LATAR yang tersedia (pakai id persis; VARIASIKAN, jangan hanya di kos):
 {sets_txt}
 
-EPISODE SEBELUMNYA (kontinuitas, WAJIB nyambung; buka episode ini dengan menindaklanjuti cliffhanger terakhir):
+EPISODE SEBELUMNYA (kontinuitas, WAJIB nyambung bila masih satu arc; tindak lanjuti cliffhanger terakhir):
 {hist}
-FAKTA DUNIA CERITA: {'; '.join(facts)}
+FAKTA DUNIA CERITA: {'; '.join(facts[-40:])}
 Pemeran cadangan yang sudah pernah muncul: {', '.join(used_backup) or '-'}
 
-PREMIS EPISODE INI: {premise or 'Bebas, tapi berpusat pada Bayu dan kehidupan kos; lanjutkan cliffhanger terakhir.'}
+{arc_txt}
 
 KETENTUAN:
-- Tokoh utama Bayu: dia muncul di setiap scene dan punya dialog terbanyak.
-- 2 sampai 4 scene, total {lo}-{hi} baris dialog, durasi sekitar 2,5-3,5 menit.
-- Maksimal {cfg.get('max_cast_per_episode', 5)} karakter per episode, maksimal 4 di satu scene; maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul.
-- Setiap baris maksimal 110 karakter, satu kalimat/ucapan pendek yang enak diucapkan. Tulis angka dengan huruf. Tanpa emoji, tanpa tanda kurung.
+- Tokoh utama Bayu: dia muncul di setiap scene dialog dan punya dialog terbanyak. Karakter harus ingat kejadian lalu (lihat INGATAN) dan bersikap konsisten.
+- Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi adegan SILENT (reaksi, jalan, hantu, gag visual, pemandangan, caption lucu).
+- Struktur: 2-4 scene dialog + 2-3 scene silent (kind "silent", tiap scene silent 6-12 langkah, 15-35 detik, ganti latar yang menarik) = 4-8 scene. Total durasi langkah silent (semua scene silent + intro + after) minimal 100 detik. Boleh juga "intro" (langkah silent sebelum dialog scene) dan "after" (langkah silent setelah satu baris, mis. reaksi pendengar).
+- {STEPS_DOC}
+- Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 4 di satu scene; maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
+- Setiap baris dialog maksimal 110 karakter, satu kalimat/ucapan pendek yang enak diucapkan. Tulis angka dengan huruf. Tanpa emoji, tanpa tanda kurung.
 - Lucu: salah paham, sindiran, running gag, catchphrase, punchline di akhir scene. Bersih, ramah keluarga, tanpa SARA/politik/kekerasan/kata kasar.
-- Akhiri episode dengan cliffhanger kecil atau punchline + pertanyaan untuk penonton.
 - emo salah satu dari: {', '.join(EMOS)}. gesture salah satu dari: {', '.join(GESTURES)}.
 - sfx (opsional) salah satu dari: {', '.join(SFX)}.
-- "dir" = arahan suara singkat (emosi, tempo, volume) dalam bahasa Indonesia.
+- "dir" = arahan suara singkat (emosi, tempo, volume). Bisikan HANYA bila situasi adegan memang menuntut berbisik (mengendap, takut ketahuan) dan tulis kata "bisik" di dir; baris lain jangan berbisik.
 - "enter": true pada baris pertama tokoh yang masuk ke scene di tengah adegan; "exit": true jika tokoh pergi setelah baris itu.
 - time: "day" atau "night". card (opsional) = teks transisi pendek seperti "SORE HARINYA..." sebelum scene.
+- "recap": satu kalimat ringkas (maks 56 huruf, KAPITAL boleh) tentang apa yang terjadi sebelumnya (kosongkan bila arc baru).
+- "short": momen paling lucu 2-5 baris berurutan DALAM SATU scene dialog (untuk dipotong jadi YouTube Shorts ~30 detik): {{"scene": indeks scene (mulai 0, hitung semua scene termasuk silent), "from_line": indeks baris, "to_line": indeks baris, "hook": "teks pancingan maks 34 huruf KAPITAL"}}.
+- "memory": 2-4 hal baru yang akan DIINGAT karakter (who + remembers). "relations": perubahan hubungan (a, b, note), boleh kosong. "events": 1-3 kejadian penting untuk catatan dunia.
 
 SKEMA JSON:
 {{"title": "judul pendek episode (maks 40 huruf, KAPITAL)",
@@ -160,31 +228,47 @@ SKEMA JSON:
  "description": "deskripsi YouTube 2-4 kalimat, bahasa santai",
  "tags": ["8-12 tag"],
  "end_question": "pertanyaan untuk penonton (maks 40 huruf, KAPITAL)",
- "summary": "ringkasan cerita 2-3 kalimat untuk log kontinuitas",
+ "recap": "...", "summary": "ringkasan cerita 2-3 kalimat untuk log kontinuitas",
  "cliffhanger": "cliffhanger/akhir episode 1 kalimat",
  "facts": ["fakta baru penting untuk episode berikutnya"],
- "scenes": [{{"set": "id latar", "time": "day", "card": "", "cast": ["bayu", "..."],
-   "lines": [{{"who": "bayu", "text": "...", "emo": "happy", "gesture": "phone_r", "dir": "...", "sfx": "", "enter": false, "exit": false}}]}}]}}
+ "memory": [{{"who": "id", "remembers": "..."}}], "relations": [{{"a": "id", "b": "id", "note": "..."}}], "events": ["..."],
+ "short": {{"scene": 0, "from_line": 0, "to_line": 2, "hook": "..."}},
+ "scenes": [
+  {{"set": "id latar", "time": "day", "card": "", "cast": ["bayu", "..."], "intro": [langkah silent opsional],
+    "lines": [{{"who": "bayu", "text": "...", "emo": "happy", "gesture": "phone_r", "dir": "...", "sfx": "", "enter": false, "exit": false, "after": [langkah silent opsional]}}]}},
+  {{"kind": "silent", "set": "id latar", "time": "night", "mood": "fun|spooky", "card": "SEMENTARA ITU...", "cast": ["id", "..."], "steps": [langkah silent], "lines": []}}
+ ]}}
 """
     return system, user
 
 
 def validate(ep: dict) -> list[str]:
+    import drama_auto_stage as ST
     cfg, roster = load("config.json"), {c["id"] for c in load("roster.json")["cast"]}
     allowed = (set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))) & roster & set(R.CAST)
-    sets = set(cfg.get("sets_enabled", SETS_DESC)) & set(SETS_DESC)
+    sets = set(_places(cfg))
     errs = []
     for k in ("title", "yt_title", "thumb_text", "description", "summary", "scenes"):
         if not ep.get(k):
             errs.append(f"missing {k}")
     scenes = ep.get("scenes") or []
-    if not 2 <= len(scenes) <= 4:
-        errs.append(f"need 2-4 scenes, got {len(scenes)}")
+    dscenes = [s for s in scenes if s.get("kind") != "silent"]
+    sscenes = [s for s in scenes if s.get("kind") == "silent"]
+    if not 2 <= len(dscenes) <= 4:
+        errs.append(f"need 2-4 dialog scenes, got {len(dscenes)}")
+    if not 4 <= len(scenes) <= 8:
+        errs.append(f"need 4-8 scenes in total, got {len(scenes)}")
+    if len(sscenes) < 2:
+        errs.append("need at least 2 silent scenes (kind: silent) with 6-12 steps each")
     cast, n, nb = set(), 0, {}
-    lo, hi = cfg.get("target_lines", [34, 44])
+    lo, hi = cfg.get("target_lines", [26, 34])
     for si, sc in enumerate(scenes):
         if sc.get("set") not in sets:
             errs.append(f"scene {si}: unknown set {sc.get('set')}")
+        if sc.get("kind") == "silent":
+            if len(sc.get("steps") or []) < 4:
+                errs.append(f"scene {si}: silent scene needs >= 6 steps")
+            continue
         lines = sc.get("lines") or []
         if not lines:
             errs.append(f"scene {si}: no lines")
@@ -206,17 +290,30 @@ def validate(ep: dict) -> list[str]:
             nb[w] = nb.get(w, 0) + 1
             n += 1
     if not lo - 4 <= n <= hi + 6:
-        errs.append(f"need {lo}-{hi} lines, got {n}")
+        errs.append(f"need {lo}-{hi} dialogue lines, got {n}")
     if len(cast) > cfg.get("max_cast_per_episode", 5) + 1:
-        errs.append(f"too many characters: {sorted(cast)}")
+        errs.append(f"too many speaking characters: {sorted(cast)}")
     if nb and max(nb, key=nb.get) != "bayu":
         errs.append("Bayu must have the most lines")
+    try:
+        probe = sanitize(json.loads(json.dumps(ep)))
+        est = est_seconds(probe)
+        if est < 250:
+            errs.append(f"episode too short (~{est:.0f}s); add silent scenes/steps/reactions until ~270-400 s (4.5-6.5 min)")
+        elif est > 500:
+            errs.append(f"episode too long (~{est:.0f}s); trim silent steps to <= 420 s")
+    except Exception as e:  # noqa
+        errs.append(f"structure error: {type(e).__name__}: {e}")
     return errs
 
 
 def sanitize(ep: dict) -> dict:
+    import drama_auto_stage as ST
+    gestures = set(R.GESTURES)
     for sc in ep["scenes"]:
         sc["time"] = "night" if sc.get("time") == "night" else "day"
+        sc.setdefault("lines", [])
+        sc["card"] = (sc.get("card") or "").strip()[:60]
         for l in sc["lines"]:
             l["text"] = re.sub(r"\s+", " ", l["text"]).strip()
             if l.get("emo") not in EMOS:
@@ -231,15 +328,44 @@ def sanitize(ep: dict) -> dict:
             if l.get("sfx") not in SFX:
                 l["sfx"] = ""
             l["dir"] = (l.get("dir") or "").strip()[:160]
-        sc["cast"] = list(dict.fromkeys([l["who"] for l in sc["lines"]] + [c for c in sc.get("cast", []) if c in R.CAST]))[:4]
+        spoken = [l["who"] for l in sc["lines"]]
+        extra = [c for c in (sc.get("cast") or []) if c in R.CAST]
+        if sc.get("kind") == "silent":
+            sc["mood"] = "spooky" if sc.get("mood") == "spooky" else "fun"
+            stepw = [x.get("who") for x in sc.get("steps") or [] if isinstance(x, dict)]
+            reac = [r for x in sc.get("steps") or [] if isinstance(x, dict) for r in (x.get("reactors") or [])]
+            ids = [c for c in dict.fromkeys(extra + stepw + reac) if c in R.CAST][:4]
+            sc["cast"] = ids or ["bayu"]
+            sc["steps"] = ST.sanitize_steps(sc.get("steps"), set(sc["cast"]), EMOS, gestures, max_total=40.0)
+        else:
+            sc["cast"] = list(dict.fromkeys(spoken + extra))[:4]
+            sc["intro"] = ST.sanitize_steps(sc.get("intro"), set(sc["cast"]), EMOS, gestures, max_total=8.0)
+            for l in sc["lines"]:
+                l["after"] = ST.sanitize_steps(l.get("after"), set(sc["cast"]), EMOS, gestures, max_total=4.0)
+                if not l["after"]:
+                    l.pop("after", None)
+            if not sc["intro"]:
+                sc.pop("intro", None)
     ep["title"] = ep["title"].upper()[:44]
     ep["thumb_text"] = ep["thumb_text"].upper()[:26]
     ep["end_question"] = (ep.get("end_question") or "MENURUT KAMU GIMANA?").upper()[:44]
+    ep["recap"] = (ep.get("recap") or "").strip()[:60]
+    sh = ep.get("short") or {}
+    ok = (isinstance(sh, dict) and isinstance(sh.get("scene"), int) and 0 <= sh["scene"] < len(ep["scenes"])
+          and ep["scenes"][sh["scene"]].get("kind") != "silent")
+    if ok:
+        n = len(ep["scenes"][sh["scene"]]["lines"])
+        a, b = int(sh.get("from_line", 0)), int(sh.get("to_line", 0))
+        ok = 0 <= a <= b < n and b - a <= 6
+    ep["short"] = dict(scene=sh["scene"], from_line=a, to_line=b, hook=str(sh.get("hook", ""))[:34].upper()) if ok else None
+    for k in ("memory", "relations", "events"):
+        if not isinstance(ep.get(k), list):
+            ep[k] = []
     return ep
 
 
-def write_episode(ep_num: int, premise: str | None, log=print, attempts=4) -> dict:
-    system, user = build_prompt(ep_num, premise)
+def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_ctx: dict | None = None) -> dict:
+    system, user = build_prompt(ep_num, premise, arc_ctx)
     fb = ""
     for a in range(attempts):
         txt = llm(system, user + fb, log)

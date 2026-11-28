@@ -295,3 +295,11 @@ SETS.update(EXTRA)
 ROOMS = {"dapur_kos": "indoor", "kamar_bayu": "indoor", "gang_kos": "outdoor", "pos_ronda": "outdoor",
          "jemuran": "outdoor", "warung_kopi": "outdoor"}
 LAMPS = {"pos_ronda": (960, 490), "warung_kopi": (960, 420), "dapur_kos": (960, 60)}
+
+
+# register the extra "world" sets (old building, market, campus, village office, park)
+import drama_sets_more as _more  # noqa: E402
+
+SETS.update(_more.MORE)
+ROOMS.update(_more.ROOMS)
+LAMPS.update(_more.LAMPS)

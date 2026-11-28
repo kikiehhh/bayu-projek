@@ -131,7 +131,89 @@
           "enter": false,
           "exit": true
         }
+      ],
+      "intro": [
+        {
+          "do": "caption",
+          "text": "KEESOKAN HARINYA",
+          "dur": 1.6
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dur": 1.6,
+          "sfx": "ding"
+        }
       ]
+    },
+    {
+      "kind": "silent",
+      "set": "pasar",
+      "time": "day",
+      "mood": "fun",
+      "card": "SEMENTARA ITU, DI PASAR...",
+      "cast": [
+        "karto",
+        "sumi",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "who": "karto",
+          "to": "center",
+          "dur": 2.5
+        },
+        {
+          "do": "react",
+          "who": "karto",
+          "emo": "smug",
+          "gesture": "cup_explain",
+          "dur": 1.8
+        },
+        {
+          "do": "walk",
+          "who": "sumi",
+          "to": "right",
+          "dur": 2.2
+        },
+        {
+          "do": "react",
+          "who": "sumi",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dur": 1.8,
+          "sfx": "giggle"
+        },
+        {
+          "do": "caption",
+          "text": "ES LILIN VIRAL! ANTRI PANJANG!",
+          "dur": 2.4
+        },
+        {
+          "do": "react",
+          "who": "karto",
+          "emo": "worried",
+          "dur": 1.8,
+          "sfx": "gulp"
+        },
+        {
+          "do": "walk",
+          "who": "dewi",
+          "to": "left",
+          "dur": 2.0
+        },
+        {
+          "do": "react",
+          "who": "dewi",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dur": 1.6
+        }
+      ],
+      "lines": []
     },
     {
       "set": "kos_teras",
@@ -297,6 +379,129 @@
       ]
     },
     {
+      "kind": "silent",
+      "set": "gudang",
+      "time": "night",
+      "mood": "fun",
+      "card": "MALAM ITU, PABRIK ES LILIN DADAKAN...",
+      "cast": [
+        "karto",
+        "bayu",
+        "darmi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "who": "karto",
+          "to": "left",
+          "dur": 2.0
+        },
+        {
+          "do": "react",
+          "who": "karto",
+          "emo": "worried",
+          "dur": 1.8,
+          "sfx": "gulp"
+        },
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "center",
+          "dur": 2.0
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dur": 1.8,
+          "sfx": "ding"
+        },
+        {
+          "do": "walk",
+          "who": "darmi",
+          "to": "right",
+          "dur": 2.2
+        },
+        {
+          "do": "react",
+          "who": "darmi",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dur": 2.2,
+          "sfx": "ding"
+        },
+        {
+          "do": "caption",
+          "text": "UNTUNG BERLIPAT!",
+          "dur": 2.0
+        },
+        {
+          "do": "react",
+          "who": "karto",
+          "emo": "sad",
+          "gesture": "clasp",
+          "dur": 2.0,
+          "sfx": "sad_trombone"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "kind": "silent",
+      "set": "jemuran",
+      "time": "day",
+      "mood": "fun",
+      "card": "SORE ITU, DI JEMURAN...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "lines": [],
+      "steps": [
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "center",
+          "dur": 2.2
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dur": 1.8,
+          "sfx": "ding"
+        },
+        {
+          "do": "walk",
+          "who": "dewi",
+          "to": "left",
+          "dur": 2.0
+        },
+        {
+          "do": "caption",
+          "text": "PENONTON LIVE: SERATUS!",
+          "dur": 2.2
+        },
+        {
+          "do": "react",
+          "who": "dewi",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dur": 1.8,
+          "sfx": "giggle"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dur": 2.0
+        }
+      ]
+    },
+    {
       "set": "kos_teras",
       "time": "day",
       "card": "SORE HARINYA...",
@@ -443,5 +648,46 @@
   "id": "ep03",
   "status": "script",
   "premise": "Lanjutan Eps.2: rekaman live Bayu di gudang ('hantunya Pak Karto', es lilin, nyolong listrik) ternyata viral. Bu Darmi murka nama kosnya jadi bahan ketawa, Bayu dikejar-kejar suruh hapus video, tapi pesanan es lilin Pak Karto malah membludak dan Bu Darmi diam-diam menikmati bagi hasilnya.",
-  "written_wita": "2026-11-27 23:29"
+  "written_wita": "2026-11-27 23:29",
+  "recap": "Live gudang Bayu bocor: Bu Darmi murka, Pak Karto pasrah",
+  "arc": {
+    "id": "arc01",
+    "index": 2,
+    "total": 4
+  },
+  "short": {
+    "scene": 5,
+    "from_line": 3,
+    "to_line": 6,
+    "hook": "KOMISI BAYU DIPOTONG?!"
+  },
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos"
+    },
+    {
+      "who": "darmi",
+      "remembers": "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi"
+    },
+    {
+      "who": "sumi",
+      "remembers": "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
+    },
+    {
+      "who": "karto",
+      "remembers": "Es lilin kebanjiran pesanan, laku seratus biji sehari"
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "darmi",
+      "note": "Bu Darmi mengandalkan Bayu sebagai pemasar es lilin, tapi komisinya dipotong tunggakan"
+    }
+  ],
+  "events": [
+    "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari",
+    "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
+  ]
 }

@@ -15,6 +15,7 @@ SFX: synthesised in numpy here (no third-party samples).
 from __future__ import annotations
 
 import argparse
+import json
 import asyncio
 import hashlib
 import math
@@ -968,6 +969,18 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 pop = min(1.0, ((t - f["t0"]) % 0.5) / 0.08)
                 ft = _font(FONT_T, int(64 * sc * (0.7 + 0.3 * pop)) + 1)
                 _outlined_text(d, (sx + (90 + 40 * (n % 2)) * sc, sy - (90 + 30 * n) * sc), "TIT!", ft, (255, 90, 70), max(2, int(5 * sc)))
+        elif k == "ghost":
+            import drama_ghost
+            pp = f["p"]
+            pz = S.get("_post", (1.0, 0, 0))[0]
+            gx = pp.get("x", 960) + (pp.get("x1", pp.get("x", 960)) - pp.get("x", 960)) * u
+            gy = pp.get("y", 560) + (pp.get("y1", pp.get("y", 560)) - pp.get("y", 560)) * u
+            sx = ((gx - cx) * z) * pz + W / 2
+            sy = ((gy - cy) * z) * pz + H / 2
+            al = 0.88 * min(1.0, u * 5) * min(1.0, (1 - u) * 5)
+            drama_ghost.draw_ghost(frame, sx, sy, pp.get("size", 1.0) * z * pz * 0.9, t, pp.get("mood", "spooky"), al,
+                                   pp.get("flip", False), pp.get("look", 0.0))
+            d = ImageDraw.Draw(frame, "RGBA")
         elif k == "text":
             f2 = _font(FONT_B, 54)
             a = int(255 * min(1, u * 4) * min(1, (1 - u) * 4))
@@ -983,7 +996,7 @@ def bersambung(frame, u):
     slide = ease(min(1, u * 3))
     f = _font(FONT_T, 150)
     x = -700 + (W / 2 + 700) * slide
-    _outlined_text(d, (x, H / 2 - 40), "BERSAMBUNG...", f, (255, 214, 70), 10)
+    _outlined_text(d, (x, H / 2 - 40), EPMETA.get("cont") or "BERSAMBUNG...", f, (255, 214, 70), 10)
     if u > 0.35:
         f2 = _font(FONT_B, 54)
         _outlined_text(d, (W / 2, H / 2 + 100), EPMETA.get("next") or "Nantikan Part 2!", f2, (255, 255, 255), 6)
@@ -1073,7 +1086,19 @@ def render_card(t, S):
     a = min(1.0, u / 0.35) * min(1.0, (dur - u) / 0.35)
     d.rectangle([0, 0, W, H], fill=(10, 8, 20, int(90 * a)))
     pop = ease_out_back(min(1.0, u / 0.45))
-    _outlined_text(d, (W / 2, H / 2), S["text"], _font(FONT_T, int(120 * pop) + 1), (255, 214, 70), 10)
+    txt = S["text"]
+    lines = [txt]
+    f = _font(FONT_T, 120)
+    if d.textlength(txt, font=f) > W - 200:      # long card (recap): wrap to two lines and shrink to fit
+        words = txt.split()
+        best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))), default=0)
+        lines = [" ".join(words[:best]), " ".join(words[best:])] if best else [txt]
+    size = 120
+    while size > 44 and max(d.textlength(l, font=_font(FONT_T, size)) for l in lines) > W - 200:
+        size -= 6
+    size = int(size * (pop if len(lines) == 1 else 1.0)) + 1
+    for i, l in enumerate(lines):
+        _outlined_text(d, (W / 2, H / 2 + (i - (len(lines) - 1) / 2) * (size * 1.25)), l, _font(FONT_T, size), (255, 214, 70), 10)
     return fr
 
 
@@ -1488,6 +1513,7 @@ def main():
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--episode", default="drama_episode1")
+    ap.add_argument("--marks", default="", help="write the spoken-line timeline (t0,t1,cid,text) as JSON")
     ap.add_argument("--strict", action="store_true", help="abort if any voice line is missing (no silent/robotic fallback)")
     args = ap.parse_args()
     import importlib
@@ -1495,7 +1521,7 @@ def main():
     EP1 = importlib.import_module(args.episode)
     VOICE_ENGINE = getattr(EP1, "VOICE_ENGINE", "edge")
     EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
-                  logo=getattr(EP1, "LOGO", "GANG KENARI"), next=getattr(EP1, "NEXT", None), cast=getattr(EP1, "TITLE_CAST", None) or
+                  logo=getattr(EP1, "LOGO", "GANG KENARI"), cont=getattr(EP1, "CONT", None), next=getattr(EP1, "NEXT", None), cast=getattr(EP1, "TITLE_CAST", None) or
                   ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None))
     epc = compile_episode(EP1.EPISODE)
     if MISSING_LINES:
@@ -1503,6 +1529,9 @@ def main():
         if args.strict:
             raise SystemExit(f"strict: {len(MISSING_LINES)} voice lines missing -> not rendering")
     log(f"compiled: {epc['total']:.1f}s, {len(epc['speech'])} lines")
+    if args.marks:
+        marks = [dict(t0=round(a, 2), t1=round(b, 2), cid=c, text=tx) for S in epc["scenes"] for (a, b, c, tx, off) in S["subs"]]
+        Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks), ensure_ascii=False), encoding="utf-8")
     for S in epc["scenes"]:
         log(f"  scene {S['idx']} {S['kind']:6s} {S['bg']:11s} {S['t0']:6.1f}-{S['t1']:6.1f}")
         for (t0, t1, cid, text, off) in S["subs"]:

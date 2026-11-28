@@ -1,0 +1,186 @@
+"""World bible, memory and story arcs for Bayu Vlog.
+
+- drama_auto/world/bible.json   places, relationships, per-character memory, timeline (updated after each episode)
+- drama_auto/world/arc_bank.json  bank of ready arcs (3-4 episodes each, they END before the next one starts)
+- drama_auto/world/arcs.json    state: current arc, completed arcs, bank usage
+
+When the bank runs low, Gemini writes a brand-new arc from the world bible (generate_arc), so the series can run for years."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+W = Path(__file__).resolve().parent / "drama_auto" / "world"
+LOW_BANK = 3          # when fewer unused arcs than this remain, generate a new one
+MEM_KEEP = 8          # remembered items kept per character
+TIMELINE_KEEP = 40
+
+
+def _load(name, default=None):
+    p = W / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def _save(name, obj):
+    W.mkdir(parents=True, exist_ok=True)
+    (W / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def bible():
+    return _load("bible.json", {})
+
+
+def arcs_state():
+    return _load("arcs.json", {"current": None, "completed": [], "used_bank": [], "generated": []})
+
+
+# ----------------------------------------------------------------------------- arc selection
+def next_arc_slot(ep_num: int, cfg: dict, log=print, llm_fn=None):
+    """Return (arc, index(1-based), total, is_last) for the episode about to be written; starts a new arc if needed.
+    The state is NOT saved here; call commit_slot() after the script exists."""
+    st = arcs_state()
+    cur = st.get("current")
+    if cur and len(cur.get("eps_done", [])) < int(cur["eps"]):
+        idx = len(cur["eps_done"]) + 1
+        return cur, idx, int(cur["eps"]), idx == int(cur["eps"]), st
+    if cur:  # finished: archive
+        st["completed"].append(dict(id=cur["id"], title=cur["title"], eps=cur["eps_done"],
+                                    summary=cur.get("summary") or cur.get("logline", "")))
+    bank = _load("arc_bank.json", {"arcs": []})["arcs"]
+    gen = {a["id"]: a for a in st.get("generated", [])}
+    unused = [a for a in bank + list(gen.values()) if a["id"] not in st["used_bank"]
+              and a["id"] not in {c["id"] for c in st["completed"]}]
+    # owner-supplied ideas (config premise_queue) are turned into arcs first
+    used_prem = st.setdefault("used_premises", [])
+    manual = [q for q in cfg.get("premise_queue", []) if q not in used_prem]
+    arc = None
+    if manual and llm_fn:
+        try:
+            arc = generate_arc(llm_fn, premise=manual[0], log=log)
+            used_prem.append(manual[0])
+        except Exception as e:  # noqa
+            log(f"  WARN could not plan owner premise ({type(e).__name__}); using the bank")
+    if arc is None:
+        if len(unused) < LOW_BANK and llm_fn:
+            try:
+                g = generate_arc(llm_fn, log=log)
+                st.setdefault("generated", []).append(g)
+                unused.append(g)
+                log(f"  bank low ({len(unused) - 1} left): generated new arc '{g['title']}'")
+            except Exception as e:  # noqa
+                log(f"  WARN arc generation failed ({type(e).__name__}); continuing with the bank")
+        if not unused:
+            # last resort: recycle the oldest completed arc as 'season 2' (never stop the series)
+            old = bank[0]
+            unused = [dict(old, id=old["id"] + f"r{len(st['completed'])}",
+                           title=old["title"] + " (Musim Baru)", logline="Versi baru dari: " + old["logline"])]
+        arc = unused[0]
+    arc = dict(arc, eps_done=[], start_ep=ep_num)
+    st["used_bank"].append(arc["id"])
+    st["current"] = arc
+    return arc, 1, int(arc["eps"]), int(arc["eps"]) == 1, st
+
+
+def commit_slot(st, epid: str):
+    st["current"].setdefault("eps_done", []).append(epid)
+    _save("arcs.json", st)
+
+
+# ----------------------------------------------------------------------------- arc generation (Gemini)
+ARC_SCHEMA = ('{"id": "arcNN", "title": "judul arc singkat", "eps": 3 atau 4, "logline": "1-2 kalimat", '
+              '"beats": ["ringkasan tiap episode (satu string per episode, jumlah = eps; episode terakhir TAMAT dan menyelesaikan semua konflik)"], '
+              '"sets": ["id latar yang dipakai"], "ghost": true/false, "new_cast": ["id pemeran cadangan baru, boleh kosong"]}')
+
+
+def generate_arc(llm_fn, premise: str | None = None, log=print) -> dict:
+    b = bible()
+    st = arcs_state()
+    places = "; ".join(f"{p['id']} ({p['name']})" for p in b.get("places", []))
+    done = "; ".join(c["title"] for c in st.get("completed", [])[-12:])
+    timeline = " | ".join(t["event"] for t in b.get("timeline", [])[-8:])
+    rels = "; ".join(f"{k}: {v}" for k, v in list(b.get("relations", {}).items())[:12])
+    system = "Kamu penulis serial kartun komedi keluarga Indonesia. Balas HANYA JSON valid."
+    user = f"""Rancang SATU arc cerita baru (3-4 episode, TAMAT di episode terakhir) untuk serial Bayu Vlog.
+DUNIA: {b.get('setting', '')}
+TEMPAT (id): {places}
+HUBUNGAN: {rels}
+KEJADIAN TERAKHIR: {timeline}
+ARC YANG SUDAH PERNAH ADA (jangan diulang): {done or '-'}
+{('IDE DARI PEMILIK: ' + premise) if premise else 'Pilih ide segar yang masuk akal di dunia ini: konflik kecil sehari-hari, uji nyali/tempat baru, tamu baru, lomba, salah paham, kerja sambilan, dsb.'}
+Syarat: tokoh utama Bayu; lucu, bersih, ramah keluarga, orisinal; pakai tempat dari daftar (variasikan, jangan hanya di kos); \
+tiap episode punya tujuan jelas yang menyambung ke episode berikutnya; episode terakhir menyelesaikan masalah.
+Skema: {ARC_SCHEMA}"""
+    txt = llm_fn(system, user, log)
+    txt = re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip()
+    arc = json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
+    n = int(arc.get("eps", len(arc.get("beats", []))))
+    if n not in (3, 4) or len(arc.get("beats", [])) != n or not arc.get("title"):
+        raise ValueError("bad arc shape")
+    valid = {p["id"] for p in b.get("places", [])}
+    arc["sets"] = [s for s in arc.get("sets", []) if s in valid] or ["kos_teras"]
+    arc["eps"] = n
+    arc["id"] = "gen" + datetime.now().strftime("%y%m%d%H%M")
+    arc["ghost"] = bool(arc.get("ghost"))
+    arc.setdefault("new_cast", [])
+    return arc
+
+
+# ----------------------------------------------------------------------------- prompt context
+def world_context(cast_ids, max_events=8) -> str:
+    b = bible()
+    st = arcs_state()
+    out = ["DUNIA: " + b.get("setting", "")]
+    out.append("TEMPAT (id: nama - ciri): " + "; ".join(f"{p['id']}: {p['name']} - {p['desc']}" for p in b.get("places", [])))
+    gh = b.get("ghost")
+    if gh:
+        out.append(f"HANTU: {gh['name']} - {gh['look']}; {gh['personality']}. {gh['rule']}")
+    mem = []
+    for cid, c in b.get("characters", {}).items():
+        if cid in cast_ids or cid in ("bayu", "darmi", "karto", "dewi"):
+            m = "; ".join(c.get("memory", [])[-4:])
+            mem.append(f"- {cid}: INGAT: {m}. INGIN: {c.get('wants', '-')}. TAKUT: {c.get('fears', '-')}")
+    out.append("INGATAN & KEINGINAN KARAKTER (harus konsisten, jangan lupa kejadian lalu):\n" + "\n".join(mem))
+    rels = [f"{k.replace('|', ' & ')}: {v}" for k, v in b.get("relations", {}).items()]
+    out.append("HUBUNGAN: " + "; ".join(rels[-14:]))
+    out.append("KEJADIAN TERAKHIR DI DUNIA INI: " + " | ".join(f"{t['ep']}: {t['event']}" for t in b.get("timeline", [])[-max_events:]))
+    done = st.get("completed", [])[-6:]
+    if done:
+        out.append("ARC YANG SUDAH TAMAT: " + "; ".join(f"{c['title']} ({c.get('summary', '')[:90]})" for c in done))
+    out.append("RUNNING GAG: " + "; ".join(b.get("running_gags", [])))
+    return "\n".join(out)
+
+
+# ----------------------------------------------------------------------------- update after an episode
+def update_after_episode(epid: str, ep: dict) -> None:
+    """Fold the finished episode's events/memories/relationship changes into the bible."""
+    b = bible()
+    chars = b.setdefault("characters", {})
+    for m in ep.get("memory", []) or []:
+        who, txt = m.get("who"), (m.get("remembers") or "").strip()
+        if who and txt:
+            c = chars.setdefault(who, {"memory": [], "wants": "", "fears": ""})
+            if txt not in c["memory"]:
+                c["memory"].append(txt[:200])
+            c["memory"] = c["memory"][-MEM_KEEP:]
+    rel = b.setdefault("relations", {})
+    for r in ep.get("relations", []) or []:
+        a, c, note = r.get("a"), r.get("b"), (r.get("note") or "").strip()
+        if a and c and note:
+            rel["|".join(sorted([a, c]))] = note[:200]
+    ev = [e for e in (ep.get("events") or [])][:3] or [ep.get("summary", "")[:260]]
+    tl = b.setdefault("timeline", [])
+    for e in ev:
+        if e:
+            tl.append({"ep": epid, "event": str(e)[:260]})
+    b["timeline"] = tl[-TIMELINE_KEEP:]
+    gh = b.get("ghost")
+    if gh and gh.get("first_seen") is None and any(st.get("do") == "ghost" for s in ep.get("scenes", []) for st in (s.get("steps") or [])):
+        gh["first_seen"] = epid
+    _save("bible.json", b)
+    st = arcs_state()
+    cur = st.get("current")
+    if cur and ep.get("arc", {}).get("index") == int(cur["eps"]):
+        cur["summary"] = ep.get("summary", "")[:260]
+        _save("arcs.json", st)

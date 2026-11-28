@@ -23,12 +23,43 @@ def gh(*args, check=True) -> str:
     return r.stdout
 
 
+def publish_short(cfg, pub, want, ev, today, w) -> int:
+    """Upload the oldest ready Short whose source episode is already public (one per WITA day, from the short slot on)."""
+    import drama_publish
+    n_short = sum(1 for v in pub["videos"] if str(v.get("episode_id", "")).startswith("short_")
+                  and v.get("published_wita", "").startswith(today))
+    if ev == "schedule":
+        now = datetime.now(WITA)
+        sl = tuple(int(x) for x in str(cfg.get("short_slot_wita", "18:00")).split(":"))
+        if (now.hour, now.minute) < sl or n_short >= int(cfg.get("shorts_per_day", 1)):
+            return 0
+    done = {v["episode_id"] for v in pub["videos"]}
+    urls = {v["episode_id"]: v["url"] for v in pub["videos"]}
+    assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
+    cands = sorted(m.stem for m in (A / "meta").glob("short_ep*.json") if f"{m.stem}.mp4" in assets and m.stem not in done)
+    if want.startswith("short_"):
+        cands = [c for c in cands if c == want]
+    cands = [c for c in cands if json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode") in urls]
+    if not cands:
+        print("No Short ready (or its source episode is not published yet).")
+        return 0
+    sid = cands[0]
+    meta = json.loads((A / "meta" / f"{sid}.json").read_text())
+    meta["description"] = meta["description"].replace("{FULL_URL}", urls[meta["source_episode"]])
+    mp = w / f"{sid}.meta.json"
+    mp.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
+    print(f"Publishing Short {sid} (source {meta['source_episode']})")
+    return drama_publish.main(["--video", str(w / f"{sid}.mp4"), "--meta", str(mp)])
+
+
 def main() -> int:
     cfg = json.loads((A / "config.json").read_text())
     pub = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {"videos": []}
     done = {v["episode_id"] for v in pub["videos"]}
     today = datetime.now(WITA).strftime("%Y-%m-%d")
-    n_today = sum(1 for v in pub["videos"] if v.get("published_wita", "").startswith(today))
+    n_today = sum(1 for v in pub["videos"] if v.get("published_wita", "").startswith(today)
+                  and not str(v.get("episode_id", "")).startswith("short_"))
     ev = os.environ.get("EVENT", "")
     if not cfg.get("upload_enabled") or not cfg.get("enabled", True):
         print("Uploads are switched off in drama_auto/config.json"); return 0
@@ -47,6 +78,17 @@ def main() -> int:
     except SystemExit as e:
         print("thumbnail retry skipped:", e)
     pub = json.loads((A / "published.json").read_text())
+    want = os.environ.get("EPISODE", "").strip()
+    rc_short = 0
+    if want == "short" or want.startswith("short_") or ev == "schedule":
+        try:
+            rc_short = publish_short(cfg, pub, want, ev, today, w)
+        except (SystemExit, Exception) as e:  # noqa  (a Short problem must never block the episode upload)
+            print("short publish problem:", type(e).__name__, e)
+            rc_short = 1
+        if want == "short" or want.startswith("short_"):
+            return rc_short
+        pub = json.loads((A / "published.json").read_text())
     if ev == "schedule":
         # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
         # Publish only if a configured slot (WITA) has already passed and has no episode yet.
@@ -58,10 +100,21 @@ def main() -> int:
             print(f"{n_today} episode(s) published today, {due} slot(s) due -> nothing to do."); return 0
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
     ep = os.environ.get("EPISODE", "").strip()
+    if ep.startswith("short"):
+        ep = ""
     if not ep:
         ready = sorted(m.stem for m in (A / "meta").glob("ep*.json") if f"{m.stem}.mp4" in assets and m.stem not in done)
         if not ready:
-            print("No ready episode in the queue (produce job has not finished one yet)."); return 0
+            print("No ready episode in the queue (produce job has not finished one yet).")
+            if ev == "schedule" and cfg.get("alert_on_failure", True):
+                try:
+                    import drama_auto_alert
+                    drama_auto_alert.alert("Slot upload kosong: tidak ada episode siap",
+                                           "Jam upload sudah lewat tapi antrean drama-queue kosong. Cek job produce "
+                                           "(kuota suara Gemini / render gagal).")
+                except Exception as e:  # noqa
+                    print("alert failed:", type(e).__name__)
+            return 0
         ep = ready[0]
     if ep in done:
         print(f"{ep} already published."); return 0

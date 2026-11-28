@@ -1,67 +1,94 @@
 # Bayu Vlog: serial otomatis di channel Pararel Story
 
 Semua file di sini ada di branch **`drama-yt`** repo `kikiehhh/fb-auto-poster`. Workflow:
-`.github/workflows/drama_yt.yml` ("Kos Bu Darmi (Pararel Story drama)"). Salinan file workflow ini
-juga ada di `main`, karena GitHub hanya menjalankan jadwal (cron) dari branch default. Kodenya
-selalu diambil dari `drama-yt`.
+`.github/workflows/drama_yt.yml` ("Kos Bu Darmi (Pararel Story drama)"). Salinan workflow juga ada di
+`main`, karena GitHub hanya menjalankan jadwal (cron) dari branch default. Kodenya selalu diambil dari `drama-yt`.
+Kalau mengubah jadwal/workflow, ubah **kedua** salinan (main dan drama-yt).
+
+## Cara kerja singkat
+1. **Cerita berbentuk ARC**: tiap cerita 3-4 episode yang nyambung, lalu TAMAT sebelum cerita baru dimulai
+   (episode terakhir arc berakhir dengan layar "TAMAT", bukan "BERSAMBUNG").
+2. Tiap episode **4-7 menit**. Dialog sengaja hemat (26-34 baris, sekitar 7 request suara), sisa durasi diisi adegan
+   *silent*: reaksi, jalan, gag visual, Hantu Kenari, caption lucu, latar baru (pasar, kampus, gedung tua, dst.).
+3. Tiap hari: **2 episode** dan **1 Short/Reel** (dipotong dari momen lucu episode yang sudah tayang, tanpa suara baru).
+4. **Dunia + ingatan** di `drama_auto/world/`. Karakter ingat kejadian lalu karena penulis (Gemini) membaca
+   `bible.json` setiap kali menulis, dan file itu diperbarui otomatis setelah tiap episode.
+5. Stok cerita: `world/arc_bank.json` (banyak arc siap pakai). Kalau stok menipis (kurang dari 3), Gemini
+   membuat arc baru dari `bible.json`. Kalau semua habis, arc lama dipakai lagi sebagai "Musim Baru". Jadi bisa jalan bertahun-tahun tanpa diurus.
 
 ## Jadwal (WITA)
 | Waktu | Job | Isi |
 |---|---|---|
-| 16:30 | produce | Naskah episode baru (LLM), suara Gemini (kuota reset 16:00), render, QA, thumbnail, lalu masuk antrean |
-| 11:00 | publish | Upload 1 episode dari antrean ke Pararel Story |
-| 19:00 | publish | Upload 1 episode dari antrean ke Pararel Story |
+| 16:30 | produce | Kuota suara Gemini reset 16:00. Tulis naskah (sesuai arc), suara Gemini, render, QA, thumbnail, potong Short, masuk antrean |
+| 11:00 | publish | Upload episode 1 |
+| 18:00 | publish | Upload **Short** (dari episode yang sudah tayang, deskripsi berisi link episode lengkap) |
+| 19:00 | publish | Upload episode 2 |
+| tiap jam (xx:20) | publish | Catch-up: hanya terbit kalau slot sudah lewat dan belum terisi (GitHub sering telat/menghilangkan cron) |
 
-GitHub sering telat menjalankan cron sekitar 10-60 menit. Satu hari maksimal `episodes_per_day`
-upload. Video yang sudah selesai render disimpan sebagai aset di release internal **`drama-queue`**
-(pre-release). Metadatanya ada di `drama_auto/meta/epNN.json`.
+Produksi 2 episode butuh sekitar 35-40 menit runner. Stok siap (`ready_buffer_target`) dijaga 3 episode.
 
 ## Panel kontrol: `drama_auto/config.json` (boleh diedit pemilik / Loki)
 | Kunci | Arti |
 |---|---|
 | `enabled` | `false` = semua jadwal berhenti (produce dan publish) |
 | `upload_enabled` | `false` = tetap produksi, tapi tidak upload |
-| `episodes_per_day` | Batas upload per hari (default 2) |
-| `publish_slots_wita` | Hanya informasi. Jam yang sebenarnya ada di cron workflow (lihat tabel di atas) |
-| `ready_buffer_target` | Opsional, default 3. Produce berhenti kalau stok episode siap sudah sebanyak ini |
+| `episodes_per_day`, `shorts_per_day` | Batas upload per hari (default 2 dan 1) |
+| `publish_slots_wita`, `short_slot_wita` | Jam slot untuk logika catch-up. Jam cron sebenarnya ada di workflow |
+| `ready_buffer_target` | Produce berhenti kalau stok episode siap sudah sebanyak ini (default 3) |
 | `privacy` | `public` / `unlisted` / `private` |
-| `playlist` | Nama playlist (dibuat otomatis kalau belum ada) |
-| `main_cast` | Pemeran utama. Bayu = tokoh utama |
-| `backup_cast_enabled` | Pemeran cadangan yang boleh dipakai penulis. Hapus id untuk menonaktifkan |
-| `max_cast_per_episode`, `max_new_backup_per_episode`, `target_lines` | Batasan naskah |
-| `sets_enabled` | Latar yang boleh dipakai |
-| `premise_queue` | Daftar ide episode, dipakai berurutan. Yang sudah dipakai dicatat di `state.json`, jadi tinggal tambah baris baru |
+| `main_cast`, `backup_cast_enabled` | Pemeran utama dan cadangan yang boleh dipakai penulis. Hapus id untuk menonaktifkan |
+| `max_cast_per_episode`, `max_new_backup_per_episode`, `target_lines` | Batasan naskah (target_lines = jumlah baris dialog) |
+| `sets_enabled` | Latar yang boleh dipakai (lihat daftar di bawah) |
+| `premise_queue` | **Ide cerita dari pemilik.** Tulis satu kalimat ide; dipakai sebagai arc berikutnya begitu arc yang berjalan tamat. Kosong = ambil dari bank |
 | `notes_for_writer` | Aturan gaya / cerita untuk penulis otomatis |
-| `tts_keys`, `tts_max_requests_per_run` | Nama secret kunci Gemini (bukan nilainya) dan batas request suara per run |
+| `tts_keys`, `tts_keys_disabled`, `tts_max_requests_per_run` | Urutan prioritas kunci Gemini (nama secret, bukan nilainya), kunci yang dimatikan, batas request suara per run |
+| `alert_on_failure` | `true` = masalah dilaporkan sebagai GitHub issue |
 
 Jangan menaruh token atau kunci apa pun di file ini. Semua kunci tetap di GitHub Secrets.
+
+## Dunia & ingatan: `drama_auto/world/`
+| File | Isi |
+|---|---|
+| `bible.json` | Latar dunia, daftar tempat (id = latar di renderer), Hantu Kenari, ingatan & keinginan tiap karakter, hubungan antar karakter, garis waktu kejadian, running gag. Boleh diedit: tambah tempat, ubah hubungan, tambah ingatan |
+| `arc_bank.json` | Bank arc: `title`, `eps` (3 atau 4), `logline`, `beats` (rencana tiap episode), `sets`. Tambah arc baru dengan menyalin bentuknya |
+| `arcs.json` | Status: arc yang berjalan (`current`, `eps_done`), arc yang sudah tamat, arc yang sudah dipakai. Ubah `current` ke `null` untuk memaksa arc baru mulai di episode berikutnya |
+
+Latar tersedia: `kos_teras`, `kamar_bayu`, `dapur_kos`, `gudang`, `jemuran` (atap), `gang_kos`, `pos_ronda`, `warung_kopi`,
+`warung`, `ruang_tamu`, `jalan`, `pasar`, `kampus`, `kelurahan`, `taman`, `gedung_tua`.
+Karakter hantu: **Hantu Kenari** (hantu putih lucu, tanpa suara) muncul lewat langkah silent `ghost`.
+
+## Kunci Gemini & kuota suara (otomatis)
+- Semua secret bernama `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`, ... `GEMINI_API_KEY_<N>` **otomatis dipakai**
+  (step "Collect Gemini keys" di workflow, lalu `drama_keys.py`). Menambah kunci akun lain = cukup tambah secret dengan nama itu,
+  tanpa mengedit kode. Kunci dipakai bergiliran: kalau satu kena limit harian (429), pindah ke kunci berikutnya.
+- Suara hanya Gemini (suara bawaan per karakter, bukan kloning). Tidak ada suara robot cadangan: kalau kuota habis semua,
+  episode **ditunda** dan dilanjutkan di run berikutnya. Baris yang sudah jadi disimpan di `drama_assets/v3/audio/epNN/`.
+- QA bisikan: baris yang tidak ditandai "bisik" tapi terdengar berbisik dibuang dan dibuat ulang sendirian. Render hanya jalan
+  kalau semua baris ada (`--strict`).
 
 ## File lain
 | File | Isi |
 |---|---|
 | `roster.json` | Profil semua pemeran plus suara Gemini tetap per karakter. Jangan ganti suara karakter yang sudah tampil |
-| `episodes_log.json` | Log kontinuitas (ringkasan, cliffhanger, fakta). Penulis membaca episode terakhir supaya cerita nyambung |
-| `episodes/epNN.json` | Naskah hasil LLM. Boleh diedit sebelum suaranya dibuat (selama status masih `script`) |
+| `episodes_log.json` | Log kontinuitas (ringkasan, cliffhanger, fakta, arc) |
+| `episodes/epNN.json` | Naskah hasil Gemini. Boleh diedit sebelum suaranya dibuat (selama status masih `script`) |
+| `meta/epNN.json`, `meta/short_epNN.json` | Judul/deskripsi/tag episode dan Short |
 | `published.json` | Daftar video yang sudah di-upload. Dipakai juga untuk mencegah upload ganda |
-| `requests/*.json` | Pemicu manual. Commit file berisi `{"task": "publish", "episode": "ep03"}`, atau `{"task": "produce", "mode": "full/plan/selftest"}` |
+| `requests/*.json` | Pemicu manual. Commit `{"task": "publish", "episode": "ep04"}` atau `{"task": "produce", "mode": "full/plan/selftest"}` |
 
-## Cara kerja suara (hemat kuota)
-- Tiap karakter punya satu suara bawaan Gemini yang tetap (bukan kloning).
-- Satu request suara berisi maksimal 7 baris, lalu dipotong per kalimat dan dicek dengan Whisper.
-- Baris yang sudah jadi disimpan di `drama_assets/v3/audio/epNN/` dan di-commit, jadi kalau kuota
-  habis, run berikutnya lanjut dari situ.
-- Render hanya jalan kalau semua baris sudah ada (`--strict`). Tidak pernah ada suara robot atau
-  placeholder.
+## Kalau ada masalah
+- Masalah dilaporkan otomatis sebagai **GitHub issue** berlabel `drama-yt-alert` (produksi gagal, upload gagal, naskah gagal,
+  produksi macet 2 run berturut-turut, slot upload kosong). Satu topik = satu issue (komentar baru maksimal sekali per 20 jam).
+- Kuota suara habis bukan error: otomatis ditunda. Kalau sering terjadi, tambah kunci `GEMINI_API_KEY_N`.
+- Thumbnail kustom butuh channel terverifikasi (youtube.com/verify); sebelum itu upload tetap jalan dan thumbnail dicoba ulang otomatis.
 
-## Keamanan upload
-- Hanya memakai `YT_CLIENT_ID`, `YT_CLIENT_SECRET` dan `YT_HORROR_REFRESH_TOKEN` (token Pararel Story).
-- Channel guard: upload dibatalkan kalau token bukan channel `UCsYXONkxl1DxkmvkLUdhmnA`
-  (@pararelstory). Tidak pernah memakai token Rosa atau Kids.
-- Anti dobel: dicek lewat `published.json` dan judul video yang sudah ada di channel.
-- Thumbnail kustom butuh channel yang sudah terverifikasi (youtube.com/verify). Selama belum
-  terverifikasi, upload tetap jalan dan thumbnail dicoba lagi otomatis tiap run publish.
+## Biaya & batas
+- Repo ini private, jadi menit GitHub Actions terbatas (paket Free 2000 menit/bulan). Satu episode sekitar 15-18 menit runner.
+  Kalau menit hampir habis, kurangi `episodes_per_day` atau `ready_buffer_target`, atau pindahkan repo ke publik/paket berbayar.
+- Hanya memakai `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_HORROR_REFRESH_TOKEN` (token Pararel Story) dengan channel guard
+  `UCsYXONkxl1DxkmvkLUdhmnA`. Tidak pernah memakai token Rosa atau Kids. Video yang sudah tayang tidak pernah diubah.
 
 ## Mematikan / menyalakan
-- Berhenti total: set `"enabled": false` di `config.json`, lalu commit ke `drama-yt`.
-- Hanya stop upload: set `"upload_enabled": false`.
+- Berhenti total: `"enabled": false` di `config.json`, commit ke `drama-yt`.
+- Hanya stop upload: `"upload_enabled": false`.
 - Jadwal dimatikan permanen: hapus/comment baris `schedule` di `.github/workflows/drama_yt.yml` di branch `main`.

@@ -1159,6 +1159,7 @@ def seg_angle(x0, y0, x1, y1):
 # ---------------------------------------------------------------- compositing
 
 _ROT_CACHE = {}
+_ROT_BYTES = [0]
 
 
 def _paste_rot(frame, sprite, pivot, angle, at):
@@ -1171,8 +1172,10 @@ def _paste_rot(frame, sprite, pivot, angle, at):
             im2 = hit[1]
         else:
             im2 = im.rotate(k[1], resample=Image.BILINEAR, expand=True)
-            if len(_ROT_CACHE) > 600:
+            _ROT_BYTES[0] += im2.width * im2.height * 4 + im.width * im.height * 4
+            if _ROT_BYTES[0] > 120 * 1024 * 1024:      # per-process memory cap for the cache
                 _ROT_CACHE.clear()
+                _ROT_BYTES[0] = im2.width * im2.height * 4
             _ROT_CACHE[k] = (im, im2)
         angle = k[1]
         t = math.radians(angle)

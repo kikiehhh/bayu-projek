@@ -1,0 +1,168 @@
+{
+ "_help": "Dunia Bayu Vlog. Ingatan karakter, hubungan, tempat & kejadian. Penulis otomatis membaca ini dan memperbaruinya setelah tiap episode (drama_world.py). Boleh diedit Loki/pemilik: tambah tempat, ubah hubungan, tambah ingatan.",
+ "setting": "Gang Kenari, RT 05, sebuah kampung kota yang padat tapi akrab. Di ujung gang ada Kos Darmi (putra-putri, 5 kamar, milik Bu Darmi & Pak Karto). Di seberangnya Kos Gondo milik Pak Gondo yang pelit. Semua orang saling kenal, gosip menyebar lebih cepat dari WiFi. Dunia ini NYATA: tokoh punya ingatan, dendam kecil, utang, dan kebiasaan yang konsisten antar episode. Waktu berjalan maju (hari, minggu).",
+ "places": [
+  {
+   "id": "kos_teras",
+   "name": "Teras Kos Darmi",
+   "desc": "pintu kamar 1-5, meteran token listrik, bangku panjang; tempat sidang dadakan Bu Darmi"
+  },
+  {
+   "id": "kamar_bayu",
+   "name": "Kamar 3 (Bayu)",
+   "desc": "studio vlog Bayu: ring light, poster TARGET 1 JUTA SUBSCRIBER"
+  },
+  {
+   "id": "dapur_kos",
+   "name": "Dapur bersama Kos Darmi",
+   "desc": "kulkas 'JANGAN DIAMBIL!', jadwal piket yang selalu diperdebatkan"
+  },
+  {
+   "id": "gudang",
+   "name": "Gudang belakang kos",
+   "desc": "markas rahasia es lilin Pak Karto, freezer, bohlam redup, angker kalau malam"
+  },
+  {
+   "id": "jemuran",
+   "name": "Atap/jemuran kos",
+   "desc": "tempat curhat, jemur baju, lihat kota; tandon air"
+  },
+  {
+   "id": "gang_kos",
+   "name": "Gang Kenari",
+   "desc": "gang depan kos; seberangnya Kos Gondo (WIFI GRATIS*)"
+  },
+  {
+   "id": "pos_ronda",
+   "name": "Pos ronda RT 05",
+   "desc": "kentongan, papan catur, bapak-bapak ronda; tempat info resmi dan hoaks"
+  },
+  {
+   "id": "warung_kopi",
+   "name": "Warung kopi gerobak",
+   "desc": "kopi, gorengan, es teh; nongkrong sore/malam"
+  },
+  {
+   "id": "warung",
+   "name": "Warung Bu Ningsih",
+   "desc": "warung sembako galak tapi lengkap; Bu Ningsih ratu utang tetangga"
+  },
+  {
+   "id": "ruang_tamu",
+   "name": "Ruang tamu rumah warga",
+   "desc": "rumah Pak Harjo; sofa, foto keluarga, kipas angin"
+  },
+  {
+   "id": "jalan",
+   "name": "Jalan raya depan gang",
+   "desc": "jalan umum, tukang paket, angkot"
+  },
+  {
+   "id": "pasar",
+   "name": "Pasar Kenari",
+   "desc": "pasar tradisional 10 menit jalan kaki; sayur, ikan, buah, tempat jualan es lilin"
+  },
+  {
+   "id": "kampus",
+   "name": "Kampus Merdeka Jaya",
+   "desc": "kampus swasta fiktif dekat kos; Dewi kuliah malam, ada lomba konten"
+  },
+  {
+   "id": "kelurahan",
+   "name": "Kantor RT/Kelurahan",
+   "desc": "urusan surat, izin usaha, antrean 042 yang tak pernah maju"
+  },
+  {
+   "id": "taman",
+   "name": "Taman kota",
+   "desc": "tempat jogging, pacaran, syuting vlog sore hari"
+  },
+  {
+   "id": "gedung_tua",
+   "name": "Gedung Bioskop Lama (gedung tua)",
+   "desc": "bekas bioskop terbengkalai tahun delapan puluhan; kata orang berhantu; markas uji nyali Bayu. Hantunya lucu: Hantu Kenari, hantu putih baik hati yang kesepian"
+  }
+ ],
+ "ghost": {
+  "name": "Hantu Kenari",
+  "look": "hantu putih bulat berseprai, mata besar, pipi merah muda jika malu",
+  "personality": "tidak bisa bicara, hanya 'huuu~', kesepian, penakut sama hal-hal biasa (kecoak, WiFi), suka ikut nonton Bayu Vlog dari balik layar",
+  "rule": "selalu tampil lewat langkah silent 'ghost' (tanpa suara dialog)",
+  "first_seen": null
+ },
+ "characters": {
+  "bayu": {
+   "memory": [
+    "Channel 'Bayu Vlog' penonton live terbanyak 12, mimpi 1 juta subscriber",
+    "Live uji nyali di gudang bocor ke TikTok dan viral (eps.2-3)",
+    "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi"
+   ],
+   "wants": "viral dan jutaan subscriber",
+   "fears": "Bu Darmi dan sapu ijuknya"
+  },
+  "darmi": {
+   "memory": [
+    "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
+    "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris"
+   ],
+   "wants": "kos tertib dan uang kos tepat waktu",
+   "fears": "token listrik bunyi dan kehilangan wibawa"
+  },
+  "karto": {
+   "memory": [
+    "Usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
+    "Terpaksa pasrah bagi hasil 60:40"
+   ],
+   "wants": "tenang, ngopi, usaha es lilin jalan",
+   "fears": "Bu Darmi marah"
+  },
+  "dewi": {
+   "memory": [
+    "Suka es lilin kacang ijo; penakut tapi selalu ikut Bayu",
+    "Admin olshop, kuliah malam di Kampus Merdeka Jaya"
+   ],
+   "wants": "gosip terbaru dan followers",
+   "fears": "hantu, kecoak"
+  },
+  "sumi": {
+   "memory": [
+    "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan"
+   ],
+   "wants": "info pertama",
+   "fears": "ketinggalan gosip"
+  },
+  "gondo": {
+   "memory": [
+    "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong"
+   ],
+   "wants": "merebut anak kos Bu Darmi",
+   "fears": "rugi"
+  }
+ },
+ "relations": {
+  "bayu|darmi": "anak kos nunggak vs ibu kos galak; Bu Darmi diam-diam peduli",
+  "bayu|dewi": "teman sebelah kamar; Dewi penakut tapi ikut semua konten Bayu",
+  "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
+  "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
+  "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
+  "darmi|gondo": "saingan juragan kos"
+ },
+ "timeline": [
+  {
+   "ep": "ep01",
+   "event": "Bayu ngevlog di Gang Kenari; paket COD 4,7 juta atas nama Pak Harjo bikin heboh (misteri isi paket belum terjawab)."
+  },
+  {
+   "ep": "ep02",
+   "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
+  }
+ ],
+ "running_gags": [
+  "token listrik bunyi 'tit!'",
+  "'Sabar to, Bu...' Pak Karto",
+  "'BAYUUU!' Bu Darmi",
+  "penonton live Bayu cuma belasan",
+  "jadwal piket yang diperdebatkan",
+  "kulkas JANGAN DIAMBIL!"
+ ]
+}
