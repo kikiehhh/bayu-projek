@@ -1,0 +1,613 @@
+{
+  "title": "SURAT DARI KELURAHAN & KARDUS MISTERIUS",
+  "yt_title": "Gara-Gara Es Lilin Viral Kena Sidak Kelurahan! Kardus COD Ikut Pindah!",
+  "thumb_text": "DISIDAK KELURAHAN?!",
+  "description": "Kos Darmi mendadak panik setelah menerima surat panggilan resmi dari kelurahan gara-gara es lilin viral! Belum selesai urusan izin usaha, kardus COD empat koma tujuh juta milik Pak Harjo malah dititipkan ke gudang kos. Apakah isinya bakal ketahuan?",
+  "tags": [
+    "bayu vlog",
+    "pararel story",
+    "kartun lucu",
+    "animasi indonesia",
+    "es lilin viral",
+    "sidak kelurahan",
+    "kardus misterius",
+    "komedi kosan",
+    "gang kenari"
+  ],
+  "end_question": "KIRA-KIRA APA ISI ASLI KARDUS PAK HARJO?",
+  "recap": "SURAT MISTERIUS TIBA SETELAH ES LILIN KOS VIRAL",
+  "summary": "Surat misterius ternyata panggilan dari pihak kelurahan terkait izin usaha es lilin Kos Darmi yang viral. Setelah repot mengurus surat izin bersama Pak Karto dan Bu Darmi, Kang Ujang datang membawa kardus COD Pak Harjo yang masih bergerak karena Bu Ningsih menolak menyimpannya lagi di warung. Kardus akhirnya diamankan di gudang kos.",
+  "facts": [
+    "Surat misterius di episode tiga berisi panggilan kelurahan mengenai legalitas usaha es lilin.",
+    "Kardus COD empat koma tujuh juta milik Pak Harjo resmi dipindahkan dari warung Bu Ningsih ke gudang Kos Darmi.",
+    "Kardus dilarang dibuka sebelum ada kejelasan pembayaran dari Pak Harjo."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri."
+    },
+    {
+      "who": "darmi",
+      "remembers": "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi."
+    },
+    {
+      "who": "ujang",
+      "remembers": "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
+    }
+  ],
+  "relations": [
+    {
+      "a": "darmi",
+      "b": "ningsih",
+      "note": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang."
+    }
+  ],
+  "events": [
+    "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin.",
+    "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
+  ],
+  "cliffhanger": "Malam hari di gudang kos, kardus COD bergetar semakin kencang tepat di sebelah freezer es lilin.",
+  "short": {
+    "scene": 2,
+    "from_line": 4,
+    "to_line": 7,
+    "hook": "BIROKRASI KELURAHAN BIKIN PUSING!"
+  },
+  "scenes": [
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "PAGI HARINYA DI KOS DARMI...",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "sfx": "pop",
+          "to": "center"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "KONTEN DARURAT PAGI HARI"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Halo guys! Pagi ini ada surat bersegel resmi buat ibu kos kita tercinta!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "ceria, gaya vlogger",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Heh Bayu! Jangan disyuting dulu, ini surat panggilan dari kelurahan!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "panik galak",
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to, Bu. Dibaca dulu isinya, jangan langsung tensi naik.",
+          "emo": "normal",
+          "gesture": "cup_explain",
+          "dir": "kalem santai",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Gara-gara video viral kamu, usaha es lilin kita disuruh urus izin resmi!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "mengeluh sewot",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang Bu Darmi, manajer pemasaran digital siap mengawal sampai tuntas!",
+          "emo": "smug",
+          "gesture": "fist_up",
+          "dir": "pede meyakinkan",
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Nah betul itu, Bayu kan sarjana konten, pasti paham urusan stempel.",
+          "emo": "happy",
+          "gesture": "sip",
+          "dir": "polos mendukung",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Paham apanya! Bayar kos saja selalu nunggak dua minggu!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "menyindir pedas",
+          "sfx": "sad_trombone"
+        },
+        {
+          "who": "bayu",
+          "text": "Aduh Bu, ini demi legalitas bisnis es lilin seratus biji sehari!",
+          "emo": "worried",
+          "gesture": "shrug",
+          "dir": "meringis beralasan",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Ayo Karto, Bayu! Kita ke kelurahan sekarang juga sebelum antrean habis!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "tegas memberi komando",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Siap laksanakan! Jangan lupa like dan subscribe perjalanan dinas kami, guys!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "semangat ke kamera",
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gang_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "MENUJU KANTOR KELURAHAN...",
+      "cast": [
+        "darmi",
+        "karto",
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "sfx": "thump",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "worried",
+          "gesture": "idle",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "sfx": "pop",
+          "to": "right"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "PASUKAN ES LILIN BERANGKAT"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "angry",
+          "gesture": "point_r",
+          "sfx": "boing"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kelurahan",
+      "time": "day",
+      "card": "KANTOR KELURAHAN RT NOL LIMA...",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "worried",
+          "gesture": "cross",
+          "sfx": "ding"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "ANTREAN NOMOR KOSONG EMPAT PULUH D"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Guys, kita sudah sampai di pusat birokrasi, nomor antrean kita kosong empat dua!",
+          "emo": "talk",
+          "gesture": "phone_wave",
+          "dir": "bicara pelan ke layar",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Dari tadi layarnya masih di angka tiga puluh satu, pegawainya ke mana to!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "kesal menunggu",
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Lagi jam makan siang, Bu. Sabar, sing penting berkasnya komplit.",
+          "emo": "normal",
+          "gesture": "cup_low",
+          "dir": "santai",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Karto! KTP kamu fotokopiannya mana? Jangan bilang ketinggalan!",
+          "emo": "shock",
+          "gesture": "point_l",
+          "dir": "mata melotot",
+          "sfx": "sting"
+        },
+        {
+          "who": "karto",
+          "text": "Walah, kayaknya malah kebawa di dompet yang di atas kulkas...",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "merasa bersalah",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang pemirsa! Saya ada file fotonya di hape, bisa langsung diprint di sebelah!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "solutif dan bangga",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Tumben kamu berguna, Bayu! Cepat urus sana ke tempat fotokopi!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "lega campur heran",
+          "sfx": "ding"
+        },
+        {
+          "who": "bayu",
+          "text": "Tapi uang print dua ribu rupiah potong tunggakan kos ya, Bu?",
+          "emo": "smug",
+          "gesture": "shrug",
+          "dir": "menawar santai",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Dua ribu perak mau dipotong ke sejuta! Berangkat sekarang atau saya sabet!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "suara meninggi",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Iya Bu ampun! Jangan emosi, rating kelurahan ini bintang lima kok!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "mundur panik",
+          "sfx": "giggle"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "warung",
+      "time": "day",
+      "mood": "fun",
+      "card": "SEMENTARA ITU DI WARUNG...",
+      "cast": [
+        "ningsih",
+        "ujang"
+      ],
+      "steps": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "ningsih",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "sfx": "thump"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "ujang",
+          "emo": "worried",
+          "gesture": "both_out"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "KARDUSNYA BERGOYANG LAGI!"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "ningsih",
+          "emo": "shock",
+          "gesture": "point_r",
+          "sfx": "boing"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "ujang",
+          "emo": "worried",
+          "gesture": "idle",
+          "to": "off_right"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "gang_kos",
+      "time": "day",
+      "card": "SIANG HARINYA DI DEPAN KOS...",
+      "cast": [
+        "bayu",
+        "ujang",
+        "ningsih",
+        "darmi"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "to": "left"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "URUSAN PERIZINAN SELESAI SATU TAHA"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Akhirnya surat keterangan dari kelurahan beres! Tinggal uji rasa minggu depan!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "puas melapor",
+          "sfx": ""
+        },
+        {
+          "who": "ujang",
+          "text": "Punten Bu Darmi! Tolongin saya, paket COD Pak Harjo mau ditaruh mana ini!",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "ngos-ngosan mengeluh",
+          "enter": true,
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Saya sudah tidak mau simpan di warung! Kardusnya bunyi gretek-gretek terus!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "tegas menolak",
+          "enter": true,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Wah kardus empat juta tujuh ratus ribu legendaris akhirnya mendarat di kos kita!",
+          "emo": "happy",
+          "gesture": "point_l",
+          "dir": "mata berbinar senang",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Loh, kok malah dibawa ke kos saya to, Bu Ningsih?",
+          "emo": "shock",
+          "gesture": "cross",
+          "dir": "heran",
+          "sfx": ""
+        },
+        {
+          "who": "ningsih",
+          "text": "Pak Harjo masih gengsi belum mau bayar, taruh gudang kos dulu biar aman!",
+          "emo": "talk",
+          "gesture": "akimbo",
+          "dir": "memberi alasan",
+          "sfx": ""
+        },
+        {
+          "who": "ujang",
+          "text": "Iya Bu, daripada saya kena pinalti kantor, tolong ditampung dulu nya!",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "memohon sopan",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Biar saya yang bawa ke gudang! Sekalian kita adakan konten unboxing eksklusif!",
+          "emo": "smug",
+          "gesture": "both_out",
+          "dir": "bersemangat mengambil kardus",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Jangan coba-coba dibuka! Itu barang titipan orang, awas kalau lecet!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "melarang keras",
+          "sfx": "creak"
+        },
+        {
+          "who": "ujang",
+          "text": "Hatur nuhun Bu Darmi! Jangan dibuka sebelum Pak Harjo bayar ya!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "pamit buru-buru",
+          "exit": true,
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Aman Kang Ujang! Rahasia isi kardus ini bakal jadi misteri terbesar Gang Kenari!",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "dir": "bicara ke kardus dan kamera",
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "dapur_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "SORE YANG DAMAI DI KOS...",
+      "cast": [
+        "darmi",
+        "karto",
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "happy",
+          "gesture": "sip",
+          "sfx": "ding"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "smug",
+          "gesture": "cup_low"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "LEGA URUSAN KELURAHAN AMAN"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "sfx": "pop"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "angry",
+          "gesture": "point_r",
+          "sfx": "boing"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "kind": "silent",
+      "set": "gudang",
+      "time": "night",
+      "mood": "spooky",
+      "card": "TENGAH MALAM DI GUDANG BELAKANG...",
+      "cast": [
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "KARDUS COD DI DEPAN FREEZER..."
+        },
+        {
+          "do": "wait",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "thump"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "creak",
+          "at": "right",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": []
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "BASS INTERNALNYA BERGETAR HEBOH!"
+        },
+        {
+          "do": "wait",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "token_beep"
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "id": "ep04",
+  "status": "voices_pending",
+  "arc": {
+    "id": "arc01",
+    "title": "Es Lilin Kos Darmi Viral",
+    "index": 3,
+    "total": 4
+  },
+  "final": false,
+  "written_wita": "2026-11-28 23:31",
+  "voice_missing": 7,
+  "voice_low_asr": []
+}
