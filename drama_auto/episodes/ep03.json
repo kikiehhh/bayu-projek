@@ -2,7 +2,7 @@
   "title": "ES LILIN KOS DARMI VIRAL DI TIKTOK",
   "yt_title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis!",
   "thumb_text": "ES LILIN DARMI VIRAL!",
-  "description": "Video live streaming Bayu di gudang malam hari mendadak viral di TikTok. Bu Darmi yang tadinya ngamuk mau mukul Bayu pakai sapu ijuk malah berbalik senang karena usaha es lilin Pak Karto kebanjiran pesanan dari tetangga!",
+  "description": "Video live streaming Bayu di gudang malam hari mendadak viral di TikTok. Bu Darmi yang tadinya ngamuk mau mukul Bayu pakai sapu ijuk malah berbalik senang karena usaha es lilin Pak Karto kebanjiran pesanan dari tetangga! Oh iya, kardus COD Pak Harjo dari episode satu katanya masih di warung Bu Ningsih, dan masih gerak sendiri!",
   "tags": [
     "bayu vlog",
     "pararel story",
@@ -14,12 +14,13 @@
     "vlogger pemula"
   ],
   "end_question": "MENURUTMU SURAT APA YANG DATANG KE KOS?",
-  "summary": "Video live gudang Bayu mendadak viral di TikTok dan mendatangkan banyak pembeli es lilin Pak Karto. Bu Darmi batal marah pada Bayu setelah menerima keuntungan bagi hasil enam puluh persen, bahkan meminta Bayu tidak menghapus videonya.",
+  "summary": "Video live gudang Bayu mendadak viral di TikTok dan mendatangkan banyak pembeli es lilin Pak Karto. Bu Darmi batal marah pada Bayu setelah menerima keuntungan bagi hasil enam puluh persen, bahkan meminta Bayu tidak menghapus videonya. Dewi dan Bayu juga menyinggung kardus COD Pak Harjo yang masih di warung dan masih bergerak, belum dibuka.",
   "cliffhanger": "Seorang kurir misterius membawa surat besar ke Kos Darmi tepat saat meteran listrik kembali berbunyi.",
   "facts": [
     "Video live Bayu viral di TikTok dan ditonton ribuan orang",
     "Es lilin Pak Karto kebanjiran pesanan gara-gara vlog Bayu",
-    "Bu Darmi menunjuk Bayu secara tidak resmi sebagai pemasar es lilin kos"
+    "Bu Darmi menunjuk Bayu secara tidak resmi sebagai pemasar es lilin kos",
+    "Kardus COD Pak Harjo masih di warung Bu Ningsih dan masih bergerak; isinya belum dibuka"
   ],
   "scenes": [
     {
@@ -88,6 +89,26 @@
           "gesture": "facepalm_r",
           "dir": "menepuk jidat",
           "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Plus, Bu Ningsih chat, kardus COD Pak Harjo masih di warung dan masih gerak!",
+          "emo": "shock",
+          "gesture": "phone_r",
+          "dir": "heboh membocorkan kabar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Belum kebuka?! Nanti kita bongkar bareng, Mbak. Itu konten emas!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "mata berbinar semangat",
+          "sfx": "ding",
           "enter": false,
           "exit": false
         },
@@ -633,6 +654,16 @@
           "exit": false
         },
         {
+          "who": "dewi",
+          "text": "Jangan lupa, kardus Pak Harjo juga masih nunggu dibuka, lho!",
+          "emo": "talk",
+          "gesture": "point_l",
+          "dir": "mengingatkan sambil iseng",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "bayu",
           "text": "Tulis di kolom komentar ya! JANGAN LUPA SUBSCRIBE!",
           "emo": "happy",
@@ -677,6 +708,14 @@
     {
       "who": "karto",
       "remembers": "Es lilin kebanjiran pesanan, laku seratus biji sehari"
+    },
+    {
+      "who": "bayu",
+      "remembers": "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak"
+    },
+    {
+      "who": "dewi",
+      "remembers": "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak"
     }
   ],
   "relations": [
@@ -688,6 +727,7 @@
   ],
   "events": [
     "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari",
-    "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
+    "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)",
+    "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
   ]
 }

@@ -111,11 +111,11 @@
    "id": "arc07",
    "title": "Paket Misterius Pak Harjo",
    "eps": 3,
-   "logline": "Misteri isi paket COD empat koma tujuh juta atas nama Pak Harjo dari awal Bayu Vlog akhirnya dikuak.",
+   "logline": "RETIRED: misteri paket COD Pak Harjo dituntaskan di arc01 Eps.5 (jangan dipakai lagi sebagai arc terpisah).",
    "beats": [
-    "Bayu menemukan resi lama paket; Pak Harjo canggung; Bu Ningsih curiga.",
-    "Penelusuran ke kantor ekspedisi dan kelurahan; ternyata hadiah kejutan dari anak Pak Harjo.",
-    "Isi paket terungkap dan lucu; warga gang berkumpul; Bu Ningsih menangis tertawa."
+    "Sudah dipindah ke arc01 Eps.3-5. Jangan tulis ulang.",
+    "Sudah dipindah ke arc01 Eps.3-5. Jangan tulis ulang.",
+    "Sudah dipindah ke arc01 Eps.3-5. Jangan tulis ulang."
    ],
    "sets": [
     "warung",
@@ -128,7 +128,9 @@
     "ningsih",
     "harjo",
     "ujang"
-   ]
+   ],
+   "folded_into": "arc01",
+   "retired": true
   },
   {
    "id": "arc08",

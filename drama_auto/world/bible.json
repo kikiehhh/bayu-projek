@@ -20,7 +20,7 @@
   {
    "id": "gudang",
    "name": "Gudang belakang kos",
-   "desc": "markas rahasia es lilin Pak Karto, freezer, bohlam redup, angker kalau malam"
+   "desc": "markas rahasia es lilin Pak Karto, freezer, bohlam redup, angker kalau malam; nanti jadi titipan kardus COD Pak Harjo di Eps.4"
   },
   {
    "id": "jemuran",
@@ -45,7 +45,7 @@
   {
    "id": "warung",
    "name": "Warung Bu Ningsih",
-   "desc": "warung sembako galak tapi lengkap; Bu Ningsih ratu utang tetangga"
+   "desc": "warung sembako galak tapi lengkap; Bu Ningsih ratu utang tetangga; titipan kardus COD Pak Harjo yang belum dibuka (masih kadang bergerak)"
   },
   {
    "id": "ruang_tamu",
@@ -95,7 +95,8 @@
    "memory": [
     "Channel 'Bayu Vlog' penonton live terbanyak 12, mimpi 1 juta subscriber",
     "Live uji nyali di gudang bocor ke TikTok dan viral (eps.2-3)",
-    "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi"
+    "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi",
+    "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten"
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -119,7 +120,8 @@
   "dewi": {
    "memory": [
     "Suka es lilin kacang ijo; penakut tapi selalu ikut Bayu",
-    "Admin olshop, kuliah malam di Kampus Merdeka Jaya"
+    "Admin olshop, kuliah malam di Kampus Merdeka Jaya",
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak"
    ],
    "wants": "gosip terbaru dan followers",
    "fears": "hantu, kecoak"
@@ -137,6 +139,30 @@
    ],
    "wants": "merebut anak kos Bu Darmi",
    "fears": "rugi"
+  },
+  "harjo": {
+   "memory": [
+    "Paket COD empat juta tujuh ratus ribu atas namanya di Eps.1; dia menyangkal pesan, kardusnya bergerak sendiri, isinya belum dibuka",
+    "Suami Bu Ningsih, pensiunan pegawai kelurahan, tinggal di Gang Kenari",
+    "Punya anak laki-laki Mas Rian yang kerja di luar kota"
+   ],
+   "wants": "tenang, ngopi, tidak direpotkan urusan online",
+   "fears": "Bu Ningsih marah soal uang"
+  },
+  "ningsih": {
+   "memory": [
+    "Kardus COD Pak Harjo masih dititip di warungnya sejak Eps.1, kadang masih bergerak, Pak Harjo menolak bayar",
+    "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit"
+   ],
+   "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
+   "fears": "rugi dan paket COD mahal"
+  },
+  "ujang": {
+   "memory": [
+    "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai"
+   ],
+   "wants": "paket cepat selesai dan rating bagus",
+   "fears": "paket COD ditolak terus"
   }
  },
  "relations": {
@@ -145,7 +171,10 @@
   "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
   "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
   "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
-  "darmi|gondo": "saingan juragan kos"
+  "darmi|gondo": "saingan juragan kos",
+  "harjo|ningsih": "suami-istri; Bu Ningsih lebih tegas soal uang, Pak Harjo sering kalah",
+  "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
+  "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik"
  },
  "timeline": [
   {
@@ -163,6 +192,7 @@
   "'BAYUUU!' Bu Darmi",
   "penonton live Bayu cuma belasan",
   "jadwal piket yang diperdebatkan",
-  "kulkas JANGAN DIAMBIL!"
+  "kulkas JANGAN DIAMBIL!",
+  "kardus COD Pak Harjo masih gerak"
  ]
 }

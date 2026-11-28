@@ -282,6 +282,54 @@
       "voice": "Zubenelgenubi",
       "voice_style": "Kamu influencer Indonesia umur dua puluh tiga yang sok keren dan narsis; bicara santai, pelan, penuh gaya, logat Jakarta gaul, sedikit meremehkan. Bicara natural seperti orang Indonesia asli.",
       "props": []
+    },
+    {
+      "id": "harjo",
+      "name": "Pak Harjo",
+      "tier": "backup",
+      "age": 56,
+      "role": "Pensiunan pegawai kelurahan, suami Bu Ningsih, tetangga Gang Kenari",
+      "bio": "Gengsian dan keras kepala, aslinya baik. Suka ngopi di ruang tamu. Menyangkali paket COD empat juta tujuh ratus ribu atas namanya. Punya anak laki-laki Mas Rian yang kerja di luar kota.",
+      "catchphrases": [
+        "Loh, itu bukan punya Bapak!",
+        "Sabar, Bu, Bapak lagi ngopi.",
+        "Anak muda sekarang, walah..."
+      ],
+      "voice": "Iapetus",
+      "voice_style": "Kamu bapak-bapak Jawa umur lima puluh enam, pensiunan pegawai kelurahan yang gengsian tapi baik hati; suara rendah, tenang, sedikit keras kepala, logat Jawa ringan. Bicara natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "ningsih",
+      "name": "Bu Ningsih",
+      "tier": "backup",
+      "age": 50,
+      "role": "Pemilik Warung Bu Ningsih, istri Pak Harjo, ratu utang tetangga",
+      "bio": "Cerewet, teliti soal duit, paling tegas di rumah. Warungnya lengkap dan galak. Sejak Eps.1 dia menaruh kardus COD Pak Harjo di warung karena suami menolak bayar, dan kardusnya kadang masih bergerak.",
+      "catchphrases": [
+        "Empat juta?!",
+        "Bapak mana pernah belanja online!",
+        "Utangnya dilunasi dulu, baru belanja!"
+      ],
+      "voice": "Kore",
+      "voice_style": "Kamu ibu pemilik warung Indonesia umur lima puluh tahun yang cerewet dan tegas soal uang; suara jelas, tegas, sedikit meninggi kalau kesal, natural seperti ibu-ibu warung Jawa-Indonesia asli. Jangan terdengar robotik.",
+      "props": []
+    },
+    {
+      "id": "ujang",
+      "name": "Kang Ujang",
+      "tier": "backup",
+      "age": 28,
+      "role": "Kurir paket langganan Gang Kenari",
+      "bio": "Ramah, selalu buru-buru, logat Sunda ringan. Dia yang mengantar paket COD Pak Harjo di Eps.1 dan masih mengurus paket yang ditolak itu.",
+      "catchphrases": [
+        "Pakeeet! Atas nama Pak Harjo!",
+        "Bu, ini COD, ditandatangani dulu, nya!",
+        "Saya buru-buru, masih banyak antaran!"
+      ],
+      "voice": "Puck",
+      "voice_style": "Kamu kurir paket pria Indonesia umur dua puluh delapan asal Sunda; ramah, cepat bicara, sedikit terburu-buru, logat Sunda ringan (nya, atuh, mah). Suara ceria dan natural seperti orang Indonesia asli.",
+      "props": []
     }
   ]
 }
