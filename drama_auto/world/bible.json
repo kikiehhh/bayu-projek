@@ -99,7 +99,8 @@
     "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten",
     "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos",
     "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak",
-    "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri."
+    "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri.",
+    "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT."
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -109,7 +110,8 @@
     "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
     "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
     "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
-    "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi."
+    "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
+    "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya."
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa"
@@ -152,7 +154,8 @@
    "memory": [
     "Paket COD empat juta tujuh ratus ribu atas namanya di Eps.1; dia menyangkal pesan, kardusnya bergerak sendiri, isinya belum dibuka",
     "Suami Bu Ningsih, pensiunan pegawai kelurahan, tinggal di Gang Kenari",
-    "Punya anak laki-laki Mas Rian yang kerja di luar kota"
+    "Punya anak laki-laki Mas Rian yang kerja di luar kota",
+    "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
    ],
    "wants": "tenang, ngopi, tidak direpotkan urusan online",
    "fears": "Bu Ningsih marah soal uang"
@@ -160,7 +163,8 @@
   "ningsih": {
    "memory": [
     "Kardus COD Pak Harjo masih dititip di warungnya sejak Eps.1, kadang masih bergerak, Pak Harjo menolak bayar",
-    "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit"
+    "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit",
+    "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
    ],
    "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
    "fears": "rugi dan paket COD mahal"
@@ -175,13 +179,13 @@
   }
  },
  "relations": {
-  "bayu|darmi": "Bu Darmi mengandalkan Bayu sebagai pemasar es lilin, tapi komisinya dipotong tunggakan",
+  "bayu|darmi": "Akur karena izin es lilin cair dan penjualan lancar jaya",
   "bayu|dewi": "teman sebelah kamar; Dewi penakut tapi ikut semua konten Bayu",
   "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
   "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
   "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
   "darmi|gondo": "saingan juragan kos",
-  "harjo|ningsih": "suami-istri; Bu Ningsih lebih tegas soal uang, Pak Harjo sering kalah",
+  "harjo|ningsih": "Rukun kembali setelah kebenaran kado Mas Rian terungkap",
   "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
   "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
   "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang."
@@ -214,6 +218,18 @@
   {
    "ep": "ep04",
    "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
+  },
+  {
+   "ep": "ep05",
+   "event": "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan."
+  },
+  {
+   "ep": "ep05",
+   "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
+  },
+  {
+   "ep": "ep05",
+   "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
   }
  ],
  "running_gags": [

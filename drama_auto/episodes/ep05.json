@@ -637,7 +637,7 @@
     }
   ],
   "id": "ep05",
-  "status": "voices_pending",
+  "status": "ready",
   "arc": {
     "id": "arc01",
     "title": "Es Lilin Kos Darmi Viral",
@@ -646,6 +646,17 @@
   },
   "final": true,
   "written_wita": "2026-11-29 00:17",
-  "voice_missing": 12,
-  "voice_low_asr": []
+  "voice_missing": 0,
+  "voice_low_asr": [
+    {
+      "cid": "karto",
+      "text": "Sabar to, Bu. Yang penting freezer aman, ndak ada yang nuduh nyolong listrik lagi.",
+      "asr_score": 0.12
+    },
+    {
+      "cid": "karto",
+      "text": "Tapi Bayu, kardus di gudang semalam joget lagi. Dengungnya bikin tandon air getar.",
+      "asr_score": 0.08
+    }
+  ]
 }

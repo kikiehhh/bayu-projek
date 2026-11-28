@@ -119,6 +119,43 @@
         "index": 3,
         "total": 4
       }
+    },
+    {
+      "id": "ep05",
+      "title": "UNBOXING PAKET COD 4,7 JUTA PAK HARJO! ISINYA BIKIN SATU GANG KETAWA!",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto",
+        "ningsih",
+        "harjo"
+      ],
+      "sets": [
+        "kos_teras",
+        "gang_kos",
+        "warung",
+        "gudang",
+        "kos_teras",
+        "dapur_kos",
+        "jemuran",
+        "pos_ronda"
+      ],
+      "summary": "Izin PIRT es lilin resmi terbit dengan nama Es Lilin Darmi-Karto dan Bayu didapuk jadi duta merek. Kardus COD misterius Pak Harjo akhirnya dibuka bersama di teras kos, mengungkap rahasia radio karaoke portabel kado Mas Rian yang tertipu sistem olshop.",
+      "cliffhanger": "Semua konflik selesai damai, namun Bayu mendengar bisik-bisik warga soal uji nyali di bioskop tua.",
+      "facts": [
+        "Es lilin resmi bernama Es Lilin Darmi-Karto dan sudah punya izin legal PIRT.",
+        "Bayu resmi menjadi duta merek Es Lilin Darmi-Karto meski komisinya tetap dipotong sewa kamar.",
+        "Misteri kardus COD selesai: berisi radio karaoke portabel Kenari Star kado dari Mas Rian.",
+        "Radio karaoke Kenari Star kini dipakai untuk memutar lagu promosi jualan es lilin Pak Karto.",
+        "Ada rumor tentang Gedung Bioskop Lama di ujung gang yang konon berhantu."
+      ],
+      "arc": {
+        "id": "arc01",
+        "title": "Es Lilin Kos Darmi Viral",
+        "index": 4,
+        "total": 4
+      }
     }
   ]
 }
