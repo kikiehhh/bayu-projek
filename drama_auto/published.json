@@ -6,9 +6,9 @@
       "url": "https://youtu.be/6mWXUNsnHGM",
       "title": "Paket COD 4,7 Juta Atas Nama Pak Harjo?! Kardusnya Gerak Sendiri | Bayu Vlog Eps. 1",
       "published_wita": "2026-11-27 23:13",
-      "thumbnail": "HTTP 403",
+      "thumbnail": "ok",
       "playlist": "PLPFSZajMMVic",
-      "thumb_tries": 17
+      "thumb_tries": 18
     },
     {
       "episode_id": "ep02",
@@ -16,8 +16,9 @@
       "url": "https://youtu.be/bMKglaj0t7A",
       "title": "Token Listrik Bunyi Terus, Ternyata Pak Karto Biangnya! | Bayu Vlog Eps. 2",
       "published_wita": "2026-11-28 12:15",
-      "thumbnail": "HTTP 403",
-      "playlist": "PLPFSZajMMVic"
+      "thumbnail": "ok",
+      "playlist": "PLPFSZajMMVic",
+      "thumb_tries": 1
     },
     {
       "episode_id": "ep03",
@@ -25,10 +26,11 @@
       "url": "https://youtu.be/lQQXtxgomI4",
       "title": "Vlog Uji Nyali Malah Bikin Kos Darmi Viral & Es Lilin Laris Manis! | Bayu Vlog Eps. 3",
       "published_wita": "2026-11-28 22:28",
-      "thumbnail": "HTTP 403",
+      "thumbnail": "ok",
       "playlist": "PLPFSZajMMVic",
       "replaced_from": "nntARHaZ3SM",
-      "asset": "ep03_fixed.mp4"
+      "asset": "ep03_fixed.mp4",
+      "thumb_tries": 1
     },
     {
       "episode_id": "ep04",
@@ -36,8 +38,9 @@
       "url": "https://youtu.be/PcPI7J6YghY",
       "title": "Gara-Gara Es Lilin Viral Kena Sidak Kelurahan! Kardus COD Ikut Pindah! | Bayu Vlog Eps. 4",
       "published_wita": "2026-11-29 20:53",
-      "thumbnail": "HTTP 403",
-      "playlist": "PLPFSZajMMVic"
+      "thumbnail": "ok",
+      "playlist": "PLPFSZajMMVic",
+      "thumb_tries": 1
     },
     {
       "episode_id": "ep05",
@@ -45,8 +48,9 @@
       "url": "https://youtu.be/IvzzvBm3uHo",
       "title": "UNBOXING PAKET COD 4,7 JUTA PAK HARJO! ISINYA BIKIN SATU GANG KETAWA! | Bayu Vlog Eps. 5",
       "published_wita": "2026-11-29 20:55",
-      "thumbnail": "HTTP 403",
-      "playlist": "PLPFSZajMMVic"
+      "thumbnail": "ok",
+      "playlist": "PLPFSZajMMVic",
+      "thumb_tries": 1
     },
     {
       "episode_id": "short_ep03",
