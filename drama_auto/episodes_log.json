@@ -162,7 +162,7 @@
     {
       "id": "ep06",
       "title": "Nekat Terima Tantangan Uji Nyali di Bioskop Tua Demi Sejuta Views!",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "dewi",
@@ -192,7 +192,8 @@
         "title": "Uji Nyali Gedung Bioskop Lama",
         "index": 1,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/m5CzUVxB694"
     },
     {
       "id": "ep07",
