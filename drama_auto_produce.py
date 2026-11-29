@@ -21,6 +21,9 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import human_outro
+import title_pool
+
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
 EPS = A / "episodes"
@@ -282,12 +285,15 @@ def thumbnail(ep, num, out):
     import drama_sets as S
     import drama_sets_extra  # noqa: F401  (registers extra sets)
     W, H = 1920, 1080
+    layout = title_pool.choose_layout(f"{num}:{ep.get('yt_title') or ep.get('title') or ''}", n=3)
+    ep["thumb_layout"] = layout
     sc = max(ep["scenes"], key=lambda s: len(s.get("lines", [])))
     bg = S.plate(sc["set"], 1.0).copy().resize((W, H)).filter(ImageFilter.GaussianBlur(3))
     d = ImageDraw.Draw(bg, "RGBA")
     d.rectangle([0, 0, W, H], fill=(20, 10, 30, 50 if sc.get("time") != "night" else 120))
     for r, a in ((900, 40), (650, 50), (420, 60)):
-        d.ellipse([W * 0.5 - r, H * 0.62 - r * 0.7, W * 0.5 + r, H * 0.62 + r * 0.7], fill=(255, 200, 80, a))
+        cy = H * (0.55 if layout == 2 else 0.62)
+        d.ellipse([W * 0.5 - r, cy - r * 0.7, W * 0.5 + r, cy + r * 0.7], fill=(255, 200, 80, a))
     cnt = {}
     for s in ep["scenes"]:
         for l in s.get("lines", []):
@@ -295,30 +301,57 @@ def thumbnail(ep, num, out):
     other = [c for c in sorted(cnt, key=cnt.get, reverse=True) if c != "bayu"][:2]
     ppu = 11.5
     poses = [("angry", "point_r", 1.0), ("worried", "scratch_r", -1.0)]
+    # Shift characters slightly per layout so thumbs don't share one pose frame.
+    bayu_x = {0: 450, 1: 520, 2: 1280}[layout]
+    other_xs = {0: (1440, 980), 1: (1500, 1100), 2: (480, 820)}[layout]
+    bayu_y = 1190 if layout != 2 else 1180
     for i, c in enumerate(other):
         ex, g, lk = poses[i]
-        x = 1440 if i == 0 else 980
+        x = other_xs[i]
         st = dict(expr=ex, hands=R.GESTURES[g], look=-1.0, turn=-0.35)
         if g == "scratch_r":
             st["arm_front"] = (True, False)
         R.draw_character(bg, c, ppu * (0.95 if i == 0 else 0.8), x, 1200, st)
-    R.draw_character(bg, "bayu", ppu * 0.92, 450, 1190, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec",
-                                                              look=1.0, turn=0.35))
+    R.draw_character(bg, "bayu", ppu * 0.92, bayu_x, bayu_y, dict(expr="shock", hands=R.GESTURES["phone_r"], prop="phone_rec",
+                                                              look=1.0 if layout != 2 else -1.0, turn=0.35 if layout != 2 else -0.25))
     d = ImageDraw.Draw(bg, "RGBA")
-    F = str(S.FONT_SIGN)
+    fonts = [
+        str(S.FONT_SIGN),
+        str(Path(S.FONT_SIGN).parent / "Poppins-ExtraBold.ttf"),
+        str(Path(S.FONT_SIGN).parent / "Poppins-Bold.ttf"),
+    ]
+    F = fonts[layout] if Path(fonts[layout]).is_file() else str(S.FONT_SIGN)
+    fills = [(255, 220, 60), (255, 255, 255), (255, 214, 170)]
+    fill = fills[layout]
 
-    def txt(xy, s, size, fill, stroke=14):
-        f = ImageFont.truetype(F, size)
-        while d.textlength(s, font=f) > W - 120 and size > 60:
+    def txt(xy, s, size, col, stroke=14, anchor="mm"):
+        fnt = ImageFont.truetype(F, size)
+        while d.textlength(s, font=fnt) > W - 120 and size > 60:
             size -= 6
-            f = ImageFont.truetype(F, size)
-        d.text(xy, s, font=f, fill=fill, anchor="mm", stroke_width=stroke, stroke_fill=(20, 14, 18))
-    txt((W / 2, 125), ep["thumb_text"], 140, (255, 220, 60))
-    d.rounded_rectangle([40, 950, 640, 1050], radius=26, fill=(255, 214, 70), outline=(20, 14, 18), width=7)
-    txt((340, 1000), f"BAYU VLOG EPS. {num}", 50, (200, 40, 50), 5)
+            fnt = ImageFont.truetype(F, size)
+        d.text(xy, s, font=fnt, fill=col, anchor=anchor, stroke_width=stroke, stroke_fill=(20, 14, 18))
+
+    label = f"BAYU VLOG EPS. {num}"
+    if layout == 0:
+        txt((W / 2, 125), ep["thumb_text"], 140, fill)
+        d.rounded_rectangle([40, 950, 640, 1050], radius=26, fill=(255, 214, 70), outline=(20, 14, 18), width=7)
+        txt((340, 1000), label, 50, (200, 40, 50), 5)
+    elif layout == 1:
+        # Bottom title bar, badge top-left, different type.
+        d.rectangle([0, 820, W, H], fill=(12, 10, 18, 200))
+        txt((W / 2, 920), ep["thumb_text"], 120, fill)
+        d.rounded_rectangle([40, 40, 640, 140], radius=26, fill=(255, 214, 70), outline=(20, 14, 18), width=7)
+        txt((340, 90), label, 50, (200, 40, 50), 5)
+    else:
+        # Left-stacked title, characters on the right.
+        d.rectangle([0, 0, 820, H], fill=(12, 10, 18, 140))
+        txt((60, 200), ep["thumb_text"], 110, fill, anchor="lt")
+        d.rounded_rectangle([40, 950, 700, 1050], radius=26, fill=(20, 14, 18), outline=(255, 214, 70), width=7)
+        txt((370, 1000), label, 50, (255, 214, 70), 5)
     bg = bg.convert("RGB")
     bg.resize((1280, 720), Image.LANCZOS).save(out)
     return out
+
 
 
 def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True, make_short=True):
@@ -356,6 +389,14 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     log(f"  QA {out_id}: {qa}")
     if not qa["ok"]:
         raise RuntimeError(f"QA failed: {qa['problems']}")
+    # After the in-video end card: owner's real handheld outro. Never on Shorts.
+    human_outro.append_outro(mp4, mp4, base=ROOT)
+    dur = ffprobe_dur(mp4)
+    qa["duration_s"] = round(dur, 1)
+    qa["loudness_lufs"] = loudness(mp4)
+    if dur > 600 + human_outro.reserved_seconds(ROOT) + 1:
+        raise RuntimeError(f"duration {dur:.0f}s after human outro is too long")
+    log(f"  human outro appended, now {dur:.1f}s")
     meta = dict(episode_id=epid,
                 title=f"{ep['yt_title'][:70]} | Bayu Vlog Eps. {num}",
                 description=(ep["description"] + "\n\n" + ep["end_question"].capitalize() + " Tulis di kolom komentar!\n\n"

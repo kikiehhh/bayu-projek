@@ -1,6 +1,7 @@
 secrets/
 config.json
 *.mp4
+!drama_assets/human_outro.mp4
 *.m4a
 *.ass
 *.log

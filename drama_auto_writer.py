@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 import drama_rig as R
+import title_pool
 
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
@@ -162,6 +163,10 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
     sets_txt = "\n".join(f"- {s}: {d}" for s, d in places.items())
     eps = log_["episodes"][-3:]
     hist = "\n".join(f"Eps.{int(e['id'][2:])} \"{e['title']}\": {e['summary']} CLIFFHANGER: {e.get('cliffhanger', '-')}" for e in eps)
+    recent_titles = [e.get('title') or '' for e in (eps or [])[-3:]]
+    shape_note = ("Pola judul 3 episode terakhir (JANGAN ulang pola yang sama 3 kali): "
+                   + ", ".join(f'{t!r} [{title_pool.classify_shape(t)}]' for t in recent_titles if t)
+                   + ". Variasikan bentuk judul (pertanyaan, pernyataan, nama tokoh, peristiwa), tetap jujur.")
     facts = sorted({f for e in log_["episodes"][-12:] for f in e.get("facts", [])})
     used_backup = sorted({c for e in log_["episodes"] for c in e.get("cast", []) if c in cfg.get("backup_cast_enabled", [])})
     lo, hi = cfg.get("target_lines", [26, 34])
@@ -199,6 +204,7 @@ LATAR yang tersedia (pakai id persis; VARIASIKAN, jangan hanya di kos):
 
 EPISODE SEBELUMNYA (kontinuitas, WAJIB nyambung bila masih satu arc; tindak lanjuti cliffhanger terakhir):
 {hist}
+{shape_note}
 FAKTA DUNIA CERITA: {'; '.join(facts[-40:])}
 Pemeran cadangan yang sudah pernah muncul: {', '.join(used_backup) or '-'}
 
@@ -223,8 +229,8 @@ KETENTUAN:
 
 SKEMA JSON:
 {{"title": "judul pendek episode (maks 40 huruf, KAPITAL)",
- "yt_title": "judul YouTube menarik, maks 70 huruf, tanpa nomor episode",
- "thumb_text": "teks thumbnail maks 22 huruf, KAPITAL, bikin penasaran",
+ "yt_title": "judul YouTube menarik, maks 70 huruf, tanpa nomor episode, POLANYA HARUS BEDA dari 2 judul terakhir (jangan tiga kali beruntun pakai 'Ternyata', 'Gara-Gara', 'UNBOXING', atau diakhiri ?!)",
+ "thumb_text": "teks thumbnail maks 22 huruf, KAPITAL, bikin penasaran, jangan mengulang susunan kata yang sama 3 kali beruntun",
  "description": "deskripsi YouTube 2-4 kalimat, bahasa santai",
  "tags": ["8-12 tag"],
  "end_question": "pertanyaan untuk penonton (maks 40 huruf, KAPITAL)",
@@ -367,6 +373,12 @@ def sanitize(ep: dict) -> dict:
     for k in ("memory", "relations", "events"):
         if not isinstance(ep.get(k), list):
             ep[k] = []
+    try:
+        log_ = load("episodes_log.json") or {}
+        recent = [str(e.get("title") or "") for e in (log_.get("episodes") or [])[-6:] if isinstance(e, dict)]
+    except Exception:
+        recent = []
+    ep["yt_title"] = title_pool.diversify_drama_title(str(ep.get("yt_title") or ep.get("title") or ""), recent)[:70]
     return ep
 
 
