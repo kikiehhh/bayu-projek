@@ -158,6 +158,74 @@
         "total": 4
       },
       "url": "https://youtu.be/IvzzvBm3uHo"
+    },
+    {
+      "id": "ep06",
+      "title": "Nekat Terima Tantangan Uji Nyali di Bioskop Tua Demi Sejuta Views!",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi",
+        "karto",
+        "sumi"
+      ],
+      "sets": [
+        "kamar_bayu",
+        "kos_teras",
+        "kos_teras",
+        "gang_kos",
+        "warung_kopi",
+        "gedung_tua",
+        "kamar_bayu",
+        "gedung_tua"
+      ],
+      "summary": "Bayu mendapat tawaran sponsor untuk uji nyali semalam di Gedung Bioskop Lama demi target satu juta penonton. Bu Darmi melarang keras karena takut terjadi hal buruk, namun info menyeramkan dari Bu Sumi di warung kopi justru membuat Bayu makin nekat menyeret Dewi ikut serta.",
+      "cliffhanger": "Malam mulai larut di depan gedung bioskop terbengkalai, sementara pintu masuk berderit terbuka perlahan menyambut mereka.",
+      "facts": [
+        "Bayu resmi menerima tantangan sponsor uji nyali di Gedung Bioskop Lama.",
+        "Bu Darmi melarang anak kos pergi ke gedung bioskop tua.",
+        "Bu Sumi menceritakan kabar burung tentang sosok putih penunggu bioskop lama."
+      ],
+      "arc": {
+        "id": "arc02",
+        "title": "Uji Nyali Gedung Bioskop Lama",
+        "index": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "ep07",
+      "title": "Malam Mencekam di Bioskop Tua Ketemu Sosok Tak Terduga",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi",
+        "karto"
+      ],
+      "sets": [
+        "kos_teras",
+        "gang_kos",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "jalan"
+      ],
+      "summary": "Bayu dan Dewi mulai menjelajahi Gedung Bioskop Lama untuk live uji nyali bersponsor. Di tengah suasana mencekam dan tangga berderit, mereka bertemu penampakan Hantu Kenari yang ternyata penakut dan malah kesepian.",
+      "cliffhanger": "Bayu dan Dewi lari terbirit-birit keluar bioskop tanpa sadar Hantu Kenari melayang membuntuti mereka dari belakang.",
+      "facts": [
+        "Hantu Kenari takut kecoak dan sangat menyukai layar ponsel menyala.",
+        "Live uji nyali Bayu di bioskop tua sempat ditonton lima belas orang."
+      ],
+      "arc": {
+        "id": "arc02",
+        "title": "Uji Nyali Gedung Bioskop Lama",
+        "index": 2,
+        "total": 4
+      }
     }
   ]
 }

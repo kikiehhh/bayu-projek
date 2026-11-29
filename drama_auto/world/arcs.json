@@ -1,38 +1,48 @@
 {
  "_help": "Status arc. current = arc yang sedang berjalan; episodes yang sudah ditulis tercatat di eps_done. Otomatis diperbarui.",
  "current": {
-  "id": "arc01",
-  "title": "Es Lilin Kos Darmi Viral",
+  "id": "arc02",
+  "title": "Uji Nyali Gedung Bioskop Lama",
   "eps": 4,
-  "logline": "Rahasia es lilin Pak Karto terbongkar lewat live Bayu di gudang, menjadi viral, dan beriringan dengan misteri kardus COD Pak Harjo yang belum dibuka sejak Eps.1.",
+  "logline": "Bayu dapat tantangan sponsor: vlog uji nyali satu malam di gedung bioskop tua yang katanya berhantu. Dewi terpaksa ikut. Mereka bertemu Hantu Kenari yang ternyata kesepian dan penakut kecoak.",
   "beats": [
-   "Eps.2: token listrik bunyi terus, ronda malam ke gudang, rahasia freezer es lilin terbongkar, bagi hasil 60:40, live Bayu bocor (SUDAH TAYANG).",
-   "Eps.3: live gudang viral di TikTok; Bu Darmi murka tapi pesanan es lilin membludak; Dewi dan Bayu menyinggung kardus COD Pak Harjo yang MASIH di warung Bu Ningsih dan MASIH bergerak (isi belum dibuka; Bayu janji akan dibongkar untuk konten); surat besar tiba (cliffhanger). JANGAN buka kardusnya di episode ini.",
-   "Eps.4: isi surat adalah pemberitahuan kelurahan soal izin usaha dan keluhan tetangga; Bu Darmi, Pak Karto, dan Bayu mengurus ke kantor kelurahan dan pasar; kekacauan birokrasi lucu. SABARAN WAJIB: Kang Ujang mengantar kardus COD yang masih bergerak ke Kos Darmi karena Bu Ningsih sudah tidak mau menaruhnya di warung (Pak Harjo masih menolak bayar COD empat juta tujuh ratus ribu). Kardus dititipkan di gudang, dilarang dibuka dulu. Cliffhanger: malam hari kardus semakin bergetar di samping freezer. JANGAN buka kardusnya di episode ini. Boleh tampilkan Kang Ujang, Bu Ningsih, dan/atau Pak Harjo (sudah pernah muncul di Eps.1).",
-   "Eps.5 (TAMAT arc): izin usaha PIRT beres, es lilin resmi jadi 'Es Lilin Darmi-Karto', Bayu jadi duta merek. Lalu Bayu, Bu Darmi, Pak Karto, Pak Harjo, dan Bu Ningsih membuka kardus COD secara live. ISI KARDUS (WAJIB, jangan diganti): radio karaoke portabel merek 'Kenari Star' yang masih mode demo pabrik; sensor bass-nya nyala sendiri kalau ada suara atau HP di dekatnya, itu sebabnya kardus bergerak sendiri di Eps.1. Di dalam ada kartu kado dari anak Pak Harjo, Mas Rian, yang kerja di luar kota: kado ulang tahun untuk Bapak, tapi tertipu olshop (harga seharusnya empat puluh tujuh ribu, tercetak empat juta tujuh ratus ribu). Pak Harjo terharu, Bu Ningsih ketawa marah, speaker jadi pengeras lagu lapak es lilin. Selesaikan SEMUA konflik (izin usaha + isi kotak); ending hangat dan lucu. Di baris akhir Bayu mendengar kabar gedung bioskop tua berhantu (teaser arc berikutnya, bukan cliffhanger isi kotak)."
+   "Bayu menerima tantangan 'uji nyali sejuta views', Bu Darmi melarang, Dewi dipaksa ikut; persiapan di kos dan warung kopi, info seram dari Bu Sumi.",
+   "Malam di gedung tua: suasana seram, suara-suara, tangga berderit; adegan lucu silent; Bayu bertemu Hantu Kenari pertama kali.",
+   "Hantu Kenari mengikuti mereka pulang diam-diam; kekacauan di kos, Pak Karto mengira itu pocong es lilin; Bayu menyembunyikan hantu.",
+   "Bu Darmi bertemu hantu, semua panik lalu damai; hantu diterima jadi 'penghuni kamar 6 gratis'; arc tamat."
   ],
   "sets": [
-   "gudang",
    "kos_teras",
-   "kamar_bayu",
-   "pasar",
-   "kelurahan",
-   "warung",
-   "ruang_tamu",
-   "jalan"
+   "warung_kopi",
+   "gedung_tua",
+   "gang_kos",
+   "kamar_bayu"
   ],
-  "start_ep": 2,
+  "ghost": true,
+  "new_cast": [],
   "eps_done": [
-   "ep02",
-   "ep03",
-   "ep04",
-   "ep05"
+   "ep06",
+   "ep07"
   ],
-  "summary": "Izin PIRT es lilin resmi terbit dengan nama Es Lilin Darmi-Karto dan Bayu didapuk jadi duta merek. Kardus COD misterius Pak Harjo akhirnya dibuka bersama di teras kos, mengungkap rahasia radio karaoke portabel kado Mas Rian yang tertipu sistem olshop."
+  "start_ep": 6
  },
- "completed": [],
- "used_bank": [
-  "arc07"
+ "completed": [
+  {
+   "id": "arc01",
+   "title": "Es Lilin Kos Darmi Viral",
+   "eps": [
+    "ep02",
+    "ep03",
+    "ep04",
+    "ep05"
+   ],
+   "summary": "Izin PIRT es lilin resmi terbit dengan nama Es Lilin Darmi-Karto dan Bayu didapuk jadi duta merek. Kardus COD misterius Pak Harjo akhirnya dibuka bersama di teras kos, mengungkap rahasia radio karaoke portabel kado Mas Rian yang tertipu sistem olshop."
+  }
  ],
- "generated": []
+ "used_bank": [
+  "arc07",
+  "arc02"
+ ],
+ "generated": [],
+ "used_premises": []
 }

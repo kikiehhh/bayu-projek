@@ -1,0 +1,660 @@
+{
+  "title": "MALAM UJI NYALI BIOSKOP TUA",
+  "yt_title": "Malam Mencekam di Bioskop Tua Ketemu Sosok Tak Terduga",
+  "thumb_text": "HANTUNYA KOK GEMAS?!",
+  "description": "Bayu dan Dewi nekat masuk ke Gedung Bioskop Lama demi konten uji nyali sejuta penonton. Bukannya ketemu penampakan seram, mereka malah berhadapan dengan sosok misterius yang bikin garuk-garuk kepala.",
+  "tags": [
+    "bayu vlog",
+    "animasi indonesia",
+    "uji nyali",
+    "bioskop tua",
+    "kartun lucu",
+    "hantu kenari",
+    "komedi kos",
+    "gang kenari"
+  ],
+  "end_question": "KALAU KAMU KETEMU HANTU INI BAKAL KABUR NGGA",
+  "recap": "BAYU DAN DEWI NEKAT MASUK GEDUNG BIOSKOP TUA DEMI KONTEN.",
+  "summary": "Bayu dan Dewi mulai menjelajahi Gedung Bioskop Lama untuk live uji nyali bersponsor. Di tengah suasana mencekam dan tangga berderit, mereka bertemu penampakan Hantu Kenari yang ternyata penakut dan malah kesepian.",
+  "cliffhanger": "Bayu dan Dewi lari terbirit-birit keluar bioskop tanpa sadar Hantu Kenari melayang membuntuti mereka dari belakang.",
+  "facts": [
+    "Hantu Kenari takut kecoak dan sangat menyukai layar ponsel menyala.",
+    "Live uji nyali Bayu di bioskop tua sempat ditonton lima belas orang."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak."
+    },
+    {
+      "who": "dewi",
+      "remembers": "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "dewi",
+      "note": "Dewi makin kesal pada Bayu tapi tetap menemani demi bayaran es lilin."
+    }
+  ],
+  "events": [
+    "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua.",
+    "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
+  ],
+  "short": {
+    "scene": 4,
+    "from_line": 2,
+    "to_line": 5,
+    "hook": "PENONTON LIVE NAIK KARENA HANTU?!"
+  },
+  "scenes": [
+    {
+      "set": "kos_teras",
+      "time": "night",
+      "card": "PUKUL DUA PULUH TIGA DI KOS...",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "worried",
+          "gesture": "cross"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Senter aman, baterai cadangan penuh, mental juara sudah siap!",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "semangat berapi-api tapi setengah berbisik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Ingat janjimu ya, Bay, es lilin kacang ijo gratis setahun penuh!",
+          "emo": "angry",
+          "gesture": "point_l",
+          "dir": "ketus menagih janji",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Heh! Jam segini masih grasak-grusuk di teras mau ke mana kalian?!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "suara melengking galak",
+          "sfx": "creak",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Eh Bu Darmi, ini cuma ronda malam sambil cari angin segar, Bu!",
+          "emo": "shock",
+          "gesture": "shrug",
+          "dir": "panik mencari alasan konyol",
+          "sfx": "gulp",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to, Bu, anak muda mau cari angin kok ya dilarang.",
+          "emo": "normal",
+          "gesture": "cup_low",
+          "dir": "santai menengahi sambil seruput kopi",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Ayo Bayu buruan jalan sebelum Bu Darmi ambil sapu ijuk!",
+          "emo": "worried",
+          "gesture": "talk_l",
+          "dir": "berbisik panik menarik lengan Bayu",
+          "sfx": "creak",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gang_kos",
+      "time": "night",
+      "mood": "spooky",
+      "card": "MENYUSURI GANG GELAP...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "normal",
+          "to": "right"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "crickets",
+          "text": "LANGKAH KAKI MAKIN BERAT"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "worried",
+          "gesture": "clasp"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "gesture": "phone_wave",
+          "sfx": "boing"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "LOBI BIOSKOP TUA...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "shock",
+          "gesture": "both_out",
+          "sfx": "creak"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Halo guys! Balik lagi sama Bayu di lokasi paling angker se-kecamatan!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "heboh menyapa kamera ponsel",
+          "sfx": "pop",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bayu, hawanya dingin banget, pintunya juga nutup sendiri tadi!",
+          "emo": "worried",
+          "gesture": "cross",
+          "dir": "takut gemetar melirik pintu",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu efek pendingin alami gedung tua, Wi, jangan parnoan gitu ah!",
+          "emo": "smug",
+          "gesture": "explain",
+          "dir": "meremehkan sok pemberani",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Tapi poster film tahun delapan puluhan itu kayak melototin kita!",
+          "emo": "shock",
+          "gesture": "point_r",
+          "dir": "panik menunjuk dinding berdebu",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bagus dong, artinya kita disambut hangat sama sesepuh bioskop!",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "bercanda santai sambil sorot senter",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Hangat gundulmu, ini bulu kudukku sudah berdiri semua tau!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "kesal setengah merinding",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tahan dulu Wi, cek kolom komentar, penonton live sudah tembus sepuluh!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "bangga pamer layar",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Cuma sepuluh orang aja bangganya kayak ditonton satu stadion!",
+          "emo": "normal",
+          "gesture": "facepalm_r",
+          "dir": "mencibir lelah",
+          "sfx": "sad_trombone",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gedung_tua",
+      "time": "night",
+      "mood": "spooky",
+      "card": "DI BALIK LAYAR LEBAR...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "creak",
+          "text": "ADA YANG MENGINTIP"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "at": "right",
+          "mood": "spooky",
+          "size": 1.3,
+          "reactors": []
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "worried",
+          "gesture": "scratch_r"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "giggle",
+          "at": "center",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "bayu"
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "TANGGA MENIKUNG...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "talk",
+          "gesture": "point_l"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Dengar nggak Wi? Ada suara kresek-kresek dari lantai dua!",
+          "emo": "talk",
+          "gesture": "phone_low",
+          "dir": "bisik-bisik penasaran",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Jangan naik Bay, please, kita udahan aja uji nyalinya!",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "memohon ketakutan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Gila kamu, penonton live tiba-tiba lonjak jadi lima belas orang!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "heboh kegirangan",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Mereka cuma nunggu kita pingsan dimakan wewe gombel!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "sewot berbisik tajam",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bagus, itu namanya retensi penonton tingkat tinggi!",
+          "emo": "smug",
+          "gesture": "explain",
+          "dir": "sok teoritis konten kreator",
+          "sfx": "boing",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bayu awas! Di belakangmu ada kain putih melayang sendiri!",
+          "emo": "shock",
+          "gesture": "point_r",
+          "dir": "teriak tertahan bola mata melotot",
+          "sfx": "thump",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Halah paling cuma spanduk bioskop copot kena angin malam...",
+          "emo": "normal",
+          "gesture": "shrug",
+          "dir": "meremehkan sambil menoleh perlahan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Bukan spanduk bego, kainnya punya mata gede banget!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "histeris gemetaran",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gedung_tua",
+      "time": "night",
+      "mood": "fun",
+      "card": "TATAP MUKA PERDANA...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "pop",
+          "at": "center",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": [
+            "bayu",
+            "dewi"
+          ]
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "shock",
+          "gesture": "shock"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "sting",
+          "text": "ADA KECOAK TERBANG!"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "boing",
+          "at": "left",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "bayu"
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "DETIK-DETIK PANIK...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "shock",
+          "gesture": "phone_low"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Loh, hantunya malah sembunyi di balik tiang gara-gara kecoak?!",
+          "emo": "shock",
+          "gesture": "point_l",
+          "dir": "kaget campur heran",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Nggak usah dibahas jenis fobianya Bayu, ayo lari sekarang!",
+          "emo": "worried",
+          "gesture": "talk_r",
+          "dir": "menjerit menarik jaket Bayu",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bentar dulu Wi, pipinya merah, ini hantu paling estetik sedunia!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "malah kegirangan mengarahkan kamera",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Estetik matamu! Kalau kita diculik ke alam gaib gimana?!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "panik setengah menangis",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Halo Mbak Hantu, kenalin nama saya Bayu, vlogger Gang Kenari!",
+          "emo": "smug",
+          "gesture": "wave_r",
+          "dir": "sok akrab menyapa santai",
+          "sfx": "giggle",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Malah kenalan! Bodo amat, aku tinggal kamu sendirian di sini!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "marah putus asa langsung kabur",
+          "sfx": "creak",
+          "enter": false,
+          "exit": true
+        },
+        {
+          "who": "bayu",
+          "text": "Eh Dewi tungguin! Sumpah jangan tinggalin kameramenmu!",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "panik mendadak sadar ditinggal",
+          "sfx": "gulp",
+          "enter": false,
+          "exit": true
+        },
+        {
+          "who": "bayu",
+          "text": "Mbak Hantu pamit dulu ya, jangan lupa subscribe Bayu Vlog!",
+          "emo": "talk",
+          "gesture": "phone_wave",
+          "dir": "teriak buru-buru sambil lari kencang",
+          "sfx": "boing",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jalan",
+      "time": "night",
+      "mood": "fun",
+      "card": "KABUR MENUJU KOS...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "normal",
+          "to": "off_left"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "off_left"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "sad_trombone",
+          "text": "ADA YANG IKUT DI BELAKANG..."
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "pop",
+          "at": "right",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": []
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "id": "ep07",
+  "status": "ready",
+  "arc": {
+    "id": "arc02",
+    "title": "Uji Nyali Gedung Bioskop Lama",
+    "index": 2,
+    "total": 4
+  },
+  "final": false,
+  "written_wita": "2026-11-30 03:18",
+  "voice_missing": 0,
+  "voice_low_asr": [
+    {
+      "cid": "dewi",
+      "text": "Mereka cuma nunggu kita pingsan dimakan wewe gombel!",
+      "asr_score": 0.0
+    }
+  ],
+  "thumb_layout": 0
+}

@@ -93,14 +93,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Channel 'Bayu Vlog' penonton live terbanyak 12, mimpi 1 juta subscriber",
-    "Live uji nyali di gudang bocor ke TikTok dan viral (eps.2-3)",
     "Utang uang kos tunggakan, komisi es lilin dipotong Bu Darmi",
     "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten",
     "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos",
     "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak",
     "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri.",
-    "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT."
+    "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT.",
+    "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
+    "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak."
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -111,7 +111,8 @@
     "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
     "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
     "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
-    "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya."
+    "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya.",
+    "Melarang keras Bayu mencari perkara di bioskop tua kosong."
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa"
@@ -130,7 +131,9 @@
     "Suka es lilin kacang ijo; penakut tapi selalu ikut Bayu",
     "Admin olshop, kuliah malam di Kampus Merdeka Jaya",
     "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
-    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak"
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
+    "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
+    "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang."
    ],
    "wants": "gosip terbaru dan followers",
    "fears": "hantu, kecoak"
@@ -180,7 +183,7 @@
  },
  "relations": {
   "bayu|darmi": "Akur karena izin es lilin cair dan penjualan lancar jaya",
-  "bayu|dewi": "teman sebelah kamar; Dewi penakut tapi ikut semua konten Bayu",
+  "bayu|dewi": "Dewi makin kesal pada Bayu tapi tetap menemani demi bayaran es lilin.",
   "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
   "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
   "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
@@ -230,6 +233,18 @@
   {
    "ep": "ep05",
    "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
+  },
+  {
+   "ep": "ep06",
+   "event": "Bayu menyetujui kontrak sponsor konten uji nyali satu malam di Gedung Bioskop Lama."
+  },
+  {
+   "ep": "ep07",
+   "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
+  },
+  {
+   "ep": "ep07",
+   "event": "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
   }
  ],
  "running_gags": [
