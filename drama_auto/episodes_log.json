@@ -226,6 +226,41 @@
         "index": 2,
         "total": 4
       }
+    },
+    {
+      "id": "ep08",
+      "title": "Ada Tamu Gaib Numpang Sembunyi di Kos Bu Darmi",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "dewi",
+        "karto",
+        "darmi"
+      ],
+      "sets": [
+        "gang_kos",
+        "kos_teras",
+        "gudang",
+        "dapur_kos",
+        "gudang",
+        "kamar_bayu",
+        "kamar_bayu",
+        "jemuran",
+        "kos_teras"
+      ],
+      "summary": "Bayu dan Dewi lari terbirit-birit pulang ke Kos Darmi tanpa menyadari Hantu Kenari membuntuti sampai ke dalam kos. Pak Karto sempat mengira sosok putih di gudang adalah hantu pencuri es lilin, sebelum Bayu buru-buru menyembunyikannya di kamar tiga.",
+      "cliffhanger": "Bu Darmi mulai curiga melihat sprei jemuran bergerak sendiri di atap, sementara Bayu panik menahan pintu kamar.",
+      "facts": [
+        "Hantu Kenari berhasil menyusup masuk dan bersembunyi di kamar kos Bayu.",
+        "Pak Karto mengira penampakan putih di gudang adalah pocong es lilin.",
+        "Hantu Kenari sangat senang menonton layar ponsel Bayu yang menyala."
+      ],
+      "arc": {
+        "id": "arc02",
+        "title": "Uji Nyali Gedung Bioskop Lama",
+        "index": 3,
+        "total": 4
+      }
     }
   ]
 }
