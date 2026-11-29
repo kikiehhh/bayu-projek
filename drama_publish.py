@@ -28,6 +28,8 @@ CONFIG = ROOT / "drama_auto" / "config.json"
 PUBLISHED = ROOT / "drama_auto" / "published.json"
 WITA = timezone(timedelta(hours=8))
 _SECRETS: list[str] = []
+# Distinct from 0 so drama_auto_publish can try the next ready episode.
+SKIPPED_DUPLICATE = 10
 
 
 def scrub(s: str) -> str:
@@ -183,7 +185,7 @@ def main(argv=None) -> int:
     pub = json.loads(PUBLISHED.read_text(encoding="utf-8")) if PUBLISHED.exists() else {"videos": []}
     if any(v.get("episode_id") == epid for v in pub["videos"]):
         log(f"{epid} already published -> skip (no double post).")
-        return 0
+        return SKIPPED_DUPLICATE
     if not c.get("upload_enabled"):
         log("upload_enabled=false in drama_auto/config.json -> skip upload.")
         return 0
@@ -205,7 +207,7 @@ def main(argv=None) -> int:
     log(f"channel has {len(existing)} known video title(s)")
     if meta["title"][:100].strip() in existing:
         log("Same title already on the channel -> skip (no double post).")
-        return 0
+        return SKIPPED_DUPLICATE
     vid = upload(tok, video, meta, c.get("privacy", "public"))
     url = f"https://youtu.be/{vid}"
     log(f"UPLOADED {url}")

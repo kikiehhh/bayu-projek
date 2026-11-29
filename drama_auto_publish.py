@@ -15,6 +15,97 @@ A = ROOT / "drama_auto"
 WITA = timezone(timedelta(hours=8))
 QUEUE_TAG = "drama-queue"
 
+# Replacement assets (ep03_fixed.mp4 etc.) are only for the replace-live path.
+# They must not sort ahead of the next unpublished episode (ep03_fixed < ep04).
+_REPLACED_SUFFIXES = ("_fixed", "_repaired", "_replaced")
+
+
+def base_episode_id(epid: str) -> str:
+    """ep03_fixed -> ep03; unchanged for a normal episode id."""
+    for suf in _REPLACED_SUFFIXES:
+        if epid.endswith(suf) and len(epid) > len(suf):
+            return epid[:-len(suf)]
+    return epid
+
+
+def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
+    """Sorted episode ids that have queue video + meta and are not yet published.
+
+    Drops *_fixed / replaced ids whose base episode is already in published.json,
+    so a leftover ep03_fixed cannot block ep04.
+    """
+    assets = set(assets)
+    done = set(done)
+    ready = []
+    for m in meta_dir.glob("ep*.json"):
+        epid = m.stem
+        if f"{epid}.mp4" not in assets or epid in done:
+            continue
+        base = base_episode_id(epid)
+        if base != epid and base in done:
+            continue
+        ready.append(epid)
+    return sorted(ready)
+
+
+def first_successful_publish(ready: list[str], attempt) -> str | None:
+    """Call attempt(ep) for each candidate. attempt returns 'uploaded' or 'skipped'.
+
+    If drama_publish skips (same title already on the channel), continue to the
+    next ready episode instead of stopping.
+    """
+    last = None
+    for ep in ready:
+        last = ep
+        result = attempt(ep)
+        if result == "uploaded":
+            return ep
+        print(f"{ep} was not uploaded (duplicate title or already on the channel); trying next ready episode.")
+    if last:
+        print("No ready episode could be uploaded (all skipped as duplicates).")
+    return None
+
+
+def _mark_episode_log(pub) -> None:
+    logf = A / "episodes_log.json"
+    if not logf.exists():
+        return
+    log = json.loads(logf.read_text())
+    urls = {v["episode_id"]: v["url"] for v in pub.get("videos", [])}
+    for e in log.get("episodes", []):
+        if e.get("id") in urls:
+            e["status"] = "published"
+            e["url"] = urls[e["id"]]
+    logf.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n")
+
+
+def attempt_upload(ep, assets, w, publish_main=None) -> str:
+    """Download the queue asset and call drama_publish. Return 'uploaded' or 'skipped'."""
+    import drama_publish
+    if publish_main is None:
+        publish_main = drama_publish.main
+    if f"{ep}.mp4" not in assets:
+        raise SystemExit(f"{ep}.mp4 not found in release {QUEUE_TAG}")
+    pats = ["-p", f"{ep}.mp4"] + (["-p", f"{ep}_thumb.png"] if f"{ep}_thumb.png" in assets else [])
+    gh("release", "download", QUEUE_TAG, *pats, "-D", str(w), "--clobber")
+    args = ["--video", str(w / f"{ep}.mp4"), "--meta", str(A / "meta" / f"{ep}.json")]
+    if (w / f"{ep}_thumb.png").exists():
+        args += ["--thumb", str(w / f"{ep}_thumb.png")]
+    pub_path = A / "published.json"
+    before = set()
+    if pub_path.exists():
+        before = {v["episode_id"] for v in json.loads(pub_path.read_text()).get("videos", [])}
+    rc = publish_main(args)
+    pub = json.loads(pub_path.read_text()) if pub_path.exists() else {"videos": []}
+    after = {v["episode_id"] for v in pub.get("videos", [])}
+    if ep in after - before:
+        _mark_episode_log(pub)
+        return "uploaded"
+    skipped = getattr(drama_publish, "SKIPPED_DUPLICATE", 10)
+    if rc in (0, skipped):
+        return "skipped"
+    raise SystemExit(f"drama_publish failed for {ep} (exit {rc})")
+
 
 def _slot_gated(ev: str) -> bool:
     """True for cron runs and for the main-branch scheduler kick (GATED=true).
@@ -200,6 +291,7 @@ def main() -> int:
         if want == "short" or want.startswith("short_"):
             return rc_short
         pub = json.loads((A / "published.json").read_text())
+    done = {v["episode_id"] for v in pub["videos"]}
     explicit_ep = bool(want) and not want.startswith("short")
     if _slot_gated(ev) and not explicit_ep:
         # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
@@ -216,8 +308,12 @@ def main() -> int:
     ep = os.environ.get("EPISODE", "").strip()
     if ep.startswith("short"):
         ep = ""
-    if not ep:
-        ready = sorted(m.stem for m in (A / "meta").glob("ep*.json") if f"{m.stem}.mp4" in assets and m.stem not in done)
+    if ep:
+        if ep in done:
+            print(f"{ep} already published."); return 0
+        ready = [ep]
+    else:
+        ready = ready_episode_ids(A / "meta", assets, done)
         if not ready:
             print("No ready episode in the queue (produce job has not finished one yet).")
             if ev == "schedule" and cfg.get("alert_on_failure", True):
@@ -229,28 +325,8 @@ def main() -> int:
                 except Exception as e:  # noqa
                     print("alert failed:", type(e).__name__)
             return 0
-        ep = ready[0]
-    if ep in done:
-        print(f"{ep} already published."); return 0
-    if f"{ep}.mp4" not in assets:
-        raise SystemExit(f"{ep}.mp4 not found in release {QUEUE_TAG}")
-    pats = ["-p", f"{ep}.mp4"] + (["-p", f"{ep}_thumb.png"] if f"{ep}_thumb.png" in assets else [])
-    gh("release", "download", QUEUE_TAG, *pats, "-D", str(w), "--clobber")
-    args = ["--video", str(w / f"{ep}.mp4"), "--meta", str(A / "meta" / f"{ep}.json")]
-    if (w / f"{ep}_thumb.png").exists():
-        args += ["--thumb", str(w / f"{ep}_thumb.png")]
-    rc = drama_publish.main(args)
-    # mark the episode log
-    logf = A / "episodes_log.json"
-    if logf.exists():
-        log = json.loads(logf.read_text())
-        pub = json.loads((A / "published.json").read_text())
-        urls = {v["episode_id"]: v["url"] for v in pub["videos"]}
-        for e in log.get("episodes", []):
-            if e.get("id") in urls:
-                e["status"] = "published"; e["url"] = urls[e["id"]]
-        logf.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n")
-    return rc
+    first_successful_publish(ready, lambda e: attempt_upload(e, assets, w))
+    return 0
 
 
 if __name__ == "__main__":
