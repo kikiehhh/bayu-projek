@@ -8,7 +8,7 @@
       "published_wita": "2026-11-27 23:13",
       "thumbnail": "HTTP 403",
       "playlist": "PLPFSZajMMVic",
-      "thumb_tries": 16
+      "thumb_tries": 17
     },
     {
       "episode_id": "ep02",
@@ -47,6 +47,14 @@
       "published_wita": "2026-11-29 20:55",
       "thumbnail": "HTTP 403",
       "playlist": "PLPFSZajMMVic"
+    },
+    {
+      "episode_id": "short_ep03",
+      "video_id": "WEX0MloON3k",
+      "url": "https://youtu.be/WEX0MloON3k",
+      "title": "Komisi Bayu Dipotong?! | Bayu Vlog Eps. 3 #Shorts",
+      "published_wita": "2026-11-29 20:58",
+      "playlist": "PLcUqHwY5fync"
     }
   ]
 }
