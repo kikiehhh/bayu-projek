@@ -8,7 +8,7 @@
       "published_wita": "2026-11-27 23:13",
       "thumbnail": "HTTP 403",
       "playlist": "PLPFSZajMMVic",
-      "thumb_tries": 14
+      "thumb_tries": 15
     },
     {
       "episode_id": "ep02",
@@ -29,6 +29,15 @@
       "playlist": "PLPFSZajMMVic",
       "replaced_from": "nntARHaZ3SM",
       "asset": "ep03_fixed.mp4"
+    },
+    {
+      "episode_id": "ep04",
+      "video_id": "PcPI7J6YghY",
+      "url": "https://youtu.be/PcPI7J6YghY",
+      "title": "Gara-Gara Es Lilin Viral Kena Sidak Kelurahan! Kardus COD Ikut Pindah! | Bayu Vlog Eps. 4",
+      "published_wita": "2026-11-29 20:53",
+      "thumbnail": "HTTP 403",
+      "playlist": "PLPFSZajMMVic"
     }
   ]
 }

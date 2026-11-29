@@ -89,7 +89,7 @@
     {
       "id": "ep04",
       "title": "Gara-Gara Es Lilin Viral Kena Sidak Kelurahan! Kardus COD Ikut Pindah!",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "darmi",
@@ -118,7 +118,8 @@
         "title": "Es Lilin Kos Darmi Viral",
         "index": 3,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/PcPI7J6YghY"
     },
     {
       "id": "ep05",
