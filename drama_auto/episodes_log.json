@@ -124,7 +124,7 @@
     {
       "id": "ep05",
       "title": "UNBOXING PAKET COD 4,7 JUTA PAK HARJO! ISINYA BIKIN SATU GANG KETAWA!",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "darmi",
@@ -156,7 +156,8 @@
         "title": "Es Lilin Kos Darmi Viral",
         "index": 4,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/IvzzvBm3uHo"
     }
   ]
 }
