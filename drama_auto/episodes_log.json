@@ -198,7 +198,7 @@
     {
       "id": "ep07",
       "title": "Malam Mencekam di Bioskop Tua Ketemu Sosok Tak Terduga",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "dewi",
@@ -226,7 +226,8 @@
         "title": "Uji Nyali Gedung Bioskop Lama",
         "index": 2,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/ACs5ifgqUrs"
     },
     {
       "id": "ep08",
