@@ -93,14 +93,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Kardus COD Pak Harjo dari Eps.1 belum dibuka; masih di warung Bu Ningsih dan masih bergerak; janji dibongkar untuk konten",
     "Live gudang viral; jadi manajer pemasaran digital es lilin tanpa gaji karena komisinya dipotong tunggakan uang kos",
     "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak",
     "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri.",
     "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT.",
     "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
     "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
-    "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya."
+    "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
+    "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming."
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -112,7 +112,8 @@
     "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
     "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
     "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya.",
-    "Melarang keras Bayu mencari perkara di bioskop tua kosong."
+    "Melarang keras Bayu mencari perkara di bioskop tua kosong.",
+    "Hantu putih dari bioskop tua ternyata penakut dan bisa diajak damai pakai es lilin."
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa"
@@ -135,7 +136,8 @@
     "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
     "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
     "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang.",
-    "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi."
+    "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi.",
+    "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali."
    ],
    "wants": "gosip terbaru dan followers",
    "fears": "hantu, kecoak"
@@ -184,7 +186,7 @@
   }
  },
  "relations": {
-  "bayu|darmi": "Akur karena izin es lilin cair dan penjualan lancar jaya",
+  "bayu|darmi": "Bu Darmi memaafkan Bayu karena konten uji nyali menghasilkan bonus sponsor yang cair.",
   "bayu|dewi": "Kompak merahasiakan kepulangan hantu bioskop tua dari Bu Darmi demi keselamatan nyawa.",
   "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
   "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
@@ -255,6 +257,14 @@
   {
    "ep": "ep08",
    "event": "Pak Karto panik di gudang karena melihat sosok putih di samping freezer es lilin."
+  },
+  {
+   "ep": "ep09",
+   "event": "Hantu Kenari resmi menjadi maskot rahasia Kos Darmi."
+  },
+  {
+   "ep": "ep09",
+   "event": "Arc Uji Nyali Gedung Bioskop Lama selesai sepenuhnya."
   }
  ],
  "running_gags": [

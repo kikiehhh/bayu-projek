@@ -1,0 +1,643 @@
+{
+  "title": "HANTU BIOSKOP JADI PENGHUNI KOS",
+  "yt_title": "Bikin Geger Kosan! Penunggu Bioskop Tua Malah Jadi Sahabat Bu Darmi",
+  "thumb_text": "HANTU BIOSKOP PINDAH KOS!",
+  "description": "Ulah Bayu membawa pulang penunggu bioskop tua bikin geger Kos Darmi! Bukannya takut, Bu Darmi malah punya cara tak terduga untuk menghadapi Hantu Kenari yang penakut.",
+  "tags": [
+    "bayu vlog",
+    "pararel story",
+    "kartun lucu",
+    "hantu kenari",
+    "uji nyali",
+    "kos darmi",
+    "komedi indonesia",
+    "animasi youtube"
+  ],
+  "end_question": "KALAU KOSANMU ADA HANTU LUCU, BANYAKIN ES LI",
+  "recap": "HANTU KENARI MENYUSUP MASUK DAN BERSEMBUNYI DI KAMAR BAYU.",
+  "summary": "Bayu dan Dewi kewalahan menyembunyikan Hantu Kenari yang mengikutinya dari bioskop tua. Ketika Bu Darmi akhirnya memergoki sosok tersebut di dapur, ketakutan berubah jadi kehangatan setelah tahu hantu itu penakut dan menyukai es lilin.",
+  "cliffhanger": "Arc Gedung Bioskop Lama tamat dengan damai, tapi bel pintu depan kos mendadak berdering kencang membawakan kejutan baru.",
+  "facts": [
+    "Hantu Kenari resmi diizinkan menumpang tinggal di kamar kos Bayu.",
+    "Hantu Kenari sangat menggemari es lilin kacang ijo buatan Pak Karto.",
+    "Sponsor uji nyali Bayu mencairkan dana hadiah karena video penampakan viral."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming."
+    },
+    {
+      "who": "darmi",
+      "remembers": "Hantu putih dari bioskop tua ternyata penakut dan bisa diajak damai pakai es lilin."
+    },
+    {
+      "who": "dewi",
+      "remembers": "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "darmi",
+      "note": "Bu Darmi memaafkan Bayu karena konten uji nyali menghasilkan bonus sponsor yang cair."
+    }
+  ],
+  "events": [
+    "Hantu Kenari resmi menjadi maskot rahasia Kos Darmi.",
+    "Arc Uji Nyali Gedung Bioskop Lama selesai sepenuhnya."
+  ],
+  "short": null,
+  "scenes": [
+    {
+      "set": "kamar_bayu",
+      "time": "day",
+      "card": "PAGI HARINYA DI KAMAR BAYU...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "phone_low"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Pelan-pelan jalannya, Wi. Bu Darmi lagi nyapu di teras depan tuh.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "berbisik panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Lagian kamu nekat banget bawa hantu bioskop tua ke kamar, Bay!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "berbisik kesal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mana saya tahu dia ngintilin sampai kosan! Dia cuma mau nonton ponselku!",
+          "emo": "talk",
+          "gesture": "shrug",
+          "dir": "membela diri",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Terus sekarang dia di mana? Kok nggak kelihatan dari tadi?",
+          "emo": "shock",
+          "gesture": "think_r",
+          "dir": "celingukan bingung",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tuh, lagi ngumpet di balik gorden sambil membelakangi kita karena malu.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "menunjuk gorden",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Aduh, kalau Bu Darmi tahu, kita berdua bisa diusir dari kosan hari ini juga!",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "dir": "meratap pasrah",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kamar_bayu",
+      "time": "day",
+      "mood": "fun",
+      "card": "PENUMPANG GELAP DI KAMAR THREE...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "at": "right",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "bayu",
+            "dewi"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "HANTU KENARI MALU-MALU KUCING"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "sfx": "giggle"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "shock",
+          "gesture": "shock"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "SIANG HARINYA DI TERAS...",
+      "cast": [
+        "darmi",
+        "bayu",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "center"
+        }
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "BAYUUU! Kamu simpan apa di kamar? Kok semalam ada suara kain melayang-layang?!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "membentak curiga",
+          "sfx": "thump",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sumpah Bu, itu cuma sprei jemuran yang tertiup angin malam!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "panik ngeles",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to Bu. Wong kemaren saya di gudang juga lihat bayangan putih kok.",
+          "emo": "normal",
+          "gesture": "cup_explain",
+          "dir": "santai sambil pegang kopi",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Pak Karto diam dulu! Token listrik kamar tiga meloncat drastis semalam!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "makin berkacak pinggang",
+          "sfx": "token_beep",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu gara-gara saya edit video uji nyali bioskop tua semalaman, Bu!",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "dir": "alasan cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Pokoknya kalau ada barang aneh-aneh di kamar, saya sita buat bayar kos!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "mengancam tegas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Sing penting es lilin di freezer gudang ndak hilang siji-siji yo, Bay.",
+          "emo": "happy",
+          "gesture": "sip",
+          "dir": "tertawa kecil",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aman Pak Karto! Es lilin mah disuka siapa saja, termasuk... eh tidak jadi.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "hampir keleposan",
+          "sfx": "gulp",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gudang",
+      "time": "day",
+      "mood": "fun",
+      "card": "SEMENTARA ITU DI GUDANG KOS...",
+      "cast": [
+        "karto"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "normal",
+          "to": "center"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "boing",
+          "at": "left",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": [
+            "karto"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "POCONG ES LILIN MUNCUL LAGI!"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "shock",
+          "gesture": "shock",
+          "sfx": "sad_trombone"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "dapur_kos",
+      "time": "day",
+      "card": "SORE HARINYA DI DAPUR KOS...",
+      "cast": [
+        "darmi",
+        "dewi",
+        "bayu"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "normal",
+          "to": "center"
+        }
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "Loh! Siapa ini yang nempel di depan kulkas es lilin?!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "kaget terperanjat",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "BU DARMI JANGANKAN DIPUKUL PAKAI SAPU! DIA BAIK KOK!",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "menghalangi panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ampun Bu! Ini Hantu Kenari penunggu bioskop tua yang kemaren!",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "pasrah memohon",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Hantuuu?! Katanya penunggu bioskop tua menyeramkan, kok pipinya merah begini?!",
+          "emo": "shock",
+          "gesture": "point_l",
+          "dir": "ternganga heran",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Dia kesepian di bioskop kosong Bu. Terus dia ketagihan nonton vlog Bayu.",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "menjelaskan polos",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Lihat Bu, dia cuma mau ngambil es lilin kacang ijo di kulkas.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "menunjuk ke kulkas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Oalah... hantu kok doyan es lilin. Tak kira mau nyuri token listrik!",
+          "emo": "happy",
+          "gesture": "shrug",
+          "dir": "hela napas lega",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Jadi... boleh numpang tinggal di kamar tiga kan, Bu?",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "merayu pelan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "dapur_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "DETIK-DETIK PERDAMAIAN...",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi"
+      ],
+      "steps": [
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "at": "center",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "darmi"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "DIPACARI ES LILIN KACANG IJO"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "happy",
+          "gesture": "explain",
+          "sfx": "giggle"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "phone_wave"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "AKHIRNYA DAMAI DI KOS DARMI...",
+      "cast": [
+        "darmi",
+        "karto",
+        "dewi",
+        "bayu"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "normal",
+          "to": "right"
+        }
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "Boleh tinggal di kamar tiga, asal bantu Pak Karto promosi es lilin!",
+          "emo": "happy",
+          "gesture": "akimbo",
+          "dir": "memberi syarat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Mantap Bu! Nanti tak kasih komisi es lilin gratis tiap sore.",
+          "emo": "happy",
+          "gesture": "cup_explain",
+          "dir": "senang bukan main",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Lagian video uji nyali Bayu viral tembus lima puluh ribu views lho!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "pamer layar hp",
+          "sfx": "ding",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sponsor langsung cair dua juta rupiah! Sewa kamar kos bulan ini lunas!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "sorak gembira",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Nah begitu dong! Itu baru anak kos kebanggaan Bu Darmi!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "tertawa lebar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "dewi",
+          "text": "Hantu bioskop tua sekarang resmi jadi penonton setia Bayu Vlog!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "senyum ceria",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Jangan lupa subscribe guys, demi masa depan hantu lucu kita!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "tutup vlog pede",
+          "sfx": "pop",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Wis wis, mari syukuran ngopi karo mangan es lilin kabeh!",
+          "emo": "happy",
+          "gesture": "sip",
+          "dir": "mengajak kumpul",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jemuran",
+      "time": "day",
+      "mood": "fun",
+      "card": "HAPPY ENDING GANG KENARI!",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "left"
+        },
+        {
+          "do": "ghost",
+          "dur": 3.0,
+          "emo": "normal",
+          "sfx": "ding",
+          "at": "center",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": [
+            "bayu",
+            "dewi"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "SUBSCRIBER BARU: HANTU KENARI!"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "happy",
+          "gesture": "wave_r"
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "id": "ep09",
+  "status": "ready",
+  "arc": {
+    "id": "arc02",
+    "title": "Uji Nyali Gedung Bioskop Lama",
+    "index": 4,
+    "total": 4
+  },
+  "final": true,
+  "written_wita": "2026-12-01 05:53",
+  "voice_missing": 0,
+  "voice_low_asr": [
+    {
+      "cid": "karto",
+      "text": "Wis wis, mari syukuran ngopi karo mangan es lilin kabeh!",
+      "asr_score": 0.22
+    }
+  ],
+  "thumb_layout": 2
+}

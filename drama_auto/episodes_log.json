@@ -263,6 +263,40 @@
         "index": 3,
         "total": 4
       }
+    },
+    {
+      "id": "ep09",
+      "title": "Bikin Geger Kosan! Penunggu Bioskop Tua Malah Jadi Sahabat Bu Darmi",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "dewi",
+        "darmi",
+        "karto"
+      ],
+      "sets": [
+        "kamar_bayu",
+        "kamar_bayu",
+        "kos_teras",
+        "gudang",
+        "dapur_kos",
+        "dapur_kos",
+        "kos_teras",
+        "jemuran"
+      ],
+      "summary": "Bayu dan Dewi kewalahan menyembunyikan Hantu Kenari yang mengikutinya dari bioskop tua. Ketika Bu Darmi akhirnya memergoki sosok tersebut di dapur, ketakutan berubah jadi kehangatan setelah tahu hantu itu penakut dan menyukai es lilin.",
+      "cliffhanger": "Arc Gedung Bioskop Lama tamat dengan damai, tapi bel pintu depan kos mendadak berdering kencang membawakan kejutan baru.",
+      "facts": [
+        "Hantu Kenari resmi diizinkan menumpang tinggal di kamar kos Bayu.",
+        "Hantu Kenari sangat menggemari es lilin kacang ijo buatan Pak Karto.",
+        "Sponsor uji nyali Bayu mencairkan dana hadiah karena video penampakan viral."
+      ],
+      "arc": {
+        "id": "arc02",
+        "title": "Uji Nyali Gedung Bioskop Lama",
+        "index": 4,
+        "total": 4
+      }
     }
   ]
 }
