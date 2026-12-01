@@ -1,33 +1,28 @@
 {
  "_help": "Status arc. current = arc yang sedang berjalan; episodes yang sudah ditulis tercatat di eps_done. Otomatis diperbarui.",
  "current": {
-  "id": "arc02",
-  "title": "Uji Nyali Gedung Bioskop Lama",
-  "eps": 4,
-  "logline": "Bayu dapat tantangan sponsor: vlog uji nyali satu malam di gedung bioskop tua yang katanya berhantu. Dewi terpaksa ikut. Mereka bertemu Hantu Kenari yang ternyata kesepian dan penakut kecoak.",
+  "id": "arc03",
+  "title": "Sehari Jadi Ibu Kos",
+  "eps": 3,
+  "logline": "Bayu menantang diri jadi pengurus kos sehari karena meremehkan kerja Bu Darmi. Ternyata mengurus kos itu kacau, dan Pak Gondo ikut mengganggu.",
   "beats": [
-   "Bayu menerima tantangan 'uji nyali sejuta views', Bu Darmi melarang, Dewi dipaksa ikut; persiapan di kos dan warung kopi, info seram dari Bu Sumi.",
-   "Malam di gedung tua: suasana seram, suara-suara, tangga berderit; adegan lucu silent; Bayu bertemu Hantu Kenari pertama kali.",
-   "Hantu Kenari mengikuti mereka pulang diam-diam; kekacauan di kos, Pak Karto mengira itu pocong es lilin; Bayu menyembunyikan hantu.",
-   "Bu Darmi bertemu hantu, semua panik lalu damai; hantu diterima jadi 'penghuni kamar 6 gratis'; arc tamat."
+   "Bayu bertaruh dengan Bu Darmi: sehari jadi ibu kos, kalau berhasil utang kosnya lunas; hari pertama tagih uang kos dan kran bocor.",
+   "Kekacauan: tagihan salah, anak kos protes, Pak Gondo menggoda anak kos dengan promo; Bayu hampir menyerah.",
+   "Bayu belajar menghargai Bu Darmi; Bu Darmi diam-diam membantu; taruhan berakhir imbang dan lucu."
   ],
   "sets": [
    "kos_teras",
-   "warung_kopi",
-   "gedung_tua",
+   "dapur_kos",
+   "kamar_bayu",
    "gang_kos",
-   "kamar_bayu"
+   "kelurahan"
   ],
-  "ghost": true,
+  "ghost": false,
   "new_cast": [],
   "eps_done": [
-   "ep06",
-   "ep07",
-   "ep08",
-   "ep09"
+   "ep10"
   ],
-  "start_ep": 6,
-  "summary": "Bayu dan Dewi kewalahan menyembunyikan Hantu Kenari yang mengikutinya dari bioskop tua. Ketika Bu Darmi akhirnya memergoki sosok tersebut di dapur, ketakutan berubah jadi kehangatan setelah tahu hantu itu penakut dan menyukai es lilin."
+  "start_ep": 10
  },
  "completed": [
   {
@@ -40,11 +35,23 @@
     "ep05"
    ],
    "summary": "Izin PIRT es lilin resmi terbit dengan nama Es Lilin Darmi-Karto dan Bayu didapuk jadi duta merek. Kardus COD misterius Pak Harjo akhirnya dibuka bersama di teras kos, mengungkap rahasia radio karaoke portabel kado Mas Rian yang tertipu sistem olshop."
+  },
+  {
+   "id": "arc02",
+   "title": "Uji Nyali Gedung Bioskop Lama",
+   "eps": [
+    "ep06",
+    "ep07",
+    "ep08",
+    "ep09"
+   ],
+   "summary": "Bayu dan Dewi kewalahan menyembunyikan Hantu Kenari yang mengikutinya dari bioskop tua. Ketika Bu Darmi akhirnya memergoki sosok tersebut di dapur, ketakutan berubah jadi kehangatan setelah tahu hantu itu penakut dan menyukai es lilin."
   }
  ],
  "used_bank": [
   "arc07",
-  "arc02"
+  "arc02",
+  "arc03"
  ],
  "generated": [],
  "used_premises": []

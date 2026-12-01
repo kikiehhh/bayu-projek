@@ -1,0 +1,662 @@
+{
+  "title": "TANTANGAN SEHARI JADI IBU KOS",
+  "yt_title": "Bisakah Bayu Menggantikan Bu Darmi Mengurus Kosan Seharian?",
+  "thumb_text": "BAYU JADI IBU KOS?!",
+  "description": "Meremehkan pekerjaan Bu Darmi yang cuma nagih uang dan marah-marah, Bayu nekat menerima taruhan sehari jadi pengurus kos. Siapa sangka, baru setengah hari saja kran air sudah jebol dan anak kos mulai protes!",
+  "tags": [
+    "bayu vlog",
+    "animasi indonesia",
+    "sehari jadi ibu kos",
+    "kartun lucu",
+    "drama kosan",
+    "komedi gang kenari",
+    "pararel story",
+    "es lilin viral",
+    "bu darmi ngamuk"
+  ],
+  "end_question": "SANGGUP NGGAK BAYU TAHAN SEHARIAN JADI IBU K",
+  "recap": "",
+  "summary": "Bayu meremehkan tugas Bu Darmi dan bertaruh mengurus kos selama sehari penuh demi penghapusan tunggakan sewa. Masalah langsung meledak saat Bayu menagih Mbak Dewi dan menghadapi kran air bocor kamar Rara.",
+  "cliffhanger": "Kran air dapur mendadak menyembur deras membasahi Bayu tepat saat token listrik berbunyi nyaring dan Pak Gondo mengintai dari seberang gang.",
+  "facts": [
+    "Bayu resmi memegang kunci cadangan dan buku catatan kos selama taruhan sehari penuh berlangsung.",
+    "Kran air saluran kamar mandi bawah mengalami kebocoran pipa drat yang belum sempat diganti Pak Karto."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan."
+    },
+    {
+      "who": "darmi",
+      "remembers": "Menyerahkan buku catatan sewa kos kepada Bayu untuk membuktikan susahnya jadi pengurus kos."
+    },
+    {
+      "who": "dewi",
+      "remembers": "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi."
+    },
+    {
+      "who": "rara",
+      "remembers": "Kran air di wastafel kamarnya copot dan menyembur sampai membuat panik seisi kos."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "darmi",
+      "note": "Terikat perjanjian taruhan sehari mengurus kosan dengan taruhan utang sewa kamar lunas."
+    }
+  ],
+  "events": [
+    "Bayu resmi memulai tantangan 24 jam menjadi ibu kos pengganti di Kos Darmi.",
+    "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
+  ],
+  "short": {
+    "scene": 0,
+    "from_line": 2,
+    "to_line": 6,
+    "hook": "BAYU NEKAT NANTANG BU DARMI!"
+  },
+  "scenes": [
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "PAGI HARI DI KOS DARMI...",
+      "cast": [
+        "darmi",
+        "bayu",
+        "karto"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "phone_wave",
+          "to": "center"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "sfx": "token_beep"
+        }
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "Bayu! Uang kos nunggak dua bulan, kerjaanmu cuma teriak depan kamera terus!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "judes dan melotot",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Santai dulu, Bu! Jadi ibu kos kan gampang, cuma duduk, ngomel, nagih duit tiap awal bulan!",
+          "emo": "smug",
+          "gesture": "shrug",
+          "dir": "meremehkan sambil tersenyum lebar",
+          "sfx": "boing"
+        },
+        {
+          "who": "darmi",
+          "text": "Sembarangan kamu ngomong! Kamu pikir ngatur lima kamar kos ini gampang, heh?!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "tersinggung berat",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Gampang banget, Bu! Kasih saya sehari pegang kosan ini, dijamin beres tanpa ngomel!",
+          "emo": "talk",
+          "gesture": "both_out",
+          "dir": "menantang dengan nada yakin",
+          "sfx": ""
+        },
+        {
+          "who": "karto",
+          "text": "Sabar to, Bu. Anak muda kalau ngomong memang suka setinggi jemuran lantai atas.",
+          "emo": "normal",
+          "gesture": "sip",
+          "dir": "santai menyeruput kopi",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Oke! Sehari ini kamu yang jadi ibu kos! Kalau sukses, utang kosmu lunas!",
+          "emo": "smug",
+          "gesture": "point_r",
+          "dir": "tegas penuh jebakan",
+          "sfx": "ding"
+        },
+        {
+          "who": "bayu",
+          "text": "Setuju! Kalau gagal, saya bersihin gudang es lilin Pak Karto sebulan penuh!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "bersemangat tanpa ragu",
+          "sfx": ""
+        },
+        {
+          "who": "darmi",
+          "text": "Nih, pegang buku tagihan sama kunci cadangan! Jangan nangis minta ampun nanti sore!",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "memberikan buku catatan",
+          "sfx": "thump"
+        },
+        {
+          "who": "bayu",
+          "text": "Lihat saja, Bu Darmi! Hari ini Kos Darmi bakal tertib di bawah komando Mas Bayu!",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "percaya diri menghadap kamera",
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kamar_bayu",
+      "time": "day",
+      "mood": "fun",
+      "card": "RENCANA SANG JURAGAN...",
+      "cast": [
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "idle",
+          "to": "center"
+        },
+        {
+          "do": "ghost",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "pop",
+          "at": "right",
+          "mood": "cute",
+          "size": 1.3,
+          "reactors": [
+            "bayu"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "HANTU KENARI SIAP MEMBANTU"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "sfx": "ding"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "talk",
+          "gesture": "phone_r",
+          "sfx": "giggle"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "kind": "silent",
+      "set": "gang_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "DI SEBERANG GANG...",
+      "cast": [
+        "gondo"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "gondo",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "to": "center"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "KOS GONDO MEMASANG PERANGKAP"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "gondo",
+          "emo": "talk",
+          "gesture": "point_l",
+          "sfx": "crickets"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "gondo",
+          "emo": "smug",
+          "gesture": "cup_shrug",
+          "sfx": "boing"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "gondo",
+          "emo": "normal",
+          "gesture": "idle",
+          "to": "off_right"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "MISI PERTAMA: TAGIH SEWA",
+      "cast": [
+        "bayu",
+        "dewi",
+        "rara"
+      ],
+      "intro": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "to": "center"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "talk",
+          "gesture": "phone_low",
+          "to": "left"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Ehem! Mbak Dewi kamar dua, jatuh tempo sewa hari ini, mohon kerja samanya ya!",
+          "emo": "talk",
+          "gesture": "point_l",
+          "dir": "menirukan suara sok berwibawa",
+          "sfx": ""
+        },
+        {
+          "who": "dewi",
+          "text": "Loh, kok kamu yang nagih? Mana amplop bonus es lilin yang kemarin dijanjikan?",
+          "emo": "shock",
+          "gesture": "cross",
+          "dir": "kaget lalu mencibir",
+          "sfx": "boing"
+        },
+        {
+          "who": "bayu",
+          "text": "Saya kepala pengurus kos resmi hari ini! Urusan bisnis es lilin pisah buku, Mbak!",
+          "emo": "smug",
+          "gesture": "explain",
+          "dir": "menepuk buku catatan",
+          "sfx": ""
+        },
+        {
+          "who": "dewi",
+          "text": "Dih, gayanya kayak juragan tanah! Minta tempo tiga hari atau aku lapor Pak RT!",
+          "emo": "angry",
+          "gesture": "akimbo",
+          "dir": "menolak tegas",
+          "sfx": ""
+        },
+        {
+          "who": "rara",
+          "text": "Tolong! Mas Bayu, tolongin! Ini bencana paling mengerikan dalam hidup aku!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "histeris panik berlari masuk",
+          "sfx": "thump",
+          "enter": true
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang, Dek Rara! Ibu kos pengganti siap sedia! Ada masalah apa di kamar lima?",
+          "emo": "talk",
+          "gesture": "both_out",
+          "dir": "sok sigap menenangkan",
+          "sfx": ""
+        },
+        {
+          "who": "rara",
+          "text": "Kran air di wastafel patah! Airnya muncrat kayak air mancur istana megah!",
+          "emo": "sad",
+          "gesture": "both_out",
+          "dir": "dramatis dengan tangan gemetar",
+          "sfx": ""
+        },
+        {
+          "who": "dewi",
+          "text": "Nah loh! Bu Darmi biasanya langsung putar kran induk tandon air di belakang!",
+          "emo": "talk",
+          "gesture": "point_r",
+          "dir": "memanas-manasi situasi",
+          "sfx": "giggle"
+        },
+        {
+          "who": "bayu",
+          "text": "Kran induk doang mah kecil! Ikut saya ke dapur, kita atasi pakai ilmu mekanik!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "sok tahu dan sok berani",
+          "sfx": ""
+        },
+        {
+          "who": "rara",
+          "text": "Cepat Mas, kamarku bisa tenggelam beserta semua skincare kesayanganku!",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "meratap memelas",
+          "sfx": "sad_trombone"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jemuran",
+      "time": "day",
+      "mood": "fun",
+      "card": "PANTAUAN DARI ATAP...",
+      "cast": [
+        "darmi",
+        "karto"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "smug",
+          "gesture": "cross",
+          "to": "center"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "normal",
+          "gesture": "sip",
+          "to": "left"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "BU DARMI MENIKMATI HIBURAN"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "happy",
+          "gesture": "akimbo",
+          "sfx": "giggle"
+        },
+        {
+          "do": "react",
+          "dur": 1.0,
+          "who": "karto",
+          "emo": "normal",
+          "gesture": "cup_shrug",
+          "sfx": "creak"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "kind": "silent",
+      "set": "dapur_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "EKSPEDISI PIPA BOCOR...",
+      "cast": [
+        "bayu",
+        "dewi"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "smug",
+          "gesture": "phone_low",
+          "to": "center"
+        },
+        {
+          "do": "ghost",
+          "dur": 2.0,
+          "emo": "normal",
+          "sfx": "pop",
+          "at": "right",
+          "mood": "shy",
+          "size": 1.3,
+          "reactors": [
+            "bayu",
+            "dewi"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "PIPA AIR MULAI BERDERIT"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "shock",
+          "gesture": "shock",
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "dewi",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "sfx": "gulp"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "dapur_kos",
+      "time": "day",
+      "card": "DETIK-DETIK SEMBURAN AIR",
+      "cast": [
+        "bayu",
+        "rara",
+        "dewi"
+      ],
+      "intro": [
+        {
+          "do": "react",
+          "dur": 1.0,
+          "who": "bayu",
+          "emo": "talk",
+          "gesture": "explain"
+        }
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Tinggal diputar ke kanan dikit baut sambungannya, beres deh masalah sepele begini!",
+          "emo": "smug",
+          "gesture": "explain",
+          "dir": "percaya diri memegang pipa",
+          "sfx": ""
+        },
+        {
+          "who": "rara",
+          "text": "Mas Bayu jangan asal putar! Itu bautnya udah karatan dari jaman batu!",
+          "emo": "worried",
+          "gesture": "shock",
+          "dir": "panik memperingatkan",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Percaya sama vlogger serba bisa! Satu, dua, tiga, putaaar!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "mengerahkan tenaga penuh",
+          "sfx": "thump"
+        },
+        {
+          "who": "dewi",
+          "text": "Awas Bayu! Pipa paralonnya malah patah dua!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "berteriak histeris",
+          "sfx": "creak"
+        },
+        {
+          "who": "bayu",
+          "text": "Waduh! Airnya dingin banget! Mana lap pel, mana ember cucian?!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "panik tersiram semprotan air",
+          "sfx": "boing"
+        },
+        {
+          "who": "rara",
+          "text": "Air mancur masuk dapur! Tolooong! Kosan kita kebanjiran bandang!",
+          "emo": "sad",
+          "gesture": "both_out",
+          "dir": "teriak heboh sambil lari",
+          "sfx": "sad_trombone"
+        },
+        {
+          "who": "dewi",
+          "text": "Rasain kamu, sok-sokan jadi juragan kos! Panggil Pak Karto cepat!",
+          "emo": "talk",
+          "gesture": "point_r",
+          "dir": "panik campur menertawakan",
+          "sfx": ""
+        },
+        {
+          "who": "bayu",
+          "text": "Jangan panggil Bu Darmi dulu! Reputasi konten saya dipertaruhkan di sini!",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "dir": "meringkuk basah kuyup",
+          "sfx": "token_beep"
+        },
+        {
+          "who": "bayu",
+          "text": "Aduh, token listrik meteran depan malah ikutan bunyi tit tit lagi!",
+          "emo": "shock",
+          "gesture": "shrug",
+          "dir": "pasrah dan frustrasi",
+          "sfx": "token_beep"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kos_teras",
+      "time": "day",
+      "mood": "fun",
+      "card": "BARU SETENGAH HARI...",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "sad",
+          "gesture": "scratch_r",
+          "to": "center"
+        },
+        {
+          "do": "caption",
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "KOSAN RESMI DARURAT BENCANA"
+        },
+        {
+          "do": "walk",
+          "dur": 2.0,
+          "who": "darmi",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "to": "left"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "karto",
+          "emo": "normal",
+          "gesture": "sip",
+          "sfx": "crickets"
+        },
+        {
+          "do": "react",
+          "dur": 2.0,
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "sfx": "sad_trombone"
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "id": "ep10",
+  "status": "ready",
+  "arc": {
+    "id": "arc03",
+    "title": "Sehari Jadi Ibu Kos",
+    "index": 1,
+    "total": 3
+  },
+  "final": false,
+  "written_wita": "2026-12-01 13:05",
+  "voice_missing": 0,
+  "voice_low_asr": [
+    {
+      "cid": "darmi",
+      "text": "Oke! Sehari ini kamu yang jadi ibu kos! Kalau sukses, utang kosmu lunas!",
+      "asr_score": 0.19
+    },
+    {
+      "cid": "darmi",
+      "text": "Nih, pegang buku tagihan sama kunci cadangan! Jangan nangis minta ampun nanti sore!",
+      "asr_score": 0.0
+    }
+  ],
+  "thumb_layout": 0
+}

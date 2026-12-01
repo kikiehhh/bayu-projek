@@ -298,6 +298,40 @@
         "index": 4,
         "total": 4
       }
+    },
+    {
+      "id": "ep10",
+      "title": "Bisakah Bayu Menggantikan Bu Darmi Mengurus Kosan Seharian?",
+      "status": "ready",
+      "cast": [
+        "darmi",
+        "bayu",
+        "karto",
+        "dewi",
+        "rara"
+      ],
+      "sets": [
+        "kos_teras",
+        "kamar_bayu",
+        "gang_kos",
+        "kos_teras",
+        "jemuran",
+        "dapur_kos",
+        "dapur_kos",
+        "kos_teras"
+      ],
+      "summary": "Bayu meremehkan tugas Bu Darmi dan bertaruh mengurus kos selama sehari penuh demi penghapusan tunggakan sewa. Masalah langsung meledak saat Bayu menagih Mbak Dewi dan menghadapi kran air bocor kamar Rara.",
+      "cliffhanger": "Kran air dapur mendadak menyembur deras membasahi Bayu tepat saat token listrik berbunyi nyaring dan Pak Gondo mengintai dari seberang gang.",
+      "facts": [
+        "Bayu resmi memegang kunci cadangan dan buku catatan kos selama taruhan sehari penuh berlangsung.",
+        "Kran air saluran kamar mandi bawah mengalami kebocoran pipa drat yang belum sempat diganti Pak Karto."
+      ],
+      "arc": {
+        "id": "arc03",
+        "title": "Sehari Jadi Ibu Kos",
+        "index": 1,
+        "total": 3
+      }
     }
   ]
 }
