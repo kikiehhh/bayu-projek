@@ -232,7 +232,7 @@
     {
       "id": "ep08",
       "title": "Ada Tamu Gaib Numpang Sembunyi di Kos Bu Darmi",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "dewi",
@@ -262,7 +262,8 @@
         "title": "Uji Nyali Gedung Bioskop Lama",
         "index": 3,
         "total": 4
-      }
+      },
+      "url": "https://youtu.be/93fyO-oOSOw"
     },
     {
       "id": "ep09",
