@@ -147,6 +147,11 @@ def world_context(cast_ids, max_events=8) -> str:
     st = arcs_state()
     out = ["DUNIA: " + b.get("setting", "")]
     out.append("TEMPAT (id: nama - ciri): " + "; ".join(f"{p['id']}: {p['name']} - {p['desc']}" for p in b.get("places", [])))
+    k = b.get("komplek") or {}
+    if k:
+        lives = ", ".join(f"{h}={w}" for h, w in (k.get("residents") or {}).items() if w)
+        out.append("KOMPLEK GANG KENARI (film-set tetap, pilih shooting spot dari peta): " + "; ".join(k.get("connections") or []))
+        out.append("TINGGAL DI: " + lives + ". " + " ".join(f"{loc}: {rule}." for loc, rule in (k.get("action_rules") or {}).items()))
     gh = b.get("ghost")
     if gh:
         out.append(f"HANTU: {gh['name']} - {gh['look']}; {gh['personality']}. {gh['rule']}")

@@ -528,9 +528,10 @@ SETS = {"ruang_tamu": set_ruang_tamu, "warung": set_warung, "kamar": set_kamar, 
         "kos_teras": set_kos_teras, "gudang": set_gudang}
 
 
-@lru_cache(maxsize=6)
-def plate(name, scale=3.0):
+@lru_cache(maxsize=24)
+def plate(name, scale=3.0, night=False):
     p = P(scale)
+    p.night = night
     SETS[name](p)
     return p.im
 

@@ -150,6 +150,17 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                 pos[c] = xs_[len(L_) - 1 - i]
             for i, c in enumerate(R_):
                 pos[c] = xs_[len(L_) + len(stay) + i]
+        if sc["set"] == "angkot_dalam":
+            import drama_sets_angkot as SA
+            drive = [c for c in cast if c in set(sc.get("drive") or [])] or [c for c in cast if c == "suzuki"][:1]
+            others = [c for c in cast if c not in drive]
+            if drive:
+                pos[drive[0]] = SA.POV_SLOTS["driver"]
+                sc.setdefault("drive", list(drive))
+            if others:
+                pos[others[0]] = SA.POV_SLOTS["front"]
+            if len(others) > 1:
+                pos[others[1]] = SA.POV_SLOTS["rear"]
         actors = {}
         first_in = {c: i for i, c in enumerate(order_in)}
         for c in cast:
@@ -173,10 +184,24 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                         x = -220 if lb < rb else 2140
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+            if sc["set"] == "angkot_dalam" and c not in set(sc.get("drive") or []):
+                sitting.add(c)
             if c in sitting:
                 actors[c]["pose"] = "sit"
-            if c in set(sc.get("drive") or []):   # BT-40: the driver really drives (wheel, sway)
+            if c in set(sc.get("drive") or []):
                 actors[c]["pose"] = "drive"
+            if sc["set"] == "angkot_dalam":
+                import drama_sets_angkot as SA
+                actors[c]["view"] = "back"          # rear-seat POV: seen from behind / 3-4
+                actors[c]["look"] = "auto"
+                actors[c]["turn"] = "auto"
+                actors[c]["y"] = 1000
+                # rear-bench passenger sits closer to camera (slightly larger, lower in the frame)
+                drive = set(sc.get("drive") or [])
+                others = [o for o in cast if o not in drive]
+                if others and c == others[-1] and len(others) > 1:
+                    actors[c]["y"] = 1088
+                    actors[c]["scale"] = 1.22
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide"), ("wait", 0.4)]
@@ -210,7 +235,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
-            if l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):   # show the street flying by
+            if sc["set"] == "angkot_dalam" or l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):
                 cam = "wide"
             elif l.get("cam") == "two" and prev and prev != c:
                 cam = ("two", c, prev)

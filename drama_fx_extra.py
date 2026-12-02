@@ -77,9 +77,13 @@ def angkot_sprite(scale, t=0.0, lights=True):
         cx_, cy_ = wc[0] + 26 * math.cos(a_), wc[1] + 26 * math.sin(a_)
         d.ellipse([*P(cx_ - 8, cy_ + 8), *P(cx_ + 8, cy_ - 8)], fill=(196, 140, 98), outline=INK, width=w_)
     # sign + route
-    f = _font(_FD / "Poppins-ExtraBold.ttf", 46 * s)
-    d.text((ox + 470 * s, base - (by + 140) * s), "ANGKOT GOYANG", font=f, fill=(255, 255, 255), anchor="mm",
-           stroke_width=max(1, int(4 * s)), stroke_fill=INK)
+    # t735u: big funny "LAMBORGINI" (sic) on the side — the angkot's signature body text
+    fL = _font(_FD / "Poppins-ExtraBold.ttf", 78 * s)
+    d.text((ox + 490 * s, base - (by + 155) * s), "LAMBORGINI", font=fL, fill=(255, 255, 255), anchor="mm",
+           stroke_width=max(2, int(7 * s)), stroke_fill=INK)
+    f = _font(_FD / "Poppins-ExtraBold.ttf", 28 * s)
+    d.text((ox + 490 * s, base - (by + 100) * s), "ANGKOT GOYANG", font=f, fill=(250, 206, 40), anchor="mm",
+           stroke_width=max(1, int(3 * s)), stroke_fill=INK)
     R(330, by + 300, 650, by + 345, (250, 206, 40), 10, 4)
     d.text((ox + 490 * s, base - (by + 322) * s), "KENARI - PASAR", font=_font(_FD / "Poppins-Bold.ttf", 26 * s),
            fill=INK, anchor="mm")
@@ -181,75 +185,64 @@ def draw_back(frame, f, t, u, cam, bg):
             dm.rectangle([p0[0], p0[1], p1[0], p1[1]], fill=255)
         frame.paste(layer, (0, 0), Image.fromarray(np.minimum(np.asarray(mask), np.asarray(layer.split()[3]))))
     elif k == "angkot_ride":
-        # BT-40 v2: the street really scrolls past (world-locked, continuous): sky, far buildings (slow
-        # parallax), near trees + lamp posts (fast), kerb; the windscreen shows the road rushing at us.
+        # Rear-POV windshield: the road rushes TOWARD the camera (vanishing-point dashes, trees/lamps
+        # growing as they approach, night-friendly street lights). Drawn into SA.WINDOWS (the windshield).
         import drama_sets_angkot as SA
-        spd = 1100.0
         for (a0, b0, a1, b1) in SA.WINDOWS:
             p0, p1 = scr(a0, b0), scr(a1, b1)
             ww, hh = int(p1[0] - p0[0]), int(p1[1] - p0[1])
             if ww <= 4 or hh <= 4:
                 continue
-            band = Image.new("RGBA", (ww, hh), (150, 205, 240, 255))
+            band = Image.new("RGBA", (ww, hh), (0, 0, 0, 0))
             db = ImageDraw.Draw(band)
-            zz = ww / max(1.0, (a1 - a0))      # px per world unit inside this window
-            wx0 = a0                             # world x of the window's left edge (continuity across windows)
-
-            def layer(speed, period, draw):
-                off = t * spd * speed
-                n0 = int(math.floor((wx0 + off) / period)) - 1
-                for n in range(n0, n0 + int((a1 - a0) / period) + 3):
-                    bx = (n * period - off - wx0) * zz
-                    draw(n, bx)
-
-            def far(n, bx):
-                hgt = (0.42 + 0.3 * ((n * 37) % 7) / 7) * hh
-                col = ((214, 196, 170), (184, 206, 200), (230, 204, 214), (200, 190, 230))[n % 4]
-                db.rectangle([bx, hh * 0.78 - hgt, bx + 150 * zz, hh * 0.78], fill=col, outline=INK, width=max(1, int(2 * zz)))
-                for r_ in range(2):
-                    for c_ in range(2):
-                        db.rectangle([bx + (22 + c_ * 64) * zz, hh * 0.78 - hgt + (18 + r_ * 50) * zz,
-                                      bx + (62 + c_ * 64) * zz, hh * 0.78 - hgt + (50 + r_ * 50) * zz], fill=(120, 170, 210))
-            layer(0.35, 190.0, far)
-            db.rectangle([0, hh * 0.78, ww, hh], fill=(96, 96, 104))                       # road
-            db.rectangle([0, hh * 0.78, ww, hh * 0.82], fill=(220, 220, 210))              # kerb
-
-            def near(n, bx):
-                if n % 3 == 0:   # lamp post
-                    db.rectangle([bx, hh * 0.05, bx + 10 * zz, hh * 0.86], fill=(70, 70, 80), outline=INK, width=1)
-                    db.ellipse([bx - 14 * zz, hh * 0.02, bx + 24 * zz, hh * 0.12], fill=(250, 230, 150), outline=INK)
-                else:            # roadside tree
-                    db.rectangle([bx + 30 * zz, hh * 0.45, bx + 46 * zz, hh * 0.86], fill=(110, 80, 50), outline=INK, width=1)
-                    db.ellipse([bx - 10 * zz, hh * 0.12, bx + 86 * zz, hh * 0.55], fill=(60, 150, 70) if n % 2 else (80, 170, 80),
-                               outline=INK, width=max(1, int(2 * zz)))
-            layer(1.0, 260.0, near)
-            for i in range(5):   # speed streaks
-                yy = hh * (0.18 + 0.15 * i)
-                sx0 = (i * 211 - t * spd * 2.0 * zz) % (ww + 240) - 120
-                db.line([sx0, yy, sx0 + 90 * zz, yy], fill=(255, 255, 255, 200), width=max(1, int(3 * zz)))
-            frame.paste(band, (int(p0[0]), int(p0[1])))
-        # windscreen (driver cabin): road with dashes rushing towards the camera
-        w0, w1 = scr(1486, 176), scr(1874, 444)
-        ww, hh = int(w1[0] - w0[0]), int(w1[1] - w0[1])
-        if ww > 4 and hh > 4:
-            band = Image.new("RGBA", (ww, hh), (160, 210, 240, 255))
-            db = ImageDraw.Draw(band)
+            # sky (dusk/night: still reads after the night grade)
+            for y in range(hh):
+                u = y / max(1, hh)
+                c = (int(24 + 30 * u), int(28 + 40 * u), int(50 + 40 * u))
+                db.line([(0, y), (ww, y)], fill=c)
             hz = hh * 0.42
-            db.polygon([(ww * 0.42, hz), (ww * 0.58, hz), (ww * 1.1, hh), (-ww * 0.1, hh)], fill=(96, 96, 104))
-            for i in range(6):
-                ph = ((t * 1.6) + i / 6) % 1.0
+            # distant city silhouette
+            rng = random.Random(3)
+            for n in range(14):
+                bx = (n * ww / 10 - (t * 18) % (ww / 10))
+                hgt = hh * (0.10 + 0.10 * ((n * 17) % 5) / 5)
+                db.rectangle([bx, hz - hgt, bx + ww * 0.12, hz], fill=(40, 44, 62))
+                if n % 2 == 0:
+                    db.rectangle([bx + 8, hz - hgt + 8, bx + 22, hz - hgt + 20], fill=(255, 220, 140, 180))
+            # road trapezoid
+            db.polygon([(ww * 0.44, hz), (ww * 0.56, hz), (ww * 1.25, hh), (-ww * 0.25, hh)], fill=(70, 70, 78))
+            db.polygon([(ww * 0.445, hz), (ww * 0.46, hz), (ww * 0.08, hh), (-0.02 * ww, hh)], fill=(200, 200, 196))
+            db.polygon([(ww * 0.54, hz), (ww * 0.555, hz), (ww * 1.02, hh), (ww * 0.92, hh)], fill=(200, 200, 196))
+            # centre dashes rushing toward the camera
+            for i in range(8):
+                ph = ((t * 1.7) + i / 8) % 1.0
                 y0_ = hz + (hh - hz) * ph ** 2
-                y1_ = hz + (hh - hz) * min(1.0, (ph + 0.07)) ** 2
-                wd = 2 + 10 * ph
-                db.polygon([(ww / 2 - wd * 0.5, y0_), (ww / 2 + wd * 0.5, y0_), (ww / 2 + wd, y1_), (ww / 2 - wd, y1_)], fill=(250, 240, 200))
-            for i in range(3):   # passing trees on both sides
-                ph = ((t * 0.9) + i / 3) % 1.0
-                sc_ = 0.2 + 1.6 * ph ** 2
+                y1_ = hz + (hh - hz) * min(1.0, ph + 0.08) ** 2
+                wd = 3 + 16 * ph
+                db.polygon([(ww / 2 - wd * 0.45, y0_), (ww / 2 + wd * 0.45, y0_),
+                            (ww / 2 + wd, y1_), (ww / 2 - wd, y1_)], fill=(250, 230, 140))
+            # roadside trees + lamps growing as they approach
+            for i in range(5):
+                ph = ((t * 0.85) + i / 5) % 1.0
+                sc_ = 0.15 + 1.85 * ph ** 2
+                y_ = hz + (hh - hz) * ph ** 2
                 for sd in (-1, 1):
-                    x_ = ww / 2 + sd * (ww * 0.12 + ww * 0.55 * ph ** 2)
-                    y_ = hz + (hh - hz) * ph ** 2
-                    db.ellipse([x_ - 26 * sc_, y_ - 70 * sc_, x_ + 26 * sc_, y_ - 20 * sc_], fill=(70, 160, 80), outline=INK)
-            frame.paste(band, (int(w0[0]), int(w0[1])))
+                    x_ = ww / 2 + sd * (ww * 0.08 + ww * 0.62 * ph ** 2)
+                    # lamp
+                    db.rectangle([x_ - 3 * sc_, y_ - 90 * sc_, x_ + 3 * sc_, y_], fill=(70, 70, 80), outline=INK)
+                    db.ellipse([x_ - 14 * sc_, y_ - 110 * sc_, x_ + 14 * sc_, y_ - 82 * sc_], fill=(255, 230, 150), outline=INK)
+                    # tree further out
+                    tx = x_ + sd * 36 * sc_
+                    db.rectangle([tx - 5 * sc_, y_ - 40 * sc_, tx + 5 * sc_, y_], fill=(90, 70, 50))
+                    db.ellipse([tx - 22 * sc_, y_ - 90 * sc_, tx + 22 * sc_, y_ - 28 * sc_],
+                               fill=(50, 120, 70) if i % 2 else (60, 140, 80), outline=INK)
+            # speed streaks
+            for i in range(6):
+                yy = hh * (0.50 + 0.08 * i)
+                sx0 = (i * 180 - t * 1400) % (ww + 200) - 100
+                db.line([sx0, yy, sx0 + 70 + i * 10, yy], fill=(255, 255, 255, 120), width=2)
+            frame.paste(band, (int(p0[0]), int(p0[1])))
+
 
 
 def draw_front(frame, f, t, u, anchors, fonts):

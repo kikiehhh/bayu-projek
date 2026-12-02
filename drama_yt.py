@@ -275,6 +275,9 @@ def compile_episode(ep):
                                                    ("turn", "auto"))}
             A["x0"] = a["x"]
             A["y"] = a.get("y", FLOOR)
+            A["sit_facing"] = a.get("sit_facing", 0)
+            A["view"] = a.get("view") or ""
+            A["scale"] = a.get("scale", 1.0)
             S["actors"][cid] = A
             S["walks"][cid] = []
             S["peaks"][cid] = []
@@ -488,15 +491,32 @@ def gesture_pose(track, t, j=None):
     return out, name
 
 
+def actor_y(S, cid, t):
+    """Foot y; on the komplek stairs this plants on a tread (with a hop when stepping), never a slope-slide."""
+    y0 = S["actors"][cid]["y"]
+    try:
+        import drama_sets_komplek as SK
+        if S.get("bg") not in SK.STAIRS:
+            return y0
+        x = actor_x(S, cid, t)
+        isw, _, _, _, _ = walking(S, cid, t)
+        return SK.foot_y(S["bg"], x, y0, walking=isw)
+    except Exception:
+        return y0
+
+
 def actor_head_world(S, cid, t):
     A = S["actors"][cid]
     k = PPU * R.CAST[cid]["height"]
     sit = A["pose"].at(t) in ("sit", "drive")
-    return actor_x(S, cid, t), A["y"] - (71.5 if sit else 80.5) * k
+    return actor_x(S, cid, t), actor_y(S, cid, t) - (71.5 if sit else 80.5) * k
 
 
 def cam_for(S, spec, t):
     if spec == "wide":
+        if S.get("bg") == "angkot_dalam" and S.get("kind") == "scene":
+            # t735u: the cabin is alive — a little bump and sway, still a full rear-POV wide
+            return 960.0 + 8 * math.sin(2 * math.pi * t / 2.7), 540.0 + 5 * abs(math.sin(2 * math.pi * 1.7 * t)), 1.0
         return 960.0, 540.0, 1.0
     kind = spec[0]
     if kind == "pt":
@@ -519,16 +539,19 @@ def cam_for(S, spec, t):
     return 960.0, 540.0, 1.0
 
 
-def body_half_width(cid):
+def body_half_width(cid, S=None):
     """Half width of a character's body in world px (torso/belly + arms), for framing/overlap checks."""
     ch = R.CAST[cid]
+    if S is not None and S.get("actors", {}).get(cid, {}).get("view") == "back":
+        # rear POV: only the head and shoulders are drawn (the seat hides the body)
+        return PPU * ch["height"] * float(S["actors"][cid].get("scale") or 1.0) * 9.0
     return PPU * ch["height"] * (13.0 * ch["width"] + 8.0)
 
 
 def _no_half_cut(S, cid, t, hx, hy, z0, fy):
     """BT-40: a med/close shot must not show a neighbour cut in half at the frame edge. Push in (up to
     3.4x) until every other character is either fully outside or fully inside the clamped view."""
-    others = [(actor_x(S, c, t), body_half_width(c)) for c in S["actors"] if c != cid]
+    others = [(actor_x(S, c, t), body_half_width(c, S)) for c in S["actors"] if c != cid]
     if not others:
         return z0
     def clean(z):
@@ -903,6 +926,24 @@ def actor_state(S, cid, t):
         tilt += -dirn * 1.5 * en
     else:
         st["pose"] = pose
+        if A.get("sit_facing"):
+            st["sit_facing"] = A["sit_facing"]
+            if pose == "sit" and gname == "idle" and act <= 0.15:
+                face = 1 if A["sit_facing"] >= 0 else -1
+                hands = ((face * 14.5, -32.0), (face * 7.5, -31.2))
+                st["hands"] = hands
+        if A.get("view"):
+            st["view"] = A["view"]
+            st["scale"] = A.get("scale", 1.0)
+            # default: face the road (back of the head). Turn toward whoever is speaking.
+            spk = current_speaker(S, t)
+            if not (spk and spk != cid):
+                st["look"] = 0.15 * math.sin(2 * math.pi * t / 5.5 + seed)
+                st["turn"] = 0.12 * math.sin(2 * math.pi * t / 6.0 + seed + 0.4)
+            else:
+                st["turn"] = max(-0.75, min(0.75, st["turn"]))
+            if any(f["kind"] == "shake" and f["t0"] <= t < f["t1"] for f in S.get("fx", [])) and pose != "drive":
+                st["grab"] = True
         if S.get("bg") == "angkot_dalam":   # the angkot is moving: road bumps shake everybody a little
             st["bob"] += 0.55 * abs(math.sin(2 * math.pi * 1.7 * t + 0.4)) + 0.35 * noise1(t * 3.1, 11)
         if pose == "drive":   # BT-40: really driving - wheel turns, body leans into the turns, head bops
@@ -1302,7 +1343,7 @@ def render_scene(t, S, info=None):
     items = []
     for cid in S["actors"]:
         st, x = actor_state(S, cid, t)
-        items.append((S["actors"][cid]["y"], "a", cid, st, x))
+        items.append((actor_y(S, cid, t), "a", cid, st, x))
     for pid in S["props"]:
         items.append((S["props"][pid]["y"], "p", pid, None, None))
     items.sort(key=lambda it: it[0])
@@ -1334,6 +1375,9 @@ def render_scene(t, S, info=None):
                    for k, v in anchors.items()}
     S["_post"] = post
     draw_fx_overlay(fr, S, t, anchors, cam)
+    if S.get("bg") == "angkot_dalam" and S.get("kind") == "scene":
+        import drama_sets_angkot as SA
+        SA.draw_cabin_fg(fr, cam)
     for f in S["fx"]:
         if f["kind"] == "bersambung" and f["t0"] <= t:
             # freeze the frame at the start of the cliffhanger card

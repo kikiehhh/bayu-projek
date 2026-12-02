@@ -97,6 +97,21 @@ def _named(text, cast, names):
     return None
 
 
+
+def check_angkot_seats(ep):
+    """t730u: inside the angkot, passengers must be marked sit (on the bench, facing the driver)."""
+    out = []
+    for si, sc in enumerate(ep.get("scenes") or []):
+        if sc.get("set") != "angkot_dalam":
+            continue
+        drive = set(sc.get("drive") or [])
+        sit = set(sc.get("sit") or [])
+        for c in sc.get("cast") or []:
+            if c not in drive and c not in sit:
+                out.append(f"(i) scene {si}: {c} is in the angkot but not seated (need sit= or drive=)")
+    return out
+
+
 def check_script(ep, names=None):
     """Script-level checks (a) + (d). Returns list of problem strings."""
     names = names or {}
@@ -125,7 +140,7 @@ def check_script(ep, names=None):
             for c in sc.get("cast") or []:
                 if c not in around and c not in walkers and c not in GHOSTS:
                     probs.append(f"(d) scene {si}: '{c}' appears in a silent scene without being introduced")
-    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep)
+    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep) + check_angkot_seats(ep)
 
 
 def auto_fix(ep, names=None, places=None):
@@ -190,6 +205,14 @@ def auto_fix(ep, names=None, places=None):
                 sc["cast"] = [c for c in sc["cast"] if c not in drop]
                 sc["steps"] = [x for x in sc.get("steps") or [] if x.get("who") not in drop]
                 fixes.append(f"scene {si}: removed unexplained silent extras {drop}")
+    for si, sc in enumerate(scenes):
+        if sc.get("set") == "angkot_dalam":
+            drive = set(sc.get("drive") or [])
+            sit = list(sc.get("sit") or [])
+            add = [c for c in sc.get("cast") or [] if c not in drive and c not in sit]
+            if add:
+                sc["sit"] = sit + add
+                fixes.append(f"scene {si}: marked {add} as sitting on the angkot bench")
     fixes += fix_expressions(ep)
     fixes += fix_spoilers(ep)
     return fixes
@@ -398,7 +421,7 @@ def check_compiled(epc, Y, fps=4.0):
             vis = [c for c in ids if -150 < xs[c] < W + 150]
             for i, a in enumerate(vis):
                 for b in vis[i + 1:]:
-                    wa, wb = Y.body_half_width(a), Y.body_half_width(b)
+                    wa, wb = Y.body_half_width(a, S), Y.body_half_width(b, S)
                     inter = max(0.0, min(xs[a] + wa, xs[b] + wb) - max(xs[a] - wa, xs[b] - wb))
                     r = inter / (2 * min(wa, wb))
                     key = (a, b)
@@ -420,7 +443,7 @@ def check_compiled(epc, Y, fps=4.0):
                 vw = W / z
                 l, r_ = cx - vw / 2, cx + vw / 2
                 for c in vis:
-                    bw = Y.body_half_width(c)
+                    bw = Y.body_half_width(c, S)
                     x = xs[c]
                     inside = x - bw >= l and x + bw <= r_
                     outside = x + bw <= l or x - bw >= r_

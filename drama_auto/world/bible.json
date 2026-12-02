@@ -35,7 +35,7 @@
   {
    "id": "pos_ronda",
    "name": "Pos ronda RT 05",
-   "desc": "kentongan, papan catur, bapak-bapak ronda; tempat info resmi dan hoaks"
+   "desc": "Pos ronda RT 05 di tepi Jalan Angkot, kentongan dan papan catur. Kunci WC umum disimpan di sini."
   },
   {
    "id": "warung_kopi",
@@ -45,7 +45,7 @@
   {
    "id": "warung",
    "name": "Warung Bu Ningsih",
-   "desc": "warung sembako galak tapi lengkap; Bu Ningsih ratu utang tetangga; titipan kardus COD Pak Harjo yang belum dibuka (masih kadang bergerak)"
+   "desc": "Warung Bu Ningsih di pojok Jalan Angkot dan Gang Kenari. Beli, bayar, dan serah-terima barang harus terlihat (bukan teks saja)."
   },
   {
    "id": "ruang_tamu",
@@ -85,7 +85,62 @@
   {
    "id": "angkot_dalam",
    "name": "Dalam Angkot Goyang",
-   "desc": "dalam angkot reggae Mas Suzuki: bangku panjang, 2 salon besar, lampu disko, musik DJ volume mentok"
+   "desc": "Dalam Angkot LAMBORGINI, kamera dari bangku belakang menghadap kaca depan (jalan bergerak), Suzuki nyetir, penumpang terlihat dari belakang."
+  },
+  {
+   "id": "jalan_angkot",
+   "name": "Jalan Angkot",
+   "desc": "Jalan utama komplek, rute Angkot LAMBORGINI Mas Suzuki; halte di pojok warung. Tempat lewat, ngetem, atau kejar angkot."
+  },
+  {
+   "id": "gang",
+   "name": "Gang Kenari",
+   "desc": "Lorong dalam komplek, menghubungkan jalan angkot ke tangga dan rumah-rumah. Motor, kucing, lampu taman."
+  },
+  {
+   "id": "wc_umum",
+   "name": "WC Umum",
+   "desc": "WC umum di tepi komplek, dua bilik Putra/Putri, kunci di pos ronda. Antrean, ember, genangan."
+  },
+  {
+   "id": "tangga",
+   "name": "Tangga Komplek",
+   "desc": "Tangga beton dari gang naik ke teras rumah. Karakter HARUS naik/turun anak tangga (kaki mengangkat, bukan geser)."
+  },
+  {
+   "id": "rumah_bayu",
+   "name": "Rumah Bayu",
+   "desc": "Rumah Bayu di komplek (cat kuning, papan 'RUMAH BAYU', ring light di jendela). Tempat vlog dan pulang."
+  },
+  {
+   "id": "rumah_udin",
+   "name": "Rumah Udin",
+   "desc": "Rumah Udin (cat oranye, cooler es lilin di teras). Udin juga anak kos Bu Darmi — rumah ini shooting spot tetapnya."
+  },
+  {
+   "id": "rumah_suzuki",
+   "name": "Rumah Mas Suzuki",
+   "desc": "Rumah Mas Suzuki (cat hijau, lis reggae). Angkot LAMBORGINI sering diparkir di depan."
+  },
+  {
+   "id": "rumah_darmi",
+   "name": "Kos Darmi",
+   "desc": "Rumah/kos Bu Darmi, ibu kos. Meteran token, bangku, papan 'ADA KAMAR'. Bayu dan Udin ngekos di sini."
+  },
+  {
+   "id": "rumah_pak_rt",
+   "name": "Rumah Pak RT",
+   "desc": "Rumah Pak RT 05, papan pengumuman di depan. Cadangan tetangga untuk episode nanti."
+  },
+  {
+   "id": "rumah_bu_yati",
+   "name": "Rumah Bu Yati",
+   "desc": "Rumah Bu Yati (cat merah muda, sangkar burung, kucing). Cadangan tetangga untuk karakter masa depan."
+  },
+  {
+   "id": "komplek_map",
+   "name": "Peta Komplek",
+   "desc": "Peta shooting spot (jarang dipakai sebagai set adegan; acuan lokasi)."
   }
  ],
  "ghost": {
@@ -109,7 +164,8 @@
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
-   "personality": "periang, lucu, suka pamer dan bangga, agak sombong"
+   "personality": "periang, lucu, suka pamer dan bangga, agak sombong",
+   "lives_at": "rumah_bayu"
   },
   "darmi": {
    "memory": [
@@ -123,7 +179,8 @@
     "Menyerahkan buku catatan sewa kos kepada Bayu untuk membuktikan susahnya jadi pengurus kos."
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
-   "fears": "token listrik bunyi dan kehilangan wibawa"
+   "fears": "token listrik bunyi dan kehilangan wibawa",
+   "lives_at": "rumah_darmi"
   },
   "karto": {
    "memory": [
@@ -205,7 +262,8 @@
    ],
    "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
    "fears": "gelap, hantu, dan disuruh mikir berat",
-   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon"
+   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon",
+   "lives_at": "rumah_udin"
   },
   "suzuki": {
    "memory": [],
@@ -221,7 +279,8 @@
     "Angkot Goyang warna reggae dengan 2 salon besar di atap",
     "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
    ],
-   "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'."
+   "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'.",
+   "lives_at": "rumah_suzuki"
   },
   "kunti": {
    "memory": [],
@@ -355,5 +414,68 @@
    2,
    3
   ]
+ },
+ "komplek": {
+  "name": "Komplek Gang Kenari",
+  "map": "komplek_map",
+  "description": "Lingkungan film-set tetap. Setiap rumah dilabeli pemilik; setiap spot punya id tetap. Episode memilih shooting spot dari peta ini.",
+  "connections": [
+   "jalan_angkot — warung, pos_ronda, wc_umum (berjajar di tepi jalan)",
+   "jalan_angkot — gang (pintu masuk gang di bawah gapura)",
+   "gang — tangga (di ujung gang, naik ke teras rumah)",
+   "tangga — rumah_bayu, rumah_udin, rumah_suzuki, rumah_darmi, rumah_pak_rt, rumah_bu_yati"
+  ],
+  "residents": {
+   "rumah_bayu": "bayu",
+   "rumah_udin": "udin",
+   "rumah_suzuki": "suzuki",
+   "rumah_darmi": "darmi",
+   "rumah_pak_rt": null,
+   "rumah_bu_yati": null
+  },
+  "also_sleeps": {
+   "rumah_darmi": [
+    "bayu",
+    "udin"
+   ]
+  },
+  "hangouts": {
+   "warung": [
+    "ningsih",
+    "bayu",
+    "udin",
+    "darmi"
+   ],
+   "pos_ronda": [
+    "suzuki",
+    "karto"
+   ],
+   "wc_umum": [
+    "bayu",
+    "udin"
+   ],
+   "gang": [
+    "bayu",
+    "udin",
+    "darmi"
+   ],
+   "jalan_angkot": [
+    "suzuki",
+    "bayu",
+    "udin"
+   ],
+   "tangga": [
+    "bayu",
+    "udin",
+    "darmi"
+   ]
+  },
+  "action_rules": {
+   "tangga": "naik/turun anak tangga dengan langkah kaki, jangan geser",
+   "warung": "serah-terima barang, bayar, ambil gorengan harus terlihat",
+   "wc_umum": "pintu buka/tutup, antre jika lebih dari satu orang",
+   "jalan_angkot": "angkot LAMBORGINI lewat (angkot_pass) atau ngetem di halte",
+   "angkot_dalam": "kamera POV bangku belakang, Suzuki nyetir, pemandangan di kaca depan bergerak"
+  }
  }
 }

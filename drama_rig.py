@@ -1364,6 +1364,212 @@ def _rot(x, y, ang_deg, ox, oy):
     return ox + dx * math.cos(t) + dy * math.sin(t), oy - dx * math.sin(t) + dy * math.cos(t)
 
 
+def sit_legs_sprite(cid, ppu, face=1, which="both"):
+    """Side-sit legs for a bench: thighs go toward `face` (+1 right / -1 left), shins hang, feet on the floor."""
+    ch = CAST[cid]
+    c, s = ch["low_c"], ch["shoe"]
+    x0, x1 = (-8, 34) if face >= 0 else (-34, 8)
+    cv = Cv(x0, -8, x1, 36, ppu)
+    pair = ((0.82, -1.6, -2.2), (1.0, 0.6, 0.4))
+    if which == "far":
+        pair = pair[:1]
+    if which == "near":
+        pair = pair[1:]
+    for shade_k, ox, oy in pair:
+        col = shade(c, shade_k)
+        hx, hy = ox, oy
+        kx, ky = face * (16.5 + ox * 0.3), 4.2 + oy
+        fx_, fy_ = kx + face * 2.4, 26.5 + oy * 0.4
+        # thigh
+        cv.poly([(hx - 3, hy - 3.6), (hx + 3, hy - 2.2), (kx + 3.6, ky - 2.4), (kx + 3.6, ky + 4.2),
+                 (hx + 2, hy + 5.4), (hx - 3.2, hy + 3.4)], col, INK, 0.45)
+        cv.ell(hx, hy + 0.6, 5.0, 4.2, col)
+        cv.ell(kx, ky + 0.8, 4.4, 4.0, col, INK, 0.4)
+        # shin
+        cv.poly([(kx - 3.2, ky - 1.0), (kx + 3.4, ky - 1.0), (fx_ + 3.0, fy_ - 1.2), (fx_ - 3.0, fy_ + 1.4)],
+                shade(col, 0.94), INK, 0.4)
+        # shoe, pointing in the facing direction
+        cv.ell(fx_ + face * 2.2, fy_ + 0.4, 5.6, 2.6, s, INK, 0.4)
+        if ch.get("shoe2"):
+            cv.line([(fx_ - 2, fy_ - 0.4), (fx_ + face * 5.0, fy_ - 0.6)], ch["shoe2"], 0.7)
+        cv.rrect(fx_ - 3.2, fy_ + 0.8, fx_ + face * 5.4, fy_ + 2.4, 0.6, shade(s, 0.75))
+    return cv.finish(outline=0.7, pivot=(0, 0))
+
+
+
+def draw_character_rear(frame, cid, ppu, fx, fy, st):
+    """Rear / 3-4 view for the angkot POV: back of the head and shoulders, arms reaching forward
+    (driver grips a turning wheel). When the head turns to talk, a sliver of the face peeks out."""
+    ch = CAST[cid]
+    k = ppu * ch["height"] * float(st.get("scale", 1.0))
+    bob = st.get("bob", 0.0)
+    lean = st.get("lean", 0.0)
+    turn = max(-1.0, min(1.0, float(st.get("turn", 0.0))))
+    look = float(st.get("look", 0.0))
+    driving = st.get("pose") == "drive"
+    mouth = int(st.get("mouth", 0))
+    expr = st.get("expr", "normal")
+
+    def S(x, y):
+        return fx + x * k, fy + y * k
+
+    hip_y = -25.0 + bob
+    hip_x = 0.0
+    neck_y = hip_y - 34.0
+    nx, ny = hip_x, neck_y
+    # lean into turns: whole upper body tilts
+    # head
+    kk = round(k, 2)
+    hx, hy = 0.0, neck_y - 14.0 + st.get("head_dy", 0.0)
+    skin = ch["skin"]
+    hair = ch.get("hair", (30, 24, 22))
+    cv = Cv(-28, -46, 28, 10, kk)
+    # neck from behind
+    cv.rrect(-3.6, -2, 3.6, 8, 2, skin, INK, 0.45)
+    # skull
+    cv.ell(turn * 1.4, -16, 13.0, 15.2, skin, INK, 0.55)
+    hw = ch.get("head_wear", "short")
+    # hair from behind
+    if hw == "wibu":
+        hc, tip = hair, ch.get("hair2", hair)
+        cv.ell(turn * 1.2, -18, 14.0, 16.0, hc, INK, 0.5)  # hair mass
+        spikes = [(-16, -18), (-22, -28), (-12, -24), (-18, -36), (-4, -28), (-8, -42), (2, -30),
+                  (10, -40), (12, -26), (20, -34), (16, -20), (10, -16), (-10, -16)]
+        cv.poly([(x + turn * 1.2, y) for x, y in spikes], hc, INK, 0.5)
+        for x, y in ((-22, -28), (-18, -36), (-8, -42), (10, -40), (20, -34)):
+            cv.ell(x + turn * 1.2, y, 1.8, 1.8, tip)
+        cv.poly([(0, -30), (4, -44), (10, -42), (6, -36)], hc, INK, 0.4)  # ahoge
+    elif hw == "mohawk":
+        cv.ell(turn * 1.2, -16, 13.0, 15.2, skin)
+        for i, (x, y, r) in enumerate(((-2, -32, 5.5), (0, -36, 5.0), (3, -32, 4.6), (-4, -28, 4.2), (5, -28, 4.0))):
+            cv.ell(x + turn, y, r, r, ch.get("hair2", (226, 110, 30)) if i % 2 else hair, INK, 0.4)
+    elif hw == "spiky":
+        cv.poly(spline([(-13, -12), (-16, -24), (-10, -34), (-4, -30), (0, -38), (5, -30), (10, -36),
+                        (15, -24), (13, -12), (0, -10)], 5), hair, INK, 0.5)
+        for x, y in ((-12, -32), (0, -38), (11, -34)):
+            cv.poly([(x, y), (x - 2, y + 6), (x + 3, y + 5)], hair, INK, 0.35)
+    else:
+        # short / default bowl from behind
+        cv.poly(spline([(-13, -12), (-15, -22), (-8, -32), (0, -34), (8, -32), (15, -22), (13, -12),
+                        (8, -10), (0, -12), (-8, -10)], 5), hair, INK, 0.5)
+    # ears
+    for sd in (-1, 1):
+        if sd * turn > 0.55:
+            continue
+        cv.ell(sd * 13.2 + turn * 1.2, -14, 2.6, 3.4, skin, INK, 0.4)
+    # headset (Suzuki) — band + cups visible from behind
+    if ch.get("headset"):
+        hc = ch["headset"]
+        cv.arc(turn * 1.2, -18, 14.5, 12.0, 200, 340, hc, 2.4)
+        for sd in (-1, 1):
+            cv.rrect(sd * 14.5 - 2.4 + turn, -18, sd * 14.5 + 2.4 + turn, -8, 1.6, hc, INK, 0.4)
+            led = ch.get("headset_led", (60, 255, 140))
+            cv.ell(sd * 14.5 + turn, -13, 0.8, 1.1, led)
+    # face peek when they turn to talk
+    if abs(turn) > 0.22:
+        sd = 1 if turn > 0 else -1
+        ox = sd * (6 + 8 * abs(turn))
+        cv.ell(ox, -15, 8.0 * abs(turn) + 4.0, 11.0, skin, INK, 0.45)
+        # one eye
+        ex, ey = ox + sd * 1.4, -16.2
+        if expr == "happy":
+            cv.arc(ex, ey, 2.6, 2.2, 200, 340, INK, 0.7)
+        else:
+            cv.ell(ex, ey, 2.6, 3.0, (255, 255, 255), INK, 0.4)
+            cv.ell(ex + look * 0.8, ey, 1.15, 1.3, (30, 24, 22))
+            if expr == "scared":
+                cv.ell(ex, ey, 3.0, 3.4, (255, 255, 255), INK, 0.4)
+                cv.ell(ex, ey, 1.3, 1.4, (30, 24, 22))
+        # brow + nose + mouth
+        cv.line([(ex - 2.4, ey - 3.6), (ex + 2.4, ey - 3.2)], INK, 0.6)
+        cv.line([(ox + sd * 5.2, -14), (ox + sd * 6.2, -11)], INK, 0.6)
+        my = -9.0
+        if mouth >= 3 or expr == "scared":
+            cv.ell(ox + sd * 1.0, my, 2.4, 2.0 + 0.4 * mouth, (80, 30, 36), INK, 0.4)
+        elif mouth >= 1:
+            cv.ell(ox + sd * 1.0, my, 2.0, 1.1 + 0.3 * mouth, (80, 30, 36), INK, 0.35)
+        else:
+            cv.line([(ox - 1.6, my), (ox + 2.4, my)], INK, 0.55)
+        if ch.get("stache") == "santa" and abs(turn) > 0.35:
+            cv.poly([(ox - 2, my - 1.4), (ox + sd * 6, my - 2.2), (ox + sd * 7, my + 0.6), (ox, my + 1.0)],
+                    (248, 248, 244), INK, 0.35)
+    him, hpiv = cv.finish(outline=0.85, pivot=(0, 0))
+    _paste_rot(frame, him, hpiv, lean * 0.6 + st.get("tilt", 0.0), S(hx, hy + 16))
+
+    # shoulders / back of the shirt
+    top = ch["top_c"]
+    sh = Cv(-30, -8, 30, 28, kk)
+    sh.poly([(-18, 2), (-22, 16), (-10, 22), (10, 22), (22, 16), (18, 2), (8, -2), (-8, -2)], top, INK, 0.55)
+    sh.rrect(-8, -2, 8, 4, 2, shade(top, 0.8), INK, 0.35)  # collar from behind
+    shim, spv = sh.finish(outline=0.8, pivot=(0, 0))
+    _paste_rot(frame, shim, spv, lean, S(hip_x, hip_y - 28))
+
+    # arms reaching forward (down toward the dash / wheel)
+    hands = st.get("hands") or GESTURES["idle"]
+    hk = st.get("hand_kind", ("fist", "fist"))
+    # default rear-view hand targets (standing-space-ish, relative to hip+34)
+    # shoulders in unit space
+    sh_y = hip_y - 30.5
+    sh_x = 12.0 * ch["width"]
+    if driving:
+        steer = st.get("steer", 0.0)
+        wr = 11.5
+        wcx, wcy = hip_x - 10.0, hip_y - 22.0
+        wv = Cv(-16, -16, 16, 16, kk)
+        wv.ell(0, 0, wr, wr, None, INK, 3.2)
+        wv.ell(0, 0, wr, wr, None, (230, 40, 50), 2.2)
+        for ang in (90, 210, 330):
+            a_ = math.radians(ang + steer)
+            wv.line([(0, 0), (wr * math.cos(a_), -wr * math.sin(a_))], (200, 200, 210), 1.6)
+        wv.ell(0, 0, 2.4, 2.4, (250, 206, 40), INK, 0.4)
+        wim, wpv = wv.finish(outline=0.55)
+        _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
+        # hands planted on the rim (no flaky IK): a bent arm from each shoulder to the grip
+        hk = ("fist", "fist")
+        arm_pts = []
+        for idx, base_a in ((0, 25.0), (1, 155.0)):
+            a_ = math.radians(base_a + steer)
+            gx, gy = wcx + wr * math.cos(a_), wcy - wr * math.sin(a_)
+            sx = sh_x * (1 if idx == 0 else -1)
+            sy = sh_y
+            mx, my = (sx + gx) / 2 + (4 if idx == 0 else -4), (sy + gy) / 2 + 3
+            up = arm_seg_sprite(cid, kk, "upper", 13)
+            fo = arm_seg_sprite(cid, kk, "fore", 12)
+            _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, mx, my), S(sx, sy))
+            _paste_rot(frame, fo[0], fo[1], seg_angle(mx, my, gx, gy), S(mx, my))
+            h = hand_sprite(cid, kk, "fist")
+            _paste_rot(frame, h[0], h[1], seg_angle(mx, my, gx, gy) + 90, S(gx, gy))
+            arm_pts.append((sx, sy, mx, my, gx, gy, "fist", 13, 12))
+        head_pt = S(hx, hy)
+        return {"head": head_pt, "hand_r": S(arm_pts[0][4], arm_pts[0][5]), "mouth": S(hx, hy + 8)}
+    elif st.get("grab"):
+        # gripping the overhead handle (raised right or left)
+        hands = ((16, -70), (-10, -28))
+        hk = ("fist", "fist")
+
+    arm_pts = []
+    L1, L2 = 15.0, 14.0
+    for idx, s in ((0, 1), (1, -1)):
+        sx, sy = sh_x * s, sh_y
+        tx0, ty0 = hands[idx]
+        tx, ty = tx0 + hip_x, ty0 + (hip_y + 34.0)
+        (ex, ey), (hx2, hy2) = ik(sx, sy, tx, ty, L1, L2, s)
+        arm_pts.append((sx, sy, ex, ey, hx2, hy2, hk[idx] if idx < len(hk) else "fist", L1, L2))
+        up = arm_seg_sprite(cid, kk, "upper", L1)
+        fo = arm_seg_sprite(cid, kk, "fore", L2)
+        _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
+        _paste_rot(frame, fo[0], fo[1], seg_angle(ex, ey, hx2, hy2), S(ex, ey))
+        h = hand_sprite(cid, kk, arm_pts[-1][6])
+        _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx2, hy2), S(hx2, hy2))
+        if st.get("prop") and idx == 0 and str(st.get("prop")).startswith("phone"):
+            pr = prop_sprite("phone", kk, 1 if st["prop"] == "phone_rec" else 0)
+            _paste_rot(frame, pr[0], pr[1], 0, S(hx2 - 1.0, hy2 - 4.0))
+
+    head_pt = S(hx, hy)
+    hand_pt = S(arm_pts[0][4], arm_pts[0][5]) if arm_pts else head_pt
+    return {"head": head_pt, "hand_r": hand_pt, "mouth": S(hx, hy + 8)}
+
+
 def draw_character(frame, cid, ppu, fx, fy, st):
     """Draw character on RGB `frame`. (fx, fy) = feet position in screen px.
 
@@ -1374,6 +1580,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
       tilt (head deg), head_dy (units), head_scale, bob (units, + = down),
       sway (hip x units), lean (torso deg), tail (ponytail deg), prop, box
     """
+    if st.get("view") == "back":
+        return draw_character_rear(frame, cid, ppu, fx, fy, st)
     ch = CAST[cid]
     k = ppu * ch["height"]
     pose = st.get("pose", "stand")
@@ -1406,7 +1614,12 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     order = (-1, 1)
     if walk:  # the planted (stance) leg is drawn first, the swinging leg on top
         order = (1, -1) if math.sin(w2) > 0 else (-1, 1)
-    for s in order:
+    sit_face = st.get("sit_facing") or 0
+    if seated and sit_face:
+        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far")
+        _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
+    elif True:
+      for s in order:
         if seated:
             lx = s * (hip_dx + 0.8)
             if lower == "pants":
@@ -1447,6 +1660,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         _paste_rot(frame, hb[0], hb[1], tilt + st.get("tail", 0.0), S(nbx, nby))
     tor = torso_sprite(cid, kk, seated)
     _paste_rot(frame, tor[0], tor[1], tilt_t, S(hip_x, hip_y))
+    if seated and sit_face:
+        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "near")
+        _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
     if seated and lower == "dress":
         lap = Cv(-24, -4, 24, 30, kk)
         wa = 11.0 * W

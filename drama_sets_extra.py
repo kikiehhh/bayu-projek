@@ -309,3 +309,7 @@ import drama_sets_angkot as _angkot  # noqa: E402
 
 ROOMS.update(_angkot.ROOMS)
 LAMPS.update(_angkot.LAMPS)
+
+import drama_sets_komplek as _komplek  # noqa: E402
+ROOMS.update(getattr(_komplek, 'ROOMS', {}))
+LAMPS.update(getattr(_komplek, 'LAMPS', {}))

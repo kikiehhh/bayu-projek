@@ -1,0 +1,63 @@
+{
+  "name": "Komplek Gang Kenari",
+  "map": "komplek_map",
+  "description": "Lingkungan film-set tetap. Setiap rumah dilabeli pemilik; setiap spot punya id tetap. Episode memilih shooting spot dari peta ini.",
+  "connections": [
+    "jalan_angkot — warung, pos_ronda, wc_umum (berjajar di tepi jalan)",
+    "jalan_angkot — gang (pintu masuk gang di bawah gapura)",
+    "gang — tangga (di ujung gang, naik ke teras rumah)",
+    "tangga — rumah_bayu, rumah_udin, rumah_suzuki, rumah_darmi, rumah_pak_rt, rumah_bu_yati"
+  ],
+  "residents": {
+    "rumah_bayu": "bayu",
+    "rumah_udin": "udin",
+    "rumah_suzuki": "suzuki",
+    "rumah_darmi": "darmi",
+    "rumah_pak_rt": null,
+    "rumah_bu_yati": null
+  },
+  "also_sleeps": {
+    "rumah_darmi": [
+      "bayu",
+      "udin"
+    ]
+  },
+  "hangouts": {
+    "warung": [
+      "ningsih",
+      "bayu",
+      "udin",
+      "darmi"
+    ],
+    "pos_ronda": [
+      "suzuki",
+      "karto"
+    ],
+    "wc_umum": [
+      "bayu",
+      "udin"
+    ],
+    "gang": [
+      "bayu",
+      "udin",
+      "darmi"
+    ],
+    "jalan_angkot": [
+      "suzuki",
+      "bayu",
+      "udin"
+    ],
+    "tangga": [
+      "bayu",
+      "udin",
+      "darmi"
+    ]
+  },
+  "action_rules": {
+    "tangga": "naik/turun anak tangga dengan langkah kaki, jangan geser",
+    "warung": "serah-terima barang, bayar, ambil gorengan harus terlihat",
+    "wc_umum": "pintu buka/tutup, antre jika lebih dari satu orang",
+    "jalan_angkot": "angkot LAMBORGINI lewat (angkot_pass) atau ngetem di halte",
+    "angkot_dalam": "kamera POV bangku belakang, Suzuki nyetir, pemandangan di kaca depan bergerak"
+  }
+}
