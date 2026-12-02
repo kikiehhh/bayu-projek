@@ -1,0 +1,793 @@
+{
+  "title": "ANAK KOS BARU BERNAMA UDIN",
+  "yt_title": "Anak Kos Baru Ini Selalu Ketiduran Tiap Diajak Ngomong Serius",
+  "thumb_text": "UDIN KETIDURAN LAGI!",
+  "description": "Taruhan jadi ibu kos selesai seri, dan Kos Darmi kedatangan penghuni baru: Udin, anak Pak Karto dari kampung. Badannya bulat, rambutnya mohawk, dan dia selalu ketiduran tiap diajak ngomong serius. Bayu langsung punya ide konten...",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "angkot goyang",
+    "uji nyali",
+    "kos bu darmi",
+    "anak kos baru"
+  ],
+  "end_question": "KAMU BAKAL IKUT UJI NYALI DEMI COKELAT?",
+  "recap": "TARUHAN JADI IBU KOS BERAKHIR SERI",
+  "summary": "Taruhan Bayu jadi ibu kos berakhir seri. Udin, anak Pak Karto dari kampung, jadi anak kos baru; dia polos dan selalu ketiduran saat diajak bicara serius. Bayu mengajaknya ikut live uji nyali di gedung tua dan Udin setuju asal dapat tiga Chocolatos.",
+  "cliffhanger": "Besok malam Bayu dan Udin akan naik angkot ke gedung tua.",
+  "facts": [
+    "Udin anak Pak Karto, anak kos baru di kamar empat.",
+    "Udin selalu ketiduran kalau diajak bicara serius.",
+    "Bayu menjanjikan Udin tiga Chocolatos kalau ikut uji nyali.",
+    "Channel Bayu naik dari tujuh ke sembilan subscriber."
+  ],
+  "memory": [
+    {
+      "who": "udin",
+      "remembers": "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
+    },
+    {
+      "who": "bayu",
+      "remembers": "Punya partner konten baru, Udin, yang selalu ketiduran."
+    },
+    {
+      "who": "karto",
+      "remembers": "Menitipkan Udin dan berpesan jangan ikut-ikutan orang aneh."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "udin",
+      "note": "Partner konten baru; Udin mau ikut asal dibayar cokelat."
+    }
+  ],
+  "events": [
+    "Udin, anak Pak Karto, menjadi anak kos baru di Kos Darmi.",
+    "Bayu dan Udin sepakat live uji nyali di gedung tua."
+  ],
+  "short": {
+    "scene": 7,
+    "from_line": 0,
+    "to_line": 4,
+    "hook": "UDIN KETIDURAN PAS DIAJAK SERIUS!"
+  },
+  "subs_after": 9,
+  "live_viewers": [
+    2
+  ],
+  "scenes": [
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "PAGI DI KOS DARMI...",
+      "cast": [
+        "bayu",
+        "darmi"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Halo guys, balik lagi sama Bayu! Hari ini live ditonton dua orang. Rekor baru!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "ceria dan bangga sekali, seperti sedang konser",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 8.0,
+              "wait": false,
+              "viewers": 2,
+              "subs": 7
+            }
+          ]
+        },
+        {
+          "who": "darmi",
+          "text": "Bayu! Taruhan jadi ibu kos sudah selesai. Hasilnya seri. Kembalikan kuncinya!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "galak, logat Jawa",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Siap, Bu. Tapi Bu Darmi harus akui, dua hari itu kosan jadi viral.",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "pamer, sedikit sombong",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Viral apanya. Kran bocor, tagihan dobel, anak kos hampir kabur semua!",
+          "emo": "angry",
+          "gesture": "cross",
+          "dir": "ngomel cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu namanya konten, Bu. Tujuh subscriber saya puas semua.",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Sudah, sudah. Sebentar lagi ada anak kos baru datang. Anaknya Pak Karto.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "lebih tenang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Anak Pak Karto? Wah, calon penonton setia nomor delapan!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "girang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Jangan diracuni konten! Awas kamu, Bayu.",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "mengancam sambil pergi",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "gang_kos",
+      "time": "day",
+      "mood": "fun",
+      "card": "DI GANG KENARI...",
+      "cast": [
+        "karto",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "ANAK KOS BARU DATANG...",
+          "dur": 2.4,
+          "sfx": "whoosh"
+        },
+        {
+          "do": "walk",
+          "who": "karto",
+          "to": "left",
+          "dur": 2.6
+        },
+        {
+          "do": "walk",
+          "who": "udin",
+          "to": "right",
+          "dur": 3.0,
+          "sfx": "thump"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "happy",
+          "dur": 1.6,
+          "gesture": "wave_r"
+        },
+        {
+          "do": "react",
+          "who": "karto",
+          "emo": "smug",
+          "dur": 1.4,
+          "gesture": "akimbo"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kos_teras",
+      "time": "day",
+      "card": "SIANG HARINYA...",
+      "cast": [
+        "karto",
+        "udin",
+        "bayu"
+      ],
+      "lines": [
+        {
+          "who": "karto",
+          "text": "Mas Bayu, kenalkan. Ini Udin, anak saya, baru datang dari kampung.",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "kalem, logat Jawa",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Halo, Bang. Saya Udin. Kamar saya yang mana ya?",
+          "emo": "normal",
+          "gesture": "wave_r",
+          "dir": "polos, lambat, suara berat",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Halo, Udin! Kenalin, aku Bayu, kreator konten. Subscriber tujuh!",
+          "emo": "smug",
+          "gesture": "phone_wave",
+          "dir": "pamer",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Tujuh ribu, Bang?",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "kagum polos",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tujuh. Orang. Tapi setia semua, Din!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "bangga, tidak malu",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Din, Bapak titip pesan. Jangan ikut-ikutan orang aneh, ya.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "menasihati, melirik Bayu",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Pak, saya ini bukan orang aneh. Saya panutan anak muda!",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "tersinggung tapi pede",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "karto",
+          "text": "Nggih, panutan yang utangnya dua bulan. Bapak ke gudang dulu.",
+          "emo": "smug",
+          "gesture": "shrug",
+          "dir": "menyindir santai",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kos_teras",
+      "time": "day",
+      "mood": "fun",
+      "card": "SEJAM KEMUDIAN...",
+      "cast": [
+        "udin",
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "UDIN LANGSUNG PINDAHAN...",
+          "dur": 2.4,
+          "sfx": "pop"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "happy",
+          "dur": 1.8,
+          "gesture": "eat_pop",
+          "sfx": "gulp"
+        },
+        {
+          "do": "caption",
+          "text": "...DAN LANGSUNG NGEMIL ES LILIN BAPAKNYA",
+          "dur": 2.4
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "shock",
+          "dur": 1.4
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "smug",
+          "dur": 1.4,
+          "gesture": "eat_pop"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "dapur_kos",
+      "time": "day",
+      "card": "DI DAPUR KOS...",
+      "cast": [
+        "darmi",
+        "udin",
+        "bayu"
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "Udin, ini kuitansi uang kos bulan ini. Kamar empat.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "tegas, logat Jawa",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Lho, Bu. Udin kan anak Bapak. Masa bayar?",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "kaget polos, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Anak ya anak, kamar ya kamar. Diskon keluarga sepuluh persen.",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "perhitungan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bu, saya juga keluarga, kan? Keluarga besar Kos Darmi?",
+          "emo": "smug",
+          "gesture": "both_out",
+          "dir": "merayu sok akrab",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Kamu itu keluarga yang nunggak dua bulan. Diskonnya minus!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "galak",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bu, bayarnya pakai es lilin boleh?",
+          "emo": "happy",
+          "gesture": "eat_pop",
+          "dir": "polos, penuh harap",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Es lilin itu punya Bapakmu, Udin!",
+          "emo": "angry",
+          "gesture": "facepalm_r",
+          "dir": "frustrasi, logat Jawa",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kos_teras",
+      "time": "day",
+      "mood": "fun",
+      "card": "SORE HARINYA...",
+      "cast": [
+        "udin",
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "UDIN MASUK KAMAR EMPAT...",
+          "dur": 2.4,
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "worried",
+          "dur": 1.6,
+          "gesture": "shrug",
+          "sfx": "thump"
+        },
+        {
+          "do": "caption",
+          "text": "PINTUNYA KESEMPITAN",
+          "dur": 2.2,
+          "sfx": "boing"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "dur": 1.4,
+          "gesture": "phone_r",
+          "sfx": "giggle"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "smug",
+          "dur": 1.4,
+          "gesture": "fist_up",
+          "sfx": "pop"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kamar_bayu",
+      "time": "day",
+      "card": "DI KAMAR BAYU...",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Din, duduk. Aku mau jelasin hal serius soal masa depan konten kita.",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "sok serius",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Konten kita, Bang? Udin ikut masuk YouTube?",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "polos, senang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Jadi begini. Algoritma itu suka konten yang bikin penasaran, bikin tegang, dan bikin orang komentar.",
+          "emo": "talk",
+          "gesture": "explain",
+          "dir": "panjang dan serius seperti dosen",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.4,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Terus durasi tonton harus tinggi, jadi kita butuh pembuka yang kuat... Din? Udin!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "awalnya serius lalu kaget kesal",
+          "sfx": "boing",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Hah? Udin nggak tidur, Bang. Udin cuma merem sambil mikir.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "baru bangun, suara berat malas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mikir apa? Kamu sampai ngorok!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "heboh",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Mikir makan malam, Bang.",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "polos sekali",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "kamar_bayu",
+      "time": "night",
+      "mood": "fun",
+      "card": "MALAM HARINYA...",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "BAYU MENCARI IDE...",
+          "dur": 2.4,
+          "sfx": "ding"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "normal",
+          "dur": 1.6,
+          "gesture": "think_r"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "normal",
+          "dur": 1.2,
+          "gesture": "eat_pop",
+          "sfx": "gulp"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "dur": 1.6,
+          "gesture": "fist_up",
+          "sfx": "ding"
+        },
+        {
+          "do": "caption",
+          "text": "IDE GILA DATANG!",
+          "dur": 2.4
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "kamar_bayu",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Din! Aku dapat ide. Live uji nyali di gedung tua ujung jalan!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "semangat sekali",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Gedung tua? Katanya ada hantu ceweknya, Bang.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "takut, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Justru itu! Hantu asli, penonton asli, aku jadi artis asli!",
+          "emo": "smug",
+          "gesture": "both_out",
+          "dir": "pamer",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Nggak mau, Bang. Bapak bilang jangan ikut orang aneh.",
+          "emo": "worried",
+          "gesture": "cross",
+          "dir": "menolak polos",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku kasih Chocolatos. Tiga biji.",
+          "emo": "smug",
+          "gesture": "point_r",
+          "dir": "pelan merayu, penuh percaya diri",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Tiga biji?",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "terkejut senang, lambat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Deal, Bang.",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "mantap, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "set": "kamar_bayu",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Mantap! Besok malam kita berangkat. Naik angkot paling kencang se-Gang Kenari!",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Cokelatnya dikasih sekarang, Bang?",
+          "emo": "normal",
+          "gesture": "both_out",
+          "dir": "penuh harap",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Nanti, kalau kontennya sukses. Eh, lihat! Subscriber nambah dua. Sembilan!",
+          "emo": "shock",
+          "gesture": "phone_r",
+          "dir": "kaget lalu girang berlebihan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "heart_count",
+              "dur": 2.0,
+              "wait": true,
+              "text": "+2 SUBSCRIBER!"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Sembilan, Din! Bentar lagi aku jadi artis nasional!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "pamer sombong",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin ngantuk, Bang.",
+          "emo": "sad",
+          "gesture": "idle",
+          "dir": "lambat, mengantuk",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.0,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "ep12",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_udin",
+    "title": "Udin & Angkot Goyang",
+    "index": 1,
+    "total": 5
+  },
+  "written_wita": "2026-12-02 23:30",
+  "author": "owner arc (BT-40)"
+}

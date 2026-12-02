@@ -7,14 +7,15 @@
       "tier": "main",
       "age": 22,
       "role": "TOKOH UTAMA. Anak kos kamar 3, vlogger 'Bayu Vlog'",
-      "bio": "Pede tingkat dewa, banyak alasan, langganan telat bayar kos. Semua kejadian dijadikan konten; mimpinya 1 juta subscriber (penonton live terbanyak baru 12). Aslinya baik dan setia kawan.",
+      "bio": "Periang, lucu, suka pamer dan bangga diri, agak sombong (merasa sudah artis). Channel 'Bayu Vlog' baru tujuh subscriber dan live-nya cuma ditonton dua, delapan, sepuluh orang, tapi tiap angka dia rayakan seperti jutaan. Banyak alasan, langganan telat bayar kos. Aslinya baik dan setia kawan.",
       "catchphrases": [
         "Halo guys, balik lagi sama Bayu!",
-        "Sumpah, Bu, bukan saya!",
+        "Liat nih, penonton nambah!",
+        "Bentar lagi aku jadi miliarder!",
         "Ini konten, Bu, konten!"
       ],
       "voice": "Fenrir",
-      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, anak kos dan vlogger yang banyak alasan; bicara cepat, santai, logat Jakarta, natural seperti anak muda Indonesia asli.",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, vlogger periang yang suka pamer dan sedikit sombong; bicara cepat, ceria, logat Jakarta, natural seperti anak muda Indonesia asli.",
       "props": [
         "phone",
         "phone_rec"
@@ -329,6 +330,58 @@
       ],
       "voice": "Puck",
       "voice_style": "Kamu kurir paket pria Indonesia umur dua puluh delapan asal Sunda; ramah, cepat bicara, sedikit terburu-buru, logat Sunda ringan (nya, atuh, mah). Suara ceria dan natural seperti orang Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "udin",
+      "name": "Udin",
+      "tier": "main",
+      "age": 19,
+      "role": "Anak Pak Karto (juragan es lilin), anak kos baru kamar 4",
+      "bio": "Baru datang dari kampung. Badan gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos dan agak dongo: salah tangkap omongan, gampang disogok makanan (cokelat), dan sering KETIDURAN di tengah obrolan serius. Penakut tapi setia.",
+      "catchphrases": [
+        "Hah? Gimana, Bang?",
+        "Cokelatnya tiga ya, Bang...",
+        "Udin ngantuk...",
+        "Bapak bilang jangan ikut orang aneh..."
+      ],
+      "voice": "Alnilam",
+      "voice_style": "Kamu cowok Indonesia sembilan belas tahun yang badannya gemuk bulat; suaramu SANGAT BERAT, BULAT dan MENGGEMA seperti bicara dari dalam galon air, tempo lambat dan polos, sedikit lemot, logat Jawa ringan.",
+      "props": [
+        "eslilin"
+      ]
+    },
+    {
+      "id": "suzuki",
+      "name": "Mas Suzuki",
+      "tier": "main",
+      "age": 27,
+      "role": "Sopir angkot 'Angkot Goyang' (warna-warni ala reggae, 2 salon besar)",
+      "bio": "Rambut ala wibu, selalu pakai headset gaming, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Suka salah putar lagu lalu ganti-ganti, volume selalu mentok. Ramah tapi berisik.",
+      "catchphrases": [
+        "Naik, naik! Angkot Goyang berangkat!",
+        "Eh, salah lagu!",
+        "Volume mentok, Bang, biar berkah!",
+        "Pegangan, Bang, aku mau ngedrift!"
+      ],
+      "voice": "Sadaltager",
+      "voice_style": "Kamu cowok Indonesia dua puluh tujuh tahun, sopir angkot yang hiperaktif dan sok jadi DJ; bicara cepat, energik, keras, suka berteriak heboh, logat Jakarta santai.",
+      "props": []
+    },
+    {
+      "id": "kunti",
+      "name": "Hantu Gedung Tua",
+      "tier": "backup",
+      "age": 0,
+      "role": "Hantu perempuan penunggu gedung tua",
+      "bio": "Hantu perempuan seram: baju putih panjang, rambut hitam terurai menutupi wajah, mata merah. Mengejar siapa pun yang berisik di gedungnya, tapi ternyata sabar menunggu kalau orang minta waktu sebentar.",
+      "catchphrases": [
+        "Hihihihi...",
+        "Kenapa berhenti...?",
+        "Lanjutin..."
+      ],
+      "voice": "Vindemiatrix",
+      "voice_style": "Kamu hantu perempuan di gedung tua; suaramu pelan, serak, panjang dan MENYERAMKAN seperti menggema di lorong kosong, sesekali tertawa panjang hihihi; tetap jelas terdengar.",
       "props": []
     }
   ]

@@ -81,6 +81,11 @@
    "id": "gedung_tua",
    "name": "Gedung Bioskop Lama (gedung tua)",
    "desc": "bekas bioskop terbengkalai tahun delapan puluhan; kata orang berhantu; markas uji nyali Bayu. Hantunya lucu: Hantu Kenari, hantu putih baik hati yang kesepian"
+  },
+  {
+   "id": "angkot_dalam",
+   "name": "Dalam Angkot Goyang",
+   "desc": "dalam angkot reggae Mas Suzuki: bangku panjang, 2 salon besar, lampu disko, musik DJ volume mentok"
   }
  ],
  "ghost": {
@@ -102,8 +107,9 @@
     "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos."
    ],
-   "wants": "viral dan jutaan subscriber",
-   "fears": "Bu Darmi dan sapu ijuknya"
+   "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
+   "fears": "Bu Darmi dan sapu ijuknya",
+   "personality": "periang, lucu, suka pamer dan bangga, agak sombong"
   },
   "darmi": {
    "memory": [
@@ -192,6 +198,26 @@
    ],
    "wants": "",
    "fears": ""
+  },
+  "udin": {
+   "memory": [
+    "Baru pindah dari kampung ke Kos Darmi; Bu Darmi tetap menagih uang kos walau dia anak Pak Karto."
+   ],
+   "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
+   "fears": "gelap, hantu, dan disuruh mikir berat",
+   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon"
+  },
+  "suzuki": {
+   "memory": [],
+   "wants": "jadi DJ jalanan paling terkenal se-Gang Kenari",
+   "fears": "angkotnya mogok di tengah lagu",
+   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok"
+  },
+  "kunti": {
+   "memory": [],
+   "wants": "gedung tuanya sepi",
+   "fears": "-",
+   "personality": "hantu perempuan seram, sabar menunggu orang benerin HP"
   }
  },
  "relations": {
@@ -300,6 +326,23 @@
   "penonton live Bayu cuma belasan",
   "jadwal piket yang diperdebatkan",
   "kulkas JANGAN DIAMBIL!",
-  "kardus COD Pak Harjo masih gerak"
- ]
+  "kardus COD Pak Harjo masih gerak",
+  "Bayu memamerkan jumlah penonton live yang cuma dua-sepuluh orang seperti jutaan",
+  "Udin ketiduran di tengah obrolan serius (Zzz)",
+  "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
+  "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'"
+ ],
+ "bayu_channel": {
+  "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
+  "subs": 7,
+  "live_viewers": [
+   2,
+   8,
+   10
+  ],
+  "per_episode": [
+   2,
+   3
+  ]
+ }
 }

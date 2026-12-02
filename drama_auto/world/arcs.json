@@ -1,29 +1,39 @@
 {
  "_help": "Status arc. current = arc yang sedang berjalan; episodes yang sudah ditulis tercatat di eps_done. Otomatis diperbarui.",
  "current": {
-  "id": "arc03",
-  "title": "Sehari Jadi Ibu Kos",
-  "eps": 3,
-  "logline": "Bayu menantang diri jadi pengurus kos sehari karena meremehkan kerja Bu Darmi. Ternyata mengurus kos itu kacau, dan Pak Gondo ikut mengganggu.",
+  "id": "arc_udin",
+  "title": "Udin & Angkot Goyang",
+  "eps": 5,
+  "logline": "Udin, anak Pak Karto yang gemuk, polos dan gampang ketiduran, jadi anak kos baru. Bayu yang suka pamer menyogoknya tiga Chocolatos untuk ikut live uji nyali di gedung tua. Mereka diantar Angkot Goyang Mas Suzuki yang musiknya mentok, lalu dikejar hantu perempuan seram... yang ternyata mau menunggu Bayu membetulkan live.",
   "beats": [
-   "Bayu bertaruh dengan Bu Darmi: sehari jadi ibu kos, kalau berhasil utang kosnya lunas; hari pertama tagih uang kos dan kran bocor.",
-   "Kekacauan: tagihan salah, anak kos protes, Pak Gondo menggoda anak kos dengan promo; Bayu hampir menyerah.",
-   "Bayu belajar menghargai Bu Darmi; Bu Darmi diam-diam membantu; taruhan berakhir imbang dan lucu."
+   "Kenalan dengan Udin; Bayu pamer channel tujuh subscriber; Udin ketiduran; Udin mau ikut asal dapat tiga Chocolatos.",
+   "Naik Angkot Goyang Mas Suzuki: salah lagu berkali-kali, lalu musik mentok dan semua teriak-teriak; tiba di gedung tua.",
+   "Bayu dan Udin berdua masuk gedung tua; Udin ketiduran; hantu perempuan seram muncul; kejar-kejaran dimulai.",
+   "Di tengah kejaran HP Bayu mati: 'tunggu dulu, livenya mati'; hantu menunggu; Angkot Goyang lewat di jendela; penonton tembus empat; Udin menarik Bayu kabur.",
+   "Terpojok, ternyata hantu hanya minta jangan berisik dan malah jadi penonton; Mas Suzuki menjemput; Udin dapat tiga Chocolatos. TAMAT."
   ],
   "sets": [
    "kos_teras",
-   "dapur_kos",
-   "kamar_bayu",
    "gang_kos",
-   "kelurahan"
+   "kamar_bayu",
+   "jalan",
+   "angkot_dalam",
+   "gedung_tua"
   ],
   "ghost": false,
-  "new_cast": [],
-  "eps_done": [
-   "ep10",
-   "ep11"
+  "new_cast": [
+   "udin",
+   "suzuki",
+   "kunti"
   ],
-  "start_ep": 10
+  "eps_done": [
+   "ep12",
+   "ep13",
+   "ep14",
+   "ep15",
+   "ep16"
+  ],
+  "start_ep": 12
  },
  "completed": [
   {
@@ -47,12 +57,22 @@
     "ep09"
    ],
    "summary": "Bayu dan Dewi kewalahan menyembunyikan Hantu Kenari yang mengikutinya dari bioskop tua. Ketika Bu Darmi akhirnya memergoki sosok tersebut di dapur, ketakutan berubah jadi kehangatan setelah tahu hantu itu penakut dan menyukai es lilin."
+  },
+  {
+   "id": "arc03",
+   "title": "Sehari Jadi Ibu Kos",
+   "eps": [
+    "ep10",
+    "ep11"
+   ],
+   "summary": "Taruhan Bayu jadi ibu kos berakhir seri; kunci dikembalikan ke Bu Darmi di awal Eps.12."
   }
  ],
  "used_bank": [
   "arc07",
   "arc02",
-  "arc03"
+  "arc03",
+  "arc_udin"
  ],
  "generated": [],
  "used_premises": []

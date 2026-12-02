@@ -1,0 +1,832 @@
+{
+  "title": "HANTUNYA JADI PENONTON",
+  "yt_title": "Ternyata Hantu Gedung Tua Cuma Minta Satu Hal Sama Bayu",
+  "thumb_text": "HANTUNYA SUBSCRIBE?!",
+  "description": "Terpojok di lorong buntu, Bayu dan Udin akhirnya tahu apa mau hantu gedung tua. Mas Suzuki datang menjemput dengan Angkot Goyang, dan Udin akhirnya menagih tiga Chocolatos-nya. Episode penutup arc Udin dan Angkot Goyang!",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "angkot goyang",
+    "uji nyali",
+    "kos bu darmi",
+    "tamat",
+    "chocolatos"
+  ],
+  "end_question": "SIAPA PENONTON FAVORITMU DI BAYU VLOG?",
+  "recap": "BAYU DAN UDIN TERPOJOK DI LORONG BUNTU",
+  "summary": "Hantu gedung tua ternyata hanya ingin gedungnya tidak berisik, dan dia penasaran dengan live Bayu. Ia malah jadi penonton dan subscriber. Mas Suzuki menjemput Bayu dan Udin; di kos Udin akhirnya mendapat tiga Chocolatos lalu ketiduran. TAMAT.",
+  "cliffhanger": "",
+  "facts": [
+    "Hantu Gedung Tua ternyata jadi penonton dan subscriber Bayu Vlog.",
+    "Udin mendapat tiga Chocolatos.",
+    "Channel Bayu naik ke sembilan belas subscriber."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Hantu gedung tua jadi subscriber ke sembilan belas."
+    },
+    {
+      "who": "udin",
+      "remembers": "Akhirnya dapat tiga Chocolatos dari Bayu."
+    },
+    {
+      "who": "suzuki",
+      "remembers": "Menjemput Bayu dan Udin dari gedung tua; jadi sopir langganan."
+    },
+    {
+      "who": "kunti",
+      "remembers": "Menonton live Bayu dan memberi satu syarat: jangan berisik."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "kunti",
+      "note": "Hantu gedung tua sekarang penonton setia live Bayu."
+    },
+    {
+      "a": "bayu",
+      "b": "udin",
+      "note": "Partner konten resmi."
+    }
+  ],
+  "events": [
+    "Hantu Gedung Tua menjadi penonton setia Bayu Vlog.",
+    "Udin resmi jadi partner konten Bayu."
+  ],
+  "short": {
+    "scene": 0,
+    "from_line": 0,
+    "to_line": 5,
+    "hook": "HANTUNYA MINTA APA?!"
+  },
+  "subs_after": 19,
+  "live_viewers": [
+    4,
+    12
+  ],
+  "scenes": [
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "DI LORONG BUNTU...",
+      "cast": [
+        "kunti",
+        "bayu",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Mbak Hantu, tolong. Kami masih muda. Subscriberku baru tujuh belas!",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "memohon, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 6.0,
+              "wait": false,
+              "viewers": 4,
+              "subs": 17
+            }
+          ]
+        },
+        {
+          "who": "kunti",
+          "text": "Aku cuma mau satu hal...",
+          "emo": "normal",
+          "gesture": "both_out",
+          "dir": "lirih menyeramkan, pelan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Cokelat, Mbak? Udin belum dapat juga.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "polos, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "kunti",
+          "text": "Jangan... berisik... di rumahku. Tiap malam ada orang teriak-teriak bikin konten.",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "lirih tapi kesal, menyeramkan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Oh... cuma itu? Siap, Mbak! Kami pelan-pelan!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "lega, berbisik keras",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "kunti",
+          "text": "Dan... yang tadi itu... live? Aku boleh nonton?",
+          "emo": "happy",
+          "gesture": "clasp",
+          "dir": "lirih, malu-malu",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Boleh banget, Mbak! Penonton ke lima!",
+          "emo": "happy",
+          "gesture": "phone_wave",
+          "dir": "girang pamer",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 2.6,
+              "wait": true,
+              "viewers": 5,
+              "subs": 17
+            },
+            {
+              "do": "fx",
+              "kind": "heart_count",
+              "dur": 1.8,
+              "wait": true,
+              "text": "+1 PENONTON GAIB!"
+            }
+          ]
+        },
+        {
+          "who": "kunti",
+          "text": "Hihihi... aku pencet subscribe ya...",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "lirih, senang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "heart_count",
+              "dur": 1.8,
+              "wait": true,
+              "text": "SUBSCRIBER KE-18!"
+            }
+          ]
+        }
+      ],
+      "mood": "spooky",
+      "pos": {
+        "kunti": 380,
+        "bayu": 960,
+        "udin": 1540
+      },
+      "music": ""
+    },
+    {
+      "kind": "silent",
+      "set": "gedung_tua",
+      "time": "night",
+      "mood": "spooky",
+      "card": "SEMENTARA ITU, DI LANTAI TIGA...",
+      "cast": [
+        "kunti"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "HANTUNYA SIBUK SENDIRI...",
+          "dur": 2.4,
+          "sfx": "pop"
+        },
+        {
+          "do": "react",
+          "who": "kunti",
+          "emo": "happy",
+          "dur": 2.0,
+          "gesture": "phone_r",
+          "sfx": "giggle"
+        },
+        {
+          "do": "caption",
+          "text": "NONTON SIARAN ULANG BAYU VLOG",
+          "dur": 2.6
+        },
+        {
+          "do": "react",
+          "who": "kunti",
+          "emo": "smug",
+          "dur": 1.6,
+          "gesture": "phone_r",
+          "sfx": "ding"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "udin",
+          "text": "Bang, hantunya ke mana? Tadi di situ.",
+          "emo": "worried",
+          "gesture": "point_l",
+          "dir": "bingung, pelan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Pulang ke lantai tiga, katanya mau nonton siaran ulang.",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "santai bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bang, sekarang kita pulang? Udin lapar dan ngantuk.",
+          "emo": "sad",
+          "gesture": "clasp",
+          "dir": "lambat, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Pulang naik apa? Angkot sudah nggak ada jam segini.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "bingung",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "angkot_window",
+              "dur": 6.0,
+              "wait": false,
+              "sfx": "horn"
+            },
+            {
+              "do": "music",
+              "track": "dj_terompet_goyang",
+              "label": "DJ TEROMPET GOYANG OM (Full Bass 2 Salon)",
+              "gain": 1.0,
+              "mode": "pass",
+              "dur": 6.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "caption",
+              "text": "TIN TIIIN!",
+              "dur": 2.4
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "ITU MAS SUZUKI, BANG! DIA BALIK LAGI!",
+          "emo": "happy",
+          "gesture": "point_l",
+          "dir": "BERTERIAK keras karena musik angkot sangat kencang, senang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din, ingat. Jangan berisik di sini. Itu janji sama Mbak Hantu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "berbisik tegas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Iya, Bang. Udin jalan pelan-pelan... sambil jinjit.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "berbisik, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "spooky",
+      "music": ""
+    },
+    {
+      "kind": "silent",
+      "set": "jalan",
+      "time": "night",
+      "mood": "fun",
+      "card": "DI DEPAN GEDUNG TUA...",
+      "cast": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "KABUR DARI GEDUNG TUA...",
+          "dur": 2.4,
+          "sfx": "engine"
+        },
+        {
+          "do": "fx",
+          "kind": "angkot_pass",
+          "dur": 3.6,
+          "wait": true,
+          "x0": 2700,
+          "x1": 980,
+          "y": 1040,
+          "ease": "out",
+          "sfx": "brake"
+        },
+        {
+          "do": "walk",
+          "who": "udin",
+          "to": "center",
+          "dur": 1.8,
+          "sfx": "thump"
+        },
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "to": "right",
+          "dur": 1.6
+        },
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "left",
+          "dur": 1.6
+        },
+        {
+          "do": "react",
+          "who": "suzuki",
+          "emo": "happy",
+          "dur": 1.4,
+          "gesture": "wave_r",
+          "sfx": "horn"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "jalan",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "lines": [
+        {
+          "who": "suzuki",
+          "text": "Bang! Aku lewat tadi, kayaknya di dalam ada yang joget lagu aku!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "heboh",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu penonton baru saya, Mas. Penonton gaib.",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "bangga, sok misterius",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Wah, berarti lagu aku laku sampai alam lain! Naik, naik!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "senang heboh",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Mas, kali ini lagunya pelan aja ya. Perut Udin masih goyang.",
+          "emo": "sad",
+          "gesture": "clasp",
+          "dir": "memohon, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Siap, Dek! Volume... setengah mentok!",
+          "emo": "smug",
+          "gesture": "fist_up",
+          "dir": "bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, tadi kenapa lewat gedung tua terus? Muter-muter?",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "curiga",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Aku nyari penumpang, Bang. Plus nyari sinyal buat download lagu baru!",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "santai heboh",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jalan",
+      "time": "night",
+      "mood": "fun",
+      "card": "DI JALAN PULANG...",
+      "cast": [],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "PULANG KE GANG KENARI...",
+          "dur": 2.4,
+          "sfx": "engine"
+        },
+        {
+          "do": "fx",
+          "kind": "angkot_pass",
+          "dur": 3.4,
+          "wait": true,
+          "x0": -800,
+          "x1": 2800,
+          "y": 1040,
+          "sfx": "horn"
+        },
+        {
+          "do": "music",
+          "track": "dj_kendang_kesandung",
+          "label": "",
+          "gain": 0.9,
+          "mode": "pass",
+          "dur": 3.6,
+          "wait": false,
+          "offset": 0.0
+        },
+        {
+          "do": "caption",
+          "text": "VOLUME SETENGAH MENTOK",
+          "dur": 2.4
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "angkot_dalam",
+      "time": "night",
+      "card": "DI ANGKOT GOYANG, PERJALANAN PULANG...",
+      "cast": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Guys, kita pulang dengan selamat! Total penonton dua belas! Rekor dunia!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "pamer, tetap teriak sedikit",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "angkot_ride",
+              "dur": 60.0,
+              "wait": false
+            },
+            {
+              "do": "music",
+              "track": "dj_kendang_kesandung",
+              "label": "DJ KENDANG KESANDUNG (Setengah Mentok)",
+              "gain": 0.6,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 9.0,
+              "wait": false,
+              "viewers": 12,
+              "subs": 19
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Rekor dunia? Aku dapat ongkos rekor dunia juga, Bang?",
+          "emo": "smug",
+          "gesture": "point_l",
+          "dir": "menagih",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bayarnya pakai shoutout, Mas. Subscriberku sembilan belas!",
+          "emo": "smug",
+          "gesture": "phone_wave",
+          "dir": "sombong",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "heart_count",
+              "dur": 1.8,
+              "wait": true,
+              "text": "19 SUBSCRIBER!"
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Sembilan belas? Grup WA angkot aku aja dua ratus orang, Bang!",
+          "emo": "shock",
+          "gesture": "explain",
+          "dir": "heran",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, kita kolab! Bayu Vlog feat DJ Suzuki!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "semangat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Deal! Tapi lagu pembukanya aku yang pilih!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "girang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "music",
+              "track": null,
+              "label": "",
+              "gain": 0.0,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "music",
+              "track": "dj_drop_dulu",
+              "label": "DROP DULU BARU MIKIR (EDM Ugal-Ugalan)",
+              "gain": 1.0,
+              "mode": "loop",
+              "dur": 2.2,
+              "wait": true,
+              "offset": 4.3
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Eh, salah lagu, Mas.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "datar, polos, suara berat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "music",
+              "track": null,
+              "label": "",
+              "gain": 0.0,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            }
+          ]
+        }
+      ],
+      "sit": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "pos": {
+        "bayu": 380,
+        "udin": 960,
+        "suzuki": 1600
+      },
+      "music": ""
+    },
+    {
+      "set": "kos_teras",
+      "time": "night",
+      "card": "KEMBALI DI KOS DARMI...",
+      "cast": [
+        "bayu",
+        "udin",
+        "darmi"
+      ],
+      "lines": [
+        {
+          "who": "darmi",
+          "text": "Jam segini baru pulang! Udin, kamu diajak Bayu ke mana?!",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "galak, logat Jawa",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Uji nyali, Bu. Hantunya baik. Dia subscribe.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "polos, lambat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "darmi",
+          "text": "Hantu subscribe?! Bayu, kamu ini...",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "kaget",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ini konten, Bu, konten! Sembilan belas subscriber, salah satunya gaib!",
+          "emo": "smug",
+          "gesture": "phone_r",
+          "dir": "pamer",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bang, janji Abang. Cokelat tiga biji.",
+          "emo": "sad",
+          "gesture": "both_out",
+          "dir": "menagih, memelas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Nih, tiga Chocolatos. Partner konten resmi!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "bangga, memberi",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "udin",
+              "emo": "happy",
+              "dur": 1.6,
+              "gesture": "eat_pop",
+              "sfx": "gulp"
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Makasih, Bang. Udin makan satu dulu...",
+          "emo": "happy",
+          "gesture": "eat_pop",
+          "dir": "senang, lambat, makin mengantuk",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.6,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ]
+        },
+        {
+          "who": "darmi",
+          "text": "Lho, anak itu ketiduran sambil ngunyah!",
+          "emo": "shock",
+          "gesture": "point_l",
+          "dir": "heran, setengah tertawa",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "caption",
+              "text": "TAMAT",
+              "dur": 2.4,
+              "sfx": "ding"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "ep16",
+  "status": "script",
+  "final": true,
+  "arc": {
+    "id": "arc_udin",
+    "title": "Udin & Angkot Goyang",
+    "index": 5,
+    "total": 5
+  },
+  "written_wita": "2026-12-02 23:30",
+  "author": "owner arc (BT-40)"
+}

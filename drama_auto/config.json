@@ -22,7 +22,9 @@
     "darmi",
     "karto",
     "bayu",
-    "dewi"
+    "dewi",
+    "udin",
+    "suzuki"
   ],
   "backup_cast_enabled": [
     "sumi",
@@ -40,7 +42,8 @@
     "kevin",
     "ningsih",
     "harjo",
-    "ujang"
+    "ujang",
+    "kunti"
   ],
   "max_new_backup_per_episode": 2,
   "sets_enabled": [
@@ -59,7 +62,8 @@
     "kampus",
     "kelurahan",
     "taman",
-    "gedung_tua"
+    "gedung_tua",
+    "angkot_dalam"
   ],
   "tts_keys": [
     "GEMINI_API_KEY_2",
@@ -68,7 +72,7 @@
   ],
   "tts_max_requests_per_run": 16,
   "premise_queue": [],
-  "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos, pede, banyak alasan, semua dijadikan konten). Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Dunia Gang Kenari adalah dunia nyata yang konsisten: karakter ingat kejadian lalu. Cerita berbentuk ARC 3-4 episode yang tamat sebelum arc baru. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai sehari-hari, sedikit logat Jawa untuk Bu Darmi & Pak Karto. Dialog hemat, banyak adegan visual (silent). ARC BERJALAN (arc01 Es Lilin Viral): misteri kardus COD Pak Harjo dari Eps.1 belum selesai. Singgung di Eps.3, bawa kardus ke kos di Eps.4 tanpa dibuka, buka di Eps.5. Isi wajib: radio karaoke portabel Kenari Star (mode demo, itu sebabnya kardus gerak), kado ulang tahun dari anak Pak Harjo (Mas Rian, kerja di luar kota) yang tertipu harga olshop (seharusnya empat puluh tujuh ribu, tercetak empat juta tujuh ratus ribu). Jangan ganti isi kardus.",
+  "notes_for_writer": "Tokoh utama: BAYU (vlogger anak kos periang, lucu, suka pamer, bangga diri dan agak sombong; channel-nya kecil, subscriber dan penonton live sedikit, lihat CHANNEL BAYU). Pemeran tetap baru: UDIN (anak Pak Karto, anak kos baru; gemuk bulat, mohawk, polos-dongo, ketiduran saat obrolan serius, suara berat) dan MAS SUZUKI (sopir Angkot Goyang reggae dengan 2 salon besar, rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu). Sesekali Angkot Goyang Mas Suzuki LEWAT di episode lain (langkah fx angkot_pass + music mode pass) sebagai gag. Setiap episode berpusat pada ulah/konten Bayu; Bu Darmi, Pak Karto, Mbak Dewi dan pemeran cadangan adalah pendukung. Dunia Gang Kenari konsisten: karakter ingat kejadian lalu. Cerita berbentuk ARC yang tamat sebelum arc baru. Komedi keluarga, bersih, tanpa SARA/politik/kekerasan. Bahasa Indonesia santai, sedikit logat Jawa untuk Bu Darmi & Pak Karto. ATURAN KEJELASAN (wajib): maksimal TIGA karakter di layar per scene; setiap scene harus jelas menyambung dari scene sebelumnya (tempat/waktu/alasan pindah disebut lewat card atau dialog); di scene silent JANGAN memunculkan karakter yang tidak dijelaskan; setiap aksi yang disebut di dialog/caption (lari, telepon, makan, tidur, musik, angkot, hantu, air) harus benar-benar ditampilkan lewat gesture/langkah/fx di scene yang sama; subtitle = persis kalimat yang diucapkan.",
   "protagonist": "bayu",
   "ready_buffer_target": 3,
   "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
@@ -78,5 +82,6 @@
     3,
     4
   ],
-  "alert_on_failure": true
+  "alert_on_failure": true,
+  "max_cast_per_scene": 3
 }
