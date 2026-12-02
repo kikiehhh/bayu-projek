@@ -334,6 +334,41 @@
         "total": 3
       },
       "url": "https://youtu.be/_nw7UpYKZU0"
+    },
+    {
+      "id": "ep11",
+      "title": "Hari Kedua Jadi Ibu Kos Malah Bikin Seisi Kosan Ngamuk",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "rara",
+        "dewi",
+        "gondo",
+        "darmi"
+      ],
+      "sets": [
+        "kos_teras",
+        "dapur_kos",
+        "gang_kos",
+        "kos_teras",
+        "kamar_bayu",
+        "gudang",
+        "kos_teras",
+        "jemuran",
+        "kos_teras"
+      ],
+      "summary": "Bayu kewalahan menagih sewa bulanan dan salah menghitung rincian denda hingga diprotes keras oleh Rara dan Mbak Dewi. Mengendus keributan di Kos Darmi, Pak Gondo langsung datang membawa tawaran promo menggiurkan untuk memindahkan anak kos ke Kos Gondo.",
+      "cliffhanger": "Pak Gondo menyebar selebaran diskon sewa kamar tepat saat meteran listrik Kos Darmi mati total kehabisan token.",
+      "facts": [
+        "Catatan tagihan sewa kos yang ditulis Bayu keliru menduplikasi biaya listrik dua kali lipat.",
+        "Pak Gondo melancarkan perang tarif diskon lima puluh persen untuk merebut penghuni Kos Darmi."
+      ],
+      "arc": {
+        "id": "arc03",
+        "title": "Sehari Jadi Ibu Kos",
+        "index": 2,
+        "total": 3
+      }
     }
   ]
 }

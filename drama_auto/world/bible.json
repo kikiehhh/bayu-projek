@@ -93,14 +93,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Janji bongkar kardus COD Pak Harjo bareng Dewi untuk konten; kardusnya masih di warung dan masih gerak",
     "Kardus COD Pak Harjo sekarang ada di gudang kos dan semakin sering bergetar sendiri.",
     "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT.",
     "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
     "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
     "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
     "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
-    "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan."
+    "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
+    "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos."
    ],
    "wants": "viral dan jutaan subscriber",
    "fears": "Bu Darmi dan sapu ijuknya"
@@ -131,14 +131,14 @@
   },
   "dewi": {
    "memory": [
-    "Admin olshop, kuliah malam di Kampus Merdeka Jaya",
     "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
     "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
     "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
     "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang.",
     "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi.",
     "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali.",
-    "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi."
+    "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi.",
+    "Mendapat tagihan ganda dari Bayu dan diiming-imingi wifi gratis oleh Pak Gondo."
    ],
    "wants": "gosip terbaru dan followers",
    "fears": "hantu, kecoak"
@@ -153,7 +153,8 @@
   },
   "gondo": {
    "memory": [
-    "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong"
+    "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong",
+    "Melihat celah besar untuk merebut Mbak Dewi dan Rara pindah ke Kos Gondo."
    ],
    "wants": "merebut anak kos Bu Darmi",
    "fears": "rugi"
@@ -203,7 +204,8 @@
   "harjo|ningsih": "Rukun kembali setelah kebenaran kado Mas Rian terungkap",
   "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
   "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
-  "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang."
+  "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
+  "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu."
  },
  "timeline": [
   {
@@ -281,6 +283,14 @@
   {
    "ep": "ep10",
    "event": "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
+  },
+  {
+   "ep": "ep11",
+   "event": "Kekacauan administrasi perdana Bayu saat bertindak sebagai pengurus Kos Darmi."
+  },
+  {
+   "ep": "ep11",
+   "event": "Pak Gondo memulai manuver sabotase promo diskon sewa di Gang Kenari."
   }
  ],
  "running_gags": [
