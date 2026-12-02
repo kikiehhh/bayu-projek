@@ -338,7 +338,7 @@
     {
       "id": "ep11",
       "title": "Hari Kedua Jadi Ibu Kos Malah Bikin Seisi Kosan Ngamuk",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "rara",
@@ -368,7 +368,8 @@
         "title": "Sehari Jadi Ibu Kos",
         "index": 2,
         "total": 3
-      }
+      },
+      "url": "https://youtu.be/rfw3AyzLG4k"
     }
   ]
 }
