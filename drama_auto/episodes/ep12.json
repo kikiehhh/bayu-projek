@@ -174,35 +174,38 @@
       "steps": [
         {
           "do": "caption",
-          "text": "ANAK KOS BARU DATANG...",
           "dur": 2.4,
-          "sfx": "whoosh"
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "ANAK KOS BARU DATANG..."
         },
         {
           "do": "walk",
+          "dur": 2.6,
           "who": "karto",
-          "to": "left",
-          "dur": 2.6
+          "emo": "normal",
+          "to": "left"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "right",
           "dur": 3.0,
-          "sfx": "thump"
+          "who": "udin",
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "right"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "udin",
           "emo": "happy",
-          "dur": 1.6,
           "gesture": "wave_r"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "karto",
           "emo": "smug",
-          "dur": 1.4,
           "gesture": "akimbo"
         }
       ],
@@ -313,34 +316,36 @@
       "steps": [
         {
           "do": "caption",
-          "text": "UDIN LANGSUNG PINDAHAN...",
           "dur": 2.4,
-          "sfx": "pop"
+          "emo": "normal",
+          "sfx": "pop",
+          "text": "UDIN LANGSUNG PINDAHAN..."
         },
         {
           "do": "react",
+          "dur": 1.8,
           "who": "udin",
           "emo": "happy",
-          "dur": 1.8,
           "gesture": "eat_pop",
           "sfx": "gulp"
         },
         {
           "do": "caption",
-          "text": "...DAN LANGSUNG NGEMIL ES LILIN BAPAKNYA",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "...DAN LANGSUNG NGEMIL ES LILIN BAPAKNYA"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
-          "emo": "shock",
-          "dur": 1.4
+          "emo": "shock"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "smug",
-          "dur": 1.4,
           "gesture": "eat_pop"
         }
       ],
@@ -441,37 +446,39 @@
       "steps": [
         {
           "do": "caption",
-          "text": "UDIN MASUK KAMAR EMPAT...",
           "dur": 2.4,
-          "sfx": "creak"
+          "emo": "normal",
+          "sfx": "creak",
+          "text": "UDIN MASUK KAMAR EMPAT..."
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "udin",
           "emo": "worried",
-          "dur": 1.6,
           "gesture": "shrug",
           "sfx": "thump"
         },
         {
           "do": "caption",
-          "text": "PINTUNYA KESEMPITAN",
           "dur": 2.2,
-          "sfx": "boing"
+          "emo": "normal",
+          "sfx": "boing",
+          "text": "PINTUNYA KESEMPITAN"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "happy",
-          "dur": 1.4,
           "gesture": "phone_r",
           "sfx": "giggle"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "smug",
-          "dur": 1.4,
           "gesture": "fist_up",
           "sfx": "pop"
         }
@@ -582,37 +589,39 @@
       "steps": [
         {
           "do": "caption",
-          "text": "BAYU MENCARI IDE...",
           "dur": 2.4,
-          "sfx": "ding"
+          "emo": "normal",
+          "sfx": "ding",
+          "text": "BAYU MENCARI IDE..."
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "bayu",
           "emo": "normal",
-          "dur": 1.6,
           "gesture": "think_r"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "udin",
           "emo": "normal",
-          "dur": 1.2,
           "gesture": "eat_pop",
           "sfx": "gulp"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "bayu",
           "emo": "happy",
-          "dur": 1.6,
           "gesture": "fist_up",
           "sfx": "ding"
         },
         {
           "do": "caption",
-          "text": "IDE GILA DATANG!",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "IDE GILA DATANG!"
         }
       ],
       "lines": []
@@ -780,7 +789,7 @@
     }
   ],
   "id": "ep12",
-  "status": "script",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -789,5 +798,6 @@
     "total": 5
   },
   "written_wita": "2026-12-02 23:30",
-  "author": "owner arc (BT-40)"
+  "author": "owner arc (BT-40)",
+  "thumb_layout": 2
 }

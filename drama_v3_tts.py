@@ -26,7 +26,10 @@ def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
         print("HTTP", e.code, msg.replace(key, "***")); return False
     except Exception as e:  # network/timeout: report without the key
         print("ERR", type(e).__name__, str(e).replace(key, "***")[:200]); return False
-    part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+    try:
+        part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+    except (KeyError, IndexError, TypeError):   # e.g. finishReason OTHER / safety: no audio in this take
+        print("ERR no audio in response:", str((d.get("candidates") or [{}])[0].get("finishReason"))[:40]); return False
     pcm = base64.b64decode(part["data"])
     if pcm[:4] == b"RIFF":  # some newer TTS models return a WAV container, not raw L16
         import io

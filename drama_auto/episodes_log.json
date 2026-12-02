@@ -370,6 +370,43 @@
         "total": 3
       },
       "url": "https://youtu.be/rfw3AyzLG4k"
+    },
+    {
+      "id": "ep12",
+      "title": "Anak Kos Baru Ini Selalu Ketiduran Tiap Diajak Ngomong Serius",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "darmi",
+        "karto",
+        "udin"
+      ],
+      "sets": [
+        "kos_teras",
+        "gang_kos",
+        "kos_teras",
+        "kos_teras",
+        "dapur_kos",
+        "kos_teras",
+        "kamar_bayu",
+        "kamar_bayu",
+        "kamar_bayu",
+        "kamar_bayu"
+      ],
+      "summary": "Taruhan Bayu jadi ibu kos berakhir seri. Udin, anak Pak Karto dari kampung, jadi anak kos baru; dia polos dan selalu ketiduran saat diajak bicara serius. Bayu mengajaknya ikut live uji nyali di gedung tua dan Udin setuju asal dapat tiga Chocolatos.",
+      "cliffhanger": "Besok malam Bayu dan Udin akan naik angkot ke gedung tua.",
+      "facts": [
+        "Udin anak Pak Karto, anak kos baru di kamar empat.",
+        "Udin selalu ketiduran kalau diajak bicara serius.",
+        "Bayu menjanjikan Udin tiga Chocolatos kalau ikut uji nyali.",
+        "Channel Bayu naik dari tujuh ke sembilan subscriber."
+      ],
+      "arc": {
+        "id": "arc_udin",
+        "title": "Udin & Angkot Goyang",
+        "index": 1,
+        "total": 5
+      }
     }
   ]
 }

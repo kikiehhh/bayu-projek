@@ -98,7 +98,14 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
         cfg = {}
     if cfg.get("review_enabled", True):
         import drama_auto_review as RV
-        gate = RV.gate_upload(ep, video, cfg, log=print)
+        marks = None
+        if f"{ep}_marks.json" in assets:   # spoken-line timeline -> speaker-aware frame sampling
+            try:
+                gh("release", "download", QUEUE_TAG, "-p", f"{ep}_marks.json", "-D", str(w), "--clobber")
+                marks = json.loads((w / f"{ep}_marks.json").read_text())
+            except (SystemExit, Exception) as e:  # noqa
+                print("marks download skipped:", type(e).__name__)
+        gate = RV.gate_upload(ep, video, cfg, marks=marks, log=print)
         if gate == "defer":
             RV._alert(f"Peninjau video menunda {ep}",
                       "API peninjau video sedang down/kuota. Episode TIDAK di-upload buta; slot ini ditunda.", cfg)

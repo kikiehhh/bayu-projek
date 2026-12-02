@@ -689,6 +689,8 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         if Path(thumb).resolve() != dest.resolve():
             shutil.copy2(thumb, dest)
         gh("release", "upload", QUEUE_TAG, str(mp4), str(dest), "--clobber")
+        if (OUT / f"{out_id}_marks.json").exists():   # for the publish-time vision gate
+            gh("release", "upload", QUEUE_TAG, str(OUT / f"{out_id}_marks.json"), "--clobber", check=False)
         if short_file and write_meta:
             gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
         elif short_file:
