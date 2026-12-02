@@ -1527,8 +1527,10 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         if ch.get("stache") == "santa" and abs(turn) > 0.35:
             cv.poly([(ox - 2, my - 1.4), (ox + sd * 6, my - 2.2), (ox + sd * 7, my + 0.6), (ox, my + 1.0)],
                     (248, 248, 244), INK, 0.35)
-    him, hpiv = cv.finish(outline=0.85, pivot=(0, 0))
-    _paste_rot(frame, him, hpiv, lean * 0.6 + st.get("tilt", 0.0), S(hx, hy + 16))
+    face_mode = abs(turn) > 0.22
+    if not face_mode:
+        him, hpiv = cv.finish(outline=0.85, pivot=(0, 0))
+        _paste_rot(frame, him, hpiv, lean * 0.6 + st.get("tilt", 0.0), S(hx, hy + 16))
 
     # shoulders / back of the shirt
     top = ch["top_c"]
@@ -1537,6 +1539,13 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
     sh.rrect(-8, -2, 8, 4, 2, shade(top, 0.8), INK, 0.35)  # collar from behind
     shim, spv = sh.finish(outline=0.8, pivot=(0, 0))
     _paste_rot(frame, shim, spv, lean, S(hip_x, hip_y - 28))
+    if face_mode:
+        # t758u: when they turn to talk, use the REAL rig head (same face, hair, colours as the standing rig)
+        hs_ = st.get("head_scale", 1.0) * ch.get("head_scale", 1.0)
+        hk_ = round(kk * hs_, 2)
+        tq = max(-1.0, min(1.0, round(turn * 4) / 4.0))
+        hd_ = head_sprite(cid, hk_, expr, mouth, int(st.get("blink", 0)), round(look * 4) / 4.0, tq)
+        _paste_rot(frame, hd_[0], hd_[1], lean * 0.6 + st.get("tilt", 0.0), S(hip_x, neck_y + 1.5 + st.get("head_dy", 0.0)))
 
     # arms reaching forward (down toward the dash / wheel)
     hands = st.get("hands") or GESTURES["idle"]

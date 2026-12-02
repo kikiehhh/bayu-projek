@@ -112,6 +112,73 @@ def check_angkot_seats(ep):
     return out
 
 
+# ---- BT-40 t758u: stair rule + place-name overuse -------------------------------------------------
+STAIR_SETS = {"tangga": ("gang_bawah", "tangga_tengah", "teras_atas"),
+              "gedung_tangga": ("lantai1", "tangga_bawah", "tangga_tengah", "tangga_atas", "lantai2")}
+NAME_FUN = ("se-Konoha", "se-Wakanda", "se-Hogwarts", "se-Mordor", "se-Jagat Raya", "se-Planet Namek", "se-Alam Semesta")
+_NAME_RX = re.compile(r"\bse[- ]?(gang )?kenari\b", re.I)
+
+
+def _ep_num(ep):
+    m = re.search(r"(\d+)", str(ep.get("id") or ""))
+    return int(m.group(1)) if m else 999
+
+
+def _all_steps(sc):
+    out = list(sc.get("steps") or []) + list(sc.get("intro") or [])
+    for l in sc.get("lines") or []:
+        out += list(l.get("before") or []) + list(l.get("after") or [])
+    return [x for x in out if isinstance(x, dict)]
+
+
+def check_stairs(ep):
+    """Any scene on a staircase set must show a real step-by-step climb (>=3 consecutive stair targets)."""
+    probs = []
+    for si, sc in enumerate(ep.get("scenes") or []):
+        tg = STAIR_SETS.get(sc.get("set"))
+        if not tg:
+            continue
+        walks = [x for x in _all_steps(sc) if x.get("do") == "walk" and x.get("to") in tg]
+        if len(walks) < 3:
+            probs.append(f"(j) scene {si}: set '{sc.get('set')}' needs a visible climb: >=3 walk steps via {list(tg)} (got {len(walks)})")
+    return probs
+
+
+def check_place_name(ep):
+    """'Gang Kenari' must not be a running punchline: at most 1 spoken mention per episode, never 'se-Gang Kenari'
+    (episodes >= 17; older episodes are already voiced)."""
+    if _ep_num(ep) < 17:
+        return []
+    probs, n = [], 0
+    for si, sc in enumerate(ep.get("scenes") or []):
+        for li, l in enumerate(sc.get("lines") or []):
+            t = l.get("text") or ""
+            if _NAME_RX.search(t):
+                probs.append(f"(k) scene {si} line {li}: 'se-Gang Kenari' style punchline - use {NAME_FUN[0]}/{NAME_FUN[1]}... instead")
+            if "kenari" in t.lower():
+                n += 1
+    if n > 1:
+        probs.append(f"(k) place name 'Kenari' spoken in {n} lines (max 1 per episode)")
+    return probs
+
+
+def fix_place_name(ep):
+    fixes = []
+    if _ep_num(ep) < 17:
+        return fixes
+    i = 0
+    for si, sc in enumerate(ep.get("scenes") or []):
+        for li, l in enumerate(sc.get("lines") or []):
+            t = l.get("text") or ""
+            if _NAME_RX.search(t):
+                rep = NAME_FUN[i % len(NAME_FUN)]
+                i += 1
+                l["text"] = _NAME_RX.sub(rep, t)
+                fixes.append(f"scene {si} line {li}: place punchline -> {rep}")
+    return fixes
+
+
+
 def check_script(ep, names=None):
     """Script-level checks (a) + (d). Returns list of problem strings."""
     names = names or {}
@@ -140,7 +207,7 @@ def check_script(ep, names=None):
             for c in sc.get("cast") or []:
                 if c not in around and c not in walkers and c not in GHOSTS:
                     probs.append(f"(d) scene {si}: '{c}' appears in a silent scene without being introduced")
-    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep) + check_angkot_seats(ep)
+    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep) + check_angkot_seats(ep) + check_stairs(ep) + check_place_name(ep)
 
 
 def auto_fix(ep, names=None, places=None):
@@ -148,7 +215,7 @@ def auto_fix(ep, names=None, places=None):
     Returns list of fixes applied."""
     names = names or {}
     places = places or {}
-    fixes = []
+    fixes = fix_place_name(ep)
     scenes = ep.get("scenes") or []
     for si, sc in enumerate(scenes):
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
@@ -418,7 +485,7 @@ def check_compiled(epc, Y, fps=4.0):
         while t < S["t1"]:
             stats["frames"] += 1
             xs = {c: Y.actor_x(S, c, t) for c in ids}
-            vis = [c for c in ids if -150 < xs[c] < W + 150]
+            vis = [c for c in ids if -150 < xs[c] < W + 150 and (not hasattr(S["actors"][c].get("vis"), "at") or S["actors"][c]["vis"].at(t))]
             for i, a in enumerate(vis):
                 for b in vis[i + 1:]:
                     wa, wb = Y.body_half_width(a, S), Y.body_half_width(b, S)

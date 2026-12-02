@@ -272,7 +272,7 @@ def compile_episode(ep):
         for cid, a in sc["actors"].items():
             A = {k: Track(a.get(k, d)) for k, d in (("pose", "stand"), ("gesture", "idle"), ("expr", "normal"),
                                                    ("prop", None), ("box", False), ("look", "auto"),
-                                                   ("turn", "auto"))}
+                                                   ("turn", "auto"), ("vis", True))}
             A["x0"] = a["x"]
             A["y"] = a.get("y", FLOOR)
             A["sit_facing"] = a.get("sit_facing", 0)
@@ -938,7 +938,12 @@ def actor_state(S, cid, t):
             st["scale"] = A.get("scale", 1.0)
             # default: face the road (back of the head). Turn toward whoever is speaking.
             spk = current_speaker(S, t)
-            if not (spk and spk != cid):
+            if spk == cid:
+                # t758u: the speaker turns his real face toward the others (same face as the standing rig)
+                others = [actor_x(S, o, t) for o in S["actors"] if o != cid]
+                dirn_ = 1.0 if (not others or sum(others) / len(others) > actor_x(S, cid, t)) else -1.0
+                st["turn"] = dirn_ * (0.5 + 0.1 * math.sin(2 * math.pi * t / 1.3 + seed))
+            elif not (spk and spk != cid):
                 st["look"] = 0.15 * math.sin(2 * math.pi * t / 5.5 + seed)
                 st["turn"] = 0.12 * math.sin(2 * math.pi * t / 6.0 + seed + 0.4)
             else:
@@ -1343,6 +1348,8 @@ def render_scene(t, S, info=None):
     fr = bg_view(S["bg"], cx, cy, z)
     items = []
     for cid in S["actors"]:
+        if not S["actors"][cid]["vis"].at(t):      # t758u: boarded the angkot (hidden)
+            continue
         st, x = actor_state(S, cid, t)
         items.append((actor_y(S, cid, t), "a", cid, st, x))
     for pid in S["props"]:

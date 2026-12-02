@@ -66,6 +66,7 @@ def _night(p):
 
 def _sky(p, y1=620):
     if _night(p):
+        p.rect(0, 0, 1920, 1080, (40, 48, 80), None)
         p.vgrad(0, y1, (16, 22, 48), (40, 48, 80))
         rnd = random.Random(9)
         for _ in range(40):
@@ -75,6 +76,7 @@ def _sky(p, y1=620):
         p.ell(1680, 90, 36, 36, (250, 246, 220), None)
         p.ell(1694, 84, 28, 28, (16, 22, 48), None)
     else:
+        p.rect(0, 0, 1920, 1080, (214, 236, 250), None)
         p.vgrad(0, y1, (130, 196, 236), (214, 236, 250))
         for cx, cy, s in ((240, 90, 1.0), (900, 70, 0.8), (1500, 110, 1.1)):
             for dx, dy, r in ((-60, 10, 44), (0, -14, 58), (60, 10, 46), (0, 18, 48)):
@@ -166,7 +168,7 @@ def _house(p, x, y, w, h, wall, roof, door, label, night=False, roof_h=90, extra
 def _angkot_parked(p, x, y, s=1.0):
     """The real LAMBORGINI angkot sprite (same art as the exterior shots), parked. x = left edge, y = road contact."""
     import drama_angkot_art as AA
-    sc = 0.56 * s * p.k
+    sc = 1.45 * s * p.k      # t758u: door/window height > a character (515px) so riding inside makes sense
     spr = AA.angkot_sprite(sc, 0.0, lights=True)
     px, py = int(x * p.k - 14 * sc), int(y * p.k - spr.height)
     p.im.paste(spr, (px, py), spr)
@@ -208,7 +210,7 @@ def set_jalan_angkot(p):
     p.text(220, 450, "HALTE", 22, (255, 255, 255), font=FONT_BOLD)
     p.rect(110, 520, 350, 700, (200, 210, 220), INK, 3, 8)
     # parked LAMBORGINI
-    _angkot_parked(p, 1080, 1040, 1.05)
+    _angkot_parked(p, 470, 1030, 1.0)
     # corner warung peek
     p.rect(0, 400, 200, 700, (246, 236, 206), INK, 4)
     p.rect(0, 400, 200, 430, (40, 120, 170), INK, 3)
@@ -371,12 +373,10 @@ def set_rumah_suzuki(p):
     _sky(p, 620); _wires(p)
     _house(p, 200, 700, 900, 400, (40, 130, 80), (30, 80, 50), (20, 20, 24),
            "RUMAH MAS SUZUKI", _night(p), extras="reggae")
-    # his LAMBORGINI parked in front
-    _angkot_parked(p, 1080, 1040, 1.0)
     _pavement(p, 700)
     p.rect(0, 700, 1920, 1080, (70, 70, 76), None)  # driveway / road in front
     p.line([(0, 700), (1920, 700)], (230, 230, 220), 8)
-    _angkot_parked(p, 1080, 1040, 1.0)
+    _angkot_parked(p, 690, 1060, 0.85)
     _lamp(p, 140, 700, _night(p))
 
 
@@ -596,6 +596,260 @@ def set_gedung_tangga(p):
 
 
 
+# ------------------------------------------------------------------ EXTRA SHOOTING SPOTS (t758u)
+def _dusk(p, y1=640):
+    """Eerie dusk sky for kuburan / rumah_angker (night grade still works on top)."""
+    if _night(p):
+        _sky(p, y1)
+        return
+    p.vgrad(0, y1, (96, 74, 120), (236, 150, 110))
+    p.ell(1560, 160, 60, 60, (250, 226, 170), None)
+
+
+def _ground(p, y=860, c1=(150, 140, 126)):
+    _pavement(p, y, c1, shade(c1, 0.88))
+
+
+def set_musala(p):
+    """Musala / masjid kecil komplek: kubah, menara, beduk, tempat wudhu, teras sandal."""
+    _sky(p, 620); _wires(p); _tree(p, 1750, 860, 1.1, 3)
+    p.rect(380, 420, 1460, 860, (240, 236, 220), INK, 5)
+    p.rect(380, 820, 1460, 860, (150, 150, 140), INK, 3)
+    p.ell(920, 410, 300, 120, (60, 140, 110), INK, 5)                 # dome
+    p.rect(912, 270, 928, 300, (230, 200, 70), INK, 3)
+    p.ell(920, 262, 12, 16, (230, 200, 70), INK, 3)
+    p.rect(1380, 250, 1480, 860, (236, 230, 210), INK, 5)             # minaret
+    p.poly([(1370, 250), (1430, 150), (1490, 250)], (60, 140, 110), INK, 4)
+    p.rect(1300, 280, 1340, 300, (40, 40, 44), INK, 2)
+    for i in range(3):
+        p.rect(1408, 300 + i * 70, 1452, 340 + i * 70, (40, 60, 70) if _night(p) else (150, 200, 220), INK, 3)
+    for x in (470, 1130):                                              # arched windows
+        p.rect(x, 520, x + 150, 760, (255, 214, 140) if _night(p) else (170, 210, 230), INK, 4, 40)
+    p.rect(800, 600, 1040, 860, (110, 78, 56), INK, 5, 14)             # big door
+    _nameplate(p, 920, 580, "MUSALA AL-IKHLAS", w=420)
+    p.rect(560, 760, 760, 860, (130, 90, 56), INK, 4)                  # beduk
+    p.ell(560, 810, 26, 50, (200, 160, 100), INK, 4)
+    p.rect(60, 700, 330, 860, (200, 200, 196), INK, 4)                 # tempat wudhu
+    for x in (110, 190, 270):
+        p.rect(x, 740, x + 16, 770, (130, 130, 140), INK, 2)
+        p.ell(x + 8, 786, 4, 6, (110, 170, 230), None)
+    _nameplate(p, 195, 680, "TEMPAT WUDHU", w=210)
+    _ground(p)
+    for i, x in enumerate((700, 770, 840, 1210)):                      # sandals on the porch
+        p.ell(x, 900 + (i % 2) * 14, 24, 8, (200, 70, 60) if i % 2 else (60, 90, 170), INK, 2)
+
+
+def set_sekolah_sd(p):
+    """SD Kenari: gerbang, bendera, lonceng, papan nama, tempat Tole sekolah."""
+    _sky(p, 620); _tree(p, 140, 860, 1.2, 8)
+    p.rect(330, 400, 1700, 860, (250, 236, 170), INK, 5)
+    p.rect(330, 380, 1700, 420, (200, 70, 60), INK, 4)
+    for x in range(400, 1660, 190):
+        p.rect(x, 500, x + 120, 640, (40, 60, 70) if _night(p) else (170, 210, 230), INK, 4)
+        p.line([(x + 60, 500), (x + 60, 640)], INK, 3)
+    p.rect(900, 640, 1120, 860, (120, 88, 60), INK, 5, 8)
+    p.rect(640, 330, 1380, 380, (250, 246, 230), INK, 5, 10)
+    p.text(1010, 355, "SD NEGERI KENARI 05", 30, (190, 40, 50))
+    p.rect(1790, 250, 1802, 860, (180, 180, 186), INK, 3)             # flagpole
+    p.rect(1802, 260, 1900, 320, (230, 40, 40), INK, 3)
+    p.rect(1802, 320, 1900, 380, (255, 255, 255), INK, 3)
+    p.rect(150, 760, 230, 860, (200, 150, 70), INK, 4)                # bell post
+    p.ell(190, 750, 30, 28, (220, 190, 60), INK, 3)
+    _fence(p, 0, 330, 860, 100, (190, 190, 196))
+    _ground(p, 860, (170, 160, 146))
+    for x in (500, 760, 1500):
+        p.rect(x, 900, x + 90, 930, (190, 140, 80), INK, 3)         # little benches
+
+
+def set_lapangan(p):
+    """Lapangan kampung: gawang bola, ring basket, tiang voli, penonton bangku, warung es di pinggir."""
+    _sky(p, 600)
+    p.rect(0, 560, 1920, 860, (90, 160, 90), None)
+    for i in range(0, 1920, 240):
+        p.rect(i, 560, i + 120, 860, (80, 150, 82), None)
+    _fence(p, 0, 1920, 580, 40, (200, 200, 206))
+    p.rect(60, 640, 340, 860, None, (255, 255, 255), 5)             # goal box
+    p.rect(30, 700, 90, 860, None, (255, 255, 255), 6)
+    p.line([(30, 700), (90, 700)], (255, 255, 255), 6)
+    p.rect(1560, 330, 1580, 860, (150, 150, 156), INK, 3)           # basket post
+    p.rect(1470, 300, 1590, 400, (250, 250, 250), INK, 4)
+    p.ell(1500, 410, 30, 10, (230, 90, 40), INK, 4)
+    p.line([(900, 640), (900, 860)], (230, 230, 230), 4)
+    p.line([(1020, 640), (1020, 860)], (230, 230, 230), 4)           # volley net posts
+    p.rect(900, 660, 1020, 720, None, (255, 255, 255), 2)
+    p.ell(960, 880, 140, 24, (80, 150, 82), None)
+    _pavement(p, 860, (176, 150, 112), (156, 130, 96))
+    p.rect(1700, 880, 1900, 940, (150, 100, 60), INK, 4)             # bench
+    p.ell(660, 920, 22, 22, (255, 255, 255), INK, 3)                 # ball
+    p.rect(1180, 80, 1740, 150, (250, 246, 230), INK, 5, 10)
+    p.text(1460, 115, "LAPANGAN KENARI", 36, (40, 90, 50))
+
+
+def set_kuburan(p):
+    """Pemakaman kampung (horror spot): nisan, pohon kamboja, gerbang besi, kabut, lampu minyak."""
+    _dusk(p, 660)
+    for x, h in ((0, 220), (300, 280), (1500, 260), (1780, 220)):     # dead trees
+        p.rect(x + 80, 860 - h * 2, x + 106, 860, (40, 30, 36), INK, 3)
+        for dx, dy in ((-90, -40), (70, -80), (-50, -150), (110, -150)):
+            p.line([(x + 93, 860 - h * 1.6), (x + 93 + dx, 860 - h * 1.6 + dy)], (40, 30, 36), 8)
+    p.rect(0, 700, 1920, 860, (70, 66, 72), None)                      # far wall
+    for x in range(0, 1920, 120):
+        p.rect(x, 640, x + 100, 700, (96, 90, 98), INK, 3)
+    p.poly([(720, 860), (720, 400), (800, 360), (800, 860)], (30, 30, 36), INK, 4)    # gate
+    p.poly([(1200, 860), (1200, 400), (1120, 360), (1120, 860)], (30, 30, 36), INK, 4)
+    p.line([(720, 400), (960, 330), (1200, 400)], (30, 30, 36), 10)
+    p.text(960, 370, "TPU KENARI", 30, (210, 200, 190), font=FONT_BOLD)
+    for x in range(820, 1120, 40):
+        p.line([(x, 860), (x, 420)], (30, 30, 36), 4)
+    _ground(p, 860, (60, 70, 56))
+    rnd = random.Random(5)
+    for i in range(9):                                                  # tombstones
+        x = 80 + i * 210 + rnd.uniform(-30, 30)
+        y = 900 + (i % 3) * 36
+        h = 100 + (i % 2) * 40
+        p.rect(x, y - h, x + 80, y, (170, 168, 176), INK, 4, 24)
+        p.line([(x + 40, y - h + 20), (x + 40, y - h + 56)], (110, 108, 116), 5)
+        p.line([(x + 26, y - h + 34), (x + 54, y - h + 34)], (110, 108, 116), 5)
+    p.ell(960, 880, 900, 40, (220, 220, 230, ), None) if False else None
+    for i in range(6):
+        p.ell(200 + i * 330, 1000, 200, 24, (236, 236, 244), None)    # fog banks
+    p.rect(320, 800, 336, 860, (90, 60, 40), INK, 2)                    # oil lamp
+    p.ell(328, 790, 12, 16, (255, 210, 110), INK, 2)
+
+
+def set_pohon_besar(p):
+    """Beringin besar di ujung kebun: akar gantung, bangku, sesajen kecil, cocok buat uji nyali / ngadem."""
+    _sky(p, 640)
+    p.rect(0, 600, 1920, 860, (86, 150, 86), None)
+    for dx, r in ((-420, 300), (-150, 360), (180, 380), (460, 340), (720, 300)):
+        p.ell(960 + dx, 250, r * 0.9, r * 0.7, (46, 112, 66), INK, 4)
+    p.poly([(780, 860), (820, 300), (1100, 300), (1160, 860)], (110, 78, 56), INK, 6)   # trunk
+    for x in range(830, 1100, 36):
+        p.line([(x, 300), (x + (x % 5) * 3, 860)], (80, 56, 40), 4)
+    for x in (520, 620, 700, 1240, 1320, 1420):                              # hanging roots
+        p.line([(x, 260), (x + 12, 520), (x - 8, 740)], (96, 70, 50), 8)
+    p.ell(960, 860, 380, 40, (70, 54, 40), None)
+    p.rect(1400, 780, 1700, 820, (160, 110, 70), INK, 4)                    # bench
+    p.rect(1420, 820, 1440, 860, (120, 80, 50), INK, 3)
+    p.rect(1660, 820, 1680, 860, (120, 80, 50), INK, 3)
+    p.rect(600, 800, 700, 860, (230, 200, 90), INK, 3, 10)                  # small offering
+    p.ell(650, 790, 30, 14, (230, 60, 60), INK, 2)
+    _ground(p, 860, (156, 132, 96))
+    _nameplate(p, 300, 120, "KEBUN BERINGIN", w=300)
+
+
+def set_sungai(p):
+    """Sungai kecil + jembatan bambu/beton: orang mancing, cuci, tempat 'lihat air', bisa jadi chase/jatuh gag."""
+    _sky(p, 520)
+    p.rect(0, 520, 1920, 700, (96, 150, 96), None)
+    for x in (140, 1740):
+        _tree(p, x, 700, 1.0, x)
+    p.rect(0, 700, 1920, 900, (80, 150, 200), INK, 0)                       # river
+    for i in range(14):
+        p.line([(i * 150, 740 + (i % 3) * 36), (i * 150 + 80, 740 + (i % 3) * 36)], (170, 214, 240), 5)
+    p.rect(300, 560, 1620, 600, (180, 130, 80), INK, 5)                      # bridge deck
+    for x in range(300, 1621, 160):
+        p.rect(x, 600, x + 24, 820, (130, 90, 56), INK, 4)
+        p.line([(x + 12, 520), (x + 12, 560)], (130, 90, 56), 8)
+    p.line([(300, 520), (1620, 520)], (130, 90, 56), 8)
+    p.line([(300, 540), (1620, 540)], (130, 90, 56), 5)
+    _nameplate(p, 960, 480, "JEMBATAN KENARI", w=330)
+    p.rect(0, 900, 1920, 1080, (156, 138, 104), None)                       # bank
+    p.line([(0, 900), (1920, 900)], INK, 4)
+    for x in (260, 1500):                                                    # washing stones
+        p.ell(x, 930, 90, 22, (150, 150, 156), INK, 3)
+    p.line([(1500, 930), (1620, 780)], (110, 80, 50), 5)                     # fishing rod
+    p.line([(1620, 780), (1620, 840)], (240, 240, 240), 2)
+
+
+def set_bengkel(p):
+    """Bengkel motor/angkot Pak Joko-ish: ban bertumpuk, kunci inggris, dongkrak, motor dibongkar."""
+    _sky(p, 600); _wires(p)
+    p.rect(300, 400, 1760, 860, (210, 210, 214), INK, 5)
+    p.rect(300, 380, 1760, 430, (210, 60, 50), INK, 5)
+    p.text(1030, 405, "BENGKEL MAJU JAYA", 34, (255, 255, 255))
+    p.rect(420, 520, 1100, 860, (60, 60, 66), INK, 5)                        # open bay
+    p.rect(1180, 520, 1660, 860, (230, 230, 236), INK, 4)                    # shutter
+    for y in range(540, 860, 36):
+        p.line([(1180, y), (1660, y)], (190, 190, 198), 3)
+    for i in range(4):                                                       # tire stack
+        p.ell(1780, 840 - i * 44, 70, 24, (26, 26, 30), INK, 4)
+        p.ell(1780, 840 - i * 44, 28, 8, (90, 90, 96), None)
+    p.rect(470, 780, 700, 860, (180, 60, 60), INK, 4, 14)                    # motorbike body
+    p.ell(480, 850, 40, 40, (30, 30, 34), INK, 4); p.ell(690, 850, 40, 40, (30, 30, 34), INK, 4)
+    p.rect(850, 700, 1040, 760, (230, 190, 60), INK, 4)                      # toolbox
+    p.rect(730, 560, 1040, 640, (250, 246, 230), INK, 4, 8)
+    p.text(885, 600, "TAMBAL BAN  OLI  SERVIS", 20, INK, font=FONT_BOLD)
+    p.rect(1710, 600, 1740, 700, (150, 150, 156), INK, 3)
+    p.ell(1725, 600, 40, 40, (255, 210, 60), INK, 3)
+    _ground(p, 860, (126, 120, 116))
+    p.ell(560, 930, 70, 12, (30, 28, 30), None)                              # oil stain
+
+
+def set_kantor_rw(p):
+    """Balai RW/RT: papan pengumuman, bendera, kursi plastik, spanduk 'Kerja Bakti', meja rapat."""
+    _sky(p, 620); _wires(p); _tree(p, 1780, 860, 1.0, 12)
+    p.rect(300, 440, 1500, 860, (230, 226, 200), INK, 5)
+    p.poly([(270, 440), (900, 330), (1530, 440)], (150, 70, 60), INK, 5)
+    p.rect(640, 650, 840, 860, (130, 90, 60), INK, 5, 8)
+    for x in (380, 1060):
+        p.rect(x, 520, x + 200, 700, (40, 60, 70) if _night(p) else (170, 210, 230), INK, 4)
+        p.line([(x + 100, 520), (x + 100, 700)], INK, 3)
+    _nameplate(p, 900, 410, "BALAI RW 05 KENARI", w=420)
+    p.rect(1080, 380, 1300, 560, None, None, 0)
+    p.rect(1560, 620, 1760, 800, (150, 110, 70), INK, 4)                     # notice board
+    p.rect(1572, 632, 1748, 790, (232, 224, 200), None)
+    for x, y, c in ((1590, 650, (250, 220, 120)), (1660, 650, (240, 150, 150)), (1590, 720, (160, 210, 230)), (1670, 725, (200, 230, 160))):
+        p.rect(x, y, x + 60, y + 56, c, INK, 2)
+    p.rect(1580, 560, 1590, 860, (150, 150, 156), INK, 3)
+    p.rect(60, 460, 260, 520, (230, 60, 60), INK, 4)                         # spanduk
+    p.text(160, 490, "KERJA BAKTI", 22, (255, 255, 255), font=FONT_BOLD)
+    p.rect(1700, 250, 1712, 620, (180, 180, 186), INK, 3)
+    p.rect(1712, 260, 1800, 300, (230, 40, 40), INK, 3); p.rect(1712, 300, 1800, 340, (255, 255, 255), INK, 3)
+    _ground(p, 860, (168, 158, 146))
+    for x in (360, 480, 1020, 1140):
+        p.rect(x, 880, x + 70, 960, (60, 120, 190), INK, 3, 6)               # plastic chairs
+
+
+def set_rumah_angker(p):
+    """Rumah kosong angker di ujung gang (horror): papan miring, jendela retak, pagar karatan, lampu berkedip."""
+    _dusk(p, 660)
+    p.poly([(380, 520), (960, 270), (1540, 520)], (70, 52, 60), INK, 6)
+    p.rect(420, 520, 1500, 860, (120, 106, 108), INK, 6)
+    for x, y in ((520, 580), (1180, 580)):
+        p.rect(x, y, x + 200, y + 200, (30, 30, 40) if not _night(p) else (255, 220, 120), INK, 5)
+        p.line([(x, y), (x + 200, y + 200)], (200, 200, 190), 3)             # cracks
+        p.line([(x + 100, y), (x + 70, y + 110), (x + 120, y + 200)], (200, 200, 190), 3)
+    p.rect(850, 620, 1070, 860, (60, 40, 36), INK, 6, 8)
+    p.ell(1030, 740, 8, 8, (200, 160, 60), INK, 2)
+    p.poly([(840, 420), (1080, 430), (1070, 470), (850, 462)], (150, 120, 80), INK, 4)   # crooked sign
+    p.text(960, 446, "DIJUAL / DISEWAKAN", 22, (90, 40, 40), font=FONT_BOLD)
+    p.rect(640, 380, 680, 520, (90, 70, 74), INK, 4)                         # chimney
+    _ground(p, 860, (76, 80, 66))
+    for x in range(0, 1920, 70):                                             # rusty fence
+        if 380 < x < 1560:
+            continue
+        p.rect(x, 740, x + 16, 880, (100, 70, 56), INK, 2)
+    p.line([(0, 770), (380, 770)], (100, 70, 56), 6)
+    p.line([(1560, 770), (1920, 770)], (100, 70, 56), 6)
+    _tree(p, 160, 880, 1.2, 4)
+    p.rect(1760, 640, 1774, 880, (80, 80, 86), INK, 3)                       # flickering lamp
+    p.ell(1767, 630, 16, 14, (255, 236, 150) if _night(p) else (190, 190, 170), INK, 2)
+
+
+EXTRA_PLACES = {
+    "musala": set_musala,
+    "sekolah_sd": set_sekolah_sd,
+    "lapangan": set_lapangan,
+    "kuburan": set_kuburan,
+    "pohon_besar": set_pohon_besar,
+    "sungai": set_sungai,
+    "bengkel": set_bengkel,
+    "kantor_rw": set_kantor_rw,
+    "rumah_angker": set_rumah_angker,
+}
+
+
 def set_komplek_map(p):
     """Illustrated plan of Komplek Gang Kenari. Every house is labeled by owner; every spot is named."""
     p.rect(0, 0, 1920, 1080, (232, 222, 200), None)
@@ -641,32 +895,38 @@ def set_komplek_map(p):
     p.text(1755, 428, "LANTAI 2", 20, INK, font=FONT_BOLD)
     p.text(1755, 456, "gedung_lantai2", 12, (70, 60, 50), font=FONT_BOLD)
     p.poly([(1420, 590), (1470, 590), (1470, 560), (1520, 560), (1520, 530), (1570, 530), (1570, 500), (1620, 500), (1620, 470), (1650, 470), (1650, 490), (1630, 490), (1630, 520), (1580, 520), (1580, 550), (1530, 550), (1530, 580), (1480, 580), (1480, 610), (1420, 610)], (170, 164, 156), INK, 3)
-    p.text(1530, 650, "gedung_tangga: karakter naik anak tangga lantai 1 ke 2", 14, (80, 70, 60), font=FONT_BOLD)
     p.line([(1100, 420), (1180, 420)], (120, 80, 60), 6)   # gang -> gedung entrance
 
     # houses row (upper terrace)
     houses = [
-        (40, 680, (250, 230, 140), "RUMAH BAYU", "Bayu  •  vlogger"),
-        (360, 680, (226, 150, 70), "RUMAH UDIN", "Udin  •  anak kos"),
-        (680, 680, (40, 130, 80), "RUMAH MAS SUZUKI", "sopir Angkot Goyang"),
-        (1000, 680, (236, 200, 170), "KOS DARMI", "Bu Darmi  •  ibu kos"),
-        (1320, 680, (70, 130, 140), "RUMAH PAK RT", "tetangga  •  RT 05"),
-        (1640, 680, (236, 170, 190), "RUMAH BU YATI", "tetangga  •  masa depan"),
+        (40, 650, (250, 230, 140), "RUMAH BAYU", "Bayu  •  vlogger"),
+        (360, 650, (226, 150, 70), "RUMAH UDIN", "Udin  •  anak kos"),
+        (680, 650, (40, 130, 80), "RUMAH MAS SUZUKI", "sopir Angkot Goyang"),
+        (1000, 650, (236, 200, 170), "KOS DARMI", "Bu Darmi  •  ibu kos"),
+        (1320, 650, (70, 130, 140), "RUMAH PAK RT", "tetangga  •  RT 05"),
+        (1640, 650, (236, 170, 190), "RUMAH BU YATI", "tetangga  •  masa depan"),
     ]
     for x, y, c, title, sub in houses:
-        spot(x, y, 240, 160, c, title, sub)
-        # little door
-        p.rect(x + 100, y + 120, x + 140, y + 160, shade(c, 0.7), INK, 2)
-
-    # connections
-    p.line([(960, 300), (960, 560)], (120, 80, 60), 6)
-    p.line([(160, 300), (160, 680)], (120, 80, 60), 3)  # warung side path
+        spot(x, y, 240, 120, c, title, sub)
+        p.rect(x + 100, y + 84, x + 140, y + 120, shade(c, 0.7), INK, 2)
+    # EXTRA SPOTS (t758u): places future episodes need
+    p.text(960, 790, "TEMPAT LAIN DI SEKITAR KOMPLEK  •  shooting spot tambahan", 18, INK, font=FONT_BOLD)
+    extra = [
+        ("MUSALA", "musala", (186, 226, 200)), ("SD KENARI 05", "sekolah_sd", (250, 236, 170)),
+        ("LAPANGAN", "lapangan", (150, 210, 130)), ("KEBUN BERINGIN", "pohon_besar", (120, 180, 110)),
+        ("SUNGAI", "sungai", (150, 200, 236)), ("BENGKEL", "bengkel", (226, 150, 140)),
+        ("BALAI RW 05", "kantor_rw", (230, 226, 200)), ("KUBURAN (horor)", "kuburan", (170, 150, 190)),
+        ("RUMAH ANGKER", "rumah_angker", (150, 130, 150)),
+    ]
+    for i, (title, sid, col) in enumerate(extra):
+        spot(40 + i * 204, 810, 190, 84, col, title, sid)
     # legend
-    p.rect(40, 860, 1880, 1050, (250, 246, 230), INK, 4, 12)
-    p.text(960, 890, "Cara pakai   •   tiap lokasi punya id tetap, dipilih sebagai shooting spot", 20, INK, font=FONT_BOLD)
-    legend = "jalan_angkot   gang   warung   pos_ronda   wc_umum   tangga   gedung_lantai1/tangga/lantai2   rumah_bayu   rumah_udin   rumah_suzuki   rumah_darmi   rumah_pak_rt   rumah_bu_yati"
-    p.text(960, 940, legend, 16, (60, 50, 40), font=FONT_BOLD)
-    p.text(960, 990, "Siapa tinggal di mana dicatat di world bible  •  tangga: karakter benar-benar naik/turun anak tangga (bukan geser)", 16, (80, 70, 60), font=FONT_BOLD)
+    p.rect(40, 912, 1880, 1056, (250, 246, 230), INK, 4, 12)
+    p.text(960, 936, "Cara pakai   •   tiap lokasi punya id tetap, dipilih sebagai shooting spot", 18, INK, font=FONT_BOLD)
+    legend = "jalan_angkot  gang  warung  pos_ronda  wc_umum  tangga  gedung_lantai1/tangga/lantai2  rumah_bayu  rumah_udin  rumah_suzuki  rumah_darmi  rumah_pak_rt  rumah_bu_yati"
+    p.text(960, 970, legend, 14, (60, 50, 40), font=FONT_BOLD)
+    p.text(960, 996, "musala  sekolah_sd  lapangan  pohon_besar  sungai  bengkel  kantor_rw  kuburan  rumah_angker   (+ pasar, kampus, kelurahan, taman, gedung_tua)", 14, (60, 50, 40), font=FONT_BOLD)
+    p.text(960, 1028, "Siapa tinggal di mana dicatat di world bible  •  semua tangga: karakter benar-benar naik/turun anak tangga (bukan geser)", 14, (80, 70, 60), font=FONT_BOLD)
     p.text(1840, 80, "UTARA ^", 16, (255, 255, 255), font=FONT_BOLD)
 
 
@@ -687,12 +947,13 @@ KOMPLEK = {
     "komplek_map": set_komplek_map,
 }
 SETS.update(KOMPLEK)
+SETS.update(EXTRA_PLACES)
 
-ROOMS = {k: "outdoor" for k in KOMPLEK}
+ROOMS = {k: "outdoor" for k in list(KOMPLEK) + list(EXTRA_PLACES)}
 ROOMS["wc_umum"] = "outdoor"
 for _k in ("gedung_lantai1", "gedung_tangga", "gedung_lantai2"):
     ROOMS[_k] = "indoor"
-LAMPS = {k: (960, 200) for k in KOMPLEK}
+LAMPS = {k: (960, 200) for k in list(KOMPLEK) + list(EXTRA_PLACES)}
 
 # Who lives / hangs out where (also mirrored in the world bible)
 RESIDENTS = {
@@ -704,6 +965,15 @@ RESIDENTS = {
     "rumah_bu_yati": None,
 }
 HANGOUTS = {
+    "musala": ["wiryo", "bambang", "tole", "karto"],
+    "sekolah_sd": ["tole", "ratna"],
+    "lapangan": ["doni", "udin", "tole", "bayu"],
+    "pohon_besar": ["bayu", "udin", "dewi"],
+    "sungai": ["karto", "asep", "harjo"],
+    "bengkel": ["suzuki", "joko", "ucup"],
+    "kantor_rw": ["bambang", "darmi", "ratna", "sumi"],
+    "kuburan": ["bayu", "udin", "dewi"],
+    "rumah_angker": ["bayu", "udin", "dewi", "kunti"],
     "warung": ["ningsih", "bayu", "udin", "darmi"],
     "pos_ronda": ["pak_rt", "suzuki", "karto"],
     "wc_umum": ["bayu", "udin"],

@@ -5,7 +5,7 @@ from __future__ import annotations
 SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps"}
-DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand")
+DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
@@ -14,6 +14,7 @@ POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 SET_X = {
     "gedung_tangga": {"lantai1": 260, "tangga_bawah": 520, "tangga_tengah": 920, "tangga_atas": 1290, "lantai2": 1720},
     "tangga": {"gang_bawah": 220, "tangga_tengah": 900, "teras_atas": 1700},
+    "jalan_angkot": {"pintu_geser": 1040, "pintu_supir": 1560, "depan_angkot": 330},
     "gedung_lantai1": {"tangga": 1700},
     "gedung_lantai2": {"tangga": 160},
 }
@@ -64,7 +65,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             continue
         do = st["do"]
         who = st.get("who")
-        if do in ("react", "walk", "sit", "stand") and who not in valid_ids:
+        if do in ("react", "walk", "sit", "stand", "board") and who not in valid_ids:
             continue
         d = dict(do=do, dur=clamp(st.get("dur", 1.5), 0.6, 7.0, 1.5))
         if who in valid_ids:
@@ -74,7 +75,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["gesture"] = st["gesture"]
         if st.get("sfx") in SFX_OK:
             d["sfx"] = st["sfx"]
-        if do == "walk":
+        if do in ("walk", "board"):
             d["to"] = st.get("to") if st.get("to") in POS_NAMES else "center"
             d["dur"] = clamp(st.get("dur", 2.0), 1.0, 5.0, 2.0)
         if do == "ghost":
@@ -131,6 +132,12 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if occ is not None:
                 occ[who] = x
             beats += [("cam", "wide"), ("walk", who, x, dur)]
+        elif do == "board" and who in pos:
+            # t758u: walk to the angkot door, step in (door sfx) and disappear inside before the interior cut
+            x = resolve_x(st["to"], pos, who, occ)
+            if occ is not None:
+                occ[who] = x
+            beats += [("cam", "wide"), ("walk", who, x, dur), ("sfx", "thump"), ("set", who, dict(vis=False)), ("wait", 0.25)]
         elif do == "fx":
             p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease") if k in st}
             if who:
