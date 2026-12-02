@@ -510,7 +510,7 @@ EP15 = dict(
             L("bayu", "Mbak, fokus! Kita ini lagi kejar-kejaran!", "angry", "explain", "protes, cepat"),
             L("kunti", "Maaf... DJ-nya ganteng...", "smug", "clasp", "lirih, malu-malu"),
             L("bayu", "Nyambung! Nyambung! Anjir, coy, penonton tembus empat! Bakalan jadi miliarder nih!", "happy", "fist_up",
-              "teriak girang berlebihan", sfx="phone_on",
+              "teriak girang berlebihan di tengah ketegangan", sfx="phone_on", beat="joy",
               before=[music(None, gain=0.0)],
               after=[HUD(4, 17, 3.0, True), fx("heart_count", 1.8, text="TEMBUS 4 PENONTON!")]),
             L("udin", "Empat, Bang? Tadi sepuluh.", "worried", "scratch_r", "polos, menghitung jari"),
@@ -679,6 +679,8 @@ def main(force=False):
         ep.update(id=f"ep{num:02d}", status="script", final=(i == len(EPISODES) - 1),
                   arc=dict(id=ARC["id"], title=ARC["title"], index=i + 1, total=ARC["eps"]), written_wita="2026-12-02 23:30",
                   author="owner arc (BT-40)")
+        import drama_satpam as SP
+        SP.fix_expressions(ep)   # fear/panic/chase lines: scared face + breathless shouting delivery
         path.write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("wrote", path.name, len(ep["scenes"]), "scenes", sum(len(s["lines"]) for s in ep["scenes"]), "lines")
     # arc state: close the bet arc (resolved in ep12's recap/opening) and make this the current arc

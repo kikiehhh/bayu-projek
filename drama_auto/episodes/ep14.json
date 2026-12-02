@@ -89,7 +89,7 @@
           "text": "Bang, gelap banget. Udin nggak suka gelap.",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "takut, suara berat pelan",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat pelan",
           "sfx": "",
           "enter": true,
           "exit": false
@@ -249,7 +249,7 @@
           "text": "Bang, sinyalnya tinggal satu garis.",
           "emo": "worried",
           "gesture": "point_r",
-          "dir": "pelan, takut",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -314,7 +314,7 @@
           "text": "Bang... akun tanpa nama itu fotonya cewek rambut panjang.",
           "emo": "worried",
           "gesture": "point_l",
-          "dir": "pelan, merinding",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, merinding",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -416,9 +416,9 @@
         {
           "who": "udin",
           "text": "Bang... yang di belakang Abang... itu efek, kan?",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "point_l",
-          "dir": "gemetar, suara berat pelan",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, gemetar, suara berat pelan",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -426,9 +426,9 @@
         {
           "who": "bayu",
           "text": "Efek apa? Aku nggak pakai efek. Ini konten murni!",
-          "emo": "smug",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "pamer, belum sadar",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer, belum sadar",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -436,9 +436,9 @@
         {
           "who": "bayu",
           "text": "Eh, Kak! Kakak yang komentar tadi? Boleh minta wawancara eksklusif?",
-          "emo": "happy",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "sok ramah, belum sadar itu hantu",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sok ramah, belum sadar itu hantu",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -456,9 +456,9 @@
         {
           "who": "udin",
           "text": "Berarti itu... asli, Bang.",
-          "emo": "shock",
+          "emo": "scared",
           "gesture": "shock",
-          "dir": "sangat takut, lambat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sangat takut, lambat",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -495,7 +495,7 @@
         {
           "who": "bayu",
           "text": "LARIII!",
-          "emo": "shock",
+          "emo": "scared",
           "gesture": "shock",
           "dir": "berteriak panik sekeras-kerasnya",
           "sfx": "",
@@ -682,7 +682,7 @@
           "text": "Bang, kita sembunyi di sini aja. Udin capek lari.",
           "emo": "sad",
           "gesture": "clasp",
-          "dir": "ngos-ngosan, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -704,7 +704,7 @@
           "text": "Din, hantunya beneran! Tadi aku ngajak wawancara hantu!",
           "emo": "shock",
           "gesture": "facepalm_r",
-          "dir": "baru sadar, ngos-ngosan",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, baru sadar, ngos-ngosan",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -772,9 +772,9 @@
         {
           "who": "bayu",
           "text": "Guys, lihat! Penontonnya masih sepuluh! Mereka setia sampai mati!",
-          "emo": "happy",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "pamer walau ngos-ngosan",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer walau ngos-ngosan",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -823,7 +823,7 @@
           "text": "Bang... HP Abang kedip-kedip merah.",
           "emo": "worried",
           "gesture": "point_l",
-          "dir": "takut, pelan",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, pelan",
           "sfx": "",
           "enter": false,
           "exit": false

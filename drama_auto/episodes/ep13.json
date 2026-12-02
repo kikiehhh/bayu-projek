@@ -389,7 +389,7 @@
           "text": "Mas, nggak usah musik juga nggak apa-apa...",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "sopan, agak takut",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sopan, agak takut",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -847,7 +847,7 @@
           "text": "Bang, Mas Suzuki nggak nungguin kita?",
           "emo": "worried",
           "gesture": "point_r",
-          "dir": "takut ditinggal, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut ditinggal, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false

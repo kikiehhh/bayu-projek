@@ -164,7 +164,7 @@
         {
           "who": "bayu",
           "text": "GUYS, INI BUKAN SETTINGAN! KAMI BENERAN DIKEJAR!",
-          "emo": "shock",
+          "emo": "scared",
           "gesture": "phone_r",
           "dir": "berteriak sambil berlari, panik",
           "sfx": "",
@@ -192,9 +192,9 @@
         {
           "who": "udin",
           "text": "BANG, UDIN NGGAK BISA LARI KENCANG! PERUT UDIN BERAT!",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "clasp",
-          "dir": "berteriak ngos-ngosan, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ngos-ngosan, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -202,9 +202,9 @@
         {
           "who": "bayu",
           "text": "BAYANGIN DI DEPAN ADA COKELAT, DIN!",
-          "emo": "happy",
+          "emo": "scared",
           "gesture": "point_r",
-          "dir": "berteriak menyemangati",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak menyemangati",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -212,9 +212,9 @@
         {
           "who": "udin",
           "text": "COKELAAAT!",
-          "emo": "happy",
+          "emo": "scared",
           "gesture": "fist_up",
-          "dir": "berteriak semangat, suara berat menggema",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak semangat, suara berat menggema",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -236,9 +236,9 @@
         {
           "who": "bayu",
           "text": "GUYS, KALAU AKU NGGAK SELAMAT, CHANNEL INI WARISAN BUAT UDIN!",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "berteriak dramatis",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak dramatis",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -248,7 +248,7 @@
           "text": "UDIN NGGAK MAU WARISAN, BANG! UDIN MAU COKELAT!",
           "emo": "angry",
           "gesture": "cross",
-          "dir": "berteriak, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -485,9 +485,9 @@
         {
           "who": "udin",
           "text": "ITU ANGKOT MAS SUZUKI, BANG! ANGKOTNYA JOGET!",
-          "emo": "happy",
+          "emo": "scared",
           "gesture": "point_l",
-          "dir": "BERTERIAK keras karena musik angkot sangat kencang, senang",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, BERTERIAK keras karena musik angkot sangat kencang, senang",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -496,9 +496,9 @@
         {
           "who": "bayu",
           "text": "MAS SUZUKI! TOLONG! EH, JANGAN BERHENTI, LIVE-KU BELUM NYALA!",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "BERTERIAK keras karena musik angkot sangat kencang",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, BERTERIAK keras karena musik angkot sangat kencang",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -527,7 +527,7 @@
           "text": "Mbak, fokus! Kita ini lagi kejar-kejaran!",
           "emo": "angry",
           "gesture": "explain",
-          "dir": "protes, cepat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, protes, cepat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -547,10 +547,11 @@
           "text": "Nyambung! Nyambung! Anjir, coy, penonton tembus empat! Bakalan jadi miliarder nih!",
           "emo": "happy",
           "gesture": "fist_up",
-          "dir": "teriak girang berlebihan",
+          "dir": "teriak girang berlebihan di tengah ketegangan",
           "sfx": "phone_on",
           "enter": false,
           "exit": false,
+          "beat": "joy",
           "before": [
             {
               "do": "music",
@@ -584,9 +585,9 @@
         {
           "who": "udin",
           "text": "Empat, Bang? Tadi sepuluh.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "scratch_r",
-          "dir": "polos, menghitung jari",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, polos, menghitung jari",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -594,9 +595,9 @@
         {
           "who": "bayu",
           "text": "Itu namanya penonton premium, Din! Dan subscriber tujuh belas!",
-          "emo": "smug",
+          "emo": "scared",
           "gesture": "akimbo",
-          "dir": "sombong",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sombong",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -614,9 +615,9 @@
         {
           "who": "udin",
           "text": "Cepat, Bang! Ayo!",
-          "emo": "shock",
+          "emo": "scared",
           "gesture": "point_r",
-          "dir": "teriak, menarik tangan Bayu, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, teriak, menarik tangan Bayu, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -733,7 +734,7 @@
           "text": "Din, kamu kuat juga ya narik aku. Kamu atlet?",
           "emo": "shock",
           "gesture": "explain",
-          "dir": "ngos-ngosan, kagum",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, kagum",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -835,7 +836,7 @@
           "text": "Bang, Udin lapar. Lari bikin lapar.",
           "emo": "sad",
           "gesture": "clasp",
-          "dir": "lemas, suara berat",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, lemas, suara berat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -853,9 +854,9 @@
         {
           "who": "udin",
           "text": "Empat, Bang. Bonus lari.",
-          "emo": "smug",
+          "emo": "scared",
           "gesture": "fist_up",
-          "dir": "menawar polos",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, menawar polos",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -875,7 +876,7 @@
           "text": "Bang, ini jalan buntu.",
           "emo": "worried",
           "gesture": "point_l",
-          "dir": "pelan, takut",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
           "sfx": "",
           "enter": false,
           "exit": false

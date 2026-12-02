@@ -125,7 +125,7 @@ def check_script(ep, names=None):
             for c in sc.get("cast") or []:
                 if c not in around and c not in walkers and c not in GHOSTS:
                     probs.append(f"(d) scene {si}: '{c}' appears in a silent scene without being introduced")
-    return probs
+    return probs + check_expressions(ep) + check_captions(ep)
 
 
 def auto_fix(ep, names=None, places=None):
@@ -190,7 +190,81 @@ def auto_fix(ep, names=None, places=None):
                 sc["cast"] = [c for c in sc["cast"] if c not in drop]
                 sc["steps"] = [x for x in sc.get("steps") or [] if x.get("who") not in drop]
                 fixes.append(f"scene {si}: removed unexplained silent extras {drop}")
+    fixes += fix_expressions(ep)
     return fixes
+
+
+# ------------------------------------------------------------------ (f) the face matches the emotion (BT-40 t711u)
+FEAR_RX = _rx(r"(panik|takut|ketakutan|tolong|dikejar|ngos-?ngosan|merinding|kabur|lari+\b|terengah|teriak ketakutan|ngeri|jangan dekat)")
+SAD_RX = _rx(r"(sedih|nangis|menangis|terisak)")
+FEAR_OK = {"scared", "shock", "worried", "angry", "sad"}
+CALM_EXPR = {"happy", "smug", "normal", "talk"}
+PANIC_DIR = "panik ketakutan, napas terengah-engah, berteriak cepat"
+
+
+def _chase_scene(sc):
+    st = _steps(sc)
+    return any(x.get("do") == "fx" and x.get("kind") == "chase" for x in st) or \
+        any(x.get("do") == "music" and x.get("track") == "chase_ngeri" for x in st)
+
+
+def _fear_line(l, sc):
+    if l.get("who") in GHOSTS or (l.get("beat") == "joy" and l.get("emo") in ("happy", "shock")):
+        return False   # ghosts, and an explicitly written joy beat (e.g. the live reconnects mid-chase)
+    blob = f"{l.get('text', '')} {l.get('dir', '')}"
+    return bool(FEAR_RX.search(blob)) or _chase_scene(sc)
+
+
+def check_expressions(ep):
+    """(f) no smile / neutral face on a fear, panic or chase line; no grin on a sad line."""
+    probs = []
+    for si, sc in enumerate(ep.get("scenes") or []):
+        for li, l in enumerate(sc.get("lines") or []):
+            emo = l.get("emo", "talk")
+            if _fear_line(l, sc) and emo not in FEAR_OK:
+                probs.append(f"(f) scene {si} line {li} {l.get('who')}: '{emo}' face on a fear/panic line: '{l.get('text', '')[:40]}'")
+            elif SAD_RX.search(f"{l.get('text', '')} {l.get('dir', '')}") and emo in ("happy", "smug"):
+                probs.append(f"(f) scene {si} line {li} {l.get('who')}: '{emo}' face on a sad line")
+    return probs
+
+
+def fix_expressions(ep):
+    """Fear/panic/chase lines get the scared face (wide eyes, scream mouth, sweat) and a panicked,
+    breathless, shouting delivery note for the Gemini voice."""
+    fixes = []
+    for si, sc in enumerate(ep.get("scenes") or []):
+        for li, l in enumerate(sc.get("lines") or []):
+            if not _fear_line(l, sc):
+                continue
+            if l.get("emo") not in FEAR_OK or (_chase_scene(sc) and l.get("emo") in ("worried", "shock")):
+                fixes.append(f"scene {si} line {li}: face {l.get('emo')} -> scared")
+                l["emo"] = "scared"
+            d = l.get("dir") or ""
+            if "terengah" not in d and "panik" not in d:
+                l["dir"] = (PANIC_DIR + (", " + d if d else ""))[:160]
+    return fixes
+
+
+# ------------------------------------------------------------------ (g) no event told only by a caption (t712u)
+VISUAL_DOS = {"react", "walk", "fx", "ghost", "sit", "stand"}
+
+
+def check_captions(ep):
+    """A caption may comment on an action but never replace it: every caption step needs a real visual
+    step (react/walk/fx/ghost/sit/stand) right next to it (within 2 steps) in the same list."""
+    probs = []
+    for si, sc in enumerate(ep.get("scenes") or []):
+        lists = [("steps", sc.get("steps") or [])] + \
+                [(f"line {li}", (l.get("before") or []) + (l.get("after") or [])) for li, l in enumerate(sc.get("lines") or [])]
+        for where, st in lists:
+            st = [x for x in st if isinstance(x, dict)]
+            for i, x in enumerate(st):
+                if x.get("do") != "caption":
+                    continue
+                near = st[max(0, i - 2):i] + st[i + 1:i + 3]
+                if not any(n.get("do") in VISUAL_DOS for n in near) and not (where != "steps"):
+                    probs.append(f"(g) scene {si} {where}: caption '{str(x.get('text', ''))[:40]}' has no on-screen action next to it")
+    return probs
 
 
 # ------------------------------------------------------------------ (b) geometry on the compiled timeline

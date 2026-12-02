@@ -342,6 +342,8 @@ EXPR = {
     "smug": dict(eye=0.55, pup=1.45, brow=(0.5, 6), mouth="smirk"),
     "worried": dict(eye=1.0, pup=1.3, brow=(1.5, -12), mouth="wavy"),
     "talk": dict(eye=1.0, pup=1.55, brow=(0.6, 0), mouth="smile0"),
+    # BT-40: real fear/panic face - wide eyes, tiny pupils, brows up + pinched, mouth open screaming, sweat
+    "scared": dict(eye=1.35, pup=0.8, brow=(3.4, -15), mouth="scream", sweat=True),
 }
 
 
@@ -746,11 +748,17 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.line([(mx - 2.6, my), (mx + 1.0, my - 0.2), (mx + 3.0, my - 1.4)], INK, 0.65)
         elif base == "wavy":
             cv.line([(mx - 3, my), (mx - 1.5, my - 0.7), (mx, my), (mx + 1.5, my - 0.7), (mx + 3, my)], INK, 0.6)
+        elif base == "scream":
+            cv.ell(mx, my + 1.4, 2.7, 3.4, mfill, INK, 0.6)
+            cv.ell(mx, my + 3.0, 1.6, 1.2, tongue)
+            cv.rrect(mx - 2.0, my - 1.9, mx + 2.0, my - 1.2, 0.3, (255, 255, 255))
     else:
         mouth = min(5, mouth)
         w = [0, 1.9, 2.4, 2.9, 3.3, 3.7][mouth] * (1.15 if base == "grin" else 1.0)
         h = [0, 0.9, 1.7, 2.5, 3.2, 3.9][mouth] * (1.25 if base in ("o",) else 1.0)
-        if base in ("frown", "wavy", "o"):
+        if base == "scream":   # screaming while talking: always wide open
+            w, h = max(w, 2.7), max(h, 3.4) * 1.15
+        if base in ("frown", "wavy", "o", "scream"):
             cv.ell(mx, my + 0.8, w * (0.8 if base == "o" else 0.9), h * 0.9, mfill, INK, 0.55)
             if mouth >= 3:
                 cv.ell(mx, my + 0.8 + h * 0.45, w * 0.5, h * 0.3, tongue)
@@ -762,6 +770,13 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             if mouth >= 2:
                 cv.poly([(mx - w * 0.9, my - h * 0.3), (mx + w * 0.9, my - h * 0.3),
                          (mx + w * 0.8, my - h * 0.02), (mx - w * 0.8, my - h * 0.02)], (255, 255, 255))
+    if E.get("sweat") and layer == "front":   # cold-sweat drops on the temple + forehead lines
+        for sx_, sy_, sc_ in ((rx - 2.6, hy - 6.0, 1.0), (rx - 0.6, hy - 1.0, 0.7)):
+            x_ = sx_ + fx * 0.6
+            cv.poly(spline([(x_, sy_ - 2.6 * sc_), (x_ + 1.3 * sc_, sy_ + 0.4 * sc_), (x_, sy_ + 1.6 * sc_),
+                            (x_ - 1.3 * sc_, sy_ + 0.4 * sc_)], 4, closed=True), (150, 210, 255), INK, 0.35)
+        for k_ in range(2):
+            cv.arc(fx, hy - ry + 6.0 + k_ * 1.4, 3.2 - k_ * 0.6, 0.6, 200, 340, shade(skin, 0.6), 0.4)
     if ch.get("stache") == "gray":
         cv.poly([(mx - 4.6, my - 1.6), (mx - 0.5, my - 3.6), (mx + 0.5, my - 3.6), (mx + 4.6, my - 1.6),
                  (mx + 3.6, my - 0.6), (mx, my - 2.2), (mx - 3.6, my - 0.6)], (196, 194, 188))
