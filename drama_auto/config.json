@@ -85,7 +85,8 @@
     "bengkel",
     "kantor_rw",
     "kuburan",
-    "rumah_angker"
+    "rumah_angker",
+    "depan_gedung_tua"
   ],
   "tts_keys": [
     "GEMINI_API_KEY_2",

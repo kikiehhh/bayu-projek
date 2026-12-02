@@ -216,7 +216,7 @@
    "set": "jalan_angkot",
    "time": "night",
    "kind": "silent",
-   "card": "",
+   "card": "MALAM ITU...",
    "cast": [
     "bayu",
     "udin",
@@ -226,31 +226,38 @@
    "steps": [
     {
      "do": "caption",
-     "text": "SEMUA NAIK ANGKOT GOYANG...",
      "dur": 2.4,
-     "sfx": "whoosh"
+     "emo": "normal",
+     "sfx": "whoosh",
+     "text": "SEMUA NAIK ANGKOT GOYANG..."
     },
     {
      "do": "react",
+     "dur": 1.4,
      "who": "udin",
      "emo": "worried",
-     "dur": 1.4,
      "gesture": "clasp",
      "sfx": "gulp"
     },
     {
      "do": "board",
+     "dur": 2.0,
      "who": "suzuki",
+     "emo": "normal",
      "to": "pintu_supir"
     },
     {
      "do": "board",
+     "dur": 2.0,
      "who": "udin",
+     "emo": "normal",
      "to": "pintu_geser"
     },
     {
      "do": "board",
+     "dur": 2.0,
      "who": "bayu",
+     "emo": "normal",
      "to": "pintu_geser"
     }
    ]
@@ -265,33 +272,37 @@
    "steps": [
     {
      "do": "caption",
-     "text": "ANGKOT GOYANG MELAJU...",
-     "dur": 2.4
+     "dur": 2.4,
+     "emo": "normal",
+     "text": "ANGKOT GOYANG MELAJU..."
     },
     {
      "do": "fx",
-     "kind": "angkot_pass",
      "dur": 3.2,
-     "wait": true,
+     "emo": "normal",
+     "sfx": "horn",
+     "kind": "angkot_pass",
      "x0": -800,
      "x1": 2800,
      "y": 1040,
-     "sfx": "horn"
+     "wait": true
     },
     {
      "do": "caption",
-     "text": "...UGAL-UGALAN",
      "dur": 2.4,
-     "sfx": "brake"
+     "emo": "normal",
+     "sfx": "brake",
+     "text": "...UGAL-UGALAN"
     },
     {
      "do": "fx",
-     "kind": "angkot_pass",
      "dur": 2.6,
-     "wait": true,
+     "emo": "normal",
+     "kind": "angkot_pass",
      "x0": 2800,
      "x1": -800,
-     "y": 1040
+     "y": 1040,
+     "wait": true
     }
    ],
    "lines": []
@@ -727,6 +738,16 @@
        "wait": false,
        "offset": 0.0
       }
+     ],
+     "before": [
+      {
+       "do": "fx",
+       "kind": "angkot_drift",
+       "dur": 2.6,
+       "sfx": "skid",
+       "wait": false,
+       "mode": "drift"
+      }
      ]
     }
    ],
@@ -746,7 +767,7 @@
   },
   {
    "kind": "silent",
-   "set": "jalan",
+   "set": "depan_gedung_tua",
    "time": "night",
    "mood": "fun",
    "card": "DEPAN GEDUNG TUA...",
@@ -757,69 +778,52 @@
    "steps": [
     {
      "do": "caption",
-     "text": "SAMPAI JUGA...",
      "dur": 2.4,
-     "sfx": "brake"
+     "emo": "normal",
+     "sfx": "brake",
+     "text": "SAMPAI JUGA..."
     },
     {
      "do": "walk",
+     "dur": 1.8,
      "who": "bayu",
-     "to": "left",
-     "dur": 1.8
+     "emo": "normal",
+     "to": "left"
     },
     {
      "do": "walk",
-     "who": "udin",
-     "to": "right",
      "dur": 2.0,
-     "sfx": "thump"
+     "who": "udin",
+     "emo": "normal",
+     "sfx": "thump",
+     "to": "right"
     },
     {
      "do": "react",
+     "dur": 1.4,
      "who": "bayu",
      "emo": "worried",
-     "dur": 1.4,
      "gesture": "facepalm_r"
     },
     {
      "do": "react",
+     "dur": 1.4,
      "who": "udin",
      "emo": "worried",
-     "dur": 1.4,
      "gesture": "clasp",
      "sfx": "gulp"
     },
     {
      "do": "caption",
-     "text": "...DENGAN KEPALA PUSING",
-     "dur": 2.4
-    },
-    {
-     "do": "fx",
-     "kind": "angkot_pass",
-     "dur": 3.6,
-     "wait": true,
-     "x0": 900,
-     "x1": 2900,
-     "y": 1040,
-     "ease": "in",
-     "sfx": "horn"
-    },
-    {
-     "do": "music",
-     "track": "dj_funkot_ugal",
-     "label": "",
-     "gain": 1.0,
-     "mode": "pass",
-     "dur": 5.0,
-     "wait": false,
-     "offset": 0.0
+     "dur": 2.4,
+     "emo": "normal",
+     "text": "...DENGAN KEPALA PUSING"
     }
    ],
    "lines": []
   },
   {
-   "set": "jalan",
+   "set": "depan_gedung_tua",
    "time": "night",
    "card": "",
    "cast": [
@@ -934,5 +938,6 @@
   "total": 5
  },
  "written_wita": "2026-12-02 23:30",
- "author": "owner arc (BT-40)"
+ "author": "owner arc (BT-40)",
+ "thumb_layout": 1
 }

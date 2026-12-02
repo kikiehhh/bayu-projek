@@ -400,7 +400,7 @@
   },
   {
    "kind": "silent",
-   "set": "jalan",
+   "set": "depan_gedung_tua",
    "time": "night",
    "mood": "fun",
    "card": "DI DEPAN GEDUNG TUA...",
@@ -457,7 +457,7 @@
    "lines": []
   },
   {
-   "set": "jalan",
+   "set": "depan_gedung_tua",
    "time": "night",
    "card": "",
    "cast": [

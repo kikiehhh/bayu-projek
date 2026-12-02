@@ -170,8 +170,59 @@ def set_taman(p):
     _plant(p, 80, 860, 1.2)
 
 
-MORE = {"gedung_tua": set_gedung_tua, "pasar": set_pasar, "kampus": set_kampus, "kelurahan": set_kelurahan,
+def set_depan_gedung_tua(p):
+    """Street in front of the abandoned old cinema (BIOSKOP KENCANA): cracked facade, dead marquee,
+    boarded doors, one flickering lamp. Same road band as `jalan` so angkot passes line up."""
+    p.vgrad(0, 830, (120, 150, 190), (196, 206, 214))
+    # neighbours (dim, far)
+    for x, top in ((-60, 420), (1660, 400)):
+        p.rect(x, top, x + 330, 820, (176, 168, 160), INK, 4)
+        p.poly([(x - 24, top), (x + 165, top - 90), (x + 354, top)], (120, 70, 60), INK, 4)
+    # facade
+    p.rect(300, 150, 1620, 820, (150, 140, 128), INK, 6)
+    for x in range(300, 1620, 120):
+        p.rect(x, 150, x + 60, 820, (142, 132, 120), None)
+    p.rect(300, 150, 1620, 820, None, INK, 6)
+    p.poly([(280, 150), (960, 60), (1640, 150)], (122, 110, 98), INK, 6)
+    rnd = random.Random(11)
+    for _ in range(18):   # cracks / stains
+        x, y = rnd.randint(330, 1590), rnd.randint(180, 760)
+        p.line([(x, y), (x + rnd.randint(-30, 30), y + 50), (x + rnd.randint(-40, 40), y + 110)], (92, 84, 76), 3)
+    # dead marquee sign with missing letters
+    p.rect(520, 200, 1400, 330, (70, 60, 62), INK, 6, 10)
+    for i, ch in enumerate("BIOSKOP KENCANA"):
+        if ch == " " or i in (3, 10):
+            continue
+        p.text(568 + i * 56, 266, ch, 62, (236, 214, 150) if i % 4 else (150, 136, 110), stroke=3)
+    for i in range(14):
+        p.ell(540 + i * 62, 212, 7, 7, (90, 86, 80) if i % 3 else (250, 230, 150), INK, 2)
+    # broken upper windows
+    for x0 in (400, 1340):
+        p.rect(x0, 380, x0 + 180, 560, (60, 64, 84), INK, 5)
+        p.line([(x0 + 90, 380), (x0 + 90, 560)], INK, 4); p.line([(x0, 470), (x0 + 180, 470)], INK, 4)
+        p.poly([(x0 + 100, 380), (x0 + 180, 380), (x0 + 180, 450)], (30, 30, 40), INK, 3)
+    # boarded entrance doors
+    p.rect(760, 470, 1160, 820, (60, 46, 40), INK, 6)
+    p.line([(960, 470), (960, 820)], INK, 5)
+    for y, tilt in ((560, 26), (690, -22)):
+        p.poly([(730, y), (1190, y + tilt), (1190, y + tilt + 34), (730, y + 34)], (150, 112, 70), INK, 4)
+    p.text(960, 780, "DILARANG MASUK", 28, (240, 236, 220), stroke=3)
+    # cobweb corners + a crooked lamp post
+    for (x, sx) in ((300, 1), (1620, -1)):
+        for k in range(1, 4):
+            p.line([(x, 150 + k * 50), (x + sx * k * 60, 150)], (222, 222, 226), 2)
+    p.rect(1700, 380, 1714, 830, (60, 60, 66), INK, 3)
+    p.ell(1690, 380, 34, 16, (250, 226, 150), INK, 3)
+    # sidewalk + road (same band as `jalan`)
+    p.rect(0, 820, 1920, 1080, (120, 120, 126), None)
+    p.rect(0, 810, 1920, 840, (200, 196, 188), INK, 4)
+    for x in range(40, 1920, 260):
+        p.rect(x, 960, x + 140, 976, (240, 240, 230), None)
+    _plant(p, 230, 840, 0.7)
+
+
+MORE = {"gedung_tua": set_gedung_tua, "depan_gedung_tua": set_depan_gedung_tua, "pasar": set_pasar, "kampus": set_kampus, "kelurahan": set_kelurahan,
         "taman": set_taman}
 SETS.update(MORE)
-ROOMS = {"gedung_tua": "indoor", "pasar": "outdoor", "kampus": "outdoor", "kelurahan": "indoor", "taman": "outdoor"}
+ROOMS = {"gedung_tua": "indoor", "depan_gedung_tua": "outdoor", "pasar": "outdoor", "kampus": "outdoor", "kelurahan": "indoor", "taman": "outdoor"}
 LAMPS = {"gedung_tua": (960, 215), "kelurahan": (960, 60)}

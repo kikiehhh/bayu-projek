@@ -567,7 +567,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     for f_ in fixes:
         log(f"  satpam auto-fix: {f_}")
     mp4 = OUT / f"{out_id}.mp4"
-    workers = str(max(2, os.cpu_count() or 2))
+    workers = str(int(os.environ.get("DRAMA_WORKERS") or max(2, os.cpu_count() or 2)))
     held = sp["script_problems"] + asr_probs
     rc = None
     if not held:
