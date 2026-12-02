@@ -97,5 +97,28 @@ class BaseIdTest(unittest.TestCase):
         self.assertEqual(P.base_episode_id("ep10_repaired"), "ep10")
 
 
+class PublicNumberAndWithdrawnTest(unittest.TestCase):
+    def test_public_numbers_skip_withdrawn_ep10_ep11(self):
+        import drama_auto_number as N
+        self.assertEqual(N.public_eps_number("ep09"), 9)
+        self.assertEqual(N.public_eps_number("ep10"), 10)
+        self.assertEqual(N.public_eps_number("ep11"), 11)
+        self.assertEqual(N.public_eps_number("ep12"), 10)
+        self.assertEqual(N.public_eps_number("ep13"), 11)
+        self.assertEqual(N.public_eps_number("short_ep12"), 10)
+        self.assertTrue(N.is_withdrawn("ep10") and N.is_withdrawn("short_ep11"))
+        self.assertFalse(N.is_withdrawn("ep12"))
+
+    def test_withdrawn_never_ready_even_if_not_in_done(self):
+        import drama_auto_number as N
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            meta = _meta(tmp, "ep10", "ep11", "ep12")
+            assets = {"ep10.mp4", "ep11.mp4", "ep12.mp4"}
+            # even if someone dropped them from published.json (`done` empty), they stay blocked
+            self.assertTrue(N.is_withdrawn("ep10"))
+            self.assertEqual(P.ready_episode_ids(meta, assets, done=set()), ["ep12"])
+
+
 if __name__ == "__main__":
     unittest.main()

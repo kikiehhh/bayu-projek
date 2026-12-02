@@ -196,7 +196,8 @@ def check_script(ep, names=None):
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
         if si > 0:
             prev = scenes[si - 1]
-            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip():
+            boarded = any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black"
+            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded:
                 probs.append(f"(d) scene {si}: place changes {prev.get('set')} -> {sc.get('set')} without a card")
         if sc.get("kind") == "silent":
             around = set()
@@ -257,7 +258,9 @@ def auto_fix(ep, names=None, places=None):
                 if step:
                     l.setdefault("after", []).insert(0, step)
                     fixes.append(f"scene {si} line {li}: added {step['do']}:{step.get('kind', step.get('track'))} for '{name}'")
-        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip():
+        prev = scenes[si - 1] if si > 0 else None
+        boarded = bool(prev) and (any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black")
+        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded:
             nm = places.get(sc.get("set"), sc.get("set", "")).upper()
             sc["card"] = (f"DI {nm}..." if nm else "KEMUDIAN...")[:60]
             fixes.append(f"scene {si}: card '{sc['card']}' added (place change)")
@@ -596,7 +599,7 @@ def check_sfx(epc):
         ch = _changes(S, a, b)
         walks = _walk_on(S, a, b)
         if cls == "impact":
-            ok = bool(kinds & {"shake", "impact", "stars", "angkot_pass", "punch"} or walks
+            ok = bool(kinds & {"shake", "impact", "stars", "angkot_pass", "punch", "angkot_door"} or walks
                       or any(k == "pose" or (k == "expr" and v in ("shock", "angry", "sad", "worried")) for _c, k, v in ch))
         elif cls == "vehicle":
             ok = bool(kinds & VEHICLE_FX) or S["bg"] == "angkot_dalam"
@@ -614,7 +617,7 @@ def check_sfx(epc):
         elif cls == "water":
             ok = "spray" in kinds
         elif cls == "door":
-            ok = bool(walks or ch or "exclaim" in kinds)
+            ok = bool(walks or ch or "exclaim" in kinds or "angkot_door" in kinds)
         else:   # accent: somebody visibly reacts (expression/gesture/pose/prop change) or an fx pops
             ok = bool(ch or walks or [f for f in fxs if f["t0"] >= a - 0.4 and f["kind"] not in ("text",)])
         if ok:

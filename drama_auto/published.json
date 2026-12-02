@@ -119,7 +119,11 @@
       "title": "Bisakah Bayu Menggantikan Bu Darmi Mengurus Kosan Seharian? | Bayu Vlog Eps. 10",
       "published_wita": "2026-12-02 12:33",
       "thumbnail": "ok",
-      "playlist": "PLPFSZajMMVic"
+      "playlist": "PLPFSZajMMVic",
+      "withdrawn": true,
+      "never_reupload": true,
+      "withdrawn_wita": "2026-12-03 01:21",
+      "withdrawn_note": "Deleted from YouTube on purpose so the Udin & Suzuki arc (internal ep12+) continues after Eps. 9 as public Eps. 10 onward. Never re-upload."
     },
     {
       "episode_id": "short_ep06",
@@ -136,7 +140,33 @@
       "title": "Hari Kedua Jadi Ibu Kos Malah Bikin Seisi Kosan Ngamuk | Bayu Vlog Eps. 11",
       "published_wita": "2026-12-02 19:53",
       "thumbnail": "ok",
-      "playlist": "PLPFSZajMMVic"
+      "playlist": "PLPFSZajMMVic",
+      "withdrawn": true,
+      "never_reupload": true,
+      "withdrawn_wita": "2026-12-03 01:21",
+      "withdrawn_note": "Deleted from YouTube on purpose so the Udin & Suzuki arc (internal ep12+) continues after Eps. 9 as public Eps. 10 onward. Never re-upload."
+    },
+    {
+      "episode_id": "short_ep10",
+      "video_id": "",
+      "url": "",
+      "title": "Bayu Nekat Nantang Bu Darmi! | Bayu Vlog Eps. 10 #Shorts",
+      "source_episode": "ep10",
+      "withdrawn": true,
+      "never_reupload": true,
+      "withdrawn_wita": "2026-12-03 01:21",
+      "withdrawn_note": "Source episode was withdrawn; this Short must never be uploaded."
+    },
+    {
+      "episode_id": "short_ep11",
+      "video_id": "",
+      "url": "",
+      "title": "Ibu Kos Gagal Dilabrak Saingan! | Bayu Vlog Eps. 11 #Shorts",
+      "source_episode": "ep11",
+      "withdrawn": true,
+      "never_reupload": true,
+      "withdrawn_wita": "2026-12-03 01:21",
+      "withdrawn_note": "Source episode was withdrawn; this Short must never be uploaded."
     }
   ]
 }

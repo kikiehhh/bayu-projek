@@ -9,7 +9,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow"}
+BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow", "angkot_door"}
 FRONT_FX = {"floor_label", "now_playing", "live_hud", "phone_dead", "zzz", "chase", "heart_count", "spray"}
 from pathlib import Path
 
@@ -45,6 +45,52 @@ def _music_notes(d, x, y, t, s, n=4):
         d.line([nx + 12 * s, ny - 50 * s, nx + 32 * s, ny - 38 * s], fill=INK + (a,), width=max(1, int(5 * s)))
 
 
+def door_amount(u):
+    """0-0.29 open, 0.29-0.61 hold fully open (character steps in), 0.61-1 close."""
+    u = max(0.0, min(1.0, float(u)))
+    if u < 0.29:
+        return (u / 0.29) ** 0.7
+    if u < 0.61:
+        return 1.0
+    return 1.0 - ((u - 0.61) / 0.39) ** 0.8
+
+
+def _parked_blit(frame, cam, bg, doors=None, layer="full"):
+    """Paint the live parked LAMBORGINI (same pose as the baked plate) with animated doors.
+    layer='full' covers the baked closed van; layer='doors' is just the moving panels (in front of riders)."""
+    import drama_angkot_art as AA
+    park = AA.parked_of(bg)
+    if not park:
+        return
+    x, y, s = park
+    cx, cy, z = cam
+    sc = AA.PARK_SCALE * s * z
+    if layer == "doors":
+        if not doors or max(doors.values()) < 0.02:
+            return
+        _spr, panel = AA.angkot_sprite(sc, 0.0, doors=doors, split=True)
+        spr = panel
+    else:
+        spr = AA.angkot_sprite(sc, 0.0, doors=doors or {})
+    px, py, _m, _sc0 = AA.parked_paste(x, y, s)
+    sx = int((px - cx) * z + frame.size[0] / 2)
+    sy = int((py - cy) * z + frame.size[1] / 2)
+    if frame.mode == "RGBA":
+        frame.alpha_composite(spr, (sx, sy))
+    else:
+        frame.paste(spr, (sx, sy), spr)
+
+
+def _doors_from_fx(f, t):
+    u = 0.0 if f["t1"] <= f["t0"] else (t - f["t0"]) / (f["t1"] - f["t0"])
+    a = door_amount(u)
+    which = (f.get("p") or {}).get("door") or "geser"
+    if which in ("both", "all"):
+        return {"geser": a, "supir": a}
+    key = "supir" if "supir" in str(which) else "geser"
+    return {key: a}
+
+
 def draw_back(frame, f, t, u, cam, bg):
     """Back-layer fx (behind the characters), world coords via cam=(cx, cy, z)."""
     cx, cy, z = cam
@@ -53,7 +99,9 @@ def draw_back(frame, f, t, u, cam, bg):
 
     def scr(x, y):
         return (x - cx) * z + W / 2, (y - cy) * z + H / 2
-    if k == "angkot_pass":
+    if k == "angkot_door":
+        _parked_blit(frame, cam, bg, doors=_doors_from_fx(f, t), layer="full")
+    elif k == "angkot_pass":
         x0, x1 = float(p.get("x0", -700)), float(p.get("x1", 2600))
         gy = float(p.get("y", 1010))
         sc = float(p.get("scale", 0.95))
@@ -203,6 +251,10 @@ def draw_front(frame, f, t, u, anchors, fonts):
 
     def txt(xy, s, font, fill, stroke=5, anchor="mm"):
         d.text(xy, s, font=font, fill=fill[:3] + (A,), anchor=anchor, stroke_width=stroke, stroke_fill=INK + (A,))
+    if k == "angkot_door_fg":
+        cam = (anchors or {}).get("_cam") or (960, 540, 1.0)
+        _parked_blit(frame, cam, (f.get("p") or {}).get("bg") or "", doors=_doors_from_fx(f, t), layer="doors")
+        return
     if k == "floor_label":
         # BT-40 t749u: lift-style floor plate ("LANTAI 2") that drops in when the characters arrive on a new floor
         txt_ = str(p.get("text", "LANTAI 2"))[:14]

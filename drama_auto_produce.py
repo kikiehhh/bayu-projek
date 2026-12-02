@@ -277,14 +277,23 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                 occ[c] = off
                 beats += [("cam", "wide"), ("walk", c, off, 1.6, False)]
             prev = c
-        if si == len(ep["scenes"]) - 1:
+        travel = [b for b in beats if b[0] == "travel_card"]
+        beats = [b for b in beats if b[0] != "travel_card"]
+        boarded = any(b[0] == "fx" and b[1] == "angkot_door" for b in beats)
+        if si == len(ep["scenes"]) - 1 and not travel:
             beats += [("sfx", "whoosh"), ("wait", 0.3), ("fx", "bersambung", None, 3.0, {}), ("wait", 2.2)]
-        else:
+        elif not boarded and not travel:
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
+        # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
-        scenes.append(dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats))
+        scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if boarded and not travel:
+            scn["hard_cut"] = True
+        scenes.append(scn)
+        for tr in travel:
+            scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
     scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=DAY_MUSIC[num % len(DAY_MUSIC)]))
@@ -594,7 +603,9 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     if gaps:
         qa["problems"].append("silence/hiss gaps >3s: " + QA.format_gaps(gaps))
     qa["ok"] = not qa["problems"]
-    thumb = thumbnail(ep, num, OUT / f"{out_id}_thumb.png")
+    import drama_auto_number as EN
+    pub_n = EN.public_eps_number(epid if write_meta else out_id, num)
+    thumb = thumbnail(ep, pub_n, OUT / f"{out_id}_thumb.png")
     jsave(OUT / f"{out_id}_qa.json", qa)
     log(f"  QA {out_id}: {qa}")
     if not qa["ok"]:
@@ -608,7 +619,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         raise RuntimeError(f"duration {dur:.0f}s after human outro is too long")
     log(f"  human outro appended, now {dur:.1f}s")
     meta = dict(episode_id=epid,
-                title=f"{ep['yt_title'][:70]} | Bayu Vlog Eps. {num}",
+                title=f"{ep['yt_title'][:70]} | Bayu Vlog Eps. {pub_n}",
                 description=(ep["description"] + "\n\n" + ep["end_question"].capitalize() + " Tulis di kolom komentar!\n\n"
                              "Bayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos "
                              "galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\n"
@@ -627,11 +638,11 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
             raise RuntimeError("short skipped for repair render")
         import drama_auto_short as SH
         sp = OUT / f"short_{out_id}.mp4"
-        info = SH.make_short(ep, num, mp4, OUT / f"{out_id}_marks.json", sp, log=log)
+        info = SH.make_short(ep, pub_n, mp4, OUT / f"{out_id}_marks.json", sp, log=log)
         hook = info["hook"].title()
         sid = f"short_{out_id}"
         smeta = dict(episode_id=sid, source_episode=epid if write_meta else out_id, kind="short",
-                     title=f"{hook} | Bayu Vlog Eps. {num} #Shorts"[:100],
+                     title=f"{hook} | Bayu Vlog Eps. {pub_n} #Shorts"[:100],
                      description=(f"{ep['description']}\n\nEpisode lengkap: {{FULL_URL}}\n\n"
                                   "Bayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n"
                                   "#Shorts #BayuVlog #KosBuDarmi #kartunlucu"),

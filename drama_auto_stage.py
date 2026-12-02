@@ -5,9 +5,9 @@ from __future__ import annotations
 SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps"}
-DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board")
+DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
-         "speed", "punch", "chase", "heart_count", "spray", "floor_label"}
+         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
@@ -110,6 +110,11 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["offset"] = clamp(st.get("offset", 0.0), 0.0, 60.0, 0.0)
         if do in ("sit", "stand"):
             d["dur"] = clamp(st.get("dur", 0.0), 0.0, 3.0, 0.0)
+        if do == "board_card":
+            t = " ".join(str(st.get("text") or "Naik angkot menuju lokasi...").split())
+            d["text"] = t[:90]
+            d["dur"] = clamp(st.get("dur", 3.4), 2.4, 6.0, 3.4)
+            d["who"] = who if who in valid_ids else None
         cost = 0.0 if (do == "fx" and st.get("wait") is False) or (do == "music" and not d.get("wait")) else d["dur"]
         if total + cost > max_total:
             break
@@ -124,20 +129,49 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
     import drama_rig as R
     steps = sanitize_steps(steps, set(pos), EMOS, set(R.GESTURES), max_total=max_total)
     beats = []
-    for st in steps:
+    i = 0
+    while i < len(steps):
+        st = steps[i]
         do, who, dur = st["do"], st.get("who"), st["dur"]
         emo = st.get("emo", "normal")
+        if do == "board" and who in pos:
+            group = [st]
+            j = i + 1
+            while j < len(steps) and steps[j]["do"] == "board" and steps[j].get("who") in pos:
+                group.append(steps[j]); j += 1
+            beats += [("cam", "wide")]
+            md = 0.0
+            riders, doors = [], []
+            for g in group:
+                x = resolve_x(g.get("to") or "pintu_geser", pos, g["who"], occ)
+                if occ is not None:
+                    occ[g["who"]] = x
+                beats.append(("walk", g["who"], x, g["dur"], False))
+                md = max(md, g["dur"])
+                key = "supir" if "supir" in str(g.get("to") or "") else "geser"
+                if key not in doors:
+                    doors.append(key)
+                riders.append(g["who"])
+            if md:
+                beats.append(("wait", md))
+            door = "both" if len(doors) > 1 else (doors[0] if doors else "geser")
+            beats += [("sfx", "creak"),
+                      ("fx", "angkot_door", None, 1.55, {"door": door, "riders": riders}),
+                      ("wait", 0.45), ("sfx", "thump"), ("wait", 0.50)]
+            for r in riders:
+                beats.append(("set", r, dict(vis=False)))
+            beats.append(("wait", 0.42))   # door finishes closing; hard cut follows immediately
+            i = j
+            continue
+        if do == "board_card":
+            beats.append(("travel_card", st.get("text") or "Naik angkot menuju lokasi...", dur))
+            i += 1
+            continue
         if do == "walk" and who in pos:
             x = resolve_x(st["to"], pos, who, occ)
             if occ is not None:
                 occ[who] = x
             beats += [("cam", "wide"), ("walk", who, x, dur)]
-        elif do == "board" and who in pos:
-            # t758u: walk to the angkot door, step in (door sfx) and disappear inside before the interior cut
-            x = resolve_x(st["to"], pos, who, occ)
-            if occ is not None:
-                occ[who] = x
-            beats += [("cam", "wide"), ("walk", who, x, dur), ("sfx", "thump"), ("set", who, dict(vis=False)), ("wait", 0.25)]
         elif do == "fx":
             p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease") if k in st}
             if who:
@@ -147,6 +181,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 beats.append(("sfx", st["sfx"]))
             if st.get("wait", True):
                 beats.append(("wait", dur))
+            i += 1
             continue
         elif do == "music":
             beats.append(("music", st.get("track"), st["gain"], st["mode"], st["dur"], st.get("label", ""), st.get("offset", 0.0)))
@@ -154,11 +189,13 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 beats.append(("fx", "now_playing", None, 3.2, {"text": st["label"]}))
             if st.get("wait"):
                 beats.append(("wait", max(st["dur"], 0.4)))
+            i += 1
             continue
         elif do in ("sit", "stand") and who in pos:
             beats.append(("set", who, dict(pose="sit" if do == "sit" else "stand")))
             if dur:
                 beats.append(("wait", dur))
+            i += 1
             continue
         elif do == "react" and who in pos:
             g = st.get("gesture") or {"shock": "shock", "angry": "point_r", "sad": "clasp", "worried": "scratch_r",
@@ -196,6 +233,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             beats += [("cam", "wide"), ("wait", dur)]
         if st.get("sfx") and do not in ("react", "ghost"):
             beats.insert(len(beats) - 1, ("sfx", st["sfx"]))
+        i += 1
     return beats
 
 
@@ -248,6 +286,8 @@ def stage_sfx(beats, cast, bg=""):
     for i, b in enumerate(beats):
         out.append(b)
         if b[0] != "sfx" or b[1] in SP.SFX_EXEMPT:
+            continue
+        if has({"angkot_door"}) and SP._sfx_class(b[1]) in ("door", "impact", "accent"):
             continue
         who = None
         for nb in beats[i + 1:i + 5]:

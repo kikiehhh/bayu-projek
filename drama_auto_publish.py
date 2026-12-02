@@ -33,16 +33,18 @@ def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
 
     Drops *_fixed / replaced ids whose base episode is already in published.json,
     so a leftover ep03_fixed cannot block ep04.
+    Also drops withdrawn ids (ep10/ep11 were deleted from YouTube on purpose).
     """
+    import drama_auto_number as EN
     assets = set(assets)
     done = set(done)
     ready = []
     for m in meta_dir.glob("ep*.json"):
         epid = m.stem
-        if f"{epid}.mp4" not in assets or epid in done:
+        if f"{epid}.mp4" not in assets or epid in done or EN.is_withdrawn(epid):
             continue
         base = base_episode_id(epid)
-        if base != epid and base in done:
+        if base != epid and (base in done or EN.is_withdrawn(base)):
             continue
         ready.append(epid)
     return sorted(ready)
@@ -139,7 +141,9 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     done = {v["episode_id"] for v in pub["videos"]}
     urls = {v["episode_id"]: v["url"] for v in pub["videos"]}
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
-    cands = sorted(m.stem for m in (A / "meta").glob("short_ep*.json") if f"{m.stem}.mp4" in assets and m.stem not in done)
+    import drama_auto_number as EN
+    cands = sorted(m.stem for m in (A / "meta").glob("short_ep*.json")
+                   if f"{m.stem}.mp4" in assets and m.stem not in done and not EN.is_withdrawn(m.stem))
     if want.startswith("short_"):
         cands = [c for c in cands if c == want]
     cands = [c for c in cands if json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode") in urls]

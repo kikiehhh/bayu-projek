@@ -28,7 +28,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 import drama_rig as R
 import drama_sets as SETS
@@ -234,7 +234,7 @@ def compile_episode(ep):
     t = 0.0
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
-        S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), actors={}, props={},
+        S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
                  cams=[], fx=[], walks={}, subs=[], speaking=[], peaks={}, blinks={})
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
@@ -246,6 +246,7 @@ def compile_episode(ep):
         S["grade"] = sc.get("grade")
         if kind == "card":
             S["text"] = sc["text"]
+            S["style"] = sc.get("style") or ""
             S["t1"] = t + sc["dur"]
             if sc.get("sfx"):
                 sfx.append((t + 0.1, sc["sfx"]))
@@ -963,6 +964,26 @@ def actor_state(S, cid, t):
             st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
     st["tilt"] = tilt
     st["head_dy"] = head_dy
+    st["board"] = 0.0
+    st["board_door"] = None
+    st["board_bg"] = S.get("bg")
+    for f in S.get("fx") or []:
+        if f["kind"] == "angkot_door" and f["t0"] <= t < f["t1"]:
+            riders = f.get("p", {}).get("riders") or ([f["target"]] if f.get("target") else [])
+            if cid not in riders:
+                continue
+            u = (t - f["t0"]) / max(0.01, f["t1"] - f["t0"])
+            door = f.get("p", {}).get("door") or "geser"
+            if door == "both":
+                # this rider's own door (supir if they walked to pintu_supir, else geser)
+                door = "supir" if actor_x(S, cid, t) > 1400 else "geser"
+            st["board_door"] = door
+            if u < 0.29:
+                st["board"] = 0.0
+            elif u < 0.61:
+                st["board"] = (u - 0.29) / 0.32
+            else:
+                st["board"] = 1.0
     return st, x
 
 
@@ -1062,6 +1083,9 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             continue
         u = (t - f["t0"]) / (f["t1"] - f["t0"])
         k = f["kind"]
+        if k == "angkot_door" and layer == "front":
+            FXX._parked_blit(frame, cam, S["bg"], doors=FXX._doors_from_fx(f, t), layer="doors")
+            continue
         if (k == "speed" or k in FXX.BACK_FX) != (layer == "back"):
             continue
         if k == "angkot_ride" and S.get("bg") == "angkot_dalam":
@@ -1249,9 +1273,29 @@ def render_end(t, S):
 
 
 def render_card(t, S):
-    """Time-skip card ("MALAM HARINYA...") over the blurred, graded set."""
+    """Time-skip card ("MALAM HARINYA...") over the blurred, graded set.
+    style='black': a full black card with the caption (t772u travel / boarding alternative)."""
     u = t - S["t0"]
     dur = S["t1"] - S["t0"]
+    if S.get("style") == "black":
+        fr = Image.new("RGB", (W, H), (8, 8, 12))
+        d = ImageDraw.Draw(fr, "RGBA")
+        a = min(1.0, u / 0.30) * min(1.0, (dur - u) / 0.30)
+        pop = ease_out_back(min(1.0, u / 0.40))
+        txt = S["text"]
+        words = txt.split()
+        lines = [txt]
+        if d.textlength(txt, font=_font(FONT_T, 72)) > W - 200 and len(words) > 4:
+            best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+            lines = [" ".join(words[:best]), " ".join(words[best:])]
+        size = 72
+        while size > 36 and max(d.textlength(l, font=_font(FONT_T, size)) for l in lines) > W - 200:
+            size -= 4
+        col = (255, 214, 70, int(255 * a))
+        for i, l in enumerate(lines):
+            _outlined_text(d, (W / 2, H / 2 + (i - (len(lines) - 1) / 2) * (size * 1.25)),
+                           l, _font(FONT_T, int(size * (0.7 + 0.3 * pop))), (255, 214, 70), 8)
+        return fr
     fr = bg_view(S["bg"], 960, 540, 1.0 + 0.02 * u)
     if S.get("grade"):
         fr = apply_grade(fr, S, (960, 540, 1.0 + 0.02 * u), {}, {})
@@ -1339,7 +1383,34 @@ def _draw_glitch(fr, ident, ppu, sx, sy, st, u, t):
     return an
 
 
+def _draw_boarding(fr, cid, ppu, sx, sy, st, cam, u):
+    """t772u: character steps into the open door — clipped to the aperture and faded as they go in."""
+    import drama_angkot_art as AA
+    layer = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    an = R.draw_character(layer, cid, ppu, sx, sy, st)
+    door = st.get("board_door") or "geser"
+    box = AA.door_world(st.get("board_bg") or "", door)
+    mask = Image.new("L", fr.size, 0)
+    if box:
+        cx, cy, z = cam
+        x0, y0, x1, y1 = box
+        # expand the clip early in the step, tighten to the aperture as they go in
+        pad = 80 * (1 - u)
+        p0 = ((x0 - pad) - cx) * z + W / 2, ((y0 - pad) - cy) * z + H / 2
+        p1 = ((x1 + pad) - cx) * z + W / 2, ((y1 + 40) - cy) * z + H / 2
+        ImageDraw.Draw(mask).rectangle([p0[0], p0[1], p1[0], p1[1]], fill=int(255 * (1 - 0.55 * u)))
+    else:
+        mask = Image.new("L", fr.size, int(255 * (1 - 0.55 * u)))
+    layer.putalpha(ImageChops.multiply(layer.split()[-1], mask))
+    if fr.mode == "RGBA":
+        fr.alpha_composite(layer)
+    else:
+        fr.paste(layer, (0, 0), layer)
+    return an
+
+
 def render_scene(t, S, info=None):
+
     cam, post, fast = camera(S, t)
     cx, cy, z = cam
     for f in S["fx"]:
@@ -1348,10 +1419,15 @@ def render_scene(t, S, info=None):
     fr = bg_view(S["bg"], cx, cy, z)
     items = []
     for cid in S["actors"]:
-        if not S["actors"][cid]["vis"].at(t):      # t758u: boarded the angkot (hidden)
+        if not S["actors"][cid]["vis"].at(t):      # t758u/t772u: boarded the angkot (hidden)
             continue
         st, x = actor_state(S, cid, t)
-        items.append((actor_y(S, cid, t), "a", cid, st, x))
+        if float(st.get("board") or 0) >= 0.99:
+            continue
+        y = actor_y(S, cid, t)
+        if st.get("board"):
+            y -= 50 * float(st["board"])          # step up onto the running board
+        items.append((y, "a", cid, st, x))
     for pid in S["props"]:
         items.append((S["props"][pid]["y"], "p", pid, None, None))
     items.sort(key=lambda it: it[0])
@@ -1371,7 +1447,11 @@ def render_scene(t, S, info=None):
         else:
             _as = S["actors"][ident]
             _k = 1.0 if _as.get("view") else float(_as.get("scale") or 1.0)
-            an = R.draw_character(fr, ident, round(PPU * z * _k, 2), sx, sy, st)
+            bu = float(st.get("board") or 0)
+            if bu > 0.02:
+                an = _draw_boarding(fr, ident, round(PPU * z * _k * (1 - 0.18 * bu), 2), sx, sy, st, cam, bu)
+            else:
+                an = R.draw_character(fr, ident, round(PPU * z * _k, 2), sx, sy, st)
         anchors[ident] = an
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
@@ -1444,7 +1524,7 @@ def render_frame(i):
             bersambung(fr, (t - fb["t0"]) / (fb["t1"] - fb["t0"]))
     # scene transition wipe
     for a, b in zip(_EP["scenes"], _EP["scenes"][1:]):
-        if a["kind"] == "scene" and b["kind"] == "scene" and abs(t - b["t0"]) < 0.22:
+        if a["kind"] == "scene" and b["kind"] == "scene" and abs(t - b["t0"]) < 0.22 and not a.get("hard_cut"):
             u = (t - (b["t0"] - 0.22)) / 0.44
             d = ImageDraw.Draw(fr)
             x = -W * 0.3 + u * (W * 1.6)

@@ -46,7 +46,7 @@ BELT = 326          # beltline (top of the lower body)
 ROOF_Y = 470
 
 
-def angkot_sprite(scale, t=0.0, lights=True):
+def angkot_sprite(scale, t=0.0, lights=True, doors=None, split=False):
     s = float(scale)
     k = s * SS
     Wd, Hd = int(W0 * k) + 8, int(H0 * k) + 8
@@ -252,5 +252,104 @@ def angkot_sprite(scale, t=0.0, lights=True):
     rr(70, 96 + bob, 150, 124 + bob, (250, 246, 230), 4, 2)
     d.text(P(110, 110 + bob), "L 1234 GS", font=_font("Poppins-Bold.ttf", 11 * k), fill=INK, anchor="mm")
 
+    # ---- t772u: animated sliding / driver doors (0 closed .. 1 fully open)
+    door_im = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    doors = doors or {}
+    g_amt = max(0.0, min(1.0, float(doors.get("geser", doors.get("slide", 0)) or 0)))
+    d_amt = max(0.0, min(1.0, float(doors.get("supir", doors.get("driver", 0)) or 0)))
+
+    def _box(x0, y0, x1, y1):
+        """Design (x right, y up) -> pixel box (left, top, right, bottom)."""
+        return [int(ox + x0 * k), int(base - y1 * k), int(ox + x1 * k), int(base - y0 * k)]
+
+    def _open_door(x0, x1, y0, y1, amt, direction):
+        """Slide the door panel (`direction` -1 = rear/left, +1 = front/right). Paint a dark cabin in the gap."""
+        if amt < 0.02:
+            return
+        box = _box(x0, y0, x1, y1)
+        L, T, R, B = box
+        # pad a little so the seam is included
+        pad = max(2, int(3 * k))
+        L, T, R, B = L - pad, T - pad, R + pad, B + pad
+        L = max(0, L); T = max(0, T); R = min(im.width, R); B = min(im.height, B)
+        if R - L < 8 or B - T < 8:
+            return
+        panel = im.crop((L, T, R, B)).copy()
+        shift = int(direction * amt * (R - L) * 0.82)
+        # cabin interior in the opening
+        cab = ImageDraw.Draw(im)
+        cab.rectangle([L + pad, T + pad, R - pad, B - pad], fill=(28, 22, 26, 255), outline=INK)
+        # floor step + a maroon seat hint so it reads as "inside"
+        step_y = B - int(36 * k)
+        cab.rectangle([L + pad, step_y, R - pad, B - pad], fill=(50, 46, 48, 255))
+        cab.rectangle([L + int((R - L) * 0.2), T + int(20 * k), R - int((R - L) * 0.25), step_y],
+                      fill=(136, 36, 46, 255), outline=INK)
+        cab.rectangle([L + int((R - L) * 0.28), T + int(8 * k), R - int((R - L) * 0.32), T + int(28 * k)],
+                      fill=(186, 66, 88, 255), outline=INK)
+        # paste the sliding panel (clipped)
+        dest = (L + shift, T)
+        im.paste(panel, dest, panel)
+        # door layer (just the moving panel + a rim) for occlusion in front of the character
+        door_im.paste(panel, dest, panel)
+        dd = ImageDraw.Draw(door_im)
+        dd.rectangle([dest[0], T, dest[0] + (R - L), B], outline=INK + (255,), width=max(2, int(4 * k)))
+
+    if g_amt or d_amt:
+        d = ImageDraw.Draw(im)   # noqa: keep after composites
+        _open_door(240, 522, 70, 452, g_amt, -1)    # sliding passenger door -> slides rearward
+        _open_door(660, 800, 70, 452, d_amt, +1)    # driver door -> slides / swings forward
+
     out = im.resize((int(Wd / SS), int(Hd / SS)), Image.LANCZOS)
+    if split:
+        return out, door_im.resize(out.size, Image.LANCZOS)
     return out
+
+
+# Parked layout (world px, y down). x is the left edge, y is the wheel contact, matching `_angkot_parked`.
+PARK_SCALE = 1.45          # door/window taller than a standing character
+PARKED = {
+    "jalan_angkot": (470, 1030, 1.0),
+    "rumah_suzuki": (690, 1060, 0.85),
+}
+# design-unit door apertures (x right, y up)
+DOOR_DESIGN = {
+    "geser": (240, 70, 522, 452),
+    "pintu_geser": (240, 70, 522, 452),
+    "supir": (660, 70, 800, 452),
+    "pintu_supir": (660, 70, 800, 452),
+}
+
+
+def sprite_metrics(scale):
+    s = float(scale)
+    k = s * SS
+    Wd, Hd = int(W0 * k) + 8, int(H0 * k) + 8
+    fw, fh = int(Wd / SS), int(Hd / SS)
+    ox, base = 14 * s, (Hd - 4 * k) / SS
+    return dict(fw=fw, fh=fh, ox=ox, base=base, s=s)
+
+
+def parked_paste(x, y, s=1.0):
+    """Top-left of the parked sprite in world px, plus metrics at the komplek park scale."""
+    sc = PARK_SCALE * s
+    m = sprite_metrics(sc)
+    px = int(x - 14 * sc)
+    py = int(y - m["fh"])
+    return px, py, m, sc
+
+
+def door_world(bg, which="geser"):
+    """Door aperture in world px (x0, y0, x1, y1), y down. None if this set has no parked angkot."""
+    park = PARKED.get(bg)
+    if not park:
+        return None
+    x, y, s = park
+    px, py, m, sc = parked_paste(x, y, s)
+    key = which if which in DOOR_DESIGN else ("geser" if "geser" in which else "supir")
+    dx0, dy0, dx1, dy1 = DOOR_DESIGN[key]
+    return (px + m["ox"] + dx0 * sc, py + m["base"] - dy1 * sc,
+            px + m["ox"] + dx1 * sc, py + m["base"] - dy0 * sc)
+
+
+def parked_of(bg):
+    return PARKED.get(bg)

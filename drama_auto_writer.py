@@ -131,10 +131,10 @@ def R_SETS():
 
 STEPS_DOC = (
     'Langkah SILENT (tanpa suara/dialog, tidak memakai kuota suara): {"do": "react|walk|ghost|caption|wait", "who": "id", '
-    '"emo": "...", "gesture": "...", "dur": detik 1-5, "sfx": "...", "to": "left|center|right|off_left|off_right" (walk; di set gedung_tangga: lantai1|tangga_bawah|tangga_tengah|tangga_atas|lantai2), '
+    '"emo": "...", "gesture": "...", "dur": detik 1-5, "sfx": "...", "to": "left|center|right|off_left|off_right|pintu_geser|pintu_supir" (walk/board; di set gedung_tangga: lantai1|tangga_bawah|tangga_tengah|tangga_atas|lantai2), '
     '"at": "left|center|right" (ghost), "mood": "spooky|cute|shy|angry" (ghost), "reactors": ["id"] (ghost), "text": "teks pendek maks 34 huruf" (caption)}. '
     "react = ekspresi/reaksi karakter; walk = berjalan masuk/keluar/pindah; ghost = Hantu Kenari melayang muncul (lucu, tanpa bicara); "
-    "caption = teks lucu di layar; wait = jeda suasana."
+    "caption = teks lucu di layar; wait = jeda suasana; board = buka pintu angkot, tokoh masuk, pintu tutup, cut ke angkot_dalam; board_card = kartu hitam berisi teks lalu cut ke angkot_dalam (tokoh tidak menghilang)."
 )
 
 
