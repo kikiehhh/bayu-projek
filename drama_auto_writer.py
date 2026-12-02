@@ -15,11 +15,12 @@ import urllib.request
 from pathlib import Path
 
 import drama_rig as R
+import drama_satpam as SP  # noqa: E402
 import title_pool
 
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
-EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk"]
+EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared"]
 GESTURES = sorted(g for g in R.GESTURES if g not in ("hold_box", "box_offer"))
 SFX = ["boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep"]
 SETS_DESC = {   # fallback descriptions; the live list comes from drama_auto/world/bible.json places
@@ -224,6 +225,8 @@ KETENTUAN:
 - "dir" = arahan suara singkat (emosi, tempo, volume). Bisikan HANYA bila situasi adegan memang menuntut berbisik (mengendap, takut ketahuan) dan tulis kata "bisik" di dir; baris lain jangan berbisik.
 - "enter": true pada baris pertama tokoh yang masuk ke scene di tengah adegan; "exit": true jika tokoh pergi setelah baris itu.
 - time: "day" atau "night". card (opsional) = teks transisi pendek seperti "SORE HARINYA..." sebelum scene.
+- ANTI-SPOILER: kalau ada hantu, judul/yt_title/thumb_text/recap/hook JANGAN menyebut hantu/kunti/setan atau apa yang terjadi (contoh terlarang: 'Dikejar Hantu'). Buat misterius tapi samar ("SIAPA ITU??", "Penontonnya Nambah Satu??"). Scene 0 (pembuka) dan momen short TIDAK BOLEH memperlihatkan hantu; di pembuka cukup bayangannya: {{"do":"fx","kind":"ghost_shadow","dur":4,"x0":1700,"x1":200,"sfx":"ghost_reveal"}}. Hantu baru muncul utuh di tengah episode.
+- KARAKTER KHAS: Mas Suzuki (sopir Angkot Goyang, logat Madura) dapat cameo atau angkotnya lewat di sebagian besar episode, dengan gag "Ma'! Salah lagu!".
 - "recap": satu kalimat ringkas (maks 56 huruf, KAPITAL boleh) tentang apa yang terjadi sebelumnya (kosongkan bila arc baru).
 - "short": momen paling lucu 2-5 baris berurutan DALAM SATU scene dialog (untuk dipotong jadi YouTube Shorts ~30 detik): {{"scene": indeks scene (mulai 0, hitung semua scene termasuk silent), "from_line": indeks baris, "to_line": indeks baris, "hook": "teks pancingan maks 34 huruf KAPITAL"}}.
 - "memory": 2-4 hal baru yang akan DIINGAT karakter (who + remembers). "relations": perubahan hubungan (a, b, note), boleh kosong. "events": 1-3 kejadian penting untuk catatan dunia.
@@ -390,6 +393,7 @@ def sanitize(ep: dict) -> dict:
     except Exception:
         recent = []
     ep["yt_title"] = title_pool.diversify_drama_title(str(ep.get("yt_title") or ep.get("title") or ""), recent)[:70]
+    SP.despoil(ep)
     return ep
 
 

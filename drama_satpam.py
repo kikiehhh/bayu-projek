@@ -125,7 +125,7 @@ def check_script(ep, names=None):
             for c in sc.get("cast") or []:
                 if c not in around and c not in walkers and c not in GHOSTS:
                     probs.append(f"(d) scene {si}: '{c}' appears in a silent scene without being introduced")
-    return probs + check_expressions(ep) + check_captions(ep)
+    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep)
 
 
 def auto_fix(ep, names=None, places=None):
@@ -191,6 +191,49 @@ def auto_fix(ep, names=None, places=None):
                 sc["steps"] = [x for x in sc.get("steps") or [] if x.get("who") not in drop]
                 fixes.append(f"scene {si}: removed unexplained silent extras {drop}")
     fixes += fix_expressions(ep)
+    fixes += fix_spoilers(ep)
+    return fixes
+
+
+def fix_spoilers(ep):
+    """t713u: scrub spoiling titles, open on the ghost's SHADOW instead of the ghost, and keep her out of the
+    Shorts preview."""
+    fixes = []
+    if not _ghost_in(ep):
+        return fixes
+    before = {k: ep.get(k) for k in SPOIL_KEYS}
+    despoil(ep)
+    fixes += [f"(h) {k} de-spoiled" for k in SPOIL_KEYS if ep.get(k) != before[k]]
+    sc = ep.get("scenes") or []
+    if sc and _ghost_visible_at_start(sc[0]):
+        humans = [c for c in sc[0].get("cast") or [] if c not in GHOSTS][:2]
+        g = next(c for c in sc[0]["cast"] if c in GHOSTS)
+        cold = dict(kind="silent", set=sc[0].get("set"), time=sc[0].get("time", "night"), mood="spooky", music="",
+                    card=sc[0].get("card") or "", cast=humans, lines=[], steps=[
+                        dict(do="fx", kind="ghost_shadow", dur=4.5, wait=False, x0=1750, x1=150, sfx="ghost_reveal", ghost=g)]
+                    + [dict(do="react", who=c, emo="scared", gesture=("shock" if i == 0 else "clasp"), dur=1.4,
+                            **({"sfx": "heartbeat"} if i == 0 else {})) for i, c in enumerate(humans)]
+                    + [dict(do="caption", text="SIAPA ITU??", dur=2.2)])
+        sc[0]["card"] = ""
+        sc.insert(0, cold)
+        if isinstance(ep.get("short"), dict) and isinstance(ep["short"].get("scene"), int):
+            ep["short"]["scene"] += 1
+        fixes.append("(h) cold open: ghost replaced by her shadow (new silent scene 0)")
+    sh = ep.get("short") or {}
+    if isinstance(sh.get("scene"), int) and [p for p in check_spoilers(ep) if "short/preview" in p]:
+        best = None
+        for si, s_ in enumerate(sc):
+            ls = s_.get("lines") or []
+            if s_.get("kind") == "silent" or len(ls) < 3 or any(c in GHOSTS for c in s_.get("cast") or []):
+                continue
+            best = (si, 0, min(len(ls), 5) - 1)
+            break
+        if best:
+            ep["short"].update(scene=best[0], from_line=best[1], to_line=best[2])
+            fixes.append(f"(h) short moved to ghost-free scene {best[0]}")
+        else:
+            ep.pop("short", None)
+            fixes.append("(h) short dropped (no ghost-free moment)")
     return fixes
 
 
@@ -247,6 +290,77 @@ def fix_expressions(ep):
 
 # ------------------------------------------------------------------ (g) no event told only by a caption (t712u)
 VISUAL_DOS = {"react", "walk", "fx", "ghost", "sit", "stand"}
+
+
+# t713u: titles/thumbnails/hooks/recaps must not spoil the scare, and the ghost is never shown in the cold open
+# (scene 0) or in the Shorts preview - only shadows / '??'.
+SPOIL_RX = re.compile(r"\b(hantu\w*|kunti\w*|kuntilanak|pocong|setan|genderuwo|dedemit|ghost|dikejar\w*\s+(?:hantu|setan|kunti)\w*)\b", re.I)
+SPOIL_KEYS = ("title", "yt_title", "thumb_text", "recap", "description")
+
+
+def _ghost_in(ep):
+    return any(c in GHOSTS for sc in ep.get("scenes") or [] for c in sc.get("cast") or [])
+
+
+def _ghost_visible_at_start(sc):
+    """Ghost on screen when the scene opens (not entering later / only as shadow)."""
+    g = [c for c in sc.get("cast") or [] if c in GHOSTS]
+    if not g:
+        return False
+    if sc.get("kind") == "silent":
+        walks_in = {st.get("who") for st in sc.get("steps") or [] if st.get("do") == "walk" and st.get("enter")}
+        return any(c not in walks_in for c in g)
+    lines = sc.get("lines") or []
+    for c in g:
+        first = next((i for i, l in enumerate(lines) if l["who"] == c), None)
+        if first is None or not lines[first].get("enter"):
+            return True
+    return False
+
+
+def check_spoilers(ep):
+    out = []
+    if not _ghost_in(ep):
+        return out
+    for k in SPOIL_KEYS + ("short_hook",):
+        v = (ep.get("short") or {}).get("hook", "") if k == "short_hook" else ep.get(k) or ""
+        m = SPOIL_RX.search(str(v))
+        if m:
+            out.append(f"(h) {k} spoiler '{m.group(0)}': judul/thumbnail/hook harus misterius, jangan sebut hantunya")
+    sc = ep.get("scenes") or []
+    if sc and _ghost_visible_at_start(sc[0]):
+        out.append("(h) scene 0 (pembuka) memperlihatkan hantu: pakai bayangan (fx ghost_shadow) / '??', bukan wujudnya")
+    sh = ep.get("short") or {}
+    if isinstance(sh.get("scene"), int) and 0 <= sh["scene"] < len(sc):
+        s_ = sc[sh["scene"]]
+        ls = (s_.get("lines") or [])[sh.get("from_line", 0):sh.get("to_line", 0) + 1]
+        if any(l["who"] in GHOSTS for l in ls) or (_ghost_visible_at_start(s_) and s_.get("kind") != "silent"):
+            out.append("(h) short/preview memperlihatkan hantu: pilih momen tanpa hantu di layar")
+    return out
+
+
+def despoil(ep):
+    """Last-resort scrub for model output that still spoils the ghost."""
+    if not _ghost_in(ep):
+        return ep
+    rep = {"title": "ADA YANG ANEH DI SINI", "thumb_text": "SIAPA ITU??", "recap": "ADA YANG MENGIKUTI MEREKA..."}
+    for k in SPOIL_KEYS:
+        if SPOIL_RX.search(str(ep.get(k) or "")):
+            if k == "yt_title":
+                pool = ["Malam Ini Ada Yang Aneh, Bayu Sampai Nggak Bisa Ngomong...",
+                        "Uji Nyali Ini Harusnya Biasa Aja, Sampai Penontonnya Nambah Satu",
+                        "Bayu Nekat Live Tengah Malam, Lalu Ada Yang Ikut Masuk Frame..."]
+                v = pool[sum(map(ord, str(ep.get("title") or ""))) % len(pool)]
+            elif k == "description":
+                v = " ".join(x for x in re.split(r"(?<=[.!?])\s+", str(ep[k])) if not SPOIL_RX.search(x)) or \
+                    "Malam ini Bayu nekat live lagi. Tapi ada yang aneh... tonton sampai akhir!"
+            else:
+                v = rep[k]
+            ep[k] = re.sub(r"\s+", " ", v).strip()[:70 if k != "description" else 900]
+    sh = ep.get("short")
+    if isinstance(sh, dict) and SPOIL_RX.search(str(sh.get("hook") or "")):
+        sh["hook"] = "TUNGGU SAMPAI AKHIR...??"
+    return ep
 
 
 def check_captions(ep):
@@ -336,7 +450,7 @@ SFX_CLASS = {
     "vehicle": {"horn", "engine", "brake", "motor", "bike", "skid"},
     "phone": {"phone_off", "phone_on", "ring", "notif"},
     "snore": {"snore"},
-    "ghost": {"scream_f", "ghost", "laugh_f"},
+    "ghost": {"scream_f", "ghost", "laugh_f", "ghost_reveal"},
     "run": {"run_steps", "running"},
     "music": {"record_scratch"},
     "water": {"spray", "splash", "faucet", "water"},
@@ -402,7 +516,7 @@ def check_sfx(epc):
             ok = "zzz" in kinds
         elif cls == "ghost":
             ok = (any(g in S["actors"] for g in GHOSTS) and bool(ch or walks or kinds & {"chase", "shake"})) or \
-                 ("ghost" in kinds) or bool(kinds & {"shake"} and kinds & {"exclaim"})   # off-screen scream: they jump
+                 bool(kinds & {"ghost", "ghost_shadow", "ghost_glitch"}) or bool(kinds & {"shake"} and kinds & {"exclaim"})   # off-screen scream: they jump
         elif cls == "run":
             ok = bool(walks) or "chase" in kinds
         elif cls == "music":

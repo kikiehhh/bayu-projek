@@ -356,8 +356,8 @@
       "name": "Mas Suzuki",
       "tier": "main",
       "age": 27,
-      "role": "Sopir angkot 'Angkot Goyang' (warna-warni ala reggae, 2 salon besar)",
-      "bio": "Orang Madura, sopir 'Angkot Goyang'. Rambut wibu jabrik pink-neon dengan ahoge besar, selalu pakai headset gaming, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Bicara logat dan dialek Madura (panggil orang 'Cong', menyebut diri 'engkok', 'bâ'na' = kamu, 'la' dan 'ma'' untuk penekanan). Suka salah putar lagu, volume selalu mentok. Ramah, lucu, tidak pernah kasar.",
+      "role": "KARAKTER KHAS (signature) Pararel Story. Sopir 'Angkot Goyang' (warna-warni ala reggae, 2 salon besar)",
+      "bio": "Orang Madura, sopir 'Angkot Goyang'. Rambut wibu jabrik pink-neon dengan ahoge besar, selalu pakai headset gaming, kumis putih tebal ala Santa, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Bicara logat dan dialek Madura (panggil orang 'Cong', menyebut diri 'engkok', 'bâ'na' = kamu, 'la' dan 'ma'' untuk penekanan). Suka salah putar lagu, volume selalu mentok. Ramah, lucu, tidak pernah kasar.",
       "catchphrases": [
         "Naik, naik, Cong! Angkot Goyang la berangkat!",
         "Ma'! Salah lagu!",
@@ -365,8 +365,17 @@
         "Pegangan, Cong! Engkok mau ngedrift!"
       ],
       "voice": "Sadachbia",
-      "voice_style": "Kamu cowok Madura dua puluh tujuh tahun, sopir angkot yang ramah dan heboh. Bicara bahasa Indonesia dengan logat Madura yang kental: tekanan suku kata tegas dan menghentak khas Madura, kata 'Cong', 'engkok', 'bâ'na', 'la', 'ma'' diucapkan alami. Cepat, ceria, hidup, seperti orang Madura asli yang lagi ngobrol di jalan. Suara manusia natural dan hangat, tidak dibuat-buat, tidak datar, tidak seperti robot.",
-      "props": []
+      "voice_style": "Kamu cowok Madura dua puluh tujuh tahun, sopir angkot yang ramah dan heboh. Bicara bahasa Indonesia dengan logat Madura yang kental dan RITME KHAS MADURA: beberapa kata diucapkan pelan dan dipanjangkan (misalnya 'Coooong...', 'engkoook...'), lalu tiba-tiba disambung cepat nyerocos; tekanan suku kata tegas dan menghentak; tempo berubah-ubah di dalam satu kalimat. Kata 'Cong', 'engkok', 'bâ'na', 'la', 'ma'' diucapkan alami. Ceria, hidup, seperti orang Madura asli yang lagi ngobrol di jalan. Suara manusia natural dan hangat, tidak dibuat-buat, tidak datar, tidak seperti robot.",
+      "props": [],
+      "signature": true,
+      "fixed_traits": [
+        "rambut wibu jabrik pink-neon dengan ahoge besar",
+        "headset gaming dengan lampu hijau",
+        "kumis putih tebal ala Santa Claus",
+        "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
+        "Angkot Goyang warna reggae dengan 2 salon besar di atap",
+        "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+      ]
     },
     {
       "id": "kunti",

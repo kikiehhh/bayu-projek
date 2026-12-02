@@ -1,8 +1,8 @@
 {
-  "title": "HANTUNYA JADI PENONTON",
-  "yt_title": "Ternyata Hantu Gedung Tua Cuma Minta Satu Hal Sama Bayu",
-  "thumb_text": "HANTUNYA SUBSCRIBE?!",
-  "description": "Terpojok di lorong buntu, Bayu dan Udin akhirnya tahu apa mau hantu gedung tua. Mas Suzuki datang menjemput dengan Angkot Goyang, dan Udin akhirnya menagih tiga Chocolatos-nya. Episode penutup arc Udin dan Angkot Goyang!",
+  "title": "SATU PERMINTAAN DARI LANTAI TIGA",
+  "yt_title": "Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan...",
+  "thumb_text": "MINTA APA??",
+  "description": "Terpojok di lorong buntu, Bayu dan Udin akhirnya tahu apa permintaan dari lantai tiga. Mas Suzuki datang menjemput dengan Angkot Goyang, dan Udin akhirnya menagih tiga Chocolatos-nya. Episode penutup arc Udin dan Angkot Goyang!",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -59,10 +59,10 @@
     "Udin resmi jadi partner konten Bayu."
   ],
   "short": {
-    "scene": 0,
+    "scene": 7,
     "from_line": 0,
     "to_line": 5,
-    "hook": "HANTUNYA MINTA APA?!"
+    "hook": "EH, SALAH LAGU LAGI, CONG?!"
   },
   "subs_after": 19,
   "live_viewers": [
@@ -71,9 +71,55 @@
   ],
   "scenes": [
     {
+      "kind": "silent",
       "set": "gedung_tua",
       "time": "night",
+      "mood": "spooky",
       "card": "DI LORONG BUNTU...",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 5.0,
+          "wait": false,
+          "x0": 150,
+          "x1": 900,
+          "y": 990,
+          "scale": 1.35,
+          "sfx": "ghost_reveal"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "scared",
+          "dur": 1.6,
+          "gesture": "clasp",
+          "sfx": "heartbeat"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "shock"
+        },
+        {
+          "do": "caption",
+          "text": "??",
+          "dur": 2.2
+        }
+      ],
+      "lines": [],
+      "music": ""
+    },
+    {
+      "set": "gedung_tua",
+      "time": "night",
+      "card": "",
       "cast": [
         "kunti",
         "bayu",
@@ -425,7 +471,7 @@
           "text": "Cong! Engkok lewat tadi, kayaknya di dalam ada yang joget lagu engkok!",
           "emo": "happy",
           "gesture": "point_r",
-          "dir": "heboh",
+          "dir": "heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -445,7 +491,7 @@
           "text": "Ma'! Berarti lagu engkok laku sampai alam lain! Naik, naik!",
           "emo": "happy",
           "gesture": "fist_up",
-          "dir": "senang heboh",
+          "dir": "senang heboh, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -465,7 +511,7 @@
           "text": "Siap, Cong! Volume... setengah mentok, la!",
           "emo": "smug",
           "gesture": "fist_up",
-          "dir": "bangga",
+          "dir": "bangga, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -485,7 +531,7 @@
           "text": "Engkok nyari penumpang, Cong. Plus nyari sinyal buat download lagu baru!",
           "emo": "happy",
           "gesture": "explain",
-          "dir": "santai heboh",
+          "dir": "santai heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -584,7 +630,7 @@
           "text": "Rekor dunia? Engkok dapat ongkos rekor dunia juga, Cong?",
           "emo": "smug",
           "gesture": "point_l",
-          "dir": "menagih",
+          "dir": "menagih, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -613,7 +659,7 @@
           "text": "Sembilan belas? Grup WA angkot engkok aja dua ratus orang, Cong!",
           "emo": "shock",
           "gesture": "explain",
-          "dir": "heran",
+          "dir": "heran, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -633,7 +679,7 @@
           "text": "Deal! Tapi lagu pembukanya engkok yang pilih, la!",
           "emo": "happy",
           "gesture": "fist_up",
-          "dir": "girang",
+          "dir": "girang, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
           "sfx": "",
           "enter": false,
           "exit": false,

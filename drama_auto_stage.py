@@ -2,15 +2,15 @@
 These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -> renderer beats."""
 from __future__ import annotations
 
-SFX_OK = {"boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
+SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps"}
 DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand")
-FX_OK = {"zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
+FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
-EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk"]
+EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
 
 

@@ -7,9 +7,9 @@ import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride"}
+BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow"}
 FRONT_FX = {"now_playing", "live_hud", "phone_dead", "zzz", "chase", "heart_count", "spray"}
 from pathlib import Path
 
@@ -138,6 +138,26 @@ def draw_back(frame, f, t, u, cam, bg):
             frame.paste(spr, (int(sx - spr.width / 2), int(sy - spr.height)), spr)
         d = ImageDraw.Draw(frame, "RGBA")
         _music_notes(d, sx, sy - spr.height * 0.95, t, z * sc)
+    elif k == "ghost_shadow":
+        # BT-40 t713u: the ghost is never shown in openings/previews - only her black shadow sliding over the
+        # wall, flickering, with two tiny red eye glints. Builds curiosity without spoiling her look.
+        import drama_rig as R
+        x0, x1 = float(p.get("x0", 300)), float(p.get("x1", 1600))
+        gy = float(p.get("y", 980))
+        x = x0 + (x1 - x0) * (u * u * (3 - 2 * u))
+        flick = 0.35 if (int(t * 17) % 7 in (0, 3)) else 1.0
+        layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        sx, sy = scr(x, gy)
+        R.draw_character(layer, p.get("ghost", "kunti"), 6.4 * z * float(p.get("scale", 1.15)), sx, sy, dict(expr="normal"))
+        a = np.asarray(layer.split()[3]).astype(np.float32) * (0.78 * flick)
+        sil = Image.new("RGBA", frame.size, (6, 4, 10, 0))
+        sil.putalpha(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(max(1, int(6 * z)))))
+        frame.alpha_composite(sil) if frame.mode == "RGBA" else frame.paste(sil, (0, 0), sil)
+        if flick > 0.5:
+            d = ImageDraw.Draw(frame, "RGBA")
+            hx, hy = scr(x, gy - 150 * 1.15)
+            for sd in (-1, 1):
+                d.ellipse([hx + sd * 12 * z - 3 * z, hy - 3 * z, hx + sd * 12 * z + 3 * z, hy + 3 * z], fill=(255, 30, 30, 200))
     elif k == "angkot_window":
         wins = WINDOWS.get(bg) or [(220, 160, 440, 520), (1480, 160, 1700, 520)]
         sc = float(p.get("scale", 0.32))
@@ -315,6 +335,13 @@ def make_sfx(name, SR=44100):
     def tone(f, d, kind="sine"):
         ph = 2 * np.pi * np.cumsum(np.broadcast_to(np.asarray(f, float), (int(SR * d),))) / SR
         return (2 * ((ph / (2 * np.pi)) % 1) - 1) if kind == "saw" else (np.sign(np.sin(ph)) if kind == "square" else np.sin(ph))
+    if name == "ghost_reveal":   # creepy reveal: reversed breathy swell + low drone + detuned high screech
+        d = 2.4
+        x = tt(d)
+        breath = rng.standard_normal(len(x)) * (x / d) ** 2.5
+        drone = tone(46, d, "saw") * 0.5 + tone(46.7, d, "saw") * 0.5
+        screech = (tone(1720 + 60 * np.sin(2 * np.pi * 7 * x), d) + tone(1810, d)) * np.clip((x - 1.6) / 0.15, 0, 1) * np.exp(-np.clip(x - 1.75, 0, None) / 0.35)
+        return 0.22 * breath + 0.18 * drone * np.minimum(1, x / 0.4) + 0.16 * screech
     if name == "horn":       # 'tin tiiin' angkot klakson
         out = np.zeros(int(SR * 1.0))
         for s0, d in ((0.0, 0.18), (0.3, 0.55)):
@@ -410,3 +437,29 @@ def build_cue_layer(cues, N, SR, load_music):
         layer[s0:s1] += seg * env * float(c.get("gain", 0.9))
         active[s0:s1] = np.maximum(active[s0:s1], env)
     return layer, active
+
+
+def ghost_silhouette(img, cid, ppu, x, y, alpha=0.85, blur=8, eyes=True, marks=True):
+    """BT-40 t713u: mystery treatment for thumbnails/openings - the ghost only as a dark blurred shadow with two
+    red pin-prick eyes and a '??', never her actual face."""
+    import drama_rig as R
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    R.draw_character(layer, cid, ppu, x, y, dict(expr="normal"))
+    a = np.asarray(layer.split()[3]).astype(np.float32) * alpha
+    bb = layer.getbbox()
+    sil = Image.new("RGBA", img.size, (6, 4, 12, 0))
+    sil.putalpha(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur)))
+    img.paste(sil, (0, 0), sil) if img.mode != "RGBA" else img.alpha_composite(sil)
+    if bb and (eyes or marks):
+        d = ImageDraw.Draw(img, "RGBA")
+        hx, hy = (bb[0] + bb[2]) / 2, bb[1] + (bb[3] - bb[1]) * 0.11
+        if eyes:
+            for sd in (-1, 1):
+                ex = hx + sd * ppu * 4.6
+                d.ellipse([ex - ppu * 0.9, hy - ppu * 0.6, ex + ppu * 0.9, hy + ppu * 0.6], fill=(255, 30, 30, 230))
+        if marks:
+            f = ImageFont.truetype(str(Path(__file__).with_name("drama_assets") / "fonts" / "Poppins-ExtraBold.ttf"), int(ppu * 16)) \
+                if (Path(__file__).with_name("drama_assets") / "fonts" / "Poppins-ExtraBold.ttf").is_file() else ImageFont.load_default()
+            d.text((hx, bb[1] + (bb[3] - bb[1]) * 0.42), "??", font=f, fill=(255, 255, 255, 240), anchor="mb", stroke_width=int(ppu * 0.9),
+                   stroke_fill=(20, 10, 20))
+    return img

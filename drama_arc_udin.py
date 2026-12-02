@@ -25,6 +25,11 @@ ARC = dict(id="arc_udin", title="Udin & Angkot Goyang", eps=5,
 TAGS = ["bayu vlog", "kartun lucu", "animasi indonesia", "komedi indonesia", "udin", "angkot goyang", "uji nyali", "kos bu darmi"]
 
 
+MADURA = ["logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+          "logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+          "logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat"]
+
+
 def L(who, text, emo="talk", gesture="explain", dir="", **kw):
     d = dict(who=who, text=text, emo=emo, gesture=gesture, dir=dir, sfx=kw.pop("sfx", ""), enter=kw.pop("enter", False),
              exit=kw.pop("exit", False))
@@ -317,12 +322,12 @@ EP13 = dict(
 
 # ======================================================================= EP 14
 EP14 = dict(
-    title="HANTU GEDUNG TUA",
-    yt_title="Live Uji Nyali Berdua, Hantu Ceweknya Muncul Pas Udin Ketiduran",
-    thumb_text="DI BELAKANGMU, BANG!",
+    title="ADA YANG IKUT NONTON",
+    yt_title="Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
+    thumb_text="SIAPA ITU??",
     description=("Bayu dan Udin masuk gedung tua berdua saja. Bayu sibuk pamer sejarah gedung ke sepuluh penontonnya, Udin malah "
-                 "ketiduran sambil berdiri. Lalu dia muncul: hantu perempuan berbaju putih yang matanya merah. Kejar-kejaran dimulai!"),
-    tags=TAGS + ["hantu gedung tua", "kejar kejaran"],
+                 "ketiduran sambil berdiri. Tapi kenapa jumlah penontonnya tiba-tiba nambah satu? Dan siapa yang tertawa di lantai tiga...?"),
+    tags=TAGS + ["gedung tua", "uji nyali"],
     end_question="KALAU DIKEJAR HANTU, KAMU LARI KE MANA?",
     recap="BAYU DAN UDIN SAMPAI DI GEDUNG TUA",
     summary=("Bayu dan Udin berdua menjelajah gedung tua sambil live. Udin ketiduran saat Bayu menjelaskan sejarah gedung. Hantu "
@@ -334,7 +339,7 @@ EP14 = dict(
             dict(who="kunti", remembers="Dua manusia berisik masuk ke gedungnya sambil live.")],
     relations=[dict(a="bayu", b="kunti", note="Dikejar hantu gedung tua.")],
     events=["Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."],
-    short=dict(scene=2, from_line=0, to_line=5, hook="HANTUNYA ADA DI BELAKANG BAYU!"),
+    short=dict(scene=2, from_line=0, to_line=5, hook="KOMENTAR ANEH MASUK KE LIVE BAYU??"),
     subs_after=14, live_viewers=[10],
     scenes=[
         S("gedung_tua", ["bayu", "udin"], [
@@ -437,13 +442,13 @@ EP14 = dict(
 # ======================================================================= EP 15
 EP15 = dict(
     title="TUNGGU DULU, LIVENYA MATI!",
-    yt_title="Lagi Dikejar Hantu, Bayu Minta Waktu Benerin Live Dulu",
+    yt_title="Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live",
     thumb_text="TUNGGU, LIVENYA MATI!",
-    description=("Di tengah kejar-kejaran, HP Bayu mati dan live-nya putus. Bayu malah berhenti dan minta hantunya menunggu. Hantunya mau! "
+    description=("Lagi genting-gentingnya, HP Bayu mati dan live-nya putus. Bayu malah berhenti dan minta waktu. Yang lebih aneh: permintaannya dituruti! "
                  "Lalu Angkot Goyang Mas Suzuki lewat di jendela dengan musik mentok, dan penonton Bayu tembus... empat."),
-    tags=TAGS + ["live mati", "hantu sabar"],
+    tags=TAGS + ["live mati", "uji nyali"],
     end_question="HANTU INI SEBENARNYA BAIK ATAU JAHAT?",
-    recap="BAYU DAN UDIN DIKEJAR HANTU GEDUNG TUA",
+    recap="BAYU DAN UDIN LARI DI DALAM GEDUNG TUA",
     summary=("Saat dikejar, HP Bayu mati dan live terputus. Bayu berhenti dan minta hantu menunggu, dan hantu itu benar-benar menunggu. "
              "Angkot Goyang Mas Suzuki lewat di jendela dengan musik kencang. Live tersambung lagi dengan empat penonton dan Bayu merasa jadi miliarder; "
              "Udin menarik Bayu kabur lagi."),
@@ -455,9 +460,16 @@ EP15 = dict(
             dict(who="kunti", remembers="Menunggu manusia berisik itu membetulkan HP; suka lagu dari angkot yang lewat.")],
     relations=[dict(a="udin", b="bayu", note="Udin ternyata lebih sigap menyelamatkan Bayu.")],
     events=["Live Bayu mati di tengah kejaran hantu; hantu menunggu.", "Angkot Goyang lewat di jendela gedung tua."],
-    short=dict(scene=2, from_line=0, to_line=5, hook="DIKEJAR HANTU, MALAH BENERIN HP!"),
+    short=dict(scene=6, from_line=3, to_line=8, hook="PENONTON SETIA BAYU TERNYATA...??"),
     subs_after=17, live_viewers=[0, 4],
     scenes=[
+        SIL("gedung_tua", ["bayu", "udin"], [
+            fx("ghost_shadow", 4.6, wait=False, x0=1750, x1=150, y=990, sfx="ghost_reveal"),
+            react("bayu", "scared", 1.4, "shock", sfx="heartbeat"),
+            react("udin", "scared", 1.4, "clasp"),
+            cap("SIAPA ITU??", 2.4),
+            react("bayu", "scared", 1.2, "phone_r"),
+        ], time="night", mood="spooky", card="SEBELUMNYA, DI GEDUNG TUA...", music=""),
         SIL("gedung_tua", ["bayu", "udin", "kunti"], [
             cap("KEJAR-KEJARAN BELUM SELESAI!", sfx="scream_f"),
             music("chase_ngeri", "", 0.85),
@@ -554,10 +566,10 @@ EP15["scenes"][-1].pop("cast_extra", None)
 
 # ======================================================================= EP 16
 EP16 = dict(
-    title="HANTUNYA JADI PENONTON",
-    yt_title="Ternyata Hantu Gedung Tua Cuma Minta Satu Hal Sama Bayu",
-    thumb_text="HANTUNYA SUBSCRIBE?!",
-    description=("Terpojok di lorong buntu, Bayu dan Udin akhirnya tahu apa mau hantu gedung tua. Mas Suzuki datang menjemput dengan "
+    title="SATU PERMINTAAN DARI LANTAI TIGA",
+    yt_title="Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan...",
+    thumb_text="MINTA APA??",
+    description=("Terpojok di lorong buntu, Bayu dan Udin akhirnya tahu apa permintaan dari lantai tiga. Mas Suzuki datang menjemput dengan "
                  "Angkot Goyang, dan Udin akhirnya menagih tiga Chocolatos-nya. Episode penutup arc Udin dan Angkot Goyang!"),
     tags=TAGS + ["tamat", "chocolatos"],
     end_question="SIAPA PENONTON FAVORITMU DI BAYU VLOG?",
@@ -574,9 +586,15 @@ EP16 = dict(
     relations=[dict(a="bayu", b="kunti", note="Hantu gedung tua sekarang penonton setia live Bayu."),
                dict(a="bayu", b="udin", note="Partner konten resmi.")],
     events=["Hantu Gedung Tua menjadi penonton setia Bayu Vlog.", "Udin resmi jadi partner konten Bayu."],
-    short=dict(scene=0, from_line=0, to_line=5, hook="HANTUNYA MINTA APA?!"),
+    short=dict(scene=7, from_line=0, to_line=5, hook="EH, SALAH LAGU LAGI, CONG?!"),
     subs_after=19, live_viewers=[4, 12],
     scenes=[
+        SIL("gedung_tua", ["bayu", "udin"], [
+            fx("ghost_shadow", 5.0, wait=False, x0=150, x1=900, y=990, scale=1.35, sfx="ghost_reveal"),
+            react("udin", "scared", 1.6, "clasp", sfx="heartbeat"),
+            react("bayu", "scared", 1.4, "shock"),
+            cap("??", 2.2),
+        ], time="night", mood="spooky", card="DI LORONG BUNTU...", music=""),
         S("gedung_tua", ["kunti", "bayu", "udin"], [
             L("bayu", "Mbak Hantu, tolong. Kami masih muda. Subscriberku baru tujuh belas!", "worried", "clasp", "memohon, cepat",
               before=[HUD(4, 17, 6.0)]),
@@ -590,7 +608,7 @@ EP16 = dict(
               after=[HUD(5, 17, 2.6, True), fx("heart_count", 1.8, text="+1 PENONTON GAIB!")]),
             L("kunti", "Hihihi... aku pencet subscribe ya...", "happy", "point_r", "lirih, senang",
               after=[fx("heart_count", 1.8, text="SUBSCRIBER KE-18!")]),
-        ], time="night", mood="spooky", pos=dict(kunti=380, bayu=960, udin=1540), music="", card="DI LORONG BUNTU..."),
+        ], time="night", mood="spooky", pos=dict(kunti=380, bayu=960, udin=1540), music="", card=""),
         SIL("gedung_tua", ["kunti"], [
             cap("HANTUNYA SIBUK SENDIRI...", sfx="pop"),
             react("kunti", "happy", 2.0, "phone_r", sfx="giggle"),
@@ -680,7 +698,13 @@ def main(force=False):
                   arc=dict(id=ARC["id"], title=ARC["title"], index=i + 1, total=ARC["eps"]), written_wita="2026-12-02 23:30",
                   author="owner arc (BT-40)")
         import drama_satpam as SP
-        SP.fix_expressions(ep)   # fear/panic/chase lines: scared face + breathless shouting delivery
+        SP.fix_expressions(ep)
+        k_ = 0
+        for sc_ in ep["scenes"]:   # Suzuki: Madura rhythm - stretched slow words, then a sudden fast burst
+            for l_ in sc_.get("lines") or []:
+                if l_["who"] == "suzuki" and "memanjang" not in l_.get("dir", ""):
+                    l_["dir"] = (l_.get("dir", "") + ", " + MADURA[k_ % len(MADURA)]).strip(", ")[:160]
+                    k_ += 1   # fear/panic/chase lines: scared face + breathless shouting delivery
         path.write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("wrote", path.name, len(ep["scenes"]), "scenes", sum(len(s["lines"]) for s in ep["scenes"]), "lines")
     # arc state: close the bet arc (resolved in ep12's recap/opening) and make this the current arc

@@ -319,11 +319,11 @@ BACKUP_CAST = {
         name="Mas Suzuki", skin=(196, 140, 98), hair=(255, 64, 160), hair2=(90, 235, 255), face="young",
         top="jacket", top_c=(30, 160, 80), top_c2=(250, 210, 40), sleeve="long",
         lower="pants", low_c=(40, 40, 48), shoe=(220, 40, 40), shoe2=(250, 250, 250),
-        head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), height=1.0, width=0.95,
-        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik pink-neon dengan ahoge besar, headset gaming, nyetir ugal-ugalan.",
+        head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), stache="santa", height=1.0, width=0.95,
+        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik pink-neon dengan ahoge besar, kumis putih tebal ala Santa, headset gaming, nyetir ugal-ugalan.",
     ),
     "kunti": dict(
-        name="Hantu Gedung Tua", skin=(214, 222, 222), hair=(12, 10, 14), face="oval", ghost=True,
+        name="Hantu Gedung Tua", skin=(226, 234, 238), hair=(8, 6, 10), face="oval", ghost=True,
         top="gamis", top_c=(238, 236, 230), top_c2=(200, 196, 190), sleeve="long",
         lower="dress", low_c=(238, 236, 230), low_c2=(210, 206, 200), shoe=(232, 232, 226),
         head_wear="long", height=1.06, width=0.92,
@@ -789,6 +789,16 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.line([(mx + xx, my - 2.8), (mx + xx * 1.15, my - 1.6)], shade(sc, 0.8), 0.3)
     elif ch.get("stache") == "thin":
         cv.line([(mx - 3.4, my - 1.4), (mx, my - 2.3), (mx + 3.4, my - 1.4)], (40, 30, 26), 0.7)
+    elif ch.get("stache") == "santa":
+        # thick bushy white Santa-Claus mustache: two fluffy lobes with curled tips, puffs of fur
+        wc = (248, 248, 244)
+        for sd in (-1, 1):
+            lobe = [(mx, my - 3.4), (mx + sd * 3.0, my - 4.2), (mx + sd * 6.6, my - 3.0), (mx + sd * 8.6, my - 0.6),
+                    (mx + sd * 9.6, my - 2.8), (mx + sd * 9.0, my + 0.8), (mx + sd * 6.4, my + 1.8), (mx + sd * 3.2, my + 0.6),
+                    (mx, my - 0.6)]
+            cv.poly(spline(lobe, 5, closed=True), wc, INK, 0.55)
+            for k_ in range(3):
+                cv.arc(mx + sd * (2.2 + k_ * 2.2), my - 1.2, 1.4, 0.9, 20, 160, (206, 206, 214), 0.4)
     if ch.get("beard") == "goatee":
         bc = ch.get("hair", (40, 30, 26))
         cv.poly(spline([(mx - 2.0, my + 3.6), (mx + 2.0, my + 3.6), (mx + 1.4, my + 6.6), (mx, my + 7.4),
@@ -805,16 +815,24 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.ell(s * 9.6 + fx, hy + 5.6, 3.4, 2.4, mix(skin, (236, 120, 110), 0.30))
     if ch.get("ghost"):
         # scary: dark sunken sockets + glowing red pupils, black fringe hanging over the forehead
-        for s in (-1, 1):
+        for s in (-1, 1):   # BT-40 v2: deep black hollow sockets, tiny pinprick eyes, grey veins
             ex = s * 5.0 + fx
-            cv.ell(ex, ey + 0.8, 4.6, 5.2, (70, 50, 70))
-            cv.ell(ex, ey + 0.4, 3.4, 3.8, (16, 6, 12))
-            cv.ell(ex + look * 1.0, ey + 0.2, 1.2, 1.3, (255, 40, 40))
-            cv.ell(ex + look * 1.0, ey + 0.2, 0.5, 0.5, (255, 210, 200))
+            cv.ell(ex, ey + 1.0, 5.0, 5.8, (52, 40, 56))
+            cv.ell(ex, ey + 0.6, 3.9, 4.4, (4, 2, 6))
+            cv.ell(ex + look * 0.8, ey + 0.4, 0.75, 0.8, (255, 30, 30))
+            cv.ell(ex + look * 0.8, ey + 0.4, 0.28, 0.28, (255, 230, 220))
+            cv.line([(ex + s * 3.6, ey + 3.6), (ex + s * 4.6, ey + 6.4), (ex + s * 4.0, ey + 8.4)], (150, 160, 170), 0.3)
         hc = ch.get("hair", (14, 12, 14))
         top = hy - ry
-        cv.poly([(-rx - 1.0, top + 2.0), (rx + 1.0, top + 2.0), (rx - 1.0, ey - 2.0), (5.0 + fx, ey - 3.6),
-                 (2.0 + fx, ey + 1.0), (-1.0 + fx, ey - 3.2), (-4.0 + fx, ey - 1.0), (-rx + 1.0, ey - 2.4)], hc)
+        # long, messy wet hair hanging OVER the face: a heavy fringe + uneven strands down past the chin
+        cv.poly([(-rx - 1.4, top + 1.0), (rx + 1.4, top + 1.0), (rx + 0.4, ey + 1.0), (6.4 + fx, ey - 2.8),
+                 (4.6 + fx, ey + 2.2), (2.2 + fx, ey - 3.0), (0.4 + fx, ey + 4.4), (-1.8 + fx, ey - 2.4),
+                 (-4.4 + fx, ey + 1.8), (-6.6 + fx, ey - 2.0), (-rx - 0.4, ey + 1.6)], hc)
+        for x0_, len_, w_ in ((-rx + 1.2, 19, 1.6), (-6.0, 15, 1.1), (-2.6, 9, 0.8), (3.4, 17, 1.2), (7.0, 12, 1.0),
+                              (rx - 1.0, 21, 1.7)):
+            xs_ = x0_ + fx
+            cv.poly(spline([(xs_ - w_, ey - 2.0), (xs_ + w_, ey - 2.0), (xs_ + w_ * 0.9 + 0.8, ey + len_ * 0.5),
+                            (xs_ + 0.4, ey + len_), (xs_ - w_ * 0.8 + 0.6, ey + len_ * 0.55)], 5, closed=True), hc)
         cv.line([(mx - 1.4, my + 2.0), (mx - 1.0, my + 6.0)], (150, 10, 20), 0.6)  # blood drip
     if ch.get("headset"):
         hcol, led = ch["headset"], ch.get("headset_led", (60, 255, 140))

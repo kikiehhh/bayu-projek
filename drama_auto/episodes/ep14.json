@@ -1,8 +1,8 @@
 {
-  "title": "HANTU GEDUNG TUA",
-  "yt_title": "Live Uji Nyali Berdua, Hantu Ceweknya Muncul Pas Udin Ketiduran",
-  "thumb_text": "DI BELAKANGMU, BANG!",
-  "description": "Bayu dan Udin masuk gedung tua berdua saja. Bayu sibuk pamer sejarah gedung ke sepuluh penontonnya, Udin malah ketiduran sambil berdiri. Lalu dia muncul: hantu perempuan berbaju putih yang matanya merah. Kejar-kejaran dimulai!",
+  "title": "ADA YANG IKUT NONTON",
+  "yt_title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
+  "thumb_text": "SIAPA ITU??",
+  "description": "Bayu dan Udin masuk gedung tua berdua saja. Bayu sibuk pamer sejarah gedung ke sepuluh penontonnya, Udin malah ketiduran sambil berdiri. Tapi kenapa jumlah penontonnya tiba-tiba nambah satu? Dan siapa yang tertawa di lantai tiga...?",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -12,8 +12,8 @@
     "angkot goyang",
     "uji nyali",
     "kos bu darmi",
-    "hantu gedung tua",
-    "kejar kejaran"
+    "gedung tua",
+    "uji nyali"
   ],
   "end_question": "KALAU DIKEJAR HANTU, KAMU LARI KE MANA?",
   "recap": "BAYU DAN UDIN SAMPAI DI GEDUNG TUA",
@@ -48,7 +48,7 @@
     "scene": 2,
     "from_line": 0,
     "to_line": 5,
-    "hook": "HANTUNYA ADA DI BELAKANG BAYU!"
+    "hook": "KOMENTAR ANEH MASUK KE LIVE BAYU??"
   },
   "subs_after": 14,
   "live_viewers": [

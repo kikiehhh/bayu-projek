@@ -365,7 +365,39 @@ def compile_episode(ep):
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
+    sfx += ghost_reveals(scenes)
     return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA))
+
+
+GHOST_IDS = {"kunti"}
+
+
+def ghost_reveals(scenes):
+    """BT-40 t713u: the moment a ghost first becomes visible in a scene she flickers/glitches in (RGB split,
+    jitter, dropped frames) with a creepy reveal sting. Returns extra sfx; adds a 'ghost_glitch' fx."""
+    out = []
+    for i, S in enumerate(scenes):
+        if S.get("kind") != "scene":
+            continue
+        prev = scenes[i - 1] if i else None
+        for g in [c for c in S["actors"] if c in GHOST_IDS]:
+            if prev is not None and prev.get("kind") == "scene" and g in prev["actors"]:
+                continue   # she was already on screen in the shot before: a cut, not a reveal
+            t = S["t0"]
+            rev = None
+            while t < S.get("t1", S["t0"]) - 0.2:
+                try:
+                    _st, x = actor_state(S, g, t)
+                except Exception:
+                    break
+                if 80 < x < 1840:
+                    rev = t
+                    break
+                t += 0.1
+            if rev is not None:
+                S["fx"].append(dict(kind="ghost_glitch", t0=rev, t1=rev + 0.9, who=g))
+                out.append((max(S["t0"], rev - 0.05), "ghost_reveal"))
+    return out
 
 
 STRIDE = 40.0  # rig units per full walk cycle (two steps)
@@ -1236,6 +1268,30 @@ def apply_grade(fr, S, cam, states, anchors):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def _draw_glitch(fr, ident, ppu, sx, sy, st, u, t):
+    """Flicker/glitch-in: random dropped frames, horizontal jitter, red/cyan channel split and slice tearing."""
+    k = int(t * 30)
+    rnd = random.Random(k * 7919)
+    if u < 0.75 and rnd.random() < 0.35 * (1 - u):        # dropped frames (she blinks in and out)
+        return R.draw_character(Image.new("RGBA", fr.size), ident, ppu, sx, sy, st)
+    layer = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    an = R.draw_character(layer, ident, ppu, sx + rnd.uniform(-14, 14) * (1 - u), sy, st)
+    amp = int(18 * (1 - u)) + 2
+    r, g, b, a = layer.split()
+    off = lambda ch, dx: ch.transform(ch.size, Image.AFFINE, (1, 0, -dx, 0, 1, 0))
+    rg = Image.merge("RGBA", (off(r, amp), g, off(b, -amp), a))
+    arr = np.asarray(rg).copy()
+    for _ in range(int(5 * (1 - u)) + 1):                # tearing slices
+        y0 = rnd.randrange(0, fr.size[1] - 40)
+        hh = rnd.randrange(6, 36)
+        arr[y0:y0 + hh] = np.roll(arr[y0:y0 + hh], rnd.randrange(-40, 40), axis=1)
+    rg = Image.fromarray(arr)
+    if rnd.random() < 0.5 * (1 - u):
+        rg.putalpha(rg.split()[3].point(lambda v: int(v * 0.55)))
+    fr.paste(rg, (0, 0), rg) if fr.mode != "RGBA" else fr.alpha_composite(rg)
+    return an
+
+
 def render_scene(t, S, info=None):
     cam, post, fast = camera(S, t)
     cx, cy, z = cam
@@ -1260,7 +1316,11 @@ def render_scene(t, S, info=None):
         sx, sy = (x - cx) * z + W / 2, (y - cy) * z + H / 2
         if sx < -600 * z or sx > W + 600 * z:
             continue
-        an = R.draw_character(fr, ident, round(PPU * z, 2), sx, sy, st)
+        gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
+        if gl is not None:
+            an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
+        else:
+            an = R.draw_character(fr, ident, round(PPU * z, 2), sx, sy, st)
         anchors[ident] = an
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:

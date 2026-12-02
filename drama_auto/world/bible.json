@@ -211,7 +211,17 @@
    "memory": [],
    "wants": "jadi DJ jalanan paling terkenal se-Gang Kenari",
    "fears": "angkotnya mogok di tengah lagu",
-   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), lucu dan ramah, bukan ejekan."
+   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), lucu dan ramah, bukan ejekan.",
+   "signature": true,
+   "fixed_traits": [
+    "rambut wibu jabrik pink-neon dengan ahoge besar",
+    "headset gaming dengan lampu hijau",
+    "kumis putih tebal ala Santa Claus",
+    "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
+    "Angkot Goyang warna reggae dengan 2 salon besar di atap",
+    "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+   ],
+   "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'."
   },
   "kunti": {
    "memory": [],
@@ -330,7 +340,8 @@
   "Bayu memamerkan jumlah penonton live yang cuma dua-sepuluh orang seperti jutaan",
   "Udin ketiduran di tengah obrolan serius (Zzz)",
   "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
-  "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'"
+  "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'",
+  "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan."
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",

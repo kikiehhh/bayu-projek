@@ -1,8 +1,8 @@
 {
   "title": "TUNGGU DULU, LIVENYA MATI!",
-  "yt_title": "Lagi Dikejar Hantu, Bayu Minta Waktu Benerin Live Dulu",
+  "yt_title": "Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live",
   "thumb_text": "TUNGGU, LIVENYA MATI!",
-  "description": "Di tengah kejar-kejaran, HP Bayu mati dan live-nya putus. Bayu malah berhenti dan minta hantunya menunggu. Hantunya mau! Lalu Angkot Goyang Mas Suzuki lewat di jendela dengan musik mentok, dan penonton Bayu tembus... empat.",
+  "description": "Lagi genting-gentingnya, HP Bayu mati dan live-nya putus. Bayu malah berhenti dan minta waktu. Yang lebih aneh: permintaannya dituruti! Lalu Angkot Goyang Mas Suzuki lewat di jendela dengan musik mentok, dan penonton Bayu tembus... empat.",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -13,10 +13,10 @@
     "uji nyali",
     "kos bu darmi",
     "live mati",
-    "hantu sabar"
+    "uji nyali"
   ],
   "end_question": "HANTU INI SEBENARNYA BAIK ATAU JAHAT?",
-  "recap": "BAYU DAN UDIN DIKEJAR HANTU GEDUNG TUA",
+  "recap": "BAYU DAN UDIN LARI DI DALAM GEDUNG TUA",
   "summary": "Saat dikejar, HP Bayu mati dan live terputus. Bayu berhenti dan minta hantu menunggu, dan hantu itu benar-benar menunggu. Angkot Goyang Mas Suzuki lewat di jendela dengan musik kencang. Live tersambung lagi dengan empat penonton dan Bayu merasa jadi miliarder; Udin menarik Bayu kabur lagi.",
   "cliffhanger": "Bayu dan Udin terpojok di ujung lorong buntu; hantu itu berbisik: ketemu...",
   "facts": [
@@ -51,10 +51,10 @@
     "Angkot Goyang lewat di jendela gedung tua."
   ],
   "short": {
-    "scene": 2,
-    "from_line": 0,
-    "to_line": 5,
-    "hook": "DIKEJAR HANTU, MALAH BENERIN HP!"
+    "scene": 6,
+    "from_line": 3,
+    "to_line": 8,
+    "hook": "PENONTON SETIA BAYU TERNYATA...??"
   },
   "subs_after": 17,
   "live_viewers": [
@@ -62,6 +62,58 @@
     4
   ],
   "scenes": [
+    {
+      "kind": "silent",
+      "set": "gedung_tua",
+      "time": "night",
+      "mood": "spooky",
+      "card": "SEBELUMNYA, DI GEDUNG TUA...",
+      "cast": [
+        "bayu",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 4.6,
+          "wait": false,
+          "x0": 1750,
+          "x1": 150,
+          "y": 990,
+          "sfx": "ghost_reveal"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "shock",
+          "sfx": "heartbeat"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "clasp"
+        },
+        {
+          "do": "caption",
+          "text": "SIAPA ITU??",
+          "dur": 2.4
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "dur": 1.2,
+          "gesture": "phone_r"
+        }
+      ],
+      "lines": [],
+      "music": ""
+    },
     {
       "kind": "silent",
       "set": "gedung_tua",
