@@ -459,7 +459,7 @@ def gesture_pose(track, t, j=None):
 def actor_head_world(S, cid, t):
     A = S["actors"][cid]
     k = PPU * R.CAST[cid]["height"]
-    sit = A["pose"].at(t) == "sit"
+    sit = A["pose"].at(t) in ("sit", "drive")
     return actor_x(S, cid, t), A["y"] - (71.5 if sit else 80.5) * k
 
 
@@ -742,7 +742,7 @@ def actor_state(S, cid, t):
     # --- idle life: breathing, weight shift, head drift
     br = math.sin(2 * math.pi * (t / 3.4) + seed)
     st["bob"] = 0.42 * br
-    st["sway"] = 0.0 if pose == "sit" else 0.9 * math.sin(2 * math.pi * t / 6.3 + seed)
+    st["sway"] = 0.0 if pose in ("sit", "drive") else 0.9 * math.sin(2 * math.pi * t / 6.3 + seed)
     st["lean"] = 0.8 * math.sin(2 * math.pi * t / 6.3 + seed + 1.3)
     tilt = 1.3 * noise1(t * 0.55, seed) + st["lean"] * 0.5
     head_dy = 0.22 * math.sin(2 * math.pi * ((t - 0.25) / 3.4) + seed)  # head lags the breath
@@ -871,6 +871,14 @@ def actor_state(S, cid, t):
         tilt += -dirn * 1.5 * en
     else:
         st["pose"] = pose
+        if S.get("bg") == "angkot_dalam":   # the angkot is moving: road bumps shake everybody a little
+            st["bob"] += 0.55 * abs(math.sin(2 * math.pi * 1.7 * t + 0.4)) + 0.35 * noise1(t * 3.1, 11)
+        if pose == "drive":   # BT-40: really driving - wheel turns, body leans into the turns, head bops
+            steer = 24.0 * math.sin(2 * math.pi * t / 2.7 + seed) + 12.0 * noise1(t * 0.9, seed + 2)
+            st["steer"] = steer
+            st["lean"] += -0.09 * steer
+            tilt += -0.06 * steer + 2.0 * math.sin(2 * math.pi * 2.1 * t)
+            st["drive_free_r"] = gname not in ("idle", "talk_r", "talk_l")
         ew = since_walk_end(S, cid, t)
         if ew is not None and ew < 0.4:
             st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
@@ -967,6 +975,9 @@ def draw_channel_wm(frame):
 def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
     d = ImageDraw.Draw(frame, "RGBA")
     cx, cy, z = cam
+    if layer == "back" and S.get("bg") == "angkot_dalam":   # inside the angkot the street always scrolls by
+        FXX.draw_back(frame, {"kind": "angkot_ride", "p": {}}, t, 0.0, cam, S["bg"])
+        d = ImageDraw.Draw(frame, "RGBA")
     for f in S["fx"]:
         if not (f["t0"] <= t < f["t1"]):
             continue
@@ -974,6 +985,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         k = f["kind"]
         if (k == "speed" or k in FXX.BACK_FX) != (layer == "back"):
             continue
+        if k == "angkot_ride" and S.get("bg") == "angkot_dalam":
+            continue   # already drawn (always on inside the angkot)
         if k in FXX.BACK_FX:
             FXX.draw_back(frame, f, t, u, cam, S["bg"])
             d = ImageDraw.Draw(frame, "RGBA")

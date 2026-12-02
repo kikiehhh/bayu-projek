@@ -303,8 +303,8 @@
             },
             {
               "do": "music",
-              "track": "dj_terompet_goyang",
-              "label": "DJ TEROMPET GOYANG OM (Full Bass 2 Salon)",
+              "track": "dj_funkot_ugal",
+              "label": "DJ FUNKOT UGAL-UGALAN (180 BPM Angkot Mix)",
               "gain": 1.0,
               "mode": "pass",
               "dur": 6.0,
@@ -519,7 +519,7 @@
         },
         {
           "do": "music",
-          "track": "dj_kendang_kesandung",
+          "track": "dj_koplo_mabuk",
           "label": "",
           "gain": 0.9,
           "mode": "pass",
@@ -563,8 +563,8 @@
             },
             {
               "do": "music",
-              "track": "dj_kendang_kesandung",
-              "label": "DJ KENDANG KESANDUNG (Setengah Mentok)",
+              "track": "dj_kazoo_kocak",
+              "label": "KAZOO KOCAK (Setengah Mentok)",
               "gain": 0.6,
               "mode": "loop",
               "dur": 0.0,
@@ -687,7 +687,9 @@
       ],
       "sit": [
         "bayu",
-        "udin",
+        "udin"
+      ],
+      "drive": [
         "suzuki"
       ],
       "pos": {

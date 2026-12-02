@@ -138,7 +138,7 @@
             },
             {
               "do": "music",
-              "track": "dj_kendang_kesandung",
+              "track": "dj_funkot_ugal",
               "label": "",
               "gain": 0.9,
               "mode": "pass",
@@ -333,8 +333,8 @@
           "after": [
             {
               "do": "music",
-              "track": "dj_kendang_kesandung",
-              "label": "DJ KENDANG KESANDUNG (Suzuki Remix)",
+              "track": "dj_kazoo_kocak",
+              "label": "KAZOO KOCAK (Koplo Oleng Mix)",
               "gain": 1.0,
               "mode": "loop",
               "dur": 0.0,
@@ -349,7 +349,7 @@
             },
             {
               "do": "caption",
-              "text": "NGIK NGIK DUT DUT!",
+              "text": "TUT-TUT-PREEET!",
               "dur": 2.4
             }
           ]
@@ -388,8 +388,8 @@
           "after": [
             {
               "do": "music",
-              "track": "dj_nanana_ngaco",
-              "label": "NA NA NA NGACO (House Angkot Mix)",
+              "track": "dj_cicit_bebek",
+              "label": "DJ CICIT BEBEK KARET (Squeak Remix)",
               "gain": 1.0,
               "mode": "loop",
               "dur": 0.0,
@@ -398,7 +398,7 @@
             },
             {
               "do": "caption",
-              "text": "NA NA NA NA...",
+              "text": "CICIT! CICIT!",
               "dur": 2.4
             }
           ]
@@ -455,7 +455,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Oke, final! Lagu kesukaan bapak-bapak kompleks!",
+          "text": "Oke, final! Funkot paling ugal-ugalan se-Gang Kenari!",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "semangat",
@@ -465,8 +465,8 @@
           "after": [
             {
               "do": "music",
-              "track": "dj_terompet_goyang",
-              "label": "DJ TEROMPET GOYANG OM (Full Bass 2 Salon)",
+              "track": "dj_funkot_ugal",
+              "label": "DJ FUNKOT UGAL-UGALAN (180 BPM Angkot Mix)",
               "gain": 1.0,
               "mode": "loop",
               "dur": 0.0,
@@ -739,7 +739,9 @@
       ],
       "sit": [
         "bayu",
-        "udin",
+        "udin"
+      ],
+      "drive": [
         "suzuki"
       ],
       "pos": {
@@ -812,7 +814,7 @@
         },
         {
           "do": "music",
-          "track": "dj_terompet_goyang",
+          "track": "dj_funkot_ugal",
           "label": "",
           "gain": 1.0,
           "mode": "pass",

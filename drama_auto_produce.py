@@ -169,6 +169,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
             if c in sitting:
                 actors[c]["pose"] = "sit"
+            if c in set(sc.get("drive") or []):   # BT-40: the driver really drives (wheel, sway)
+                actors[c]["pose"] = "drive"
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide"), ("wait", 0.4)]
@@ -202,7 +204,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
-            if l.get("cam") == "wide":
+            if l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):   # show the street flying by
                 cam = "wide"
             elif l.get("cam") == "two" and prev and prev != c:
                 cam = ("two", c, prev)

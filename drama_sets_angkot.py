@@ -25,8 +25,7 @@ def set_angkot_dalam(p):
     p.rect(1440, 110, 1920, 860, (36, 34, 40), INK, 5)            # driver cabin wall
     p.rect(1480, 170, 1880, 450, (170, 220, 245), INK, 6, 24)     # windscreen
     p.rect(1450, 640, 1900, 720, (60, 56, 62), INK, 5, 14)        # dashboard
-    p.ell(1600, 600, 90, 90, None, (20, 18, 22), 18)               # steering wheel
-    p.line([(1600, 600), (1600, 690)], (20, 18, 22), 14)
+    # (the steering wheel is drawn by the rig in Mas Suzuki's hands: pose "drive", it turns)
     for i, c in enumerate(REGGAE):                                 # fuzzy dice / hanging charm
         p.line([(1700 + i * 40, 170), (1700 + i * 40, 260 + i * 10)], (230, 230, 230), 3)
         p.rect(1686 + i * 40, 260 + i * 10, 1714 + i * 40, 288 + i * 10, c, INK, 3, 6)

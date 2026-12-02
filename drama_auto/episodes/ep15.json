@@ -472,8 +472,8 @@
             },
             {
               "do": "music",
-              "track": "dj_angkot_malam",
-              "label": "DJ ANGKOT GOYANG MALAM (Koplo Lewat)",
+              "track": "dj_funkot_ugal",
+              "label": "DJ FUNKOT UGAL-UGALAN (180 BPM Angkot Mix)",
               "gain": 1.0,
               "mode": "pass",
               "dur": 9.0,

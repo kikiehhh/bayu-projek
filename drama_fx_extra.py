@@ -51,15 +51,31 @@ def angkot_sprite(scale, t=0.0, lights=True):
     for x0 in (60, 250, 440, 630):
         R(x0, by + 190, x0 + 160, by + 285, (160, 210, 240), 10, 4)
     R(800, by + 170, 960, by + 290, (170, 220, 245), 16, 4)            # windscreen / driver window
-    # driver: wibu hair + gaming headset (Mas Suzuki)
-    hx, hy = 880, by + 230
-    d.ellipse([ox + (hx - 32) * s, base - (hy + 36) * s, ox + (hx + 32) * s, base - (hy - 30) * s], fill=(196, 140, 98), outline=INK, width=max(1, int(3 * s)))
-    d.polygon([(ox + (hx - 40) * s, base - (hy + 10) * s), (ox + (hx - 30) * s, base - (hy + 48) * s), (ox + hx * s, base - (hy + 56) * s),
-               (ox + (hx + 36) * s, base - (hy + 44) * s), (ox + (hx + 40) * s, base - (hy + 6) * s), (ox + (hx + 18) * s, base - (hy + 24) * s),
-               (ox + (hx + 4) * s, base - (hy + 12) * s), (ox + (hx - 14) * s, base - (hy + 24) * s)], fill=(52, 40, 120), outline=INK)
-    d.arc([ox + (hx - 40) * s, base - (hy + 50) * s, ox + (hx + 40) * s, base - (hy - 10) * s], 180, 360, fill=(28, 28, 32), width=max(2, int(8 * s)))
-    d.rounded_rectangle([ox + (hx - 46) * s, base - (hy + 12) * s, ox + (hx - 30) * s, base - (hy - 14) * s], radius=int(5 * s), fill=(28, 28, 32))
-    d.rectangle([ox + (hx - 42) * s, base - (hy + 4) * s, ox + (hx - 36) * s, base - (hy - 6) * s], fill=(60, 255, 140))
+    # driver (Mas Suzuki): pink spiky wibu hair + ahoge, gaming headset, hands on a turning wheel
+    hx, hy = 880, by + 222
+    P = lambda x, y: (ox + x * s, base - y * s)  # noqa: E731
+    w_ = max(1, int(3 * s))
+    st_ = 22 * math.sin(t * 2 * math.pi / 2.7)
+    d.polygon([P(hx - 38, hy - 34), P(hx + 38, hy - 34), P(hx + 30, hy - 66), P(hx - 30, hy - 66)], fill=(30, 160, 80), outline=INK)  # jacket
+    d.ellipse([*P(hx - 30, hy + 34), *P(hx + 30, hy - 28)], fill=(196, 140, 98), outline=INK, width=w_)
+    spikes = [(-36, 0), (-52, 22), (-32, 26), (-44, 52), (-16, 40), (-10, 70), (6, 44), (22, 66), (24, 38), (50, 46),
+              (36, 18), (48, 4), (30, 10), (20, 24), (6, 14), (-8, 24), (-22, 12)]
+    d.polygon([P(hx + x, hy + y) for x, y in spikes], fill=(255, 64, 160), outline=INK)
+    for x, y in ((-52, 22), (-44, 52), (-10, 70), (22, 66), (50, 46)):
+        d.ellipse([*P(hx + x - 4, hy + y + 4), *P(hx + x + 4, hy + y - 4)], fill=(90, 235, 255))
+    d.line([P(hx - 2, hy + 66), P(hx + 8, hy + 90), P(hx + 22, hy + 88), P(hx + 16, hy + 78)], fill=(255, 64, 160), width=max(2, int(6 * s)))  # ahoge
+    d.arc([*P(hx - 38, hy + 44), *P(hx + 38, hy - 14)], 180, 360, fill=(28, 28, 32), width=max(2, int(8 * s)))
+    d.rounded_rectangle([*P(hx - 44, hy + 12), *P(hx - 28, hy - 14)], radius=int(5 * s), fill=(28, 28, 32))
+    d.rectangle([*P(hx - 40, hy + 4), *P(hx - 34, hy - 6)], fill=(60, 255, 140))
+    wc = (hx + 6, hy - 52)
+    d.ellipse([*P(wc[0] - 26, wc[1] + 26), *P(wc[0] + 26, wc[1] - 26)], outline=INK, width=max(2, int(6 * s)))
+    for ang in (90, 210, 330):
+        a_ = math.radians(ang + st_)
+        d.line([P(*wc), P(wc[0] + 24 * math.cos(a_), wc[1] + 24 * math.sin(a_))], fill=INK, width=max(1, int(3 * s)))
+    for base_a in (30, 150):
+        a_ = math.radians(base_a + st_)
+        cx_, cy_ = wc[0] + 26 * math.cos(a_), wc[1] + 26 * math.sin(a_)
+        d.ellipse([*P(cx_ - 8, cy_ + 8), *P(cx_ + 8, cy_ - 8)], fill=(196, 140, 98), outline=INK, width=w_)
     # sign + route
     f = _font(_FD / "Poppins-ExtraBold.ttf", 46 * s)
     d.text((ox + 470 * s, base - (by + 140) * s), "ANGKOT GOYANG", font=f, fill=(255, 255, 255), anchor="mm",
@@ -145,28 +161,75 @@ def draw_back(frame, f, t, u, cam, bg):
             dm.rectangle([p0[0], p0[1], p1[0], p1[1]], fill=255)
         frame.paste(layer, (0, 0), Image.fromarray(np.minimum(np.asarray(mask), np.asarray(layer.split()[3]))))
     elif k == "angkot_ride":
+        # BT-40 v2: the street really scrolls past (world-locked, continuous): sky, far buildings (slow
+        # parallax), near trees + lamp posts (fast), kerb; the windscreen shows the road rushing at us.
         import drama_sets_angkot as SA
-        d = ImageDraw.Draw(frame, "RGBA")
-        spd = 900.0
+        spd = 1100.0
         for (a0, b0, a1, b1) in SA.WINDOWS:
             p0, p1 = scr(a0, b0), scr(a1, b1)
-            ww = p1[0] - p0[0]
-            if ww <= 4:
+            ww, hh = int(p1[0] - p0[0]), int(p1[1] - p0[1])
+            if ww <= 4 or hh <= 4:
                 continue
-            band = Image.new("RGBA", (int(ww), int(p1[1] - p0[1])), (150, 205, 240, 255))
+            band = Image.new("RGBA", (ww, hh), (150, 205, 240, 255))
             db = ImageDraw.Draw(band)
-            off = (t * spd * z) % (300 * z)
-            for i in range(-1, int(ww / (300 * z)) + 3):
-                bx = i * 300 * z - off
-                hgt = (0.55 + 0.35 * ((i * 37) % 5) / 5) * band.height
-                db.rectangle([bx, band.height - hgt, bx + 220 * z, band.height], fill=((210, 190, 160), (190, 210, 200), (230, 200, 210))[i % 3],
-                             outline=INK, width=max(1, int(3 * z)))
-                db.rectangle([bx + 40 * z, band.height - hgt + 30 * z, bx + 100 * z, band.height - hgt + 90 * z], fill=(120, 170, 210))
-            for i in range(6):   # speed streaks
-                yy = band.height * (0.2 + 0.13 * i)
-                sx0 = (i * 173 - t * spd * 2.2 * z) % (ww + 200) - 100
-                db.line([sx0, yy, sx0 + 120 * z, yy], fill=(255, 255, 255), width=max(1, int(3 * z)))
+            zz = ww / max(1.0, (a1 - a0))      # px per world unit inside this window
+            wx0 = a0                             # world x of the window's left edge (continuity across windows)
+
+            def layer(speed, period, draw):
+                off = t * spd * speed
+                n0 = int(math.floor((wx0 + off) / period)) - 1
+                for n in range(n0, n0 + int((a1 - a0) / period) + 3):
+                    bx = (n * period - off - wx0) * zz
+                    draw(n, bx)
+
+            def far(n, bx):
+                hgt = (0.42 + 0.3 * ((n * 37) % 7) / 7) * hh
+                col = ((214, 196, 170), (184, 206, 200), (230, 204, 214), (200, 190, 230))[n % 4]
+                db.rectangle([bx, hh * 0.78 - hgt, bx + 150 * zz, hh * 0.78], fill=col, outline=INK, width=max(1, int(2 * zz)))
+                for r_ in range(2):
+                    for c_ in range(2):
+                        db.rectangle([bx + (22 + c_ * 64) * zz, hh * 0.78 - hgt + (18 + r_ * 50) * zz,
+                                      bx + (62 + c_ * 64) * zz, hh * 0.78 - hgt + (50 + r_ * 50) * zz], fill=(120, 170, 210))
+            layer(0.35, 190.0, far)
+            db.rectangle([0, hh * 0.78, ww, hh], fill=(96, 96, 104))                       # road
+            db.rectangle([0, hh * 0.78, ww, hh * 0.82], fill=(220, 220, 210))              # kerb
+
+            def near(n, bx):
+                if n % 3 == 0:   # lamp post
+                    db.rectangle([bx, hh * 0.05, bx + 10 * zz, hh * 0.86], fill=(70, 70, 80), outline=INK, width=1)
+                    db.ellipse([bx - 14 * zz, hh * 0.02, bx + 24 * zz, hh * 0.12], fill=(250, 230, 150), outline=INK)
+                else:            # roadside tree
+                    db.rectangle([bx + 30 * zz, hh * 0.45, bx + 46 * zz, hh * 0.86], fill=(110, 80, 50), outline=INK, width=1)
+                    db.ellipse([bx - 10 * zz, hh * 0.12, bx + 86 * zz, hh * 0.55], fill=(60, 150, 70) if n % 2 else (80, 170, 80),
+                               outline=INK, width=max(1, int(2 * zz)))
+            layer(1.0, 260.0, near)
+            for i in range(5):   # speed streaks
+                yy = hh * (0.18 + 0.15 * i)
+                sx0 = (i * 211 - t * spd * 2.0 * zz) % (ww + 240) - 120
+                db.line([sx0, yy, sx0 + 90 * zz, yy], fill=(255, 255, 255, 200), width=max(1, int(3 * zz)))
             frame.paste(band, (int(p0[0]), int(p0[1])))
+        # windscreen (driver cabin): road with dashes rushing towards the camera
+        w0, w1 = scr(1486, 176), scr(1874, 444)
+        ww, hh = int(w1[0] - w0[0]), int(w1[1] - w0[1])
+        if ww > 4 and hh > 4:
+            band = Image.new("RGBA", (ww, hh), (160, 210, 240, 255))
+            db = ImageDraw.Draw(band)
+            hz = hh * 0.42
+            db.polygon([(ww * 0.42, hz), (ww * 0.58, hz), (ww * 1.1, hh), (-ww * 0.1, hh)], fill=(96, 96, 104))
+            for i in range(6):
+                ph = ((t * 1.6) + i / 6) % 1.0
+                y0_ = hz + (hh - hz) * ph ** 2
+                y1_ = hz + (hh - hz) * min(1.0, (ph + 0.07)) ** 2
+                wd = 2 + 10 * ph
+                db.polygon([(ww / 2 - wd * 0.5, y0_), (ww / 2 + wd * 0.5, y0_), (ww / 2 + wd, y1_), (ww / 2 - wd, y1_)], fill=(250, 240, 200))
+            for i in range(3):   # passing trees on both sides
+                ph = ((t * 0.9) + i / 3) % 1.0
+                sc_ = 0.2 + 1.6 * ph ** 2
+                for sd in (-1, 1):
+                    x_ = ww / 2 + sd * (ww * 0.12 + ww * 0.55 * ph ** 2)
+                    y_ = hz + (hh - hz) * ph ** 2
+                    db.ellipse([x_ - 26 * sc_, y_ - 70 * sc_, x_ + 26 * sc_, y_ - 20 * sc_], fill=(70, 160, 80), outline=INK)
+            frame.paste(band, (int(w0[0]), int(w0[1])))
 
 
 def draw_front(frame, f, t, u, anchors, fonts):

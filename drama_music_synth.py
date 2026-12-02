@@ -24,6 +24,10 @@ TRACKS = {
     "dj_terompet_goyang": "DJ TEROMPET GOYANG OM (Full Bass 2 Salon)",
     "dj_angkot_malam": "DJ ANGKOT GOYANG MALAM (Koplo Lewat)",
     "chase_ngeri": "",   # scary chase score (no label)
+    "dj_funkot_ugal": "DJ FUNKOT UGAL-UGALAN (180 BPM Angkot Mix)",
+    "dj_kazoo_kocak": "KAZOO KOCAK (Koplo Oleng Mix)",
+    "dj_cicit_bebek": "DJ CICIT BEBEK KARET (Squeak Remix)",
+    "dj_koplo_mabuk": "KOPLO MABUK DARAT (Wobble Version)",
 }
 
 
@@ -305,6 +309,164 @@ def track_chase(dur=40):
     return buf
 
 
+# ------------------------------------------------------------------ BT-40 v2: funkot + silly cues (all original)
+VOWELS = {"a": ((800, 1.0), (1150, 0.6), (2900, 0.25)), "e": ((500, 1.0), (1800, 0.7), (2600, 0.3)),
+          "o": ((500, 1.0), (850, 0.7), (2500, 0.15)), "i": ((300, 1.0), (2300, 0.8), (3000, 0.4))}
+
+
+def vox(m, d, v="a", growl=0.0):
+    """Chopped vocal-like stab: saw pulse through vowel formants (no recorded voice)."""
+    tt = t_(d)
+    f0 = note(m) * (1 + growl * np.sin(2 * np.pi * 30 * tt))
+    src = osc(f0, d, "saw")
+    X = np.fft.rfft(src)
+    fr = np.fft.rfftfreq(len(src), 1 / SR)
+    x = sum(g * np.fft.irfft(X / (1 + ((fr - fc) / 100.0) ** 2), len(src)) for fc, g in VOWELS[v])
+    return 0.9 * x / (np.max(np.abs(x)) + 1e-9) * np.minimum(1, tt / 0.004) * np.minimum(1, (d - tt) / 0.02)
+
+
+def hard_kick(d=0.26):
+    tt = t_(d)
+    x = osc(48 + 160 * np.exp(-tt * 40), d) * np.exp(-tt / 0.09)
+    x = np.tanh(3.2 * x)                                     # distorted, punchy
+    click = hp(rng.standard_normal(len(tt)), 3000) * np.exp(-tt / 0.004)
+    return 0.9 * x + 0.3 * click
+
+
+def stab(m, d, kind="square"):
+    tt = t_(d)
+    x = osc(note(m), d, kind) + 0.7 * osc(note(m) * 1.01, d, "saw") + 0.4 * osc(note(m + 12), d, kind)
+    return 0.4 * lp(x, 4200) * np.exp(-tt / (d * 0.6)) * np.minimum(1, tt / 0.002)
+
+
+def cowbell(d=0.18):
+    tt = t_(d)
+    return 0.3 * hp(osc(540, d, "square") + osc(800, d, "square"), 400) * np.exp(-tt / 0.05)
+
+
+def track_funkot(dur=48):
+    """Original funkot-style track: ~180 BPM, hard 4/4 kick, rolling offbeat bass, rapid 'tetere-tetet'
+    synth stabs, chopped vowel stabs, snare rolls. Melody/rhythm written here, not taken from any song."""
+    bpm = 180; b = 60 / bpm
+    buf = np.zeros(int(SR * dur))
+    bars = int(dur / (4 * b))
+    roots = [41, 41, 44, 39, 41, 41, 46, 44]               # F, F, Ab, Eb ... (original progression)
+    tet = [1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1]   # 'te-te-re-te-tet' 16th pattern
+    tmel = [65, 65, 0, 68, 65, 0, 70, 0, 72, 70, 0, 68, 0, 65, 68, 70]
+    for bar in range(bars):
+        s = bar * 4 * b
+        r = roots[bar % 8]
+        fill = bar % 8 == 7
+        for k in range(4):
+            put(buf, hard_kick(), s + k * b, 1.0)
+            put(buf, hat(open_=True), s + k * b + b / 2, 0.45)           # offbeat 'tsss'
+            put(buf, hat(), s + k * b + b * 0.25, 0.25)
+            put(buf, hat(), s + k * b + b * 0.75, 0.25)
+            put(buf, bass(r + 12, b * 0.45, "saw"), s + k * b + b / 2, 0.75)   # funkot offbeat bass
+            put(buf, bass(r, b * 0.2, "square"), s + k * b + b * 0.75, 0.4)
+            if k in (1, 3):
+                put(buf, clap(), s + k * b, 0.5)
+        if bar % 2 == 1:
+            put(buf, cowbell(), s + 3.5 * b, 0.6)
+        if bar >= 2 and not fill:                                         # the stabs come in after 2 bars
+            for i, on in enumerate(tet):
+                m = tmel[i] + (r - 41)
+                if on and m > 0:
+                    put(buf, stab(m, b * 0.22), s + i * b / 4, 0.45)
+        if bar % 4 in (1, 3):                                             # chopped vowel stabs 'hey' / 'oi'
+            for off, m, v in ((0.0, 72, "e"), (0.5, 72, "e"), (1.5, 75, "o"), (2.5, 70, "a"), (3.0, 77, "i")):
+                put(buf, vox(m + (r - 41), b * 0.3, v), s + off * b, 0.35)
+        if fill:                                                         # snare roll into the next phrase
+            for i in range(16):
+                put(buf, snare(0.08), s + i * b / 4, 0.25 + 0.5 * i / 16)
+            put(buf, slide_whistle(0.4, up=True), s + 3 * b, 0.35)
+    return buf
+
+
+def kazoo(m, d, vib=5.5):
+    """Buzzy kazoo: saw + square through a nasal formant, wobbly vibrato and a little 'bwap' at the start."""
+    tt = t_(d)
+    f = note(m) * (1 + 0.025 * np.sin(2 * np.pi * vib * tt)) * (1 - 0.04 * np.exp(-tt * 25))
+    x = osc(f, d, "saw") + 0.5 * osc(f, d, "square")
+    X = np.fft.rfft(x)
+    fr = np.fft.rfftfreq(len(x), 1 / SR)
+    x = np.fft.irfft(X * (1 / (1 + ((fr - 1400) / 500) ** 2) + 0.3 / (1 + ((fr - 600) / 200) ** 2)), len(x))
+    x = np.tanh(2.5 * x / (np.max(np.abs(x)) + 1e-9))
+    return 0.5 * x * np.minimum(1, tt / 0.01) * np.minimum(1, (d - tt) / 0.03)
+
+
+def squeak(m, d, up=True):
+    """Rubber-duck squeak: high sine with a fast pitch bend and a nasal partial."""
+    tt = t_(d)
+    f = note(m) * (1 + (0.35 if up else -0.25) * np.sin(np.pi * tt / d))
+    x = osc(f, d) + 0.35 * osc(f * 2.01, d, "tri")
+    return 0.45 * x * np.minimum(1, tt / 0.005) * np.minimum(1, (d - tt) / 0.02)
+
+
+def wobble(x, depth=0.012, rate=0.7):
+    """'Drunk' tape wobble: resample the whole buffer with a slow pitch LFO."""
+    n = len(x)
+    tt = np.arange(n) / SR
+    pos = (tt + depth * np.sin(2 * np.pi * rate * tt) / (2 * np.pi * rate)) * SR
+    return np.interp(np.clip(pos, 0, n - 1), np.arange(n), x)
+
+
+def track_kazoo(dur=40):
+    bpm = 126; b = 60 / bpm
+    buf = np.zeros(int(SR * dur))
+    bars = int(dur / (4 * b))
+    koplo_groove(buf, bpm, bars, g=0.9)
+    mel = [(0, 67, 0.5), (0.5, 67, 0.5), (1, 72, 0.75), (2, 71, 0.5), (2.5, 69, 0.5), (3, 67, 1)]
+    mel2 = [(0, 64, 0.5), (0.5, 65, 0.5), (1, 67, 0.5), (1.5, 69, 0.5), (2, 72, 0.5), (2.5, 74, 0.25),
+            (2.75, 72, 0.25), (3, 60, 1)]
+    for bar in range(bars):
+        s = bar * 4 * b
+        for off, m, d in (mel if bar % 2 == 0 else mel2):
+            put(buf, kazoo(m, d * b * 0.95), s + off * b, 0.5)
+        put(buf, bass(43 + (bar % 2) * -2, b * 3.5, "tri"), s, 0.55)
+        if bar % 4 == 3:
+            put(buf, squeak(84, 0.18), s + 3.5 * b, 0.4)
+    return wobble(buf, 0.01, 0.5)
+
+
+def track_cicit(dur=40):
+    bpm = 132; b = 60 / bpm
+    buf = np.zeros(int(SR * dur))
+    bars = int(dur / (4 * b))
+    for bar in range(bars):
+        s = bar * 4 * b
+        for k in range(4):
+            put(buf, kick(), s + k * b, 0.8)
+            put(buf, hat(), s + k * b + b / 2, 0.4)
+            if k in (1, 3):
+                put(buf, kendang_tak(), s + k * b, 0.5)
+        pat = [(0, 84, 1), (0.5, 86, 1), (1, 88, 0), (2, 84, 1), (2.25, 84, 1), (2.5, 91, 0), (3.5, 79, 0)]
+        if bar % 2:
+            pat = [(0, 88, 0), (0.75, 86, 1), (1.5, 84, 1), (2, 81, 0), (3, 84, 1), (3.25, 88, 1), (3.5, 91, 1)]
+        for off, m, up in pat:
+            put(buf, squeak(m, b * 0.4, bool(up)), s + off * b, 0.5)
+        put(buf, bass(36 + (bar % 4) * 2, b * 1.8, "square"), s, 0.5)
+        put(buf, bass(43, b * 1.8, "square"), s + 2 * b, 0.45)
+        if bar % 4 == 3:
+            put(buf, slide_whistle(0.5, up=False), s + 3 * b, 0.4)
+    return buf
+
+
+def track_koplo_mabuk(dur=40):
+    bpm = 120; b = 60 / bpm
+    buf = np.zeros(int(SR * dur))
+    bars = int(dur / (4 * b))
+    koplo_groove(buf, bpm, bars, g=1.0)
+    for bar in range(bars):
+        s = bar * 4 * b
+        for off, m, d in ((0, 69, 1), (1, 72, 0.5), (1.5, 71, 0.5), (2, 69, 0.5), (2.5, 67, 0.5), (3, 64, 1)):
+            put(buf, organ(m + (bar % 4 == 3) * 2, d * b * 0.9), s + off * b, 0.55)
+        put(buf, bass(45 - (bar % 2) * 5, b * 3.5), s, 0.6)
+        if bar % 2 == 1:
+            put(buf, kazoo(76, b * 0.5), s + 3.5 * b, 0.3)
+    return wobble(buf, 0.03, 0.35)        # very seasick wobble
+
+
 def save(name, x):
     OUT.mkdir(parents=True, exist_ok=True)
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.89
@@ -323,6 +485,10 @@ def main():
     save("dj_terompet_goyang", track_terompet())
     save("dj_angkot_malam", track_angkot_malam())
     save("chase_ngeri", track_chase())
+    save("dj_funkot_ugal", track_funkot())
+    save("dj_kazoo_kocak", track_kazoo())
+    save("dj_cicit_bebek", track_cicit())
+    save("dj_koplo_mabuk", track_koplo_mabuk())
     lic = OUT / "LICENSE_dj_tracks.txt"
     lic.write_text("dj_*.mp3, chase_ngeri.mp3: original tracks synthesized by drama_music_synth.py (oscillators + noise, no samples, "
                    "no existing melodies). Owned by the channel; no third-party license, safe for YouTube (no Content ID).\n")

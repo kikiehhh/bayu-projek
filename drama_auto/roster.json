@@ -15,7 +15,7 @@
         "Ini konten, Bu, konten!"
       ],
       "voice": "Fenrir",
-      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, vlogger periang yang suka pamer dan sedikit sombong; bicara cepat, ceria, logat Jakarta, natural seperti anak muda Indonesia asli.",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, anak kos dan vlogger yang banyak alasan; bicara cepat, santai, logat Jakarta, natural seperti anak muda Indonesia asli.",
       "props": [
         "phone",
         "phone_rec"
@@ -184,7 +184,7 @@
         "Atuh, Neng, kumaha?",
         "Teu nanaon, bayarnya besok aja."
       ],
-      "voice": "Sadachbia",
+      "voice": "Sadaltager",
       "voice_style": "Kamu tukang bakso keliling asal Sunda umur tiga puluh lima; ceria, bersemangat, logat Sunda yang kental ('atuh', 'mah', 'teh'), nada riang dan ramah. Bicara natural seperti orang Indonesia asli.",
       "props": []
     },
@@ -357,15 +357,15 @@
       "tier": "main",
       "age": 27,
       "role": "Sopir angkot 'Angkot Goyang' (warna-warni ala reggae, 2 salon besar)",
-      "bio": "Rambut ala wibu, selalu pakai headset gaming, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Suka salah putar lagu lalu ganti-ganti, volume selalu mentok. Ramah tapi berisik.",
+      "bio": "Rambut wibu jabrik pink-neon dengan ahoge besar, selalu pakai headset gaming, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Suka salah putar lagu lalu ganti-ganti, volume selalu mentok. Ramah tapi berisik.",
       "catchphrases": [
         "Naik, naik! Angkot Goyang berangkat!",
         "Eh, salah lagu!",
         "Volume mentok, Bang, biar berkah!",
         "Pegangan, Bang, aku mau ngedrift!"
       ],
-      "voice": "Sadaltager",
-      "voice_style": "Kamu cowok Indonesia dua puluh tujuh tahun, sopir angkot yang hiperaktif dan sok jadi DJ; bicara cepat, energik, keras, suka berteriak heboh, logat Jakarta santai.",
+      "voice": "Sadachbia",
+      "voice_style": "Kamu cowok Indonesia dua puluh tujuh tahun, sopir angkot yang ramah dan heboh; bicara cepat, ceria, santai logat Jakarta, seperti orang asli yang lagi ngobrol di jalan. Suara manusia yang natural, hangat dan hidup, tidak dibuat-buat, tidak datar, tidak seperti robot.",
       "props": []
     },
     {

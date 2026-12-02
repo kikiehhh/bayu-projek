@@ -316,11 +316,11 @@ BACKUP_CAST = {
         desc="Anak Pak Karto (penjual es lilin), anak kos baru. Gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos/dongo, gampang ketiduran pas obrolan serius.",
     ),
     "suzuki": dict(
-        name="Mas Suzuki", skin=(196, 140, 98), hair=(52, 40, 120), face="young",
+        name="Mas Suzuki", skin=(196, 140, 98), hair=(255, 64, 160), hair2=(90, 235, 255), face="young",
         top="jacket", top_c=(30, 160, 80), top_c2=(250, 210, 40), sleeve="long",
         lower="pants", low_c=(40, 40, 48), shoe=(220, 40, 40), shoe2=(250, 250, 250),
         head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), height=1.0, width=0.95,
-        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut ala wibu, headset gaming, nyetir ugal-ugalan.",
+        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik pink-neon dengan ahoge besar, headset gaming, nyetir ugal-ugalan.",
     ),
     "kunti": dict(
         name="Hantu Gedung Tua", skin=(214, 222, 222), hair=(12, 10, 14), face="oval", ghost=True,
@@ -373,7 +373,7 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     skin = ch["skin"]
     sk2 = shade(skin, 0.86)
     E = EXPR.get(expr, EXPR["normal"])
-    cv = Cv(-28, -42, 28, 26, ppu)
+    cv = Cv(-30, -50, 30, 26, ppu) if ch.get("head_wear") == "wibu" else Cv(-28, -42, 28, 26, ppu)
     hx, hy = 0.0, -14.0
     rx, ry = (13.6, 14.2) if ch["face"] == "wide" else (12.4, 14.0)
     if ch["face"] == "long":
@@ -590,17 +590,30 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         for x, y in ((-3.8, top - 11.0), (0.6, top - 14.0), (4.6, top - 11.2), (-7.0, top - 4.0), (8.2, top - 5.2)):
             cv.ell(x + o, y + 1.8, 1.2, 1.9, tip)
     elif hw == "wibu":
-        # anime-style hair: big volume, pointed bangs over the forehead, side locks
+        # BT-40 v2: BIG spiky anime hair (shonen style) in a loud colour, coloured tips, pointy bangs and a
+        # huge curly ahoge on top. The gaming headset is drawn over it later.
         hc = ch["hair"]
+        tip = ch.get("hair2", mix(hc, (255, 255, 255), 0.45))
         o = fx * 0.35
         top = hy - ry
-        cap = [(-rx - 2.2, hy + 4.0), (-rx - 2.6, top + 3.0), (-rx + 2.0, top - 3.0), (0.0, top - 4.6),
-               (rx - 2.0, top - 3.0), (rx + 2.6, top + 3.0), (rx + 2.2, hy + 4.0), (rx - 0.4, hy - 2.0),
-               (rx - 2.0, top + 9.6), (rx - 4.6, top + 5.0), (3.6, top + 10.4), (1.2, top + 5.2),
-               (-1.8, top + 10.8), (-4.0, top + 5.0), (-6.8, top + 9.8), (-rx + 1.6, top + 5.0), (-rx + 0.4, hy - 2.0)]
-        cv.poly([(x + o, y) for x, y in cap], hc, INK, 0.5)
-        cv.arc(-3.0 + o, top + 0.4, 5.0, 1.6, 200, 320, mix(hc, (255, 255, 255), 0.35), 0.7)
-        cv.poly([(-1.0 + o, top - 4.2), (2.0 + o, top - 9.5), (2.6 + o, top - 3.6)], hc, INK, 0.45)  # ahoge
+        crown = [(-rx - 2.0, hy + 3.0), (-rx - 8.5, hy - 4.0), (-rx - 3.0, top + 6.0), (-rx - 9.0, top - 1.0),
+                 (-rx + 0.5, top + 1.0), (-rx - 2.5, top - 8.0), (-5.0, top - 2.0), (-6.0, top - 12.5),
+                 (-1.0, top - 3.5), (1.5, top - 13.5), (3.5, top - 3.0), (8.0, top - 11.5), (rx - 1.0, top - 0.5),
+                 (rx + 7.5, top - 6.0), (rx + 2.0, top + 3.0), (rx + 9.0, top + 4.0), (rx + 2.6, hy - 2.0),
+                 (rx + 7.0, hy + 2.0), (rx + 1.6, hy + 4.0), (rx - 0.6, hy - 2.0),
+                 # pointy bangs over the forehead
+                 (rx - 2.0, top + 10.0), (rx - 4.8, top + 5.2), (4.0, top + 11.0), (1.6, top + 5.4),
+                 (-1.4, top + 11.6), (-3.8, top + 5.2), (-6.6, top + 10.4), (-rx + 1.8, top + 5.0), (-rx + 0.2, hy - 2.0)]
+        cv.poly([(x + o, y) for x, y in crown], hc, INK, 0.55)
+        for x, y in ((-rx - 9.0, top - 1.0), (-rx - 2.5, top - 8.0), (-6.0, top - 12.5), (1.5, top - 13.5),
+                     (8.0, top - 11.5), (rx + 7.5, top - 6.0), (rx + 9.0, top + 4.0), (rx + 7.0, hy + 2.0), (-rx - 8.5, hy - 4.0)):
+            tx_, ty_ = x + o, y
+            cv.poly([(tx_, ty_), (tx_ + (1.6 if x < 0 else -1.6), ty_ + 3.2), (tx_ + (3.0 if x < 0 else -3.0), ty_ + 1.0)], tip)
+        cv.arc(-3.0 + o, top + 0.6, 6.0, 2.0, 200, 320, mix(hc, (255, 255, 255), 0.5), 0.8)   # shine
+        # giant ahoge: a curly strand springing out of the crown
+        ah = [(0.6 + o, top - 10.0), (2.4 + o, top - 17.0), (6.6 + o, top - 19.5), (8.4 + o, top - 16.6),
+              (6.4 + o, top - 14.6), (5.0 + o, top - 16.4), (4.2 + o, top - 16.8), (3.6 + o, top - 12.0)]
+        cv.poly(ah, hc, INK, 0.45)
     elif hw == "helmet":
         # open-face half helmet, visor flipped up (ojek look, no brand)
         hc = ch.get("hair", (30, 24, 22))
@@ -1309,7 +1322,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     ch = CAST[cid]
     k = ppu * ch["height"]
     pose = st.get("pose", "stand")
-    seated = pose == "sit"
+    driving = pose == "drive"
+    seated = pose in ("sit", "drive")
     W = ch["width"]
     bob = st.get("bob", 0.0)
     lean = st.get("lean", 0.0)
@@ -1391,6 +1405,35 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     L1, L2 = 15.5, 14.5
     hands = st.get("hands", GESTURES["idle"])
     hk = st.get("hand_kind", ("fist", "fist"))
+    if driving:
+        # BT-40 driving pose: a steering wheel in front of the belly that turns (st["steer"] degrees),
+        # both hands gripping the rim (the screen-right hand may let go to gesture: st["drive_free_r"]).
+        steer = st.get("steer", 0.0)
+        wr = 12.0
+        wcx, wcy = hip_x + 0.0, hip_y - 13.0 + bob * 0.3
+        wv = Cv(-16, -16, 16, 30, kk)
+        wv.line([(0, 0), (1.5, 26)], (40, 38, 44), 2.4)                          # steering column
+        wv.ell(0, 0, wr, wr, None, INK, 3.4)
+        wv.ell(0, 0, wr, wr, None, (230, 40, 50), 2.4)                          # red sporty rim cover
+        for i_ in range(8):                                                     # stitch marks show the turn
+            a_ = math.radians(i_ * 45 + steer)
+            wv.ell(wr * math.cos(a_), -wr * math.sin(a_), 0.7, 0.7, (250, 206, 40))
+        for ang in (90, 210, 330):                                              # spokes turn with the wheel
+            a_ = math.radians(ang + steer)
+            wv.line([(0, 0), (wr * math.cos(a_), -wr * math.sin(a_))], (200, 200, 210), 1.8)
+        wv.ell(0, 0, 2.6, 2.6, (250, 206, 40), INK, 0.5)                        # horn button
+        wim, wpv = wv.finish(outline=0.6)
+        _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
+        grip = []
+        for base_a in (25.0, 155.0):
+            a_ = math.radians(base_a + steer)
+            gx_, gy_ = wcx + wr * math.cos(a_), wcy - wr * math.sin(a_)
+            grip.append((gx_ - hip_x, gy_ - (hip_y + 34.0)))
+        if st.get("drive_free_r"):
+            hands = (hands[0], grip[1])
+        else:
+            hands = (grip[0], grip[1])
+            hk = ("fist", "fist")
     nx, ny = T(0, neck_y)
     head_tilt = st.get("tilt", 0.0) + tilt_t * 0.6
     arm_draws = []
