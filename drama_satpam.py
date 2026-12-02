@@ -47,6 +47,12 @@ ACTIONS = [
     ("door", _rx(r"(ketuk pintu|buka pintu|tutup pintu|pintunya (kebuka|ketutup|dibanting))"), {"do": {"walk"}, "sfx": {"creak", "thump"}}),
     ("faucet", _rx(r"(kran|keran)(nya)? (bocor|nyembur|muncrat|copot)"), {"fx": {"spray"}}),
     ("drag", _rx(r"(nyeret|menyeret|narik aku|ditarik)"), {"do": {"walk"}, "next": True, "prev": True}),
+    # t781u: spoken driving / motion verbs must appear on screen in the same scene
+    ("drift", _rx(r"(nge-?drift|drifting|selip(nya)?|drift\b)"), {"fx": {"angkot_drift"}}),
+    ("speed", _rx(r"(ngebut|ngeber|ngegas|gas ?pol)"), {"fx": {"angkot_drift", "speed", "shake"}}),
+    ("brake", _rx(r"(ngerem|rem(in| dadakan| mendadak)|pengereman)"), {"fx": {"shake"}, "sfx": {"brake", "skid"}}),
+    ("turn", _rx(r"(belok(!| kiri| kanan| tajam| mendadak)|belokin|tikungan tajam)"), {"fx": {"angkot_drift", "shake"}}),
+    ("stairs", _rx(r"(naik tangga|turun tangga|naik ke lantai|turun ke lantai)"), {"stairs": True}),
 ]
 
 
@@ -77,6 +83,19 @@ def _staged(req, sc, nxt=None, prv=None):
             return True
         if req.get("sets") and s.get("set") in req["sets"]:
             return True
+        if req.get("stairs"):
+            try:
+                import drama_sets as SK
+                stairs = set(getattr(SK, "STAIRS", {}) or ())
+            except Exception:
+                stairs = {"tangga", "gedung_tangga"}
+            targets = {"lantai1", "tangga_bawah", "tangga_tengah", "tangga_atas", "lantai2",
+                       "gang_bawah", "teras_atas"}
+            walks = [x for x in st if x.get("do") == "walk" and str(x.get("to") or "") in targets]
+            if s.get("set") in stairs and len(walks) >= 3:
+                return True
+            if len(walks) >= 3:
+                return True
     return False
 
 
@@ -255,8 +274,24 @@ def auto_fix(ep, names=None, places=None):
                     l["gesture"] = "eat_pop"
                     fixes.append(f"scene {si} line {li}: gesture eat_pop for '{name}'")
                     continue
+                elif name == "drift":
+                    step = dict(do="fx", kind="angkot_drift", dur=2.6, sfx="skid", wait=False, mode="drift")
+                elif name == "speed":
+                    step = dict(do="fx", kind="angkot_drift", dur=2.2, sfx="engine", wait=False, mode="speed")
+                elif name == "brake":
+                    step = dict(do="fx", kind="shake", dur=0.8, sfx="brake")
+                elif name == "turn":
+                    step = dict(do="fx", kind="angkot_drift", dur=1.8, sfx="whoosh", wait=False, mode="turn")
+                elif name in ("fall", "crash"):
+                    step = dict(do="fx", kind="shake", dur=0.9, sfx="thump")
+                elif name == "door":
+                    if not l.get("sfx"):
+                        l["sfx"] = "creak"
+                        fixes.append(f"scene {si} line {li}: sfx creak for '{name}'")
+                    continue
                 if step:
-                    l.setdefault("after", []).insert(0, step)
+                    bucket = "before" if step.get("wait") is False else "after"
+                    l.setdefault(bucket, []).insert(0, step)
                     fixes.append(f"scene {si} line {li}: added {step['do']}:{step.get('kind', step.get('track'))} for '{name}'")
         prev = scenes[si - 1] if si > 0 else None
         boarded = bool(prev) and (any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black")
@@ -549,7 +584,7 @@ SFX_CLASS = {
     "water": {"spray", "splash", "faucet", "water"},
     "door": {"door", "knock", "creak"},
 }
-VEHICLE_FX = {"angkot_pass", "angkot_window", "angkot_ride", "motor_pass", "car_pass"}
+VEHICLE_FX = {"angkot_pass", "angkot_window", "angkot_ride", "motor_pass", "car_pass", "angkot_drift"}
 SFX_WIN = (-0.6, 1.8)   # the visual must start (or be running) from 0.6 s before to 1.8 s after the sound
 
 

@@ -1431,6 +1431,37 @@ def sit_legs_sprite(cid, ppu, face=1, which="both"):
 
 
 
+
+def _wheel_pov_sprite(kk, steer=0.0):
+    """Rear-seat POV steering wheel: the plane faces the driver, so the camera
+    sees it nearly edge-on / from behind — not a disk facing the lens. `steer` in degrees."""
+    rx, ry = 12.8, 4.0
+    cv = Cv(-20, -14, 20, 18, kk)
+    cv.line([(0.0, 1.0), (1.0, 12.0)], (42, 40, 48), 2.6)          # column into the dash
+    cv.ell(0, 1.55, rx + 0.25, ry + 0.2, None, (36, 20, 24), 3.8)  # far lip / thickness
+    cv.ell(0, 0, rx, ry, None, INK, 3.8)
+    cv.ell(0, 0, rx, ry, None, (210, 38, 48), 2.7)                  # red rim
+    cv.arc(0, 0, rx, ry, 15, 165, (255, 92, 100), 1.1)              # near-edge highlight
+    for ang in (90, 210, 330):
+        a = math.radians(ang + steer)
+        cv.line([(0.22 * rx * math.cos(a), -0.22 * ry * math.sin(a)),
+                 (0.84 * rx * math.cos(a), -0.84 * ry * math.sin(a))], (168, 168, 176), 1.3)
+    cv.ell(0, 0.25, 2.3, 1.05, (46, 44, 50), INK, 0.45)            # back of the hub (no horn face)
+    cv.ell(0, -0.2, 1.3, 0.45, (78, 76, 82))
+    return cv.finish(outline=0.5), (rx, ry)
+
+
+def _wheel_pov_layout(hip_x, hip_y, steer=0.0, *, offset_x=-8.0, offset_y=-11.0):
+    """Centre + elliptical grips (just above 3 and 9 o'clock) in character units."""
+    wcx, wcy = hip_x + offset_x, hip_y + offset_y
+    rx, ry = 12.8, 4.0
+    grips = []
+    for base_a in (8.0, 172.0):
+        a = math.radians(base_a + steer)
+        grips.append((wcx + rx * math.cos(a), wcy - ry * math.sin(a)))
+    return wcx, wcy, rx, ry, grips
+
+
 def draw_character_rear(frame, cid, ppu, fx, fy, st):
     """Rear / 3-4 view for the angkot POV: back of the head and shoulders, arms reaching forward
     (driver grips a turning wheel). When the head turns to talk, a sliver of the face peeks out."""
@@ -1532,6 +1563,8 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         him, hpiv = cv.finish(outline=0.85, pivot=(0, 0))
         _paste_rot(frame, him, hpiv, lean * 0.6 + st.get("tilt", 0.0), S(hx, hy + 16))
 
+    wheel_grips = None
+
     # shoulders / back of the shirt
     top = ch["top_c"]
     sh = Cv(-30, -8, 30, 28, kk)
@@ -1555,33 +1588,31 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
     sh_y = hip_y - 30.5
     sh_x = 12.0 * ch["width"]
     if driving:
+        # rim in front of the shirt, but edge-on (faces the driver, not the camera)
         steer = st.get("steer", 0.0)
-        wr = 11.5
-        wcx, wcy = hip_x - 10.0, hip_y - 22.0
-        wv = Cv(-16, -16, 16, 16, kk)
-        wv.ell(0, 0, wr, wr, None, INK, 3.2)
-        wv.ell(0, 0, wr, wr, None, (230, 40, 50), 2.2)
-        for ang in (90, 210, 330):
-            a_ = math.radians(ang + steer)
-            wv.line([(0, 0), (wr * math.cos(a_), -wr * math.sin(a_))], (200, 200, 210), 1.6)
-        wv.ell(0, 0, 2.4, 2.4, (250, 206, 40), INK, 0.4)
-        wim, wpv = wv.finish(outline=0.55)
-        _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
-        # hands planted on the rim (no flaky IK): a bent arm from each shoulder to the grip
+        wcx, wcy, _rx, _ry, wheel_grips = _wheel_pov_layout(hip_x, hip_y, steer)
+        (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
+        _paste_rot(frame, wim, wpv, lean * 0.25, S(wcx, wcy))
+        # hands on the edge-on rim (3 / 9); optional right-hand gesture (drive_free_r)
         hk = ("fist", "fist")
         arm_pts = []
-        for idx, base_a in ((0, 25.0), (1, 155.0)):
-            a_ = math.radians(base_a + steer)
-            gx, gy = wcx + wr * math.cos(a_), wcy - wr * math.sin(a_)
+        free_r = bool(st.get("drive_free_r"))
+        for idx in (0, 1):
             sx = sh_x * (1 if idx == 0 else -1)
             sy = sh_y
-            mx, my = (sx + gx) / 2 + (4 if idx == 0 else -4), (sy + gy) / 2 + 3
+            if idx == 0 and free_r:
+                tx0, ty0 = (hands or GESTURES["idle"])[0]
+                gx, gy = tx0 + hip_x, ty0 + (hip_y + 34.0)
+                (mx, my), (gx, gy) = ik(sx, sy, gx, gy, 15.0, 14.0, 1)
+            else:
+                gx, gy = wheel_grips[idx]
+                mx, my = (sx + gx) / 2 + (3 if idx == 0 else -3), (sy + gy) / 2 + 2.5
             up = arm_seg_sprite(cid, kk, "upper", 13)
             fo = arm_seg_sprite(cid, kk, "fore", 12)
             _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, mx, my), S(sx, sy))
             _paste_rot(frame, fo[0], fo[1], seg_angle(mx, my, gx, gy), S(mx, my))
             h = hand_sprite(cid, kk, "fist")
-            _paste_rot(frame, h[0], h[1], seg_angle(mx, my, gx, gy) + 90, S(gx, gy))
+            _paste_rot(frame, h[0], h[1], seg_angle(mx, my, gx, gy) + (0 if (idx == 0 and free_r) else 90), S(gx, gy))
             arm_pts.append((sx, sy, mx, my, gx, gy, "fist", 13, 12))
         head_pt = S(hx, hy)
         return {"head": head_pt, "hand_r": S(arm_pts[0][4], arm_pts[0][5]), "mouth": S(hx, hy + 8)}
@@ -1720,29 +1751,13 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     hands = st.get("hands", GESTURES["idle"])
     hk = st.get("hand_kind", ("fist", "fist"))
     if driving:
-        # BT-40 driving pose: a steering wheel in front of the belly that turns (st["steer"] degrees),
-        # both hands gripping the rim (the screen-right hand may let go to gesture: st["drive_free_r"]).
+        # Same rear-POV wheel as draw_character_rear: plane faces the driver (edge-on /
+        # from behind). Hands grip the rim; the screen-right hand may let go (drive_free_r).
         steer = st.get("steer", 0.0)
-        wr = 12.0
-        wcx, wcy = hip_x + 0.0, hip_y - 13.0 + bob * 0.3
-        wv = Cv(-16, -16, 16, 30, kk)
-        wv.line([(0, 0), (1.5, 26)], (40, 38, 44), 2.4)                          # steering column
-        wv.ell(0, 0, wr, wr, None, INK, 3.4)
-        wv.ell(0, 0, wr, wr, None, (230, 40, 50), 2.4)                          # red sporty rim cover
-        for i_ in range(8):                                                     # stitch marks show the turn
-            a_ = math.radians(i_ * 45 + steer)
-            wv.ell(wr * math.cos(a_), -wr * math.sin(a_), 0.7, 0.7, (250, 206, 40))
-        for ang in (90, 210, 330):                                              # spokes turn with the wheel
-            a_ = math.radians(ang + steer)
-            wv.line([(0, 0), (wr * math.cos(a_), -wr * math.sin(a_))], (200, 200, 210), 1.8)
-        wv.ell(0, 0, 2.6, 2.6, (250, 206, 40), INK, 0.5)                        # horn button
-        wim, wpv = wv.finish(outline=0.6)
+        wcx, wcy, wrx, wry, grip_xy = _wheel_pov_layout(hip_x, hip_y, steer, offset_x=0.0, offset_y=-13.0 + bob * 0.3)
+        (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
         _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
-        grip = []
-        for base_a in (25.0, 155.0):
-            a_ = math.radians(base_a + steer)
-            gx_, gy_ = wcx + wr * math.cos(a_), wcy - wr * math.sin(a_)
-            grip.append((gx_ - hip_x, gy_ - (hip_y + 34.0)))
+        grip = [(gx_ - hip_x, gy_ - (hip_y + 34.0)) for gx_, gy_ in grip_xy]
         if st.get("drive_free_r"):
             hands = (hands[0], grip[1])
         else:

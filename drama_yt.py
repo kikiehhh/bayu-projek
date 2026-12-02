@@ -639,11 +639,17 @@ def camera(S, t):
                 ox += amp * noise1(t * 38, 1.0)
                 oy += amp * noise1(t * 41, 4.0)
                 fast = True
-    return base, (max(1.0, pz), ox, oy), fast
+    ds = FXX.drift_state(S, t)
+    if ds["env"] > 0.02:
+        ox += 28 * ds["curve"] + 10 * ds["env"] * noise1(t * 9, 2.0)
+        oy += 8 * ds["env"] * noise1(t * 11, 5.0)
+        pz = max(pz, 1.0 + 0.04 * ds["env"])
+        fast = True
+    return base, (max(1.0, pz), ox, oy, ds["roll"]), fast
 
 
 def post_cam(fr, post):
-    pz, ox, oy = post
+    pz, ox, oy = post[0], post[1], post[2]
     if pz <= 1.0005 and abs(ox) < 0.3 and abs(oy) < 0.3:
         return fr
     vw, vh = W / pz, H / pz
@@ -959,6 +965,11 @@ def actor_state(S, cid, t):
             st["lean"] += -0.09 * steer
             tilt += -0.06 * steer + 2.0 * math.sin(2 * math.pi * 2.1 * t)
             st["drive_free_r"] = gname not in ("idle", "talk_r", "talk_l")
+        ds = FXX.drift_state(S, t)
+        if ds["env"] > 0.02:
+            st["lean"] = st.get("lean", 0.0) + ds["lean"]
+            tilt += 0.35 * ds["lean"]
+            st["steer"] = st.get("steer", 0.0) + 40.0 * ds["curve"]
         ew = since_walk_end(S, cid, t)
         if ew is not None and ew < 0.4:
             st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
@@ -1076,7 +1087,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
     d = ImageDraw.Draw(frame, "RGBA")
     cx, cy, z = cam
     if layer == "back" and S.get("bg") == "angkot_dalam":   # inside the angkot the street always scrolls by
-        FXX.draw_back(frame, {"kind": "angkot_ride", "p": {}}, t, 0.0, cam, S["bg"])
+        st = FXX.drift_state(S, t)
+        FXX.draw_back(frame, {"kind": "angkot_ride", "p": st}, t, 0.0, cam, S["bg"])
         d = ImageDraw.Draw(frame, "RGBA")
     for f in S["fx"]:
         if not (f["t0"] <= t < f["t1"]):
@@ -1468,6 +1480,9 @@ def render_scene(t, S, info=None):
     if S.get("bg") == "angkot_dalam" and S.get("kind") == "scene":
         import drama_sets_angkot as SA
         SA.draw_cabin_fg(fr, cam)
+    roll = (post[3] if len(post) > 3 else 0.0) or 0.0
+    if abs(roll) > 0.4:
+        fr = fr.rotate(-roll, resample=Image.BICUBIC, expand=False, fillcolor=(20, 16, 18))
     for f in S["fx"]:
         if f["kind"] == "bersambung" and f["t0"] <= t:
             # freeze the frame at the start of the cliffhanger card

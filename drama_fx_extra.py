@@ -9,7 +9,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow", "angkot_door"}
+BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow", "angkot_door", "angkot_drift"}
 FRONT_FX = {"floor_label", "now_playing", "live_hud", "phone_dead", "zzz", "chase", "heart_count", "spray"}
 from pathlib import Path
 
@@ -91,6 +91,29 @@ def _doors_from_fx(f, t):
     return {key: a}
 
 
+
+def drift_state(S, t):
+    """Active angkot_drift envelope: curve (-1..1), speed (>=1), roll degrees, lean units."""
+    out = dict(curve=0.0, speed=1.0, roll=0.0, lean=0.0, env=0.0, mode=None, u=0.0)
+    if not S:
+        return out
+    for f in S.get("fx") or []:
+        if f.get("kind") != "angkot_drift" or not (f["t0"] <= t < f["t1"]):
+            continue
+        u = (t - f["t0"]) / max(0.01, f["t1"] - f["t0"])
+        env = math.sin(math.pi * min(1.0, max(0.0, u)))
+        mode = (f.get("p") or {}).get("mode") or "drift"
+        side = float((f.get("p") or {}).get("side") or -1.0)
+        if mode == "speed":
+            curve, speed, roll, lean = 0.18 * env * math.sin(2 * math.pi * u * 2.0), 1.0 + 1.5 * env, 3.0 * env * side, 6.0 * env * side
+        elif mode == "turn":
+            curve, speed, roll, lean = 0.55 * env * side, 1.2, 7.0 * env * side, 10.0 * env * side
+        else:
+            curve, speed, roll, lean = 0.85 * env * side, 1.0 + 0.85 * env, 12.0 * env * side, 16.0 * env * side
+        out = dict(curve=curve, speed=speed, roll=roll, lean=lean, env=env, mode=mode, u=u)
+    return out
+
+
 def draw_back(frame, f, t, u, cam, bg):
     """Back-layer fx (behind the characters), world coords via cam=(cx, cy, z)."""
     cx, cy, z = cam
@@ -99,6 +122,40 @@ def draw_back(frame, f, t, u, cam, bg):
 
     def scr(x, y):
         return (x - cx) * z + W / 2, (y - cy) * z + H / 2
+    if k == "angkot_drift":
+        # Exterior cut: the LAMBORGINI tilts and slides with skid marks. (Interior is handled by
+        # angkot_ride + camera roll + character lean; this branch is a no-op inside the cabin.)
+        if bg == "angkot_dalam":
+            return
+        import drama_angkot_art as AA
+        side = float(p.get("side") or -1.0)
+        env = math.sin(math.pi * min(1.0, max(0.0, u)))
+        slide = side * (80 + 220 * env)
+        roll = -14.0 * env * side
+        gy = float(p.get("y", 1010))
+        x = float(p.get("x", 960)) + slide
+        sc = float(p.get("scale", 1.05))
+        spr = angkot_sprite(sc * z, t)
+        spr = spr.rotate(roll, resample=Image.BICUBIC, expand=True)
+        sx, sy = scr(x, gy)
+        d = ImageDraw.Draw(frame, "RGBA")
+        # skid marks under the van
+        for i in range(5):
+            yk = sy - 8 - i * 6
+            x0 = sx - side * (40 + i * 50)
+            x1 = sx - side * (180 + i * 80) * env
+            d.line([(x0, yk), (x1, yk + side * 8)], fill=(30, 28, 32, int(200 * env)), width=6 - i)
+        # dust puffs
+        for i in range(4):
+            px = sx - side * (60 + i * 40) * env
+            py = sy - 20 - i * 10
+            rr = int((18 + i * 8) * env * z)
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(180, 180, 176, int(110 * env)))
+        if frame.mode == "RGBA":
+            frame.alpha_composite(spr, (int(sx - spr.width / 2), int(sy - spr.height * 0.85)))
+        else:
+            frame.paste(spr, (int(sx - spr.width / 2), int(sy - spr.height * 0.85)), spr)
+        return
     if k == "angkot_door":
         _parked_blit(frame, cam, bg, doors=_doors_from_fx(f, t), layer="full")
     elif k == "angkot_pass":
@@ -172,33 +229,36 @@ def draw_back(frame, f, t, u, cam, bg):
                 c = (int(24 + 30 * u), int(28 + 40 * u), int(50 + 40 * u))
                 db.line([(0, y), (ww, y)], fill=c)
             hz = hh * 0.42
+            curve = float(p.get("curve") or 0.0)   # t781u: drift/turn shifts the vanishing point
+            spd = float(p.get("speed") or 1.0)
+            vp = ww / 2 + curve * ww * 0.28
             # distant city silhouette
             rng = random.Random(3)
             for n in range(14):
-                bx = (n * ww / 10 - (t * 18) % (ww / 10))
+                bx = (n * ww / 10 - (t * 18 * spd) % (ww / 10))
                 hgt = hh * (0.10 + 0.10 * ((n * 17) % 5) / 5)
                 db.rectangle([bx, hz - hgt, bx + ww * 0.12, hz], fill=(40, 44, 62))
                 if n % 2 == 0:
                     db.rectangle([bx + 8, hz - hgt + 8, bx + 22, hz - hgt + 20], fill=(255, 220, 140, 180))
-            # road trapezoid
-            db.polygon([(ww * 0.44, hz), (ww * 0.56, hz), (ww * 1.25, hh), (-ww * 0.25, hh)], fill=(70, 70, 78))
-            db.polygon([(ww * 0.445, hz), (ww * 0.46, hz), (ww * 0.08, hh), (-0.02 * ww, hh)], fill=(200, 200, 196))
-            db.polygon([(ww * 0.54, hz), (ww * 0.555, hz), (ww * 1.02, hh), (ww * 0.92, hh)], fill=(200, 200, 196))
+            # road trapezoid (skewed when drifting)
+            db.polygon([(vp - ww * 0.06, hz), (vp + ww * 0.06, hz), (ww * 1.25 + curve * ww, hh), (-ww * 0.25 + curve * ww, hh)], fill=(70, 70, 78))
+            db.polygon([(vp - ww * 0.055, hz), (vp - ww * 0.04, hz), (ww * 0.08 + curve * ww, hh), (-0.02 * ww + curve * ww, hh)], fill=(200, 200, 196))
+            db.polygon([(vp + ww * 0.04, hz), (vp + ww * 0.055, hz), (ww * 1.02 + curve * ww, hh), (ww * 0.92 + curve * ww, hh)], fill=(200, 200, 196))
             # centre dashes rushing toward the camera
             for i in range(8):
-                ph = ((t * 1.7) + i / 8) % 1.0
+                ph = ((t * 1.7 * spd) + i / 8) % 1.0
                 y0_ = hz + (hh - hz) * ph ** 2
                 y1_ = hz + (hh - hz) * min(1.0, ph + 0.08) ** 2
                 wd = 3 + 16 * ph
-                db.polygon([(ww / 2 - wd * 0.45, y0_), (ww / 2 + wd * 0.45, y0_),
-                            (ww / 2 + wd, y1_), (ww / 2 - wd, y1_)], fill=(250, 230, 140))
+                db.polygon([(vp - wd * 0.45, y0_), (vp + wd * 0.45, y0_),
+                            (vp + wd, y1_), (vp - wd, y1_)], fill=(250, 230, 140))
             # roadside trees + lamps growing as they approach
             for i in range(5):
-                ph = ((t * 0.85) + i / 5) % 1.0
+                ph = ((t * 0.85 * spd) + i / 5) % 1.0
                 sc_ = 0.15 + 1.85 * ph ** 2
                 y_ = hz + (hh - hz) * ph ** 2
                 for sd in (-1, 1):
-                    x_ = ww / 2 + sd * (ww * 0.08 + ww * 0.62 * ph ** 2)
+                    x_ = vp + sd * (ww * 0.08 + ww * 0.62 * ph ** 2)
                     # lamp
                     db.rectangle([x_ - 3 * sc_, y_ - 90 * sc_, x_ + 3 * sc_, y_], fill=(70, 70, 80), outline=INK)
                     db.ellipse([x_ - 14 * sc_, y_ - 110 * sc_, x_ + 14 * sc_, y_ - 82 * sc_], fill=(255, 230, 150), outline=INK)
@@ -207,11 +267,13 @@ def draw_back(frame, f, t, u, cam, bg):
                     db.rectangle([tx - 5 * sc_, y_ - 40 * sc_, tx + 5 * sc_, y_], fill=(90, 70, 50))
                     db.ellipse([tx - 22 * sc_, y_ - 90 * sc_, tx + 22 * sc_, y_ - 28 * sc_],
                                fill=(50, 120, 70) if i % 2 else (60, 140, 80), outline=INK)
-            # speed streaks
-            for i in range(6):
-                yy = hh * (0.50 + 0.08 * i)
-                sx0 = (i * 180 - t * 1400) % (ww + 200) - 100
-                db.line([sx0, yy, sx0 + 70 + i * 10, yy], fill=(255, 255, 255, 120), width=2)
+            # speed streaks (more / longer when drifting or flooring it)
+            n_st = 6 + (8 if abs(curve) > 0.2 or spd > 1.25 else 0)
+            for i in range(n_st):
+                yy = hh * (0.48 + 0.06 * (i % 8))
+                sx0 = (i * 180 - t * 1400 * spd) % (ww + 200) - 100
+                db.line([sx0, yy, sx0 + 70 + i * 10 + 40 * max(0.0, spd - 1), yy + curve * 18],
+                        fill=(255, 255, 255, 120), width=2)
             frame.paste(band, (int(p0[0]), int(p0[1])))
         # side windows: buildings / poles / trees whizzing past (scroll outward, nearer = faster)
         for wi, (a0, b0, a1, b1) in enumerate(getattr(SA, "SIDE_WINDOWS", [])):
@@ -230,7 +292,7 @@ def draw_back(frame, f, t, u, cam, bg):
                 rng_ = random.Random(10 + wi * 7 + layer_i)
                 period = ww * 2.2
                 for n in range(7):
-                    bx = (n * period / 7 + dirn * t * spd * z) % period - ww * 0.4
+                    bx = (n * period / 7 + dirn * t * spd * z * float(p.get("speed") or 1.0)) % period - ww * 0.4
                     wd_ = rng_.uniform(wmin, wmin * 2.2) * z
                     hg_ = hh * rng_.uniform(hmin, hmax)
                     db.rectangle([bx, hh - hg_, bx + wd_, hh], fill=col)
@@ -365,6 +427,12 @@ def make_sfx(name, SR=44100):
     if name == "brake":
         d = 0.9
         return 0.25 * tone(2300 + 300 * np.sin(2 * np.pi * 13 * tt(d)), d) * np.minimum(1, (d - tt(d)) / 0.2)
+    if name == "skid":
+        d = 1.5
+        t_ = tt(d)
+        hiss = rng.standard_normal(len(t_))
+        f = 1600 - 700 * (t_ / d)
+        return 0.28 * (tone(f, d, "saw") * 0.35 + hiss * 0.7) * np.minimum(1, t_ / 0.08) * np.minimum(1, (d - t_) / 0.3)
     if name == "record_scratch":
         d = 0.5
         f = 300 + 1500 * np.abs(np.sin(2 * np.pi * 3 * tt(d)))

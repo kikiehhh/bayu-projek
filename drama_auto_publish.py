@@ -90,7 +90,24 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
         raise SystemExit(f"{ep}.mp4 not found in release {QUEUE_TAG}")
     pats = ["-p", f"{ep}.mp4"] + (["-p", f"{ep}_thumb.png"] if f"{ep}_thumb.png" in assets else [])
     gh("release", "download", QUEUE_TAG, *pats, "-D", str(w), "--clobber")
-    args = ["--video", str(w / f"{ep}.mp4"), "--meta", str(A / "meta" / f"{ep}.json")]
+    video = w / f"{ep}.mp4"
+    # t790u: vision reviewer after satpam, before every upload (including scheduled GHA slots)
+    try:
+        cfg = json.loads((A / "config.json").read_text())
+    except Exception:
+        cfg = {}
+    if cfg.get("review_enabled", True):
+        import drama_auto_review as RV
+        gate = RV.gate_upload(ep, video, cfg, log=print)
+        if gate == "defer":
+            RV._alert(f"Peninjau video menunda {ep}",
+                      "API peninjau video sedang down/kuota. Episode TIDAK di-upload buta; slot ini ditunda.", cfg)
+            raise SystemExit(f"vision reviewer unavailable for {ep}; not uploading blind")
+        if gate == "block":
+            RV._alert(f"Peninjau video menahan {ep}",
+                      "Peninjau AI menolak episode ini setelah satpam. Tidak di-upload. Cek file *_review.json.", cfg)
+            raise SystemExit(f"vision reviewer blocked {ep}; not uploading")
+    args = ["--video", str(video), "--meta", str(A / "meta" / f"{ep}.json")]
     if (w / f"{ep}_thumb.png").exists():
         args += ["--thumb", str(w / f"{ep}_thumb.png")]
     pub_path = A / "published.json"

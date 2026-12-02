@@ -4,10 +4,10 @@ from __future__ import annotations
 
 SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
-          "scream_f", "heartbeat", "run_steps"}
+          "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
-         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door"}
+         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
@@ -97,7 +97,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["kind"] = st["kind"]
             long_fx = st["kind"] in ("angkot_ride", "live_hud", "chase")
             d["dur"] = clamp(st.get("dur", 2.0), 0.4, 120.0 if long_fx else 9.0, 2.0)
-            for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease"):
+            for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease", "mode", "side", "sfx"):
                 if k in st:
                     d[k] = st[k]
         if do == "music":
@@ -173,7 +173,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 occ[who] = x
             beats += [("cam", "wide"), ("walk", who, x, dur)]
         elif do == "fx":
-            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease") if k in st}
+            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side") if k in st}
             if who:
                 p["who"] = who
             beats.append(("fx", st["kind"], who, dur, p))
@@ -287,7 +287,7 @@ def stage_sfx(beats, cast, bg=""):
         out.append(b)
         if b[0] != "sfx" or b[1] in SP.SFX_EXEMPT:
             continue
-        if has({"angkot_door"}) and SP._sfx_class(b[1]) in ("door", "impact", "accent"):
+        if has({"angkot_door", "angkot_drift"}) and SP._sfx_class(b[1]) in ("door", "impact", "accent"):
             continue
         who = None
         for nb in beats[i + 1:i + 5]:

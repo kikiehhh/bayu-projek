@@ -610,6 +610,28 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     log(f"  QA {out_id}: {qa}")
     if not qa["ok"]:
         raise RuntimeError(f"QA failed: {qa['problems']}")
+    # ---- t790u vision reviewer (after satpam, before outro / queue / upload)
+    import drama_auto_review as RV
+    marks_path = OUT / f"{out_id}_marks.json"
+    rev = RV.gate_after_satpam(out_id, mp4, ep, marks_path, cfg, names, log=log, allow_fix=True)
+    qa["review"] = dict(status=rev.get("status"), ok=rev.get("ok"), issues=len(rev.get("issues") or []),
+                        calls=rev.get("calls"), cached=rev.get("cached"), fixes=rev.get("fixes") or [])
+    if rev.get("needs_rerender"):
+        log(f"  review auto-fix {rev.get('fixes')}: re-rendering once ...")
+        ep["_safe_staging"] = False
+        build_module(ep, num, roster, build / f"auto_{out_id}.py")
+        r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}",
+                            "--strict", "--out", str(mp4), "--workers", workers,
+                            "--marks", str(marks_path),
+                            "--satpam", str(OUT / f"{out_id}_satpam_geo.json")], cwd=ROOT)
+        ep.pop("_safe_staging", None)
+        if r.returncode:
+            raise RuntimeError(f"review re-render failed for {out_id} (exit {r.returncode})")
+        rev = RV.gate_after_satpam(out_id, mp4, ep, marks_path, cfg, names, log=log, allow_fix=False)
+        qa["review"] = dict(status=rev.get("status"), ok=rev.get("ok"), issues=len(rev.get("issues") or []),
+                            calls=rev.get("calls"), cached=rev.get("cached"), fixes=rev.get("fixes") or [],
+                            rerendered=True)
+    jsave(OUT / f"{out_id}_review.json", rev)
     # After the in-video end card: owner's real handheld outro. Never on Shorts.
     human_outro.append_outro(mp4, mp4, base=ROOT)
     dur = ffprobe_dur(mp4)
@@ -809,6 +831,7 @@ def main():
         if time.time() - T_START > 3.3 * 3600:
             log("time budget used -> render next run"); break
         try:
+            import drama_auto_review
             qa = finish_episode(epid, num, ep, roster, cfg, a.offline)
         except SatpamHold as e:
             ep["status"] = "held"
@@ -821,6 +844,36 @@ def main():
                     import drama_auto_alert
                     drama_auto_alert.alert(f"Satpam QA menahan {epid}", "Episode tidak di-upload karena gagal pemeriksaan satpam:\n- "
                                            + "\n- ".join(e.reasons[:12]))
+                except Exception:  # noqa
+                    pass
+            break
+        except drama_auto_review.ReviewHold as e:
+            ep["status"] = "held"
+            ep["held_reasons"] = e.reasons[:12]
+            jsave(path, ep)
+            log(f"{epid}: HELD by vision reviewer (not queued, never uploaded): {e.reasons[:6]}")
+            summary.append(dict(episode=epid, status="held_review", reasons=e.reasons[:6]))
+            if cfg.get("alert_on_failure", True) and not a.offline:
+                try:
+                    import drama_auto_alert
+                    drama_auto_alert.alert(f"Peninjau video menahan {epid}",
+                                           "Episode tidak di-upload karena peninjau AI (setelah satpam) menemukan masalah:\n- "
+                                           + "\n- ".join(e.reasons[:12]))
+                except Exception:  # noqa
+                    pass
+            break
+        except drama_auto_review.ReviewDeferred as e:
+            ep["status"] = "review_deferred"
+            ep["held_reasons"] = e.reasons[:8]
+            jsave(path, ep)
+            log(f"{epid}: vision reviewer unavailable -> deferred (will not upload blind): {e.detail}")
+            summary.append(dict(episode=epid, status="review_deferred", reasons=e.reasons[:4]))
+            if cfg.get("alert_on_failure", True) and not a.offline:
+                try:
+                    import drama_auto_alert
+                    drama_auto_alert.alert(f"Peninjau video menunda {epid}",
+                                           "API peninjau video (Gemini vision) sedang down/kuota. Episode TIDAK di-upload buta; coba lagi nanti. "
+                                           + (e.detail or "")[:400])
                 except Exception:  # noqa
                     pass
             break

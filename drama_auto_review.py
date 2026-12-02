@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+"""AI vision reviewer gate for Bayu Vlog (t790u).
+
+Runs AFTER satpam and BEFORE every YouTube / queue upload (produce + GitHub Actions publish).
+Samples a contact sheet of frames per scene, asks Gemini (cached, quota-aware) to flag:
+  weird/unclear staging, vanishing/teleport/clipping, dialogue vs on-screen action,
+  and basic physics (gravity, momentum/lean on brake or drift, no floating, floor/seat
+  contact, stairs taken step by step).
+
+Fixable issues are applied via satpam auto_fix / added fx and can trigger one re-render.
+Unfixable block issues hold the episode and alert Loki (drama-yt-alert).
+If the reviewer API is down, new episodes are DEFERRED (retry later) — never uploaded blind.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+import urllib.error
+from pathlib import Path
+
+import drama_keys
+import drama_satpam as SP
+from drama_auto_writer import _post, extract_json
+
+ROOT = Path(__file__).resolve().parent
+A = ROOT / "drama_auto"
+CACHE = Path(os.environ.get("DRAMA_REVIEW_CACHE") or (ROOT / "drama_cache" / "review"))
+PROMPT_VERSION = "t790u-v4"
+# Cheaper/faster first; fall back if a model 404s. Text writer uses the same key pool.
+MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.5-flash",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+)
+SEVERE = {"block", "fail", "error"}
+
+SYSTEM = (
+    "You are a strict picture-and-physics reviewer for a 2D cartoon comedy (Bayu Vlog / Pararel Story). "
+    "Look at the contact sheet (several frames from ONE scene, left-to-right, top-to-bottom, each labeled with time). "
+    "Flag only real problems that a viewer would notice. Stylized cartoon is OK (squash, big heads, 3/4 faces). "
+    "The ghost may float; living characters must not. "
+    "Many driving scenes are a REAR-SEAT INTERIOR POV: the large windshield showing the road is NOT an exterior shot of the van. "
+    "A tilted cabin, skewed/curving dashed road lines, or leaning bodies in ANY frame means a spoken drift/brake/turn IS shown; later frames may be level again after the action ends. "
+    "Do not treat song titles, radio boasts, or figurative talk (e.g. 'Funkot paling ugal-ugalan') as a required driving action, especially in a parked/boarding scene. "
+    "Return JSON only, no markdown, shape: "
+    '{"ok": true, "issues": [{"severity": "block"|"warn", "kind": "unclear"|"vanish"|"teleport"|"clipping"|"action_mismatch"|"physics"|"lean"|"floating"|"stairs"|"other", "t": 0.0, "detail": "...", "fix": "none"|"auto_fix"|"add_fx:angkot_drift"|"add_fx:shake"}]}'
+    "Use severity=block when the action is unreadable, a character pops in/out or teleports, "
+    "dialogue names a literal on-screen action that is not shown in any frame, a living character floats, or a brake/drift/turn has no lean and no camera tilt in any frame. "
+    "Use warn for minor awkwardness. If the scene is clear, ok=true and issues=[]."
+)
+
+
+class ReviewHold(RuntimeError):
+    """Vision reviewer found blocking issues; episode must not be queued or uploaded."""
+
+    def __init__(self, epid, reasons, report=None):
+        super().__init__(f"review hold {epid}: {reasons[:4]}")
+        self.reasons = list(reasons)
+        self.report = report or {}
+
+
+class ReviewDeferred(RuntimeError):
+    """Reviewer API unavailable. Do not upload a new episode blindly; retry later."""
+
+    def __init__(self, epid, detail=""):
+        super().__init__(f"review deferred {epid}: {detail}")
+        self.epid = epid
+        self.detail = detail
+        self.reasons = [f"vision reviewer unavailable: {detail}"]
+
+
+def _run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def _dur(mp4: Path) -> float:
+    r = _run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+              "-of", "default=nw=1:nk=1", str(mp4)])
+    try:
+        return float((r.stdout or "0").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def scene_windows(ep: dict, marks: dict | None, duration: float):
+    """(si, t0, t1, scene) for acted scenes, using spoken-line marks when available."""
+    scenes = ep.get("scenes") or []
+    lines = list((marks or {}).get("lines") or [])
+    li = 0
+    last_end = 0.0
+    out = []
+    for si, sc in enumerate(scenes):
+        kind = sc.get("kind") or "scene"
+        if kind in ("title", "end"):
+            continue
+        n = len(sc.get("lines") or [])
+        if n and li < len(lines):
+            t0 = float(lines[li]["t0"])
+            t1 = float(lines[li + n - 1]["t1"])
+            li += n
+        else:
+            t0 = last_end
+            t1 = float(lines[li]["t0"]) if li < len(lines) else min(duration, t0 + 4.0)
+            if t1 <= t0:
+                t1 = min(duration, t0 + 3.0)
+        t0 = max(0.0, t0)
+        t1 = max(t0 + 0.2, min(duration or t1, t1))
+        last_end = t1
+        out.append((si, t0, t1, sc, t1))  # last item is the dialogue/core end before stretch
+    # Stretch each window to the next scene (or the end) so post-dialogue staging
+    # (boarding, walks, fx) is included, not only the spoken-line span.
+    for i, (si, t0, t1, sc, core) in enumerate(out):
+        end = out[i + 1][1] if i + 1 < len(out) else (duration or t1)
+        t1 = max(t1, end)
+        out[i] = (si, t0, t1, sc, core)
+    return out
+
+
+def sample_times(t0, t1, n=4, core_end=None):
+    """Prefer the spoken-line / action core; keep 1-2 frames in a long post-dialogue tail."""
+    n = max(2, int(n))
+    span = max(0.15, t1 - t0)
+    a = t0 + min(0.25, span * 0.08)
+    b = t1 - min(0.2, span * 0.08)
+    if b <= a:
+        return [round((t0 + t1) / 2, 3)]
+    if core_end is None:
+        core = a + 0.7 * (b - a)
+    else:
+        core = float(core_end) + 0.35  # slight pad after the last line
+    core = min(b, max(a + 0.2, core))
+    tail = b - core
+    if tail < 0.45 or n <= 2:
+        return [round(a + (b - a) * i / (n - 1), 3) for i in range(n)]
+    n_tail = 2 if tail >= 2.0 and n >= 4 else 1
+    n_head = n - n_tail
+    head = [round(a + (core - a) * i / max(1, n_head - 1), 3) for i in range(n_head)]
+    if n_tail == 1:
+        return head + [round(b, 3)]
+    return head + [round(core + (b - core) * (j + 1) / n_tail, 3) for j in range(n_tail)]
+
+
+def _grab(mp4: Path, t: float, dest: Path):
+    r = _run(["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.3f}", "-i", str(mp4),
+              "-frames:v", "1", "-y", str(dest)])
+    if r.returncode != 0 or not dest.exists():
+        r = _run(["ffmpeg", "-v", "error", "-i", str(mp4), "-ss", f"{max(0, t):.3f}",
+                  "-frames:v", "1", "-y", str(dest)])
+    return dest.exists()
+
+
+def contact_sheet(mp4: Path, times, out: Path, label=True, width=960) -> Path | None:
+    from PIL import Image, ImageDraw, ImageFont
+    with tempfile.TemporaryDirectory() as raw:
+        imgs = []
+        for i, t in enumerate(times):
+            p = Path(raw) / f"{i}.png"
+            if _grab(mp4, t, p):
+                imgs.append((t, Image.open(p).convert("RGB")))
+        if not imgs:
+            return None
+        cols = 2 if len(imgs) > 2 else len(imgs)
+        rows = (len(imgs) + cols - 1) // cols
+        cw = max(320, int(width / cols))
+        ch = int(cw * imgs[0][1].height / max(1, imgs[0][1].width))
+        sheet = Image.new("RGB", (cw * cols, ch * rows), (16, 14, 18))
+        try:
+            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+        except Exception:
+            font = ImageFont.load_default()
+        d = ImageDraw.Draw(sheet)
+        for i, (t, im) in enumerate(imgs):
+            x, y = (i % cols) * cw, (i // cols) * ch
+            sheet.paste(im.resize((cw, ch), Image.LANCZOS), (x, y))
+            if label:
+                tag = f"{t:.1f}s"
+                d.rectangle([x + 8, y + 8, x + 12 + d.textlength(tag, font=font), y + 34], fill=(20, 16, 18))
+                d.text((x + 10, y + 10), tag, fill=(255, 220, 80), font=font)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(out, "JPEG", quality=72)
+    return out if out.exists() else None
+
+
+def _scene_brief(si, t0, t1, sc, names):
+    lines = []
+    for l in sc.get("lines") or []:
+        who = names.get(l.get("who"), l.get("who"))
+        lines.append(f"- {who}: \"{l.get('text', '')}\"")
+    steps = []
+    for src in (sc.get("steps") or []):
+        if isinstance(src, dict):
+            steps.append(src.get("do") or src.get("kind") or "?")
+    for l in sc.get("lines") or []:
+        for src in list(l.get("before") or []) + list(l.get("after") or []):
+            if isinstance(src, dict):
+                steps.append((src.get("do") or "") + (":" + src["kind"] if src.get("kind") else ""))
+    return (
+        f"Scene {si} set={sc.get('set')} time={sc.get('time')} kind={sc.get('kind') or 'scene'} "
+        f"t={t0:.1f}-{t1:.1f}s card={sc.get('card') or '(none)'} "
+        f"cast={sc.get('cast')} drive={sc.get('drive') or []} sit={sc.get('sit') or []}\n"
+        f"Dialogue:\n{chr(10).join(lines) or '(no dialogue, silent staging)'}\n"
+        f"Staged steps/fx: {', '.join(steps) or '(none listed)'}"
+    )
+
+
+def _cache_key(*parts) -> str:
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(str(p).encode("utf-8", "replace"))
+        h.update(b"\0")
+    return h.hexdigest()[:32]
+
+
+def _video_token(mp4: Path) -> str:
+    st = mp4.stat()
+    return f"{mp4.resolve()}:{st.st_size}:{int(st.st_mtime)}"
+
+
+def _vision_once(jpeg: Path, prompt: str, log=print) -> str:
+    data = jpeg.read_bytes()
+    b64 = __import__("base64").b64encode(data).decode("ascii")
+    errs = []
+    keys = drama_keys.gemini_keys()
+    if not keys:
+        raise RuntimeError("no GEMINI_API_KEY* in the environment")
+    body_parts = [
+        {"text": prompt},
+        {"inline_data": {"mime_type": "image/jpeg", "data": b64}},
+    ]
+    for model in MODELS:
+        for kv, key in keys:
+            try:
+                d = _post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    {
+                        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+                        "contents": [{"role": "user", "parts": body_parts}],
+                        "generationConfig": {
+                            "temperature": 0.15,
+                            "responseMimeType": "application/json",
+                            "maxOutputTokens": 2500,
+                        },
+                    },
+                    {"x-goog-api-key": key},
+                    timeout=180,
+                )
+                txt = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+                log(f"  review LLM: {model} via {kv}")
+                return txt
+            except urllib.error.HTTPError as e:
+                errs.append(f"{model}/{kv}: HTTP {e.code}")
+                log(f"  review {model}/{kv}: HTTP {e.code}")
+                if e.code == 404:
+                    break
+                if e.code in (401, 403):
+                    continue
+                if e.code in (429, 500, 503, 504):
+                    continue
+                continue
+            except Exception as e:  # noqa
+                errs.append(f"{model}/{kv}: {type(e).__name__}")
+                log(f"  review {model}/{kv}: {type(e).__name__}")
+                continue
+    raise RuntimeError("all vision LLMs failed: " + "; ".join(errs[:8]))
+
+
+def review_scene_sheet(jpeg: Path, brief: str, cache_key: str, log=print, use_cache=True) -> dict:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cp = CACHE / f"{cache_key}.json"
+    if use_cache and cp.exists():
+        try:
+            return json.loads(cp.read_text())
+        except Exception:
+            pass
+    prompt = (
+        "Review this contact sheet of one cartoon scene.\n\n"
+        f"{brief}\n\n"
+        "Check: Is it clear what is happening and what each visible character is doing? "
+        "Does anyone vanish, teleport, or clip through a solid object? "
+        "If dialogue names a literal action the character is doing now (ngedrift/drift, ngebut, ngerem/brake, belok, lari, jatuh, "
+        "naik/turun tangga, buka pintu, makan, tidur, telepon), is that action visible in at least one frame? "
+        "Song titles, radio boasts, and figurative talk are not required actions. "
+        "Rear-seat interior: the windshield is the road seen from inside, not an exterior van shot. "
+        "If any frame shows a tilted cabin, curving/skewed road lines, or a lean, a spoken drift/brake IS shown. "
+        "Physics: living people stand/sit on the floor or a seat (no hover); stairs must be climbed step by step, not teleported. "
+        "The cute ghost may float. Ignore compression artifacts and burned-in logos/subtitles. "
+        "If Staged steps/fx already lists angkot_drift, look for cabin tilt / a curving road — do not demand an exterior skid shot."
+    )
+    txt = _vision_once(jpeg, prompt, log=log)
+    try:
+        data = extract_json(txt)
+    except Exception:
+        data = {"ok": False, "issues": [{"severity": "warn", "kind": "other",
+                                         "detail": "reviewer returned unreadable JSON", "fix": "none"}]}
+    if not isinstance(data, dict):
+        data = {"ok": False, "issues": []}
+    data.setdefault("ok", not data.get("issues"))
+    data.setdefault("issues", [])
+    try:
+        cp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    except Exception:
+        pass
+    return data
+
+
+def staged_kinds(sc: dict) -> set[str]:
+    """All do/kind/sfx tokens already authored on the scene (steps + line before/after)."""
+    kinds: set[str] = set()
+    blobs = list(sc.get("steps") or [])
+    for l in sc.get("lines") or []:
+        blobs += list(l.get("before") or []) + list(l.get("after") or [])
+    for src in blobs:
+        if not isinstance(src, dict):
+            continue
+        for k in (src.get("do"), src.get("kind"), src.get("sfx")):
+            if k:
+                kinds.add(str(k).lower())
+    return kinds
+
+
+def soften_staged_false_positives(sc: dict, issues: list) -> list:
+    """Downgrade block→warn when the named action is already staged in the script.
+
+    The vision model sometimes misreads a rear-POV windshield as an exterior
+    'straight road' shot, or treats a song title as a driving command. Satpam
+    already required the matching fx; do not hold the upload on that false miss.
+    Vanish / teleport / clipping / floating / unclear stay as the model said.
+    """
+    staged = staged_kinds(sc)
+    parked = (not (sc.get("drive") or [])) or ("board" in staged)
+    out = []
+    for raw in issues or []:
+        if not isinstance(raw, dict):
+            continue
+        it = dict(raw)
+        kind = str(it.get("kind") or "")
+        detail = str(it.get("detail") or "").lower()
+        sev = str(it.get("severity") or "warn")
+        if sev in SEVERE and kind in {"action_mismatch", "lean", "physics"}:
+            hit = None
+            mentions_drift = ("drift" in detail) or ("ngedrift" in detail)
+            if mentions_drift or kind == "lean":
+                if staged & {"angkot_drift"}:
+                    hit = "angkot_drift"
+                elif kind == "lean" and not mentions_drift and staged & {"brake", "shake", "turn"}:
+                    hit = "lean-fx"
+            elif any(w in detail for w in ("ngebut", "speed", "ugal", "reckless", "fast driv", "intense movement")):
+                if staged & {"angkot_speed", "angkot_ride", "angkot_drift"}:
+                    hit = "speed-fx"
+                elif parked or "ugal" in detail or "funkot" in detail:
+                    hit = "figurative"
+            elif any(w in detail for w in ("ngerem", "brake", "rem ")):
+                if staged & {"brake", "shake"}:
+                    hit = "brake"
+            elif any(w in detail for w in ("belok", "turn")):
+                if staged & {"turn", "angkot_drift"}:
+                    hit = "turn"
+            if hit:
+                it["severity"] = "warn"
+                it["downgraded"] = hit
+                it["detail"] = (it.get("detail") or "") + f" [downgraded: staged {hit} already in script]"
+        out.append(it)
+    return out
+
+
+def apply_review_fixes(ep: dict, report: dict, names=None) -> list[str]:
+    """Mutate `ep` for fixable issues. Returns a list of applied fix descriptions."""
+    names = names or {}
+    applied = []
+    issues = []
+    for sc in report.get("scenes") or []:
+        for it in sc.get("issues") or []:
+            it = dict(it)
+            it["_si"] = sc.get("si")
+            issues.append(it)
+    # Always re-run satpam auto_fix if any action/physics flag is present
+    kinds = {str(it.get("kind") or "") for it in issues}
+    fixes_needed = [it for it in issues if (it.get("fix") or "") not in ("", "none")]
+    if kinds & {"action_mismatch", "lean", "physics"} or fixes_needed:
+        before = json.dumps(ep, default=str)
+        applied += SP.auto_fix(ep, names, {})
+        after = json.dumps(ep, default=str)
+        if after == before and not applied:
+            # targeted fx from the model
+            scenes = ep.get("scenes") or []
+            for it in fixes_needed:
+                fix = str(it.get("fix") or "")
+                si = it.get("_si")
+                if not (isinstance(si, int) and 0 <= si < len(scenes)):
+                    continue
+                sc = scenes[si]
+                if fix.startswith("add_fx:"):
+                    kind = fix.split(":", 1)[1].strip() or "shake"
+                    step = dict(do="fx", kind=kind, dur=2.2, wait=False)
+                    if kind == "angkot_drift":
+                        step.update(sfx="skid", mode="drift")
+                    lines = sc.get("lines") or []
+                    if lines:
+                        lines[0].setdefault("before", []).insert(0, step)
+                    else:
+                        sc.setdefault("steps", []).insert(0, step)
+                    applied.append(f"scene {si}: added fx:{kind}")
+    return applied
+
+
+def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
+                   cfg: dict | None = None, names: dict | None = None,
+                   log=print) -> dict:
+    """Review an on-disk episode video. Never prints secrets.
+
+    Return dict: status=ok|block|deferred, ok bool, scenes, issues, calls, cached.
+    """
+    cfg = cfg or {}
+    names = names or {}
+    mp4 = Path(mp4)
+    report = dict(episode=epid, video=str(mp4), prompt=PROMPT_VERSION,
+                  status="ok", ok=True, scenes=[], issues=[], calls=0, cached=0)
+    if not cfg.get("review_enabled", True):
+        report["status"] = "skipped"
+        report["detail"] = "review_enabled=false"
+        return report
+    if not mp4.exists():
+        raise ReviewDeferred(epid, f"missing video {mp4}")
+    duration = _dur(mp4)
+    report["duration_s"] = round(duration, 2)
+    windows = scene_windows(ep, marks, duration)
+    n_frames = int(cfg.get("review_frames_per_scene") or 4)
+    max_scenes = int(cfg.get("review_max_scenes_per_run") or 16)
+    vtok = _video_token(mp4)
+    work = CACHE / epid
+    work.mkdir(parents=True, exist_ok=True)
+
+    try:
+        for n, row in enumerate(windows):
+            si, t0, t1, sc = row[0], row[1], row[2], row[3]
+            core = row[4] if len(row) > 4 else t1
+            if n >= max_scenes:
+                break
+            times = sample_times(t0, t1, n_frames, core_end=core)
+            sheet = work / f"scene_{si:02d}.jpg"
+            if not contact_sheet(mp4, times, sheet):
+                report["issues"].append(dict(si=si, severity="warn", kind="other",
+                                             detail=f"could not sample frames {t0:.1f}-{t1:.1f}s"))
+                continue
+            brief = _scene_brief(si, t0, t1, sc, names)
+            key = _cache_key(PROMPT_VERSION, vtok, si, times, brief, sheet.stat().st_size)
+            cached = (CACHE / f"{key}.json").exists()
+            data = review_scene_sheet(sheet, brief, key, log=log)
+            if cached:
+                report["cached"] += 1
+            else:
+                report["calls"] += 1
+            issues = []
+            for it in data.get("issues") or []:
+                if not isinstance(it, dict):
+                    continue
+                it = dict(it)
+                it["si"] = si
+                it.setdefault("severity", "warn")
+                issues.append(it)
+            issues = soften_staged_false_positives(sc, issues)
+            for it in issues:
+                report["issues"].append(it)
+            blocked = [it for it in issues if str(it.get("severity")) in SEVERE]
+            report["scenes"].append(dict(si=si, t0=round(t0, 2), t1=round(t1, 2),
+                                         set=sc.get("set"), ok=not blocked, issues=issues,
+                                         sheet=str(sheet)))
+    except RuntimeError as e:
+        report["status"] = "deferred"
+        report["ok"] = False
+        report["detail"] = str(e)[:300]
+        return report
+
+    blocked = [it for it in report["issues"] if str(it.get("severity")) in SEVERE]
+    report["ok"] = not blocked
+    report["status"] = "block" if blocked else "ok"
+    return report
+
+
+def gate_after_satpam(epid, mp4, ep, marks_path, cfg, names=None, log=print,
+                      allow_fix=True) -> dict:
+    """Produce-time gate. May mutate `ep` when applying auto-fixes (caller re-renders).
+
+    Raises ReviewHold / ReviewDeferred. Returns the report when ok (or warn-only).
+    """
+    marks = {}
+    p = Path(marks_path) if marks_path else None
+    if p and p.exists():
+        try:
+            marks = json.loads(p.read_text())
+        except Exception:
+            marks = {}
+    report = review_episode(epid, mp4, ep, marks, cfg, names or {}, log=log)
+    outp = Path(mp4).with_name(Path(mp4).stem + "_review.json")
+    try:
+        outp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    except Exception:
+        pass
+    if report.get("status") == "deferred":
+        raise ReviewDeferred(epid, report.get("detail") or "vision API failed")
+    if report.get("status") == "block":
+        reasons = [f"sc{it.get('si')} {it.get('kind')}: {it.get('detail', '')}"[:180]
+                   for it in report["issues"] if str(it.get("severity")) in SEVERE]
+        if allow_fix:
+            applied = apply_review_fixes(ep, report, names or {})
+            report["fixes"] = applied
+            if applied:
+                report["needs_rerender"] = True
+                try:
+                    outp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+                except Exception:
+                    pass
+                return report
+        raise ReviewHold(epid, reasons, report)
+    return report
+
+
+def gate_upload(epid, mp4, cfg, ep=None, marks=None, names=None, log=print) -> str:
+    """Publish-time gate. Returns 'ok', 'block', or 'defer'. Never uploads on block/defer."""
+    cfg = cfg or {}
+    if not cfg.get("review_enabled", True):
+        return "ok"
+    if ep is None:
+        base = epid[len("short_"):] if str(epid).startswith("short_") else epid
+        for cand in (A / "episodes" / f"{base}.json", A / "episodes" / f"{epid}.json"):
+            if cand.exists():
+                ep = json.loads(cand.read_text())
+                break
+    if not ep:
+        log(f"  review: no script for {epid} -> defer (won't upload blind)")
+        return "defer"
+    report = review_episode(epid, mp4, ep, marks, cfg, names or {}, log=log)
+    outp = Path(mp4).with_name(Path(mp4).stem + "_review.json")
+    try:
+        outp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    except Exception:
+        pass
+    if report.get("status") == "deferred":
+        return "defer"
+    if report.get("status") == "block":
+        return "block"
+    return "ok"
+
+
+def _alert(topic, body, cfg):
+    if not (cfg or {}).get("alert_on_failure", True):
+        return
+    try:
+        import drama_auto_alert
+        drama_auto_alert.alert(topic, body)
+    except Exception as e:  # noqa
+        print("review alert failed:", type(e).__name__)
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Vision-review a Bayu Vlog episode mp4 (no upload).")
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--episode", default="")
+    ap.add_argument("--script", default="")
+    ap.add_argument("--marks", default="")
+    ap.add_argument("--json-out", default="")
+    a = ap.parse_args()
+    cfg = json.loads((A / "config.json").read_text()) if (A / "config.json").exists() else {}
+    ep, marks, names = {"scenes": []}, {}, {}
+    script = Path(a.script) if a.script else (A / "episodes" / f"{a.episode}.json" if a.episode else None)
+    if script and script.exists():
+        ep = json.loads(script.read_text())
+    if a.marks and Path(a.marks).exists():
+        marks = json.loads(Path(a.marks).read_text())
+    try:
+        roster = json.loads((A / "roster.json").read_text())
+        names = {c["id"]: c["name"] for c in roster.get("cast") or []}
+    except Exception:
+        names = {}
+    rep = review_episode(a.episode or Path(a.video).stem, a.video, ep, marks, cfg, names)
+    if a.json_out:
+        Path(a.json_out).write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n")
+    print(json.dumps({k: rep[k] for k in ("episode", "status", "ok", "calls", "cached", "duration_s")
+                      if k in rep}, ensure_ascii=False))
+    if rep.get("issues"):
+        for it in rep["issues"]:
+            print(f"  [{it.get('severity')}] sc{it.get('si')} {it.get('kind')}: {it.get('detail', '')}")
+    raise SystemExit(0 if rep.get("status") in ("ok", "skipped") else (2 if rep.get("status") == "block" else 3))
