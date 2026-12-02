@@ -167,6 +167,15 @@
       "never_reupload": true,
       "withdrawn_wita": "2026-12-03 01:21",
       "withdrawn_note": "Source episode was withdrawn; this Short must never be uploaded."
+    },
+    {
+      "episode_id": "ep12",
+      "video_id": "0uhTwhP1d-w",
+      "url": "https://youtu.be/0uhTwhP1d-w",
+      "title": "Anak Kos Baru Ini Selalu Ketiduran Tiap Diajak Ngomong Serius | Bayu Vlog Eps. 10",
+      "published_wita": "2026-12-03 02:39",
+      "thumbnail": "ok",
+      "playlist": "PLPFSZajMMVic"
     }
   ]
 }

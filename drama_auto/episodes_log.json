@@ -374,7 +374,7 @@
     {
       "id": "ep12",
       "title": "Anak Kos Baru Ini Selalu Ketiduran Tiap Diajak Ngomong Serius",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "darmi",
@@ -406,7 +406,8 @@
         "title": "Udin & Angkot Goyang",
         "index": 1,
         "total": 5
-      }
+      },
+      "url": "https://youtu.be/0uhTwhP1d-w"
     }
   ]
 }
