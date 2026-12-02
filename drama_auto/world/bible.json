@@ -213,14 +213,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Misteri paket COD Pak Harjo resmi terpecahkan dan es lilin punya izin sah PIRT.",
     "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
     "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
     "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
     "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
     "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
-    "Punya partner konten baru, Udin, yang selalu ketiduran."
+    "Punya partner konten baru, Udin, yang selalu ketiduran.",
+    "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua."
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
@@ -328,7 +328,9 @@
    "lives_at": "rumah_udin"
   },
   "suzuki": {
-   "memory": [],
+   "memory": [
+    "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti."
+   ],
    "wants": "jadi DJ jalanan paling terkenal se-Konoha",
    "fears": "angkotnya mogok di tengah lagu",
    "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), lucu dan ramah, bukan ejekan.",
@@ -363,7 +365,8 @@
   "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
   "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
   "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
-  "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat."
+  "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
+  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang."
  },
  "timeline": [
   {
@@ -457,6 +460,10 @@
   {
    "ep": "ep12",
    "event": "Bayu dan Udin sepakat live uji nyali di gedung tua."
+  },
+  {
+   "ep": "ep13",
+   "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
   }
  ],
  "running_gags": [
@@ -475,15 +482,16 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 9,
+  "subs": 12,
   "live_viewers": [
-   2
+   8,
+   10
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep12"
+  "last_ep": "ep13"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

@@ -408,6 +408,38 @@
         "total": 5
       },
       "url": "https://youtu.be/0uhTwhP1d-w"
+    },
+    {
+      "id": "ep13",
+      "title": "Naik Angkot Sopir Wibu, Lagunya Salah Terus Sampai Semua Teriak",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "sets": [
+        "gang_kos",
+        "jalan_angkot",
+        "jalan_angkot",
+        "jalan",
+        "angkot_dalam",
+        "depan_gedung_tua",
+        "depan_gedung_tua"
+      ],
+      "summary": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua. Suzuki salah putar lagu berkali-kali, lalu memutar lagu terompet dengan volume mentok sehingga semua harus berteriak; Udin malah ketiduran. Mereka tiba di gedung tua dan mendengar tawa aneh.",
+      "cliffhanger": "Dari dalam gedung tua terdengar tawa perempuan: hihihi...",
+      "facts": [
+        "Mas Suzuki sopir Angkot Goyang: rambut wibu, headset gaming, dua salon besar, selalu salah putar lagu.",
+        "Udin bisa ketiduran walau musik angkot mentok.",
+        "Channel Bayu naik ke dua belas subscriber."
+      ],
+      "arc": {
+        "id": "arc_udin",
+        "title": "Udin & Angkot Goyang",
+        "index": 2,
+        "total": 5
+      }
     }
   ]
 }
