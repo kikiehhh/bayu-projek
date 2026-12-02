@@ -137,8 +137,10 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
         if do == "board" and who in pos:
             group = [st]
             j = i + 1
-            while j < len(steps) and steps[j]["do"] == "board" and steps[j].get("who") in pos:
-                group.append(steps[j]); j += 1
+            _door = lambda g: "supir" if "supir" in str(g.get("to") or "") else "geser"  # noqa: E731
+            while j < len(steps) and steps[j]["do"] == "board" and steps[j].get("who") in pos \
+                    and _door(steps[j]) not in {_door(g) for g in group}:
+                group.append(steps[j]); j += 1   # same door -> next cycle: riders board one by one, never stacked
             beats += [("cam", "wide")]
             md = 0.0
             riders, doors = [], []
