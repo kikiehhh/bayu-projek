@@ -15,6 +15,7 @@ y grows downward (image convention).
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -316,11 +317,11 @@ BACKUP_CAST = {
         desc="Anak Pak Karto (penjual es lilin), anak kos baru. Gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos/dongo, gampang ketiduran pas obrolan serius.",
     ),
     "suzuki": dict(
-        name="Mas Suzuki", skin=(196, 140, 98), hair=(255, 64, 160), hair2=(90, 235, 255), face="young",
-        top="jacket", top_c=(30, 160, 80), top_c2=(250, 210, 40), sleeve="long",
+        name="Mas Suzuki", skin=(196, 140, 98), hair=(138, 116, 102), hair2=(188, 172, 160), face="young",
+        top="kaos", graphic="text:ONE HEART", top_c=(214, 40, 52), top_c2=(255, 255, 255), sleeve="short",
         lower="pants", low_c=(40, 40, 48), shoe=(220, 40, 40), shoe2=(250, 250, 250),
         head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), stache="santa", height=1.0, width=0.95,
-        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik pink-neon dengan ahoge besar, kumis putih tebal ala Santa, headset gaming, nyetir ugal-ugalan.",
+        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART, kumis putih tebal ala Santa, headset gaming, nyetir ugal-ugalan.",
     ),
     "kunti": dict(
         name="Hantu Gedung Tua", skin=(226, 234, 238), hair=(8, 6, 10), face="oval", ghost=True,
@@ -865,6 +866,25 @@ def _belly(ch):
 
 
 @lru_cache(maxsize=96)
+def _shirt_text(cv, txt, col, sh):
+    """Big chest print (e.g. 'ONE HEART') - words stacked on lines so the letters stay readable at medium shots."""
+    from PIL import ImageFont
+    words = txt.split()
+    fp = Path(__file__).resolve().parent / "drama_assets" / "fonts" / "Poppins-ExtraBold.ttf"
+    maxw, lh = (2 * sh - 5.0), 8.6
+    y = -29.0 + (2 - len(words)) * 0.0
+    for wd in words:
+        px = 100
+        f = ImageFont.truetype(str(fp), px)
+        w_px = f.getlength(wd)
+        size_u = min(lh, maxw * px / w_px * 0.98 * 1.0)      # unit height of the font box
+        fpx = max(8, int(size_u * cv.k))
+        f = ImageFont.truetype(str(fp), fpx)
+        cx, cy = cv.p(0, y + size_u * 0.52)
+        cv.d.text((cx, cy), wd, font=f, fill=col, anchor="mm")
+        y += size_u * 0.92 + 0.6
+
+
 def torso_sprite(cid, ppu, seated=False):
     """Torso from hip (0,0) up to neck (0,-34). Pivot at hip."""
     ch = CAST[cid]
@@ -955,6 +975,8 @@ def torso_sprite(cid, ppu, seated=False):
             cv.line([(-4.5, -19), (4.5, -19)], c2, 1.0)
             for xx in (-5.2, 5.2):
                 cv.rrect(xx - 1.0, -22, xx + 1.0, -16, 0.5, c2)
+        elif isinstance(g, str) and g.startswith("text:"):
+            _shirt_text(cv, g[5:], c2, sh)
         elif g == "pad":
             cv.rrect(-5.5, -22.5, 5.5, -15.5, 2.6, c2, INK, 0.35)
             cv.ell(-2.8, -19, 1.0, 1.0, shade(c2, 0.6))

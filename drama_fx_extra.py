@@ -51,19 +51,19 @@ def angkot_sprite(scale, t=0.0, lights=True):
     for x0 in (60, 250, 440, 630):
         R(x0, by + 190, x0 + 160, by + 285, (160, 210, 240), 10, 4)
     R(800, by + 170, 960, by + 290, (170, 220, 245), 16, 4)            # windscreen / driver window
-    # driver (Mas Suzuki): pink spiky wibu hair + ahoge, gaming headset, hands on a turning wheel
+    # driver (Mas Suzuki): ash-brown spiky wibu hair + ahoge, gaming headset, hands on a turning wheel
     hx, hy = 880, by + 222
     P = lambda x, y: (ox + x * s, base - y * s)  # noqa: E731
     w_ = max(1, int(3 * s))
     st_ = 22 * math.sin(t * 2 * math.pi / 2.7)
-    d.polygon([P(hx - 38, hy - 34), P(hx + 38, hy - 34), P(hx + 30, hy - 66), P(hx - 30, hy - 66)], fill=(30, 160, 80), outline=INK)  # jacket
+    d.polygon([P(hx - 38, hy - 34), P(hx + 38, hy - 34), P(hx + 30, hy - 66), P(hx - 30, hy - 66)], fill=(214, 40, 52), outline=INK)  # red ONE HEART tee
     d.ellipse([*P(hx - 30, hy + 34), *P(hx + 30, hy - 28)], fill=(196, 140, 98), outline=INK, width=w_)
     spikes = [(-36, 0), (-52, 22), (-32, 26), (-44, 52), (-16, 40), (-10, 70), (6, 44), (22, 66), (24, 38), (50, 46),
               (36, 18), (48, 4), (30, 10), (20, 24), (6, 14), (-8, 24), (-22, 12)]
-    d.polygon([P(hx + x, hy + y) for x, y in spikes], fill=(255, 64, 160), outline=INK)
+    d.polygon([P(hx + x, hy + y) for x, y in spikes], fill=(138, 116, 102), outline=INK)
     for x, y in ((-52, 22), (-44, 52), (-10, 70), (22, 66), (50, 46)):
-        d.ellipse([*P(hx + x - 4, hy + y + 4), *P(hx + x + 4, hy + y - 4)], fill=(90, 235, 255))
-    d.line([P(hx - 2, hy + 66), P(hx + 8, hy + 90), P(hx + 22, hy + 88), P(hx + 16, hy + 78)], fill=(255, 64, 160), width=max(2, int(6 * s)))  # ahoge
+        d.ellipse([*P(hx + x - 4, hy + y + 4), *P(hx + x + 4, hy + y - 4)], fill=(188, 172, 160))
+    d.line([P(hx - 2, hy + 66), P(hx + 8, hy + 90), P(hx + 22, hy + 88), P(hx + 16, hy + 78)], fill=(138, 116, 102), width=max(2, int(6 * s)))  # ahoge
     d.arc([*P(hx - 38, hy + 44), *P(hx + 38, hy - 14)], 180, 360, fill=(28, 28, 32), width=max(2, int(8 * s)))
     d.rounded_rectangle([*P(hx - 44, hy + 12), *P(hx - 28, hy - 14)], radius=int(5 * s), fill=(28, 28, 32))
     d.rectangle([*P(hx - 40, hy + 4), *P(hx - 34, hy - 6)], fill=(60, 255, 140))

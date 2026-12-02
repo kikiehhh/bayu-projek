@@ -1149,7 +1149,7 @@ def render_title(t, S):
         _outlined_text(d, (W / 2, 540), (meta.get('part') if isinstance(meta.get('part'), str) else f"PART {meta.get('part', 1)}"), f2, (255, 255, 255), 8)
     if u > 1.0:
         # cast pop-in line-up
-        order = meta.get("cast", ["ujang", "ningsih", "harjo", "bayu", "dewi"])
+        order = [c for c in meta.get("cast", ["ujang", "ningsih", "harjo", "bayu", "dewi"]) if c not in GHOST_IDS]   # ghost never in the opening line-up
         for i, cid in enumerate(order):
             pu = ease(min(1, (u - 1.0 - i * 0.12) / 0.3))
             if pu <= 0:
