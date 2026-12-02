@@ -28,7 +28,7 @@ from drama_auto_writer import _post, extract_json
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
 CACHE = Path(os.environ.get("DRAMA_REVIEW_CACHE") or (ROOT / "drama_cache" / "review"))
-PROMPT_VERSION = "t790u-v4"
+PROMPT_VERSION = "t790u-v5"
 # Cheaper/faster first; fall back if a model 404s. Text writer uses the same key pool.
 MODELS = (
     "gemini-3.5-flash-lite",
@@ -146,6 +146,26 @@ def sample_times(t0, t1, n=4, core_end=None):
     return head + [round(core + (b - core) * (j + 1) / n_tail, 3) for j in range(n_tail)]
 
 
+def pick_times(t0, t1, n=4, core_end=None, spoken=None):
+    """Speaker-aware sampling: the camera cuts to whoever talks, so a sheet of evenly spaced
+    frames can show only one speaker and look like the others 'vanished'. Take the middle of
+    the first line of EVERY speaker in the window, then fill with the usual core/tail spread."""
+    spoken = [l for l in (spoken or []) if t0 - 0.05 <= float(l.get("t0", -1)) < t1]
+    if not spoken:
+        return sample_times(t0, t1, n, core_end=core_end)
+    first = {}
+    for l in spoken:
+        first.setdefault(l.get("cid"), l)
+    n = min(6, max(int(n), len(first) + 1))
+    picks = [round((float(l["t0"]) + float(l["t1"])) / 2, 3) for l in first.values()][:n]
+    for t in sample_times(t0, t1, n, core_end=core_end):
+        if len(picks) >= n:
+            break
+        if all(abs(t - q) > 1.2 for q in picks):
+            picks.append(t)
+    return sorted(picks)
+
+
 def _grab(mp4: Path, t: float, dest: Path):
     r = _run(["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.3f}", "-i", str(mp4),
               "-frames:v", "1", "-y", str(dest)])
@@ -165,7 +185,7 @@ def contact_sheet(mp4: Path, times, out: Path, label=True, width=960) -> Path | 
                 imgs.append((t, Image.open(p).convert("RGB")))
         if not imgs:
             return None
-        cols = 2 if len(imgs) > 2 else len(imgs)
+        cols = 3 if len(imgs) > 4 else (2 if len(imgs) > 2 else len(imgs))
         rows = (len(imgs) + cols - 1) // cols
         cw = max(320, int(width / cols))
         ch = int(cw * imgs[0][1].height / max(1, imgs[0][1].width))
@@ -442,7 +462,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             core = row[4] if len(row) > 4 else t1
             if n >= max_scenes:
                 break
-            times = sample_times(t0, t1, n_frames, core_end=core)
+            times = pick_times(t0, t1, n_frames, core_end=core, spoken=(marks or {}).get("lines"))
             sheet = work / f"scene_{si:02d}.jpg"
             if not contact_sheet(mp4, times, sheet):
                 report["issues"].append(dict(si=si, severity="warn", kind="other",

@@ -55,6 +55,18 @@ ACTIONS = [
     ("stairs", _rx(r"(naik tangga|turun tangga|naik ke lantai|turun ke lantai)"), {"stairs": True}),
 ]
 
+DRIVE_VERBS = {"drift", "speed", "brake", "turn"}
+
+
+def _driving_scene(sc):
+    """Driving verbs only bind where a vehicle is actually on screen (interior ride, a passing or
+    drifting vehicle). On a gang/teras, 'engkok nyetirnya agak ngebut' is a promise, not an action."""
+    if sc.get("set") == "angkot_dalam" or sc.get("drive"):
+        return True
+    return any(x.get("do") == "fx" and x.get("kind") in {"angkot_pass", "angkot_window", "angkot_ride",
+                                                         "motor_pass", "car_pass", "angkot_drift"}
+               for x in _steps(sc))
+
 
 def _steps(sc):
     out = list(sc.get("steps") or []) + list(sc.get("intro") or [])
@@ -210,6 +222,8 @@ def check_script(ep, names=None):
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
         for kind, li, who, text in _texts(sc):
             for name, rx, req in ACTIONS:
+                if name in DRIVE_VERBS and not _driving_scene(sc):
+                    continue
                 if rx.search(text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
                     where = f"line {li}" if kind == "line" else "caption"
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
@@ -252,6 +266,8 @@ def auto_fix(ep, names=None, places=None):
         for li, l in enumerate(lines):
             text = l.get("text") or ""
             for name, rx, req in ACTIONS:
+                if name in DRIVE_VERBS and not _driving_scene(sc):
+                    continue
                 if not rx.search(text) or _staged(req, sc, nxt):
                     continue
                 target = _named(text, sc.get("cast") or [], names) or l.get("who")

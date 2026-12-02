@@ -315,7 +315,8 @@ def stage_sfx(beats, cast, bg=""):
             if b[1] == "phone_off":
                 add.append(("fx", "phone_dead", None, 2.0, {"text": "LIVE TERPUTUS"}))
         elif cls == "snore":
-            if who:
+            # the sleeper already has Z's in this scene -> the snore belongs to them, never Z's on the speaker
+            if who and not has({"zzz"}):
                 add = [("fx", "zzz", who, 1.8, {"who": who})]
         elif cls == "ghost":
             add = [("fx", "shake", None, 0.5, {})]

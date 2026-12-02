@@ -68,10 +68,10 @@ def _parked_blit(frame, cam, bg, doors=None, layer="full"):
     if layer == "doors":
         if not doors or max(doors.values()) < 0.02:
             return
-        _spr, panel = AA.angkot_sprite(sc, 0.0, doors=doors, split=True)
+        _spr, panel = AA.angkot_sprite(sc, 0.0, doors=doors, split=True, driver=False)
         spr = panel
     else:
-        spr = AA.angkot_sprite(sc, 0.0, doors=doors or {})
+        spr = AA.angkot_sprite(sc, 0.0, doors=doors or {}, driver=False)
     px, py, _m, _sc0 = AA.parked_paste(x, y, s)
     sx = int((px - cx) * z + frame.size[0] / 2)
     sy = int((py - cy) * z + frame.size[1] / 2)
@@ -371,8 +371,8 @@ def draw_front(frame, f, t, u, anchors, fonts):
             d.rectangle([cx - 130, yy, cx + 130, yy + 6 + g.random() * 14], fill=(g.choice([200, 60, 255]), 40, g.choice([60, 220]), int(160 * a_in)))
         txt((cx, cy - 40), str(p.get("text", "LIVE TERPUTUS")), _font(FT, 46), (255, 80, 80), 5)
         txt((cx, cy + 40), "0 nonton", _font(FB, 34), (255, 255, 255), 3)
-    elif k == "zzz" and p.get("who") in anchors:
-        hx, hy = anchors[p["who"]]["head"]
+    elif k == "zzz" and p.get("who") in anchors and 80 <= anchors[p["who"]]["head"][0] <= W - 80:
+        hx, hy = anchors[p["who"]]["head"]  # sleeper off-frame -> no floating Z's over someone else
         for i in range(3):
             ph = (u * 3 + i / 3) % 1.0
             txt((hx + 90 + i * 40 + 20 * math.sin(ph * 6), hy - 80 - ph * 160), "Z", _font(FT, 50 + i * 16), (180, 210, 255), 5)

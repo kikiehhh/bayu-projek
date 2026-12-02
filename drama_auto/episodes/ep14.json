@@ -1,872 +1,961 @@
 {
-  "title": "ADA YANG IKUT NONTON",
-  "yt_title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
-  "thumb_text": "SIAPA ITU??",
-  "description": "Bayu dan Udin masuk gedung tua berdua saja. Bayu sibuk pamer sejarah gedung ke sepuluh penontonnya, Udin malah ketiduran sambil berdiri. Tapi kenapa jumlah penontonnya tiba-tiba nambah satu? Dan siapa yang tertawa di lantai tiga...?",
-  "tags": [
-    "bayu vlog",
-    "kartun lucu",
-    "animasi indonesia",
-    "komedi indonesia",
-    "udin",
-    "angkot goyang",
-    "uji nyali",
-    "kos bu darmi",
-    "gedung tua",
-    "uji nyali"
-  ],
-  "end_question": "KALAU DIKEJAR HANTU, KAMU LARI KE MANA?",
-  "recap": "BAYU DAN UDIN SAMPAI DI GEDUNG TUA",
-  "summary": "Bayu dan Udin berdua menjelajah gedung tua sambil live. Udin ketiduran saat Bayu menjelaskan sejarah gedung. Hantu perempuan seram muncul di belakang mereka dan mengajak 'main kejar-kejaran'; Bayu dan Udin lari terbirit-birit.",
-  "cliffhanger": "Hantu itu terus mengejar, dan baterai HP Bayu mulai berkedip merah.",
-  "facts": [
-    "Hantu Gedung Tua adalah hantu perempuan berbaju putih, rambut panjang, mata merah.",
-    "Hantu itu tidak suka orang berisik di gedungnya.",
-    "Channel Bayu naik ke empat belas subscriber."
-  ],
-  "memory": [
-    {
-      "who": "udin",
-      "remembers": "Ketiduran di gedung tua dan bangun dengan hantu di belakangnya."
-    },
-    {
-      "who": "kunti",
-      "remembers": "Dua manusia berisik masuk ke gedungnya sambil live."
-    }
-  ],
-  "relations": [
-    {
-      "a": "bayu",
-      "b": "kunti",
-      "note": "Dikejar hantu gedung tua."
-    }
-  ],
-  "events": [
-    "Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."
-  ],
-  "short": {
-    "scene": 2,
-    "from_line": 0,
-    "to_line": 5,
-    "hook": "KOMENTAR ANEH MASUK KE LIVE BAYU??"
+ "title": "ADA YANG IKUT NONTON",
+ "yt_title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
+ "thumb_text": "SIAPA ITU??",
+ "description": "Bayu dan Udin masuk gedung tua berdua saja. Bayu sibuk pamer sejarah gedung ke sepuluh penontonnya, Udin malah ketiduran sambil berdiri. Tapi kenapa jumlah penontonnya tiba-tiba nambah satu? Dan siapa yang tertawa di lantai tiga...?",
+ "tags": [
+  "bayu vlog",
+  "kartun lucu",
+  "animasi indonesia",
+  "komedi indonesia",
+  "udin",
+  "angkot goyang",
+  "uji nyali",
+  "kos bu darmi",
+  "gedung tua",
+  "uji nyali"
+ ],
+ "end_question": "KALAU DIKEJAR HANTU, KAMU LARI KE MANA?",
+ "recap": "BAYU DAN UDIN SAMPAI DI GEDUNG TUA",
+ "summary": "Bayu dan Udin berdua menjelajah gedung tua sambil live. Udin ketiduran saat Bayu menjelaskan sejarah gedung. Hantu perempuan seram muncul di belakang mereka dan mengajak 'main kejar-kejaran'; Bayu dan Udin lari terbirit-birit.",
+ "cliffhanger": "Hantu itu terus mengejar, dan baterai HP Bayu mulai berkedip merah.",
+ "facts": [
+  "Hantu Gedung Tua adalah hantu perempuan berbaju putih, rambut panjang, mata merah.",
+  "Hantu itu tidak suka orang berisik di gedungnya.",
+  "Channel Bayu naik ke empat belas subscriber."
+ ],
+ "memory": [
+  {
+   "who": "udin",
+   "remembers": "Ketiduran di gedung tua dan bangun dengan hantu di belakangnya."
   },
-  "subs_after": 14,
-  "live_viewers": [
-    10
-  ],
-  "scenes": [
+  {
+   "who": "kunti",
+   "remembers": "Dua manusia berisik masuk ke gedungnya sambil live."
+  }
+ ],
+ "relations": [
+  {
+   "a": "bayu",
+   "b": "kunti",
+   "note": "Dikejar hantu gedung tua."
+  }
+ ],
+ "events": [
+  "Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."
+ ],
+ "short": {
+  "scene": 2,
+  "from_line": 0,
+  "to_line": 5,
+  "hook": "KOMENTAR ANEH MASUK KE LIVE BAYU??"
+ },
+ "subs_after": 14,
+ "live_viewers": [
+  10
+ ],
+ "scenes": [
+  {
+   "set": "gedung_tua",
+   "time": "night",
+   "card": "DI DALAM GEDUNG TUA...",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "lines": [
     {
-      "set": "gedung_tua",
-      "time": "night",
-      "card": "DI DALAM GEDUNG TUA...",
-      "cast": [
-        "bayu",
-        "udin"
-      ],
-      "lines": [
-        {
-          "who": "bayu",
-          "text": "Halo guys, kita resmi masuk gedung tua! Sepuluh penonton, masih setia!",
-          "emo": "happy",
-          "gesture": "phone_r",
-          "dir": "bisik keras tapi tetap pamer",
-          "sfx": "creak",
-          "enter": true,
-          "exit": false,
-          "before": [
-            {
-              "do": "fx",
-              "kind": "live_hud",
-              "dur": 9.0,
-              "wait": false,
-              "viewers": 10,
-              "subs": 12
-            }
-          ]
-        },
-        {
-          "who": "udin",
-          "text": "Bang, gelap banget. Udin nggak suka gelap.",
-          "emo": "worried",
-          "gesture": "clasp",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat pelan",
-          "sfx": "",
-          "enter": true,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Tenang, Din. Ada aku. Aku sudah sering uji nyali. Sekali.",
-          "emo": "smug",
-          "gesture": "akimbo",
-          "dir": "sok berani",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Nah, guys, sejarahnya begini. Gedung ini dulu bioskop paling megah di kota.",
-          "emo": "talk",
-          "gesture": "explain",
-          "dir": "serius seperti pemandu wisata",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Lalu suatu malam, pemutaran film terakhir berhenti di tengah jalan, dan penontonnya tidak pernah pulang...",
-          "emo": "talk",
-          "gesture": "explain",
-          "dir": "pelan, dramatis, panjang",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "fx",
-              "kind": "zzz",
-              "dur": 2.6,
-              "wait": true,
-              "who": "udin",
-              "sfx": "snore"
-            }
-          ]
-        },
-        {
-          "who": "bayu",
-          "text": "Din? Kamu tidur? Kita lagi di gedung angker!",
-          "emo": "shock",
-          "gesture": "point_r",
-          "dir": "tidak percaya, berbisik keras",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Udin dengerin kok, Bang. Penontonnya nggak pulang karena macet.",
-          "emo": "normal",
-          "gesture": "scratch_r",
-          "dir": "baru bangun, polos",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Bukan macet, Din! Mereka hilang!",
-          "emo": "angry",
-          "gesture": "facepalm_r",
-          "dir": "frustrasi",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        }
-      ],
-      "mood": "spooky"
-    },
-    {
-      "kind": "silent",
-      "set": "gedung_tua",
-      "time": "night",
-      "mood": "spooky",
-      "card": "DEKAT PIANO TUA...",
-      "cast": [
-        "bayu",
-        "udin"
-      ],
-      "steps": [
-        {
-          "do": "caption",
-          "text": "BAYU PAMER KEBERANIAN...",
-          "dur": 2.4,
-          "sfx": "creak"
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "right",
-          "dur": 1.8
-        },
-        {
-          "do": "react",
-          "who": "bayu",
-          "emo": "smug",
-          "dur": 1.6,
-          "gesture": "akimbo",
-          "sfx": "thump"
-        },
-        {
-          "do": "caption",
-          "text": "MENGETUK PIANO TUA",
-          "dur": 2.2,
-          "sfx": "ding"
-        },
-        {
-          "do": "react",
-          "who": "udin",
-          "emo": "shock",
-          "dur": 1.4,
-          "gesture": "shock",
-          "sfx": "sting"
-        }
-      ],
-      "lines": []
-    },
-    {
-      "set": "gedung_tua",
-      "time": "night",
-      "card": "",
-      "cast": [
-        "bayu",
-        "udin"
-      ],
-      "lines": [
-        {
-          "who": "bayu",
-          "text": "Guys, lihat. Aku ketuk piano hantu, nggak ada apa-apa. Aku memang pemberani!",
-          "emo": "smug",
-          "gesture": "phone_r",
-          "dir": "sombong, pamer",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "before": [
-            {
-              "do": "fx",
-              "kind": "live_hud",
-              "dur": 8.0,
-              "wait": false,
-              "viewers": 10,
-              "subs": 12
-            }
-          ]
-        },
-        {
-          "who": "udin",
-          "text": "Bang, sinyalnya tinggal satu garis.",
-          "emo": "worried",
-          "gesture": "point_r",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Angkat kepalamu, Din. Mohawk kamu itu antena alami!",
-          "emo": "happy",
-          "gesture": "explain",
-          "dir": "yakin ngawur",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Begini, Bang?",
-          "emo": "normal",
-          "gesture": "fist_up",
-          "dir": "polos, berjinjit, suara berat",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "react",
-              "who": "udin",
-              "emo": "smug",
-              "dur": 1.4,
-              "gesture": "fist_up",
-              "sfx": "ding"
-            },
-            {
-              "do": "caption",
-              "text": "SINYAL: PENUH!",
-              "dur": 2.2
-            }
-          ]
-        },
-        {
-          "who": "bayu",
-          "text": "Tuh kan! Partner konten paling berguna se-Indonesia!",
-          "emo": "happy",
-          "gesture": "both_out",
-          "dir": "girang",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Ada komentar masuk. Dari akun tanpa nama: di belakangmu. Hahaha, penonton suka bercanda!",
-          "emo": "happy",
-          "gesture": "phone_r",
-          "dir": "membaca komentar, tertawa sombong",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Bang... akun tanpa nama itu fotonya cewek rambut panjang.",
-          "emo": "worried",
-          "gesture": "point_l",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, merinding",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Wah, penonton cewek! Hai, Kak! Jangan lupa subscribe!",
-          "emo": "smug",
-          "gesture": "wave_r",
-          "dir": "genit sok artis",
-          "sfx": "heartbeat",
-          "enter": false,
-          "exit": false
-        }
-      ],
-      "mood": "spooky"
-    },
-    {
-      "kind": "silent",
-      "set": "gedung_tua",
-      "time": "night",
-      "mood": "spooky",
-      "card": "SEMENTARA ITU, DI BELAKANG MEREKA...",
-      "cast": [
-        "bayu",
-        "udin",
-        "kunti"
-      ],
-      "steps": [
-        {
-          "do": "caption",
-          "text": "ADA YANG IKUT NONTON...",
-          "dur": 2.4,
-          "sfx": "heartbeat"
-        },
-        {
-          "do": "walk",
-          "who": "kunti",
-          "to": "off_left",
-          "dur": 0.6
-        },
-        {
-          "do": "walk",
-          "who": "kunti",
-          "to": "left",
-          "dur": 3.6,
-          "sfx": "creak"
-        },
-        {
-          "do": "react",
-          "who": "kunti",
-          "emo": "smug",
-          "dur": 1.6,
-          "gesture": "both_out",
-          "sfx": "scream_f"
-        },
-        {
-          "do": "react",
-          "who": "udin",
-          "emo": "shock",
-          "dur": 1.4,
-          "gesture": "shock"
-        },
-        {
-          "do": "react",
-          "who": "bayu",
-          "emo": "normal",
-          "dur": 1.2,
-          "gesture": "phone_r"
-        }
-      ],
-      "lines": [],
-      "pos": {
-        "kunti": 380,
-        "bayu": 1000,
-        "udin": 1560
+     "who": "bayu",
+     "text": "Halo guys, kita resmi masuk gedung tua! Sepuluh penonton, masih setia!",
+     "emo": "happy",
+     "gesture": "phone_r",
+     "dir": "bisik keras tapi tetap pamer",
+     "sfx": "creak",
+     "enter": true,
+     "exit": false,
+     "before": [
+      {
+       "do": "fx",
+       "kind": "live_hud",
+       "dur": 9.0,
+       "wait": false,
+       "viewers": 10,
+       "subs": 12
       }
+     ]
     },
     {
-      "set": "gedung_tua",
-      "time": "night",
-      "card": "",
-      "cast": [
-        "kunti",
-        "bayu",
-        "udin"
-      ],
-      "lines": [
-        {
-          "who": "kunti",
-          "text": "Hihihihi... siapa yang berisik di rumahku...?",
-          "emo": "smug",
-          "gesture": "both_out",
-          "dir": "lirih, serak, menyeramkan, menggema",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Bang... yang di belakang Abang... itu efek, kan?",
-          "emo": "scared",
-          "gesture": "point_l",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, gemetar, suara berat pelan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Efek apa? Aku nggak pakai efek. Ini konten murni!",
-          "emo": "scared",
-          "gesture": "phone_r",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer, belum sadar",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Eh, Kak! Kakak yang komentar tadi? Boleh minta wawancara eksklusif?",
-          "emo": "scared",
-          "gesture": "phone_r",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sok ramah, belum sadar itu hantu",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "kunti",
-          "text": "Hihihihi...",
-          "emo": "smug",
-          "gesture": "both_out",
-          "dir": "tawa panjang lirih menyeramkan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Berarti itu... asli, Bang.",
-          "emo": "scared",
-          "gesture": "shock",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sangat takut, lambat",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "react",
-              "who": "bayu",
-              "emo": "shock",
-              "dur": 1.4,
-              "gesture": "shock",
-              "sfx": "sting"
-            }
-          ]
-        },
-        {
-          "who": "kunti",
-          "text": "Kalian mau... main kejar-kejaran...?",
-          "emo": "angry",
-          "gesture": "both_out",
-          "dir": "lirih menyeramkan, makin dekat",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "walk",
-              "who": "kunti",
-              "to": "center",
-              "dur": 0.9,
-              "sfx": "scream_f"
-            }
-          ]
-        },
-        {
-          "who": "bayu",
-          "text": "LARIII!",
-          "emo": "scared",
-          "gesture": "shock",
-          "dir": "berteriak panik sekeras-kerasnya",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "music",
-              "track": "chase_ngeri",
-              "label": "",
-              "gain": 0.85,
-              "mode": "loop",
-              "dur": 0.0,
-              "wait": false,
-              "offset": 0.0
-            },
-            {
-              "do": "fx",
-              "kind": "chase",
-              "dur": 1.4,
-              "wait": true,
-              "sfx": "run_steps"
-            }
-          ]
-        }
-      ],
-      "mood": "spooky",
-      "pos": {
-        "kunti": 380,
-        "bayu": 1000,
-        "udin": 1560
-      },
-      "music": ""
+     "who": "udin",
+     "text": "Bang, gelap banget. Udin nggak suka gelap.",
+     "emo": "worried",
+     "gesture": "clasp",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat pelan",
+     "sfx": "",
+     "enter": true,
+     "exit": false
     },
     {
-      "kind": "silent",
-      "set": "gedung_tua",
-      "time": "night",
-      "mood": "spooky",
-      "card": "",
-      "cast": [
-        "bayu",
-        "udin",
-        "kunti"
-      ],
-      "steps": [
-        {
-          "do": "caption",
-          "text": "KEJAR-KEJARAN DIMULAI!",
-          "dur": 2.4,
-          "sfx": "run_steps"
-        },
-        {
-          "do": "fx",
-          "kind": "chase",
-          "dur": 14.0,
-          "wait": false,
-          "text": "KABUUUR!"
-        },
-        {
-          "do": "fx",
-          "kind": "shake",
-          "dur": 1.0,
-          "wait": false
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "off_right",
-          "dur": 1.2
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "off_right",
-          "dur": 1.4
-        },
-        {
-          "do": "walk",
-          "who": "kunti",
-          "to": "off_right",
-          "dur": 2.0,
-          "sfx": "scream_f"
-        },
-        {
-          "do": "wait",
-          "dur": 0.6
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "off_left",
-          "dur": 2.0,
-          "sfx": "run_steps"
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "off_left",
-          "dur": 2.4
-        },
-        {
-          "do": "walk",
-          "who": "kunti",
-          "to": "off_left",
-          "dur": 2.4,
-          "sfx": "scream_f"
-        },
-        {
-          "do": "caption",
-          "text": "MUTER-MUTER DI LORONG YANG SAMA",
-          "dur": 2.4
-        }
-      ],
-      "lines": [],
-      "long": true,
-      "music": ""
+     "who": "bayu",
+     "text": "Tenang, Din. Ada aku. Aku sudah sering uji nyali. Sekali.",
+     "emo": "smug",
+     "gesture": "akimbo",
+     "dir": "sok berani",
+     "sfx": "",
+     "enter": false,
+     "exit": false
     },
     {
-      "kind": "silent",
-      "set": "gedung_tua",
-      "time": "night",
-      "mood": "spooky",
-      "card": "DI LANTAI DUA...",
-      "cast": [
-        "bayu",
-        "udin"
-      ],
-      "steps": [
-        {
-          "do": "caption",
-          "text": "NAIK TANGGA...",
-          "dur": 2.4,
-          "sfx": "run_steps"
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "center",
-          "dur": 1.6
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "left",
-          "dur": 1.8,
-          "sfx": "thump"
-        },
-        {
-          "do": "react",
-          "who": "udin",
-          "emo": "worried",
-          "dur": 1.4,
-          "gesture": "clasp",
-          "sfx": "heartbeat"
-        },
-        {
-          "do": "react",
-          "who": "bayu",
-          "emo": "worried",
-          "dur": 1.4,
-          "gesture": "phone_r"
-        },
-        {
-          "do": "caption",
-          "text": "BATERAI HP: 1%",
-          "dur": 2.4,
-          "sfx": "token_beep"
-        }
-      ],
-      "lines": []
+     "who": "bayu",
+     "text": "Nah, guys, sejarahnya begini. Gedung ini dulu bioskop paling megah di kota.",
+     "emo": "talk",
+     "gesture": "explain",
+     "dir": "serius seperti pemandu wisata",
+     "sfx": "",
+     "enter": false,
+     "exit": false
     },
     {
-      "set": "gedung_tua",
-      "time": "night",
-      "card": "",
-      "cast": [
-        "bayu",
-        "udin"
-      ],
-      "lines": [
-        {
-          "who": "udin",
-          "text": "Bang, kita sembunyi di sini aja. Udin capek lari.",
-          "emo": "sad",
-          "gesture": "clasp",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, suara berat",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "before": [
-            {
-              "do": "music",
-              "track": null,
-              "label": "",
-              "gain": 0.0,
-              "mode": "loop",
-              "dur": 0.0,
-              "wait": false,
-              "offset": 0.0
-            }
-          ]
-        },
-        {
-          "who": "bayu",
-          "text": "Din, hantunya beneran! Tadi aku ngajak wawancara hantu!",
-          "emo": "shock",
-          "gesture": "facepalm_r",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, baru sadar, ngos-ngosan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Udin dari tadi juga bilang, Bang.",
-          "emo": "normal",
-          "gesture": "shrug",
-          "dir": "datar, polos",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Kenapa nggak bilang lebih keras?",
-          "emo": "angry",
-          "gesture": "point_r",
-          "dir": "berbisik kesal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Abang bilang jangan berisik waktu live.",
-          "emo": "normal",
-          "gesture": "clasp",
-          "dir": "polos, berbisik, suara berat",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Itu waktu live! Ini darurat!",
-          "emo": "angry",
-          "gesture": "facepalm_r",
-          "dir": "berbisik keras",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
-          "text": "Bang... live-nya masih nyala.",
-          "emo": "worried",
-          "gesture": "point_r",
-          "dir": "berbisik pelan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Guys... kalian dengar itu? Ini bukan settingan.",
-          "emo": "worried",
-          "gesture": "phone_r",
-          "dir": "berbisik dramatis ke kamera",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Guys, lihat! Penontonnya masih sepuluh! Mereka setia sampai mati!",
-          "emo": "scared",
-          "gesture": "phone_r",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer walau ngos-ngosan",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "before": [
-            {
-              "do": "fx",
-              "kind": "live_hud",
-              "dur": 6.0,
-              "wait": false,
-              "viewers": 10,
-              "subs": 14
-            }
-          ]
-        },
-        {
-          "who": "udin",
-          "text": "Jangan ngomong mati, Bang!",
-          "emo": "shock",
-          "gesture": "point_r",
-          "dir": "panik",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Eh, subscriber juga nambah dua. Empat belas! Hantunya bawa hoki!",
-          "emo": "smug",
-          "gesture": "phone_wave",
-          "dir": "bangga ngawur",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "fx",
-              "kind": "heart_count",
-              "dur": 1.8,
-              "wait": true,
-              "text": "+2 SUBSCRIBER!"
-            }
-          ]
-        },
-        {
-          "who": "udin",
-          "text": "Bang... HP Abang kedip-kedip merah.",
-          "emo": "worried",
-          "gesture": "point_l",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, pelan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Tenang, masih satu persen. Satu persen itu banyak kalau dipakai dengan bijak.",
-          "emo": "smug",
-          "gesture": "explain",
-          "dir": "sok bijak",
-          "sfx": "scream_f",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "react",
-              "who": "udin",
-              "emo": "shock",
-              "dur": 1.2,
-              "gesture": "shock",
-              "sfx": "sting"
-            },
-            {
-              "do": "caption",
-              "text": "DIA DATANG LAGI!",
-              "dur": 2.2
-            }
-          ]
-        }
-      ],
-      "mood": "spooky",
-      "music": ""
+     "who": "bayu",
+     "text": "Lalu suatu malam, pemutaran film terakhir berhenti di tengah jalan, dan penontonnya tidak pernah pulang...",
+     "emo": "talk",
+     "gesture": "explain",
+     "dir": "pelan, dramatis, panjang",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "fx",
+       "kind": "zzz",
+       "dur": 2.6,
+       "wait": true,
+       "who": "udin",
+       "sfx": "snore"
+      }
+     ]
+    },
+    {
+     "who": "bayu",
+     "text": "Din? Kamu tidur? Kita lagi di gedung angker!",
+     "emo": "shock",
+     "gesture": "point_r",
+     "dir": "tidak percaya, berbisik keras",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Udin dengerin kok, Bang. Penontonnya nggak pulang karena macet.",
+     "emo": "normal",
+     "gesture": "scratch_r",
+     "dir": "baru bangun, polos",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Bukan macet, Din! Mereka hilang!",
+     "emo": "angry",
+     "gesture": "facepalm_r",
+     "dir": "frustrasi",
+     "sfx": "",
+     "enter": false,
+     "exit": false
     }
-  ],
-  "id": "ep14",
-  "status": "script",
-  "final": false,
-  "arc": {
-    "id": "arc_udin",
-    "title": "Udin & Angkot Goyang",
-    "index": 3,
-    "total": 5
+   ],
+   "mood": "spooky"
   },
-  "written_wita": "2026-12-02 23:30",
-  "author": "owner arc (BT-40)"
+  {
+   "kind": "silent",
+   "set": "gedung_tua",
+   "time": "night",
+   "mood": "spooky",
+   "card": "DEKAT PIANO TUA...",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "steps": [
+    {
+     "do": "caption",
+     "text": "BAYU PAMER KEBERANIAN...",
+     "dur": 2.4,
+     "sfx": "creak"
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "right",
+     "dur": 1.8
+    },
+    {
+     "do": "react",
+     "who": "bayu",
+     "emo": "smug",
+     "dur": 1.6,
+     "gesture": "akimbo",
+     "sfx": "thump"
+    },
+    {
+     "do": "caption",
+     "text": "MENGETUK PIANO TUA",
+     "dur": 2.2,
+     "sfx": "ding"
+    },
+    {
+     "do": "react",
+     "who": "udin",
+     "emo": "shock",
+     "dur": 1.4,
+     "gesture": "shock",
+     "sfx": "sting"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "gedung_tua",
+   "time": "night",
+   "card": "",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "lines": [
+    {
+     "who": "bayu",
+     "text": "Guys, lihat. Aku ketuk piano hantu, nggak ada apa-apa. Aku memang pemberani!",
+     "emo": "smug",
+     "gesture": "phone_r",
+     "dir": "sombong, pamer",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "before": [
+      {
+       "do": "fx",
+       "kind": "live_hud",
+       "dur": 8.0,
+       "wait": false,
+       "viewers": 10,
+       "subs": 12
+      }
+     ]
+    },
+    {
+     "who": "udin",
+     "text": "Bang, sinyalnya tinggal satu garis.",
+     "emo": "worried",
+     "gesture": "point_r",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Angkat kepalamu, Din. Mohawk kamu itu antena alami!",
+     "emo": "happy",
+     "gesture": "explain",
+     "dir": "yakin ngawur",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Begini, Bang?",
+     "emo": "normal",
+     "gesture": "fist_up",
+     "dir": "polos, berjinjit, suara berat",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "react",
+       "who": "udin",
+       "emo": "smug",
+       "dur": 1.4,
+       "gesture": "fist_up",
+       "sfx": "ding"
+      },
+      {
+       "do": "caption",
+       "text": "SINYAL: PENUH!",
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "who": "bayu",
+     "text": "Tuh kan! Partner konten paling berguna se-Indonesia!",
+     "emo": "happy",
+     "gesture": "both_out",
+     "dir": "girang",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Ada komentar masuk. Dari akun tanpa nama: di belakangmu. Hahaha, penonton suka bercanda!",
+     "emo": "happy",
+     "gesture": "phone_r",
+     "dir": "membaca komentar, tertawa sombong",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Bang... akun tanpa nama itu fotonya cewek rambut panjang.",
+     "emo": "worried",
+     "gesture": "point_l",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, merinding",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Wah, penonton cewek! Hai, Kak! Jangan lupa subscribe!",
+     "emo": "smug",
+     "gesture": "wave_r",
+     "dir": "genit sok artis",
+     "sfx": "heartbeat",
+     "enter": false,
+     "exit": false
+    }
+   ],
+   "mood": "spooky"
+  },
+  {
+   "kind": "silent",
+   "set": "gedung_tua",
+   "time": "night",
+   "mood": "spooky",
+   "card": "SEMENTARA ITU, DI BELAKANG MEREKA...",
+   "cast": [
+    "bayu",
+    "udin",
+    "kunti"
+   ],
+   "steps": [
+    {
+     "do": "caption",
+     "text": "ADA YANG IKUT NONTON...",
+     "dur": 2.4,
+     "sfx": "heartbeat"
+    },
+    {
+     "do": "walk",
+     "who": "kunti",
+     "to": "off_left",
+     "dur": 0.6
+    },
+    {
+     "do": "walk",
+     "who": "kunti",
+     "to": "left",
+     "dur": 3.6,
+     "sfx": "creak"
+    },
+    {
+     "do": "react",
+     "who": "kunti",
+     "emo": "smug",
+     "dur": 1.6,
+     "gesture": "both_out",
+     "sfx": "scream_f"
+    },
+    {
+     "do": "react",
+     "who": "udin",
+     "emo": "shock",
+     "dur": 1.4,
+     "gesture": "shock"
+    },
+    {
+     "do": "react",
+     "who": "bayu",
+     "emo": "normal",
+     "dur": 1.2,
+     "gesture": "phone_r"
+    }
+   ],
+   "lines": [],
+   "pos": {
+    "kunti": 380,
+    "bayu": 1000,
+    "udin": 1560
+   }
+  },
+  {
+   "set": "gedung_tua",
+   "time": "night",
+   "card": "",
+   "cast": [
+    "kunti",
+    "bayu",
+    "udin"
+   ],
+   "lines": [
+    {
+     "who": "kunti",
+     "text": "Hihihihi... siapa yang berisik di rumahku...?",
+     "emo": "smug",
+     "gesture": "both_out",
+     "dir": "lirih, serak, menyeramkan, menggema",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Bang... yang di belakang Abang... itu efek, kan?",
+     "emo": "scared",
+     "gesture": "point_l",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, gemetar, suara berat pelan",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Efek apa? Aku nggak pakai efek. Ini konten murni!",
+     "emo": "scared",
+     "gesture": "phone_r",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer, belum sadar",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Eh, Kak! Kakak yang komentar tadi? Boleh minta wawancara eksklusif?",
+     "emo": "scared",
+     "gesture": "phone_r",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sok ramah, belum sadar itu hantu",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "kunti",
+     "text": "Hihihihi...",
+     "emo": "smug",
+     "gesture": "both_out",
+     "dir": "tawa panjang lirih menyeramkan",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Berarti itu... asli, Bang.",
+     "emo": "scared",
+     "gesture": "shock",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, sangat takut, lambat",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "react",
+       "who": "bayu",
+       "emo": "shock",
+       "dur": 1.4,
+       "gesture": "shock",
+       "sfx": "sting"
+      }
+     ]
+    },
+    {
+     "who": "kunti",
+     "text": "Kalian mau... main kejar-kejaran...?",
+     "emo": "angry",
+     "gesture": "both_out",
+     "dir": "lirih menyeramkan, makin dekat",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "walk",
+       "who": "kunti",
+       "to": "center",
+       "dur": 0.9,
+       "sfx": "scream_f"
+      }
+     ]
+    },
+    {
+     "who": "bayu",
+     "text": "LARIII!",
+     "emo": "scared",
+     "gesture": "shock",
+     "dir": "berteriak panik sekeras-kerasnya",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "music",
+       "track": "chase_ngeri",
+       "label": "",
+       "gain": 0.85,
+       "mode": "loop",
+       "dur": 0.0,
+       "wait": false,
+       "offset": 0.0
+      },
+      {
+       "do": "fx",
+       "kind": "chase",
+       "dur": 1.4,
+       "wait": true,
+       "sfx": "run_steps"
+      }
+     ]
+    }
+   ],
+   "mood": "spooky",
+   "pos": {
+    "kunti": 380,
+    "bayu": 1000,
+    "udin": 1560
+   },
+   "music": ""
+  },
+  {
+   "kind": "silent",
+   "set": "gedung_tua",
+   "time": "night",
+   "mood": "spooky",
+   "card": "",
+   "cast": [
+    "bayu",
+    "udin",
+    "kunti"
+   ],
+   "steps": [
+    {
+     "do": "caption",
+     "text": "KEJAR-KEJARAN DIMULAI!",
+     "dur": 2.4,
+     "sfx": "run_steps"
+    },
+    {
+     "do": "fx",
+     "kind": "chase",
+     "dur": 14.0,
+     "wait": false,
+     "text": "KABUUUR!"
+    },
+    {
+     "do": "fx",
+     "kind": "shake",
+     "dur": 1.0,
+     "wait": false
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "off_right",
+     "dur": 1.2
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "off_right",
+     "dur": 1.4
+    },
+    {
+     "do": "walk",
+     "who": "kunti",
+     "to": "off_right",
+     "dur": 2.0,
+     "sfx": "scream_f"
+    },
+    {
+     "do": "wait",
+     "dur": 0.6
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "off_left",
+     "dur": 2.0,
+     "sfx": "run_steps"
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "off_left",
+     "dur": 2.4
+    },
+    {
+     "do": "walk",
+     "who": "kunti",
+     "to": "off_left",
+     "dur": 2.4,
+     "sfx": "scream_f"
+    },
+    {
+     "do": "caption",
+     "text": "MUTER-MUTER DI LORONG YANG SAMA",
+     "dur": 2.4
+    }
+   ],
+   "lines": [],
+   "long": true,
+   "music": ""
+  },
+  {
+   "set": "gedung_tangga",
+   "time": "night",
+   "kind": "silent",
+   "card": "TANGGA GEDUNG TUA...",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "lines": [],
+   "steps": [
+    {
+     "do": "caption",
+     "text": "KABUR NAIK TANGGA...",
+     "dur": 2.0,
+     "sfx": "run_steps"
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "lantai1",
+     "dur": 0.8
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "lantai1",
+     "dur": 0.8
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "tangga_bawah",
+     "dur": 0.9,
+     "sfx": "thump"
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "tangga_tengah",
+     "dur": 0.9
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "tangga_bawah",
+     "dur": 1.0,
+     "sfx": "thump"
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "tangga_atas",
+     "dur": 0.9
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "tangga_tengah",
+     "dur": 1.0
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "lantai2",
+     "dur": 0.9
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "tangga_atas",
+     "dur": 1.0,
+     "sfx": "thump"
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "lantai2",
+     "dur": 1.0
+    },
+    {
+     "do": "fx",
+     "kind": "floor_label",
+     "text": "LANTAI 2",
+     "dur": 2.4,
+     "wait": false
+    }
+   ]
+  },
+  {
+   "kind": "silent",
+   "set": "gedung_tua",
+   "time": "night",
+   "mood": "spooky",
+   "card": "DI LANTAI DUA...",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "steps": [
+    {
+     "do": "caption",
+     "text": "SAMPAI DI LANTAI DUA...",
+     "dur": 2.4,
+     "sfx": "run_steps"
+    },
+    {
+     "do": "walk",
+     "who": "bayu",
+     "to": "center",
+     "dur": 1.6
+    },
+    {
+     "do": "walk",
+     "who": "udin",
+     "to": "left",
+     "dur": 1.8,
+     "sfx": "thump"
+    },
+    {
+     "do": "react",
+     "who": "udin",
+     "emo": "worried",
+     "dur": 1.4,
+     "gesture": "clasp",
+     "sfx": "heartbeat"
+    },
+    {
+     "do": "react",
+     "who": "bayu",
+     "emo": "worried",
+     "dur": 1.4,
+     "gesture": "phone_r"
+    },
+    {
+     "do": "caption",
+     "text": "BATERAI HP: 1%",
+     "dur": 2.4,
+     "sfx": "token_beep"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "gedung_tua",
+   "time": "night",
+   "card": "",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "lines": [
+    {
+     "who": "udin",
+     "text": "Bang, kita sembunyi di sini aja. Udin capek lari.",
+     "emo": "sad",
+     "gesture": "clasp",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, suara berat",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "before": [
+      {
+       "do": "music",
+       "track": null,
+       "label": "",
+       "gain": 0.0,
+       "mode": "loop",
+       "dur": 0.0,
+       "wait": false,
+       "offset": 0.0
+      }
+     ]
+    },
+    {
+     "who": "bayu",
+     "text": "Din, hantunya beneran! Tadi aku ngajak wawancara hantu!",
+     "emo": "shock",
+     "gesture": "facepalm_r",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, baru sadar, ngos-ngosan",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Udin dari tadi juga bilang, Bang.",
+     "emo": "normal",
+     "gesture": "shrug",
+     "dir": "datar, polos",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Kenapa nggak bilang lebih keras?",
+     "emo": "angry",
+     "gesture": "point_r",
+     "dir": "berbisik kesal",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Abang bilang jangan berisik waktu live.",
+     "emo": "normal",
+     "gesture": "clasp",
+     "dir": "polos, berbisik, suara berat",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Itu waktu live! Ini darurat!",
+     "emo": "angry",
+     "gesture": "facepalm_r",
+     "dir": "berbisik keras",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "udin",
+     "text": "Bang... live-nya masih nyala.",
+     "emo": "worried",
+     "gesture": "point_r",
+     "dir": "berbisik pelan",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Guys... kalian dengar itu? Ini bukan settingan.",
+     "emo": "worried",
+     "gesture": "phone_r",
+     "dir": "berbisik dramatis ke kamera",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Guys, lihat! Penontonnya masih sepuluh! Mereka setia sampai mati!",
+     "emo": "scared",
+     "gesture": "phone_r",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer walau ngos-ngosan",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "before": [
+      {
+       "do": "fx",
+       "kind": "live_hud",
+       "dur": 6.0,
+       "wait": false,
+       "viewers": 10,
+       "subs": 14
+      }
+     ]
+    },
+    {
+     "who": "udin",
+     "text": "Jangan ngomong mati, Bang!",
+     "emo": "shock",
+     "gesture": "point_r",
+     "dir": "panik",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Eh, subscriber juga nambah dua. Empat belas! Hantunya bawa hoki!",
+     "emo": "smug",
+     "gesture": "phone_wave",
+     "dir": "bangga ngawur",
+     "sfx": "",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "fx",
+       "kind": "heart_count",
+       "dur": 1.8,
+       "wait": true,
+       "text": "+2 SUBSCRIBER!"
+      }
+     ]
+    },
+    {
+     "who": "udin",
+     "text": "Bang... HP Abang kedip-kedip merah.",
+     "emo": "worried",
+     "gesture": "point_l",
+     "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, pelan",
+     "sfx": "",
+     "enter": false,
+     "exit": false
+    },
+    {
+     "who": "bayu",
+     "text": "Tenang, masih satu persen. Satu persen itu banyak kalau dipakai dengan bijak.",
+     "emo": "smug",
+     "gesture": "explain",
+     "dir": "sok bijak",
+     "sfx": "scream_f",
+     "enter": false,
+     "exit": false,
+     "after": [
+      {
+       "do": "react",
+       "who": "udin",
+       "emo": "shock",
+       "dur": 1.2,
+       "gesture": "shock",
+       "sfx": "sting"
+      },
+      {
+       "do": "caption",
+       "text": "DIA DATANG LAGI!",
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "mood": "spooky",
+   "music": ""
+  }
+ ],
+ "id": "ep14",
+ "status": "script",
+ "final": false,
+ "arc": {
+  "id": "arc_udin",
+  "title": "Udin & Angkot Goyang",
+  "index": 3,
+  "total": 5
+ },
+ "written_wita": "2026-12-02 23:30",
+ "author": "owner arc (BT-40)"
 }

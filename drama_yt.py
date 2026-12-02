@@ -302,6 +302,10 @@ def compile_episode(ep):
             elif op == "fx":
                 _, kindfx, target, dur, params = b
                 S["fx"].append(dict(kind=kindfx, target=target, t0=t, t1=t + dur, p=params))
+                zwho = (params or {}).get("who") or target
+                if kindfx == "zzz" and zwho in S["actors"] and S.get("bg") != "angkot_dalam":
+                    # the sleeper must be on screen while the Z's float (never Z's over the speaker)
+                    S["cams"].append((t, ("med", zwho), 0.0))
             elif op == "music":   # ("music", track|None, gain, mode, dur, label): loud on-screen music cue
                 _, track, gain, mode, mdur = b[:5]
                 offset = b[6] if len(b) > 6 else 0.0
@@ -801,6 +805,9 @@ def actor_state(S, cid, t):
     v, talking = speaking_level(S, cid, t)
     st["mouth"] = mouth_level(v) if talking else 0
     st["blink"] = 0 if st["expr"] == "happy" else blink_level(S, cid, t)
+    if not talking and any(f["kind"] == "zzz" and ((f.get("p") or {}).get("who") or f.get("target")) == cid
+                           and f["t0"] <= t < f["t1"] for f in S["fx"]):
+        st["expr"], st["blink"], st["mouth"] = "normal", 2, 0   # asleep: eyes shut while the Z's float
 
     # --- idle life: breathing, weight shift, head drift
     br = math.sin(2 * math.pi * (t / 3.4) + seed)

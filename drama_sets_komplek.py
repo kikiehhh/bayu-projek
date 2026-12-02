@@ -169,7 +169,7 @@ def _angkot_parked(p, x, y, s=1.0):
     """The real LAMBORGINI angkot sprite (same art as the exterior shots), parked. x = left edge, y = road contact."""
     import drama_angkot_art as AA
     sc = 1.45 * s * p.k      # t758u: door/window height > a character (515px) so riding inside makes sense
-    spr = AA.angkot_sprite(sc, 0.0, lights=True)
+    spr = AA.angkot_sprite(sc, 0.0, lights=True, driver=False)
     px, py = int(x * p.k - 14 * sc), int(y * p.k - spr.height)
     p.im.paste(spr, (px, py), spr)
 

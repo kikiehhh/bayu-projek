@@ -46,7 +46,7 @@ BELT = 326          # beltline (top of the lower body)
 ROOF_Y = 470
 
 
-def angkot_sprite(scale, t=0.0, lights=True, doors=None, split=False):
+def angkot_sprite(scale, t=0.0, lights=True, doors=None, split=False, driver=True):
     s = float(scale)
     k = s * SS
     Wd, Hd = int(W0 * k) + 8, int(H0 * k) + 8
@@ -176,24 +176,25 @@ def angkot_sprite(scale, t=0.0, lights=True, doors=None, split=False):
         ir(hx - 22, BELT + 6 + bob, hx + 22, 400 + bob, SEAT, 12)
         ir(hx - 14, 400 + bob, hx + 14, 426 + bob, SEAT_HI, 10)
     # DRIVER: Mas Suzuki (compact), hands on the wheel, wheel turning with the road
-    hx, hy = 744, 388 + bob + 2 * math.sin(t * 9)
     ir(hx - 54, BELT + 6 + bob, hx - 4, 392 + bob, (60, 30, 40), 10)     # his seat back (darker)
-    poly_ = lambda pts, fill, ol=INK: di.polygon([P(*q) for q in pts], fill=fill, outline=ol)  # noqa: E731
-    poly_([(hx - 28, BELT + 6 + bob), (hx + 34, BELT + 6 + bob), (hx + 28, hy - 22), (hx - 22, hy - 22)], (214, 40, 52))
-    ie(hx + 2, hy, 25, 27, (196, 140, 98))
-    spikes = [(-26, -4), (-36, 14), (-22, 18), (-32, 38), (-10, 28), (-6, 50), (6, 32), (18, 48), (18, 26), (36, 32), (26, 8),
-              (30, -4), (20, 6), (10, 14), (-2, 8), (-12, 16)]
-    poly_([(hx + 2 + x, hy + y + 8) for x, y in spikes], (138, 116, 102))
-    di.arc([*P(hx - 22, hy + 22), *P(hx + 26, hy - 14)], 180, 360, fill=(28, 28, 32), width=max(2, int(6 * k)))   # headset
-    ir(hx - 32, hy - 18, hx - 20, hy + 2, (28, 28, 32), 5, (28, 28, 32))
-    ie(hx + 12, hy - 11, 15, 5, (255, 255, 255), INK)       # santa moustache
-    st_ = 24 * math.sin(t * 2 * math.pi / 2.7)
-    wc = (hx + 52, hy - 36)
-    di.ellipse([*P(wc[0] - 8, wc[1] + 28), *P(wc[0] + 8, wc[1] - 28)], outline=INK, width=max(2, int(5 * k)))
-    for ang in (90, 210, 330):
-        a_ = math.radians(ang + st_)
-        di.line([P(*wc), P(wc[0] + 3 * math.cos(a_), wc[1] + 26 * math.sin(a_))], fill=INK, width=max(1, int(3 * k)))
-    ie(wc[0] - 2, wc[1] + 24 * math.cos(math.radians(st_)), 7, 7, (196, 140, 98))
+    if driver:  # parked prop: empty driver seat (Suzuki stands outside / boards)
+        hx, hy = 744, 388 + bob + 2 * math.sin(t * 9)
+        poly_ = lambda pts, fill, ol=INK: di.polygon([P(*q) for q in pts], fill=fill, outline=ol)  # noqa: E731
+        poly_([(hx - 28, BELT + 6 + bob), (hx + 34, BELT + 6 + bob), (hx + 28, hy - 22), (hx - 22, hy - 22)], (214, 40, 52))
+        ie(hx + 2, hy, 25, 27, (196, 140, 98))
+        spikes = [(-26, -4), (-36, 14), (-22, 18), (-32, 38), (-10, 28), (-6, 50), (6, 32), (18, 48), (18, 26), (36, 32), (26, 8),
+                  (30, -4), (20, 6), (10, 14), (-2, 8), (-12, 16)]
+        poly_([(hx + 2 + x, hy + y + 8) for x, y in spikes], (138, 116, 102))
+        di.arc([*P(hx - 22, hy + 22), *P(hx + 26, hy - 14)], 180, 360, fill=(28, 28, 32), width=max(2, int(6 * k)))   # headset
+        ir(hx - 32, hy - 18, hx - 20, hy + 2, (28, 28, 32), 5, (28, 28, 32))
+        ie(hx + 12, hy - 11, 15, 5, (255, 255, 255), INK)       # santa moustache
+        st_ = 24 * math.sin(t * 2 * math.pi / 2.7)
+        wc = (hx + 52, hy - 36)
+        di.ellipse([*P(wc[0] - 8, wc[1] + 28), *P(wc[0] + 8, wc[1] - 28)], outline=INK, width=max(2, int(5 * k)))
+        for ang in (90, 210, 330):
+            a_ = math.radians(ang + st_)
+            di.line([P(*wc), P(wc[0] + 3 * math.cos(a_), wc[1] + 26 * math.sin(a_))], fill=INK, width=max(1, int(3 * k)))
+        ie(wc[0] - 2, wc[1] + 24 * math.cos(math.radians(st_)), 7, 7, (196, 140, 98))
     inner.putalpha(mask)
     im.alpha_composite(inner)
     d = ImageDraw.Draw(im)

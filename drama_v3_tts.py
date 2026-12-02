@@ -5,7 +5,10 @@ LAST_HTTP = None
 REQUESTS = []   # (keyvar, ok) per HTTP request made in this process
 
 
-def tts(text, voice, out_wav, model="gemini-2.5-flash-preview-tts", keyvar="GEMINI_API_KEY_3"):
+def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
+    # Same PREBUILT voice names on every Gemini TTS model; DRAMA_TTS_MODEL picks another model when
+    # the default one is out of daily quota (owner deadline runs). Default unchanged.
+    model = model or os.environ.get("DRAMA_TTS_MODEL") or "gemini-2.5-flash-preview-tts"
     key = os.environ[keyvar]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": text}]}],
@@ -25,6 +28,10 @@ def tts(text, voice, out_wav, model="gemini-2.5-flash-preview-tts", keyvar="GEMI
         print("ERR", type(e).__name__, str(e).replace(key, "***")[:200]); return False
     part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
     pcm = base64.b64decode(part["data"])
+    if pcm[:4] == b"RIFF":  # some newer TTS models return a WAV container, not raw L16
+        import io
+        with wave.open(io.BytesIO(pcm)) as src:
+            pcm = src.readframes(src.getnframes())
     with wave.open(out_wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
     print("ok", out_wav, part.get("mimeType"), round(len(pcm) / 48000, 2), "s"); return True
