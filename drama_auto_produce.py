@@ -236,6 +236,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             beats += [("sfx", "whoosh"), ("wait", 0.3), ("fx", "bersambung", None, 3.0, {}), ("wait", 2.2)]
         else:
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
+        beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         scenes.append(dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))

@@ -215,3 +215,59 @@ def prepare_silent_scene(sc, emos, gestures, max_total=None):
             steps[0]["sfx"] = "whoosh"
     sc["steps"] = sanitize_steps(steps, set(sc.get("cast") or []), emos, gestures, max_total=max_total or SILENT_SCENE_MAX)
     return sc
+
+
+# ------------------------------------------------------------------ BT-40 (t705u): every SFX is acted out
+def stage_sfx(beats, cast, bg=""):
+    """Insert a matching visible action right at every sound effect of a scene (the satpam (e) check
+    fails otherwise): impact -> screen shake + shocked face, vehicle -> the angkot drives past, phone ->
+    phone in hand / 'live mati' screen, snore -> zzz, ghost scream -> shake + fearful faces, running ->
+    chase lines, door/creak or accent sounds -> the nearest character reacts ('!' pop)."""
+    import drama_satpam as SP
+    out = []
+    has = lambda kinds: any(b[0] == "fx" and b[1] in kinds for b in beats)  # noqa: E731
+    for i, b in enumerate(beats):
+        out.append(b)
+        if b[0] != "sfx" or b[1] in SP.SFX_EXEMPT:
+            continue
+        who = None
+        for nb in beats[i + 1:i + 5]:
+            if nb[0] in ("say", "set", "walk") and nb[1] in cast:
+                who = nb[1]
+                break
+        if who is None:
+            for pb in reversed(beats[:i]):
+                if pb[0] in ("say", "set", "walk") and pb[1] in cast:
+                    who = pb[1]
+                    break
+        who = who or (cast[0] if cast else None)
+        cls = SP._sfx_class(b[1])
+        add = []
+        if cls == "impact":
+            add = [("fx", "shake", None, 0.7, {})]
+            if who:
+                add.append(("fx", "exclaim", who, 1.0, {}))
+        elif cls == "vehicle":
+            if bg != "angkot_dalam" and not has(SP.VEHICLE_FX):
+                add = [("fx", "angkot_pass", None, 3.0, {"x0": -800, "x1": 2800, "y": 1040})]
+        elif cls == "phone":
+            if who:
+                add = [("set", who, {"prop": "phone_rec" if b[1] == "phone_on" else "phone"})]
+            if b[1] == "phone_off":
+                add.append(("fx", "phone_dead", None, 2.0, {"text": "LIVE TERPUTUS"}))
+        elif cls == "snore":
+            if who:
+                add = [("fx", "zzz", who, 1.8, {"who": who})]
+        elif cls == "ghost":
+            add = [("fx", "shake", None, 0.5, {})]
+            add += [("fx", "exclaim", c, 1.0, {}) for c in cast if c not in SP.GHOSTS][:2]
+        elif cls == "run":
+            add = [("fx", "chase", None, 2.0, {})]
+        elif cls == "water":
+            if who:
+                add = [("fx", "spray", who, 1.4, {"who": who})]
+        elif cls in ("door", "accent"):
+            if who:
+                add = [("fx", "exclaim", who, 1.0, {})]
+        out += add
+    return out

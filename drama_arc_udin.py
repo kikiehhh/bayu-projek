@@ -110,7 +110,7 @@ EP12 = dict(
             L("darmi", "Bayu! Taruhan jadi ibu kos sudah selesai. Hasilnya seri. Kembalikan kuncinya!", "angry", "point_r",
               "galak, logat Jawa", enter=True),
             L("bayu", "Siap, Bu. Tapi Bu Darmi harus akui, dua hari itu kosan jadi viral.", "smug", "akimbo", "pamer, sedikit sombong"),
-            L("darmi", "Viral apanya. Kran bocor, tagihan dobel, anak kos hampir kabur semua!", "angry", "cross", "ngomel cepat"),
+            L("darmi", "Viral apanya. Tagihan dobel, anak kos hampir pindah semua!", "angry", "cross", "ngomel cepat"),
             L("bayu", "Itu namanya konten, Bu. Tujuh subscriber saya puas semua.", "happy", "phone_wave", "bangga"),
             L("darmi", "Sudah, sudah. Sebentar lagi ada anak kos baru datang. Anaknya Pak Karto.", "normal", "explain", "lebih tenang"),
             L("bayu", "Anak Pak Karto? Wah, calon penonton setia nomor delapan!", "happy", "fist_up", "girang"),
@@ -236,14 +236,15 @@ EP13 = dict(
             L("suzuki", "Biar konsentrasi, Dek. Pegangan ya, aku nyetirnya agak ngebut.", "happy", "fist_up", "santai tapi heboh"),
         ], time="night"),
         SIL("gang_kos", ["udin", "bayu"], [
-            cap("UDIN NAIK ANGKOT...", sfx="engine"),
+            fx("angkot_pass", 11.0, wait=False, x0=1560, x1=1560, y=1040, sfx="engine"),   # parked, engine running
+            cap("UDIN NAIK ANGKOT..."),
             react("udin", "worried", 1.6, "shrug", sfx="thump"),
             cap("ANGKOTNYA MIRING SEBELAH", 2.4, sfx="boing"),
             react("bayu", "shock", 1.4, "facepalm_r"),
             react("udin", "happy", 1.4, "wave_r", sfx="pop"),
         ], time="night", card="SEMENIT KEMUDIAN..."),
         SIL("jalan", [], [
-            cap("ANGKOT GOYANG MELAJU...", sfx="engine"),
+            cap("ANGKOT GOYANG MELAJU..."),
             fx("angkot_pass", 3.2, x0=-800, x1=2800, y=1040, sfx="horn"),
             cap("...UGAL-UGALAN", sfx="brake"),
             fx("angkot_pass", 2.6, x0=2800, x1=-800, y=1040),
@@ -609,7 +610,7 @@ EP16 = dict(
             L("udin", "Iya, Bang. Udin jalan pelan-pelan... sambil jinjit.", "normal", "clasp", "berbisik, suara berat"),
         ], time="night", mood="spooky", music=""),
         SIL("jalan", ["bayu", "udin", "suzuki"], [
-            cap("KABUR DARI GEDUNG TUA...", sfx="engine"),
+            cap("KABUR DARI GEDUNG TUA..."),
             fx("angkot_pass", 3.6, x0=2700, x1=980, y=1040, ease="out", sfx="brake"),
             walk("udin", "center", 1.8, sfx="thump"),
             walk("suzuki", "right", 1.6),
@@ -626,7 +627,7 @@ EP16 = dict(
             L("suzuki", "Aku nyari penumpang, Bang. Plus nyari sinyal buat download lagu baru!", "happy", "explain", "santai heboh"),
         ], time="night"),
         SIL("jalan", [], [
-            cap("PULANG KE GANG KENARI...", sfx="engine"),
+            cap("PULANG KE GANG KENARI..."),
             fx("angkot_pass", 3.4, x0=-800, x1=2800, y=1040, sfx="horn"),
             music("dj_koplo_mabuk", "", 0.9, "pass", 3.6),
             cap("VOLUME SETENGAH MENTOK", 2.4),

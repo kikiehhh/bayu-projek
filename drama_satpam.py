@@ -41,6 +41,12 @@ ACTIONS = [
     ("viewers", _rx(r"penonton(nya)? (tembus|nambah|naik)"), {"fx": {"live_hud", "heart_count"}}),
     ("eat", _rx(r"(sambil makan|lagi makan|ngunyah|nyemil)"), {"gesture": {"eat_pop"}}),
     ("ghost", _rx(r"(hantu(nya)? (muncul|datang|di belakang)|itu hantu)"), {"cast": GHOSTS, "do": {"ghost"}, "next": True}),
+    # t705u: accidents / physical actions must be shown, never a blank stand + sound
+    ("crash", _rx(r"(ketabrak|ditabrak|keserempet|nabrak|tabrakan|kelindes)"), {"fx": {"punch", "shake", "angkot_pass", "motor_pass"}}),
+    ("fall", _rx(r"(jatuh|terjatuh|kepeleset|terpeleset|nyungsep|kejedot)"), {"fx": {"shake", "punch"}, "do": {"sit"}}),
+    ("door", _rx(r"(ketuk pintu|buka pintu|tutup pintu|pintunya (kebuka|ketutup|dibanting))"), {"do": {"walk"}, "sfx": {"creak", "thump"}}),
+    ("faucet", _rx(r"(kran|keran)(nya)? (bocor|nyembur|muncrat|copot)"), {"fx": {"spray"}}),
+    ("drag", _rx(r"(nyeret|menyeret|narik aku|ditarik)"), {"do": {"walk"}, "next": True, "prev": True}),
 ]
 
 
@@ -51,8 +57,9 @@ def _steps(sc):
     return [s for s in out if isinstance(s, dict)]
 
 
-def _staged(req, sc, nxt=None):
-    scenes = [sc] + ([nxt] if (nxt is not None and req.get("next")) else [])
+def _staged(req, sc, nxt=None, prv=None):
+    scenes = [sc] + ([nxt] if (nxt is not None and req.get("next")) else []) + \
+             ([prv] if (prv is not None and req.get("prev")) else [])
     for s in scenes:
         st = _steps(s)
         if req.get("fx") and any(x.get("do") == "fx" and x.get("kind") in req["fx"] for x in st):
@@ -102,7 +109,7 @@ def check_script(ep, names=None):
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
         for kind, li, who, text in _texts(sc):
             for name, rx, req in ACTIONS:
-                if rx.search(text) and not _staged(req, sc, nxt):
+                if rx.search(text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
                     where = f"line {li}" if kind == "line" else "caption"
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
         if si > 0:
@@ -245,6 +252,97 @@ def check_compiled(epc, Y, fps=4.0):
     if stats["halfcut_frames"] > max(8, 0.03 * stats["frames"]):
         probs.append(f"(b) {stats['halfcut_frames']} frames show a half-cut neighbour in a med/close shot "
                      f"(first at {dict(list(stats.get('halfcut_at', {}).items())[:4])})")
+    return probs, stats
+
+
+# ------------------------------------------------------------------ (e) every SFX is acted out (BT-40, t705u)
+SFX_EXEMPT = {"whoosh", "step", "crickets", "wind", "rain", "birds", "ambience", "traffic"}
+SFX_CLASS = {
+    "impact": {"thump", "crash", "hit", "bonk", "slap", "fall", "bump", "punch", "glass", "boom"},
+    "vehicle": {"horn", "engine", "brake", "motor", "bike", "skid"},
+    "phone": {"phone_off", "phone_on", "ring", "notif"},
+    "snore": {"snore"},
+    "ghost": {"scream_f", "ghost", "laugh_f"},
+    "run": {"run_steps", "running"},
+    "music": {"record_scratch"},
+    "water": {"spray", "splash", "faucet", "water"},
+    "door": {"door", "knock", "creak"},
+}
+VEHICLE_FX = {"angkot_pass", "angkot_window", "angkot_ride", "motor_pass", "car_pass"}
+SFX_WIN = (-0.6, 1.8)   # the visual must start (or be running) from 0.6 s before to 1.8 s after the sound
+
+
+def _sfx_class(name):
+    for k, v in SFX_CLASS.items():
+        if name in v:
+            return k
+    return "accent"   # ding, pop, giggle, sting, boing, gulp, sad_trombone, heartbeat, ...
+
+
+def _changes(S, t0, t1, keys=("gesture", "expr", "pose", "prop")):
+    out = []
+    for cid, A in S["actors"].items():
+        for k in keys:
+            tr = A.get(k)
+            if tr is None:
+                continue
+            prev = tr.keys[0][1]
+            for tk, v in tr.keys[1:]:
+                if t0 <= tk <= t1 and v != prev:
+                    out.append((cid, k, v))
+                prev = v
+    return out
+
+
+def _fx_on(S, t0, t1, kinds=None):
+    return [f for f in S["fx"] if f["t0"] <= t1 and f["t1"] >= t0 and (kinds is None or f["kind"] in kinds)]
+
+
+def _walk_on(S, t0, t1):
+    return [c for c, ws in S["walks"].items() for (a, b, _x0, _x1) in ws if a <= t1 and b >= t0]
+
+
+def check_sfx(epc):
+    """Every sound effect needs a matching visible action in its time window, else (e) fails."""
+    probs, stats = [], dict(sfx=0, staged=0, exempt=0)
+    for (ts, name) in epc["sfx"]:
+        S = next((S for S in epc["scenes"] if S["t0"] <= ts < S.get("t1", 1e9)), None)
+        if S is None or name in SFX_EXEMPT or S["kind"] != "scene":
+            stats["exempt"] += 1   # cards/titles/end screens are themselves the visual
+            continue
+        stats["sfx"] += 1
+        a, b = ts + SFX_WIN[0], ts + SFX_WIN[1]
+        cls = _sfx_class(name)
+        fxs = _fx_on(S, a, b)
+        kinds = {f["kind"] for f in fxs}
+        ch = _changes(S, a, b)
+        walks = _walk_on(S, a, b)
+        if cls == "impact":
+            ok = bool(kinds & {"shake", "impact", "stars", "angkot_pass", "punch"} or walks
+                      or any(k == "pose" or (k == "expr" and v in ("shock", "angry", "sad", "worried")) for _c, k, v in ch))
+        elif cls == "vehicle":
+            ok = bool(kinds & VEHICLE_FX) or S["bg"] == "angkot_dalam"
+        elif cls == "phone":
+            ok = bool(kinds & {"phone_dead", "live_hud", "heart_count"}) or any(k == "prop" and str(v).startswith("phone") for _c, k, v in ch)
+        elif cls == "snore":
+            ok = "zzz" in kinds
+        elif cls == "ghost":
+            ok = (any(g in S["actors"] for g in GHOSTS) and bool(ch or walks or kinds & {"chase", "shake"})) or \
+                 ("ghost" in kinds) or bool(kinds & {"shake"} and kinds & {"exclaim"})   # off-screen scream: they jump
+        elif cls == "run":
+            ok = bool(walks) or "chase" in kinds
+        elif cls == "music":
+            ok = any(abs(c["t0"] - ts) < 1.6 for c in epc.get("cues", []))
+        elif cls == "water":
+            ok = "spray" in kinds
+        elif cls == "door":
+            ok = bool(walks or ch or "exclaim" in kinds)
+        else:   # accent: somebody visibly reacts (expression/gesture/pose/prop change) or an fx pops
+            ok = bool(ch or walks or [f for f in fxs if f["t0"] >= a - 0.4 and f["kind"] not in ("text",)])
+        if ok:
+            stats["staged"] += 1
+        else:
+            probs.append(f"(e) sfx '{name}' at {ts:.1f}s (scene {S['idx']}, {cls}) has no matching visible action")
     return probs, stats
 
 

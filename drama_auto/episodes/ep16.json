@@ -367,8 +367,7 @@
         {
           "do": "caption",
           "text": "KABUR DARI GEDUNG TUA...",
-          "dur": 2.4,
-          "sfx": "engine"
+          "dur": 2.4
         },
         {
           "do": "fx",
@@ -504,8 +503,7 @@
         {
           "do": "caption",
           "text": "PULANG KE GANG KENARI...",
-          "dur": 2.4,
-          "sfx": "engine"
+          "dur": 2.4
         },
         {
           "do": "fx",

@@ -224,10 +224,19 @@
       ],
       "steps": [
         {
+          "do": "fx",
+          "kind": "angkot_pass",
+          "dur": 11.0,
+          "wait": false,
+          "x0": 1560,
+          "x1": 1560,
+          "y": 1040,
+          "sfx": "engine"
+        },
+        {
           "do": "caption",
           "text": "UDIN NAIK ANGKOT...",
-          "dur": 2.4,
-          "sfx": "engine"
+          "dur": 2.4
         },
         {
           "do": "react",
@@ -272,8 +281,7 @@
         {
           "do": "caption",
           "text": "ANGKOT GOYANG MELAJU...",
-          "dur": 2.4,
-          "sfx": "engine"
+          "dur": 2.4
         },
         {
           "do": "fx",

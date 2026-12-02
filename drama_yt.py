@@ -1037,6 +1037,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 d.line([c1, c2], fill=(220, 30, 40, 255), width=int(12 * s) + 1)
         elif k == "exclaim":
             for cid, an in anchors.items():
+                if f.get("target") and f["target"] in anchors and cid != f["target"]:
+                    continue   # BT-40: the '!' pops over the character who reacts, not over everybody
                 hx, hy = an["head"]
                 pop = min(1.0, u * 5)
                 f2 = _font(FONT_T, int(110 * pop * z) + 1)
@@ -1648,6 +1650,8 @@ def main():
     if args.satpam:
         import drama_satpam
         probs, stats = drama_satpam.check_compiled(epc, sys.modules[__name__])
+        p2, st2 = drama_satpam.check_sfx(epc)
+        probs, stats = probs + p2, dict(stats, sfx=st2)
         drama_satpam.report(args.satpam, dict(ok=not probs, problems=probs, stats=stats))
         log(f"satpam geometry: {'OK' if not probs else 'FAIL'} {stats} {probs[:5]}")
         if probs and args.strict:
