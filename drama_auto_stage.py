@@ -3,11 +3,18 @@ These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -
 from __future__ import annotations
 
 SFX_OK = {"boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
-          "whoosh", "rattle", "hum"}
-DOS = ("react", "walk", "ghost", "caption", "wait")
+          "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
+          "scream_f", "heartbeat", "run_steps"}
+DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand")
+FX_OK = {"zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
+         "speed", "punch", "chase", "heart_count", "spray"}
+MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
+
+
+CAPTION_MAX = 40
 
 
 def clamp(v, lo, hi, default):
@@ -17,9 +24,24 @@ def clamp(v, lo, hi, default):
         return default
 
 
-def resolve_x(to, pos):
+def resolve_x(to, pos, who=None, occ=None):
+    """Target x for a walk. With an occupancy map {cid: x} the target is never on top of another
+    character: if the named spot is taken, the walker goes to its own slot, else to the free spot
+    farthest from everybody (BT-40: silent 'walk' steps used to stack characters at x=960)."""
     xs = sorted(pos.values()) or [960]
-    return {"left": xs[0], "right": xs[-1], "center": 960, "mid": 960, "off_left": -260, "off_right": 2180}.get(to, 960)
+    x = {"left": xs[0], "right": xs[-1], "center": 960, "mid": 960, "off_left": -260, "off_right": 2180}.get(to, 960)
+    if occ is None or to in ("off_left", "off_right"):
+        return x
+    others = [v for c, v in occ.items() if c != who and -100 < v < 2020]
+
+    def free(v):
+        return all(abs(v - o) >= MIN_GAP for o in others)
+    if free(x):
+        return x
+    if who in pos and free(pos[who]):
+        return pos[who]
+    cands = [v for v in range(260, 1661, 50)]
+    return max(cands, key=lambda v: (min([abs(v - o) for o in others] or [9999]), -abs(v - x)))
 
 
 def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
@@ -30,7 +52,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             continue
         do = st["do"]
         who = st.get("who")
-        if do in ("react", "walk") and who not in valid_ids:
+        if do in ("react", "walk", "sit", "stand") and who not in valid_ids:
             continue
         d = dict(do=do, dur=clamp(st.get("dur", 1.5), 0.6, 7.0, 1.5))
         if who in valid_ids:
@@ -49,28 +71,76 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["size"] = clamp(st.get("size", 1.3), 0.6, 2.2, 1.3)
             d["reactors"] = [r for r in (st.get("reactors") or []) if r in valid_ids][:3]
         if do == "caption":
-            t = " ".join(str(st.get("text", "")).split())[:34]
+            t = " ".join(str(st.get("text", "")).split())
+            if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
+                t = t[:CAPTION_MAX].rsplit(" ", 1)[0].rstrip(",.;:-") + "..."
             if not t:
                 continue
             d["text"] = t
             d["dur"] = clamp(st.get("dur", 2.4), 2.0, 5.0, 2.4)
-        if total + d["dur"] > max_total:
+        if do == "fx":
+            if st.get("kind") not in FX_OK:
+                continue
+            d["kind"] = st["kind"]
+            long_fx = st["kind"] in ("angkot_ride", "live_hud", "chase")
+            d["dur"] = clamp(st.get("dur", 2.0), 0.4, 120.0 if long_fx else 9.0, 2.0)
+            for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease"):
+                if k in st:
+                    d[k] = st[k]
+        if do == "music":
+            d["track"] = st.get("track")   # None/"" = stop the cue
+            d["gain"] = clamp(st.get("gain", 0.9), 0.0, 1.2, 0.9)
+            d["mode"] = st.get("mode") if st.get("mode") in ("loop", "pass", "once") else "loop"
+            d["dur"] = clamp(st.get("dur", 0.0), 0.0, 30.0, 0.0)
+            d["label"] = str(st.get("label", ""))[:48]
+            d["wait"] = bool(st.get("wait", False))
+            d["offset"] = clamp(st.get("offset", 0.0), 0.0, 60.0, 0.0)
+        if do in ("sit", "stand"):
+            d["dur"] = clamp(st.get("dur", 0.0), 0.0, 3.0, 0.0)
+        cost = 0.0 if (do == "fx" and st.get("wait") is False) or (do == "music" and not d.get("wait")) else d["dur"]
+        if total + cost > max_total:
             break
-        total += d["dur"]
+        total += cost
         out.append(d)
     return out
 
 
-def steps_to_beats(steps, pos, rest_of, prop_for):
-    """pos: {cid: x} slots of the cast in this scene. rest_of(cid) -> resting gesture. prop_for(cid, gesture)."""
+def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
+    """pos: {cid: x} slots of the cast in this scene. rest_of(cid) -> resting gesture. prop_for(cid, gesture).
+    occ: shared {cid: x} occupancy for the scene (updated by walks) so no two characters end at the same x."""
     import drama_rig as R
-    steps = sanitize_steps(steps, set(pos), EMOS, set(R.GESTURES))
+    steps = sanitize_steps(steps, set(pos), EMOS, set(R.GESTURES), max_total=max_total)
     beats = []
     for st in steps:
         do, who, dur = st["do"], st.get("who"), st["dur"]
         emo = st.get("emo", "normal")
         if do == "walk" and who in pos:
-            beats += [("cam", "wide"), ("walk", who, resolve_x(st["to"], pos), dur)]
+            x = resolve_x(st["to"], pos, who, occ)
+            if occ is not None:
+                occ[who] = x
+            beats += [("cam", "wide"), ("walk", who, x, dur)]
+        elif do == "fx":
+            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease") if k in st}
+            if who:
+                p["who"] = who
+            beats.append(("fx", st["kind"], who, dur, p))
+            if st.get("sfx"):
+                beats.append(("sfx", st["sfx"]))
+            if st.get("wait", True):
+                beats.append(("wait", dur))
+            continue
+        elif do == "music":
+            beats.append(("music", st.get("track"), st["gain"], st["mode"], st["dur"], st.get("label", ""), st.get("offset", 0.0)))
+            if st.get("label"):
+                beats.append(("fx", "now_playing", None, 3.2, {"text": st["label"]}))
+            if st.get("wait"):
+                beats.append(("wait", max(st["dur"], 0.4)))
+            continue
+        elif do in ("sit", "stand") and who in pos:
+            beats.append(("set", who, dict(pose="sit" if do == "sit" else "stand")))
+            if dur:
+                beats.append(("wait", dur))
+            continue
         elif do == "react" and who in pos:
             g = st.get("gesture") or {"shock": "shock", "angry": "point_r", "sad": "clasp", "worried": "scratch_r",
                                       "happy": "both_out", "smug": "akimbo"}.get(emo, rest_of(who))
@@ -89,7 +159,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for):
             r = rest_of(who)
             beats.append(("set", who, dict(expr="normal", gesture=r, prop=prop_for(who, r))))
         elif do == "ghost":
-            x = resolve_x(st["at"], pos)
+            x = resolve_x(st["at"], pos, "__ghost__", occ)
             beats += [("cam", "wide"), ("sfx", st.get("sfx", "creak")),
                       ("fx", "ghost", None, dur, dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
                                                       flip=x > 960, look=-1.0 if x > 960 else 1.0))]
@@ -128,7 +198,7 @@ SILENT_SCENE_MAX = 12.0
 SILENT_SCENE_MIN = 6.0
 
 
-def prepare_silent_scene(sc, emos, gestures):
+def prepare_silent_scene(sc, emos, gestures, max_total=None):
     """Cap a silent/b-roll scene to ~8-12s and guarantee a readable caption + some SFX.
 
     Music-only stretches without a card/caption confuse viewers (Ep.3 jemuran).
@@ -143,5 +213,5 @@ def prepare_silent_scene(sc, emos, gestures):
         if steps and isinstance(steps[0], dict):
             steps[0] = dict(steps[0])
             steps[0]["sfx"] = "whoosh"
-    sc["steps"] = sanitize_steps(steps, set(sc.get("cast") or []), emos, gestures, max_total=SILENT_SCENE_MAX)
+    sc["steps"] = sanitize_steps(steps, set(sc.get("cast") or []), emos, gestures, max_total=max_total or SILENT_SCENE_MAX)
     return sc

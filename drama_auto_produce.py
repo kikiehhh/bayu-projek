@@ -69,7 +69,9 @@ def queue_assets(offline=False) -> set[str]:
 REST = {"bayu": "phone_low"}
 DAY_MUSIC = ["managing-mischief", "silly-boy", "happy-whistling-ukulele", "busybody"]
 NIGHT_MUSIC = ["fright-night-twist", "monsters-in-hotel"]
-SLOTS = {1: [960], 2: [700, 1240], 3: [520, 960, 1400], 4: [400, 800, 1180, 1560]}
+# BT-40: max 3 characters on screen, slots wide enough that a med shot never shows half of a neighbour
+SLOTS = {0: [], 1: [960], 2: [620, 1300], 3: [380, 960, 1540]}
+MAX_ON_SCREEN = 3
 
 
 def _prop_for(cid, gesture):
@@ -95,20 +97,28 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
         silent = sc.get("kind") == "silent"
         if silent:
             import drama_rig as R
-            ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES))
+            ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
         grade = "night" if night else None
         music = NIGHT_MUSIC[music_i % 2] if night else DAY_MUSIC[music_i % len(DAY_MUSIC)]
+        if "music" in sc:          # scene override ("" = no background score, e.g. under a loud cue)
+            music = sc["music"] or None
         music_i += 1
         if si == 0:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
         if sc.get("card"):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night else None, music=music))
-        cast = list(sc["cast"])[:4]
+        cast = list(sc["cast"])[:MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
+        if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
+            for c, v in sc["pos"].items():
+                if c in pos and isinstance(v, (int, float)):
+                    pos[c] = float(v)
+        sitting = set(sc.get("sit") or [])
         entering = {l["who"] for l in sc.get("lines", []) if l.get("enter")}
+        sil_tgt = {}   # silent scenes: first walk target of each entering character (in step order)
         if silent:
             seen = set()
             for st in sc.get("steps", []):
@@ -117,36 +127,93 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                     seen.add(w)
                     if st.get("do") == "walk":
                         entering.add(w)
+                        if st.get("to") not in ("off_left", "off_right"):
+                            sil_tgt[w] = ST.resolve_x(st.get("to"), pos)
+        order_in = [l["who"] for l in sc.get("lines", []) if l.get("enter") and l["who"] in pos]
+        if not silent and not isinstance(sc.get("pos"), dict) and order_in and len(cast) > 1:
+            # BT-40: entering characters must never walk THROUGH someone. Stayers keep the middle slots; the
+            # earliest entrant takes the innermost free slot on its side, later ones the outer slots.
+            stay = [c for c in cast if c not in order_in]
+            L_, R_ = order_in[0::2], order_in[1::2]
+            if not stay and len(order_in) == len(cast) and len(cast) == 2:
+                L_, R_ = order_in[:1], order_in[1:]
+            xs_ = sorted(xs)
+            for c, x_ in zip(stay, xs_[len(L_):len(L_) + len(stay)]):
+                pos[c] = x_
+            for i, c in enumerate(L_):
+                pos[c] = xs_[len(L_) - 1 - i]
+            for i, c in enumerate(R_):
+                pos[c] = xs_[len(L_) + len(stay) + i]
         actors = {}
+        first_in = {c: i for i, c in enumerate(order_in)}
         for c in cast:
             x = pos[c]
             if c in entering:
                 x = -220 if pos[c] < 960 else 2140
+                if c in first_in:   # pick the side whose path crosses nobody already standing there
+                    block = [pos[o] for o in cast if o != c and (o not in entering or first_in.get(o, 99) < first_in[c])]
+                    lb = sum(1 for v in block if v < pos[c])
+                    rb = sum(1 for v in block if v > pos[c])
+                    if lb != rb:
+                        x = -220 if lb < rb else 2140
+                elif c in sil_tgt:
+                    order_s = list(sil_tgt)
+                    tx_ = sil_tgt[c]
+                    block = [pos[o] for o in cast if o != c and o not in entering] + \
+                            [sil_tgt[o] for o in order_s[:order_s.index(c)]]
+                    lb = sum(1 for v in block if v < tx_)
+                    rb = sum(1 for v in block if v > tx_)
+                    if lb != rb:
+                        x = -220 if lb < rb else 2140
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+            if c in sitting:
+                actors[c]["pose"] = "sit"
+        occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide"), ("wait", 0.4)]
+        safe = bool(ep.get("_safe_staging"))
+        if safe:   # satpam re-render: every walk ends on the walker's own slot (slots never overlap)
+            for lst in [sc.get("steps") or [], sc.get("intro") or []] + [l.get("after") or [] for l in sc.get("lines", [])] + \
+                       [l.get("before") or [] for l in sc.get("lines", [])]:
+                for st_ in lst:
+                    if isinstance(st_, dict) and st_.get("do") == "walk" and st_.get("to") not in ("off_left", "off_right"):
+                        order = sorted(pos, key=pos.get)
+                        nm = {1: ("center",), 2: ("left", "right"), 3: ("left", "center", "right")}[len(order)]
+                        if st_.get("who") in order:
+                            st_["to"] = nm[order.index(st_["who"])]
         if silent:
-            beats += ST.steps_to_beats(sc.get("steps", []), pos, rest_of, _prop_for)
+            beats += ST.steps_to_beats(sc.get("steps", []), pos, rest_of, _prop_for, occ, max_total=30.0 if sc.get("long") else 12.0)
         else:
-            beats += ST.steps_to_beats(sc.get("intro", []), pos, rest_of, _prop_for)
+            beats += ST.steps_to_beats(sc.get("intro", []), pos, rest_of, _prop_for, occ, max_total=16.0)
         auto = {} if (silent or any(l.get("after") for l in sc.get("lines", []))) else ST.auto_reactions(sc.get("lines", []), cast)
         prev = None
         for li, l in enumerate(sc.get("lines", [])):
             c = l["who"]
             if c not in pos:
                 continue
-            if l.get("enter") and actors[c]["x"] != pos[c]:
-                beats += [("cam", "wide"), ("walk", c, pos[c], 1.5)]
+            if l.get("enter") and not (-100 < occ.get(c, -999) < 2020):
+                others = [v for k, v in occ.items() if k != c and -100 < v < 2020]
+                tx = pos[c] if all(abs(pos[c] - v) >= ST.MIN_GAP for v in others) else ST.resolve_x("center", pos, c, occ)
+                occ[c] = tx
+                beats += [("cam", "wide"), ("walk", c, tx, 1.5)]
+            if l.get("before"):
+                beats += ST.steps_to_beats(l["before"], pos, rest_of, _prop_for, occ, max_total=10.0)
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
-            if li % 6 == 5 and prev and prev != c:
+            if l.get("cam") == "wide":
+                cam = "wide"
+            elif l.get("cam") == "two" and prev and prev != c:
+                cam = ("two", c, prev)
+            elif li % 6 == 5 and prev and prev != c:
                 cam = ("two", c, prev)
             elif emo == "shock" or (emo == "angry" and li % 2 == 0):
                 cam = ("close", c)
             else:
                 cam = ("med", c)
+            if safe and isinstance(cam, tuple) and cam[0] == "med":
+                cam = "wide"
             o = dict(expr=emo if emo != "talk" else "normal", gesture=g, prop=_prop_for(c, g), cam=cam, dir=l["dir"])
             if emo == "angry" and li % 3 == 0:
                 beats.append(("fx", "anger", c, 2.6, {}))
@@ -157,9 +224,10 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
             extra = l.get("after") or ([auto[li]] if li in auto else [])
             if extra:
-                beats += ST.steps_to_beats(extra, pos, rest_of, _prop_for)
+                beats += ST.steps_to_beats(extra, pos, rest_of, _prop_for, occ, max_total=10.0)
             if l.get("exit"):
                 off = -260 if pos[c] < 960 else 2180
+                occ[c] = off
                 beats += [("cam", "wide"), ("walk", c, off, 1.6, False)]
             prev = c
         if si == len(ep["scenes"]) - 1:
@@ -194,6 +262,39 @@ def lines_by_char(ep):
 
 
 # ------------------------------------------------------------------ voices
+def asr_check(epid, by, dest, G, log=print):
+    """Re-ASR every cached/archived line wav of the episode and delete mismatches (they are regenerated
+    one per request). Results are cached by wav hash in <audio>/asr_verified.json so each take is
+    transcribed once. Returns the list of rejected (cid, text, reason)."""
+    import hashlib
+    vfile = dest / "asr_verified.json"
+    seen = jload(vfile, {}) or {}
+    rejected = []
+    for cid, items in by.items():
+        texts = [t for t, _ in items]
+        for t in texts:
+            p = G.line_path(cid, t)
+            if not p.exists():
+                continue
+            h = hashlib.sha1(p.read_bytes()).hexdigest()[:16]
+            rec = seen.get(p.name)
+            if rec and rec.get("sha") == h and rec.get("ok"):
+                continue
+            try:
+                ok, sc, why = G.verify_line(G._read(p), t, texts)
+            except Exception as e:  # noqa  (whisper missing/broken must not delete good audio)
+                log(f"  ASR check skipped ({type(e).__name__})")
+                return rejected
+            seen[p.name] = dict(sha=h, ok=ok, score=round(sc, 2), cid=cid)
+            if not ok:
+                log(f"  ASR check: {cid} line rejected ({why}) -> regenerate alone: {t[:40]!r}")
+                rejected.append((cid, t, why))
+                p.unlink(missing_ok=True)
+                (dest / p.name).unlink(missing_ok=True)
+    jsave(vfile, seen)
+    return rejected
+
+
 def voices_stage(epid, ep, roster, cfg, budget):
     import drama_v3_tts as G
     import drama_keys
@@ -209,6 +310,8 @@ def voices_stage(epid, ep, roster, cfg, budget):
             if not p.exists() and (dest / p.name).exists():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(dest / p.name, p)
+    # ASR re-check of every finished line (BT-40): the wav must say ITS line, not a neighbour's.
+    alone = {c for c, _, _ in asr_check(epid, by, dest, G, log)}
     # Voice QA on lines already on disk: reject whisper-bleed, hiss, or too-long takes (never keep bad audio)
     import drama_audio_qa as QA
     for cid, items in by.items():
@@ -241,7 +344,7 @@ def voices_stage(epid, ep, roster, cfg, budget):
         take = missing[: left * 7]
         voice, persona = roster[cid]["voice"], roster[cid]["voice_style"]
         log(f"  {cid} ({voice}): generating {len(take)} of {len(missing)} missing lines")
-        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=7, log=log)
+        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=1 if cid in alone else 7, log=log)
         report[cid] = res
     # archive (committed) + count missing
     missing_total, low = 0, []
@@ -256,6 +359,9 @@ def voices_stage(epid, ep, roster, cfg, budget):
         for t, st, sc in report.get(cid, []):
             if sc is not None and sc < 0.35:
                 low.append(dict(cid=cid, text=t, asr_score=sc))
+    # verify the takes made in this run too (gen-time gate already ran; this records asr_verified.json)
+    late = asr_check(epid, by, dest, G, log)
+    missing_total += len(late)
     bad = sum(1 for cid, items in by.items() for t, d in items
               if G.line_path(cid, t).exists() and not G.delivery_ok(d, G._read(G.line_path(cid, t))))
     nwh = sum(1 for items in by.values() for t, d in items if G.delivery_class(d) == "whisper")
@@ -354,6 +460,13 @@ def thumbnail(ep, num, out):
 
 
 
+class SatpamHold(RuntimeError):
+    """The satpam QA gate refused the episode: it is NOT queued/uploaded; reasons are logged + alerted."""
+    def __init__(self, epid, reasons):
+        super().__init__(f"satpam hold {epid}: {reasons[:4]}")
+        self.reasons = reasons
+
+
 def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True, make_short=True):
     import importlib
     import drama_audio_qa as QA
@@ -362,17 +475,57 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     build = ROOT / "drama_auto_build"
     build.mkdir(exist_ok=True)
     (build / "__init__.py").write_text("")
-    mod = build_module(ep, num, roster, build / f"auto_{out_id}.py")
     OUT.mkdir(exist_ok=True)
+    # ---- SATPAM gate, part 1 (script + audio): auto-fix staging/continuity, then (a)(c)(d) must pass
+    import drama_satpam as SP
+    names = {c: roster[c]["name"] for c in roster}
+    try:
+        import drama_world as Wd
+        places = {p_["id"]: p_["name"] for p_ in Wd.bible().get("places", [])}
+    except Exception:  # noqa
+        places = {}
+    fixes = SP.auto_fix(ep, names, places)
+    sp = dict(episode=out_id, fixes=fixes)
+    sp["script_problems"] = SP.check_script(ep, names)
+    asr_probs, sp["asr"] = SP.check_asr(ep, AUDIO / epid, G)
+    sp["asr_problems"] = asr_probs
+    for f_ in fixes:
+        log(f"  satpam auto-fix: {f_}")
     mp4 = OUT / f"{out_id}.mp4"
     workers = str(max(2, os.cpu_count() or 2))
-    log(f"  rendering {out_id} with {workers} workers ...")
-    r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
-                        "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json")], cwd=ROOT)
-    if r.returncode or not mp4.exists():
+    held = sp["script_problems"] + asr_probs
+    rc = None
+    if not held:
+        # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging
+        for attempt, safe in enumerate((False, True)):
+            ep["_safe_staging"] = safe
+            build_module(ep, num, roster, build / f"auto_{out_id}.py")
+            log(f"  rendering {out_id} with {workers} workers{' (satpam safe staging)' if safe else ''} ...")
+            r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
+                                "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json"),
+                                "--satpam", str(OUT / f"{out_id}_satpam_geo.json")], cwd=ROOT)
+            rc = r.returncode
+            geo = jload(OUT / f"{out_id}_satpam_geo.json", {}) or {}
+            sp["geometry" if not safe else "geometry_safe"] = geo
+            if rc != 3:
+                break
+            log(f"  satpam: geometry failed {geo.get('problems', [])[:3]} -> re-render with safe staging")
+        ep.pop("_safe_staging", None)
+        if rc == 3:
+            held.append("(b) " + "; ".join((sp.get("geometry_safe") or {}).get("problems", [])[:4]))
+    sp["ok"] = not held
+    sp["held_reasons"] = held
+    jsave(OUT / f"{out_id}_satpam.json", sp)
+    log(f"  SATPAM {out_id}: {'PASS' if not held else 'HOLD'} fixes={len(fixes)} asr={sp['asr']} "
+        f"geo={(sp.get('geometry_safe') or sp.get('geometry') or {}).get('stats')} reasons={held[:4]}")
+    if held:
+        raise SatpamHold(out_id, held)
+    if rc or not mp4.exists():
         raise RuntimeError(f"render failed for {out_id}")
     dur, lufs = ffprobe_dur(mp4), loudness(mp4)
-    qa = dict(episode=out_id, source=epid, duration_s=round(dur, 1), loudness_lufs=lufs, ok=True, problems=[])
+    qa = dict(episode=out_id, source=epid, duration_s=round(dur, 1), loudness_lufs=lufs, ok=True, problems=[],
+              satpam=dict(ok=True, fixes=len(sp["fixes"]), asr=sp["asr"],
+                          geometry=(sp.get("geometry_safe") or sp.get("geometry") or {}).get("stats")))
     if not 150 <= dur <= 600:
         qa["problems"].append(f"duration {dur:.0f}s out of range")
     if lufs is None or not -20 <= lufs <= -11:
@@ -587,7 +740,22 @@ def main():
             summary.append(dict(episode=epid, status="voiced")); break
         if time.time() - T_START > 3.3 * 3600:
             log("time budget used -> render next run"); break
-        qa = finish_episode(epid, num, ep, roster, cfg, a.offline)
+        try:
+            qa = finish_episode(epid, num, ep, roster, cfg, a.offline)
+        except SatpamHold as e:
+            ep["status"] = "held"
+            ep["held_reasons"] = e.reasons[:12]
+            jsave(path, ep)
+            log(f"{epid}: HELD by satpam QA (not queued, never uploaded): {e.reasons[:6]}")
+            summary.append(dict(episode=epid, status="held", reasons=e.reasons[:6]))
+            if cfg.get("alert_on_failure", True) and not a.offline:
+                try:
+                    import drama_auto_alert
+                    drama_auto_alert.alert(f"Satpam QA menahan {epid}", "Episode tidak di-upload karena gagal pemeriksaan satpam:\n- "
+                                           + "\n- ".join(e.reasons[:12]))
+                except Exception:  # noqa
+                    pass
+            break
         ep["status"] = "ready"
         jsave(path, ep)
         elog["episodes"].append(dict(id=epid, title=ep["yt_title"], status="ready",

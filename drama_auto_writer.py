@@ -215,7 +215,8 @@ KETENTUAN:
 - Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi beberapa adegan SILENT PENDEK (reaksi, jalan, hantu, gag visual) YANG SELALU PUNYA CARD + CAPTION + SFX — jangan ada jeda musik-saja atau hening di pergantian scene.
 - Struktur: 2-4 scene dialog + 3-6 scene silent (kind "silent", tiap scene silent 4-8 langkah, TOTAL 8-12 detik, WAJIB "card" seperti "SORE HARINYA..." dan minimal satu langkah caption + sfx) = 6-12 scene. JANGAN membuat satu scene silent/transisi lebih dari 12 detik. Boleh "intro" singkat (maks 8 detik, ada caption) dan "after" singkat (maks 4 detik, ada sfx) setelah baris dialog. Di setiap pindah scene harus ada suara (dialog, sfx, atau kartu caption), bukan musik saja.
 - {STEPS_DOC}
-- Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 4 di satu scene; maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
+- Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 3 karakter di layar per scene (lebih dari itu bikin karakter numpuk); maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
+- KEJELASAN CERITA (dicek otomatis oleh satpam QA): tiap scene menyambung dari scene sebelumnya; kalau pindah tempat WAJIB ada card ("DI GEDUNG TUA...") atau alasan di dialog; scene silent hanya memakai karakter yang ada di scene sebelum/sesudahnya atau yang masuk lewat langkah walk; setiap AKSI yang disebut di dialog/caption harus tampil: air nyembur -> {{"do":"fx","kind":"spray","who":id}}, ketiduran -> {{"do":"fx","kind":"zzz","who":id}}, putar/ganti lagu -> {{"do":"music","track":"dj_kendang_kesandung|dj_nanana_ngaco|dj_drop_dulu|dj_terompet_goyang|dj_angkot_malam","gain":0.9,"label":"judul lucu"}}, lari/dikejar -> {{"do":"fx","kind":"chase"}} atau walk, HP/live mati -> {{"do":"fx","kind":"phone_dead"}}, penonton naik -> {{"do":"fx","kind":"live_hud","viewers":angka}}, angkot lewat -> {{"do":"fx","kind":"angkot_pass"}} + {{"do":"music","mode":"pass"}}. Taruh langkah itu di "before"/"after" baris yang bersangkutan. Subtitle = persis kalimat yang diucapkan; jangan tulis dialog di caption.
 - Setiap baris dialog maksimal 110 karakter, satu kalimat/ucapan pendek yang enak diucapkan. Tulis angka dengan huruf. Tanpa emoji, tanpa tanda kurung.
 - Lucu: salah paham, sindiran, running gag, catchphrase, punchline di akhir scene. Bersih, ramah keluarga, tanpa SARA/politik/kekerasan/kata kasar.
 - emo salah satu dari: {', '.join(EMOS)}. gesture salah satu dari: {', '.join(GESTURES)}.
@@ -285,8 +286,8 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         if not lines:
             errs.append(f"scene {si}: no lines")
         who = {l.get("who") for l in lines}
-        if len(who | set(sc.get("cast", []))) > 4:
-            errs.append(f"scene {si}: more than 4 characters")
+        if len(who | set(sc.get("cast", []))) > 3:
+            errs.append(f"scene {si}: more than 3 characters on screen (max 3; split the scene)")
         if "bayu" not in who:
             errs.append(f"scene {si}: Bayu must appear")
         for li, l in enumerate(lines):
@@ -307,6 +308,12 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         errs.append(f"too many speaking characters: {sorted(cast)}")
     if nb and max(nb, key=nb.get) != "bayu":
         errs.append("Bayu must have the most lines")
+    try:   # satpam reviewer rules: every described action is staged; continuity; no unexplained extras
+        import drama_satpam as SP
+        names = {c["id"]: c["name"] for c in load("roster.json")["cast"]}
+        errs += SP.check_script(ep, names)
+    except Exception as e:  # noqa
+        errs.append(f"satpam check error: {type(e).__name__}")
     try:
         probe = sanitize(json.loads(json.dumps(ep)))
         est = est_seconds(probe)
@@ -346,16 +353,20 @@ def sanitize(ep: dict) -> dict:
             sc["mood"] = "spooky" if sc.get("mood") == "spooky" else "fun"
             stepw = [x.get("who") for x in sc.get("steps") or [] if isinstance(x, dict)]
             reac = [r for x in sc.get("steps") or [] if isinstance(x, dict) for r in (x.get("reactors") or [])]
-            ids = [c for c in dict.fromkeys(extra + stepw + reac) if c in R.CAST][:4]
+            ids = [c for c in dict.fromkeys(extra + stepw + reac) if c in R.CAST][:3]
             sc["cast"] = ids or ["bayu"]
             ST.prepare_silent_scene(sc, EMOS, gestures)
         else:
-            sc["cast"] = list(dict.fromkeys(spoken + extra))[:4]
+            sc["cast"] = list(dict.fromkeys(spoken + extra))[:3]
             sc["intro"] = ST.sanitize_steps(sc.get("intro"), set(sc["cast"]), EMOS, gestures, max_total=8.0)
             for l in sc["lines"]:
                 l["after"] = ST.sanitize_steps(l.get("after"), set(sc["cast"]), EMOS, gestures, max_total=4.0)
                 if not l["after"]:
                     l.pop("after", None)
+                if l.get("before"):
+                    l["before"] = ST.sanitize_steps(l.get("before"), set(sc["cast"]), EMOS, gestures, max_total=6.0)
+                    if not l["before"]:
+                        l.pop("before", None)
             if not sc["intro"]:
                 sc.pop("intro", None)
     ep["title"] = ep["title"].upper()[:44]

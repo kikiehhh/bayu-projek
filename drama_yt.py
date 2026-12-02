@@ -38,6 +38,7 @@ import drama_voice as V
 BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "drama_assets"
 CACHE = BASE / "drama_cache"
+import drama_fx_extra as FXX  # noqa: E402  (BT-40 angkot / live HUD / music cues)
 FONT_T = ASSETS / "fonts" / "LuckiestGuy-Regular.ttf"
 FONT_B = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
 FONT_M = ASSETS / "fonts" / "Poppins-Bold.ttf"
@@ -50,7 +51,8 @@ PLATE_SCALE = 2.0
 NARRATOR_VOICE = ("id-ID-ArdiNeural", "-2Hz", "+4%")
 NAME_COL = {"harjo": (156, 84, 44), "ningsih": (36, 140, 142), "bayu": (220, 160, 20),
             "ujang": (236, 116, 36), "dewi": (96, 168, 98), "narrator": (90, 90, 110),
-            "darmi": (124, 34, 60), "karto": (112, 72, 50)}
+            "darmi": (124, 34, 60), "karto": (112, 72, 50),
+            "udin": (226, 110, 30), "suzuki": (30, 140, 70), "kunti": (120, 20, 40)}
 VOICE_ENGINE = "edge"  # set from the episode module (VOICE_ENGINE = "gemini" for v3)
 
 
@@ -228,7 +230,7 @@ def walk_profile(u, dur):
 
 
 def compile_episode(ep):
-    scenes, speech, sfx = [], [], []
+    scenes, speech, sfx, cues = [], [], [], []
     t = 0.0
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
@@ -296,6 +298,14 @@ def compile_episode(ep):
             elif op == "fx":
                 _, kindfx, target, dur, params = b
                 S["fx"].append(dict(kind=kindfx, target=target, t0=t, t1=t + dur, p=params))
+            elif op == "music":   # ("music", track|None, gain, mode, dur, label): loud on-screen music cue
+                _, track, gain, mode, mdur = b[:5]
+                offset = b[6] if len(b) > 6 else 0.0
+                for c in cues:
+                    if c["t1"] is None or (c["t1"] > t and c["mode"] != "pass" and mode != "pass"):
+                        c["t1"] = t          # a new cue replaces the running one ("eh, salah lagu!")
+                cues.append(dict(t0=t, t1=(t + mdur) if mdur else None, track=track, gain=gain, mode=mode, scene=si,
+                                 offset=offset))
             elif op == "walk":
                 cid, x1, dur = b[1], b[2], b[3]
                 advance = b[4] if len(b) > 4 else True   # False: walk in parallel with the next beats
@@ -334,6 +344,9 @@ def compile_episode(ep):
                 S["subs"].append((t, t + dur, cid, text, off))
                 t += dur + _gap_after(text, o)
         S["t1"] = t + 0.15
+        for c in cues:      # open-ended cues stop at the end of their scene
+            if c["t1"] is None and c["scene"] == si:
+                c["t1"] = S["t1"]
         # blink schedules
         for cid in S["actors"]:
             rnd = random.Random(int(hashlib.md5(f"{cid}|{si}".encode()).hexdigest()[:6], 16))
@@ -349,7 +362,10 @@ def compile_episode(ep):
     for a, b in zip(scenes, scenes[1:]):
         if a["kind"] == "scene" and b["kind"] == "scene":
             sfx.append((b["t0"] - 0.12, "whoosh"))
-    return dict(scenes=scenes, speech=speech, sfx=sfx, total=t, meta=dict(EPMETA))
+    for c in cues:
+        if c["t1"] is None:
+            c["t1"] = t
+    return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA))
 
 
 STRIDE = 40.0  # rig units per full walk cycle (two steps)
@@ -455,11 +471,11 @@ def cam_for(S, spec, t):
         return float(spec[1]), float(spec[2]), float(spec[3])
     if kind == "med":
         hx, hy = actor_head_world(S, spec[1], t)
-        z = 1.95
+        z = _no_half_cut(S, spec[1], t, hx, hy, 1.95, 0.40)
         return hx, hy + (0.5 - 0.40) * H / z, z
     if kind == "close":
         hx, hy = actor_head_world(S, spec[1], t)
-        z = 2.9
+        z = _no_half_cut(S, spec[1], t, hx, hy, 2.9, 0.47)
         return hx, hy + (0.5 - 0.47) * H / z, z
     if kind == "two":
         a = actor_head_world(S, spec[1], t)
@@ -469,6 +485,36 @@ def cam_for(S, spec, t):
         hy = (a[1] + b[1]) / 2
         return (a[0] + b[0]) / 2, hy + (0.5 - 0.36) * H / z, z
     return 960.0, 540.0, 1.0
+
+
+def body_half_width(cid):
+    """Half width of a character's body in world px (torso/belly + arms), for framing/overlap checks."""
+    ch = R.CAST[cid]
+    return PPU * ch["height"] * (13.0 * ch["width"] + 8.0)
+
+
+def _no_half_cut(S, cid, t, hx, hy, z0, fy):
+    """BT-40: a med/close shot must not show a neighbour cut in half at the frame edge. Push in (up to
+    3.4x) until every other character is either fully outside or fully inside the clamped view."""
+    others = [(actor_x(S, c, t), body_half_width(c)) for c in S["actors"] if c != cid]
+    if not others:
+        return z0
+    def clean(z):
+        cx, cy, _ = clamp_cam(hx, hy + (0.5 - fy) * H / z, z)
+        vw = W / z
+        l, r = cx - vw / 2, cx + vw / 2
+        return all((x + bw <= l or x - bw >= r) or (x - bw >= l and x + bw <= r) for x, bw in others)
+    z = z0
+    while z <= 3.4:   # push in until the neighbour is fully out ...
+        if clean(z):
+            return z
+        z += 0.1
+    z = z0 - 0.1
+    while z > 1.05:   # ... or pull back until the neighbour is fully in
+        if clean(z):
+            return z
+        z -= 0.1
+    return 1.0
 
 
 def clamp_cam(cx, cy, z):
@@ -926,7 +972,15 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             continue
         u = (t - f["t0"]) / (f["t1"] - f["t0"])
         k = f["kind"]
-        if (k == "speed") != (layer == "back"):
+        if (k == "speed" or k in FXX.BACK_FX) != (layer == "back"):
+            continue
+        if k in FXX.BACK_FX:
+            FXX.draw_back(frame, f, t, u, cam, S["bg"])
+            d = ImageDraw.Draw(frame, "RGBA")
+            continue
+        if k in FXX.FRONT_FX:
+            FXX.draw_front(frame, f, t, u, anchors, (FONT_T, FONT_B, FONT_M))
+            d = ImageDraw.Draw(frame, "RGBA")
             continue
         if k == "speed":
             rnd = random.Random(int(t * FPS))
@@ -1002,9 +1056,15 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                                    pp.get("flip", False), pp.get("look", 0.0))
             d = ImageDraw.Draw(frame, "RGBA")
         elif k == "text":
-            f2 = _font(FONT_B, 54)
+            txt_, fs_ = f["p"]["text"], 54
+            f2 = _font(FONT_B, fs_)
+            while fs_ > 30 and d.textlength(txt_, font=f2) > W - 120:
+                fs_ -= 4
+                f2 = _font(FONT_B, fs_)
+            tw_ = d.textlength(txt_, font=f2)
+            cx_ = min(W - 380, W - 60 - tw_ / 2)   # never run off the right edge (BT-40)
             a = int(255 * min(1, u * 4) * min(1, (1 - u) * 4))
-            d.text((W - 380, H - 250), f["p"]["text"], font=f2, fill=(255, 255, 255, a), anchor="mm",
+            d.text((cx_, H - 250), txt_, font=f2, fill=(255, 255, 255, a), anchor="mm",
                    stroke_width=5, stroke_fill=(20, 16, 18, a))
 
 
@@ -1423,7 +1483,8 @@ def make_sfx(name):
             s0 = int(i * 0.15 * SR)
             out[s0:s0 + len(tone)] += tone
         return 0.18 * out
-    return np.zeros(10)
+    y = FXX.make_sfx(name, SR)
+    return y if y is not None else np.zeros(10)
 
 
 def load_music(name):
@@ -1497,7 +1558,12 @@ def build_audio(epc, dest):
     k = np.ones(30) / 30
     act = np.clip(np.convolve(act, k, mode="same") * 2, 0, 1)
     duck = np.repeat(1.0 - 0.55 * act, hop)[:N]
-    mix = voice * 1.0 + fx * 0.9 + music * 0.20 * duck
+    # loud on-screen music cues (Suzuki's DJ tracks, passing angkot): played near FULL volume and only
+    # lightly ducked under the (shouted) lines so every word stays intelligible; the background score
+    # is muted while a cue plays.
+    cue, cue_on = FXX.build_cue_layer(epc.get("cues", []), N, SR, load_music)
+    light = np.repeat(1.0 - 0.45 * act, hop)[:N]
+    mix = voice * 1.0 + fx * 0.9 + music * 0.20 * duck * (1.0 - cue_on) + cue * 0.62 * light
     mix = mix / max(1.0, np.max(np.abs(mix)) / 0.95)
     tmp = dest.with_suffix(".raw.wav")
     with wave.open(str(tmp), "wb") as w:
@@ -1551,6 +1617,7 @@ def main():
     ap.add_argument("--episode", default="drama_episode1")
     ap.add_argument("--marks", default="", help="write the spoken-line timeline (t0,t1,cid,text) as JSON")
     ap.add_argument("--strict", action="store_true", help="abort if any voice line is missing (no silent/robotic fallback)")
+    ap.add_argument("--satpam", default="", help="write the satpam geometry check (overlap / half-cut) JSON; with --strict exit 3 on failure")
     args = ap.parse_args()
     import importlib
     global VOICE_ENGINE
@@ -1565,6 +1632,13 @@ def main():
         if args.strict:
             raise SystemExit(f"strict: {len(MISSING_LINES)} voice lines missing -> not rendering")
     log(f"compiled: {epc['total']:.1f}s, {len(epc['speech'])} lines")
+    if args.satpam:
+        import drama_satpam
+        probs, stats = drama_satpam.check_compiled(epc, sys.modules[__name__])
+        drama_satpam.report(args.satpam, dict(ok=not probs, problems=probs, stats=stats))
+        log(f"satpam geometry: {'OK' if not probs else 'FAIL'} {stats} {probs[:5]}")
+        if probs and args.strict:
+            raise SystemExit(3)
     if args.marks:
         marks = [dict(t0=round(a, 2), t1=round(b, 2), cid=c, text=tx) for S in epc["scenes"] for (a, b, c, tx, off) in S["subs"]]
         Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks), ensure_ascii=False), encoding="utf-8")

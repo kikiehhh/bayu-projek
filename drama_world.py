@@ -37,6 +37,20 @@ def arcs_state():
 
 
 # ----------------------------------------------------------------------------- arc selection
+def owner_requests():
+    """Story ideas the owner sent with Loki's /cerita (one JSON file each in drama_auto/requests/), oldest first."""
+    d = Path(__file__).resolve().parent / "drama_auto" / "requests"
+    out = []
+    for f in sorted(d.glob("[!_]*.json")) if d.is_dir() else []:  # "_*.json" = Loki self-test files
+        try:
+            t = (json.loads(f.read_text()).get("text") or "").strip()
+        except Exception:  # noqa
+            continue
+        if t:
+            out.append(t[:1500])
+    return out
+
+
 def next_arc_slot(ep_num: int, cfg: dict, log=print, llm_fn=None):
     """Return (arc, index(1-based), total, is_last) for the episode about to be written; starts a new arc if needed.
     The state is NOT saved here; call commit_slot() after the script exists."""
@@ -54,7 +68,7 @@ def next_arc_slot(ep_num: int, cfg: dict, log=print, llm_fn=None):
               and a["id"] not in {c["id"] for c in st["completed"]}]
     # owner-supplied ideas (config premise_queue) are turned into arcs first
     used_prem = st.setdefault("used_premises", [])
-    manual = [q for q in cfg.get("premise_queue", []) if q not in used_prem]
+    manual = [q for q in cfg.get("premise_queue", []) + owner_requests() if q not in used_prem]
     arc = None
     if manual and llm_fn:
         try:
@@ -149,6 +163,11 @@ def world_context(cast_ids, max_events=8) -> str:
     if done:
         out.append("ARC YANG SUDAH TAMAT: " + "; ".join(f"{c['title']} ({c.get('summary', '')[:90]})" for c in done))
     out.append("RUNNING GAG: " + "; ".join(b.get("running_gags", [])))
+    ch = b.get("bayu_channel")
+    if isinstance(ch, dict):
+        out.append(f"CHANNEL BAYU SAAT INI: {ch.get('subs', 7)} subscriber; penonton live terakhir "
+                   f"{', '.join(str(v) for v in ch.get('live_viewers', []))} orang. Di episode ini subscriber naik 2-3 saja "
+                   "(sebut angkanya dengan huruf), penonton live tetap kecil; Bayu tetap pamer seolah jutaan.")
     return "\n".join(out)
 
 
@@ -175,6 +194,16 @@ def update_after_episode(epid: str, ep: dict) -> None:
         if e:
             tl.append({"ep": epid, "event": str(e)[:260]})
     b["timeline"] = tl[-TIMELINE_KEEP:]
+    ch = b.get("bayu_channel")
+    if isinstance(ch, dict):   # Bayu's tiny channel grows +2/+3 subscribers per episode (story memory)
+        if isinstance(ep.get("subs_after"), int):
+            ch["subs"] = max(int(ch.get("subs", 7)), ep["subs_after"])
+        else:
+            step = (ch.get("per_episode") or [2, 3])
+            ch["subs"] = int(ch.get("subs", 7)) + int(step[int(re.sub(r"\D", "", epid) or 0) % len(step)])
+        ch["last_ep"] = epid
+        if isinstance(ep.get("live_viewers"), list):
+            ch["live_viewers"] = [int(v) for v in ep["live_viewers"] if isinstance(v, int)][-6:]
     gh = b.get("ghost")
     if gh and gh.get("first_seen") is None and any(st.get("do") == "ghost" for s in ep.get("scenes", []) for st in (s.get("steps") or [])):
         gh["first_seen"] = epid

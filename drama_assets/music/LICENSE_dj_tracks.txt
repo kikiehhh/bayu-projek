@@ -1,0 +1,1 @@
+dj_*.mp3, chase_ngeri.mp3: original tracks synthesized by drama_music_synth.py (oscillators + noise, no samples, no existing melodies). Owned by the channel; no third-party license, safe for YouTube (no Content ID).

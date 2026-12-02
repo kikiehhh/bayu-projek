@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-CACHE = Path(__file__).resolve().parent / "drama_cache" / "gemini"
+CACHE = Path(os.environ.get("DRAMA_TTS_CACHE") or (Path(__file__).resolve().parent / "drama_cache" / "gemini"))  # env: local QA only
 SR_G = 24000
 
 
@@ -143,12 +143,50 @@ def _whisper():
     return _WM
 
 
+_SAT = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"]
+
+
+def _terbilang(n):
+    """Indonesian number words (Whisper writes '3000' for 'tiga ribu')."""
+    if n < 12:
+        return _SAT[n] or "nol"
+    if n < 20:
+        return _SAT[n - 10] + " belas"
+    if n < 100:
+        return _SAT[n // 10] + " puluh" + ("" if n % 10 == 0 else " " + _SAT[n % 10])
+    for unit, word, se in ((10 ** 9, "miliar", None), (10 ** 6, "juta", None), (1000, "ribu", "seribu"), (100, "ratus", "seratus")):
+        if n >= unit:
+            q, r = divmod(n, unit)
+            head = se if (q == 1 and se) else _terbilang(q) + " " + word
+            return head + ("" if r == 0 else " " + _terbilang(r))
+    return str(n)
+
+
+_LAUGH = None
+
+
 def _norm_words(s):
     import re
-    s = s.lower()
-    s = re.sub(r"\d+", lambda m: " " + _NUM.get(m.group(0), m.group(0)) + " ", s)
+    global _LAUGH
+    s = s.lower().replace(".", "") if re.search(r"\d\.\d{3}", s) else s.lower()
+    s = re.sub(r"\d+", lambda m: " " + (_NUM.get(m.group(0)) or (_terbilang(int(m.group(0))) if len(m.group(0)) < 10 else m.group(0))) + " ", s)
     s = s.replace("-", " ")
-    return re.findall(r"[a-z]+", s)
+    words = [re.sub(r"(.)\1+", r"\1", w) for w in re.findall(r"[a-z]+", s)]   # LARIII -> lari, aaargh -> argh
+    _LAUGH = _LAUGH or re.compile(r"^(?:h[aeiou]){2,}h?$|^(?:wk){2,}w?$|^(?:[aeiou]h){2,}$")
+    joined = []
+    for w in words:   # "he he he" -> "hehehe"
+        if re.fullmatch(r"h[aeiou]", w) and joined and re.fullmatch(r"(?:h[aeiou])+", joined[-1]):
+            joined[-1] += w
+        else:
+            joined.append(w)
+    out = []
+    for w in joined:   # hihihi / hehehe / wkwk / hahaha all mean "laugh"
+        if _LAUGH.match(w):
+            if not out or out[-1] != "#laugh":
+                out.append("#laugh")
+        else:
+            out.append(w)
+    return [w.replace("#", "") for w in out]
 
 
 def _to16(x):
@@ -161,12 +199,20 @@ def asr(x):
     return " ".join(s.text.strip() for s in segs)
 
 
-def sim(a, b):
+def sim(a, b, chars=True):
+    """Word-level similarity of a transcript to a line. chars=True also scores the space-free letter
+    string (Whisper splits/merges words: 'menunggu mu dikos', 'cocol atas'); the swap checks use
+    chars=False so a neighbour line can only 'win' on real words."""
     import difflib
     wa, wb = _norm_words(a), _norm_words(b)
     if not wa or not wb:
         return 0.0
-    return difflib.SequenceMatcher(None, wa, wb).ratio()
+    r = difflib.SequenceMatcher(None, wa, wb).ratio()
+    if chars:
+        ca, cb = "".join(wa), "".join(wb)
+        k = 0.9 if len(wb) <= 3 else 0.85
+        r = max(r, k * difflib.SequenceMatcher(None, ca, cb, autojunk=False).ratio())
+    return r
 
 
 def align_split(x, lines):
@@ -256,7 +302,50 @@ def delivery_ok(direction, x):
 
 
 
-def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print, _no_retry=False):
+SPLIT_MIN = 0.6     # every piece of a multi-line take must reach this ASR similarity with its own text
+SINGLE_MIN = 0.45   # a one-line take must at least roughly say its text
+SWAP_MARGIN = 0.1   # a piece that matches another line of the batch this much better is a swap
+REVERIFY_MIN = 0.3  # produce-time re-check floor for archived lines (weak single takes were accepted >= this)
+
+
+def verify_line(x, text, others=(), hyp=None):
+    """Produce-time check of one finished line wav. Returns (ok, own_score, reason).
+    Rejects a wav that does not say its text, or that says ANOTHER line of the same character
+    (the swapped-dialogue bug: audio of line B archived under line A's text)."""
+    hyp = asr(x) if hyp is None else hyp
+    own = sim(hyp, text)
+    for o in others:
+        if o == text:
+            continue
+        so = sim(hyp, o, chars=False)
+        if so >= SPLIT_MIN and so > own + SWAP_MARGIN:
+            return False, own, f"audio matches another line ({so:.2f} > own {own:.2f}): {o[:40]!r}"
+    if own < REVERIFY_MIN:
+        return False, own, f"asr {own:.2f} < {REVERIFY_MIN}"
+    return True, own, ""
+
+
+def split_mismatches(parts, lines, scores=None):
+    """Indices of split pieces that fail the hard gate: own-text similarity < SPLIT_MIN, or the piece's
+    transcript matches a different line of the same batch better (by SWAP_MARGIN) than its own line."""
+    if scores is None:
+        scores = [sim(asr(p), t) for p, t in zip(parts, lines)]
+    bad = []
+    hyps = None
+    for i, v in enumerate(scores):
+        if v < SPLIT_MIN:
+            bad.append(i)
+            continue
+        if hyps is None:
+            hyps = [asr(p) for p in parts]
+        own = sim(hyps[i], lines[i])
+        if any(j != i and sim(hyps[i], lines[j], chars=False) > own + SWAP_MARGIN for j in range(len(lines))):
+            bad.append(i)
+    return bad
+
+
+def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print,
+              _no_retry=False, _accept_low=False):
     """Generate only the MISSING lines of one character, in chunks of <= max_per_req lines per
     request. Each take is split by silences; if any piece does not match its text (Whisper),
     the take is re-split with Whisper word alignment. Returns list of (text, status, score)."""
@@ -323,6 +412,25 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             raw.unlink(missing_ok=True)  # don't reuse an unsplittable batch take
             redo.extend(ch)
             continue
+        if len(lines) > 1:
+            # HARD gate per split part (BT-40 swapped dialogue): every piece must match ITS OWN text
+            # (sim >= SPLIT_MIN) and must not match a neighbouring line better. Otherwise the cut points
+            # are wrong (a piece holds the next/previous sentence) -> discard the whole batch take and
+            # regenerate those lines one per request, so audio and subtitles can never be swapped.
+            bad = split_mismatches(best[0], lines, best[1])
+            if bad:
+                log(f"  {cid}: split gate failed on part(s) {bad} (scores {[round(v, 2) for v in best[1]]}) "
+                    f"-> discard batch take, regenerate {len(lines)} line(s) one per request")
+                raw.unlink(missing_ok=True)
+                out += [(t, "split_rejected", round(v, 2)) for t, v in zip(lines, best[1])]
+                redo.extend(ch)
+                continue
+        elif best[1][0] < (REVERIFY_MIN if _accept_low else SINGLE_MIN):
+            log(f"  {cid}: single take does not match its text (asr {best[1][0]:.2f}) -> discard: {lines[0][:40]!r}")
+            raw.unlink(missing_ok=True)
+            out.append((lines[0], "asr_rejected", round(best[1][0], 2)))
+            redo.extend(ch)
+            continue
         for (t, d), p, v in zip(ch, best[0], best[1]):
             if not delivery_ok(d, p):
                 vf, _ = voicing_stats(p)
@@ -346,15 +454,17 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             out.append((t, "generated", round(v, 2)))
     # isolated retry (one line per request); up to 3 extra attempts, rotates keys, never writes bad audio
     if redo and not _no_retry:
-        out = [o for o in out if o[1] not in ("whispered_discarded", "qa_rejected")]
+        out = [o for o in out if o[1] not in ("whispered_discarded", "qa_rejected", "split_rejected", "asr_rejected")]
         left = redo
         for attempt in range(3):
             if not left:
                 break
             log(f"  {cid}: isolated voice-QA retry {attempt + 1}/3 for {len(left)} line(s)")
-            # drop cached raws so a new key/take is used
-            more = gen_lines(cid, voice, persona, left, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True)
-            out += [o for o in more if o[1] not in ("whispered_discarded", "qa_rejected", "failed")]
+            # drop cached raws so a new key/take is used. On the last attempt a single take that is only
+            # a weak ASR match is accepted (names/slang score low) - it cannot be swapped with another line.
+            more = gen_lines(cid, voice, persona, left, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True,
+                             _accept_low=attempt == 2)
+            out += [o for o in more if o[1] not in ("whispered_discarded", "qa_rejected", "failed", "asr_rejected")]
             have = {o[0] for o in out if line_path(cid, o[0]).exists()}
             left = [(t, d) for t, d in left if t not in have]
         if left:

@@ -185,7 +185,7 @@ CAST = {
         lower="pants", low_c=(62, 86, 140), shoe=(240, 240, 236), shoe2=(214, 60, 60),
         head_wear="spiky", height=1.0, width=0.96,
         voice=("id-ID-ArdiNeural", "+10Hz", "+12%"),
-        desc="Anak 22 th, 'konten kreator' dengan 7 subscriber. Percaya diri tingkat dewa.",
+        desc="Anak 22 th, 'konten kreator' periang dan lucu, suka pamer, bangga diri, agak sombong. Channel baru 7 subscriber, live cuma ditonton 2-10 orang.",
     ),
     "ujang": dict(
         name="Kang Ujang", skin=(170, 112, 76), hair=(26, 20, 18), face="long",
@@ -307,6 +307,28 @@ BACKUP_CAST = {
         lower="pants", low_c=(30, 30, 36), shoe=(250, 250, 250), shoe2=(40, 160, 222),
         head_wear="short", height=1.02, width=0.95,
     ),
+    # --- arc "Udin & Angkot Suzuki" (Dec 2026)
+    "udin": dict(
+        name="Udin", skin=(200, 144, 100), hair=(24, 20, 20), hair2=(250, 120, 40), face="wide", chubby=True,
+        top="kaos", graphic="pad", top_c=(246, 132, 52), top_c2=(255, 236, 140), sleeve="short",
+        lower="pants", low_c=(70, 80, 110), shoe=(60, 50, 44), shoe2=(240, 240, 236),
+        head_wear="mohawk", belly=6.0, blush=True, height=0.95, width=1.4,
+        desc="Anak Pak Karto (penjual es lilin), anak kos baru. Gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos/dongo, gampang ketiduran pas obrolan serius.",
+    ),
+    "suzuki": dict(
+        name="Mas Suzuki", skin=(196, 140, 98), hair=(52, 40, 120), face="young",
+        top="jacket", top_c=(30, 160, 80), top_c2=(250, 210, 40), sleeve="long",
+        lower="pants", low_c=(40, 40, 48), shoe=(220, 40, 40), shoe2=(250, 250, 250),
+        head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), height=1.0, width=0.95,
+        desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut ala wibu, headset gaming, nyetir ugal-ugalan.",
+    ),
+    "kunti": dict(
+        name="Hantu Gedung Tua", skin=(214, 222, 222), hair=(12, 10, 14), face="oval", ghost=True,
+        top="gamis", top_c=(238, 236, 230), top_c2=(200, 196, 190), sleeve="long",
+        lower="dress", low_c=(238, 236, 230), low_c2=(210, 206, 200), shoe=(232, 232, 226),
+        head_wear="long", height=1.06, width=0.92,
+        desc="Hantu perempuan seram di gedung tua: baju putih panjang, rambut hitam terurai, mata merah.",
+    ),
 }
 CAST.update(BACKUP_CAST)
 
@@ -356,6 +378,8 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     rx, ry = (13.6, 14.2) if ch["face"] == "wide" else (12.4, 14.0)
     if ch["face"] == "long":
         rx, ry = 11.8, 14.4
+    if ch.get("chubby"):  # Udin: round full face with puffy cheeks
+        rx, ry = 15.4, 14.4
     T = turn
     fx = T * 3.2  # feature shift
     hw = ch.get("head_wear")
@@ -550,6 +574,33 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                                 (xo - sd * 1.0, hy + 16.0), (xo - sd * 2.4, hy + 8.0)], 5), hc)
         if ch.get("hair_clip"):
             cv.rrect(-rx + 3.0 + o, top + 3.2, -rx + 6.4 + o, top + 4.6, 0.6, ch["hair_clip"], INK, 0.3)
+    elif hw == "mohawk":
+        # funk/punk mohawk: shaved sides (stubble shadow) + tall spiky ridge down the middle
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        def _shaved(c2, col):
+            c2.ell(o, top + 4.0, rx - 0.6, 6.0, col)
+        cv.shade_in(_shaved, mix(skin, (50, 40, 40), 0.35), clip=face)
+        spikes = [(-5.0, top + 5.0), (-7.0, top - 4.0), (-3.6, top - 2.6), (-3.8, top - 11.0), (-1.0, top - 4.0),
+                  (0.6, top - 14.0), (2.2, top - 4.2), (4.6, top - 11.2), (5.2, top - 2.6), (8.2, top - 5.2),
+                  (5.8, top + 5.0)]
+        cv.poly([(x + o, y) for x, y in spikes], hc, INK, 0.55)
+        tip = ch.get("hair2", mix(hc, (255, 255, 255), 0.35))
+        for x, y in ((-3.8, top - 11.0), (0.6, top - 14.0), (4.6, top - 11.2), (-7.0, top - 4.0), (8.2, top - 5.2)):
+            cv.ell(x + o, y + 1.8, 1.2, 1.9, tip)
+    elif hw == "wibu":
+        # anime-style hair: big volume, pointed bangs over the forehead, side locks
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        cap = [(-rx - 2.2, hy + 4.0), (-rx - 2.6, top + 3.0), (-rx + 2.0, top - 3.0), (0.0, top - 4.6),
+               (rx - 2.0, top - 3.0), (rx + 2.6, top + 3.0), (rx + 2.2, hy + 4.0), (rx - 0.4, hy - 2.0),
+               (rx - 2.0, top + 9.6), (rx - 4.6, top + 5.0), (3.6, top + 10.4), (1.2, top + 5.2),
+               (-1.8, top + 10.8), (-4.0, top + 5.0), (-6.8, top + 9.8), (-rx + 1.6, top + 5.0), (-rx + 0.4, hy - 2.0)]
+        cv.poly([(x + o, y) for x, y in cap], hc, INK, 0.5)
+        cv.arc(-3.0 + o, top + 0.4, 5.0, 1.6, 200, 320, mix(hc, (255, 255, 255), 0.35), 0.7)
+        cv.poly([(-1.0 + o, top - 4.2), (2.0 + o, top - 9.5), (2.6 + o, top - 3.6)], hc, INK, 0.45)  # ahoge
     elif hw == "helmet":
         # open-face half helmet, visor flipped up (ojek look, no brand)
         hc = ch.get("hair", (30, 24, 22))
@@ -721,10 +772,51 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                 x = mx + math.cos(a) * (8.4 - rr) * -1
                 y = my - 1.0 + abs(math.sin(a)) * (6.2 - rr)
                 cv.ell(x, y, 0.28, 0.28, mix(skin, (60, 50, 50), 0.45))
+    if ch.get("chubby"):  # puffy round cheeks
+        for s in (-1, 1):
+            cv.ell(s * 9.6 + fx, hy + 5.6, 3.4, 2.4, mix(skin, (236, 120, 110), 0.30))
+    if ch.get("ghost"):
+        # scary: dark sunken sockets + glowing red pupils, black fringe hanging over the forehead
+        for s in (-1, 1):
+            ex = s * 5.0 + fx
+            cv.ell(ex, ey + 0.8, 4.6, 5.2, (70, 50, 70))
+            cv.ell(ex, ey + 0.4, 3.4, 3.8, (16, 6, 12))
+            cv.ell(ex + look * 1.0, ey + 0.2, 1.2, 1.3, (255, 40, 40))
+            cv.ell(ex + look * 1.0, ey + 0.2, 0.5, 0.5, (255, 210, 200))
+        hc = ch.get("hair", (14, 12, 14))
+        top = hy - ry
+        cv.poly([(-rx - 1.0, top + 2.0), (rx + 1.0, top + 2.0), (rx - 1.0, ey - 2.0), (5.0 + fx, ey - 3.6),
+                 (2.0 + fx, ey + 1.0), (-1.0 + fx, ey - 3.2), (-4.0 + fx, ey - 1.0), (-rx + 1.0, ey - 2.4)], hc)
+        cv.line([(mx - 1.4, my + 2.0), (mx - 1.0, my + 6.0)], (150, 10, 20), 0.6)  # blood drip
+    if ch.get("headset"):
+        hcol, led = ch["headset"], ch.get("headset_led", (60, 255, 140))
+        top = hy - ry
+        cv.arc(fx * 0.2, hy - 2.0, rx + 3.2, ry + 5.0, 195, 345, hcol, 2.0)
+        for s in (-1, 1):
+            if s * T > 0.45:
+                continue
+            cx = s * (rx + 1.6) - T * 2.2
+            cv.rrect(cx - 2.8, hy - 4.0, cx + 2.8, hy + 5.0, 1.6, hcol, INK, 0.5)
+            cv.rrect(cx - 1.4 * s - 0.6, hy - 1.6, cx - 1.4 * s + 0.6, hy + 2.6, 0.5, led)
+        side = -1 if T > 0.2 else 1
+        mxc = side * (rx + 1.6)
+        cv.line(spline([(mxc, hy + 3.0), (mxc - side * 3.0, hy + 9.0), (mx + side * 4.6, my + 0.6)], 5, closed=False), hcol, 0.9)
+        cv.ell(mx + side * 4.6, my + 0.6, 1.1, 1.1, (40, 40, 44))
     return cv.finish(outline=0.9, pivot=(0, 0))
 
 
 # ---------------------------------------------------------------- body parts
+
+def _belly(ch):
+    """Belly bulge in rig units: True -> 2.5 (default), a number -> that bulge (Udin: big round belly)."""
+    b = ch.get("belly")
+    if b is True:
+        return 2.5
+    try:
+        return float(b or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
 
 @lru_cache(maxsize=96)
 def torso_sprite(cid, ppu, seated=False):
@@ -736,13 +828,18 @@ def torso_sprite(cid, ppu, seated=False):
     sh = 13.0 * W
     wa = 11.0 * W
     top = ch["top"]
-    body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + (2.5 if ch.get("belly") else 0), -8),
-            (wa, 1), (-wa, 1), (-wa - (2.5 if ch.get("belly") else 0), -8), (-sh, -20), (-sh - 0.6, -30)]
+    body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + _belly(ch), -8),
+            (wa, 1), (-wa, 1), (-wa - _belly(ch), -8), (-sh, -20), (-sh - 0.6, -30)]
     if top == "gamis" and not seated:
         # long dress continues to the ankles
         body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
                 (wa + 6, 31), (-wa - 6, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
     cv.poly(body, c)
+    if _belly(ch) >= 4 and not seated:  # big round belly pushing the shirt out
+        bb = _belly(ch)
+        cv.ell(0, -10.0, wa + bb * 0.75, 11.5, c, INK, 0.5)
+        cv.arc(0, -9.5, wa * 0.7, 7.0, 20, 160, shade(c, 0.8), 0.5)
+        cv.ell(0, -6.0, 0.9, 0.7, shade(c, 0.6))  # navel bump
 
     def _side(c2v, col):
         c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 34), (wa * 0.4, 34)], col)
@@ -784,8 +881,8 @@ def torso_sprite(cid, ppu, seated=False):
         # skin shoulders/chest under a white tank top
         cv.poly([(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh - 1, -22), (-sh + 1, -22), (-sh - 0.6, -30)], skin)
         tank = spline([(-sh + 4.5, -34.5), (-3.8, -34.5), (0, -27.5), (3.8, -34.5), (sh - 4.5, -34.5), (sh - 2.5, -24),
-                       (wa + (2.5 if ch.get("belly") else 0), -8), (wa, 1), (-wa, 1),
-                       (-wa - (2.5 if ch.get("belly") else 0), -8), (-sh + 2.5, -24)], 4)
+                       (wa + _belly(ch), -8), (wa, 1), (-wa, 1),
+                       (-wa - _belly(ch), -8), (-sh + 2.5, -24)], 4)
         cv.poly(tank, c, INK, 0.45)
         cv.shade_in(lambda c2v, col: c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 4), (wa * 0.4, 4)], col),
                     shade(c, 0.9), clip=tank)

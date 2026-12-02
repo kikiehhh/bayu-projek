@@ -303,3 +303,9 @@ import drama_sets_more as _more  # noqa: E402
 SETS.update(_more.MORE)
 ROOMS.update(_more.ROOMS)
 LAMPS.update(_more.LAMPS)
+
+# BT-40: inside Mas Suzuki's reggae angkot
+import drama_sets_angkot as _angkot  # noqa: E402
+
+ROOMS.update(_angkot.ROOMS)
+LAMPS.update(_angkot.LAMPS)
