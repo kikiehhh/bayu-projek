@@ -24,6 +24,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+try:
+    import yt_guard
+except Exception:  # noqa: BLE001  (guard must never break uploads if the module is missing)
+    yt_guard = None
 CONFIG = ROOT / "drama_auto" / "config.json"
 PUBLISHED = ROOT / "drama_auto" / "published.json"
 WITA = timezone(timedelta(hours=8))
@@ -137,11 +142,17 @@ def upload(tok: str, video: Path, meta: dict, privacy: str) -> str:
     snippet = {"title": meta["title"][:100], "description": meta["description"][:4900],
                "tags": meta.get("tags", [])[:30], "categoryId": "24", "defaultLanguage": "id",
                "defaultAudioLanguage": "id"}
-    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True,
+              "containsSyntheticMedia": True}   # AI/synthetic content disclosure (animated + AI voices)
     size = video.stat().st_size
-    st, js, hd = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
-                      tok, body={"snippet": snippet, "status": status},
-                      headers={"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    for attempt_status in (status, {k: v for k, v in status.items() if k != "containsSyntheticMedia"}):
+        st, js, hd = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                          tok, body={"snippet": snippet, "status": attempt_status},
+                          headers={"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+        if st == 400 and "containsSyntheticMedia" in attempt_status:
+            log(f"WARN init 400 with containsSyntheticMedia, retrying without: {json.dumps(js)[:200]}")
+            continue
+        break
     loc = hd.get("Location") or hd.get("location")
     if st != 200 or not loc:
         raise SystemExit(f"Upload session failed (HTTP {st}): {json.dumps(js)[:400]}")
@@ -208,8 +219,31 @@ def main(argv=None) -> int:
     if meta["title"][:100].strip() in existing:
         log("Same title already on the channel -> skip (no double post).")
         return SKIPPED_DUPLICATE
+    pre = None
+    if yt_guard is not None:
+        try:
+            kind = "short" if str(epid).startswith("short_") else "long"
+            pre = yt_guard.preflight(
+                "pararel", kind, video, meta["title"], meta["description"], meta.get("tags", []), token=tok,
+                summary=str(meta.get("summary") or ""), variants=meta.get("title_variants") or [], seed=epid)
+            for note in pre.changed + pre.reasons:
+                log(f"guard: {note}")
+            if not pre.ok:
+                log(f"guard BLOCK {epid}: " + "; ".join(pre.reasons))
+                return SKIPPED_DUPLICATE
+            meta = dict(meta, title=pre.title, description=pre.description, tags=pre.tags)
+            yt_guard.jitter_sleep("schedule" if (os.environ.get("EVENT") == "schedule" or
+                                                 os.environ.get("GATED", "").lower() in ("1", "true", "yes")) else "")
+        except Exception as exc:  # noqa: BLE001  fail open
+            log(f"guard error ignored: {type(exc).__name__}")
+            pre = None
     vid = upload(tok, video, meta, c.get("privacy", "public"))
     url = f"https://youtu.be/{vid}"
+    if pre is not None:
+        try:
+            yt_guard.record(pre, vid, url)
+        except Exception as exc:  # noqa: BLE001
+            log(f"guard record failed: {type(exc).__name__}")
     log(f"UPLOADED {url}")
     rec = {"episode_id": epid, "video_id": vid, "url": url, "title": meta["title"],
            "published_wita": datetime.now(WITA).strftime("%Y-%m-%d %H:%M")}

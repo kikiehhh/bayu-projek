@@ -94,3 +94,6 @@ Karakter hantu: **Hantu Kenari** (hantu putih lucu, tanpa suara) muncul lewat la
 - Berhenti total: `"enabled": false` di `config.json`, commit ke `drama-yt`.
 - Hanya stop upload: `"upload_enabled": false`.
 - Jadwal dimatikan permanen: hapus/comment baris `schedule` di `.github/workflows/drama_yt.yml` di branch `main`.
+
+## Pengaman anti-konten-massal (3 Des 2026)
+`drama_publish.py` memanggil `yt_guard.py` sebelum upload: judul/deskripsi/tag dibanding 30 upload terakhir, batas harian (maks 2 episode + 2 Short, total 3), sidik jari video+audio (duplikat diblokir), jeda acak 0-150 dtk untuk run terjadwal, dan label konten AI (`containsSyntheticMedia=true`). Gagal-terbuka: error infrastruktur tidak menghentikan upload.

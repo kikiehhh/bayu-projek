@@ -32,3 +32,4 @@ drama_cache/
 !drama_auto/config.json
 drama_auto_build/
 drama_out/
+guard_state.local.json
