@@ -22,6 +22,9 @@ REAR_L = (-40, 820, 480, 1120)
 REAR_R = (1440, 820, 1980, 1120)
 
 # Default character slots for the rear POV (driver right, Indonesia LHT)
+# Side windows (door glass beside the A-pillars) — scenery scrolls through them (angkot_ride)
+SIDE_WINDOWS = [(6, 92, 112, 520), (1808, 92, 1914, 520)]
+
 POV_SLOTS = {
     "driver": 1460,
     "front": 560,     # front passenger
@@ -32,16 +35,40 @@ POV_SLOTS = {
 def set_angkot_dalam(p):
     """Rear-seat looking forward: cabin, windshield, dash, front headrests, A-pillars."""
     p.rect(0, 0, 1920, 1080, (36, 32, 38), None)
-    # headliner
-    p.rect(0, 0, 1920, 70, (28, 26, 30), INK, 4)
-    for x in range(80, 1900, 140):
-        p.line([(x, 8), (x, 62)], (50, 48, 54), 3)
-    # visor + sign
-    p.rect(660, 48, 1260, 108, (250, 206, 40), INK, 4, 12)
-    p.text(960, 78, "DILARANG NGUTANG!", 36, INK)
-    # A-pillars framing the windshield
-    p.poly([(0, 0), (150, 40), (120, 720), (0, 900)], (42, 38, 44), INK, 5)
-    p.poly([(1920, 0), (1770, 40), (1800, 720), (1920, 900)], (42, 38, 44), INK, 5)
+    # --- ROOF / headliner (the white roof cap of the exterior, seen from below): ribbed panels, dome lamps,
+    # roof speakers, grab rail, reggae trim line at the windshield header
+    p.rect(0, 0, 1920, 122, (222, 214, 200), INK, 4)
+    for x in range(-200, 2200, 160):      # ribs converge toward the vanishing point
+        p.line([(x, 0), (960 + (x - 960) * 0.80, 118)], (190, 182, 168), 4)
+    p.line([(0, 40), (1920, 40)], (200, 192, 178), 3)
+    for i, c in enumerate(REGGAE):          # reggae trim along the header
+        p.rect(0, 104 + i * 6, 1920, 110 + i * 6, c, None)
+    for cx in (440, 1480):                  # dome lamps (disco-coloured bulbs)
+        p.rect(cx - 70, 14, cx + 70, 60, (250, 248, 236), INK, 4, 14)
+        p.ell(cx, 37, 18, 14, (255, 236, 150), INK, 3)
+    for cx in (250, 1670):                  # ceiling speakers = the roof speakers from outside
+        p.rect(cx - 90, 12, cx + 90, 82, (36, 34, 40), INK, 4, 12)
+        p.ell(cx, 47, 30, 28, (84, 80, 90), INK, 3)
+        p.ell(cx, 47, 11, 10, (18, 16, 20), None)
+    p.rect(330, 84, 640, 94, (206, 206, 214), INK, 3, 5)      # grab rail
+    p.rect(1280, 84, 1590, 94, (206, 206, 214), INK, 3, 5)
+    for rx in (340, 630, 1290, 1580):
+        p.rect(rx - 4, 70, rx + 4, 86, (150, 150, 158), INK, 2)
+    # sign hangs from the header
+    p.rect(660, 126, 1260, 184, (250, 206, 40), INK, 4, 12)
+    p.text(960, 156, "DILARANG NGUTANG!", 36, INK)
+    p.line([(700, 122), (700, 128)], INK, 3)
+    p.line([(1220, 122), (1220, 128)], INK, 3)
+    # --- side windows (door glass) + door panels + pillars
+    for (a0, b0, a1, b1) in SIDE_WINDOWS:
+        p.rect(a0 - 6, b0 - 6, a1 + 6, b1 + 6, (60, 56, 64), INK, 5, 10)
+        p.rect(a0, b0, a1, b1, (150, 200, 230), None)
+    p.rect(0, 540, 150, 940, (122, 34, 44), INK, 5)          # door panels (same maroon as the seats)
+    p.rect(1770, 540, 1920, 940, (122, 34, 44), INK, 5)
+    p.rect(20, 700, 120, 744, (60, 20, 28), INK, 3, 8)       # door pull
+    p.rect(1800, 700, 1900, 744, (60, 20, 28), INK, 3, 8)
+    p.poly([(112, 118), (168, 126), (150, 720), (112, 720)], (46, 42, 48), INK, 5)
+    p.poly([(1808, 118), (1752, 126), (1770, 720), (1808, 720)], (46, 42, 48), INK, 5)
     # windshield opening (placeholder — angkot_ride paints the road)
     x0, y0, x1, y1 = WINDSHIELD
     p.rect(x0 - 16, y0 - 16, x1 + 16, y1 + 16, (60, 56, 64), INK, 6, 20)

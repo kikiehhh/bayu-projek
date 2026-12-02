@@ -90,6 +90,13 @@ def _title_cast(allc):
     return [c for c in allc if c not in SP.GHOSTS][:5]
 
 
+try:
+    import drama_sets_komplek as _SKM
+    SK_SCALED = dict(_SKM.SCALED_SETS)
+except Exception:   # noqa
+    SK_SCALED = {}
+
+
 def build_module(ep: dict, num: int, roster: dict, path: Path):
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
     import drama_auto_stage as ST
@@ -115,6 +122,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
         if sc.get("card"):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night else None, music=music))
+        ST.CUR_SET[0] = sc["set"]
         cast = list(sc["cast"])[:MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
@@ -166,7 +174,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
         for c in cast:
             x = pos[c]
             if c in entering:
-                x = -220 if pos[c] < 960 else 2140
+                x = -220 if sil_tgt.get(c, pos[c]) < 960 else 2140
                 if c in first_in:   # pick the side whose path crosses nobody already standing there
                     block = [pos[o] for o in cast if o != c and (o not in entering or first_in.get(o, 99) < first_in[c])]
                     lb = sum(1 for v in block if v < pos[c])
@@ -184,6 +192,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                         x = -220 if lb < rb else 2140
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+            if sc["set"] in SK_SCALED:       # cutaway stairwell: smaller characters so both floors fit
+                actors[c]["scale"] = SK_SCALED[sc["set"]]
+                actors[c]["y"] = 1000
             if sc["set"] == "angkot_dalam" and c not in set(sc.get("drive") or []):
                 sitting.add(c)
             if c in sitting:
@@ -205,6 +216,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide"), ("wait", 0.4)]
+        _fl = {"gedung_lantai1": "LANTAI 1", "gedung_lantai2": "LANTAI 2"}.get(sc["set"])
+        if _fl:       # BT-40 t749u: every floor announces itself (lift plate) so the viewer knows where we are
+            beats.append(("fx", "floor_label", None, 2.2, {"text": _fl, "wait": False}))
         safe = bool(ep.get("_safe_staging"))
         if safe:   # satpam re-render: every walk ends on the walker's own slot (slots never overlap)
             for lst in [sc.get("steps") or [], sc.get("intro") or []] + [l.get("after") or [] for l in sc.get("lines", [])] + \
@@ -268,6 +282,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
         else:
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
+        if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
+            beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scenes.append(dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))

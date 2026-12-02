@@ -314,7 +314,7 @@ def compile_episode(ep):
                 advance = b[4] if len(b) > 4 else True   # False: walk in parallel with the next beats
                 x0 = actor_x(S, cid, t)
                 S["walks"][cid].append((t, t + dur, x0, x1))
-                stride = STRIDE * PPU * R.CAST[cid]["height"]
+                stride = STRIDE * PPU * R.CAST[cid]["height"] * (1.0 if S["actors"][cid].get("view") else float(S["actors"][cid].get("scale") or 1.0))
                 # footstep at each contact (phase crosses 0 / 0.5)
                 prev = 0.0
                 for i in range(1, int(dur * 100) + 1):
@@ -507,7 +507,7 @@ def actor_y(S, cid, t):
 
 def actor_head_world(S, cid, t):
     A = S["actors"][cid]
-    k = PPU * R.CAST[cid]["height"]
+    k = PPU * R.CAST[cid]["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0))
     sit = A["pose"].at(t) in ("sit", "drive")
     return actor_x(S, cid, t), actor_y(S, cid, t) - (71.5 if sit else 80.5) * k
 
@@ -545,7 +545,8 @@ def body_half_width(cid, S=None):
     if S is not None and S.get("actors", {}).get(cid, {}).get("view") == "back":
         # rear POV: only the head and shoulders are drawn (the seat hides the body)
         return PPU * ch["height"] * float(S["actors"][cid].get("scale") or 1.0) * 9.0
-    return PPU * ch["height"] * (13.0 * ch["width"] + 8.0)
+    sc_ = float(S["actors"][cid].get("scale") or 1.0) if (S is not None and cid in S.get("actors", {}) and not S["actors"][cid].get("view")) else 1.0
+    return PPU * ch["height"] * sc_ * (13.0 * ch["width"] + 8.0)
 
 
 def _no_half_cut(S, cid, t, hx, hy, z0, fy):
@@ -917,7 +918,7 @@ def actor_state(S, cid, t):
     if isw:
         st["pose"] = "walk"
         st["dirn"] = dirn
-        st["phase"] = dist / (STRIDE * PPU * ch["height"])
+        st["phase"] = dist / (STRIDE * PPU * ch["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0)))
         st["sway"] = 0.0
         st["tail"] += -dirn * 6.0
         # ease the walk energy in/out
@@ -1361,7 +1362,9 @@ def render_scene(t, S, info=None):
         if gl is not None:
             an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
         else:
-            an = R.draw_character(fr, ident, round(PPU * z, 2), sx, sy, st)
+            _as = S["actors"][ident]
+            _k = 1.0 if _as.get("view") else float(_as.get("scale") or 1.0)
+            an = R.draw_character(fr, ident, round(PPU * z * _k, 2), sx, sy, st)
         anchors[ident] = an
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:

@@ -20,57 +20,44 @@ from drama_sets import set_warung
 
 REGGAE = ((226, 44, 44), (250, 206, 40), (40, 160, 70))
 
-# treads for the komplek stairs (world x range + foot y). Going UP = x increases, y decreases.
-# Characters plant on a tread; they never slide along a slope.
+# ------------------------------------------------------------------ stairs model (treads, never slope-sliding)
+def _mk_stairs(x0, w, n, rise, y0, ramp=34):
+    """Floor y0 for x < x0, then n treads of width w, each `rise` higher; the top tread continues to +inf.
+    Returns dict(floors=[(x_start, y)], bounds=[(x_edge, y_low, y_high)], ramp)."""
+    levels = [(-1e9, float(y0))] + [(x0 + i * w, y0 - rise * (i + 1)) for i in range(n)]
+    return dict(levels=levels, ramp=ramp, x0=x0, w=w, n=n, rise=rise, y0=y0, top=y0 - rise * n)
+
+
 STAIRS = {
-    "tangga": [
-        dict(x0=80,  x1=420, y=1000),
-        dict(x0=260, x1=600, y=958),
-        dict(x0=440, x1=780, y=916),
-        dict(x0=620, x1=960, y=874),
-        dict(x0=800, x1=1140, y=832),
-        dict(x0=980, x1=1320, y=790),
-        dict(x0=1160, x1=1500, y=748),
-        dict(x0=1340, x1=1720, y=706),
-        dict(x0=1520, x1=1900, y=664),
-    ]
+    "tangga": _mk_stairs(360, 128, 8, 42, 1000, ramp=40),         # gang -> teras rumah (characters at scale 1.0)
+    "gedung_tangga": _mk_stairs(500, 80, 10, 44, 1000, ramp=30),  # lantai 1 -> lantai 2 (characters at scale 0.62)
 }
+SCALED_SETS = {"gedung_tangga": 0.62}
 
 
 def foot_y(bg, x, y0, walking=False, phase=0.0):
-    """Foot world-y on a staircase. Y is discrete per tread, with a brief hop when stepping."""
-    steps = STAIRS.get(bg)
-    if not steps:
+    """Foot world-y on a staircase. Standing: snapped to a tread. Walking: the foot lifts onto the next tread
+    over the `ramp` px before each tread edge (smoothstep), so each stride lands on one tread."""
+    st = STAIRS.get(bg)
+    if not st:
         return y0
-    # which tread is this x on? use the tread whose x-range contains x, preferring the higher
-    # one once the character has crossed its front edge (no slope interpolation).
-    hits = [s for s in steps if s["x0"] <= x <= s["x1"]]
-    if not hits:
-        # off the stairs: nearest tread, or the default floor
-        near = min(steps, key=lambda s: min(abs(x - s["x0"]), abs(x - s["x1"])))
-        if x < steps[0]["x0"] or x > steps[-1]["x1"]:
-            return y0
-        return near["y"]
-    # if two treads overlap (they do, like real stairs in perspective), pick by a threshold:
-    # once x is past the mid-overlap, step onto the upper (later) tread.
-    hits.sort(key=lambda s: -s["y"])  # lower (bigger y) first
-    cur = hits[0]
-    if len(hits) > 1:
-        nxt = hits[-1]  # higher
-        mid = (max(cur["x0"], nxt["x0"]) + min(cur["x1"], nxt["x1"])) / 2
-        if x >= mid:
-            # hop during the crossing
+    lv = st["levels"]
+    ramp = st["ramp"]
+    # find the tread whose start is the last <= x
+    i = 0
+    for k, (xs, _y) in enumerate(lv):
+        if xs <= x:
+            i = k
+    cur = lv[i][1]
+    if i + 1 < len(lv):
+        nx, ny = lv[i + 1]
+        if x > nx - ramp:     # inside the ramp before the next edge
+            u = (x - (nx - ramp)) / ramp
             if walking:
-                span = max(20, (min(cur["x1"], nxt["x1"]) - mid))
-                u = min(1.0, max(0.0, (x - mid) / span))
-                hop = 16 * math.sin(math.pi * min(1.0, u * 1.4))
-                return nxt["y"] - hop
-            return nxt["y"]
-        if walking:
-            span = max(20, mid - max(cur["x0"], nxt["x0"]))
-            u = min(1.0, max(0.0, (mid - x) / span)) if False else 0
-        return cur["y"]
-    return cur["y"]
+                u = u * u * (3 - 2 * u)
+                return cur + (ny - cur) * u
+            return ny if u > 0.5 else cur
+    return cur
 
 
 def _night(p):
@@ -177,26 +164,12 @@ def _house(p, x, y, w, h, wall, roof, door, label, night=False, roof_h=90, extra
 
 
 def _angkot_parked(p, x, y, s=1.0):
-    """Side-view LAMBORGINI angkot, parked (or waiting at the stop). y = wheel contact."""
-    # body in world units, roughly 520x200 at s=1
-    x0, y0 = x, y
-    bw, bh = 520 * s, 165 * s
-    p.rect(x0, y0 - bh, x0 + bw, y0 - 40 * s, (30, 30, 34), INK, 4, 18)
-    for i, c in enumerate(REGGAE):
-        p.rect(x0 + 8 * s, y0 - bh + 30 * s + i * 28 * s, x0 + bw - 8 * s, y0 - bh + 58 * s + i * 28 * s, c, None)
-    p.text(x0 + bw * 0.48, y0 - bh + 78 * s, "LAMBORGINI", 36 * s, (255, 255, 255), stroke=3)
-    p.text(x0 + bw * 0.48, y0 - bh + 108 * s, "ANGKOT GOYANG", 16 * s, (250, 206, 40), font=FONT_BOLD, stroke=2)
-    # windows
-    for wx in (x0 + 30 * s, x0 + 130 * s, x0 + 230 * s, x0 + 330 * s):
-        p.rect(wx, y0 - bh + 8 * s, wx + 80 * s, y0 - bh + 55 * s, (160, 210, 240), INK, 3, 6)
-    # roof speakers
-    for sx in (x0 + 40 * s, x0 + 320 * s):
-        p.rect(sx, y0 - bh - 70 * s, sx + 140 * s, y0 - bh + 4 * s, (40, 36, 40), INK, 3, 8)
-        p.ell(sx + 70 * s, y0 - bh - 30 * s, 36 * s, 36 * s, (80, 76, 84), INK, 3)
-    # wheels
-    for cx in (x0 + 90 * s, x0 + 410 * s):
-        p.ell(cx, y0 - 40 * s, 38 * s, 38 * s, (26, 24, 26), INK, 3)
-        p.ell(cx, y0 - 40 * s, 14 * s, 14 * s, (170, 170, 176), INK, 2)
+    """The real LAMBORGINI angkot sprite (same art as the exterior shots), parked. x = left edge, y = road contact."""
+    import drama_angkot_art as AA
+    sc = 0.56 * s * p.k
+    spr = AA.angkot_sprite(sc, 0.0, lights=True)
+    px, py = int(x * p.k - 14 * sc), int(y * p.k - spr.height)
+    p.im.paste(spr, (px, py), spr)
 
 
 # ------------------------------------------------------------------ locations
@@ -304,42 +277,71 @@ def set_wc_umum(p):
     _lamp(p, 480, 860, _night(p))
 
 
+def _draw_stairs(p, name, c_top=(190, 182, 172), c_riser=(150, 142, 136), c_body=(170, 164, 156), solid=True):
+    st = STAIRS[name]
+    lv = st["levels"]
+    y0 = st["y0"]
+    if not solid:   # open stair: concrete stringer + individual treads, empty (dark) space underneath
+        xa, xb = st["x0"], st["x0"] + st["w"] * st["n"]
+        top = st["top"]
+        p.poly([(xa, y0), (xb, top), (xb, top + 54), (xa + 70, y0)], (126, 120, 114), INK, 4)
+        for i in range(1, len(lv) - 1):
+            xs, y = lv[i]
+            xe = lv[i + 1][0]
+            p.rect(xs, y + 8, xe, y + 24, (150, 142, 134), INK, 3)   # tread slab
+            p.rect(xs, y, xe + 2, y + 9, c_top, INK, 3)             # tread surface (feet stand on y)
+            p.rect(xe - 7, y, xe, lv[i + 1][1] + 0 if False else y + 44, (112, 106, 100), None)   # riser shadow
+        return
+    # solid stair body (concrete) down to the lower floor line
+    for i in range(1, len(lv)):
+        xs, y = lv[i]
+        xe = lv[i + 1][0] if i + 1 < len(lv) else 1920
+        p.rect(xs, y, xe, y0, c_body, INK, 3)
+    for i in range(1, len(lv)):
+        xs, y = lv[i]
+        xe = lv[i + 1][0] if i + 1 < len(lv) else 1920
+        p.rect(xs, y - 12, xe, y, c_top, INK, 3)                 # tread nosing (light)
+        p.rect(xs, y, xs + 10, lv[i - 1][1] if i > 1 else y0, c_riser, None)   # riser shadow
+
+
 def set_tangga(p):
-    """The komplek stairs connecting the gang (bottom left) to the upper terrace of houses."""
-    _sky(p, 400)
+    """Komplek stairs: the gang (bottom left) up to the terrace of houses (top right). Characters plant each tread."""
+    _sky(p, 640)
+    p.rect(0, 640, 1920, 1000, (214, 206, 194), None)
+    for bx in range(380, 1380, 200):      # back-lane wall with windows
+        p.rect(bx, 700, bx + 150, 830, (226, 218, 204), INK, 3)
+        p.rect(bx + 40, 730, bx + 110, 800, (170, 210, 230), INK, 3)
+    st = STAIRS["tangga"]
+    top = st["top"]
     # upper terrace + house tops
-    p.rect(1200, 200, 1920, 520, (176, 168, 158), None)
-    p.line([(1200, 200), (1920, 200)], INK, 4)
+    p.rect(1380, 190, 1920, top, (178, 170, 160), None)
     for i, (x, wall, roof, lab) in enumerate((
-        (1240, (250, 230, 140), (200, 80, 60), "BAYU"),
-        (1560, (210, 150, 90), (80, 140, 70), "UDIN"),
+        (1400, (250, 230, 140), (200, 80, 60), "BAYU"),
+        (1680, (210, 150, 90), (80, 140, 70), "UDIN"),
     )):
-        p.rect(x, 260, x + 280, 500, wall, INK, 4)
-        p.poly([(x - 10, 260), (x + 140, 190), (x + 290, 260)], roof, INK, 3)
-        _nameplate(p, x + 140, 246, lab, w=180)
-    # left: lower gang wall
-    p.rect(0, 620, 360, 1000, (200, 196, 188), INK, 4)
-    p.rect(40, 680, 160, 800, (170, 210, 230), INK, 3)
-    _nameplate(p, 180, 650, "GANG", w=160)
-    # the stairs themselves
-    steps = STAIRS["tangga"]
-    # side wall / stringer
-    p.poly([(80, 1080), (80, 1000), (1520, 664), (1900, 664), (1900, 1080)], (150, 142, 136), INK, 4)
-    for s in steps:
-        # tread (top) + riser
-        p.rect(s["x0"], s["y"] - 36, s["x1"], s["y"], (186, 178, 168), INK, 3)
-        p.rect(s["x0"], s["y"], s["x1"] - 20, s["y"] + 18, (150, 142, 136), INK, 3)
-    # handrail
-    p.line([(200, 960), (1700, 630)], (80, 80, 86), 8)
-    for x, y in ((280, 970), (560, 910), (860, 850), (1160, 790), (1460, 730), (1680, 680)):
-        p.rect(x - 5, y - 70, x + 5, y + 10, (80, 80, 86), INK, 2)
-    # pot + cat on a landing
-    p.rect(1680, 640, 1740, 680, (180, 70, 60), INK, 3)
-    p.ell(1710, 630, 30, 22, (70, 140, 80), INK, 3)
-    p.ell(400, 990, 20, 12, (40, 40, 42), INK, 2)
+        p.rect(x, 250, x + 240, top - 10, wall, INK, 4)
+        p.poly([(x - 10, 250), (x + 120, 180), (x + 250, 250)], roof, INK, 3)
+        _nameplate(p, x + 120, 238, lab, w=170)
+        p.rect(x + 80, top - 140, x + 160, top - 10, (80, 60, 50), INK, 3, 6)   # door at terrace level
+    # left: gang wall
+    p.rect(0, 560, 340, 1000, (200, 196, 188), INK, 4)
+    p.rect(40, 640, 160, 770, (170, 210, 230), INK, 3)
+    _nameplate(p, 170, 604, "GANG", w=160)
+    _draw_stairs(p, "tangga")
+    # handrail following the nosing line
+    pts = [(360, 960), (1384, top - 40)]
+    p.line(pts, (80, 80, 86), 8)
+    for k in range(1, 9):
+        x = 360 + k * 128
+        y = 1000 - 42 * k
+        p.rect(x - 4, y - 90, x + 4, y - 12, (80, 80, 86), INK, 2)
+    p.ell(230, 990, 20, 12, (40, 40, 42), INK, 2)
     _pavement(p, 1000)
     p.rect(700, 40, 1220, 100, (250, 206, 40), INK, 4, 10)
     p.text(960, 70, "TANGGA KOMPLEK", 36, INK)
+    # floor tags
+    p.text(180, 940, "GANG", 28, (90, 80, 70), font=FONT_BOLD)
+    p.text(1650, top + 60, "TERAS", 28, (90, 80, 70), font=FONT_BOLD)
 
 
 def set_rumah_bayu(p):
@@ -413,6 +415,187 @@ def set_rumah_bu_yati(p):
     _pavement(p); _lamp(p, 1700, 860, _night(p))
 
 
+# ------------------------------------------------------------------ GEDUNG: lantai 1 -> tangga -> lantai 2
+def _arrow(p, cx, cy, d="r", sz=22, fill=(30, 24, 22)):
+    """Drawn arrow (the sign font has no arrow glyphs). d: r / l / ur."""
+    if d == "r":
+        pts = [(cx - sz, cy - sz * .3), (cx, cy - sz * .3), (cx, cy - sz * .7), (cx + sz, cy), (cx, cy + sz * .7), (cx, cy + sz * .3), (cx - sz, cy + sz * .3)]
+    elif d == "l":
+        pts = [(cx + sz, cy - sz * .3), (cx, cy - sz * .3), (cx, cy - sz * .7), (cx - sz, cy), (cx, cy + sz * .7), (cx, cy + sz * .3), (cx + sz, cy + sz * .3)]
+    else:  # up-right diagonal
+        pts = [(cx - sz, cy + sz * .5), (cx - sz * .2, cy - sz * .2), (cx - sz * .5, cy - sz * .45), (cx + sz * .9, cy - sz * .9), (cx + sz * .45, cy + sz * .5), (cx + sz * .2, cy + sz * .2), (cx - sz * .5, cy + sz)]
+    p.poly(pts, fill, INK, 2)
+
+
+def _tile_floor(p, y, c1, c2):
+    p.rect(0, y, 1920, 1080, c1, None)
+    p.line([(0, y), (1920, y)], INK, 4)
+    for i, x in enumerate(range(-200, 2200, 160)):
+        p.poly([(x, y), (x + 80, y), (x + 80 - 60 + (x - 960) * 0.0, 1080), (x - 60, 1080)], c2, None) if i % 2 == 0 else None
+
+
+def _floor_sign(p, cx, cy, big, sub, fill=(30, 70, 140), w=420):
+    p.rect(cx - w / 2, cy - 80, cx + w / 2, cy + 80, fill, INK, 5, 14)
+    p.rect(cx - w / 2 + 10, cy - 70, cx + w / 2 - 10, cy + 70, shade(fill, 1.25), None, 0, 10)
+    p.text(cx, cy - 18, big, 76, (255, 255, 255), stroke=3)
+    p.text(cx, cy + 46, sub, 22, (250, 230, 140), font=FONT_BOLD)
+
+
+def _door(p, x, y1, w, h, c, label, glass=False):
+    p.rect(x, y1 - h, x + w, y1, c, INK, 5, 6)
+    if glass:
+        p.rect(x + 12, y1 - h + 14, x + w - 12, y1 - h * 0.45, (170, 214, 236), INK, 3, 4)
+    else:
+        p.rect(x + 18, y1 - h + 18, x + w - 18, y1 - h * 0.55, shade(c, 1.15), INK, 2, 4)
+    p.ell(x + w - 20, y1 - h * 0.45, 7, 7, (240, 210, 90), INK, 2)
+    p.rect(x + w / 2 - 44, y1 - h - 40, x + w / 2 + 44, y1 - h - 8, (250, 246, 230), INK, 3, 5)
+    p.text(x + w / 2, y1 - h - 24, label, 20, INK, font=FONT_BOLD)
+
+
+def _ceiling_lights(p, y, xs, on=True):
+    for x in xs:
+        p.rect(x - 90, y, x + 90, y + 18, (250, 250, 236) if on else (150, 150, 150), INK, 3, 6)
+
+
+def _corridor(p, wall, dado, floor1, floor2, ceil_y=130):
+    p.rect(0, 0, 1920, 1080, wall, None)
+    p.rect(0, 0, 1920, ceil_y, (236, 236, 228), None)
+    p.line([(0, ceil_y), (1920, ceil_y)], INK, 4)
+    p.rect(0, 640, 1920, 980, dado, None)          # lower tile dado
+    p.line([(0, 640), (1920, 640)], INK, 3)
+    _tile_floor(p, 960, floor1, floor2)
+    p.rect(0, 940, 1920, 962, (90, 84, 78), INK, 3)  # skirting
+    _ceiling_lights(p, ceil_y, (260, 760, 1260, 1700))
+
+
+def _ext_box(p, x, y):
+    p.rect(x, y, x + 40, y + 110, (210, 40, 40), INK, 3, 6)
+    p.rect(x + 8, y - 22, x + 32, y, (40, 40, 40), INK, 2)
+    p.text(x + 20, y + 40, "APAR", 11, (255, 255, 255), font=FONT_BOLD)
+
+
+def set_gedung_lantai1(p):
+    """Lantai 1 of the old building: lobby corridor, broken lift, the stairwell door at the RIGHT."""
+    _corridor(p, (238, 226, 196), (196, 210, 196), (186, 178, 166), (168, 160, 148))
+    _floor_sign(p, 420, 330, "LANTAI 1", "LOBI • ruang tunggu", (30, 70, 140))
+    _door(p, 90, 960, 190, 380, (150, 110, 70), "R.101")
+    # broken lift (center)
+    p.rect(700, 560, 920, 960, (150, 156, 164), INK, 5, 4)
+    p.line([(810, 560), (810, 960)], INK, 4)
+    p.rect(760, 470, 860, 540, (30, 30, 34), INK, 4, 6)
+    p.text(810, 505, "RUSAK", 24, (255, 80, 60), font=FONT_BOLD)
+    p.poly([(716, 700), (794, 700), (794, 720), (716, 770)], (250, 206, 40), INK, 2)
+    p.rect(940, 680, 990, 760, (60, 60, 66), INK, 3, 6)
+    p.ell(965, 706, 9, 9, (200, 60, 50), INK, 2)
+    p.text(810, 1010, "LIFT: pakai tangga!", 20, (110, 60, 40), font=FONT_BOLD)
+    _ext_box(p, 1080, 780)
+    # notice board
+    p.rect(1130, 440, 1330, 560, (150, 110, 70), INK, 4, 4)
+    p.rect(1142, 452, 1318, 548, (232, 224, 200), None)
+    for i, (x, c) in enumerate(((1155, (250, 220, 120)), (1210, (240, 150, 150)), (1262, (160, 210, 230)))):
+        p.rect(x, 464, x + 44, 520, c, INK, 2)
+    # stairwell door (right) with the arrow
+    _door(p, 1620, 960, 220, 420, (110, 120, 130), "TANGGA", glass=True)
+    p.rect(1380, 560, 1580, 650, (250, 206, 40), INK, 4, 10)
+    p.text(1450, 605, "TANGGA", 34, INK)
+    _arrow(p, 1550, 605, "r", 22)
+    p.poly([(1560, 640), (1640, 640), (1600, 690)], (250, 206, 40), INK, 3)
+    # plant
+    p.rect(1350, 880, 1400, 960, (140, 88, 60), INK, 3, 6)
+    for dx in (-40, -10, 20, 50):
+        p.ell(1375 + dx, 840, 26, 52, (60, 140, 76), INK, 3)
+
+
+def set_gedung_lantai2(p):
+    """Lantai 2: same building, new colours, the stairwell door at the LEFT (we just came up), window over the city."""
+    _corridor(p, (214, 232, 226), (240, 214, 170), (196, 188, 172), (176, 168, 152))
+    _door(p, 90, 960, 220, 420, (110, 120, 130), "TANGGA", glass=True)
+    p.rect(330, 560, 520, 650, (250, 206, 40), INK, 4, 10)
+    p.text(445, 605, "TANGGA", 32, INK)
+    _arrow(p, 360, 605, "l", 20)
+    _floor_sign(p, 980, 330, "LANTAI 2", "KANTOR • RUANG RAPAT", (170, 50, 70))
+    _door(p, 620, 960, 190, 380, (150, 110, 70), "R.201")
+    _door(p, 1240, 960, 190, 380, (150, 110, 70), "R.202")
+    # window over the city
+    p.rect(1500, 300, 1820, 700, (92, 100, 112), INK, 6, 6)
+    p.rect(1512, 312, 1808, 688, (150, 210, 242), None)
+    for bx, bh in ((1520, 160), (1590, 230), (1670, 130), (1730, 200)):
+        p.rect(bx, 688 - bh, bx + 60, 688, (110, 130, 160), INK, 2)
+    p.line([(1660, 312), (1660, 688)], (92, 100, 112), 5)
+    p.line([(1512, 500), (1808, 500)], (92, 100, 112), 5)
+    p.rect(1480, 700, 1840, 726, (200, 192, 180), INK, 4, 4)
+    _ext_box(p, 900, 780)
+    p.rect(1900, 0, 1920, 0, (0, 0, 0), None)
+
+
+def set_gedung_tangga(p):
+    """Cutaway of the stairwell (characters are drawn at scale 0.62 here so both floors fit):
+    lantai 1 on the left (feet y=1000), ten treads rising to the right, lantai 2 on the landing (feet y=560)."""
+    st = STAIRS["gedung_tangga"]
+    top, x0, n, w = st["top"], st["x0"], st["n"], st["w"]
+    xb = x0 + n * w
+    # back wall: two storeys
+    p.rect(0, 0, 1920, 1080, (230, 222, 204), None)
+    p.rect(0, 0, 1920, 560, (212, 230, 224), None)          # lantai 2 wall
+    p.rect(0, 392, 1920, 560, (240, 214, 170), None)         # lantai 2 dado
+    p.line([(0, 392), (1920, 392)], INK, 3)
+    p.rect(0, 770, 1920, 1000, (196, 210, 196), None)        # lantai 1 dado
+    p.line([(0, 770), (1920, 770)], INK, 3)
+    _ceiling_lights(p, 30, (300, 1000, 1600))
+    p.rect(0, 0, 1920, 30, (236, 236, 228), None)
+    # stairwell window
+    p.rect(820, 130, 1080, 340, (92, 100, 112), INK, 6, 6)
+    p.rect(832, 142, 1068, 328, (150, 210, 242), None)
+    for bx, bh in ((840, 90), (905, 150), (985, 110)):
+        p.rect(bx, 328 - bh, bx + 56, 328, (110, 130, 160), INK, 2)
+    p.line([(950, 142), (950, 328)], (92, 100, 112), 5)
+    # slabs: left of the void (over lantai 1) and the lantai-2 landing
+    p.rect(0, 560, x0, 612, (150, 144, 138), INK, 4)
+    p.rect(xb, 560, 1920, 612, (150, 144, 138), INK, 4)
+    p.rect(0, 960, 1920, 1080, (184, 176, 164), None)
+    p.line([(0, 1000), (1920, 1000)], INK, 4)
+    p.rect(0, 1000, 1920, 1080, (166, 158, 146), None)
+    for x in range(0, 1920, 160):
+        p.line([(x, 1000), (x - 40, 1080)], (146, 138, 126), 3)
+    # under-landing room + under-stair shadow
+    p.poly([(x0 + 70, 1000), (xb, top + 54), (xb, 1000)], (96, 90, 90), None)
+    p.rect(1500, 760, 1700, 1000, (120, 104, 84), INK, 5, 6)
+    p.text(1600, 720, "GUDANG", 24, INK, font=FONT_BOLD)
+    p.ell(1668, 890, 7, 7, (240, 210, 90), INK, 2)
+    # lantai 1 stuff (left)
+    _floor_sign(p, 250, 690, "LANTAI 1", "LOBI", (30, 70, 140), w=330)
+    _door(p, 40, 1000, 130, 210, (150, 110, 70), "R.101")
+    p.rect(310, 830, 480, 880, (250, 206, 40), INK, 3, 8)
+    p.text(385, 855, "TANGGA", 22, INK, font=FONT_BOLD)
+    _arrow(p, 452, 855, "r", 13)
+    # lantai 2 stuff (right of the void)
+    _floor_sign(p, 1500, 240, "LANTAI 2", "KANTOR", (170, 50, 70), w=380)
+    _door(p, 1700, 560, 130, 200, (150, 110, 70), "R.201")
+    p.rect(1450, 468, 1640, 510, (250, 206, 40), INK, 3, 8)
+    p.text(1530, 489, "KANTOR", 22, INK, font=FONT_BOLD)
+    _arrow(p, 1608, 489, "r", 13)
+    # left upper room (over lantai 1): guard rail at the void edge
+    _door(p, 120, 560, 130, 200, (150, 110, 70), "R.200")
+    # the stairs
+    _draw_stairs(p, "gedung_tangga", solid=False)
+    # handrail along the flight (behind the climber) + posts
+    rail_h = 170
+    p.line([(x0, 1000 - st["rise"] - rail_h), (xb, top - rail_h)], (70, 70, 78), 7)
+    for k in range(0, n + 1, 2):
+        xx = x0 + k * w
+        yy = 1000 - st["rise"] * (k + 1)
+        p.rect(xx - 4, yy - rail_h, xx + 4, yy, (70, 70, 78), INK, 2)
+    p.line([(xb, top - rail_h), (xb, top - rail_h + 0)], (70, 70, 78), 7)
+    # void-edge rail on the left slab
+    p.rect(x0 - 12, 560 - 150, x0, 560, (70, 70, 78), INK, 2)
+    p.line([(x0 - 6, 560 - 150), (x0 - 150, 560 - 150)], (70, 70, 78), 7)
+    # big arrows: climbing direction
+    p.text(1010, 900, "naik ke lantai 2", 28, (236, 226, 204), font=FONT_BOLD)
+    _arrow(p, 1210, 900, "ur", 18, (236, 226, 204))
+    p.text(960, 1050, "GEDUNG KOMPLEK  -  tangga lantai 1 ke lantai 2", 22, (90, 80, 70), font=FONT_BOLD)
+
+
+
 def set_komplek_map(p):
     """Illustrated plan of Komplek Gang Kenari. Every house is labeled by owner; every spot is named."""
     p.rect(0, 0, 1920, 1080, (232, 222, 200), None)
@@ -424,7 +607,7 @@ def set_komplek_map(p):
     p.rect(40, 140, 1880, 300, (70, 70, 76), INK, 4, 8)
     for x in range(80, 1800, 140):
         p.rect(x, 210, x + 60, 228, (250, 230, 140), None)
-    p.text(960, 160, "JALAN ANGKOT   →   rute Angkot LAMBORGINI", 24, (255, 255, 255), font=FONT_BOLD)
+    p.text(960, 160, "JALAN ANGKOT   -   rute Angkot LAMBORGINI", 24, (255, 255, 255), font=FONT_BOLD)
     # spots along the road
     def spot(x, y, w, h, fill, title, sub=""):
         p.rect(x, y, x + w, y + h, fill, INK, 4, 12)
@@ -446,7 +629,20 @@ def set_komplek_map(p):
     # stairs
     spot(820, 560, 280, 90, (186, 178, 168), "TANGGA", "naik ke rumah")
     for i in range(4):
-        p.rect(860, 630 - i * 14, 1060, 640 - i * 14, (150, 142, 136), INK, 2)
+        p.rect(1010 + i * 20, 640 - i * 12, 1090, 648 - i * 12, (150, 142, 136), INK, 2)
+
+    # GEDUNG (right of the gang): lantai 1 -> tangga -> lantai 2
+    p.rect(1180, 330, 1880, 640, (222, 212, 196), INK, 4, 10)
+    p.text(1530, 354, "GEDUNG KOMPLEK  •  3 shooting spot", 20, INK, font=FONT_BOLD)
+    p.rect(1210, 500, 1420, 610, (214, 232, 226), INK, 3, 8)
+    p.text(1315, 548, "LANTAI 1", 20, INK, font=FONT_BOLD)
+    p.text(1315, 576, "gedung_lantai1", 12, (70, 60, 50), font=FONT_BOLD)
+    p.rect(1650, 380, 1860, 490, (214, 232, 226), INK, 3, 8)
+    p.text(1755, 428, "LANTAI 2", 20, INK, font=FONT_BOLD)
+    p.text(1755, 456, "gedung_lantai2", 12, (70, 60, 50), font=FONT_BOLD)
+    p.poly([(1420, 590), (1470, 590), (1470, 560), (1520, 560), (1520, 530), (1570, 530), (1570, 500), (1620, 500), (1620, 470), (1650, 470), (1650, 490), (1630, 490), (1630, 520), (1580, 520), (1580, 550), (1530, 550), (1530, 580), (1480, 580), (1480, 610), (1420, 610)], (170, 164, 156), INK, 3)
+    p.text(1530, 650, "gedung_tangga: karakter naik anak tangga lantai 1 ke 2", 14, (80, 70, 60), font=FONT_BOLD)
+    p.line([(1100, 420), (1180, 420)], (120, 80, 60), 6)   # gang -> gedung entrance
 
     # houses row (upper terrace)
     houses = [
@@ -468,10 +664,10 @@ def set_komplek_map(p):
     # legend
     p.rect(40, 860, 1880, 1050, (250, 246, 230), INK, 4, 12)
     p.text(960, 890, "Cara pakai   •   tiap lokasi punya id tetap, dipilih sebagai shooting spot", 20, INK, font=FONT_BOLD)
-    legend = "jalan_angkot   gang   warung   pos_ronda   wc_umum   tangga   rumah_bayu   rumah_udin   rumah_suzuki   rumah_darmi   rumah_pak_rt   rumah_bu_yati"
+    legend = "jalan_angkot   gang   warung   pos_ronda   wc_umum   tangga   gedung_lantai1/tangga/lantai2   rumah_bayu   rumah_udin   rumah_suzuki   rumah_darmi   rumah_pak_rt   rumah_bu_yati"
     p.text(960, 940, legend, 16, (60, 50, 40), font=FONT_BOLD)
     p.text(960, 990, "Siapa tinggal di mana dicatat di world bible  •  tangga: karakter benar-benar naik/turun anak tangga (bukan geser)", 16, (80, 70, 60), font=FONT_BOLD)
-    p.text(1840, 80, "UTARA ↑", 16, (255, 255, 255), font=FONT_BOLD)
+    p.text(1840, 80, "UTARA ^", 16, (255, 255, 255), font=FONT_BOLD)
 
 
 KOMPLEK = {
@@ -479,6 +675,9 @@ KOMPLEK = {
     "gang": set_gang,
     "wc_umum": set_wc_umum,
     "tangga": set_tangga,
+    "gedung_lantai1": set_gedung_lantai1,
+    "gedung_tangga": set_gedung_tangga,
+    "gedung_lantai2": set_gedung_lantai2,
     "rumah_bayu": set_rumah_bayu,
     "rumah_udin": set_rumah_udin,
     "rumah_suzuki": set_rumah_suzuki,
@@ -491,6 +690,8 @@ SETS.update(KOMPLEK)
 
 ROOMS = {k: "outdoor" for k in KOMPLEK}
 ROOMS["wc_umum"] = "outdoor"
+for _k in ("gedung_lantai1", "gedung_tangga", "gedung_lantai2"):
+    ROOMS[_k] = "indoor"
 LAMPS = {k: (960, 200) for k in KOMPLEK}
 
 # Who lives / hangs out where (also mirrored in the world bible)
@@ -509,6 +710,9 @@ HANGOUTS = {
     "gang": ["bayu", "udin", "darmi"],
     "jalan_angkot": ["suzuki", "bayu", "udin"],
     "tangga": ["bayu", "udin", "darmi"],
+    "gedung_lantai1": ["bayu", "udin"],
+    "gedung_tangga": ["bayu", "udin"],
+    "gedung_lantai2": ["bayu", "udin"],
     "rumah_bayu": ["bayu"],
     "rumah_udin": ["udin"],
     "rumah_suzuki": ["suzuki"],

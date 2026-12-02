@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 BACK_FX = {"angkot_pass", "angkot_window", "angkot_ride", "ghost_shadow"}
-FRONT_FX = {"now_playing", "live_hud", "phone_dead", "zzz", "chase", "heart_count", "spray"}
+FRONT_FX = {"floor_label", "now_playing", "live_hud", "phone_dead", "zzz", "chase", "heart_count", "spray"}
 from pathlib import Path
 
 INK = (20, 16, 18)
@@ -29,86 +29,9 @@ def _font(path, size):
 
 # ------------------------------------------------------------------ the angkot
 def angkot_sprite(scale, t=0.0, lights=True):
-    """Side view of Mas Suzuki's colourful reggae angkot with two big roof speakers. Returns RGBA image
-    whose bottom-centre is the road contact point. Base size ~980x520 px at scale 1."""
-    Wd, Hd = int(1000 * scale) + 4, int(560 * scale) + 4
-    im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    s = scale
-    ox, base = 10 * s, Hd - 2
-
-    def R(x0, y0, x1, y1, fill, r=0, w=4):
-        d.rounded_rectangle([ox + x0 * s, base - y1 * s, ox + x1 * s, base - y0 * s], radius=int(r * s), fill=fill,
-                            outline=INK, width=max(1, int(w * s)))
-    beat = 0.5 + 0.5 * math.sin(t * 2 * math.pi * 2.1)
-    # body (bounces slightly to the bass)
-    bob = 4 * beat
-    by = 60 + bob
-    R(0, by, 980, by + 300, (30, 30, 34), 40, 6)
-    for i, c in enumerate(REGGAE):              # reggae stripes
-        R(6, by + 40 + i * 50, 974, by + 90 + i * 50, c, 4, 0)
-    # windows
-    for x0 in (60, 250, 440, 630):
-        R(x0, by + 190, x0 + 160, by + 285, (160, 210, 240), 10, 4)
-    R(800, by + 170, 960, by + 290, (170, 220, 245), 16, 4)            # windscreen / driver window
-    # driver (Mas Suzuki): ash-brown spiky wibu hair + ahoge, gaming headset, hands on a turning wheel
-    hx, hy = 880, by + 222
-    P = lambda x, y: (ox + x * s, base - y * s)  # noqa: E731
-    w_ = max(1, int(3 * s))
-    st_ = 22 * math.sin(t * 2 * math.pi / 2.7)
-    d.polygon([P(hx - 38, hy - 34), P(hx + 38, hy - 34), P(hx + 30, hy - 66), P(hx - 30, hy - 66)], fill=(214, 40, 52), outline=INK)  # red ONE HEART tee
-    d.ellipse([*P(hx - 30, hy + 34), *P(hx + 30, hy - 28)], fill=(196, 140, 98), outline=INK, width=w_)
-    spikes = [(-36, 0), (-52, 22), (-32, 26), (-44, 52), (-16, 40), (-10, 70), (6, 44), (22, 66), (24, 38), (50, 46),
-              (36, 18), (48, 4), (30, 10), (20, 24), (6, 14), (-8, 24), (-22, 12)]
-    d.polygon([P(hx + x, hy + y) for x, y in spikes], fill=(138, 116, 102), outline=INK)
-    for x, y in ((-52, 22), (-44, 52), (-10, 70), (22, 66), (50, 46)):
-        d.ellipse([*P(hx + x - 4, hy + y + 4), *P(hx + x + 4, hy + y - 4)], fill=(188, 172, 160))
-    d.line([P(hx - 2, hy + 66), P(hx + 8, hy + 90), P(hx + 22, hy + 88), P(hx + 16, hy + 78)], fill=(138, 116, 102), width=max(2, int(6 * s)))  # ahoge
-    d.arc([*P(hx - 38, hy + 44), *P(hx + 38, hy - 14)], 180, 360, fill=(28, 28, 32), width=max(2, int(8 * s)))
-    d.rounded_rectangle([*P(hx - 44, hy + 12), *P(hx - 28, hy - 14)], radius=int(5 * s), fill=(28, 28, 32))
-    d.rectangle([*P(hx - 40, hy + 4), *P(hx - 34, hy - 6)], fill=(60, 255, 140))
-    wc = (hx + 6, hy - 52)
-    d.ellipse([*P(wc[0] - 26, wc[1] + 26), *P(wc[0] + 26, wc[1] - 26)], outline=INK, width=max(2, int(6 * s)))
-    for ang in (90, 210, 330):
-        a_ = math.radians(ang + st_)
-        d.line([P(*wc), P(wc[0] + 24 * math.cos(a_), wc[1] + 24 * math.sin(a_))], fill=INK, width=max(1, int(3 * s)))
-    for base_a in (30, 150):
-        a_ = math.radians(base_a + st_)
-        cx_, cy_ = wc[0] + 26 * math.cos(a_), wc[1] + 26 * math.sin(a_)
-        d.ellipse([*P(cx_ - 8, cy_ + 8), *P(cx_ + 8, cy_ - 8)], fill=(196, 140, 98), outline=INK, width=w_)
-    # sign + route
-    # t735u: big funny "LAMBORGINI" (sic) on the side — the angkot's signature body text
-    fL = _font(_FD / "Poppins-ExtraBold.ttf", 78 * s)
-    d.text((ox + 490 * s, base - (by + 155) * s), "LAMBORGINI", font=fL, fill=(255, 255, 255), anchor="mm",
-           stroke_width=max(2, int(7 * s)), stroke_fill=INK)
-    f = _font(_FD / "Poppins-ExtraBold.ttf", 28 * s)
-    d.text((ox + 490 * s, base - (by + 100) * s), "ANGKOT GOYANG", font=f, fill=(250, 206, 40), anchor="mm",
-           stroke_width=max(1, int(3 * s)), stroke_fill=INK)
-    R(330, by + 300, 650, by + 345, (250, 206, 40), 10, 4)
-    d.text((ox + 490 * s, base - (by + 322) * s), "KENARI - PASAR", font=_font(_FD / "Poppins-Bold.ttf", 26 * s),
-           fill=INK, anchor="mm")
-    # two BIG speakers on the roof, cones pulsing with the beat
-    for x0 in (90, 640):
-        R(x0, by + 300, x0 + 250, by + 470, (40, 36, 40), 14, 5)
-        for cx, cy, rr in ((x0 + 125, by + 400, 56), (x0 + 125, by + 330, 20)):
-            r2 = rr * (1 + 0.12 * beat)
-            d.ellipse([ox + (cx - r2) * s, base - (cy + r2) * s, ox + (cx + r2) * s, base - (cy - r2) * s],
-                      fill=(80, 76, 84), outline=INK, width=max(1, int(4 * s)))
-            d.ellipse([ox + (cx - r2 * 0.35) * s, base - (cy + r2 * 0.35) * s, ox + (cx + r2 * 0.35) * s, base - (cy - r2 * 0.35) * s],
-                      fill=(20, 18, 22))
-    if lights:   # disco lamps on the roof edge
-        for i in range(8):
-            c = REGGAE[(i + int(t * 6)) % 3]
-            x = 60 + i * 120
-            d.ellipse([ox + (x - 12) * s, base - (by + 312) * s, ox + (x + 12) * s, base - (by + 288) * s], fill=c, outline=INK)
-    # wheels
-    for cx in (190, 790):
-        d.ellipse([ox + (cx - 75) * s, base - 150 * s, ox + (cx + 75) * s, base], fill=(26, 24, 26), outline=INK, width=max(1, int(4 * s)))
-        d.ellipse([ox + (cx - 34) * s, base - 109 * s, ox + (cx + 34) * s, base - 41 * s], fill=(170, 170, 176), outline=INK, width=max(1, int(3 * s)))
-        a = t * 14
-        d.line([ox + (cx + 30 * math.cos(a)) * s, base - (75 + 30 * math.sin(a)) * s, ox + (cx - 30 * math.cos(a)) * s,
-                base - (75 - 30 * math.sin(a)) * s], fill=INK, width=max(1, int(4 * s)))
-    return im
+    """LAMBORGINI angkot (v2 art lives in drama_angkot_art.py)."""
+    import drama_angkot_art as AA
+    return AA.angkot_sprite(scale, t, lights)
 
 
 def _music_notes(d, x, y, t, s, n=4):
@@ -242,6 +165,30 @@ def draw_back(frame, f, t, u, cam, bg):
                 sx0 = (i * 180 - t * 1400) % (ww + 200) - 100
                 db.line([sx0, yy, sx0 + 70 + i * 10, yy], fill=(255, 255, 255, 120), width=2)
             frame.paste(band, (int(p0[0]), int(p0[1])))
+        # side windows: buildings / poles / trees whizzing past (scroll outward, nearer = faster)
+        for wi, (a0, b0, a1, b1) in enumerate(getattr(SA, "SIDE_WINDOWS", [])):
+            p0, p1 = scr(a0, b0), scr(a1, b1)
+            ww, hh = int(p1[0] - p0[0]), int(p1[1] - p0[1])
+            if ww <= 4 or hh <= 4:
+                continue
+            band = Image.new("RGBA", (ww, hh), (0, 0, 0, 0))
+            db = ImageDraw.Draw(band)
+            for y in range(hh):
+                u_ = y / max(1, hh)
+                db.line([(0, y), (ww, y)], fill=(int(50 + 70 * u_), int(70 + 80 * u_), int(110 + 60 * u_)))
+            dirn = -1 if wi == 0 else 1
+            for layer_i, (spd, col, hmin, hmax, wmin) in enumerate(((60, (60, 66, 90), 0.25, 0.55, 40),
+                                                                   (240, (36, 40, 56), 0.35, 0.9, 30))):
+                rng_ = random.Random(10 + wi * 7 + layer_i)
+                period = ww * 2.2
+                for n in range(7):
+                    bx = (n * period / 7 + dirn * t * spd * z) % period - ww * 0.4
+                    wd_ = rng_.uniform(wmin, wmin * 2.2) * z
+                    hg_ = hh * rng_.uniform(hmin, hmax)
+                    db.rectangle([bx, hh - hg_, bx + wd_, hh], fill=col)
+                    if layer_i == 0:
+                        db.rectangle([bx + 6 * z, hh - hg_ + 8 * z, bx + 14 * z, hh - hg_ + 18 * z], fill=(255, 220, 140))
+            frame.paste(band, (int(p0[0]), int(p0[1])))
 
 
 
@@ -256,6 +203,23 @@ def draw_front(frame, f, t, u, anchors, fonts):
 
     def txt(xy, s, font, fill, stroke=5, anchor="mm"):
         d.text(xy, s, font=font, fill=fill[:3] + (A,), anchor=anchor, stroke_width=stroke, stroke_fill=INK + (A,))
+    if k == "floor_label":
+        # BT-40 t749u: lift-style floor plate ("LANTAI 2") that drops in when the characters arrive on a new floor
+        txt_ = str(p.get("text", "LANTAI 2"))[:14]
+        sub_ = str(p.get("label", ""))[:34]
+        slide = min(1.0, u * 6.0)
+        out_ = max(0.0, (u - 0.82) / 0.18)
+        y = -150 + 290 * (1 - (1 - slide) ** 3) - 260 * out_
+        w_ = 620
+        x0_, x1_ = W / 2 - w_ / 2, W / 2 + w_ / 2
+        d.rounded_rectangle([x0_, y, x1_, y + 150], radius=26, fill=(30, 70, 140, 255), outline=INK + (255,), width=6)
+        d.rounded_rectangle([x0_ + 12, y + 12, x1_ - 12, y + 138], radius=18, outline=(250, 206, 40, 255), width=3)
+        d.polygon([(x0_ + 50, y + 100), (x0_ + 90, y + 40), (x0_ + 130, y + 100)], fill=(250, 206, 40, 255), outline=INK + (255,))
+        d.text((W / 2 + 40, y + (62 if sub_ else 76)), txt_, font=_font(FT, 92), fill=(255, 255, 255, 255), anchor="mm",
+               stroke_width=5, stroke_fill=INK + (255,))
+        if sub_:
+            d.text((W / 2 + 40, y + 118), sub_, font=_font(FB, 26), fill=(250, 230, 140, 255), anchor="mm")
+        return
     if k == "now_playing":
         label = str(p.get("text", ""))[:48]
         slide = min(1.0, u * 5)

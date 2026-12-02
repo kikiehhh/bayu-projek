@@ -7,9 +7,18 @@ SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "g
           "scream_f", "heartbeat", "run_steps"}
 DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
-         "speed", "punch", "chase", "heart_count", "spray"}
+         "speed", "punch", "chase", "heart_count", "spray", "floor_label"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
+# BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
+SET_X = {
+    "gedung_tangga": {"lantai1": 260, "tangga_bawah": 520, "tangga_tengah": 920, "tangga_atas": 1290, "lantai2": 1720},
+    "tangga": {"gang_bawah": 220, "tangga_tengah": 900, "teras_atas": 1700},
+    "gedung_lantai1": {"tangga": 1700},
+    "gedung_lantai2": {"tangga": 160},
+}
+CUR_SET = [None]
+POS_NAMES = set(POS_NAMES) | {n for d in SET_X.values() for n in d}
 EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
 
@@ -29,6 +38,9 @@ def resolve_x(to, pos, who=None, occ=None):
     character: if the named spot is taken, the walker goes to its own slot, else to the free spot
     farthest from everybody (BT-40: silent 'walk' steps used to stack characters at x=960)."""
     xs = sorted(pos.values()) or [960]
+    sx_ = SET_X.get(CUR_SET[0], {})
+    if to in sx_:
+        return float(sx_[to])
     x = {"left": xs[0], "right": xs[-1], "center": 960, "mid": 960, "off_left": -260, "off_right": 2180}.get(to, 960)
     if occ is None or to in ("off_left", "off_right"):
         return x
