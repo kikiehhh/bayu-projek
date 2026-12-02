@@ -333,6 +333,40 @@ BACKUP_CAST = {
 }
 CAST.update(BACKUP_CAST)
 
+
+def _apply_cast_looks(path=None):
+    """Owner/Loki look overrides: drama_auto/cast_looks.json {"looks": {id: {base?, name?, hair:[r,g,b], head_wear, ...}}}.
+    Unknown ids become new characters copied from `base` (default "udin"); list colours become tuples.
+    A broken file never breaks rendering."""
+    import json as _json
+    p = Path(path) if path else Path(__file__).resolve().parent / "drama_auto" / "cast_looks.json"
+    if not p.is_file():
+        return 0
+    try:
+        looks = (_json.loads(p.read_text()) or {}).get("looks") or {}
+    except Exception:  # noqa
+        return 0
+    n = 0
+    for cid, spec in looks.items():
+        if not isinstance(spec, dict) or not str(cid).replace("_", "").isalnum():
+            continue
+        spec = dict(spec)
+        base_id = spec.pop("base", None) or ("udin" if cid not in CAST else cid)
+        base = dict(CAST.get(cid) or CAST.get(base_id) or CAST["udin"])
+        for k, v in spec.items():
+            if isinstance(v, list) and v and all(isinstance(x, (int, float)) for x in v):
+                v = tuple(int(x) for x in v)
+            if v is None:
+                base.pop(k, None)
+            else:
+                base[k] = v
+        CAST[cid] = base
+        n += 1
+    return n
+
+
+_apply_cast_looks()
+
 # expression table: eye open, pupil r, brow (lift, tilt), default mouth
 EXPR = {
     "normal": dict(eye=1.0, pup=1.55, brow=(0, 0), mouth="smile0"),

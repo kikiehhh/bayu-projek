@@ -153,6 +153,27 @@ def est_seconds(ep: dict) -> float:
     return t
 
 
+def _owner_brief(cfg: dict, ep_num: int) -> str:
+    """One-episode owner brief set by Loki: config episode_briefs["epNN"] = {idea, sets, cast, title_idea, notes}."""
+    b = (cfg.get("episode_briefs") or {}).get(f"ep{ep_num:02d}")
+    if not b:
+        return ""
+    if isinstance(b, str):
+        b = {"idea": b}
+    parts = []
+    if b.get("idea"):
+        parts.append(f"Ide/kejadian: {str(b['idea'])[:800]}")
+    if b.get("sets"):
+        parts.append("Lokasi syuting WAJIB dipakai (id set): " + ", ".join(map(str, b["sets"]))[:300])
+    if b.get("cast"):
+        parts.append("Pemeran yang WAJIB tampil (id): " + ", ".join(map(str, b["cast"]))[:300])
+    if b.get("title_idea"):
+        parts.append(f"Ide judul (boleh diolah, tetap tanpa spoiler): {str(b['title_idea'])[:120]}")
+    if b.get("notes"):
+        parts.append(f"Catatan: {str(b['notes'])[:600]}")
+    return ("PERMINTAAN PEMILIK UNTUK EPISODE INI (prioritas tinggi, tetap patuhi ATURAN SERIAL): " + " | ".join(parts)) if parts else ""
+
+
 def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
     import drama_world as Wd
     cfg, roster, log_ = load("config.json"), load("roster.json")["cast"], load("episodes_log.json")
@@ -194,6 +215,7 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
         "Balas HANYA dengan JSON valid sesuai skema.")
     user = f"""SERIAL: {cfg['series']} (channel {cfg.get('channel_name', '')}). Episode ke-{ep_num}.
 ATURAN SERIAL: {cfg.get('notes_for_writer', '')}
+{_owner_brief(cfg, ep_num)}
 
 {world}
 
