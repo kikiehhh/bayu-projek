@@ -303,7 +303,7 @@
     {
       "id": "ep10",
       "title": "Bisakah Bayu Menggantikan Bu Darmi Mengurus Kosan Seharian?",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "darmi",
         "bayu",
@@ -332,7 +332,8 @@
         "title": "Sehari Jadi Ibu Kos",
         "index": 1,
         "total": 3
-      }
+      },
+      "url": "https://youtu.be/_nw7UpYKZU0"
     }
   ]
 }
