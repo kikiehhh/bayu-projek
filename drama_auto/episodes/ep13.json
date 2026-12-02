@@ -162,7 +162,7 @@
       "lines": [
         {
           "who": "suzuki",
-          "text": "Naik, naik! Angkot Goyang siap berangkat! Mau ke mana, Bang?",
+          "text": "Naik, naik, Cong! Angkot Goyang la siap berangkat! Mau ke mana, Cong?",
           "emo": "happy",
           "gesture": "wave_r",
           "dir": "energik, keras",
@@ -182,7 +182,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Gedung tua? Berani juga. Tenang, aku Suzuki, sopir sekaligus DJ jalanan!",
+          "text": "Gedung tua? Berani juga bâ'na. Tenang, engkok Suzuki, sopir sekaligus DJ jalanan!",
           "emo": "smug",
           "gesture": "akimbo",
           "dir": "bangga",
@@ -202,7 +202,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Biar konsentrasi, Dek. Pegangan ya, aku nyetirnya agak ngebut.",
+          "text": "Biar konsentrasi, Cong. Pegangan ya, engkok nyetirnya agak ngebut, la!",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "santai tapi heboh",
@@ -323,7 +323,7 @@
       "lines": [
         {
           "who": "suzuki",
-          "text": "Biar nggak tegang, kita nyalain salon dulu! Volume mentok!",
+          "text": "Biar ta' tegang, kita nyalain salon dulu! Volume mentok, Cong!",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "heboh",
@@ -364,7 +364,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Eh, salah lagu! Ini lagu kawinan tetangga!",
+          "text": "Ma'! Salah lagu! Ini lagu kawinan tetangga, Cong!",
           "emo": "shock",
           "gesture": "shock",
           "dir": "panik, keras",
@@ -413,7 +413,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Eh, salah lagi! Ini lagu senam ibu-ibu kompleks!",
+          "text": "Aduh, salah lagi! Ini lagu senam ibu-ibu kompleks, la!",
           "emo": "worried",
           "gesture": "facepalm_r",
           "dir": "malu tapi heboh",
@@ -453,7 +453,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Yang ini drop-nya cuma dua detik. Mahal soalnya!",
+          "text": "Yang ini drop-nya cuma dua detik. Mahal, Cong, mahal!",
           "emo": "smug",
           "gesture": "point_r",
           "dir": "bangga ngawur",
@@ -463,7 +463,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Oke, final! Funkot paling ugal-ugalan se-Gang Kenari!",
+          "text": "Oke, final! Funkot paling ugal-ugalan se-Gang Kenari, Cong!",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "semangat",
@@ -507,7 +507,7 @@
         },
         {
           "who": "suzuki",
-          "text": "HAH? GEDUNG APA, BANG?",
+          "text": "HAH? GEDUNG APA, CONG?",
           "emo": "shock",
           "gesture": "scratch_r",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
@@ -527,7 +527,7 @@
         },
         {
           "who": "suzuki",
-          "text": "OH, GEDUNG SATE? JAUH ITU, BANG!",
+          "text": "OH, GEDUNG SATE? JAUH ITU, CONG!",
           "emo": "happy",
           "gesture": "explain",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
@@ -557,7 +557,7 @@
         },
         {
           "who": "suzuki",
-          "text": "JANGAN MUNTAH DI SALON, DEK! SALONNYA LEBIH MAHAL DARI ANGKOTNYA!",
+          "text": "JANGAN MUNTAH DI SALON, CONG! SALONNYA LEBIH MAHAL DARI ANGKOTNYA!",
           "emo": "shock",
           "gesture": "point_l",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
@@ -587,7 +587,7 @@
         },
         {
           "who": "suzuki",
-          "text": "PENUMPANG DELAPAN? BAYAR SEMUA YA, BANG!",
+          "text": "PENUMPANG DELAPAN? BAYAR SEMUA YA, CONG!",
           "emo": "smug",
           "gesture": "akimbo",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
@@ -607,7 +607,7 @@
         },
         {
           "who": "suzuki",
-          "text": "ABANG YOUTUBER? SUBSCRIBE CHANNEL AKU JUGA, BANG!",
+          "text": "BÂ'NA YOUTUBER? SUBSCRIBE CHANNEL ENGKOK JUGA, CONG!",
           "emo": "happy",
           "gesture": "point_r",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
@@ -627,7 +627,7 @@
         },
         {
           "who": "suzuki",
-          "text": "DJ SUZUKI OFFICIAL! SUBSCRIBERNYA TIGA RIBU!",
+          "text": "DJ SUZUKI OFFICIAL! SUBSCRIBERNYA TIGA RIBU, LA!",
           "emo": "smug",
           "gesture": "fist_up",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang, bangga",
@@ -667,7 +667,7 @@
         },
         {
           "who": "suzuki",
-          "text": "ORGANIK KAYAK SAYUR, BANG?",
+          "text": "ORGANIK? KAYAK SAYUR, CONG?",
           "emo": "normal",
           "gesture": "scratch_r",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang, bingung",
@@ -717,7 +717,7 @@
         },
         {
           "who": "suzuki",
-          "text": "PEGANGAN! AKU MAU NGEDRIFT!",
+          "text": "PEGANGAN, CONG! ENGKOK MAU NGEDRIFT!",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "BERTERIAK keras karena musik angkot sangat kencang",
