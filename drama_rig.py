@@ -1267,6 +1267,27 @@ def prop_sprite(kind, ppu, var=0):
             cv.line([(-10.2, yy), (-4.0, yy)], (140, 140, 150), 0.3)
         cv.rrect(3, -5.5, 11, -1.8, 0.5, (226, 48, 48))  # COD sticker
         return cv.finish(outline=0.8, pivot=(0, 0))
+    if kind == "cat":
+        # small orange tabby, sitting; pivot at the chest so it sits in the arms / at the hip
+        fur, fur2, pink = (226, 148, 64), (240, 200, 140), (236, 160, 160)
+        cv = Cv(-11, -18, 13, 6, ppu)
+        cv.line([(6, -2), (10, -6), (11, -11)], fur, 1.6)
+        cv.ell(1.0, -2.5, 6.2, 5.0, fur)
+        cv.ell(1.5, -1.5, 4.0, 3.2, fur2)
+        cv.ell(-2.0, -10.0, 5.0, 4.6, fur)
+        cv.poly([(-6.4, -12.0), (-5.6, -16.4), (-3.2, -13.2)], fur)
+        cv.poly([(-6.2, -12.4), (-5.5, -15.4), (-4.0, -13.0)], pink)
+        cv.poly([(1.2, -13.0), (2.8, -16.2), (3.8, -11.8)], fur)
+        cv.poly([(1.6, -13.0), (2.7, -15.4), (3.4, -12.0)], pink)
+        cv.ell(-4.0, -10.2, 0.7, 0.9, (30, 24, 20))
+        cv.ell(-1.0, -10.2, 0.7, 0.9, (30, 24, 20))
+        cv.ell(-3.8, -10.5, 0.25, 0.3, (255, 255, 255))
+        cv.ell(-0.8, -10.5, 0.25, 0.3, (255, 255, 255))
+        cv.poly([(-2.7, -8.8), (-2.0, -8.2), (-1.3, -8.8)], (220, 100, 110))
+        cv.line([(-2.8, -7.3), (-2.0, -7.7), (-1.2, -7.3)], (80, 40, 40), 0.25)
+        cv.ell(-2.5, 1.5, 1.6, 1.2, fur2)
+        cv.ell(2.0, 1.6, 1.6, 1.2, fur2)
+        return cv.finish(outline=0.55, pivot=(0, 0))
     raise KeyError(kind)
 
 
@@ -1841,6 +1862,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             elif prop == "senter":
                 p = prop_sprite("senter", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 0.8))
+            elif prop == "cat":
+                p = prop_sprite("cat", kk)
+                _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 2.0))
         h = hand_sprite(cid, kk, kind)
         _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
     return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6 + head_dy)}

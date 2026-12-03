@@ -159,7 +159,14 @@ def world_context(cast_ids, max_events=8) -> str:
     for cid, c in b.get("characters", {}).items():
         if cid in cast_ids or cid in ("bayu", "darmi", "karto", "dewi"):
             m = "; ".join(c.get("memory", [])[-4:])
-            mem.append(f"- {cid}: INGAT: {m}. INGIN: {c.get('wants', '-')}. TAKUT: {c.get('fears', '-')}")
+            bits = []
+            if c.get("personality"):
+                bits.append(f"SIFAT: {c['personality']}")
+            if m:
+                bits.append(f"INGAT: {m}")
+            bits.append(f"INGIN: {c.get('wants', '-') or '-'}")
+            bits.append(f"TAKUT: {c.get('fears', '-') or '-'}")
+            mem.append(f"- {cid}: " + ". ".join(bits))
     out.append("INGATAN & KEINGINAN KARAKTER (harus konsisten, jangan lupa kejadian lalu):\n" + "\n".join(mem))
     rels = [f"{k.replace('|', ' & ')}: {v}" for k, v in b.get("relations", {}).items()]
     out.append("HUBUNGAN: " + "; ".join(rels[-14:]))

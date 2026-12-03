@@ -82,6 +82,8 @@ def _prop_for(cid, gesture):
         return "eslilin"
     if gesture.startswith("phone"):
         return "phone_rec" if gesture == "phone_r" and cid == "bayu" else "phone"
+    if cid == "cindy":
+        return "cat"
     return "phone" if cid == "bayu" else None
 
 

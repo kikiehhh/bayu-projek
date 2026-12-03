@@ -27,7 +27,7 @@
       "tier": "main",
       "age": 52,
       "role": "Ibu kos, pemilik Kos Darmi",
-      "bio": "Galak, judes, perhitungan, hafal tanggal jatuh tempo semua anak kos. Aslinya peduli. Sekarang dapat bagi hasil 60% usaha es lilin Pak Karto.",
+      "bio": "Galak tapi jago ngatur kos. Hafal tanggal jatuh tempo semua anak kos, aslinya peduli. Sekarang dapat bagi hasil 60% usaha es lilin Pak Karto.",
       "catchphrases": [
         "Token bunyi lagi?!",
         "BAYUUU!",
@@ -45,9 +45,9 @@
       "tier": "main",
       "age": 58,
       "role": "Suami Bu Darmi, pensiunan satpam, juragan es lilin",
-      "bio": "Santai, kalem, humoris, suka peribahasa ngawur. Punya usaha rahasia es lilin di freezer gudang.",
+      "bio": "Suka bikin jokes bapak-bapak yang garing tapi lucu, bikin orang heran. Santai, urus usaha rahasia es lilin di freezer gudang.",
       "catchphrases": [
-        "Sabar to, Bu...",
+        "Itu jokes bapak-bapak, to...",
         "Nggih, Bu...",
         "Ngopi dulu, ngopi."
       ],
@@ -64,10 +64,10 @@
       "tier": "main",
       "age": 23,
       "role": "Anak kos kamar 2, admin olshop",
-      "bio": "Kepo, ceria, ratu gosip kos, penakut tapi selalu ikut. Suka es lilin kacang ijo.",
+      "bio": "Canggungan orangnya, tapi tingkahnya lucu. Anak kos kamar 2, admin olshop; sering ikut-ikutan meski kaku.",
       "catchphrases": [
-        "Eh, tau nggak?",
-        "Ih, Bu...",
+        "Aduh, aku kaku ya...",
+        "Ih, malunya...",
         "Aku ikut juga deh!"
       ],
       "voice": "Laomedeia",
@@ -82,7 +82,7 @@
       "tier": "backup",
       "age": 48,
       "role": "Tetangga sebelah, biang gosip se-RT",
-      "bio": "Tahu semua kabar sebelum kejadian. Hobi nongkrong di tukang sayur, sahabat-sekaligus-saingan Bu Darmi. Semua info selalu 'katanya'.",
+      "bio": "Sumber gosip, mulutnya ember. Tahu semua kabar sebelum kejadian, sahabat-sekaligus-saingan Bu Darmi. Semua info selalu 'katanya'.",
       "catchphrases": [
         "Eh, eh, udah denger belum?",
         "Katanya lho, ya... katanya!",
@@ -98,11 +98,11 @@
       "tier": "backup",
       "age": 60,
       "role": "Juragan kos sebelah (Kos Gondo), saingan pelit Bu Darmi",
-      "bio": "Pelit kelas berat, suka pamer, selalu cari cara merebut anak kos Bu Darmi dengan promo-promo akal-akalan.",
+      "bio": "Suka marketing, nawarin ini itu, mulutnya nggak ada rem. Juragan Kos Gondo, saingan Bu Darmi, selalu ada promo akal-akalan.",
       "catchphrases": [
-        "Gratis? Di dunia ini nggak ada yang gratis!",
-        "Kos saya ada wifinya, lho...",
-        "Hitung-hitungan itu penting!"
+        "Ada promo spesial, lho!",
+        "Monggo, ditawarin dulu...",
+        "Kos saya ada wifinya, lho..."
       ],
       "voice": "Algenib",
       "voice_style": "Kamu bapak-bapak juragan kos umur enam puluh yang pelit dan suka pamer; suara berat, agak serak, bicara lambat penuh perhitungan dan sok berwibawa, sesekali tertawa licik pendek. Bicara natural seperti orang Indonesia asli.",
@@ -114,11 +114,11 @@
       "tier": "backup",
       "age": 30,
       "role": "Driver ojol langganan gang",
-      "bio": "Ramah, sabar, selalu bawa kabar dari jalanan. Sering jadi korban order fiktif anak kos, tapi tetap senyum.",
+      "bio": "Driver ojol langganan gang, tapi sering kesasar. Tetap berusaha antar sampai tujuan.",
       "catchphrases": [
-        "Sesuai aplikasi ya, Kak!",
-        "Bintang limanya, ya!",
-        "Saya udah di depan, Kak!"
+        "Lokasinya di mana, ya, Kak?",
+        "Bentar, saya muter dulu, Kak!",
+        "Salah gang lagi, maaf Kak!"
       ],
       "voice": "Achird",
       "voice_style": "Kamu driver ojek online Indonesia umur tiga puluh, ramah, sopan dan sabar; bicara santai dengan logat Jawa ringan, nada bersahabat dan sedikit capek. Bicara natural seperti orang Indonesia asli.",
@@ -130,11 +130,11 @@
       "tier": "backup",
       "age": 20,
       "role": "Anak kos baru kamar 5, mahasiswi super lebay",
-      "bio": "Drama queen: masalah kecil jadi tragedi. Sering curhat panjang, gampang nangis dan gampang ketawa lagi.",
+      "bio": "Pick-me, alay, caper terus. Mahasiswi anak kos kamar 5, selalu cari perhatian.",
       "catchphrases": [
-        "Ya ampun, hidup aku hancur!",
-        "Aku tuh nggak kuat, tau nggak?!",
-        "Pokoknya ini hari terburuk sepanjang masa!"
+        "Aku mah support banget, tapi...",
+        "Ih, kenapa nggak ada yang perhatiin aku?",
+        "Aku di sini aja ya, tapi kelihatan dong!"
       ],
       "voice": "Autonoe",
       "voice_style": "Kamu mahasiswi Indonesia umur dua puluh yang sangat dramatis dan lebay; bicara dengan emosi berlebihan, kadang merengek, kadang berbisik tragis, logat Jakarta. Suara muda dan cerah tapi tidak cempreng. Bicara natural seperti orang Indonesia asli.",
@@ -146,11 +146,11 @@
       "tier": "backup",
       "age": 78,
       "role": "Kakek pensiunan, warga paling sepuh di gang",
-      "bio": "Pendengarannya kurang, sering salah dengar dan nyambung ke cerita zaman dulu. Bijak tapi ngawur.",
+      "bio": "Penasihat handal. Kakek pensiunan, warga paling sepuh di gang; sering dimintai nasihat.",
       "catchphrases": [
-        "Hah? Opo?",
-        "Jaman Mbah dulu...",
-        "Wis, wis, sing sabar."
+        "Coba dengarkan Mbah...",
+        "Wis, wis, Mbah kasih tahu.",
+        "Jaman Mbah dulu..."
       ],
       "voice": "Enceladus",
       "voice_style": "Kamu kakek Jawa umur tujuh puluh delapan; suara tua, pelan, sedikit bergetar dan berdesah, bicara lambat dengan logat Jawa medok, sering bingung tapi hangat. Bicara natural seperti orang Indonesia asli.",
@@ -162,11 +162,11 @@
       "tier": "backup",
       "age": 50,
       "role": "Ketua RT, suka rapat dan pengumuman",
-      "bio": "Serius, birokratis, semua harus lewat musyawarah dan stempel. Diam-diam fans berat vlog Bayu.",
+      "bio": "Berkarisma, jujur, anti korupsi. Ketua RT, diam-diam fans berat vlog Bayu.",
       "catchphrases": [
-        "Sesuai hasil musyawarah warga...",
-        "Mohon perhatian, bapak-ibu!",
-        "Nanti kita bahas di rapat."
+        "Jujur itu harga mati!",
+        "Anti korupsi, mulai dari RT!",
+        "Mohon perhatian, bapak-ibu!"
       ],
       "voice": "Charon",
       "voice_style": "Kamu ketua RT Indonesia umur lima puluh yang serius dan resmi; suara bapak-bapak yang jelas, mantap, berwibawa, bicara seperti memberi pengumuman, sesekali kaku. Bicara natural seperti orang Indonesia asli.",
@@ -178,9 +178,9 @@
       "tier": "backup",
       "age": 35,
       "role": "Tukang bakso keliling asal Sunda",
-      "bio": "Ceria, ramah, suka ngutang-in pelanggan, tahu semua rahasia gang karena lewat tiap sore.",
+      "bio": "Lucu, ngelawak terus orangnya. Tukang bakso keliling asal Sunda, tahu banyak kabar gang karena lewat tiap sore.",
       "catchphrases": [
-        "Baksooo! Mangga, mangga!",
+        "Awas, baksonya lucu, euy!",
         "Atuh, Neng, kumaha?",
         "Teu nanaon, bayarnya besok aja."
       ],
@@ -194,11 +194,11 @@
       "tier": "backup",
       "age": 24,
       "role": "Anak kos kamar 4, maniak gym",
-      "bio": "Semua masalah dijawab dengan olahraga dan protein. Pamer otot, tapi takut kecoa.",
+      "bio": "Suka keributan: di mana ada ribut, di situ ada dia. Anak kos kamar 4, maniak gym, tapi langsung muncul begitu ada drama.",
       "catchphrases": [
-        "Protein dulu, bro!",
-        "Ini namanya disiplin, bro!",
-        "Satu set lagi!"
+        "Woy, di sini ada ribut?!",
+        "Yang ribut di mana, bro?!",
+        "Aku ikut, bro!"
       ],
       "voice": "Orus",
       "voice_style": "Kamu cowok Indonesia umur dua puluh empat yang maniak gym; suara laki-laki tegas dan bersemangat, bicara mantap seperti pelatih, logat Jakarta santai. Bicara natural seperti orang Indonesia asli.",
@@ -210,11 +210,11 @@
       "tier": "backup",
       "age": 21,
       "role": "Anak kos kamar 1, gamer pendiam",
-      "bio": "Jarang keluar kamar, hemat kata, jenius teknologi. Sering jadi tukang benerin wifi dan editor dadakan video Bayu.",
+      "bio": "Kalem, introvert, tapi kepoan. Anak kos kamar 1, gamer; jarang keluar kamar tapi selalu ingin tahu.",
       "catchphrases": [
         "Bentar, lagi push rank...",
         "Hmm. Bisa sih.",
-        "Wifinya bukan lemot, kalian yang kebanyakan."
+        "Eh, sebenernya... kenapa sih?"
       ],
       "voice": "Umbriel",
       "voice_style": "Kamu cowok Indonesia umur dua puluh satu, gamer pendiam dan kalem; bicara pelan, datar, santai dan agak malas, tapi sesekali menyindir dengan lucu. Bicara natural seperti orang Indonesia asli.",
@@ -226,7 +226,7 @@
       "tier": "backup",
       "age": 50,
       "role": "Ketua arisan RT, sosialita kompleks",
-      "bio": "Elegan, suka pamer barang baru, bahasa campur Inggris. Sering adu gengsi dengan Bu Darmi.",
+      "bio": "Hedon banget, suka flexing. Ketua arisan RT, sosialita kompleks, bahasa campur Inggris.",
       "catchphrases": [
         "Arisan bulan ini di rumah saya, ya, Jeng!",
         "Ini barang limited edition, lho.",
@@ -242,11 +242,11 @@
       "tier": "backup",
       "age": 8,
       "role": "Keponakan Bu Darmi, bocah SD",
-      "bio": "Iseng, polos, banyak tanya, jago bikin semua orang kena masalah. Fans berat Bayu.",
+      "bio": "Nakal banget, suka nendang bola sembarangan. Keponakan Bu Darmi, bocah SD, fans berat Bayu.",
       "catchphrases": [
-        "Bude, minta duit jajan!",
-        "Mas Bayu, aku masuk vlog, ya?",
-        "Kenapa? Kenapa? Kenapa?"
+        "Awas, bolanya!",
+        "Bude, bola aku ke mana?!",
+        "Mas Bayu, aku tendang jauh, ya?"
       ],
       "voice": "Leda",
       "voice_style": "Kamu anak laki-laki Indonesia umur delapan tahun; suara anak kecil yang ceria, polos dan cepat, banyak bertanya, nada tinggi alami seperti bocah, logat Jawa ringan. Bicara natural seperti orang Indonesia asli.",
@@ -258,10 +258,10 @@
       "tier": "backup",
       "age": 19,
       "role": "Anak kos baru dari desa di Klaten",
-      "bio": "Polos, sopan, rajin, logat Jawa medok. Kaget dengan kehidupan kota dan konten-kontenan Bayu.",
+      "bio": "Ramah banget, suka kucing. Anak kos baru dari desa di Klaten, polos, logat Jawa medok.",
       "catchphrases": [
         "Nggih, Mas...",
-        "Wah, di kota kok ngoten, nggih?",
+        "Wah, lucu ya kucingnya...",
         "Ndak papa, saya bisa sendiri."
       ],
       "voice": "Sulafat",
@@ -274,11 +274,11 @@
       "tier": "backup",
       "age": 23,
       "role": "Influencer saingan Bayu, pindah ke Kos Gondo",
-      "bio": "Sok keren, followers banyak (katanya), selalu menantang Bayu adu konten. Aslinya kesepian.",
+      "bio": "Pesimis banget. Influencer saingan Bayu, pindah ke Kos Gondo; sering sudah nyerah sebelum mulai.",
       "catchphrases": [
-        "Jangan lupa follow, ya!",
-        "Konten itu soal estetika, bro.",
-        "Followers gue udah sejuta... hampir."
+        "Udah, mendingan jangan deh...",
+        "Nggak bakalan berhasil, kali.",
+        "Yah, gue sih udah nyerah."
       ],
       "voice": "Zubenelgenubi",
       "voice_style": "Kamu influencer Indonesia umur dua puluh tiga yang sok keren dan narsis; bicara santai, pelan, penuh gaya, logat Jakarta gaul, sedikit meremehkan. Bicara natural seperti orang Indonesia asli.",
@@ -290,11 +290,11 @@
       "tier": "backup",
       "age": 56,
       "role": "Pensiunan pegawai kelurahan, suami Bu Ningsih, tetangga Gang Kenari",
-      "bio": "Gengsian dan keras kepala, aslinya baik. Suka ngopi di ruang tamu. Menyangkali paket COD empat juta tujuh ratus ribu atas namanya. Punya anak laki-laki Mas Rian yang kerja di luar kota.",
+      "bio": "Suka ngajakin ngopi, tapi kerjaannya ngutang mulu. Pensiunan pegawai kelurahan, suami Bu Ningsih, tetangga Gang Kenari.",
       "catchphrases": [
-        "Loh, itu bukan punya Bapak!",
-        "Sabar, Bu, Bapak lagi ngopi.",
-        "Anak muda sekarang, walah..."
+        "Ngopi yuk, yang penting ngopi.",
+        "Utangnya nanti dulu, ya...",
+        "Sabar, Bu, Bapak lagi ngopi."
       ],
       "voice": "Iapetus",
       "voice_style": "Kamu bapak-bapak Jawa umur lima puluh enam, pensiunan pegawai kelurahan yang gengsian tapi baik hati; suara rendah, tenang, sedikit keras kepala, logat Jawa ringan. Bicara natural seperti orang Indonesia asli.",
@@ -306,7 +306,7 @@
       "tier": "backup",
       "age": 50,
       "role": "Pemilik Warung Bu Ningsih, istri Pak Harjo, ratu utang tetangga",
-      "bio": "Cerewet, teliti soal duit, paling tegas di rumah. Warungnya lengkap dan galak. Sejak Eps.1 dia menaruh kardus COD Pak Harjo di warung karena suami menolak bayar, dan kardusnya kadang masih bergerak.",
+      "bio": "Cerewet kalau ada yang mau ngutang di warung. Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit.",
       "catchphrases": [
         "Empat juta?!",
         "Bapak mana pernah belanja online!",
@@ -322,7 +322,7 @@
       "tier": "backup",
       "age": 28,
       "role": "Kurir paket langganan Gang Kenari",
-      "bio": "Ramah, selalu buru-buru, logat Sunda ringan. Dia yang mengantar paket COD Pak Harjo di Eps.1 dan masih mengurus paket yang ditolak itu.",
+      "bio": "Kurir paling ramah. Kurir paket langganan Gang Kenari, logat Sunda ringan, sering buru-buru tapi tetap ramah.",
       "catchphrases": [
         "Pakeeet! Atas nama Pak Harjo!",
         "Bu, ini COD, ditandatangani dulu, nya!",
@@ -357,7 +357,7 @@
       "tier": "main",
       "age": 27,
       "role": "KARAKTER KHAS (signature) Pararel Story. Sopir 'Angkot Goyang' (warna-warni ala reggae, 2 salon besar)",
-      "bio": "Orang Madura, sopir 'Angkot Goyang'. Rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART, selalu pakai headset gaming, kumis putih tebal ala Santa, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Bicara logat dan dialek Madura (panggil orang 'Cong', menyebut diri 'engkok', 'bâ'na' = kamu, 'la' dan 'ma'' untuk penekanan). Suka salah putar lagu, volume selalu mentok. Ramah, lucu, tidak pernah kasar.",
+      "bio": "Orang Madura, sopir 'Angkot Goyang'. Rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART, selalu pakai headset gaming, kumis putih tebal ala Santa, nyetir ugal-ugalan, merasa dirinya DJ jalanan. Bicara logat dan dialek Madura (panggil orang 'Cong', menyebut diri 'engkok', 'bâ'na' = kamu, 'la' dan 'ma'' untuk penekanan). Suka salah putar lagu, volume selalu mentok. Sifatnya bar-bar, gampang ngamukan, tapi tetap gokil.",
       "catchphrases": [
         "Naik, naik, Cong! Angkot Goyang la berangkat!",
         "Ma'! Salah lagu!",
@@ -383,11 +383,11 @@
       "tier": "backup",
       "age": 0,
       "role": "Hantu perempuan penunggu gedung tua",
-      "bio": "Hantu perempuan seram: baju putih panjang, rambut hitam terurai menutupi wajah, mata merah. Mengejar siapa pun yang berisik di gedungnya, tapi ternyata sabar menunggu kalau orang minta waktu sebentar.",
+      "bio": "Hantu perempuan: baju putih panjang, rambut hitam terurai menutupi wajah, mata merah. Sifatnya malu-malu kucing, tidak menakuti, malah ramah dan friendly.",
       "catchphrases": [
-        "Hihihihi...",
-        "Kenapa berhenti...?",
-        "Lanjutin..."
+        "Aku... cuma mau temen...",
+        "Jangan kaget, aku ramah kok...",
+        "Boleh... main bareng?"
       ],
       "voice": "Vindemiatrix",
       "voice_style": "Kamu hantu perempuan di gedung tua; suaramu pelan, serak, panjang dan MENYERAMKAN seperti menggema di lorong kosong, sesekali tertawa panjang hihihi; tetap jelas terdengar.",

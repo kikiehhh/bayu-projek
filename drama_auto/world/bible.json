@@ -1,6 +1,6 @@
 {
  "_help": "Dunia Bayu Vlog. Ingatan karakter, hubungan, tempat & kejadian. Penulis otomatis membaca ini dan memperbaruinya setelah tiap episode (drama_world.py). Boleh diedit Loki/pemilik: tambah tempat, ubah hubungan, tambah ingatan.",
- "setting": "Gang Kenari, RT 05, sebuah kampung kota yang padat tapi akrab. Di ujung gang ada Kos Darmi (putra-putri, 5 kamar, milik Bu Darmi & Pak Karto). Di seberangnya Kos Gondo milik Pak Gondo yang pelit. Semua orang saling kenal, gosip menyebar lebih cepat dari WiFi. Dunia ini NYATA: tokoh punya ingatan, dendam kecil, utang, dan kebiasaan yang konsisten antar episode. Waktu berjalan maju (hari, minggu).",
+ "setting": "Gang Kenari, RT 05, sebuah kampung kota yang padat tapi akrab. Di ujung gang ada Kos Darmi (putra-putri, 5 kamar, milik Bu Darmi & Pak Karto). Di seberangnya Kos Gondo milik Pak Gondo yang suka marketing. Semua orang saling kenal, gosip menyebar lebih cepat dari WiFi. Dunia ini NYATA: tokoh punya ingatan, dendam kecil, utang, dan kebiasaan yang konsisten antar episode. Waktu berjalan maju (hari, minggu).",
  "places": [
   {
    "id": "kos_teras",
@@ -206,7 +206,7 @@
  "ghost": {
   "name": "Hantu Kenari",
   "look": "hantu putih bulat berseprai, mata besar, pipi merah muda jika malu",
-  "personality": "tidak bisa bicara, hanya 'huuu~', kesepian, penakut sama hal-hal biasa (kecoak, WiFi), suka ikut nonton Bayu Vlog dari balik layar",
+  "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly; kesepian, suka ikut nonton Bayu Vlog dari balik layar",
   "rule": "selalu tampil lewat langkah silent 'ghost' (tanpa suara dialog)",
   "first_seen": "ep04"
  },
@@ -240,7 +240,8 @@
    ],
    "wants": "kos tertib dan uang kos tepat waktu",
    "fears": "token listrik bunyi dan kehilangan wibawa",
-   "lives_at": "rumah_darmi"
+   "lives_at": "rumah_darmi",
+   "personality": "galak tapi jago ngatur kos"
   },
   "karto": {
    "memory": [
@@ -251,7 +252,8 @@
     "Menitipkan Udin dan berpesan jangan ikut-ikutan orang aneh."
    ],
    "wants": "tenang, ngopi, usaha es lilin jalan",
-   "fears": "Bu Darmi marah"
+   "fears": "Bu Darmi marah",
+   "personality": "suka bikin jokes bapak-bapak yang garing tapi lucu, bikin heran"
   },
   "dewi": {
    "memory": [
@@ -264,8 +266,9 @@
     "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi.",
     "Mendapat tagihan ganda dari Bayu dan diiming-imingi wifi gratis oleh Pak Gondo."
    ],
-   "wants": "gosip terbaru dan followers",
-   "fears": "hantu, kecoak"
+   "wants": "ikut keseruan kos meski canggung",
+   "fears": "hantu, kecoak",
+   "personality": "canggungan orangnya, tapi tingkahnya lucu"
   },
   "sumi": {
    "memory": [
@@ -273,15 +276,17 @@
     "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
    ],
    "wants": "info pertama",
-   "fears": "ketinggalan gosip"
+   "fears": "ketinggalan gosip",
+   "personality": "sumber gosip, mulutnya ember"
   },
   "gondo": {
    "memory": [
     "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong",
     "Melihat celah besar untuk merebut Mbak Dewi dan Rara pindah ke Kos Gondo."
    ],
-   "wants": "merebut anak kos Bu Darmi",
-   "fears": "rugi"
+   "wants": "anak kos Bu Darmi pindah ke Kos Gondo lewat promo",
+   "fears": "rugi",
+   "personality": "suka marketing nawarin ini itu, mulutnya nggak ada rem"
   },
   "harjo": {
    "memory": [
@@ -290,8 +295,9 @@
     "Punya anak laki-laki Mas Rian yang kerja di luar kota",
     "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
    ],
-   "wants": "tenang, ngopi, tidak direpotkan urusan online",
-   "fears": "Bu Ningsih marah soal uang"
+   "wants": "ngopi bareng, utangnya ditunda",
+   "fears": "Bu Ningsih marah soal uang",
+   "personality": "suka ngajakin ngopi, tapi kerjaannya ngutang mulu"
   },
   "ningsih": {
    "memory": [
@@ -300,7 +306,8 @@
     "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
    ],
    "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
-   "fears": "rugi dan paket COD mahal"
+   "fears": "rugi dan paket COD mahal",
+   "personality": "cerewet kalau ada yang mau ngutang di warung"
   },
   "ujang": {
    "memory": [
@@ -308,14 +315,16 @@
     "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
    ],
    "wants": "paket cepat selesai dan rating bagus",
-   "fears": "paket COD ditolak terus"
+   "fears": "paket COD ditolak terus",
+   "personality": "kurir paling ramah"
   },
   "rara": {
    "memory": [
     "Kran air di wastafel kamarnya copot dan menyembur sampai membuat panik seisi kos."
    ],
-   "wants": "",
-   "fears": ""
+   "wants": "jadi pusat perhatian",
+   "fears": "",
+   "personality": "pick-me, alay, caper terus"
   },
   "udin": {
    "memory": [
@@ -333,7 +342,7 @@
    ],
    "wants": "jadi DJ jalanan paling terkenal se-Konoha",
    "fears": "angkotnya mogok di tengah lagu",
-   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), lucu dan ramah, bukan ejekan.",
+   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok. Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), bukan ejekan. Sifatnya bar-bar, gampang ngamukan, tapi tetap gokil.",
    "signature": true,
    "fixed_traits": [
     "rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART",
@@ -350,7 +359,67 @@
    "memory": [],
    "wants": "gedung tuanya sepi",
    "fears": "-",
-   "personality": "hantu perempuan seram, sabar menunggu orang benerin HP"
+   "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly"
+  },
+  "doni": {
+   "memory": [],
+   "wants": "ikut setiap keributan",
+   "fears": "ketinggalan drama",
+   "personality": "suka keributan: di mana ada ribut, di situ ada dia"
+  },
+  "ucup": {
+   "memory": [],
+   "wants": "tahu semua kabar tanpa ketahuan kepo",
+   "fears": "dipaksa nongol lama-lama",
+   "personality": "kalem, introvert, tapi kepoan"
+  },
+  "tari": {
+   "memory": [],
+   "wants": "teman dan kucing di sekitarnya",
+   "fears": "orang kota yang galak",
+   "personality": "ramah banget, suka kucing"
+  },
+  "ratna": {
+   "memory": [],
+   "wants": "paling hedon dan mencolok se-RT",
+   "fears": "kalah flexing",
+   "personality": "hedon banget, suka flexing"
+  },
+  "kevin": {
+   "memory": [],
+   "wants": "sebenarnya ingin berhasil, tapi sudah pesimis duluan",
+   "fears": "kegagalan yang dia sendiri sudah ramalkan",
+   "personality": "pesimis banget"
+  },
+  "joko": {
+   "memory": [],
+   "wants": "antar sampai tujuan meski sering kesasar",
+   "fears": "salah gang terus",
+   "personality": "ojol yang sering kesasar"
+  },
+  "asep": {
+   "memory": [],
+   "wants": "bikin pembeli ketawa dan beli bakso",
+   "fears": "baksonya dingin",
+   "personality": "lucu, ngelawak terus orangnya"
+  },
+  "bambang": {
+   "memory": [],
+   "wants": "RT yang jujur dan bersih dari korupsi",
+   "fears": "warga tidak percaya",
+   "personality": "berkarisma, jujur, anti korupsi"
+  },
+  "wiryo": {
+   "memory": [],
+   "wants": "dinasihati dan didengarkan",
+   "fears": "orang tidak mau dengar nasihat",
+   "personality": "penasihat handal"
+  },
+  "tole": {
+   "memory": [],
+   "wants": "nendang bola dan masuk vlog Bayu",
+   "fears": "bola disita Bu Darmi",
+   "personality": "nakal banget, suka nendang bola sembarangan"
   }
  },
  "relations": {
