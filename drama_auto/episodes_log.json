@@ -412,7 +412,7 @@
     {
       "id": "ep13",
       "title": "Naik Angkot Sopir Wibu, Lagunya Salah Terus Sampai Semua Teriak",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "udin",
@@ -439,7 +439,8 @@
         "title": "Udin & Angkot Goyang",
         "index": 2,
         "total": 5
-      }
+      },
+      "url": "https://youtu.be/sgSOCWWVYI8"
     }
   ]
 }
