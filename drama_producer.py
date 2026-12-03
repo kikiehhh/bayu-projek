@@ -519,6 +519,38 @@ def pre_render(epid, ep, audio_dir, G, roster, cfg, names, log=log_default, judg
     return rep
 
 
+def review_footing_module(module_path, fps=2.0):
+    """Walk the compiled timeline: standing on water / sky, or driving from a rear seat, is a hold."""
+    import importlib.util
+    import drama_yt as Y
+    import drama_zones as Z
+    spec = importlib.util.spec_from_file_location("_prod_foot", module_path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    Y.VOICE_ENGINE = getattr(m, "VOICE_ENGINE", "gemini")
+    if hasattr(Y, "MISSING_LINES"):
+        Y.MISSING_LINES.clear()
+    epc = Y.compile_episode(m.EPISODE)
+    probs = []
+    seen = set()
+    for S in epc["scenes"]:
+        if S.get("kind", "scene") != "scene" or not S.get("actors"):
+            continue
+        t = S["t0"]
+        while t < S["t1"]:
+            for c in S["actors"]:
+                x, y = Y.actor_x(S, c, t), Y.actor_y(S, c, t)
+                A = S["actors"][c]
+                pose = A["pose"].at(t) if hasattr(A.get("pose"), "at") else A.get("pose")
+                act = A["act"].at(t) if hasattr(A.get("act"), "at") else A.get("act")
+                msg = Z.check_footing(S.get("bg"), c, x, y, pose=pose, act=act)
+                if msg and msg not in seen:
+                    seen.add(msg)
+                    probs.append(f"scene {S['idx']} {msg} at {t:.1f}s")
+            t += 1 / fps
+    return probs
+
+
 def post_render(rep, mp4, module_path, names, log=log_default, vision=True):
     win_err = None
     try:
@@ -533,6 +565,14 @@ def post_render(rep, mp4, module_path, names, log=log_default, vision=True):
     bad = [r for r in rep["action_vision"] if r.get("ok") is False]
     if bad:
         rep["hold_reasons"].append(f"{len(bad)} aktivitas tidak kelihatan di video (cek kamera)")
+    try:
+        foot = review_footing_module(module_path)
+    except (Exception, SystemExit) as e:  # noqa
+        log(f"  producer: footing check failed to run: {type(e).__name__}: {e}")
+        foot = []
+    rep["footing"] = foot
+    if foot:
+        rep["hold_reasons"].append(f"{len(foot)} masalah pijakan/kursi: {foot[0]}")
     rep["verdict"] = "ACCEPT" if not rep["hold_reasons"] else "HOLD"
     rep["summary"] = summarize(rep)
     return rep

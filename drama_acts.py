@@ -389,7 +389,7 @@ def draw_tools(frame, st, arm_draws, S, kk, hip_off=(0.0, 0.0)):
         R._paste_rot(frame, spr[0], spr[1], _seg_angle(bx, by, tipx, tipy), S(bx, by))
         ph, pu = rd["phase"], rd["pu"]
         t = float(st.get("act_t", 0.0))
-        land = (tipx + side * 16.0, -6.0 + oy * 0.0)
+        land = rd.get("land") or (tipx + side * 16.0, -6.0 + oy * 0.0)
         tx, ty = S(tipx, tipy)
         if ph == "windup":
             return

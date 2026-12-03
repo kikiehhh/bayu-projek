@@ -987,9 +987,21 @@ def actor_state(S, cid, t):
     if _actk and not isw:   # BT-49: the script says this character is DOING something -> real activity motion
         import drama_acts as _ACT
         _t0a = A["act"].last_change(t)[0]
+        _ax, _ay = actor_x(S, cid, t), actor_y(S, cid, t)
+        try:
+            import drama_zones as _Z
+            _side = int(A.get("act_side") or _Z.face_water(S.get("bg"), _ax, _ay))
+        except Exception:
+            _side = int(A.get("act_side") or (1 if _ax < 1200 else -1))
         _ACT.apply(st, _actk, max(0.0, t - max(_t0a, S["t0"])), t, seed, cid,
-                   side=int(A.get("act_side") or (1 if actor_x(S, cid, t) < 1200 else -1)), talking=bool(talking),
-                   bg=S.get("bg"))
+                   side=_side, talking=bool(talking), bg=S.get("bg"))
+        if st.get("rod") and "land" not in st["rod"]:
+            try:
+                import drama_zones as _Z
+                _sc = 1.0 if A.get("view") else float(A.get("scale") or 1.0)
+                st["rod"]["land"] = _Z.landing_local(S.get("bg"), _ax, _ay, _side, _sc)
+            except Exception:
+                pass
         if st.get("pose") == "drive" and pose != "drive":
             st["pose"] = pose
     if S.get("bg") in _CABIN_SETS:
