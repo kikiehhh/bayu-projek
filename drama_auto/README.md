@@ -57,6 +57,10 @@ Jangan menaruh token atau kunci apa pun di file ini. Semua kunci tetap di GitHub
 
 Latar tersedia: `kos_teras`, `kamar_bayu`, `dapur_kos`, `gudang`, `jemuran` (atap), `gang_kos`, `pos_ronda`, `warung_kopi`,
 `warung`, `ruang_tamu`, `jalan`, `pasar`, `kampus`, `kelurahan`, `taman`, `gedung_tua`.
+Tempat kota baru (BT-49, siang & malam): `puskesmas`, `rumah_sakit`, `mall`, `stasiun`, `pantai`, `alun_alun`, `kafe`,
+`minimarket`, `sawah`, `studio_podcast`, `sekolah_sma`, `pasar_malam`, plus `danau_diamond`, `pemancingan`, `pom_bensin`,
+`warkop_pinggir`, `cuci_mobil` dan peta `peta_kota`. Catatan tiap tempat ada di `world/bible.json` (`places`).
+
 Karakter hantu: **Hantu Kenari** (hantu putih lucu, tanpa suara) muncul lewat langkah silent `ghost`.
 
 ## Kunci Gemini & kuota suara (otomatis)
@@ -67,6 +71,19 @@ Karakter hantu: **Hantu Kenari** (hantu putih lucu, tanpa suara) muncul lewat la
   episode **ditunda** dan dilanjutkan di run berikutnya. Baris yang sudah jadi disimpan di `drama_assets/v3/audio/epNN/`.
 - QA bisikan: baris yang tidak ditandai "bisik" tapi terdengar berbisik dibuang dan dibuat ulang sendirian. Render hanya jalan
   kalau semua baris ada (`--strict`).
+
+## Produser (BT-49): suara & aktivitas dinilai sebelum boleh tayang
+Setelah suara selesai dan sebelum render, `drama_producer.py` menilai **setiap baris suara**:
+- Gemini audio memberi nilai kealamian 1-10 (lulus >= 6) dan menandai suara robot, datar, atau emosi yang salah.
+- Prosodi dihitung: variasi nada (semitone), rentang nada, variasi volume, ritme.
+- Whisper ASR mengecek suara terpotong atau tidak jelas.
+- Placeholder/Edge dikenali.
+
+Baris yang gagal dipindah ke `rejected/` (tidak pernah dihapus), lalu dibuat ulang satu per satu dengan arahan akting yang lebih kuat. Maksimal 2 putaran dan `producer_tts_budget` request TTS per episode, supaya kuota run 16:30/22:30 tidak habis.
+
+Aktivitas di naskah (mancing, makan, ngopi, nyetir, main HP, main game, nyapu, masak) dicek ke timeline rig. Yang belum ada dipasang otomatis (`acts`). Setelah render, frame di jendela aktivitas dicek Gemini vision.
+
+Hanya verdict **ACCEPT** yang boleh masuk antrean upload. Kalau masih gagal, episode **HOLD** dan muncul issue alert. Kalau penilai Gemini tidak tersedia, episode **ditunda**, tidak di-upload buta. Laporannya ada di `drama_out/<id>_producer.json` dan `.txt`. Config: `producer_enabled`, `producer_judge`, `producer_vision`, `producer_tts_budget`, `tts_lines_per_request`.
 
 ## File lain
 | File | Isi |

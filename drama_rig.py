@@ -1534,6 +1534,11 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
                         (15, -24), (13, -12), (0, -10)], 5), hair, INK, 0.5)
         for x, y in ((-12, -32), (0, -38), (11, -34)):
             cv.poly([(x, y), (x - 2, y + 6), (x + 3, y + 5)], hair, INK, 0.35)
+    elif hw in ("bald", "shiny"):
+        # BT-49: bald heads stay bald from behind (Nicol: shiny dome + highlight, no hair)
+        cv.ell(turn * 1.4 - 4.0, -23, 4.2, 3.0, shade(skin, 1.28))
+        if hw == "shiny":
+            cv.ell(turn * 1.4 - 5.0, -24, 1.6, 1.1, (255, 255, 255))
     else:
         # short / default bowl from behind
         cv.poly(spline([(-13, -12), (-15, -22), (-8, -32), (0, -34), (8, -32), (15, -22), (13, -12),
@@ -1847,6 +1852,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         mx = (arm_draws[0][4] + arm_draws[1][4]) / 2
         my = (arm_draws[0][5] + arm_draws[1][5]) / 2
         _paste_rot(frame, b[0], b[1], (arm_draws[1][5] - arm_draws[0][5]) * 1.2, S(mx + bdx, my + 9 + bdy))
+    if st.get("act"):   # BT-49: activity tools (rod/line/bobber/fish, plate+spoon, broom, wok, gamepad) under the hands
+        import drama_acts as _ACT
+        _ACT.draw_tools(frame, st, arm_draws, S, kk, (hip_x, hip_y + 34.0))
     prop = st.get("prop")
     for i, (sx, sy, ex, ey, hx, hy, kind, _l1, _l2, _fr) in enumerate(arm_draws):
         if prop and i == 0:

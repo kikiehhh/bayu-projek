@@ -273,12 +273,13 @@ def compile_episode(ep):
         for cid, a in sc["actors"].items():
             A = {k: Track(a.get(k, d)) for k, d in (("pose", "stand"), ("gesture", "idle"), ("expr", "normal"),
                                                    ("prop", None), ("box", False), ("look", "auto"),
-                                                   ("turn", "auto"), ("vis", True))}
+                                                   ("turn", "auto"), ("vis", True), ("act", None))}
             A["x0"] = a["x"]
             A["y"] = a.get("y", FLOOR)
             A["sit_facing"] = a.get("sit_facing", 0)
             A["view"] = a.get("view") or ""
             A["scale"] = a.get("scale", 1.0)
+            A["act_side"] = a.get("act_side", 0)
             S["actors"][cid] = A
             S["walks"][cid] = []
             S["peaks"][cid] = []
@@ -982,6 +983,18 @@ def actor_state(S, cid, t):
             st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
     st["tilt"] = tilt
     st["head_dy"] = head_dy
+    _actk = A["act"].at(t) if "act" in A else None
+    if _actk and not isw:   # BT-49: the script says this character is DOING something -> real activity motion
+        import drama_acts as _ACT
+        _t0a = A["act"].last_change(t)[0]
+        _ACT.apply(st, _actk, max(0.0, t - max(_t0a, S["t0"])), t, seed, cid,
+                   side=int(A.get("act_side") or (1 if actor_x(S, cid, t) < 1200 else -1)), talking=bool(talking),
+                   bg=S.get("bg"))
+        if st.get("pose") == "drive" and pose != "drive":
+            st["pose"] = pose
+    if S.get("bg") in _CABIN_SETS:
+        import drama_cabins as _CB
+        st["bob"] = st.get("bob", 0.0) + _CB.bump(t)
     st["board"] = 0.0
     st["board_door"] = None
     st["board_bg"] = S.get("bg")
@@ -1428,6 +1441,13 @@ def _draw_boarding(fr, cid, ppu, sx, sy, st, cam, u):
     return an
 
 
+try:
+    import drama_sets_places2 as _P2
+    _CABIN_SETS = set(_P2.CABINS)
+except Exception:   # noqa
+    _CABIN_SETS = set()
+
+
 def render_scene(t, S, info=None):
 
     cam, post, fast = camera(S, t)
@@ -1451,6 +1471,9 @@ def render_scene(t, S, info=None):
         items.append((S["props"][pid]["y"], "p", pid, None, None))
     items.sort(key=lambda it: it[0])
     draw_fx_overlay(fr, S, t, {}, cam, layer="back")
+    if S.get("kind") == "scene" and S.get("bg") in _CABIN_SETS:   # BT-49: MPV cabin - street scrolls past the windows
+        import drama_cabins as _CB
+        _CB.draw_windows(fr, S["bg"], t, cam, night=S.get("grade") == "night")
     anchors = {}
     states = {}
     for y, typ, ident, st, x in items:
@@ -1487,6 +1510,9 @@ def render_scene(t, S, info=None):
     if S.get("bg") == "angkot_dalam" and S.get("kind") == "scene":
         import drama_sets_angkot as SA
         SA.draw_cabin_fg(fr, cam)
+    if S.get("kind") == "scene" and S.get("bg") in _CABIN_SETS:
+        import drama_cabins as _CB
+        _CB.draw_fg(fr, S["bg"], t, cam)
     roll = (post[3] if len(post) > 3 else 0.0) or 0.0
     if abs(roll) > 0.4:
         fr = fr.rotate(-roll, resample=Image.BICUBIC, expand=False, fillcolor=(20, 16, 18))
