@@ -169,7 +169,7 @@
         "Mohon perhatian, bapak-ibu!"
       ],
       "voice": "Charon",
-      "voice_style": "Kamu ketua RT Indonesia umur lima puluh yang serius dan resmi; suara bapak-bapak yang jelas, mantap, berwibawa, bicara seperti memberi pengumuman, sesekali kaku. Bicara natural seperti orang Indonesia asli.",
+      "voice_style": "Kamu ketua RT Indonesia umur lima puluh yang serius dan berwibawa tapi hangat; suara bapak-bapak yang jelas dan mantap, kadang sok resmi dengan nada lucu, kadang panik atau kesal sungguhan. Bukan pembaca pengumuman. Bicara natural seperti orang Indonesia asli.",
       "props": []
     },
     {
@@ -217,7 +217,7 @@
         "Eh, sebenernya... kenapa sih?"
       ],
       "voice": "Umbriel",
-      "voice_style": "Kamu cowok Indonesia umur dua puluh satu, gamer pendiam dan kalem; bicara pelan, datar, santai dan agak malas, tapi sesekali menyindir dengan lucu. Bicara natural seperti orang Indonesia asli.",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh satu, gamer yang kalem dan santai; bicara pelan dan agak malas tapi tetap hidup: ada naik-turun nada, jeda alami, nada menyindir yang lucu dan senyum di suara. Jangan monoton. Bicara natural seperti anak muda Indonesia asli.",
       "props": []
     },
     {
@@ -313,7 +313,7 @@
         "Utangnya dilunasi dulu, baru belanja!"
       ],
       "voice": "Kore",
-      "voice_style": "Kamu ibu pemilik warung Indonesia umur lima puluh tahun yang cerewet dan tegas soal uang; suara jelas, tegas, sedikit meninggi kalau kesal, natural seperti ibu-ibu warung Jawa-Indonesia asli. Jangan terdengar robotik.",
+      "voice_style": "Kamu ibu pemilik warung Indonesia umur lima puluh tahun yang cerewet dan tegas soal uang; suara jelas, tegas, sedikit meninggi kalau kesal, ngomel dengan irama hidup, natural seperti ibu-ibu warung Jawa-Indonesia asli.",
       "props": []
     },
     {
@@ -346,7 +346,7 @@
         "Bapak bilang jangan ikut orang aneh..."
       ],
       "voice": "Alnilam",
-      "voice_style": "Kamu cowok Indonesia sembilan belas tahun yang badannya gemuk bulat; suaramu SANGAT BERAT, BULAT dan MENGGEMA seperti bicara dari dalam galon air, tempo lambat dan polos, sedikit lemot, logat Jawa ringan.",
+      "voice_style": "Kamu cowok Indonesia sembilan belas tahun yang badannya gemuk bulat; suaramu SANGAT BERAT, BULAT dan MENGGEMA seperti bicara dari dalam galon air, tempo lambat dan polos, sedikit lemot, logat Jawa ringan. Tetap seperti manusia yang sedang berakting: nada naik-turun polos dan lucu, kaget dan senang terdengar jelas, tidak kaku, tidak datar.",
       "props": [
         "eslilin"
       ]
@@ -390,7 +390,7 @@
         "Boleh... main bareng?"
       ],
       "voice": "Vindemiatrix",
-      "voice_style": "Kamu hantu perempuan di gedung tua; suaramu pelan, serak, panjang dan MENYERAMKAN seperti menggema di lorong kosong, sesekali tertawa panjang hihihi; tetap jelas terdengar.",
+      "voice_style": "Kamu hantu perempuan di gedung tua yang sebenarnya pemalu dan ramah; suaramu lembut, sedikit serak dan berbisik, kadang malu-malu, kadang tertawa kecil hihihi yang lucu; emosimu terdengar jelas (sedih, senang, kaget). Tetap jelas terdengar, seperti manusia yang sedang berakting, bukan efek suara.",
       "props": []
     }
   ]

@@ -201,6 +201,96 @@
    "id": "rumah_angker",
    "name": "Rumah Kosong Angker",
    "desc": "Rumah kosong di ujung gang: papan 'DIJUAL' miring, jendela retak, pagar karatan, lampu berkedip. Markas uji nyali alternatif selain gedung_tua."
+  },
+  {
+   "id": "puskesmas",
+   "name": "Puskesmas Kenari Jaya",
+   "desc": "antre nomor 017, timbang badan, Bayu bikin konten 'sehat itu murah'; Bu Sumi gosip di kursi tunggu."
+  },
+  {
+   "id": "rumah_sakit",
+   "name": "RS Harapan Kota",
+   "desc": "IGD, ambulans. Adegan panik/haru (jenguk teman, salah kamar)."
+  },
+  {
+   "id": "mall",
+   "name": "Mall Galaxy Kota",
+   "desc": "toko HP, eskalator, food court lt.3. Bu Ratna flexing, Bayu vlog 'review mall', Rara caper."
+  },
+  {
+   "id": "stasiun",
+   "name": "Stasiun Kota",
+   "desc": "KRL telat, kejar kereta, perpisahan/penjemputan; Mas Joko nyasar ke sini."
+  },
+  {
+   "id": "pantai",
+   "name": "Pantai Pasir Kenari",
+   "desc": "liburan kos, es kelapa muda, istana pasir, sunset konten Bayu."
+  },
+  {
+   "id": "alun_alun",
+   "name": "Alun-alun kota",
+   "desc": "beringin kembar, odong-odong, cilok; jalan-jalan malam minggu."
+  },
+  {
+   "id": "kafe",
+   "name": "Kafe 'Ngopi Dulu'",
+   "desc": "kafe kekinian, WFC, kencan Dewi, Bayu numpang wifi, harga bikin kaget."
+  },
+  {
+   "id": "minimarket",
+   "name": "Minimarket IndoMaju 24 jam",
+   "desc": "jajan tengah malam, ATM, parkir motor, kasir 'sekalian pulsanya?'."
+  },
+  {
+   "id": "sawah",
+   "name": "Sawah pinggir kota",
+   "desc": "pematang, gubuk, orang-orangan sawah; konten 'healing' atau pulang kampung."
+  },
+  {
+   "id": "studio_podcast",
+   "name": "Studio podcast 'Ngobrol Kenari'",
+   "desc": "Bayu jadi bintang tamu/siaran; papan ON AIR menyala."
+  },
+  {
+   "id": "sekolah_sma",
+   "name": "SMA Negeri 3 Kota",
+   "desc": "reuni, jemput adik, lomba 17-an, Tole nanti SMA di sini."
+  },
+  {
+   "id": "pasar_malam",
+   "name": "Pasar malam",
+   "desc": "bianglala, arum manis, lempar gelang; malam minggu rame."
+  },
+  {
+   "id": "danau_diamond",
+   "name": "Danau Diamond",
+   "desc": "danau di belakang Komplek Diamond. Dermaga kayu kecil, ilalang. Spot favorit Nicol MANCING + ngelamun (act: mancing)."
+  },
+  {
+   "id": "pemancingan",
+   "name": "Pemancingan berbayar Mang Oleh",
+   "desc": "Rp25rb/jam, ikan ditimbang; Nicol vs Reza adu strike, galatama Minggu (act: mancing)."
+  },
+  {
+   "id": "pom_bensin",
+   "name": "SPBU 34.123",
+   "desc": "isi bensin, 'mulai dari nol ya', antre, struk."
+  },
+  {
+   "id": "warkop_pinggir",
+   "name": "Warkop Mang Dul pinggir jalan",
+   "desc": "tempat driver ngumpul, ngopi, curhat orderan sepi."
+  },
+  {
+   "id": "cuci_mobil",
+   "name": "Cuci Mobil Kinclong Rp35rb",
+   "desc": "mobil berbusa, ngobrol sambil nunggu, Nicol bangga mobilnya kinclong."
+  },
+  {
+   "id": "peta_kota",
+   "name": "Peta Kota",
+   "desc": "peta ilustrasi kota: Gang Kenari, Komplek Diamond, Danau Diamond, semua tempat kota; dipakai untuk adegan 'kita ke mana?'"
   }
  ],
  "ghost": {

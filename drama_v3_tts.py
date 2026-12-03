@@ -55,6 +55,17 @@ CACHE = Path(os.environ.get("DRAMA_TTS_CACHE") or (Path(__file__).resolve().pare
 SR_G = 24000
 
 
+def _keep_take(p):
+    """Owner rule (t831u): NEVER delete generated voice audio. Rejected takes are moved to <dir>/rejected/."""
+    import shutil, time as _tm
+    p = Path(p)
+    if not p.exists():
+        return
+    rej = p.parent / "rejected"
+    rej.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(p), str(rej / f"{p.stem}.{int(_tm.time() * 1000)}{p.suffix}"))
+
+
 def line_key(cid, text):
     return hashlib.sha1(f"g1|{cid}|{text}".encode()).hexdigest()[:16]
 
@@ -269,6 +280,9 @@ def align_split(x, lines):
 # ---------------------------------------------------------------- delivery isolation + whisper QA
 import re as _re
 
+ACTING = ("Ini rekaman dubbing film kartun komedi: kamu MEMERANKAN tokoh ini seperti aktor pengisi suara, BUKAN membacakan teks. "
+          "Bicara seperti ngobrol sungguhan: naik-turun nada yang jelas, tekan kata penting, ada napas dan jeda alami, tempo berubah "
+          "mengikuti emosi tiap kalimat. Dilarang datar, monoton, intonasi membaca daftar, atau terdengar seperti robot/pembaca berita.")
 _WHISPER_RE = _re.compile(r"bisik|whisper|lirih|desis", _re.I)
 
 
@@ -376,14 +390,14 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
         dirs = [d for _, d in ch]
         if cls == "normal":
             reg = ("SEMUA kalimat diucapkan dengan SUARA NORMAL yang bersuara penuh dan berintonasi (bukan berbisik, "
-                   "bukan desisan), volume percakapan biasa; emosi tiap kalimat hanya lewat nada dan tempo.")
+                   "bukan desisan), volume percakapan biasa; emosi tiap kalimat hanya lewat nada dan tempo. " + ACTING)
         else:
             reg = "Kalimat-kalimat ini DIBISIKKAN pelan (suara berbisik), tapi tetap jelas terdengar."
         if len(lines) == 1:
             prompt = f"{persona} {reg} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{lines[0]}"
         else:
             dd = " ".join(f"Kalimat ke-{i + 1}: {d}." for i, d in enumerate(dirs))
-            prompt = (f"{persona} {reg} Bacakan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
+            prompt = (f"{persona} {reg} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
                       f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
                       "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(lines))
         raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
@@ -419,7 +433,7 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 break
         if best is None:
             log(f"  {cid}: both splits failed for {len(lines)} line(s) -> per-line TTS fallback")
-            raw.unlink(missing_ok=True)  # don't reuse an unsplittable batch take
+            _keep_take(raw)  # don't reuse an unsplittable batch take
             redo.extend(ch)
             continue
         if len(lines) > 1:
@@ -431,13 +445,13 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             if bad:
                 log(f"  {cid}: split gate failed on part(s) {bad} (scores {[round(v, 2) for v in best[1]]}) "
                     f"-> discard batch take, regenerate {len(lines)} line(s) one per request")
-                raw.unlink(missing_ok=True)
+                _keep_take(raw)
                 out += [(t, "split_rejected", round(v, 2)) for t, v in zip(lines, best[1])]
                 redo.extend(ch)
                 continue
         elif best[1][0] < (REVERIFY_MIN if _accept_low else SINGLE_MIN):
             log(f"  {cid}: single take does not match its text (asr {best[1][0]:.2f}) -> discard: {lines[0][:40]!r}")
-            raw.unlink(missing_ok=True)
+            _keep_take(raw)
             out.append((lines[0], "asr_rejected", round(best[1][0], 2)))
             redo.extend(ch)
             continue
@@ -447,7 +461,7 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 log(f"  {cid}: line came out whispered (voiced {vf:.2f}) but was not marked whisper -> discarded, regenerated alone: {t[:40]!r}")
                 out.append((t, "whispered_discarded", round(v, 2)))
                 redo.append((t, d))
-                raw.unlink(missing_ok=True)  # never reuse a cached take that bled into whisper
+                _keep_take(raw)  # never reuse a cached take that bled into whisper
                 continue
             import drama_audio_qa as QA
             probs, dur, db = QA.line_audio_problems(t, p, SR_G, v)
@@ -455,8 +469,8 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 log(f"  {cid}: voice QA failed ({'; '.join(probs)}): {t[:40]!r}")
                 out.append((t, "qa_rejected", round(v, 2) if v is not None else None))
                 redo.append((t, d))
-                raw.unlink(missing_ok=True)
-                line_path(cid, t).unlink(missing_ok=True)
+                _keep_take(raw)
+                _keep_take(line_path(cid, t))
                 continue
             if v is not None and v < QA.ASR_MIN:
                 log(f"  {cid}: ASR warning ({v:.2f} < {QA.ASR_MIN}), accepting (volume/duration OK): {t[:40]!r}")

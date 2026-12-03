@@ -313,3 +313,8 @@ LAMPS.update(_angkot.LAMPS)
 import drama_sets_komplek as _komplek  # noqa: E402
 ROOMS.update(getattr(_komplek, 'ROOMS', {}))
 LAMPS.update(getattr(_komplek, 'LAMPS', {}))
+
+# BT-49: city places (Bayu) + Nicol's recurring spots (lakes/fishing, MPV interior, driver life)
+import drama_sets_places2 as _places2  # noqa: E402,F401
+ROOMS.update(getattr(_komplek, 'ROOMS', {}))
+LAMPS.update(getattr(_komplek, 'LAMPS', {}))

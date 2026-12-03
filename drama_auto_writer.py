@@ -244,6 +244,7 @@ KETENTUAN:
 - Lucu: salah paham, sindiran, running gag, catchphrase, punchline di akhir scene. Bersih, ramah keluarga, tanpa SARA/politik/kekerasan/kata kasar.
 - emo salah satu dari: {', '.join(EMOS)}. gesture salah satu dari: {', '.join(GESTURES)}.
 - sfx (opsional) salah satu dari: {', '.join(SFX)}.
+- AKTIVITAS NYATA (BT-49, dicek bot produser): kalau tokoh sedang MELAKUKAN sesuatu, isi "acts" di scene ({{"nicol": "mancing"}}) atau "act" di baris (berlaku mulai baris itu, "" = berhenti). Pilihan act: mancing, makan, ngopi, nyetir, main_hp, main_game, nyapu, masak. Tokoh yang 'lagi mancing' WAJIB act mancing (joran, lempar kail, pelampung, gulung, dapat ikan), bukan cuma berdiri bengong. Tempat mancing: danau_diamond, pemancingan, sungai_mancing, waduk, sungai. Dalam mobil: mobil_depan / mobil_belakang (sopir act nyetir).
 - "dir" = arahan suara singkat (emosi, tempo, volume). Bisikan HANYA bila situasi adegan memang menuntut berbisik (mengendap, takut ketahuan) dan tulis kata "bisik" di dir; baris lain jangan berbisik.
 - "enter": true pada baris pertama tokoh yang masuk ke scene di tengah adegan; "exit": true jika tokoh pergi setelah baris itu.
 - time: "day" atau "night". card (opsional) = teks transisi pendek seperti "SORE HARINYA..." sebelum scene.
@@ -372,6 +373,15 @@ def sanitize(ep: dict) -> dict:
             if l.get("sfx") not in SFX:
                 l["sfx"] = ""
             l["dir"] = (l.get("dir") or "").strip()[:160]
+            if "act" in l:   # BT-49: activity animation (see drama_acts.ACTS)
+                import drama_acts as _ACT
+                if l["act"] not in _ACT.ACTS and l["act"] != "":
+                    l.pop("act")
+        if isinstance(sc.get("acts"), dict):
+            import drama_acts as _ACT
+            sc["acts"] = {k: v for k, v in sc["acts"].items() if v in _ACT.ACTS}
+            if not sc["acts"]:
+                sc.pop("acts")
         spoken = [l["who"] for l in sc["lines"]]
         extra = [c for c in (sc.get("cast") or []) if c in R.CAST]
         if sc.get("kind") == "silent":

@@ -21,6 +21,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from pathlib import Path as _P_
 import human_outro
 import drama_satpam as SP  # noqa: E402
 import title_pool
@@ -33,6 +34,18 @@ AUDIO = ROOT / "drama_assets" / "v3" / "audio"
 WITA = timezone(timedelta(hours=8))
 QUEUE_TAG = "drama-queue"
 T_START = time.time()
+
+
+
+def _keep_take(p):
+    """Owner rule (t831u): NEVER delete generated voice audio. Rejected takes are moved to <dir>/rejected/."""
+    import shutil, time as _tm
+    p = _P_(p)
+    if not p.exists():
+        return
+    rej = p.parent / "rejected"
+    rej.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(p), str(rej / f"{p.stem}.{int(_tm.time() * 1000)}{p.suffix}"))
 
 
 def log(*a):
@@ -106,6 +119,35 @@ def _public_num(ep, num):
         return EN.public_eps_number(ep.get("id") or f"ep{int(num):02d}", num)
     except Exception:  # noqa
         return num
+
+
+try:   # BT-49: MPV cabin sets (seated, fixed camera, street scrolls past the windows)
+    import drama_sets as _DS  # noqa: F401  (set registry first: the extra/diamond modules import each other)
+    import drama_sets_extra as _DSX  # noqa: F401
+    import drama_sets_places2 as _P2
+    CABIN_SETS = dict(_P2.CABINS)
+except Exception:   # noqa
+    CABIN_SETS = {}
+
+
+def apply_acts_scene(sc):
+    """BT-49: {cid: act} for the start of a scene: explicit sc["acts"], else an activity keyword in the
+    scene card/action or in the character's FIRST stage direction (dir) of the scene."""
+    import drama_acts as _ACT
+    out = {k: v for k, v in (sc.get("acts") or {}).items() if v in _ACT.ACTS}
+    for l in sc.get("lines", []):
+        c = l.get("who")
+        if c in out or "act" in l:
+            out.setdefault(c, None)
+            continue
+        a = _ACT.detect(l.get("dir", ""))
+        out.setdefault(c, a)
+    if sc.get("action"):
+        a = _ACT.detect(sc["action"])
+        for c in sc.get("cast", [])[:1]:
+            if a and not out.get(c):
+                out[c] = a
+    return {k: v for k, v in out.items() if v}
 
 
 def build_module(ep: dict, num: int, roster: dict, path: Path):
@@ -203,6 +245,23 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                         x = -220 if lb < rb else 2140
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+            _acts = apply_acts_scene(sc)          # BT-49: real activity animation for this character
+            if _acts.get(c):
+                actors[c]["act"] = _acts[c]
+            if sc["set"] in CABIN_SETS:
+                _seat = CABIN_SETS[sc["set"]].get("seats") or {}
+                _drv = (sc.get("drive") or ["nicol"])[0]
+                _others = [o for o in cast if o != _drv]
+                if c == _drv and "driver" in _seat:
+                    actors[c]["x"] = float(_seat["driver"]); actors[c]["act"] = "nyetir"
+                elif "front" in _seat:
+                    actors[c]["x"] = float(_seat["front"]) if c == (_others or [None])[0] else 1650.0
+                actors[c]["y"] = float(CABIN_SETS[sc["set"]].get("seated_y", 1000))
+                actors[c]["pose"] = "sit"
+                if CABIN_SETS[sc["set"]].get("view") == "back":
+                    actors[c]["view"] = "back"; actors[c]["look"] = "auto"; actors[c]["turn"] = "auto"
+                    if c == _drv:
+                        actors[c]["pose"] = "drive"; actors[c].pop("act", None)
             if sc["set"] in SK_SCALED:       # cutaway stairwell: smaller characters so both floors fit
                 actors[c]["scale"] = SK_SCALED[sc["set"]]
                 actors[c]["y"] = 1000
@@ -277,6 +336,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                 beats.append(("fx", "anger", c, 2.6, {}))
             if emo == "worried" and li % 3 == 1:
                 beats.append(("fx", "sweat", c, 2.6, {}))
+            if "act" in l and sc["set"] not in CABIN_SETS:   # BT-49: activity starts/stops with this line
+                beats.append(("set", c, {"act": l["act"] or None}))
             beats.append(("say", c, l["text"], o))
             rest = REST.get(c, "idle")
             beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
@@ -297,6 +358,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
+        if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
+            beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
@@ -359,8 +422,8 @@ def asr_check(epid, by, dest, G, log=print):
             if not ok:
                 log(f"  ASR check: {cid} line rejected ({why}) -> regenerate alone: {t[:40]!r}")
                 rejected.append((cid, t, why))
-                p.unlink(missing_ok=True)
-                (dest / p.name).unlink(missing_ok=True)
+                _keep_take(p)
+                _keep_take(dest / p.name)
     jsave(vfile, seen)
     return rejected
 
@@ -400,8 +463,8 @@ def voices_stage(epid, ep, roster, cfg, budget):
                     log(f"  QA: {cid} reject cached line ({'; '.join(probs)}): {t[:40]!r}")
                     drop = True
             if drop:
-                p.unlink(missing_ok=True)
-                (dest / p.name).unlink(missing_ok=True)
+                _keep_take(p)
+                _keep_take(dest / p.name)
     report = {}
     for cid, items in by.items():
         missing = [(t, d) for t, d in items if not G.line_path(cid, t).exists()]
@@ -414,7 +477,7 @@ def voices_stage(epid, ep, roster, cfg, budget):
         take = missing[: left * 7]
         voice, persona = roster[cid]["voice"], roster[cid]["voice_style"]
         log(f"  {cid} ({voice}): generating {len(take)} of {len(missing)} missing lines")
-        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=1 if cid in alone else 7, log=log)
+        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=1 if cid in alone else int(cfg.get("tts_lines_per_request", 7)), log=log)
         report[cid] = res
     # archive (committed) + count missing
     missing_total, low = 0, []
@@ -561,6 +624,21 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         places = {p_["id"]: p_["name"] for p_ in Wd.bible().get("places", [])}
     except Exception:  # noqa
         places = {}
+    # ---- BT-49 PRODUCER gate, part 1 (before render): robot-sounding voices are regenerated (bounded),
+    # script activities (mancing/makan/nyetir/...) are assigned to the rig. Unresolved -> HOLD, never queued.
+    prod = None
+    if cfg.get("producer_enabled", True):
+        import drama_producer as PRD
+        prod = PRD.pre_render(out_id, ep, AUDIO / epid, G, roster, cfg, names, log=log,
+                              judge=bool(cfg.get("producer_judge", True)), budget=cfg.get("producer_tts_budget"))
+        if prod.get("voice_regen"):
+            asr_check(epid, lines_by_char(ep), AUDIO / epid, G, log)   # record the new takes for satpam (c)
+        jsave(OUT / f"{out_id}_producer.json", prod)
+        log(f"  PRODUCER pre-render {out_id}: voice fail={len(prod['voice']['failing'])}/{prod['voice']['total']} "
+            f"judged={prod['voice'].get('judged')} regen={prod.get('voice_regen')} act_fixes={len(prod.get('action_fixes') or [])}")
+        if not prod["voice"].get("judge_available"):
+            import drama_auto_review as _RV
+            raise _RV.ReviewDeferred(out_id, "penilai suara produser (Gemini audio) tidak tersedia")
     fixes = SP.auto_fix(ep, names, places)
     sp = dict(episode=out_id, fixes=fixes)
     sp["script_problems"] = SP.check_script(ep, names)
@@ -571,6 +649,8 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     mp4 = OUT / f"{out_id}.mp4"
     workers = str(int(os.environ.get("DRAMA_WORKERS") or max(2, os.cpu_count() or 2)))
     held = sp["script_problems"] + asr_probs
+    if prod:
+        held += [f"(produser) {r}" for r in prod["hold_reasons"]]
     rc = None
     if not held:
         # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging
@@ -643,6 +723,14 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                             calls=rev.get("calls"), cached=rev.get("cached"), fixes=rev.get("fixes") or [],
                             rerendered=True)
     jsave(OUT / f"{out_id}_review.json", rev)
+    if prod is not None:   # ---- BT-49 PRODUCER gate, part 2: is every scripted activity visible on screen?
+        prod = PRD.post_render(prod, mp4, build / f"auto_{out_id}.py", names, log=log,
+                               vision=bool(cfg.get("producer_vision", True)) and not offline)
+        PRD.save(prod, OUT / f"{out_id}_producer.json")
+        log(prod["summary"])
+        qa["producer"] = dict(verdict=prod["verdict"], reasons=prod["hold_reasons"][:4])
+        if prod["verdict"] != "ACCEPT":
+            raise SatpamHold(out_id, [f"(produser) {r}" for r in prod["hold_reasons"]])
     # After the in-video end card: owner's real handheld outro. Never on Shorts.
     human_outro.append_outro(mp4, mp4, base=ROOT)
     dur = ffprobe_dur(mp4)
