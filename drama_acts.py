@@ -501,3 +501,10 @@ def draw_tools(frame, st, arm_draws, S, kk, hip_off=(0.0, 0.0)):
         sp = _spatula_sprite(kk)
         R._paste_rot(frame, sp[0], sp[1], _seg_angle(shx, shy, cx, cy - 1), S(shx, shy))
         return
+
+
+try:   # BT-56: vehicle acts (naik_sepeda / naik_motor / naik_kereta / di_pesawat) join the keyword table + vision labels
+    import drama_vehicles as _VEH
+    _VEH.install()
+except Exception:   # noqa - a broken vehicle library must never break rendering
+    pass

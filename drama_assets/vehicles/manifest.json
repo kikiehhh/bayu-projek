@@ -1,0 +1,1405 @@
+{
+ "version": 1,
+ "scale": "1 cm = 1 drawing unit; 100 rig units = 170 cm; side views face RIGHT (mirror for left)",
+ "vehicles": {
+  "ontel_hitam": {
+   "id": "ontel_hitam",
+   "family": "ontel",
+   "kind": "sepeda",
+   "label": "Sepeda ontel hitam",
+   "files": {
+    "side": "ontel_hitam_side.png",
+    "ride_example": "ontel_hitam_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -100.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      66.0,
+      -106.0
+     ],
+     "lean_deg": 16.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      -4.0,
+      -69.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      16.0,
+      -75.0
+     ],
+     "lean_deg": 14.0
+    }
+   },
+   "wheel_radius_cm": 36.0,
+   "origin_px": [
+    116.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "bayu",
+    "boncengan": "udin"
+   }
+  },
+  "ontel_hijau": {
+   "id": "ontel_hijau",
+   "family": "ontel",
+   "kind": "sepeda",
+   "label": "Sepeda ontel hijau army",
+   "files": {
+    "side": "ontel_hijau_side.png",
+    "ride_example": "ontel_hijau_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -100.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      66.0,
+      -106.0
+     ],
+     "lean_deg": 16.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      -4.0,
+      -69.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      16.0,
+      -75.0
+     ],
+     "lean_deg": 14.0
+    }
+   },
+   "wheel_radius_cm": 36.0,
+   "origin_px": [
+    116.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "harjo"
+   }
+  },
+  "ontel_krem": {
+   "id": "ontel_krem",
+   "family": "ontel",
+   "kind": "sepeda",
+   "label": "Sepeda ontel krem",
+   "files": {
+    "side": "ontel_krem_side.png",
+    "ride_example": "ontel_krem_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -100.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      66.0,
+      -106.0
+     ],
+     "lean_deg": 16.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      -4.0,
+      -69.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      16.0,
+      -75.0
+     ],
+     "lean_deg": 14.0
+    }
+   },
+   "wheel_radius_cm": 36.0,
+   "origin_px": [
+    116.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "wiryo"
+   }
+  },
+  "biasa_merah": {
+   "id": "biasa_merah",
+   "family": "biasa",
+   "kind": "sepeda",
+   "label": "Sepeda biasa merah",
+   "files": {
+    "side": "biasa_merah_side.png",
+    "ride_example": "biasa_merah_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -96.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      74.0,
+      -102.0
+     ],
+     "lean_deg": 24.0
+    }
+   },
+   "wheel_radius_cm": 33.0,
+   "origin_px": [
+    110.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "tole"
+   }
+  },
+  "biasa_biru": {
+   "id": "biasa_biru",
+   "family": "biasa",
+   "kind": "sepeda",
+   "label": "Sepeda biasa biru",
+   "files": {
+    "side": "biasa_biru_side.png",
+    "ride_example": "biasa_biru_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -96.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      74.0,
+      -102.0
+     ],
+     "lean_deg": 24.0
+    }
+   },
+   "wheel_radius_cm": 33.0,
+   "origin_px": [
+    110.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "rara"
+   }
+  },
+  "biasa_kuning": {
+   "id": "biasa_kuning",
+   "family": "biasa",
+   "kind": "sepeda",
+   "label": "Sepeda biasa kuning",
+   "files": {
+    "side": "biasa_kuning_side.png",
+    "ride_example": "biasa_kuning_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -96.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      74.0,
+      -102.0
+     ],
+     "lean_deg": 24.0
+    }
+   },
+   "wheel_radius_cm": 33.0,
+   "origin_px": [
+    110.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "dewi"
+   }
+  },
+  "biasa_hitam": {
+   "id": "biasa_hitam",
+   "family": "biasa",
+   "kind": "sepeda",
+   "label": "Sepeda biasa hitam",
+   "files": {
+    "side": "biasa_hitam_side.png",
+    "ride_example": "biasa_hitam_ride.png"
+   },
+   "seats": {
+    "pengendara": {
+     "hip_cm": [
+      34.0,
+      -96.0
+     ],
+     "legs": "pedal",
+     "grip_cm": [
+      74.0,
+      -102.0
+     ],
+     "lean_deg": 24.0
+    }
+   },
+   "wheel_radius_cm": 33.0,
+   "origin_px": [
+    110.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengendara": "kevin"
+   }
+  },
+  "bebek_merah": {
+   "id": "bebek_merah",
+   "family": "bebek",
+   "kind": "motor",
+   "label": "Motor bebek merah",
+   "files": {
+    "side": "bebek_merah_side.png",
+    "ride_example": "bebek_merah_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      40.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 16.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      0.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      34.0,
+      -102.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 29.0,
+   "origin_px": [
+    158.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "bayu",
+    "boncengan": "ucup"
+   }
+  },
+  "bebek_biru": {
+   "id": "bebek_biru",
+   "family": "bebek",
+   "kind": "motor",
+   "label": "Motor bebek biru",
+   "files": {
+    "side": "bebek_biru_side.png",
+    "ride_example": "bebek_biru_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      40.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 16.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      0.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      34.0,
+      -102.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 29.0,
+   "origin_px": [
+    158.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "asep"
+   }
+  },
+  "matic_putih": {
+   "id": "matic_putih",
+   "family": "matic",
+   "kind": "motor",
+   "label": "Motor matic putih",
+   "files": {
+    "side": "matic_putih_side.png",
+    "ride_example": "matic_putih_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      42.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 18.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      4.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      36.0,
+      -100.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 25.0,
+   "origin_px": [
+    150.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "dewi",
+    "boncengan": "tari"
+   }
+  },
+  "matic_hitam": {
+   "id": "matic_hitam",
+   "family": "matic",
+   "kind": "motor",
+   "label": "Motor matic hitam",
+   "files": {
+    "side": "matic_hitam_side.png",
+    "ride_example": "matic_hitam_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      42.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 18.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      4.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      36.0,
+      -100.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 25.0,
+   "origin_px": [
+    150.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "kevin"
+   }
+  },
+  "matic_ojol": {
+   "id": "matic_ojol",
+   "family": "ojol",
+   "kind": "motor",
+   "label": "Motor ojol (hijau + box)",
+   "files": {
+    "side": "matic_ojol_side.png",
+    "ride_example": "matic_ojol_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      42.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 18.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      4.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      36.0,
+      -100.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 25.0,
+   "origin_px": [
+    150.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "joko_ojol"
+   }
+  },
+  "matic_ojol_polos": {
+   "id": "matic_ojol_polos",
+   "family": "ojol",
+   "kind": "motor",
+   "label": "Motor ojol (hijau, tanpa box, bisa bonceng)",
+   "files": {
+    "side": "matic_ojol_polos_side.png",
+    "ride_example": "matic_ojol_polos_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      42.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      92.0,
+      -112.0
+     ],
+     "lean_deg": 18.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      4.0,
+      -86.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      36.0,
+      -100.0
+     ],
+     "lean_deg": 12.0
+    }
+   },
+   "wheel_radius_cm": 25.0,
+   "origin_px": [
+    150.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "joko_ojol",
+    "boncengan": "ningsih"
+   }
+  },
+  "sport_merah": {
+   "id": "sport_merah",
+   "family": "sport",
+   "kind": "motor",
+   "label": "Motor sport merah",
+   "files": {
+    "side": "sport_merah_side.png",
+    "ride_example": "sport_merah_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      44.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      90.0,
+      -106.0
+     ],
+     "lean_deg": 20.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      6.0,
+      -92.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      38.0,
+      -102.0
+     ],
+     "lean_deg": 22.0
+    }
+   },
+   "wheel_radius_cm": 31.0,
+   "origin_px": [
+    162.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "bayu"
+   }
+  },
+  "sport_biru": {
+   "id": "sport_biru",
+   "family": "sport",
+   "kind": "motor",
+   "label": "Motor sport biru",
+   "files": {
+    "side": "sport_biru_side.png",
+    "ride_example": "sport_biru_ride.png"
+   },
+   "seats": {
+    "pengemudi": {
+     "hip_cm": [
+      44.0,
+      -88.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      90.0,
+      -106.0
+     ],
+     "lean_deg": 20.0
+    },
+    "boncengan": {
+     "hip_cm": [
+      6.0,
+      -92.0
+     ],
+     "legs": "side",
+     "grip_cm": [
+      38.0,
+      -102.0
+     ],
+     "lean_deg": 22.0
+    }
+   },
+   "wheel_radius_cm": 31.0,
+   "origin_px": [
+    162.0,
+    520.0
+   ],
+   "px_per_cm": 2.0,
+   "ride_example_riders": {
+    "pengemudi": "kevin"
+   }
+  },
+  "mpv_putih": {
+   "id": "mpv_putih",
+   "family": "mpv",
+   "kind": "mobil",
+   "label": "MPV putih Nicol (ojol)",
+   "files": {
+    "side": "mpv_putih_side.png",
+    "front": "mpv_putih_front.png",
+    "ride_example": "mpv_putih_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      280,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      310,
+      -110
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      240,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      264,
+      -96
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      150,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      172,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "rear2": {
+     "hip_cm": [
+      108,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      130,
+      -94
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 37,
+   "origin_px": [
+    32.0,
+    384.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "udin",
+    "front": "ratna",
+    "rear": "bayu"
+   }
+  },
+  "sedan_biru": {
+   "id": "sedan_biru",
+   "family": "sedan",
+   "kind": "mobil",
+   "label": "Sedan biru",
+   "files": {
+    "side": "sedan_biru_side.png",
+    "front": "sedan_biru_front.png",
+    "ride_example": "sedan_biru_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      256,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      286,
+      -92
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      226,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      250,
+      -78
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      164,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      186,
+      -76
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 32,
+   "origin_px": [
+    32.0,
+    320.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "gondo",
+    "front": "ratna",
+    "rear": "bayu"
+   }
+  },
+  "sedan_merah": {
+   "id": "sedan_merah",
+   "family": "sedan",
+   "kind": "mobil",
+   "label": "Sedan merah",
+   "files": {
+    "side": "sedan_merah_side.png",
+    "front": "sedan_merah_front.png",
+    "ride_example": "sedan_merah_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      256,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      286,
+      -92
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      226,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      250,
+      -78
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      164,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      186,
+      -76
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 32,
+   "origin_px": [
+    32.0,
+    320.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "dewi"
+   }
+  },
+  "sedan_perak": {
+   "id": "sedan_perak",
+   "family": "sedan",
+   "kind": "mobil",
+   "label": "Sedan perak",
+   "files": {
+    "side": "sedan_perak_side.png",
+    "front": "sedan_perak_front.png",
+    "ride_example": "sedan_perak_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      256,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      286,
+      -92
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      226,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      250,
+      -78
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      164,
+      -58
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      186,
+      -76
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 32,
+   "origin_px": [
+    32.0,
+    320.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "bambang",
+    "rear": "wiryo"
+   }
+  },
+  "pickup_hijau": {
+   "id": "pickup_hijau",
+   "family": "pickup",
+   "kind": "mobil",
+   "label": "Pickup bak hijau (bermuatan)",
+   "files": {
+    "side": "pickup_hijau_side.png",
+    "front": "pickup_hijau_front.png",
+    "ride_example": "pickup_hijau_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      312,
+      -70
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      342,
+      -104
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      266,
+      -70
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      290,
+      -90
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 37,
+   "origin_px": [
+    32.0,
+    320.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "harjo",
+    "front": "ningsih"
+   }
+  },
+  "pickup_putih": {
+   "id": "pickup_putih",
+   "family": "pickup",
+   "kind": "mobil",
+   "label": "Pickup bak putih",
+   "files": {
+    "side": "pickup_putih_side.png",
+    "front": "pickup_putih_front.png",
+    "ride_example": "pickup_putih_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      312,
+      -70
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      342,
+      -104
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      266,
+      -70
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      290,
+      -90
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 37,
+   "origin_px": [
+    32.0,
+    320.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "ujang"
+   }
+  },
+  "angkot_hijau": {
+   "id": "angkot_hijau",
+   "family": "angkot",
+   "kind": "mobil",
+   "label": "Angkot hijau",
+   "files": {
+    "side": "angkot_hijau_side.png",
+    "front": "angkot_hijau_front.png",
+    "ride_example": "angkot_hijau_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      318,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      348,
+      -110
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      288,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      312,
+      -96
+     ],
+     "lean_deg": 0.0
+    },
+    "mid": {
+     "hip_cm": [
+      232,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      254,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "mid2": {
+     "hip_cm": [
+      190,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      212,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      100,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      122,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "rear2": {
+     "hip_cm": [
+      58,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      80,
+      -94
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 33,
+   "origin_px": [
+    32.0,
+    384.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "ujang",
+    "mid": "ningsih",
+    "rear": "tole",
+    "rear2": "sumi"
+   }
+  },
+  "angkot_biru": {
+   "id": "angkot_biru",
+   "family": "angkot",
+   "kind": "mobil",
+   "label": "Angkot biru",
+   "files": {
+    "side": "angkot_biru_side.png",
+    "front": "angkot_biru_front.png",
+    "ride_example": "angkot_biru_ride.png"
+   },
+   "seats": {
+    "driver": {
+     "hip_cm": [
+      318,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      348,
+      -110
+     ],
+     "lean_deg": 0.0
+    },
+    "front": {
+     "hip_cm": [
+      288,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      312,
+      -96
+     ],
+     "lean_deg": 0.0
+    },
+    "mid": {
+     "hip_cm": [
+      232,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      254,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "mid2": {
+     "hip_cm": [
+      190,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      212,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "rear": {
+     "hip_cm": [
+      100,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      122,
+      -94
+     ],
+     "lean_deg": 0.0
+    },
+    "rear2": {
+     "hip_cm": [
+      58,
+      -76
+     ],
+     "legs": "hidden",
+     "grip_cm": [
+      80,
+      -94
+     ],
+     "lean_deg": 0.0
+    }
+   },
+   "wheel_radius_cm": 33,
+   "origin_px": [
+    32.0,
+    384.0
+   ],
+   "px_per_cm": 1.6,
+   "ride_example_riders": {
+    "driver": "joko",
+    "mid": "darmi",
+    "rear": "asep"
+   }
+  },
+  "kereta_krl": {
+   "id": "kereta_krl",
+   "family": "kereta",
+   "kind": "kereta",
+   "label": "Kereta KRL (loko + gerbong)",
+   "files": {
+    "side": "kereta_krl_side.png",
+    "front": "kereta_krl_front.png"
+   },
+   "seats": {},
+   "wheel_radius_cm": null,
+   "origin_px": [
+    16.8,
+    184.8
+   ],
+   "px_per_cm": 0.42
+  },
+  "kereta_eksekutif": {
+   "id": "kereta_eksekutif",
+   "family": "kereta",
+   "kind": "kereta",
+   "label": "Kereta eksekutif",
+   "files": {
+    "side": "kereta_eksekutif_side.png",
+    "front": "kereta_eksekutif_front.png"
+   },
+   "seats": {},
+   "wheel_radius_cm": null,
+   "origin_px": [
+    16.8,
+    184.8
+   ],
+   "px_per_cm": 0.42
+  },
+  "pesawat_nusa": {
+   "id": "pesawat_nusa",
+   "family": "pesawat",
+   "kind": "pesawat",
+   "label": "Pesawat Nusa Air",
+   "files": {
+    "side": "pesawat_nusa_side.png",
+    "front": "pesawat_nusa_front.png"
+   },
+   "seats": {},
+   "wheel_radius_cm": null,
+   "origin_px": [
+    28.8,
+    240.0
+   ],
+   "px_per_cm": 0.48
+  }
+ },
+ "interiors": {
+  "mobil_depan": {
+   "family": "mpv",
+   "existing": true,
+   "note": "already in drama_sets_places2 (Nicol's MPV)"
+  },
+  "mobil_belakang": {
+   "family": "mpv",
+   "existing": true,
+   "note": "already in drama_sets_places2 (Nicol's MPV)"
+  },
+  "mobil_dashboard": {
+   "family": "mpv",
+   "existing": true,
+   "note": "already in drama_sets_places2 (Nicol's MPV)"
+  },
+  "angkot_dalam": {
+   "family": "angkot",
+   "existing": true,
+   "note": "already in drama_sets_angkot (Lamborgini angkot)"
+  },
+  "mobil_sedan_depan": {
+   "family": "sedan",
+   "existing": false,
+   "cabin": true,
+   "note": "Dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan (kanan), jalan bergerak di jendela, setir berputar.",
+   "files": {
+    "day": "interiors/mobil_sedan_depan_day.jpg",
+    "night": "interiors/mobil_sedan_depan_night.jpg"
+   },
+   "seats_x": {
+    "driver": 620,
+    "front": 1300
+   },
+   "seated_y": 1010
+  },
+  "mobil_pickup_depan": {
+   "family": "pickup",
+   "existing": false,
+   "cabin": true,
+   "note": "Dalam pickup bak: jok bangku, kaca belakang kecil menampakkan muatan di bak. Jalan bergerak di jendela.",
+   "files": {
+    "day": "interiors/mobil_pickup_depan_day.jpg",
+    "night": "interiors/mobil_pickup_depan_night.jpg"
+   },
+   "seats_x": {
+    "driver": 620,
+    "front": 1300
+   },
+   "seated_y": 1010
+  },
+  "kereta_krl_dalam": {
+   "family": "kereta",
+   "existing": false,
+   "cabin": true,
+   "note": "Dalam gerbong KRL: bangku panjang merah menghadap kamera, tiga jendela dengan pemandangan bergerak, hand strap bergoyang. Max 3 orang duduk.",
+   "files": {
+    "day": "interiors/kereta_krl_dalam_day.jpg",
+    "night": "interiors/kereta_krl_dalam_night.jpg"
+   },
+   "seats_x": {
+    "driver": 470,
+    "front": 960
+   },
+   "seated_y": 1010
+  },
+  "kereta_eksekutif_dalam": {
+   "family": "kereta",
+   "existing": false,
+   "cabin": true,
+   "note": "Gerbong eksekutif: kursi biru bersandar tinggi, tirai, bagasi atas. 3 kursi duduk.",
+   "files": {
+    "day": "interiors/kereta_eksekutif_dalam_day.jpg",
+    "night": "interiors/kereta_eksekutif_dalam_night.jpg"
+   },
+   "seats_x": {
+    "driver": 470,
+    "front": 1060
+   },
+   "seated_y": 1010
+  },
+  "kereta_lorong": {
+   "family": "kereta",
+   "existing": false,
+   "cabin": false,
+   "note": "Lorong gerbong KRL (berdiri): hand strap + tiang, pintu antar gerbong; adegan berdiri berdesakan.",
+   "files": {
+    "day": "interiors/kereta_lorong_day.jpg",
+    "night": "interiors/kereta_lorong_night.jpg"
+   }
+  },
+  "pesawat_kabin": {
+   "family": "pesawat",
+   "existing": false,
+   "cabin": true,
+   "note": "Kabin pesawat Nusa Air: 3 kursi biru dekat jendela bulat, awan bergerak, sabuk pengaman terpasang, bagasi kabin.",
+   "files": {
+    "day": "interiors/pesawat_kabin_day.jpg",
+    "night": "interiors/pesawat_kabin_night.jpg"
+   },
+   "seats_x": {
+    "driver": 470,
+    "front": 1060
+   },
+   "seated_y": 1010
+  },
+  "pesawat_kabin_lorong": {
+   "family": "pesawat",
+   "existing": false,
+   "cabin": false,
+   "note": "Lorong kabin pesawat (berdiri): deretan kursi biru, pintu kokpit - untuk pramugari / jalan ke toilet.",
+   "files": {
+    "day": "interiors/pesawat_kabin_lorong_day.jpg",
+    "night": "interiors/pesawat_kabin_lorong_night.jpg"
+   }
+  }
+ },
+ "acts": {
+  "naik_sepeda": {
+   "judge_label": "riding a bicycle (seated on the saddle, hands on the handlebar, legs pedalling, wheels turning)",
+   "keywords": "\\b(naik sepeda|sepedaan|bersepeda|gowes|ngegowes|menggowes|naik ontel|sepeda ontel|naik sepeda ontel|mengayuh)\\b",
+   "default_vehicle": "ontel_hitam",
+   "default_seat": "pengendara"
+  },
+  "naik_motor": {
+   "judge_label": "riding a motorcycle (seated on the seat, hands on the handlebar, feet on the footrest, wheels turning)",
+   "keywords": "\\b(naik motor|motoran|ngebut motor|bonceng(an)?|dibonceng|ngojek|naik ojek|nyetir motor|naik vespa|naik matic)\\b",
+   "default_vehicle": "matic_putih",
+   "default_seat": "pengemudi"
+  },
+  "naik_kereta": {
+   "judge_label": "sitting on a train seat inside a train carriage, window scenery moving",
+   "keywords": "\\b(naik kereta|naik krl|di kereta|dalam kereta|duduk di kereta|gerbong)\\b",
+   "default_vehicle": "kereta_krl",
+   "default_seat": "kursi1"
+  },
+  "di_pesawat": {
+   "judge_label": "sitting on an airplane seat in the cabin by the window, seat belt on",
+   "keywords": "\\b(di pesawat|naik pesawat|dalam pesawat|kabin pesawat|boarding pesawat|duduk di pesawat|terbang ke)\\b",
+   "default_vehicle": "pesawat_nusa",
+   "default_seat": "kursi1"
+  },
+  "nyetir": {
+   "note": "existing act: both hands on the wheel (cabins mobil_depan/mobil_belakang/mobil_sedan_depan/mobil_pickup_depan/angkot_dalam)"
+  }
+ },
+ "script_contract": {
+  "ride": {
+   "vehicle": "<vehicle id>",
+   "riders": {
+    "<seat>": "<cast id>"
+   }
+  },
+  "example_motor": {
+   "set": "jalan",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "ride": {
+    "vehicle": "bebek_merah",
+    "riders": {
+     "pengemudi": "bayu",
+     "boncengan": "udin"
+    }
+   }
+  },
+  "example_cabin": {
+   "set": "kereta_krl_dalam",
+   "cast": [
+    "bayu",
+    "udin"
+   ],
+   "action": "naik kereta ke kota"
+  },
+  "rules": [
+   "every rider on a real seat; one rider per seat",
+   "driver seat occupied in cars / bikes",
+   "no wheels on water sets",
+   "people count <= seats"
+  ]
+ }
+}

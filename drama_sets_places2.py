@@ -947,3 +947,8 @@ try:
     LAMPS["peta_kota"] = (960, 200)
 except Exception:   # noqa
     pass
+
+try:   # BT-56: vehicle interiors (sedan / pickup / KRL / eksekutif / pesawat) register themselves as sets + cabins
+    import drama_vehicle_interiors  # noqa: F401
+except Exception:   # noqa
+    pass

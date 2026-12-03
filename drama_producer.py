@@ -384,8 +384,14 @@ def review_actions(ep):
         asg = assigned_acts(sc)
         for who, a, why in required_acts(sc):
             ok = a in asg.get(who, set())
-            if a == "nyetir" and (sc.get("set") in ("angkot_dalam", "mobil_depan", "mobil_belakang") or sc.get("drive")):
+            if a == "nyetir" and (sc.get("set") in ("angkot_dalam", "mobil_depan", "mobil_belakang", "mobil_sedan_depan", "mobil_pickup_depan") or sc.get("drive")):
                 ok = True
+            try:    # BT-56: vehicle acts are staged by a ride/interior set (seat + physics checks live in drama_vehicles)
+                import drama_vehicles as _VEH
+                if a in _VEH.VEHICLE_ACTS and _VEH.act_satisfied(sc, a):
+                    ok = True
+            except Exception:  # noqa
+                pass
             rows.append(dict(scene=si, set=sc.get("set"), who=who, act=a, why=why, assigned=ok))
     return dict(rows=rows, missing=[r for r in rows if not r["assigned"]])
 
@@ -397,6 +403,9 @@ def fix_actions(ep, arep, log=log_default):
         sc = ep["scenes"][r["scene"]]
         if r["act"] == "nyetir":
             sc.setdefault("drive", [r["who"]])
+        elif r["act"] in ("naik_sepeda", "naik_motor", "naik_kereta", "di_pesawat"):
+            import drama_vehicles as _VEH
+            _VEH.fix_scene(sc, r["who"], r["act"])
         else:
             sc.setdefault("acts", {})[r["who"]] = r["act"]
         fixes.append(f"scene {r['scene']}: {r['who']} -> {r['act']} ({r['why']})")
