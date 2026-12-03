@@ -540,6 +540,27 @@ def check_compiled(epc, Y, fps=4.0):
             stats["frames"] += 1
             xs = {c: Y.actor_x(S, c, t) for c in ids}
             vis = [c for c in ids if -150 < xs[c] < W + 150 and (not hasattr(S["actors"][c].get("vis"), "at") or S["actors"][c]["vis"].at(t))]
+            # BT-49 / t847u: feet must be on walkable ground; the driver must sit in the front seat at the wheel.
+            try:
+                import drama_zones as Z
+                ys = {c: Y.actor_y(S, c, t) for c in vis}
+                for c in vis:
+                    A = S["actors"][c]
+                    pose = A["pose"].at(t) if hasattr(A.get("pose"), "at") else A.get("pose")
+                    act = A["act"].at(t) if hasattr(A.get("act"), "at") else A.get("act")
+                    msg = Z.check_footing(S.get("bg"), c, xs[c], ys[c], pose=pose, act=act)
+                    if msg:
+                        key = ("foot", c)
+                        run.setdefault(key, [t, t, msg])
+                        run[key][1] = t
+                        run[key][2] = msg
+                    elif ("foot", c) in run:
+                        t0, t1, msg = run.pop(("foot", c))
+                        if t1 - t0 + 1 / fps >= 0.25:
+                            stats["footing_events"] = stats.get("footing_events", 0) + 1
+                            probs.append(f"(b) {msg} for {t1 - t0 + 1 / fps:.1f}s at {t0:.1f}s")
+            except Exception:
+                pass
             for i, a in enumerate(vis):
                 for b in vis[i + 1:]:
                     wa, wb = Y.body_half_width(a, S), Y.body_half_width(b, S)
@@ -577,6 +598,11 @@ def check_compiled(epc, Y, fps=4.0):
                         break
             t += 1 / fps
         for key, (t0, t1, rm) in run.items():
+            if isinstance(key, tuple) and key and key[0] == "foot":
+                if t1 - t0 + 1 / fps >= 0.25:
+                    stats["footing_events"] = stats.get("footing_events", 0) + 1
+                    probs.append(f"(b) {rm} for {t1 - t0 + 1 / fps:.1f}s at {t0:.1f}s")
+                continue
             if t1 - t0 + 1 / fps >= OVERLAP_MIN_DUR:
                 stats["overlap_events"] += 1
                 probs.append(f"(b) scene {S['idx']} {key[0]}/{key[1]} overlap {rm:.0%} for {t1 - t0 + 1 / fps:.1f}s at {t0:.1f}s")

@@ -222,18 +222,27 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                 pos[others[0]] = SA.POV_SLOTS["front"]
             if len(others) > 1:
                 pos[others[1]] = SA.POV_SLOTS["rear"]
+        import drama_zones as Z
+        if not Z.is_cabin(sc["set"]):
+            packed = Z.pack_xs(sc["set"], [pos[c] for c in cast])
+            for c, x_ in zip(cast, packed):
+                pos[c] = x_
+        _drv = (sc.get("drive") or ([c for c in cast if c == "nicol"] or list(cast)[:1]) or [None])[0]
+        _seat_plan = Z.assign_seats(sc["set"], _drv, [o for o in cast if o != _drv]) if Z.is_cabin(sc["set"]) else {}
         actors = {}
         first_in = {c: i for i, c in enumerate(order_in)}
         for c in cast:
             x = pos[c]
             if c in entering:
-                x = -220 if sil_tgt.get(c, pos[c]) < 960 else 2140
+                x = Z.entry_x(sc["set"], sil_tgt.get(c, pos[c]))
                 if c in first_in:   # pick the side whose path crosses nobody already standing there
                     block = [pos[o] for o in cast if o != c and (o not in entering or first_in.get(o, 99) < first_in[c])]
                     lb = sum(1 for v in block if v < pos[c])
                     rb = sum(1 for v in block if v > pos[c])
                     if lb != rb:
-                        x = -220 if lb < rb else 2140
+                        cand = -220 if lb < rb else 2140
+                        if cand == x or cand == Z.entry_x(sc["set"], sil_tgt.get(c, pos[c])):
+                            x = cand
                 elif c in sil_tgt:
                     order_s = list(sil_tgt)
                     tx_ = sil_tgt[c]
@@ -242,26 +251,21 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
                     lb = sum(1 for v in block if v < tx_)
                     rb = sum(1 for v in block if v > tx_)
                     if lb != rb:
-                        x = -220 if lb < rb else 2140
+                        cand = -220 if lb < rb else 2140
+                        if cand == x or cand == Z.entry_x(sc["set"], sil_tgt.get(c, pos[c])):
+                            x = cand
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
             _acts = apply_acts_scene(sc)          # BT-49: real activity animation for this character
             if _acts.get(c):
                 actors[c]["act"] = _acts[c]
-            if sc["set"] in CABIN_SETS:
-                _seat = CABIN_SETS[sc["set"]].get("seats") or {}
-                _drv = (sc.get("drive") or ["nicol"])[0]
-                _others = [o for o in cast if o != _drv]
-                if c == _drv and "driver" in _seat:
-                    actors[c]["x"] = float(_seat["driver"]); actors[c]["act"] = "nyetir"
-                elif "front" in _seat:
-                    actors[c]["x"] = float(_seat["front"]) if c == (_others or [None])[0] else 1650.0
+            if c in _seat_plan:   # BT-49 / t847u: driver = front seat at the wheel; passengers = front or rear
+                Z.apply_seat(actors[c], _seat_plan[c])
+            elif sc["set"] in CABIN_SETS:
                 actors[c]["y"] = float(CABIN_SETS[sc["set"]].get("seated_y", 1000))
                 actors[c]["pose"] = "sit"
-                if CABIN_SETS[sc["set"]].get("view") == "back":
-                    actors[c]["view"] = "back"; actors[c]["look"] = "auto"; actors[c]["turn"] = "auto"
-                    if c == _drv:
-                        actors[c]["pose"] = "drive"; actors[c].pop("act", None)
+            if actors[c].get("act") == "mancing":
+                actors[c]["act_side"] = Z.face_water(sc["set"], actors[c]["x"], actors[c].get("y") or 1000)
             if sc["set"] in SK_SCALED:       # cutaway stairwell: smaller characters so both floors fit
                 actors[c]["scale"] = SK_SCALED[sc["set"]]
                 actors[c]["y"] = 1000
