@@ -39,6 +39,7 @@ BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "drama_assets"
 CACHE = BASE / "drama_cache"
 import drama_fx_extra as FXX  # noqa: E402  (BT-40 angkot / live HUD / music cues)
+import drama_ambient_spawn as AMB  # noqa: E402  (BT-55 flora/fauna under the characters)
 FONT_T = ASSETS / "fonts" / "LuckiestGuy-Regular.ttf"
 FONT_B = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
 FONT_M = ASSETS / "fonts" / "Poppins-Bold.ttf"
@@ -375,7 +376,11 @@ def compile_episode(ep):
         if c["t1"] is None:
             c["t1"] = t
     sfx += ghost_reveals(scenes)
-    return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA))
+    ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
+    epid = EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID") or f"{EPMETA.get('series') or 'ep'}-{EPMETA.get('part') or 0}"
+    used = AMB.attach_to_scenes(scenes, channel=ch, epid=str(epid), commit=False)
+    return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA),
+                ambient_used=used, ambient_channel=ch, ambient_epid=str(epid))
 
 
 GHOST_IDS = {"kunti"}
@@ -1486,6 +1491,13 @@ def render_scene(t, S, info=None):
     if S.get("kind") == "scene" and S.get("bg") in _CABIN_SETS:   # BT-49: MPV cabin - street scrolls past the windows
         import drama_cabins as _CB
         _CB.draw_windows(fr, S["bg"], t, cam, night=S.get("grade") == "night")
+    amb = S.get("ambient") or []
+    if amb:
+        ov = AMB.render_overlay(amb, t - S["t0"], size=(W, H), cam=cam)
+        if fr.mode != "RGBA":
+            fr = fr.convert("RGBA")
+        fr.alpha_composite(ov)
+        fr = fr.convert("RGB")
     anchors = {}
     states = {}
     for y, typ, ident, st, x in items:
@@ -1887,6 +1899,8 @@ def main():
     ap.add_argument("--marks", default="", help="write the spoken-line timeline (t0,t1,cid,text) as JSON")
     ap.add_argument("--strict", action="store_true", help="abort if any voice line is missing (no silent/robotic fallback)")
     ap.add_argument("--satpam", default="", help="write the satpam geometry check (overlap / half-cut) JSON; with --strict exit 3 on failure")
+    ap.add_argument("--commit-ambient", action="store_true",
+                    help="record this episode's ambient variants in drama_auto/ambient_state.json (per channel)")
     args = ap.parse_args()
     import importlib
     global VOICE_ENGINE
@@ -1894,7 +1908,8 @@ def main():
     VOICE_ENGINE = getattr(EP1, "VOICE_ENGINE", "edge")
     EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
                   logo=getattr(EP1, "LOGO", "GANG KENARI"), cont=getattr(EP1, "CONT", None), next=getattr(EP1, "NEXT", None), cast=getattr(EP1, "TITLE_CAST", None) or
-                  ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None))
+                  ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None),
+                  epid=os.environ.get("DRAMA_AMBIENT_EPID") or getattr(EP1, "EPID", None) or f"{getattr(EP1, 'SERIES', 'ep')}-{getattr(EP1, 'PART', 0)}")
     epc = compile_episode(EP1.EPISODE)
     if MISSING_LINES:
         log(f"WARNING: {len(MISSING_LINES)} voice lines missing (silent placeholders)")
@@ -1924,8 +1939,12 @@ def main():
         for s in args.frames.split(","):
             i = int(float(s) * FPS)
             Image.frombytes("RGB", (W, H), render_frame(i)).save(Path(args.frame_dir) / f"dbg_{float(s):06.2f}.png")
+        if args.commit_ambient or os.environ.get("DRAMA_AMBIENT_COMMIT"):
+            AMB.record(epc["ambient_channel"], epc["ambient_epid"], epc.get("ambient_used") or [])
         return
     render(epc, Path(args.out), args.workers, args.start, args.end)
+    if args.commit_ambient or os.environ.get("DRAMA_AMBIENT_COMMIT"):
+        AMB.record(epc["ambient_channel"], epc["ambient_epid"], epc.get("ambient_used") or [])
 
 
 if __name__ == "__main__":

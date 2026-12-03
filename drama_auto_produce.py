@@ -666,9 +666,13 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
             ep["_safe_staging"] = safe
             build_module(ep, num, roster, build / f"auto_{out_id}.py", cfg=cfg, epid=out_id)
             log(f"  rendering {out_id} with {workers} workers{' (satpam safe staging)' if safe else ''} ...")
+            env = os.environ.copy()
+            env["DRAMA_AMBIENT_COMMIT"] = "1"
+            env["DRAMA_AMBIENT_EPID"] = str(out_id)
             r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
                                 "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json"),
-                                "--satpam", str(OUT / f"{out_id}_satpam_geo.json")], cwd=ROOT)
+                                "--satpam", str(OUT / f"{out_id}_satpam_geo.json"),
+                                "--commit-ambient"], cwd=ROOT, env=env)
             rc = r.returncode
             geo = jload(OUT / f"{out_id}_satpam_geo.json", {}) or {}
             sp["geometry" if not safe else "geometry_safe"] = geo
@@ -719,10 +723,14 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         log(f"  review auto-fix {rev.get('fixes')}: re-rendering once ...")
         ep["_safe_staging"] = False
         build_module(ep, num, roster, build / f"auto_{out_id}.py", cfg=cfg, epid=out_id)
+        env = os.environ.copy()
+        env["DRAMA_AMBIENT_COMMIT"] = "1"
+        env["DRAMA_AMBIENT_EPID"] = str(out_id)
         r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}",
                             "--strict", "--out", str(mp4), "--workers", workers,
                             "--marks", str(marks_path),
-                            "--satpam", str(OUT / f"{out_id}_satpam_geo.json")], cwd=ROOT)
+                            "--satpam", str(OUT / f"{out_id}_satpam_geo.json"),
+                            "--commit-ambient"], cwd=ROOT, env=env)
         ep.pop("_safe_staging", None)
         if r.returncode:
             raise RuntimeError(f"review re-render failed for {out_id} (exit {r.returncode})")

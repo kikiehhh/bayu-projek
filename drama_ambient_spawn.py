@@ -39,9 +39,11 @@ ZONES = {
 try:  # the physics worker's table (same schema) wins when present
     import drama_zones as _Z
     ZONES.update(_Z.ZONES)
+    HAS_ZONES = True
 except Exception:
-    pass
-DEFAULT_GROUND = [(0, 860, 1920, 1080)]
+    _Z = None
+    HAS_ZONES = False
+DEFAULT_GROUND = list(getattr(_Z, "DEFAULT_GROUND", None) or [(0, 820, 1920, 1080)])
 INDOOR_FLOOR = [(0, 880, 1920, 1080)]
 INDOOR = {"kamar", "kamar_bayu", "dapur_kos", "gudang", "ruang_tamu", "gedung_tua", "rumah_angker", "kelurahan",
           "kantor_rw", "bengkel", "bengkel_mobil", "rental_ps", "polres_skck", "studio_podcast", "puskesmas",
@@ -105,10 +107,14 @@ def _inr(x, y, r):
 
 
 def on_water(place, x, y):
+    if HAS_ZONES:
+        return _Z.is_water(place, x, y)
     return any(_inr(x, y, r) for r in zones(place)[1])
 
 
 def on_ground(place, x, y):
+    if HAS_ZONES:
+        return _Z.is_walkable(place, x, y)
     g, w = zones(place)
     return any(_inr(x, y, r) for r in g) and not any(_inr(x, y, r) for r in w)
 
@@ -506,44 +512,165 @@ def rnd_wall_y(x):
 
 
 # ------------------------------------------------------------------ render
-def render_overlay(instances, t, size=(W, H), place=None):
-    sx = size[0] / W
+def render_overlay(instances, t, size=(W, H), place=None, cam=None):
+    """World-space sprites. `cam` is (cx, cy, z) in the same convention as drama_yt.bg_view / characters.
+    Default cam is identity so 1920x1080 world == screen (sheet, demo, tests)."""
+    cx, cy, z = cam if cam is not None else (W / 2.0, H / 2.0, 1.0)
+    sx, sy = size[0] / W, size[1] / H
     im = Image.new("RGBA", size, (0, 0, 0, 0))
+    from PIL import ImageDraw
     for inst in sorted(instances, key=lambda i: state(i, t)["y"]):
         st = state(inst, t)
+        if not st.get("visible", True):
+            continue
         spr, (px, py) = A.sprite(inst["species"], inst["variant"], st["state"], st["phase"], st["flip"])
-        s = st["scale"] * sx
         if abs(st["rot"]) > .5:
             spr, (px, py) = A._rot((spr, (px, py)), st["rot"])
-        if inst["species"] == "bebek" and inst["zone"] == "water":   # waterline hides the lower body
-            keep = int(py + 2)
-            spr = spr.crop((0, 0, spr.width, keep)); 
-        spr2 = spr.resize((max(1, int(spr.width * s)), max(1, int(spr.height * s))), Image.LANCZOS)
+        if inst["species"] == "bebek" and inst["zone"] == "water":
+            spr = spr.crop((0, 0, spr.width, max(1, int(py + 2))))
+        sc = st["scale"] * z * sx
+        spr2 = spr.resize((max(1, int(spr.width * sc)), max(1, int(spr.height * sc))), Image.LANCZOS)
         if st["alpha"] < 1:
             a = spr2.getchannel("A").point(lambda v: int(v * st["alpha"]))
             spr2.putalpha(a)
-        im.alpha_composite(spr2, (int(st["x"] * sx - px * s), int(st["y"] * sx - py * s))) if _fits(im, spr2, st, px, py, s, sx) else None
+        x = int((st["x"] - cx) * z * sx + size[0] / 2 - px * sc)
+        y = int((st["y"] - cy) * z * sy + size[1] / 2 - py * sc)
+        _paste_clip(im, spr2, x, y)
         if st.get("ripple"):
-            from PIL import ImageDraw
-            d = ImageDraw.Draw(im)
             rx, ry = st["ripple"]
-            d.ellipse([(rx - 50) * sx, (ry - 10) * sx, (rx + 50) * sx, (ry + 10) * sx], outline=(235, 245, 255, 200), width=max(1, int(3 * sx)))
+            rx = (rx - cx) * z * sx + size[0] / 2
+            ry = (ry - cy) * z * sy + size[1] / 2
+            rw, rh = 50 * z * sx, 10 * z * sy
+            ImageDraw.Draw(im).ellipse([rx - rw, ry - rh, rx + rw, ry + rh],
+                                       outline=(235, 245, 255, 200), width=max(1, int(3 * sx * z)))
     return im
 
 
-def _fits(im, spr, st, px, py, s, sx):
-    x, y = int(st["x"] * sx - px * s), int(st["y"] * sx - py * s)
-    return x > -spr.width and y > -spr.height and x < im.width and y < im.height and x >= 0 and y >= 0 or _clip(im, spr, x, y)
-
-
-def _clip(im, spr, x, y):
-    # paste with clipping (alpha_composite requires inside-bounds origin)
+def _paste_clip(im, spr, x, y):
+    if 0 <= x and 0 <= y and x + spr.width <= im.width and y + spr.height <= im.height:
+        im.alpha_composite(spr, (x, y))
+        return
+    if x >= im.width or y >= im.height or x + spr.width <= 0 or y + spr.height <= 0:
+        return
     tmp = Image.new("RGBA", im.size, (0, 0, 0, 0))
     tmp.paste(spr, (x, y), spr)
     im.alpha_composite(tmp)
-    return False
 
 
 def describe(instances):
     from collections import Counter
     return Counter(i["species"] for i in instances)
+
+
+# ------------------------------------------------------------------ per-channel recent-variant state (drama_auto/ambient_state.json)
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+N_RECENT = 40
+HIST_KEEP = 24
+
+
+def state_path(root=None):
+    return Path(root or ROOT) / "drama_auto" / "ambient_state.json"
+
+
+def channel_id(cfg=None, series=None, logo=None):
+    try:
+        import drama_bgm as BGM
+        ch = BGM.channel_id(cfg, series)
+        extra = " ".join(str(x or "") for x in (logo, series, (cfg or {}).get("logo"))).lower()
+        if ch == "pararel" and ("diamond" in extra or "nicol" in extra):
+            return "diamond"
+        return ch
+    except Exception:
+        text = " ".join(str(x or "") for x in (
+            series, logo,
+            (cfg or {}).get("series"), (cfg or {}).get("channel_name"), (cfg or {}).get("playlist"),
+        )).lower()
+        if "diamond" in text or "nicol" in text:
+            return "diamond"
+        return "pararel"
+
+
+def load_state(path=None):
+    p = Path(path) if path else state_path()
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        d = {}
+    if not isinstance(d, dict):
+        d = {}
+    d.setdefault("pararel", {}).setdefault("history", [])
+    d.setdefault("diamond", {}).setdefault("history", [])
+    return d
+
+
+def save_state(state, path=None):
+    p = Path(path) if path else state_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def recent_used(channel="pararel", n=N_RECENT, path=None, except_id=None):
+    """Flattened [(species, variant), ...] from the last episodes of this channel."""
+    out = []
+    for rec in reversed((load_state(path).get(channel) or {}).get("history") or []):
+        if except_id and rec.get("epid") == except_id:
+            continue
+        for pair in rec.get("used") or []:
+            if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+                out.append((pair[0], pair[1]))
+        if len(out) >= n:
+            break
+    return out[:n]
+
+
+def record(channel, epid, used, path=None):
+    """Append this episode's variants to the channel history (replaces a previous row with the same epid)."""
+    st = load_state(path)
+    hist = st.setdefault(channel, {}).setdefault("history", [])
+    hist[:] = [r for r in hist if r.get("epid") != epid]
+    hist.append({"epid": epid, "used": [[a, b] for a, b in used]})
+    st[channel]["history"] = hist[-HIST_KEEP:]
+    save_state(st, path)
+    return st
+
+
+def chars_from_compiled(S):
+    """Standing + walk endpoints from a compiled drama_yt scene, for spawn() avoid rects."""
+    out = []
+    for cid, A in (S.get("actors") or {}).items():
+        y = float(A["y"] if isinstance(A, dict) and "y" in A else 1000.0)
+        sc = 1.0
+        if isinstance(A, dict):
+            sc = 1.0 if A.get("view") else float(A.get("scale") or 1.0)
+            xs = [float(A.get("x0", 960))]
+            for w in (S.get("walks") or {}).get(cid) or []:
+                if len(w) >= 4:
+                    xs += [float(w[2]), float(w[3])]
+        else:
+            xs = [960.0]
+        for x in xs:
+            out.append((x, y, sc))
+    return out
+
+
+def attach_to_scenes(scenes, channel="pararel", epid="", recent=None, commit=False, path=None, density=1.0):
+    """Spawn a per-scene ambient layer onto compiled scenes (kind=='scene' only). Returns used pairs."""
+    if recent is None:
+        recent = list(recent_used(channel, path=path, except_id=epid))
+    used = []
+    for S in scenes:
+        if S.get("kind") not in (None, "scene"):
+            S["ambient"] = []
+            continue
+        seed = int(hashlib.md5(f"{epid}|{S.get('idx')}|{S.get('bg')}|{S.get('grade')}".encode()).hexdigest()[:8], 16)
+        insts = spawn(S.get("bg") or "jalan", seed, night=S.get("grade") == "night",
+                      chars=chars_from_compiled(S), recent=list(recent) + used, density=density)
+        S["ambient"] = insts
+        used.extend((i["species"], i["variant"]) for i in insts)
+    if commit:
+        record(channel, epid or "unknown", used, path=path)
+    return used
