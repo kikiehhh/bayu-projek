@@ -168,7 +168,7 @@
    ],
    "px_per_cm": 2.0,
    "ride_example_riders": {
-    "pengendara": "tole"
+    "pengendara": "kevin"
    }
   },
   "biasa_biru": {
@@ -1245,7 +1245,7 @@
    "family": "sedan",
    "existing": false,
    "cabin": true,
-   "note": "Dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan (kanan), jalan bergerak di jendela, setir berputar.",
+   "note": "Dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan (kanan), jalan bergerak di jendela, sopir tangan ke depan (tanpa gambar setir).",
    "files": {
     "day": "interiors/mobil_sedan_depan_day.jpg",
     "night": "interiors/mobil_sedan_depan_night.jpg"

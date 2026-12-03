@@ -130,15 +130,7 @@ def draw_fg(frame, bg, t, cam):
     if not cab or not cab.get("fg"):
         return
     cab["fg"](frame, cam)
-    if bg == "mobil_depan":   # steering wheel spokes turn with the road (driver's hands follow, see drama_acts)
-        d = ImageDraw.Draw(frame)
-        k = frame.size[0] / 1920.0
-        steer = steer_angle(t)
-        cx, cy = 620 * k, 830 * k
-        for a0 in (90, 210, 330):
-            a = math.radians(a0 + steer)
-            d.line([(cx, cy), (cx + math.cos(a) * 150 * k, cy - math.sin(a) * 110 * k)], fill=(40, 40, 46), width=int(22 * k))
-        d.ellipse([cx - 40 * k, cy - 34 * k, cx + 40 * k, cy + 34 * k], fill=(56, 56, 62), outline=INK, width=int(4 * k))
+    # t854u: the steering wheel graphic is gone; the driver's arms reach forward (drama_acts / drama_rig)
 
 
 def _rail_view(d, box, t, night, seed=0):

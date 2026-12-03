@@ -424,7 +424,9 @@ def ride_frame(vid, riders, t, speed_cm_s=520.0, size=(1920, 1080), ppc=3.0, nig
     full.paste(img, (int(ox - org[0]), int(gyf - org[1])))
     if flip:
         full = full.transpose(Image.FLIP_LEFT_RIGHT)
-    return full, dict(ground_y=gyf, wheel_bottom_y=gyf, ang=ang, riders=info)
+    offx, offy = int(ox - org[0]), int(gyf - org[1])
+    rid = {s: dict(d, hip=(d["hip"][0] + offx, d["hip"][1] + offy)) for s, d in info["riders"].items()}
+    return full, dict(ground_y=gyf, wheel_bottom_y=gyf, ang=ang, riders=rid)
 
 
 def interior_frame(set_id, cast, t=0.0, night=False, scale=1.0, expr=None):

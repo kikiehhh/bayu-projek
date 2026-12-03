@@ -22,7 +22,7 @@ OUT = ROOT / "drama_assets" / "vehicles"
 
 RIDERS = {   # demo / showcase riders (existing cast ids)
     "ontel_hitam": {"pengendara": "bayu", "boncengan": "udin"}, "ontel_hijau": {"pengendara": "harjo"}, "ontel_krem": {"pengendara": "wiryo"},
-    "biasa_merah": {"pengendara": "tole"}, "biasa_biru": {"pengendara": "rara"}, "biasa_kuning": {"pengendara": "dewi"}, "biasa_hitam": {"pengendara": "kevin"},
+    "biasa_merah": {"pengendara": "kevin"}, "biasa_biru": {"pengendara": "rara"}, "biasa_kuning": {"pengendara": "dewi"}, "biasa_hitam": {"pengendara": "kevin"},
     "bebek_merah": {"pengemudi": "bayu", "boncengan": "ucup"}, "bebek_biru": {"pengemudi": "asep"},
     "matic_putih": {"pengemudi": "dewi", "boncengan": "tari"}, "matic_hitam": {"pengemudi": "kevin"},
     "matic_ojol": {"pengemudi": "joko_ojol"}, "matic_ojol_polos": {"pengemudi": "joko_ojol", "boncengan": "ningsih"},
@@ -207,7 +207,7 @@ def demo(path, fps=20, log=print):
 
     # 1) rides: wheels roll with the road, background scrolls, riders seated, pedals turn
     seq = [("ontel_hitam", {"pengendara": "bayu", "boncengan": "udin"}, 3.0, 3.0, 330, "Sepeda ontel + boncengan"),
-           ("biasa_merah", {"pengendara": "tole"}, 3.0, 3.0, 380, "Sepeda biasa"),
+           ("biasa_merah", {"pengendara": "kevin"}, 3.0, 3.0, 380, "Sepeda biasa"),
            ("bebek_merah", {"pengemudi": "bayu", "boncengan": "ucup"}, 3.0, 3.0, 640, "Motor bebek (bonceng)"),
            ("matic_ojol", {"pengemudi": "joko_ojol"}, 3.0, 3.0, 700, "Motor ojol (jaket hijau + box)"),
            ("sport_biru", {"pengemudi": "kevin"}, 2.5, 3.0, 900, "Motor sport"),

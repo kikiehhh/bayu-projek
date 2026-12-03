@@ -189,12 +189,9 @@ def angkot_sprite(scale, t=0.0, lights=True, doors=None, split=False, driver=Tru
         ir(hx - 32, hy - 18, hx - 20, hy + 2, (28, 28, 32), 5, (28, 28, 32))
         ie(hx + 12, hy - 11, 15, 5, (255, 255, 255), INK)       # santa moustache
         st_ = 24 * math.sin(t * 2 * math.pi / 2.7)
+        # t854u: no steering wheel - both arms reach forward (hand shown at the front of the dash)
         wc = (hx + 52, hy - 36)
-        di.ellipse([*P(wc[0] - 8, wc[1] + 28), *P(wc[0] + 8, wc[1] - 28)], outline=INK, width=max(2, int(5 * k)))
-        for ang in (90, 210, 330):
-            a_ = math.radians(ang + st_)
-            di.line([P(*wc), P(wc[0] + 3 * math.cos(a_), wc[1] + 26 * math.sin(a_))], fill=INK, width=max(1, int(3 * k)))
-        ie(wc[0] - 2, wc[1] + 24 * math.cos(math.radians(st_)), 7, 7, (196, 140, 98))
+        ie(wc[0] - 2, wc[1] + 14 + 3 * math.sin(st_ * 0.05), 7, 7, (196, 140, 98))
     inner.putalpha(mask)
     im.alpha_composite(inner)
     d = ImageDraw.Draw(im)

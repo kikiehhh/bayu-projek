@@ -540,8 +540,6 @@ def draw_mpv_front_fg(frame, cam):
         d.rounded_rectangle([x0 * k, y0 * k, x1 * k, y1 * k], radius=r * k, fill=f, outline=INK, width=max(1, int(w * k)))
     R(-20, 880, 1940, 1100, (52, 54, 62), 40)
     R(-20, 860, 1940, 910, (70, 72, 82), 30)
-    d.ellipse([440 * k, 700 * k, 800 * k, 960 * k], outline=INK, width=int(34 * k))     # steering wheel (rim, seen from the front)
-    d.ellipse([446 * k, 706 * k, 794 * k, 954 * k], outline=(40, 40, 46), width=int(24 * k))
     R(580, 800, 660, 880, (40, 40, 46), 20)
     R(900, 760, 1020, 900, (30, 30, 34), 10)                                             # phone holder with the ojol app (center)
     R(910, 770, 1010, 890, (40, 200, 120), 6, 3)
@@ -589,7 +587,6 @@ def set_mobil_dashboard(p):
         _tree(p, x, 520, s, int(x))
     p.rect(-40, 560, 1960, 1100, (50, 52, 60), INK, 5)
     p.rect(-40, 540, 1960, 600, (64, 66, 76), INK, 4)
-    p.ell(560, 1080, 380, 300, None, INK, 40); p.ell(560, 1080, 372, 292, None, (40, 40, 46), 30)
     # phone holder + app
     p.rect(1180, 620, 1560, 1060, (24, 24, 28), INK, 6, 30)
     p.rect(1200, 650, 1540, 1030, (236, 242, 236), None)

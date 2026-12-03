@@ -40,7 +40,7 @@ def test_rolling_without_slipping():
 
 
 GEO_CASES = [
-    ("ontel_hitam", {"pengendara": "bayu", "boncengan": "udin"}), ("biasa_merah", {"pengendara": "tole"}),
+    ("ontel_hitam", {"pengendara": "bayu", "boncengan": "udin"}), ("biasa_merah", {"pengendara": "kevin"}),
     ("bebek_merah", {"pengemudi": "bayu"}), ("matic_putih", {"pengemudi": "dewi", "boncengan": "tari"}),
     ("sport_biru", {"pengemudi": "bayu"}), ("sedan_biru", {"driver": "udin", "front": "ratna", "rear": "bayu"}),
     ("pickup_hijau", {"driver": "harjo", "front": "ningsih"}), ("angkot_hijau", {"driver": "ujang", "mid": "ningsih", "rear": "tole"}),
@@ -152,3 +152,22 @@ for _n, _f in list(globals().items()):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SteeringWheelGone(unittest.TestCase):
+    def test_no_wheel_graphics(self):
+        import drama_rig as R
+        self.assertFalse(R.SHOW_STEERING_WHEEL)
+        import inspect
+        import drama_cabins as CB
+        import drama_sets_places2 as P2
+        self.assertNotIn("steering wheel (rim", inspect.getsource(P2.draw_mpv_front_fg))
+        self.assertNotIn("a0 + steer", inspect.getsource(CB.draw_fg))
+
+    def test_driver_arms_forward_in_front_cabins(self):
+        import drama_acts as ACT
+        for bg in ("mobil_depan", "mobil_sedan_depan", "mobil_pickup_depan"):
+            st = ACT.apply({"pose": "sit"}, "nyetir", 1.0, 1.0, 1.0, "bayu", bg=bg)
+            self.assertEqual(st["pose"], "sit")
+            (rx, ry), (lx, ly) = st["hands"]
+            self.assertLess(abs(rx - lx), 25)          # both hands together in front of the chest

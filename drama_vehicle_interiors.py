@@ -1,7 +1,7 @@
 """BT-56: vehicle INTERIOR plates (1920x1080, flat-vector, day + night) registered as sets / cabins.
 
 Cabins (characters seated, live scenery scrolling in the windows, foreground drawn in front of them):
-  mobil_sedan_depan   dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan, setir berputar
+  mobil_sedan_depan   dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan, tanpa gambar setir
   mobil_pickup_depan  dalam pickup: jok bangku, kaca belakang menampakkan bak
   kereta_krl_dalam    gerbong KRL: bangku panjang menghadap kamera, 3 jendela, hand strap, pegangan
   kereta_eksekutif_dalam   gerbong eksekutif: kursi 2-2 bersandar tinggi, tirai, bagasi atas
@@ -116,18 +116,8 @@ def _car_fg_t(sty):
     fg = _car_fg(sty)
 
     def f(frame, cam, t):
-        import drama_cabins as CB
         fg(frame, cam)
-        d = ImageDraw.Draw(frame)
-        k = frame.size[0] / 1920.0
-        d.ellipse([440 * k, 700 * k, 800 * k, 960 * k], outline=INK, width=int(34 * k))          # steering wheel (driver side)
-        d.ellipse([446 * k, 706 * k, 794 * k, 954 * k], outline=(40, 40, 46), width=int(24 * k))
-        cx, cy = 620 * k, 830 * k
-        steer = CB.steer_angle(t)
-        for a0 in (90, 210, 330):
-            a = math.radians(a0 + steer)
-            d.line([(cx, cy), (cx + math.cos(a) * 150 * k, cy - math.sin(a) * 110 * k)], fill=(40, 40, 46), width=int(22 * k))
-        d.ellipse([cx - 40 * k, cy - 34 * k, cx + 40 * k, cy + 34 * k], fill=(56, 56, 62), outline=INK, width=int(4 * k))
+        # t854u: no steering wheel graphic - the driver's arms reach forward
     return f
 
 
@@ -348,7 +338,7 @@ PAINTERS = {"mobil_sedan_depan": set_mobil_sedan_depan, "mobil_pickup_depan": se
             "pesawat_kabin": set_pesawat_kabin}
 PAINTERS.update(PLAIN)
 NOTES = {
-    "mobil_sedan_depan": "Dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan (kanan), jalan bergerak di jendela, setir berputar.",
+    "mobil_sedan_depan": "Dalam sedan, kamera dari kaca depan: sopir (kiri) + penumpang depan (kanan), jalan bergerak di jendela, sopir tangan ke depan (tanpa gambar setir).",
     "mobil_pickup_depan": "Dalam pickup bak: jok bangku, kaca belakang kecil menampakkan muatan di bak. Jalan bergerak di jendela.",
     "kereta_krl_dalam": "Dalam gerbong KRL: bangku panjang merah menghadap kamera, tiga jendela dengan pemandangan bergerak, hand strap bergoyang. Max 3 orang duduk.",
     "kereta_eksekutif_dalam": "Gerbong eksekutif: kursi biru bersandar tinggi, tirai, bagasi atas. 3 kursi duduk.",
