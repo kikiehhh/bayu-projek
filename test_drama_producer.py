@@ -67,7 +67,7 @@ class ProducerActionTest(unittest.TestCase):
 
     def test_build_module_carries_acts_and_render(self):
         import drama_auto_produce as P
-        roster = {c["id"]: c for c in json.load(open(P.A / "roster.json"))["cast"]}
+        roster = {c["id"]: c for c in P.jload(P.A / "roster.json")["cast"]}
         ep = {"title": "T", "yt_title": "T", "end_question": "Q?", "recap": "", "scenes": [
             {"set": "sungai_mancing", "time": "day", "cast": ["bayu", "udin"], "acts": {"udin": "mancing"},
              "lines": [{"who": "bayu", "text": "Din, dapet?", "emo": "happy", "gesture": "phone_r", "dir": "santai"},
@@ -77,6 +77,7 @@ class ProducerActionTest(unittest.TestCase):
             P.build_module(ep, 1, roster, mp)
             src = mp.read_text()
             self.assertIn("'act': 'mancing'", src)
+        self.assertEqual(sorted(P.CABIN_SETS), ["mobil_belakang", "mobil_dashboard", "mobil_depan"])
 
     def test_render_fishing_frame(self):
         import drama_yt as Y

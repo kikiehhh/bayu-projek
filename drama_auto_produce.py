@@ -122,6 +122,8 @@ def _public_num(ep, num):
 
 
 try:   # BT-49: MPV cabin sets (seated, fixed camera, street scrolls past the windows)
+    import drama_sets as _DS  # noqa: F401  (set registry first: the extra/diamond modules import each other)
+    import drama_sets_extra as _DSX  # noqa: F401
     import drama_sets_places2 as _P2
     CABIN_SETS = dict(_P2.CABINS)
 except Exception:   # noqa
