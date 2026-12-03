@@ -1,0 +1,3 @@
+bgm_*.mp3: original underscoring loops synthesized by drama_bgm_synth.py (oscillators + filtered noise, no samples, no existing melodies). Owned by the channel; no third-party license, safe for YouTube (no Content ID).
+Also in this folder, used as underscore: busybody, silly-boy, managing-mischief, happy-whistling-ukulele, fright-night-twist, monsters-in-hotel are CC0 FreePD tracks already shipped with the series; chase_ngeri.mp3 is original (see LICENSE_dj_tracks.txt).
+dj_*.mp3 are on-screen gag cues, not part of the underscore rotation.
