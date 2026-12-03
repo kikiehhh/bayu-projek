@@ -1453,6 +1453,10 @@ def sit_legs_sprite(cid, ppu, face=1, which="both"):
 
 
 
+# t854u: no steering-wheel graphic anywhere (it looked odd): the driver just reaches forward with both arms.
+SHOW_STEERING_WHEEL = False
+
+
 def _wheel_pov_sprite(kk, steer=0.0):
     """Rear-seat POV steering wheel: the plane faces the driver, so the camera
     sees it nearly edge-on / from behind — not a disk facing the lens. `steer` in degrees."""
@@ -1618,7 +1622,8 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         steer = st.get("steer", 0.0)
         wcx, wcy, _rx, _ry, wheel_grips = _wheel_pov_layout(hip_x, hip_y, steer)
         (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
-        _paste_rot(frame, wim, wpv, lean * 0.25, S(wcx, wcy))
+        if SHOW_STEERING_WHEEL:
+            _paste_rot(frame, wim, wpv, lean * 0.25, S(wcx, wcy))
         # hands on the edge-on rim (3 / 9); optional right-hand gesture (drive_free_r)
         hk = ("fist", "fist")
         arm_pts = []
@@ -1782,7 +1787,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         steer = st.get("steer", 0.0)
         wcx, wcy, wrx, wry, grip_xy = _wheel_pov_layout(hip_x, hip_y, steer, offset_x=0.0, offset_y=-13.0 + bob * 0.3)
         (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
-        _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
+        if SHOW_STEERING_WHEEL:
+            _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
         grip = [(gx_ - hip_x, gy_ - (hip_y + 34.0)) for gx_, gy_ in grip_xy]
         if st.get("drive_free_r"):
             hands = (hands[0], grip[1])

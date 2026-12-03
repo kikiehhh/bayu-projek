@@ -162,6 +162,15 @@ def _all_steps(sc):
     return [x for x in out if isinstance(x, dict)]
 
 
+def check_vehicles(ep):
+    """BT-56: seat/physics rules for scenes with a vehicle (riders on real seats, driver at the wheel, no wheels on water...)."""
+    try:
+        import drama_vehicles as V
+        return V.check_script(ep)
+    except Exception:  # noqa
+        return []
+
+
 def check_stairs(ep):
     """Any scene on a staircase set must show a real step-by-step climb (>=3 consecutive stair targets)."""
     probs = []
@@ -241,7 +250,7 @@ def check_script(ep, names=None):
             for c in sc.get("cast") or []:
                 if c not in around and c not in walkers and c not in GHOSTS:
                     probs.append(f"(d) scene {si}: '{c}' appears in a silent scene without being introduced")
-    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep) + check_angkot_seats(ep) + check_stairs(ep) + check_place_name(ep)
+    return probs + check_expressions(ep) + check_captions(ep) + check_spoilers(ep) + check_angkot_seats(ep) + check_stairs(ep) + check_place_name(ep) + check_vehicles(ep)
 
 
 def auto_fix(ep, names=None, places=None):

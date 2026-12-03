@@ -226,15 +226,17 @@ def apply(st: dict, act: str, t_in: float, t: float, seed: float, cid: str, side
         if not talking:
             st["look"] = 0.0
             st["head_dy"] = st.get("head_dy", 0.0) + 0.9
+    elif act in ("naik_sepeda", "naik_motor", "naik_kereta", "di_pesawat"):   # BT-56: the vehicle itself carries the motion
+        st["pose"] = "sit"
+        st.setdefault("hands", ((15.1, -34.8), (-15.1, -34.8)))
     elif act == "nyetir":
-        if bg == "mobil_depan":   # front view of the cabin: seated, both hands on the (foreground) wheel rim
+        if bg in ("mobil_depan", "mobil_sedan_depan", "mobil_pickup_depan"):   # front view of the cabin
+            # t854u: no steering-wheel graphic - seated in the front seat, BOTH arms reach forward (hands together
+            # in front of the chest, a slight sway with the road), like holding an invisible wheel.
             import drama_cabins as CB
             stw = CB.steer_angle(t)
-            hs = []
-            for a0 in (35.0, 145.0):
-                a = math.radians(a0 + stw)
-                hs.append((23.0 * math.cos(a), -36.0 - 17.0 * math.sin(a)))
-            st["hands"] = (hs[0], hs[1])
+            sway = 0.07 * stw
+            st["hands"] = ((9.0 + sway, -50.0), (-9.0 + sway, -50.0))
             st["hand_kind"] = ("fist", "fist")
             st["pose"] = "sit"
             st["lean"] = st.get("lean", 0.0) - 0.15 * stw
@@ -501,3 +503,10 @@ def draw_tools(frame, st, arm_draws, S, kk, hip_off=(0.0, 0.0)):
         sp = _spatula_sprite(kk)
         R._paste_rot(frame, sp[0], sp[1], _seg_angle(shx, shy, cx, cy - 1), S(shx, shy))
         return
+
+
+try:   # BT-56: vehicle acts (naik_sepeda / naik_motor / naik_kereta / di_pesawat) join the keyword table + vision labels
+    import drama_vehicles as _VEH
+    _VEH.install()
+except Exception:   # noqa - a broken vehicle library must never break rendering
+    pass

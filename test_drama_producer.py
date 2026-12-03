@@ -77,7 +77,7 @@ class ProducerActionTest(unittest.TestCase):
             P.build_module(ep, 1, roster, mp)
             src = mp.read_text()
             self.assertIn("'act': 'mancing'", src)
-        self.assertEqual(sorted(P.CABIN_SETS), ["mobil_belakang", "mobil_dashboard", "mobil_depan"])
+        self.assertTrue({"mobil_belakang", "mobil_dashboard", "mobil_depan"} <= set(P.CABIN_SETS))   # BT-56 adds more cabins
 
     def test_render_fishing_frame(self):
         import drama_yt as Y

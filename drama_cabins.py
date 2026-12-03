@@ -110,28 +110,85 @@ def draw_windows(frame, bg, t, cam, night=False):
         td = ImageDraw.Draw(tile)
         if motion == "side":
             _side_view(td, (0, 0, bw, bh), t, night, seed=i * 11)
+        elif motion in MOTIONS:      # BT-56: vehicle interiors (train 'rail', plane 'cloud')
+            MOTIONS[motion](td, (0, 0, bw, bh), t, night, i * 11)
         else:
             _ahead_view(td, (0, 0, bw, bh), t, night)
         frame.paste(tile, (int(sa[0]), int(sa[1])))
         ImageDraw.Draw(frame).rectangle((sa[0], sa[1], sa[0] + bw, sa[1] + bh), outline=(60, 60, 66), width=max(2, int(10 * cam[2])))
     if bg == "mobil_depan":
         P2.draw_mpv_front_seats(frame, cam)
+    if cab.get("after_windows"):     # BT-56: seat backs / window bezels drawn over the live windows
+        cab["after_windows"](frame, cam)
 
 
 def draw_fg(frame, bg, t, cam):
     cab = P2.CABINS.get(bg)
+    if cab and cab.get("fg_t"):      # BT-56: foreground that animates (steering wheel, straps, ...)
+        cab["fg_t"](frame, cam, t)
+        return
     if not cab or not cab.get("fg"):
         return
     cab["fg"](frame, cam)
-    if bg == "mobil_depan":   # steering wheel spokes turn with the road (driver's hands follow, see drama_acts)
-        d = ImageDraw.Draw(frame)
-        k = frame.size[0] / 1920.0
-        steer = steer_angle(t)
-        cx, cy = 620 * k, 830 * k
-        for a0 in (90, 210, 330):
-            a = math.radians(a0 + steer)
-            d.line([(cx, cy), (cx + math.cos(a) * 150 * k, cy - math.sin(a) * 110 * k)], fill=(40, 40, 46), width=int(22 * k))
-        d.ellipse([cx - 40 * k, cy - 34 * k, cx + 40 * k, cy + 34 * k], fill=(56, 56, 62), outline=INK, width=int(4 * k))
+    # t854u: the steering wheel graphic is gone; the driver's arms reach forward (drama_acts / drama_rig)
+
+
+def _rail_view(d, box, t, night, seed=0):
+    """Train window: far skyline, mid trees, near catenary masts flashing by, rails below."""
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=(26, 30, 60) if night else (168, 212, 240))
+    hgt = y1 - y0
+    rnd = random.Random(seed)
+    for layer, (sp, base, col) in enumerate(((120.0, 0.45, (130, 140, 170)), (340.0, 0.2, (96, 150, 96)))):
+        span = 2400
+        off = (t * sp * 3) % span
+        x = -off
+        while x < span * 2:
+            w = rnd.uniform(80, 200)
+            h = hgt * rnd.uniform(base, base + 0.3)
+            bx = x0 + (x % span) - 200
+            if bx < x1 and bx + w > x0:
+                c = tuple(int(v * (0.45 if night else 1.0)) for v in col)
+                if layer:
+                    d.ellipse([max(x0, bx), y1 - h - 30, min(x1, bx + w), y1 - 40], fill=c)
+                else:
+                    d.rectangle([max(x0, bx), y1 - h, min(x1, bx + w), y1], fill=c)
+            x += w + rnd.uniform(10, 60)
+    gap = 700
+    off = (t * 2400) % gap
+    for k in range(-1, int((x1 - x0) / gap) + 2):
+        px = x1 - off - k * gap
+        if x0 < px < x1:
+            d.rectangle([px - 8, y0, px + 8, y1], fill=(70, 72, 80))
+    d.rectangle([x0, y1 - 30, x1, y1], fill=(110, 100, 90))
+    for k in range(-1, 12):
+        px = x0 + ((k * 90 - t * 3000) % ((x1 - x0) + 90))
+        d.rectangle([px, y1 - 22, px + 40, y1 - 14], fill=(70, 50, 40))
+
+
+def _cloud_view(d, box, t, night, seed=0):
+    """Plane window: sky gradient + clouds drifting past (wing tip hint)."""
+    x0, y0, x1, y1 = box
+    hgt = y1 - y0
+    for yy in range(int(y0), int(y1), 4):
+        u = (yy - y0) / max(1, hgt)
+        c = (int(30 + 20 * u), int(40 + 30 * u), int(90 + 40 * u)) if night else (int(96 + 70 * u), int(160 + 50 * u), int(236 + 14 * u))
+        d.rectangle([x0, yy, x1, yy + 4], fill=c)
+    rnd = random.Random(seed + 3)
+    span = x1 - x0 + 600
+    for k in range(7):
+        sp = rnd.uniform(120, 360)
+        cx = x0 + ((rnd.uniform(0, span) - t * sp) % span) - 200
+        cy = y0 + hgt * rnd.uniform(0.15, 0.85)
+        w = rnd.uniform(90, 220)
+        col = (230, 234, 246) if not night else (80, 86, 120)
+        for dx, dy, r in ((0, 0, 0.5), (0.35, -0.12, 0.38), (-0.35, 0.05, 0.34), (0.1, 0.12, 0.4)):
+            d.ellipse([cx + dx * w - w * r, cy + dy * w - w * r * 0.6, cx + dx * w + w * r, cy + dy * w + w * r * 0.6], fill=col)
+    wy = y1 - hgt * 0.22      # wing tip
+    d.polygon([(x0, y1), (x0, wy), (x0 + (x1 - x0) * 0.8, y1 - hgt * 0.05), (x0 + (x1 - x0) * 0.85, y1)], fill=(214, 218, 226) if not night else (90, 94, 110))
+
+
+MOTIONS = {"rail": _rail_view, "cloud": _cloud_view}
 
 
 def steer_angle(t):
