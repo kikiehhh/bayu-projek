@@ -150,15 +150,22 @@ def apply_acts_scene(sc):
     return {k: v for k, v in out.items() if v}
 
 
-def build_module(ep: dict, num: int, roster: dict, path: Path):
+def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=None, commit_bgm=None):
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
     import drama_auto_stage as ST
+    import drama_bgm as BGM
     scenes = []
-    music_i = num
     first = ep["scenes"][0]
+    ch = BGM.channel_id(cfg)
+    _epid = epid or ep.get("id") or f"ep{int(num):02d}"
+    if commit_bgm is None:
+        commit_bgm = cfg is not None
+    default_mood = "chill" if ch == "diamond" else "comedy"
+    BGM.assign_episode(ep, channel=ch, epid=_epid, default=default_mood, commit=commit_bgm)
+    first_track = (ep["scenes"][0].get("music") if ep.get("scenes") else None) or BGM.pick(default_mood, ch, epid=_epid)
     if ep.get("recap"):
         scenes.append(dict(kind="card", bg=first["set"], grade="night" if first.get("time") == "night" else None, dur=3.6,
-                           text=ep["recap"].upper()[:60], music=DAY_MUSIC[music_i % len(DAY_MUSIC)]))
+                           text=ep["recap"].upper()[:60], music=first_track or None))
     for si, sc in enumerate(ep["scenes"]):
         silent = sc.get("kind") == "silent"
         if silent:
@@ -166,10 +173,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
         grade = "night" if night else None
-        music = NIGHT_MUSIC[music_i % 2] if night else DAY_MUSIC[music_i % len(DAY_MUSIC)]
-        if "music" in sc:          # scene override ("" = no background score, e.g. under a loud cue)
-            music = sc["music"] or None
-        music_i += 1
+        music = sc.get("music") or None   # BT-49: mood picker + no-repeat rotation (explicit sc["music"] respected)
         if si == 0:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
         if sc.get("card"):
@@ -370,7 +374,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path):
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
-    scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=DAY_MUSIC[num % len(DAY_MUSIC)]))
+    scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=(last.get("music") or first_track)))
     voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
     end = dict(title=ep["end_question"], sub="Tulis jawabanmu di kolom komentar!",
                cast=[(c, ("happy", "smug", "worried", "shock")[i % 4]) for i, c in enumerate(allc[:4])])
@@ -656,7 +660,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging
         for attempt, safe in enumerate((False, True)):
             ep["_safe_staging"] = safe
-            build_module(ep, num, roster, build / f"auto_{out_id}.py")
+            build_module(ep, num, roster, build / f"auto_{out_id}.py", cfg=cfg, epid=out_id)
             log(f"  rendering {out_id} with {workers} workers{' (satpam safe staging)' if safe else ''} ...")
             r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
                                 "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json"),
@@ -710,7 +714,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     if rev.get("needs_rerender"):
         log(f"  review auto-fix {rev.get('fixes')}: re-rendering once ...")
         ep["_safe_staging"] = False
-        build_module(ep, num, roster, build / f"auto_{out_id}.py")
+        build_module(ep, num, roster, build / f"auto_{out_id}.py", cfg=cfg, epid=out_id)
         r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}",
                             "--strict", "--out", str(mp4), "--workers", workers,
                             "--marks", str(marks_path),
@@ -806,7 +810,7 @@ def selftest():
         build = ROOT / "drama_auto_build"
         build.mkdir(exist_ok=True)
         (build / "__init__.py").write_text("")
-        build_module(ep, int(pend[0].stem[2:]), roster, build / f"auto_{pend[0].stem}.py")
+        build_module(ep, int(pend[0].stem[2:]), roster, build / f"auto_{pend[0].stem}.py", cfg=cfg, epid=pend[0].stem, commit_bgm=False)
         thumbnail(ep, int(pend[0].stem[2:]), OUT / f"selftest_{pend[0].stem}_thumb.png")
         by = lines_by_char(ep)
         res["next_episode"] = dict(id=pend[0].stem, title=ep["title"], lines=sum(len(v) for v in by.values()),

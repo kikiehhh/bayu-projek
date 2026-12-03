@@ -72,6 +72,9 @@ Karakter hantu: **Hantu Kenari** (hantu putih lucu, tanpa suara) muncul lewat la
 - QA bisikan: baris yang tidak ditandai "bisik" tapi terdengar berbisik dibuang dan dibuat ulang sendirian. Render hanya jalan
   kalau semua baris ada (`--strict`).
 
+## Musik latar (BT-49): banyak lagu, berganti-ganti
+Underscore diambil dari perpustakaan `drama_bgm.py` (lagu CC0 FreePD yang sudah ada + loop orisinal `bgm_*` dari `drama_bgm_synth.py`, tanpa musik berhak cipta). Tiap mood (comedy, tense, sad, romantic, action, chill, night, fishing, mystery, daydream) punya beberapa lagu. Pemilih mencocokkan mood scene (set, waktu, kata kunci, atau `score_mood`) dan **tidak mengulang lagu yang sama** di 6 episode terakhir kanal itu (Pararel dan Komplek Diamond tercatat terpisah di `bgm_state.json`). Scene berturut-turut dengan mood yang sama tetap memakai lagu yang sama supaya mix-nya menyambung. Cue DJ Suzuki (`dj_*`) tidak masuk rotasi underscore. Kalau naskah sudah mengisi `music` (termasuk string kosong = tanpa musik), itu yang dipakai.
+
 ## Produser (BT-49): suara & aktivitas dinilai sebelum boleh tayang
 Setelah suara selesai dan sebelum render, `drama_producer.py` menilai **setiap baris suara**:
 - Gemini audio memberi nilai kealamian 1-10 (lulus >= 6) dan menandai suara robot, datar, atau emosi yang salah.
