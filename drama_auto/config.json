@@ -141,5 +141,22 @@
   "producer_vision": true,
   "producer_tts_budget": 4,
   "tts_lines_per_request": 5,
-  "_producer_help": "BT-49 produser: nilai tiap suara (Gemini audio, >=6/10, bukan robot) + cek aktivitas di layar; gagal -> diperbaiki otomatis (maks producer_tts_budget request TTS per episode), masih gagal -> HOLD + issue, tidak di-upload."
+  "_producer_help": "BT-49 produser: nilai tiap suara (Gemini audio, >=6/10, bukan robot) + cek aktivitas di layar; gagal -> diperbaiki otomatis (maks producer_tts_budget request TTS per episode), masih gagal -> HOLD + issue, tidak di-upload.",
+  "episode_briefs": {
+    "ep17": {
+      "idea": "Bayu ingin membuat konten vlog estetik bertema 'Chill in Angkot' untuk menaikkan jumlah penontonnya yang stagnan. Ia mengajak Udin masuk ke Angkot Goyang milik Mas Suzuki untuk syuting. Bukannya suasana santai, Mas Suzuki malah memutar lagu reggae dengan volume maksimal yang membuat kamera Bayu bergetar hebat. Udin yang merasa suasana sangat nyaman malah tertidur pulas dan mendengkur dengan suara yang lebih keras dari musik Suzuki. Bayu mencoba tetap profesional di depan kamera meski wajahnya sudah pucat karena malu dilihat penonton live-nya. Beat: Bayu menyiapkan kamera HP di depan pintu angkot_dalam, merapikan rambutnya dengan gaya sok asik. / Suzuki masuk ke angkot_dalam, memakai headset gaming, dan memutar lagu reggae keras melalui speaker modifikasi. / Udin duduk di pojok angkot_dalam",
+      "sets": [
+        "angkot_dalam",
+        "jalan_angkot"
+      ],
+      "cast": [
+        "bayu",
+        "udin",
+        "suzuki"
+      ],
+      "title_idea": "Vlog Angkot Paling Berisik Se-RT",
+      "notes": "Suara dalam hati: Bayu: 'Sial, subscriber gue malah nambah gara-gara ngelihat orang tidur mangap, bukan karena vlog estetik gue!'; Pengait: Karena dengkuran Udin yang terlalu keras, Suzuki tidak mendengar suara klakson bus dari arah berlawanan di persimpangan jalan.; Gaya Tekotok: tempo cepat, punchline tiap adegan, aksi benar-benar diperagakan",
+      "by": "loki"
+    }
+  }
 }
