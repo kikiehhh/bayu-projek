@@ -371,6 +371,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if sc.get("ride"):
+            scn["ride"] = sc["ride"]
+            scn["beats"] = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if boarded and not travel:
             scn["hard_cut"] = True
         scenes.append(scn)

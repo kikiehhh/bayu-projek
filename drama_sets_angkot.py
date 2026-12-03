@@ -1,5 +1,5 @@
 """Inside Mas Suzuki's reggae angkot, REAR-SEAT POV looking forward (BT-40 / t735u):
-seat backs + headrests, dashboard and steering wheel, a large windshield with the road
+seat backs + headrests, dashboard (no steering wheel, t854u), a large windshield with the road
 rushing toward the camera. Passengers and the driver are seen from behind / 3-4."""
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ def set_angkot_dalam(p):
 
 
 def draw_cabin_fg(frame, cam):
-    """Foreground: front seat backs (cover torsos, not heads or the wheel) + rear bench headrests."""
+    """Foreground: front seat backs (cover torsos, not heads) + rear bench headrests."""
     from PIL import Image, ImageDraw
     cx, cy, z = cam
     W, H = frame.size

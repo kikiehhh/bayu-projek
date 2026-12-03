@@ -531,7 +531,7 @@ def draw_mpv_front_seats(frame, cam):
 
 
 def draw_mpv_front_fg(frame, cam):
-    """Dashboard + steering wheel + phone holder in front of the occupants (screen space, fixed camera)."""
+    """Dashboard + phone holder in front of the occupants (screen space, fixed camera). No steering wheel (t854u)."""
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
     W, H = frame.size
@@ -574,7 +574,7 @@ def draw_mpv_rear_fg(frame, cam):
 
 def set_mobil_dashboard(p):
     """Dashboard POV (driver's eyes): windshield road ahead, phone holder with the ojol app (map + order card),
-    steering wheel top, hands may appear at the wheel via fx. No characters needed."""
+    no steering wheel (t854u). Hands are not drawn; this is a dash POV. No characters needed."""
     n = _night(p)
     sky = (30, 36, 70) if n else (160, 206, 240)
     p.rect(0, 0, 1920, 620, sky, None)

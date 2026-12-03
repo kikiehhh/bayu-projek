@@ -236,7 +236,7 @@ def compile_episode(ep):
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
-                 cams=[], fx=[], walks={}, subs=[], speaking=[], peaks={}, blinks={})
+                 cams=[], fx=[], walks={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"))
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -1465,7 +1465,38 @@ except Exception:   # noqa
     _CABIN_SETS = set()
 
 
+def _render_ride_scene(t, S, info=None):
+    """BT-56: a scene with sc['ride'] is a travelling vehicle (bike/motor/car/train/plane)."""
+    import drama_vehicles as V
+    r = S.get("ride") or {}
+    vid = r.get("vehicle")
+    riders = dict(r.get("riders") or {})
+    if vid in V.VEHICLES and V.VEHICLES[vid]["family"] == "ojol":
+        for seat, cid in list(riders.items()):
+            if seat == "pengemudi" and not str(cid).endswith("_ojol"):
+                try:
+                    riders[seat] = V.ojol_look(cid)
+                except Exception:
+                    pass
+    night = S.get("grade") == "night"
+    t_loc = max(0.0, t - S.get("t0", 0.0))
+    kind = (V.VEHICLES.get(vid) or {}).get("kind") or "mobil"
+    speed = r.get("speed") or {"sepeda": 360, "motor": 720, "mobil": 820, "kereta": 2000, "pesawat": 1600}.get(kind, 700)
+    ppc = r.get("ppc") or {"sepeda": 3.0, "motor": 3.0, "mobil": 2.2, "kereta": 0.42, "pesawat": 0.48}.get(kind, 3.0)
+    fr, _ = V.ride_frame(vid, riders, t_loc, speed_cm_s=speed, size=(W, H), ppc=ppc, night=night)
+    draw_logo(fr)
+    draw_subs(fr, S, t)
+    if info is not None:
+        info["fast"] = True
+    return fr
+
+
 def render_scene(t, S, info=None):
+    if S.get("kind") == "scene" and isinstance(S.get("ride"), dict) and S["ride"].get("vehicle"):
+        try:
+            return _render_ride_scene(t, S, info)
+        except Exception:
+            pass  # fall back to a normal scene if a vehicle fails to draw
 
     cam, post, fast = camera(S, t)
     cx, cy, z = cam

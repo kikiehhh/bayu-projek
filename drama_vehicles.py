@@ -398,6 +398,16 @@ def road_bg(size, t, speed_cm_s, ppc, night=False, horizon=0.60, kind="jalan"):
                                     if (wx + wy) % 3:
                                         d.rectangle([wx, wy, wx + 10, wy + 14], fill=(255, 220, 130))
             x += w + rnd.uniform(20, 90)
+    if kind == "rel":
+        d.rectangle([0, gy, W_, H_], fill=(128, 112, 96) if not night else (70, 62, 54))
+        d.rectangle([0, gy + 22, W_, gy + 30], fill=(70, 70, 76))
+        d.rectangle([0, gy + 54, W_, gy + 62], fill=(70, 70, 76))
+        sleeper = 90
+        off = dist % sleeper
+        for i in range(-2, int(W_ / sleeper) + 3):
+            x0 = i * sleeper - off
+            d.rectangle([x0, gy + 16, x0 + 22, gy + 66], fill=(90, 70, 50))
+        return im
     d.rectangle([0, gy, W_, H_], fill=(56, 56, 62) if not night else (36, 36, 44))
     d.rectangle([0, gy, W_, gy + 14], fill=(160, 160, 150) if not night else (90, 90, 90))
     dash = 220
@@ -412,7 +422,8 @@ def ride_frame(vid, riders, t, speed_cm_s=520.0, size=(1920, 1080), ppc=3.0, nig
     """One frame of a vehicle riding along: wheels roll with the road, background scrolls, pedals turn."""
     W_, H_ = size
     gyf = int(H_ * ground)
-    bgr = road_bg(size, t, speed_cm_s, ppc, night, horizon=ground - 0.06)   # contact point sits well inside the lane
+    kind_bg = "rel" if KIND[_fam(vid)] == "kereta" else "jalan"
+    bgr = road_bg(size, t, speed_cm_s, ppc, night, horizon=ground - 0.06, kind=kind_bg)   # contact point sits well inside the lane
     ang = wheel_angle_for(vid, t * speed_cm_s)
     back, front, org = _draw_c(vid, round(ang / 2.0) * 2.0, ppc, night)
     bw, bh = back.size
