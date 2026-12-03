@@ -1624,10 +1624,16 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
         if SHOW_STEERING_WHEEL:
             _paste_rot(frame, wim, wpv, lean * 0.25, S(wcx, wcy))
-        # hands on the edge-on rim (3 / 9); optional right-hand gesture (drive_free_r)
+        # t854u: no wheel graphic. Both hands reach FORWARD toward the dash, close together
+        # in front of the chest (a little sway with steer). drive_free_r still lets the right hand go.
         hk = ("fist", "fist")
         arm_pts = []
         free_r = bool(st.get("drive_free_r"))
+        sway = 0.08 * steer
+        forward_grips = [
+            (hip_x + 5.5 + sway, hip_y - 18.0),   # screen-right hand
+            (hip_x - 5.5 + sway, hip_y - 18.0),   # screen-left hand
+        ]
         for idx in (0, 1):
             sx = sh_x * (1 if idx == 0 else -1)
             sy = sh_y
@@ -1636,8 +1642,8 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
                 gx, gy = tx0 + hip_x, ty0 + (hip_y + 34.0)
                 (mx, my), (gx, gy) = ik(sx, sy, gx, gy, 15.0, 14.0, 1)
             else:
-                gx, gy = wheel_grips[idx]
-                mx, my = (sx + gx) / 2 + (3 if idx == 0 else -3), (sy + gy) / 2 + 2.5
+                gx, gy = forward_grips[idx]
+                mx, my = (sx + gx) / 2, (sy + gy) / 2 + 1.5
             up = arm_seg_sprite(cid, kk, "upper", 13)
             fo = arm_seg_sprite(cid, kk, "fore", 12)
             _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, mx, my), S(sx, sy))
@@ -1789,7 +1795,11 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         (wim, wpv), _ = _wheel_pov_sprite(kk, steer)
         if SHOW_STEERING_WHEEL:
             _paste_rot(frame, wim, wpv, 0, S(wcx, wcy))
-        grip = [(gx_ - hip_x, gy_ - (hip_y + 34.0)) for gx_, gy_ in grip_xy]
+            grip = [(gx_ - hip_x, gy_ - (hip_y + 34.0)) for gx_, gy_ in grip_xy]
+        else:
+            # t854u: both arms reach forward, hands close together in front of the chest
+            sway = 0.08 * steer
+            grip = [(6.0 + sway, -52.0), (-6.0 + sway, -52.0)]
         if st.get("drive_free_r"):
             hands = (hands[0], grip[1])
         else:
