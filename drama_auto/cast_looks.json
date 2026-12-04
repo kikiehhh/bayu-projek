@@ -4,6 +4,10 @@
     "nicol": {
       "base": "bayu",
       "name": "Nicol"
+    },
+    "sarah": {
+      "base": "bayu",
+      "name": "Sarah"
     }
   }
 }

@@ -407,6 +407,21 @@
       "voice_style": "Kamu Nicol, Mantan preman tobat, tukang ojek baru di komplek; bicara natural seperti orang Indonesia asli.",
       "props": [],
       "look_override": true
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "tier": "backup",
+      "age": 30,
+      "role": "Istri Nicol",
+      "bio": "Tegas, galak tapi perhatian, paling ditakuti Nicol kalau kumat sifat premannya",
+      "catchphrases": [
+        "Halo, aku Sarah!"
+      ],
+      "voice": "Aoede",
+      "voice_style": "Kamu Sarah, Istri Nicol; bicara natural seperti orang Indonesia asli.",
+      "props": [],
+      "look_override": true
     }
   ]
 }
