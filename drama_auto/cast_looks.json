@@ -1,0 +1,9 @@
+{
+  "_help": "Override tampilan tokoh (dibaca drama_rig._apply_cast_looks). Warna [R,G,B].",
+  "looks": {
+    "nicol": {
+      "base": "bayu",
+      "name": "Nicol"
+    }
+  }
+}

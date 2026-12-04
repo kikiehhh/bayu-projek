@@ -392,6 +392,21 @@
       "voice": "Vindemiatrix",
       "voice_style": "Kamu hantu perempuan di gedung tua yang sebenarnya pemalu dan ramah; suaramu lembut, sedikit serak dan berbisik, kadang malu-malu, kadang tertawa kecil hihihi yang lucu; emosimu terdengar jelas (sedih, senang, kaget). Tetap jelas terdengar, seperti manusia yang sedang berakting, bukan efek suara.",
       "props": []
+    },
+    {
+      "id": "nicol",
+      "name": "Nicol",
+      "tier": "main",
+      "age": 30,
+      "role": "Mantan preman tobat, tukang ojek baru di komplek",
+      "bio": "Mantan preman muka sangar tapi hatinya lembut & kocak, takut sama istri (Sarah), mau hidup halal jadi tukang ojek dijemput Udin dari kampung",
+      "catchphrases": [
+        "Halo, aku Nicol!"
+      ],
+      "voice": "Zephyr",
+      "voice_style": "Kamu Nicol, Mantan preman tobat, tukang ojek baru di komplek; bicara natural seperti orang Indonesia asli.",
+      "props": [],
+      "look_override": true
     }
   ]
 }
