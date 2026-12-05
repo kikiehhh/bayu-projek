@@ -3,12 +3,15 @@
 drama_auto/meta/<ep>.json), respect episodes_per_day (WITA), and upload it via drama_publish.py."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import drama_auto_number as EN
 
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
@@ -35,7 +38,6 @@ def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
     so a leftover ep03_fixed cannot block ep04.
     Also drops withdrawn ids (ep10/ep11 were deleted from YouTube on purpose).
     """
-    import drama_auto_number as EN
     assets = set(assets)
     done = set(done)
     ready = []
@@ -60,6 +62,8 @@ def first_successful_publish(ready: list[str], attempt) -> str | None:
     for ep in ready:
         last = ep
         result = attempt(ep)
+        if result == "awaiting_drive":
+            return None
         if result == "uploaded":
             return ep
         print(f"{ep} was not uploaded (duplicate title or already on the channel); trying next ready episode.")
@@ -92,6 +96,36 @@ def _mark_episode_log(pub) -> None:
     logf.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n")
 
 
+def drive_archive_check(ep, cfg, video=None):
+    """Return a reason to hold a full episode, or None when its Drive receipt is fresh."""
+    first = cfg.get("drive_archive_from_internal")
+    if not first or EN.internal_eps_number(ep) < first:
+        return None
+    receipt = A / "drive_archive" / f"{ep}.json"
+    try:
+        data = json.loads(receipt.read_text())
+        if data["folder_id"] != cfg["drive_archive_folder_id"]:
+            return "Drive receipt points to another folder"
+        archived = datetime.fromisoformat(data["archived_at"])
+        if not archived.tzinfo:
+            return "Drive receipt needs an archive time with a timezone"
+        age = datetime.now(timezone.utc) - archived
+        if age < timedelta(0) or age >= timedelta(days=7):
+            return "Drive receipt is outside the seven-day review window"
+        items = {"video": video, "metadata": A / "meta" / f"{ep}.json"}
+        for label, path in items.items():
+            entry = data[label]
+            if not entry["drive_id"] or len(entry["sha256"]) != 64:
+                return f"Drive receipt is missing the {label} file ID or SHA-256"
+            if path is not None:
+                with path.open("rb") as file:
+                    if hashlib.file_digest(file, "sha256").hexdigest() != entry["sha256"]:
+                        return f"Drive copy of the {label} does not match the release file"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return "Drive backup is missing or its receipt is invalid"
+    return None
+
+
 def attempt_upload(ep, assets, w, publish_main=None) -> str:
     """Download the queue asset and call drama_publish. Return 'uploaded' or 'skipped'."""
     import drama_publish
@@ -107,6 +141,10 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
         cfg = json.loads((A / "config.json").read_text())
     except Exception:
         cfg = {}
+    archive_issue = drive_archive_check(ep, cfg, video)
+    if archive_issue:
+        print(f"{ep}: {archive_issue}; holding public release.")
+        return "awaiting_drive"
     if cfg.get("review_enabled", True):
         import drama_auto_review as RV
         marks = None
@@ -176,7 +214,6 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     done = {v["episode_id"] for v in pub["videos"]}
     urls = {v["episode_id"]: v["url"] for v in pub["videos"]}
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
-    import drama_auto_number as EN
     cands = sorted(m.stem for m in (A / "meta").glob("short_ep*.json")
                    if f"{m.stem}.mp4" in assets and m.stem not in done and not EN.is_withdrawn(m.stem))
     if want.startswith("short_"):
@@ -364,6 +401,10 @@ def main() -> int:
                 except Exception as e:  # noqa
                     print("alert failed:", type(e).__name__)
             return 0
+    archive_issue = drive_archive_check(ready[0], cfg)
+    if archive_issue:
+        print(f"{ready[0]}: {archive_issue}; holding public release.")
+        return 0
     first_successful_publish(ready, lambda e: attempt_upload(e, assets, w))
     return 0
 

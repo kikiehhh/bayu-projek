@@ -9,6 +9,9 @@
   "playlist": "Bayu Vlog",
   "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
   "episodes_per_day": 2,
+  "drive_archive_from_internal": 15,
+  "drive_archive_folder_id": "1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz",
+  "_drive_archive_help": "Before release, drama_auto/drive_archive/<episode>.json must record folder_id, archived_at (ISO 8601 with timezone), and video/metadata objects containing drive_id and sha256. A receipt is valid for seven days from archived_at.",
   "publish_slots_wita": [
     "06:00",
     "19:00"
