@@ -137,82 +137,42 @@
         },
         {
           "do": "music",
-          "dur": 0.0,
+          "dur": 0,
           "emo": "normal",
           "track": "chase_ngeri",
           "gain": 0.85,
           "mode": "loop",
           "label": "",
           "wait": false,
-          "offset": 0.0
+          "offset": 0
         },
         {
           "do": "fx",
-          "dur": 12.0,
+          "dur": 12,
           "emo": "normal",
           "kind": "chase",
           "text": "LARIII!",
           "wait": false
         },
         {
-          "do": "walk",
-          "dur": 1.2,
+          "do": "run",
           "who": "bayu",
-          "emo": "normal",
-          "to": "off_left"
-        },
-        {
-          "do": "walk",
-          "dur": 1.5,
-          "who": "udin",
-          "emo": "normal",
-          "sfx": "run_steps",
-          "to": "off_left"
-        },
-        {
-          "do": "walk",
-          "dur": 1.9,
-          "who": "kunti",
-          "emo": "normal",
-          "sfx": "scream_f",
-          "to": "off_left"
-        },
-        {
-          "do": "wait",
-          "dur": 0.6,
-          "emo": "normal"
-        },
-        {
-          "do": "walk",
-          "dur": 2.2,
-          "who": "udin",
-          "emo": "normal",
-          "sfx": "run_steps",
-          "to": "right"
-        },
-        {
-          "do": "walk",
-          "dur": 1.8,
-          "who": "bayu",
-          "emo": "normal",
-          "to": "center"
-        },
-        {
-          "do": "walk",
-          "dur": 2.4,
-          "who": "kunti",
-          "emo": "normal",
-          "sfx": "scream_f",
-          "to": "left"
+          "direction": "left",
+          "distance": 500,
+          "dur": 1.6,
+          "with": [
+            "udin",
+            "kunti"
+          ]
         }
       ],
       "lines": [],
       "long": true,
       "music": "",
       "pos": {
-        "kunti": 380,
-        "bayu": 960,
-        "udin": 1540
+        "bayu": 850,
+        "udin": 1300,
+        "kunti": 1770
       }
     },
     {
@@ -238,7 +198,7 @@
             {
               "do": "fx",
               "kind": "chase",
-              "dur": 20.0,
+              "dur": 20,
               "wait": false
             },
             {
@@ -247,9 +207,9 @@
               "label": "",
               "gain": 0.6,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ]
         },
@@ -286,7 +246,7 @@
             {
               "do": "fx",
               "kind": "shake",
-              "dur": 1.0,
+              "dur": 1,
               "wait": true
             },
             {
@@ -360,11 +320,11 @@
               "do": "music",
               "track": null,
               "label": "",
-              "gain": 0.0,
+              "gain": 0,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ],
           "after": [
@@ -530,7 +490,7 @@
             {
               "do": "fx",
               "kind": "angkot_window",
-              "dur": 9.0,
+              "dur": 9,
               "wait": false,
               "sfx": "horn"
             },
@@ -538,11 +498,11 @@
               "do": "music",
               "track": "dj_funkot_ugal",
               "label": "DJ FUNKOT UGAL-UGALAN (180 BPM Angkot Mix)",
-              "gain": 1.0,
+              "gain": 1,
               "mode": "pass",
-              "dur": 9.0,
+              "dur": 9,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ]
         },
@@ -621,18 +581,18 @@
               "do": "music",
               "track": null,
               "label": "",
-              "gain": 0.0,
+              "gain": 0,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ],
           "after": [
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 3.0,
+              "dur": 3,
               "wait": true,
               "viewers": 4,
               "subs": 17
@@ -692,37 +652,29 @@
               "label": "",
               "gain": 0.85,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
-              "do": "walk",
+              "do": "run",
               "who": "udin",
-              "to": "off_right",
-              "dur": 1.0
-            },
-            {
-              "do": "walk",
-              "who": "bayu",
-              "to": "off_right",
-              "dur": 1.2
-            },
-            {
-              "do": "walk",
-              "who": "kunti",
-              "to": "off_right",
-              "dur": 1.8,
-              "sfx": "scream_f"
+              "direction": "left",
+              "distance": 600,
+              "dur": 1.4,
+              "with": [
+                "bayu",
+                "kunti"
+              ]
             }
           ]
         }
       ],
       "mood": "spooky",
       "pos": {
-        "kunti": 380,
-        "bayu": 960,
-        "udin": 1540
+        "udin": 930,
+        "bayu": 1320,
+        "kunti": 1700
       },
       "music": ""
     },
@@ -750,7 +702,7 @@
           "who": "udin",
           "emo": "normal",
           "direction": "left",
-          "distance": 1170.0,
+          "distance": 1170,
           "with": [
             "bayu"
           ]
@@ -761,7 +713,8 @@
       "pos": {
         "udin": 1240,
         "bayu": 1650
-      }
+      },
+      "run_continuation": true
     },
     {
       "kind": "silent",
@@ -775,8 +728,8 @@
       "card": "LOBI BIOSKOP...",
       "run_continuation": true,
       "pos": {
-        "udin": 1480,
-        "bayu": 1890
+        "udin": 1400,
+        "bayu": 1810
       },
       "steps": [
         {
@@ -785,7 +738,7 @@
           "who": "udin",
           "emo": "normal",
           "direction": "left",
-          "distance": 1060.0,
+          "distance": 1060,
           "with": [
             "bayu"
           ]
@@ -832,11 +785,11 @@
               "do": "music",
               "track": null,
               "label": "",
-              "gain": 0.0,
+              "gain": 0,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ]
         },
@@ -863,7 +816,7 @@
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 5.0,
+              "dur": 5,
               "wait": false,
               "viewers": 4,
               "subs": 17
