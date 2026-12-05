@@ -444,16 +444,6 @@
           "exit": false
         },
         {
-          "who": "kunti",
-          "text": "Hihihihi...",
-          "emo": "smug",
-          "gesture": "both_out",
-          "dir": "tawa panjang lirih menyeramkan",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "udin",
           "text": "Berarti itu... asli, Bang.",
           "emo": "scared",
@@ -470,6 +460,16 @@
               "dur": 1.4,
               "gesture": "shock",
               "sfx": "sting"
+            }
+          ],
+          "before": [
+            {
+              "do": "react",
+              "who": "kunti",
+              "emo": "smug",
+              "dur": 2.1,
+              "gesture": "both_out",
+              "sfx": "giggle"
             }
           ]
         },
