@@ -75,39 +75,41 @@
       "steps": [
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 4.6,
-          "wait": false,
+          "emo": "normal",
+          "sfx": "ghost_reveal",
+          "kind": "ghost_shadow",
           "x0": 1750,
           "x1": 150,
           "y": 990,
-          "sfx": "ghost_reveal"
+          "wait": false
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "shock",
           "sfx": "heartbeat"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "clasp"
         },
         {
           "do": "caption",
-          "text": "SIAPA ITU??",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "SIAPA ITU??"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "scared",
-          "dur": 1.2,
           "gesture": "phone_r"
         }
       ],
@@ -128,70 +130,80 @@
       "steps": [
         {
           "do": "caption",
-          "text": "KEJAR-KEJARAN BELUM SELESAI!",
           "dur": 2.4,
-          "sfx": "scream_f"
+          "emo": "normal",
+          "sfx": "scream_f",
+          "text": "KEJAR-KEJARAN BELUM SELESAI!"
         },
         {
           "do": "music",
+          "dur": 0.0,
+          "emo": "normal",
           "track": "chase_ngeri",
-          "label": "",
           "gain": 0.85,
           "mode": "loop",
-          "dur": 0.0,
+          "label": "",
           "wait": false,
           "offset": 0.0
         },
         {
           "do": "fx",
-          "kind": "chase",
           "dur": 12.0,
-          "wait": false,
-          "text": "LARIII!"
+          "emo": "normal",
+          "kind": "chase",
+          "text": "LARIII!",
+          "wait": false
         },
         {
           "do": "walk",
+          "dur": 1.2,
           "who": "bayu",
-          "to": "off_left",
-          "dur": 1.2
+          "emo": "normal",
+          "to": "off_left"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "off_left",
           "dur": 1.5,
-          "sfx": "run_steps"
+          "who": "udin",
+          "emo": "normal",
+          "sfx": "run_steps",
+          "to": "off_left"
         },
         {
           "do": "walk",
-          "who": "kunti",
-          "to": "off_left",
           "dur": 1.9,
-          "sfx": "scream_f"
+          "who": "kunti",
+          "emo": "normal",
+          "sfx": "scream_f",
+          "to": "off_left"
         },
         {
           "do": "wait",
-          "dur": 0.5
+          "dur": 0.6,
+          "emo": "normal"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "right",
           "dur": 2.2,
-          "sfx": "run_steps"
+          "who": "udin",
+          "emo": "normal",
+          "sfx": "run_steps",
+          "to": "right"
         },
         {
           "do": "walk",
+          "dur": 1.8,
           "who": "bayu",
-          "to": "center",
-          "dur": 1.8
+          "emo": "normal",
+          "to": "center"
         },
         {
           "do": "walk",
-          "who": "kunti",
-          "to": "left",
           "dur": 2.4,
-          "sfx": "scream_f"
+          "who": "kunti",
+          "emo": "normal",
+          "sfx": "scream_f",
+          "to": "left"
         }
       ],
       "lines": [],
@@ -727,19 +739,21 @@
       "steps": [
         {
           "do": "caption",
-          "text": "UDIN MENYERET BAYU...",
           "dur": 2.4,
-          "sfx": "whoosh"
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "UDIN MENYERET BAYU..."
         },
         {
           "do": "run",
+          "dur": 1.65,
           "who": "udin",
+          "emo": "normal",
+          "direction": "left",
+          "distance": 1170.0,
           "with": [
             "bayu"
-          ],
-          "direction": "left",
-          "distance": 1170,
-          "dur": 1.65
+          ]
         }
       ],
       "lines": [],
@@ -767,26 +781,28 @@
       "steps": [
         {
           "do": "run",
+          "dur": 1.5,
           "who": "udin",
+          "emo": "normal",
+          "direction": "left",
+          "distance": 1060.0,
           "with": [
             "bayu"
-          ],
-          "direction": "left",
-          "distance": 1060,
-          "dur": 1.5
+          ]
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "worried",
-          "dur": 1.2,
           "gesture": "phone_r"
         },
         {
           "do": "caption",
-          "text": "BAYU MASIH SEMPAT SELFIE",
           "dur": 2.4,
-          "sfx": "pop"
+          "emo": "normal",
+          "sfx": "pop",
+          "text": "BAYU MASIH SEMPAT SELFIE"
         }
       ],
       "lines": [],
@@ -990,7 +1006,8 @@
           ]
         }
       ],
-      "mood": "spooky"
+      "mood": "spooky",
+      "music": "bgm_mystery_02"
     }
   ],
   "id": "ep15",
@@ -1008,7 +1025,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(c) missing wav: udin: 'Bang, Udin lapar. Lari bikin lapar.'",
-    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(b) (b) bayu is standing on unwalkable ground in gedung_tua (x=-144,y=1000) for 0.2s at 28.0s; (b) udin is standing on unwalkable ground in gedung_tua (x=1942,y=1000) for 0.2s at 146.8s"
   ]
 }

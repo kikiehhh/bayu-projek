@@ -8,6 +8,12 @@
           "fright-night-twist",
           "bgm_mystery_01"
         ]
+      },
+      {
+        "id": "ep15",
+        "used": [
+          "bgm_mystery_02"
+        ]
       }
     ]
   },
