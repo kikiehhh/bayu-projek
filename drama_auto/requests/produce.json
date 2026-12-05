@@ -1,6 +1,6 @@
 {
   "task": "produce",
-  "mode": "full",
+  "mode": "restore_ep14",
   "episode": "ep14",
-  "note": "Owner priority: render Eps. 12 after all 36 lines and local geometry passed."
+  "note": "Restore original 36/36 approved sound takes for the corrected episode before rendering."
 }
