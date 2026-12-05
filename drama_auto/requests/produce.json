@@ -1,1 +1,6 @@
-{"task": "produce", "mode": "selftest", "requested_wita": "2026-11-28 00:20", "note": "CI selftest: plan next episode + 20s strict render from archived voices, no TTS quota"}
+{
+  "task": "produce",
+  "mode": "full",
+  "episode": "ep14",
+  "note": "Owner requested prompt production of Bayu Vlog Eps. 12 after staging Kunti's laugh as SFX."
+}
