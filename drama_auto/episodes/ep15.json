@@ -978,6 +978,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(c) missing wav: udin: 'Bang, Udin lapar. Lari bikin lapar.'",
+    "(produser) 2 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ]
 }
