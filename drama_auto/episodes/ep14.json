@@ -1019,7 +1019,7 @@
     }
   ],
   "id": "ep14",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -1030,5 +1030,11 @@
   "written_wita": "2026-12-02 23:30",
   "author": "owner arc (BT-40)",
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(c) missing wav: bayu: 'Wah, penonton cewek! Hai, Kak! Jangan lu'",
+    "(c) missing wav: bayu: 'Efek apa? Aku nggak pakai efek. Ini kont'",
+    "(c) missing wav: bayu: 'Eh, Kak! Kakak yang komentar tadi? Boleh'",
+    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }
