@@ -165,7 +165,8 @@
           "exit": false
         }
       ],
-      "mood": "spooky"
+      "mood": "spooky",
+      "music": "monsters-in-hotel"
     },
     {
       "kind": "silent",
@@ -180,40 +181,44 @@
       "steps": [
         {
           "do": "caption",
-          "text": "BAYU PAMER KEBERANIAN...",
           "dur": 2.4,
-          "sfx": "creak"
+          "emo": "normal",
+          "sfx": "creak",
+          "text": "BAYU PAMER KEBERANIAN..."
         },
         {
           "do": "walk",
+          "dur": 1.8,
           "who": "bayu",
-          "to": "right",
-          "dur": 1.8
+          "emo": "normal",
+          "to": "left"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "bayu",
           "emo": "smug",
-          "dur": 1.6,
           "gesture": "akimbo",
           "sfx": "thump"
         },
         {
           "do": "caption",
-          "text": "MENGETUK PIANO TUA",
           "dur": 2.2,
-          "sfx": "ding"
+          "emo": "normal",
+          "sfx": "ding",
+          "text": "MENGETUK PIANO TUA"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "shock",
-          "dur": 1.4,
           "gesture": "shock",
           "sfx": "sting"
         }
       ],
-      "lines": []
+      "lines": [],
+      "music": "monsters-in-hotel"
     },
     {
       "set": "gedung_tua",
@@ -330,7 +335,8 @@
           "exit": false
         }
       ],
-      "mood": "spooky"
+      "mood": "spooky",
+      "music": "monsters-in-hotel"
     },
     {
       "kind": "silent",
@@ -346,43 +352,46 @@
       "steps": [
         {
           "do": "caption",
-          "text": "ADA YANG IKUT NONTON...",
           "dur": 2.4,
-          "sfx": "heartbeat"
+          "emo": "normal",
+          "sfx": "heartbeat",
+          "text": "ADA YANG IKUT NONTON..."
         },
         {
           "do": "walk",
+          "dur": 1.0,
           "who": "kunti",
-          "to": "off_left",
-          "dur": 0.6
+          "emo": "normal",
+          "to": "off_left"
         },
         {
           "do": "walk",
-          "who": "kunti",
-          "to": "left",
           "dur": 3.6,
-          "sfx": "creak"
+          "who": "kunti",
+          "emo": "normal",
+          "sfx": "creak",
+          "to": "left"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "kunti",
           "emo": "smug",
-          "dur": 1.6,
           "gesture": "both_out",
           "sfx": "scream_f"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "shock",
-          "dur": 1.4,
           "gesture": "shock"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "normal",
-          "dur": 1.2,
           "gesture": "phone_r"
         }
       ],
@@ -391,7 +400,8 @@
         "kunti": 380,
         "bayu": 1000,
         "udin": 1560
-      }
+      },
+      "music": "monsters-in-hotel"
     },
     {
       "set": "gedung_tua",
@@ -486,7 +496,7 @@
             {
               "do": "walk",
               "who": "kunti",
-              "to": "center",
+              "to": "left",
               "dur": 0.9,
               "sfx": "scream_f"
             }
@@ -535,7 +545,7 @@
       "set": "gedung_tua",
       "time": "night",
       "mood": "spooky",
-      "card": "",
+      "card": "MALAM ITU...",
       "cast": [
         "bayu",
         "udin",
@@ -544,70 +554,81 @@
       "steps": [
         {
           "do": "caption",
-          "text": "KEJAR-KEJARAN DIMULAI!",
           "dur": 2.4,
-          "sfx": "run_steps"
+          "emo": "normal",
+          "sfx": "run_steps",
+          "text": "KEJAR-KEJARAN DIMULAI!"
         },
         {
           "do": "fx",
-          "kind": "chase",
           "dur": 14.0,
-          "wait": false,
-          "text": "KABUUUR!"
+          "emo": "normal",
+          "kind": "chase",
+          "text": "KABUUUR!",
+          "wait": false
         },
         {
           "do": "fx",
-          "kind": "shake",
           "dur": 1.0,
+          "emo": "normal",
+          "kind": "shake",
           "wait": false
         },
         {
           "do": "walk",
+          "dur": 1.2,
           "who": "udin",
-          "to": "off_right",
-          "dur": 1.2
+          "emo": "normal",
+          "to": "off_right"
         },
         {
           "do": "walk",
+          "dur": 1.4,
           "who": "bayu",
-          "to": "off_right",
-          "dur": 1.4
+          "emo": "normal",
+          "to": "off_right"
         },
         {
           "do": "walk",
-          "who": "kunti",
-          "to": "off_right",
           "dur": 2.0,
-          "sfx": "scream_f"
+          "who": "kunti",
+          "emo": "normal",
+          "sfx": "scream_f",
+          "to": "off_right"
         },
         {
           "do": "wait",
-          "dur": 0.6
+          "dur": 0.6,
+          "emo": "normal"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "off_left",
           "dur": 2.0,
-          "sfx": "run_steps"
+          "who": "bayu",
+          "emo": "normal",
+          "sfx": "run_steps",
+          "to": "off_left"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "off_left",
-          "dur": 2.4
-        },
-        {
-          "do": "walk",
-          "who": "kunti",
-          "to": "off_left",
           "dur": 2.4,
-          "sfx": "scream_f"
+          "who": "udin",
+          "emo": "normal",
+          "to": "off_left"
+        },
+        {
+          "do": "walk",
+          "dur": 2.4,
+          "who": "kunti",
+          "emo": "normal",
+          "sfx": "scream_f",
+          "to": "off_left"
         },
         {
           "do": "caption",
-          "text": "MUTER-MUTER DI LORONG YANG SAMA",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "MUTER-MUTER DI LORONG YANG SAMA"
         }
       ],
       "lines": [],
@@ -627,81 +648,94 @@
       "steps": [
         {
           "do": "caption",
-          "text": "KABUR NAIK TANGGA...",
           "dur": 2.0,
-          "sfx": "run_steps"
+          "emo": "normal",
+          "sfx": "run_steps",
+          "text": "KABUR NAIK TANGGA..."
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "lantai1",
-          "dur": 0.8
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "lantai1",
-          "dur": 0.8
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "tangga_bawah",
-          "dur": 0.9,
-          "sfx": "thump"
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "tangga_tengah",
-          "dur": 0.9
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "tangga_bawah",
           "dur": 1.0,
-          "sfx": "thump"
-        },
-        {
-          "do": "walk",
           "who": "bayu",
-          "to": "tangga_atas",
-          "dur": 0.9
+          "emo": "normal",
+          "to": "left"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "tangga_tengah",
-          "dur": 1.0
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "lantai2",
-          "dur": 0.9
-        },
-        {
-          "do": "walk",
-          "who": "udin",
-          "to": "tangga_atas",
           "dur": 1.0,
-          "sfx": "thump"
+          "who": "udin",
+          "emo": "normal",
+          "to": "right"
         },
         {
           "do": "walk",
+          "dur": 1.0,
+          "who": "bayu",
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "left"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "left"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
           "who": "udin",
-          "to": "lantai2",
-          "dur": 1.0
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "left"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "udin",
+          "emo": "normal",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "bayu",
+          "emo": "normal",
+          "to": "left"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "udin",
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 1.0,
+          "who": "udin",
+          "emo": "normal",
+          "to": "right"
         },
         {
           "do": "fx",
+          "dur": 2.4,
+          "emo": "normal",
           "kind": "floor_label",
           "text": "LANTAI 2",
-          "dur": 2.4,
           "wait": false
         }
-      ]
+      ],
+      "music": "fright-night-twist"
     },
     {
       "kind": "silent",
@@ -716,46 +750,51 @@
       "steps": [
         {
           "do": "caption",
-          "text": "SAMPAI DI LANTAI DUA...",
           "dur": 2.4,
-          "sfx": "run_steps"
+          "emo": "normal",
+          "sfx": "run_steps",
+          "text": "SAMPAI DI LANTAI DUA..."
         },
         {
           "do": "walk",
+          "dur": 1.6,
           "who": "bayu",
-          "to": "center",
-          "dur": 1.6
+          "emo": "normal",
+          "to": "left"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "left",
           "dur": 1.8,
-          "sfx": "thump"
+          "who": "udin",
+          "emo": "normal",
+          "sfx": "thump",
+          "to": "right"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "worried",
-          "dur": 1.4,
           "gesture": "clasp",
           "sfx": "heartbeat"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "worried",
-          "dur": 1.4,
           "gesture": "phone_r"
         },
         {
           "do": "caption",
-          "text": "BATERAI HP: 1%",
           "dur": 2.4,
-          "sfx": "token_beep"
+          "emo": "normal",
+          "sfx": "token_beep",
+          "text": "BATERAI HP: 1%"
         }
       ],
-      "lines": []
+      "lines": [],
+      "music": "bgm_mystery_01"
     },
     {
       "set": "gedung_tua",
@@ -948,7 +987,7 @@
     }
   ],
   "id": "ep14",
-  "status": "voices_pending",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -958,6 +997,9 @@
   },
   "written_wita": "2026-12-02 23:30",
   "author": "owner arc (BT-40)",
-  "voice_missing": 1,
-  "voice_low_asr": []
+  "voice_missing": 0,
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(b) (b) bayu is standing on unwalkable ground in gedung_tua (x=-85,y=1000) for 0.2s at 8.9s; (b) scene 3 bayu/udin overlap 79% for 0.5s at 16.4s; (b) bayu is standing on unwalkable ground in gedung_tua (x=-55,y=1000) for 0.2s at 57.2s; (b) udin is standing on unwalkable ground in gedung_tua (x=-50,y=1000) for 0.2s at 154.0s"
+  ]
 }

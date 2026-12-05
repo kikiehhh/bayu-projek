@@ -1,4 +1,17 @@
 {
-  "pararel": {"history": []},
-  "diamond": {"history": []}
+  "pararel": {
+    "history": [
+      {
+        "id": "ep14",
+        "used": [
+          "monsters-in-hotel",
+          "fright-night-twist",
+          "bgm_mystery_01"
+        ]
+      }
+    ]
+  },
+  "diamond": {
+    "history": []
+  }
 }
