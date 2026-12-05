@@ -313,6 +313,14 @@ def check_footing(bg, cid, x, y=FLOOR, pose=None, act=None, scale=None):
         return None
     if is_water(bg, x, y):
         return f"{cid} is standing on the water in {bg} (x={x:.0f},y={y:.0f})"
+    if bg in {"tangga", "gedung_tangga"} and 0 <= x <= 1920:
+        from drama_sets_komplek import foot_y
+
+        tread = foot_y(bg, x, FLOOR)
+        step = foot_y(bg, x, FLOOR, walking=True)
+        if min(tread, step) - 1 <= y <= max(tread, step) + 1:
+            return None
+        return f"{cid} is off the stair tread in {bg} (x={x:.0f},y={y:.0f})"
     if not is_walkable(bg, x, y):
         kind = "the sky" if y < 700 else "unwalkable ground"
         return f"{cid} is standing on {kind} in {bg} (x={x:.0f},y={y:.0f})"
