@@ -441,6 +441,33 @@
         "total": 5
       },
       "url": "https://youtu.be/sgSOCWWVYI8"
+    },
+    {
+      "id": "ep14",
+      "title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "udin",
+        "kunti"
+      ],
+      "sets": [
+        "gedung_tua",
+        "gedung_tangga"
+      ],
+      "summary": "Bayu dan Udin berdua menjelajah gedung tua sambil live. Udin ketiduran saat Bayu menjelaskan sejarah gedung. Hantu perempuan seram muncul di belakang mereka dan mengajak 'main kejar-kejaran'; Bayu dan Udin lari terbirit-birit.",
+      "cliffhanger": "Hantu itu terus mengejar, dan baterai HP Bayu mulai berkedip merah.",
+      "facts": [
+        "Hantu Gedung Tua adalah hantu perempuan berbaju putih, rambut panjang, mata merah.",
+        "Hantu itu tidak suka orang berisik di gedungnya.",
+        "Channel Bayu naik ke empat belas subscriber."
+      ],
+      "arc": {
+        "id": "arc_udin",
+        "title": "Udin & Angkot Goyang",
+        "index": 3,
+        "total": 5
+      }
     }
   ]
 }
