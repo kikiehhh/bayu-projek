@@ -279,44 +279,49 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
     byid = {f"s{si}l{li}": l for si, li, l in episode_lines(ep)}
     used = 0
     keys = tuple(drama_keys.gemini_key_names(cfg.get("tts_keys", []), cfg.get("tts_keys_disabled", [])))
-    groups = {}
+    if not keys:
+        return 0
     for lid in rep["failing"]:
-        l = byid.get(lid)
-        if not l:
-            continue
-        groups.setdefault(l["who"], []).append(l)
-    for cid, ls in groups.items():
         if used >= budget:
             log(f"  producer: TTS budget {budget} used -> remaining voice fixes wait for the next run")
             break
-        r = roster.get(cid) or {}
-        items = []
-        for l in ls:
-            p = G.line_path(cid, l["text"])
-            for src in (p, Path(audio_dir) / p.name):
-                if src.exists():
-                    stamp = time.strftime("%Y%m%d%H%M%S")
-                    shutil.move(str(src), str(rej / f"{src.stem}.{stamp}.producer.wav"))   # never delete a voice
-            bank = _bank_take(cid, l["text"], os.environ.get("DRAMA_VOICE_BANK"))
-            if bank:
-                shutil.copy2(bank, p)
-                log(f"  producer: {cid} reuse bank take for {l['text'][:40]!r}")
-                continue
-            d = (l.get("dir") or "").strip()
-            items.append((l["text"], f"{d}. {EMO_DIR.get(l.get('emo'), '')}. {STRONG_DIR}".strip(". ")))
-        if not items:
+        line = byid.get(lid)
+        if not line:
             continue
-        # one line per request = best acting (no list-reading); still bounded by the budget
-        for t, d in items[: max(0, budget - used)]:
-            res = G.gen_lines(cid, r.get("voice"), r.get("voice_style", ""), [(t, d)], keyvars=keys or ("GEMINI_API_KEY",),
-                              max_per_req=1, log=log)
-            used += 1
-            st = res[0][1] if res else "failed"
-            log(f"  producer regen {cid}: {st} {t[:40]!r}")
-            p = G.line_path(cid, t)
-            if p.exists():
-                Path(audio_dir).mkdir(parents=True, exist_ok=True)
-                shutil.copy2(p, Path(audio_dir) / p.name)
+        cid, text = line["who"], line["text"]
+        character = roster.get(cid) or {}
+        bank = _bank_take(cid, text, os.environ.get("DRAMA_VOICE_BANK"))
+        direction = (line.get("dir") or "").strip()
+        direction = f"{direction}. {EMO_DIR.get(line.get('emo'), '')}. {STRONG_DIR}".strip(". ")
+        path = G.line_path(cid, text)
+        original_cache = G.CACHE
+        # An isolated cache requests a fresh take and keeps the current WAV available
+        # until the replacement passes the TTS delivery and transcript checks.
+        with tempfile.TemporaryDirectory() as staging:
+            G.CACHE = Path(staging)
+            try:
+                candidate = G.line_path(cid, text)
+                if bank:
+                    shutil.copy2(bank, candidate)
+                else:
+                    G.gen_lines(cid, character.get("voice"), character.get("voice_style", ""),
+                                [(text, direction)], keyvars=keys, max_per_req=1, log=log,
+                                _no_retry=True)
+                    used += 1
+                if not candidate.is_file():
+                    log(f"  producer: {cid} replacement failed; previous take kept")
+                    continue
+                archive = Path(audio_dir) / path.name
+                for label, src in (("working", path), ("archive", archive)):
+                    if src.is_file():
+                        stamp = time.time_ns()
+                        shutil.copy2(src, rej / f"{src.stem}.{stamp}.{label}.producer.wav")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(candidate, path)
+                shutil.copy2(candidate, archive)
+                log(f"  producer: {cid} replacement ready for review")
+            finally:
+                G.CACHE = original_cache
     return used
 
 
