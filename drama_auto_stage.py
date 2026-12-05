@@ -12,7 +12,7 @@ MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, 
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
 SET_X = {
-    "gedung_tangga": {"lantai1": 260, "tangga_bawah": 520, "tangga_tengah": 920, "tangga_atas": 1290, "lantai2": 1720},
+    "gedung_tangga": {"lantai1": 260, "tangga_bawah": 520, "tangga_tengah": 920, "tangga_atas": 1290, "lantai2_dekat": 1380, "lantai2": 1720},
     "tangga": {"gang_bawah": 220, "tangga_tengah": 900, "teras_atas": 1700},
     "jalan_angkot": {"pintu_geser": 1040, "pintu_supir": 1560, "depan_angkot": 330},
     "gedung_lantai1": {"tangga": 1700},
