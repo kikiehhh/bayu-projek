@@ -729,26 +729,41 @@
           "do": "caption",
           "text": "UDIN MENYERET BAYU...",
           "dur": 2.4,
-          "sfx": "run_steps"
+          "sfx": "whoosh"
         },
         {
-          "do": "fx",
-          "kind": "chase",
-          "dur": 9.0,
-          "wait": false
-        },
-        {
-          "do": "walk",
+          "do": "run",
           "who": "udin",
-          "to": "left",
-          "dur": 1.6
-        },
+          "with": ["bayu"],
+          "direction": "left",
+          "distance": 1170,
+          "dur": 1.65
+        }
+      ],
+      "lines": [],
+      "music": "",
+      "pos": {
+        "udin": 1240,
+        "bayu": 1650
+      }
+    },
+    {
+      "kind": "silent",
+      "set": "gedung_lantai1",
+      "time": "night",
+      "mood": "spooky",
+      "cast": ["bayu", "udin"],
+      "card": "LOBI BIOSKOP...",
+      "run_continuation": true,
+      "pos": {"udin": 1480, "bayu": 1890},
+      "steps": [
         {
-          "do": "walk",
-          "who": "bayu",
-          "to": "right",
-          "dur": 1.6,
-          "sfx": "thump"
+          "do": "run",
+          "who": "udin",
+          "with": ["bayu"],
+          "direction": "left",
+          "distance": 1060,
+          "dur": 1.5
         },
         {
           "do": "react",
@@ -765,14 +780,10 @@
         }
       ],
       "lines": [],
-      "music": "",
-      "pos": {
-        "udin": 1000,
-        "bayu": 1500
-      }
+      "music": ""
     },
     {
-      "set": "gedung_tua",
+      "set": "gedung_lantai1",
       "time": "night",
       "card": "",
       "cast": [

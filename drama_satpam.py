@@ -35,7 +35,7 @@ ACTIONS = [
     ("sleep", _rx(r"(ketiduran|tertidur|ngorok|molor lagi)"), {"fx": {"zzz"}, "sfx": {"snore"}}),
     ("music", _rx(r"(putar lagu|puter lagu|nyalain (salon|musik|lagu)|nyalakan (salon|musik)|ganti lagu|salah lagu|kencengin|volume mentok)"),
      {"music": True}),
-    ("run", _rx(r"(lari+!|kabur!|ayo lari|lari cepat|dikejar)"), {"fx": {"chase"}, "do": {"walk"}, "next": True}),
+    ("run", _rx(r"(lari+!|kabur!|ayo lari|lari cepat|dikejar)"), {"fx": {"chase"}, "do": {"walk", "run"}, "next": True}),
     ("phone_dead", _rx(r"(live(nya)? mati|hp(nya)? mati|live(nya)? putus|baterai habis)"), {"fx": {"phone_dead"}}),
     ("angkot", _rx(r"angkot(nya)? (datang|lewat|berhenti|nyampe)"), {"fx": {"angkot_pass", "angkot_window"}, "sets": {"angkot_dalam"}, "next": True}),
     ("viewers", _rx(r"penonton(nya)? (tembus|nambah|naik)"), {"fx": {"live_hud", "heart_count"}}),
@@ -46,7 +46,7 @@ ACTIONS = [
     ("fall", _rx(r"(jatuh|terjatuh|kepeleset|terpeleset|nyungsep|kejedot)"), {"fx": {"shake", "punch"}, "do": {"sit"}}),
     ("door", _rx(r"(ketuk pintu|buka pintu|tutup pintu|pintunya (kebuka|ketutup|dibanting))"), {"do": {"walk"}, "sfx": {"creak", "thump"}}),
     ("faucet", _rx(r"(kran|keran)(nya)? (bocor|nyembur|muncrat|copot)"), {"fx": {"spray"}}),
-    ("drag", _rx(r"(nyeret|menyeret|narik aku|ditarik)"), {"do": {"walk"}, "next": True, "prev": True}),
+    ("drag", _rx(r"(nyeret|menyeret|narik aku|ditarik)"), {"do": {"walk"}, "group_run": True, "next": True, "prev": True}),
     # t781u: spoken driving / motion verbs must appear on screen in the same scene
     ("drift", _rx(r"(nge-?drift|drifting|selip(nya)?|drift\b)"), {"fx": {"angkot_drift"}}),
     ("speed", _rx(r"(ngebut|ngeber|ngegas|gas ?pol)"), {"fx": {"angkot_drift", "speed", "shake"}}),
@@ -86,6 +86,8 @@ def _staged(req, sc, nxt=None, prv=None):
                                any(l.get("sfx") in req["sfx"] for l in s.get("lines") or [])):
             return True
         if req.get("do") and any(x.get("do") in req["do"] for x in st):
+            return True
+        if req.get("group_run") and any(x.get("do") == "run" and x.get("with") for x in st):
             return True
         if req.get("music") and (any(x.get("do") == "music" and x.get("track") for x in st) or s.get("music")):
             return True
@@ -442,7 +444,7 @@ def fix_expressions(ep):
 
 
 # ------------------------------------------------------------------ (g) no event told only by a caption (t712u)
-VISUAL_DOS = {"react", "walk", "fx", "ghost", "sit", "stand"}
+VISUAL_DOS = {"react", "walk", "run", "fx", "ghost", "sit", "stand"}
 
 
 # t713u: titles/thumbnails/hooks/recaps must not spoil the scare, and the ghost is never shown in the cold open

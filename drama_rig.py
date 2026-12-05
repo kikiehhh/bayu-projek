@@ -1639,7 +1639,8 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
             sy = sh_y
             if idx == 0 and free_r:
                 tx0, ty0 = (hands or GESTURES["idle"])[0]
-                gx, gy = tx0 + hip_x, ty0 + (hip_y + 34.0)
+                gx = max(sh_x + 2, tx0) + hip_x
+                gy = max(sh_y + 5, ty0 + hip_y + 34.0)
                 (mx, my), (gx, gy) = ik(sx, sy, gx, gy, 15.0, 14.0, 1)
             else:
                 gx, gy = forward_grips[idx]
@@ -1664,6 +1665,10 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         sx, sy = sh_x * s, sh_y
         tx0, ty0 = hands[idx]
         tx, ty = tx0 + hip_x, ty0 + (hip_y + 34.0)
+        if not st.get("grab"):
+            if ty < sh_y + 5:
+                tx = s * max(sh_x + 3, s * tx)
+            ty = max(sh_y + 5, ty)
         (ex, ey), (hx2, hy2) = ik(sx, sy, tx, ty, L1, L2, s)
         arm_pts.append((sx, sy, ex, ey, hx2, hy2, hk[idx] if idx < len(hk) else "fist", L1, L2))
         up = arm_seg_sprite(cid, kk, "upper", L1)
@@ -1705,6 +1710,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     phase = st.get("phase", 0.0)
     dirn = st.get("dirn", 1)
     walk = pose == "walk"
+    running = walk and st.get("running", False)
 
     def S(x, y):  # unit -> screen
         return fx + x * k, fy + y * k
@@ -1714,8 +1720,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     w2 = 2 * math.pi * phase
     if walk:
         # body rises while a foot swings, settles on each contact; lean into travel
-        hip_y -= 1.4 * abs(math.sin(w2))
-        lean += -dirn * 2.5 + 1.3 * math.sin(w2)
+        hip_y -= (3.2 if running else 1.4) * abs(math.sin(w2))
+        lean += -dirn * (8.0 if running else 2.5) + 1.3 * math.sin(w2)
 
     kk = round(k, 2)
     lower = ch["lower"]
@@ -1741,8 +1747,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         lift = fx_off = 0.0
         if walk:
             th = w2 + (0 if s == 1 else math.pi)
-            lift = 4.4 * max(0.0, math.sin(th)) ** 1.2      # foot lifts on its swing (knee bend)
-            fx_off = -dirn * 2.6 * math.cos(th)            # forward on swing, back on stance (no skating)
+            lift = (8.2 if running else 4.4) * max(0.0, math.sin(th)) ** 1.2      # foot lifts on its swing (knee bend)
+            fx_off = -dirn * (5.0 if running else 2.6) * math.cos(th)            # forward on swing, back on stance (no skating)
         if lower == "pants":
             lx = hip_x * 0.6 + s * hip_dx
             _paste_rot(frame, sprite, piv, fx_off * 1.7, S(lx, hip_y - lift))
@@ -1824,9 +1830,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         if walk and st.get("arm_free", (True, True))[idx]:
             th = w2 + (0 if s == 1 else math.pi)
             # arm swings opposite to the same-side leg, elbow bends on the forward swing
-            sw = dirn * 3.2 * math.cos(th)
-            tx += sw
-            ty -= 1.8 * max(0.0, dirn * sw / 3.2) + 0.6 * abs(math.sin(th))
+            swing = math.cos(th)
+            tx += dirn * (6.0 if running else 3.2) * swing
+            ty -= (4.0 if running else 1.8) * max(0.0, swing) + 0.6 * abs(math.sin(th))
         # foreshortening: a hand brought up to the face comes toward the camera, so the arm is
         # drawn shorter instead of folding into a tight "V" (keeps the arm straight-looking)
         d = math.hypot(tx - sx, ty - sy)

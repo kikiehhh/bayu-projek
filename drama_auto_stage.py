@@ -5,7 +5,7 @@ from __future__ import annotations
 SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
-DOS = ("react", "walk", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
+DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
@@ -65,7 +65,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             continue
         do = st["do"]
         who = st.get("who")
-        if do in ("react", "walk", "sit", "stand", "board") and who not in valid_ids:
+        if do in ("react", "walk", "run", "sit", "stand", "board") and who not in valid_ids:
             continue
         d = dict(do=do, dur=clamp(st.get("dur", 1.5), 0.6, 7.0, 1.5))
         if who in valid_ids:
@@ -78,6 +78,14 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
         if do in ("walk", "board"):
             d["to"] = st.get("to") if st.get("to") in POS_NAMES else "center"
             d["dur"] = clamp(st.get("dur", 2.0), 1.0, 5.0, 2.0)
+        if do == "run":
+            if st.get("direction") not in ("left", "right"):
+                continue
+            d["direction"] = st["direction"]
+            d["distance"] = clamp(st.get("distance"), 350, 1920, 1050)
+            d["dur"] = clamp(st.get("dur"), 1, 3, 1.8)
+            partners = st.get("with")
+            d["with"] = sorted({c for c in partners if isinstance(c, str) and c in valid_ids and c != who}) if isinstance(partners, list) else []
         if do == "ghost":
             d["at"] = st.get("at") if st.get("at") in ("left", "center", "right") else "center"
             d["mood"] = st.get("mood") if st.get("mood") in GHOST_MOODS else "spooky"
@@ -174,6 +182,32 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if occ is not None:
                 occ[who] = x
             beats += [("cam", "wide"), ("walk", who, x, dur)]
+        elif do == "run" and who in pos:
+            current = occ if occ is not None else dict(pos)
+            runners = [who] + [c for c in st["with"] if c in current]
+            shift = st["distance"] * (-1 if st["direction"] == "left" else 1)
+            if shift < 0:
+                shift = max(shift, -260 - min(current[c] for c in runners))
+            else:
+                shift = min(shift, 2180 - max(current[c] for c in runners))
+            for runner in runners:
+                start = current[runner]
+                for c, x in current.items():
+                    if c in runners or x < -150 or x > 2070:
+                        continue
+                    if shift > 0 and x > start:
+                        shift = min(shift, max(0, x - start - MIN_GAP))
+                    if shift < 0 and x < start:
+                        shift = max(shift, min(0, x - start + MIN_GAP))
+            if abs(shift) >= 350 and all(abs(current[a] - current[b]) >= MIN_GAP
+                                         for i, a in enumerate(runners) for b in runners[i + 1:]):
+                beats.append(("cam", "wide"))
+                for c in runners:
+                    current[c] += shift
+                    beats.append(("run", c, current[c], dur, False))
+                beats.append(("wait", dur))
+            i += 1
+            continue
         elif do == "fx":
             p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side") if k in st}
             if who:
@@ -293,12 +327,12 @@ def stage_sfx(beats, cast, bg=""):
             continue
         who = None
         for nb in beats[i + 1:i + 5]:
-            if nb[0] in ("say", "set", "walk") and nb[1] in cast:
+            if nb[0] in ("say", "set", "walk", "run") and nb[1] in cast:
                 who = nb[1]
                 break
         if who is None:
             for pb in reversed(beats[:i]):
-                if pb[0] in ("say", "set", "walk") and pb[1] in cast:
+                if pb[0] in ("say", "set", "walk", "run") and pb[1] in cast:
                     who = pb[1]
                     break
         who = who or (cast[0] if cast else None)

@@ -236,7 +236,7 @@ def compile_episode(ep):
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
-                 cams=[], fx=[], walks={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"))
+                 cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"))
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -316,17 +316,22 @@ def compile_episode(ep):
                         c["t1"] = t          # a new cue replaces the running one ("eh, salah lagu!")
                 cues.append(dict(t0=t, t1=(t + mdur) if mdur else None, track=track, gain=gain, mode=mode, scene=si,
                                  offset=offset))
-            elif op == "walk":
+            elif op in ("walk", "run"):
                 cid, x1, dur = b[1], b[2], b[3]
                 advance = b[4] if len(b) > 4 else True   # False: walk in parallel with the next beats
                 x0 = actor_x(S, cid, t)
                 S["walks"][cid].append((t, t + dur, x0, x1))
+                if op == "run":
+                    S["runs"][(cid, t)] = t + dur
                 stride = STRIDE * PPU * R.CAST[cid]["height"] * (1.0 if S["actors"][cid].get("view") else float(S["actors"][cid].get("scale") or 1.0))
+                if op == "run":
+                    stride *= RUN_STRIDE_SCALE
                 # footstep at each contact (phase crosses 0 / 0.5)
                 prev = 0.0
                 for i in range(1, int(dur * 100) + 1):
                     tt = t + i / 100
-                    ph = abs(x1 - x0) * walk_profile(i / 100 / dur, dur) / stride
+                    u = i / 100 / dur
+                    ph = abs(x1 - x0) * (u if op == "run" else walk_profile(u, dur)) / stride
                     if int(ph * 2 + 0.5) != int(prev * 2 + 0.5):
                         sfx.append((tt, "step"))
                     prev = ph
@@ -414,6 +419,7 @@ def ghost_reveals(scenes):
     return out
 
 
+RUN_STRIDE_SCALE = 1.35
 STRIDE = 40.0  # rig units per full walk cycle (two steps)
 EPMETA = {}
 
@@ -425,14 +431,16 @@ def actor_x(S, cid, t):
         if t >= t1:
             x = x1
         elif t >= t0:
-            return x0 + (x1 - x0) * walk_profile((t - t0) / (t1 - t0), t1 - t0)
+            u = (t - t0) / (t1 - t0)
+            return x0 + (x1 - x0) * (u if (cid, t0) in S.get("runs", {}) else walk_profile(u, t1 - t0))
     return x
 
 
 def walking(S, cid, t):
     for (t0, t1, x0, x1) in S["walks"][cid]:
         if t0 <= t < t1:
-            d = abs(x1 - x0) * walk_profile((t - t0) / (t1 - t0), t1 - t0)
+            u = (t - t0) / (t1 - t0)
+            d = abs(x1 - x0) * (u if (cid, t0) in S.get("runs", {}) else walk_profile(u, t1 - t0))
             return True, d, (1 if x1 > x0 else -1), t - t0, t1 - t
     return False, 0.0, 0, 0.0, 0.0
 
@@ -937,8 +945,12 @@ def actor_state(S, cid, t):
     x = actor_x(S, cid, t)
     if isw:
         st["pose"] = "walk"
+        running = any(actor == cid and start <= t < end for (actor, start), end in S.get("runs", {}).items())
+        st["running"] = running
         st["dirn"] = dirn
         st["phase"] = dist / (STRIDE * PPU * ch["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0)))
+        if running:
+            st["phase"] /= RUN_STRIDE_SCALE
         st["sway"] = 0.0
         st["tail"] += -dirn * 6.0
         # ease the walk energy in/out

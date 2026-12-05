@@ -73,11 +73,22 @@ def _mark_episode_log(pub) -> None:
     if not logf.exists():
         return
     log = json.loads(logf.read_text())
-    urls = {v["episode_id"]: v["url"] for v in pub.get("videos", [])}
+    withdrawn = EN.withdrawn_ids(pub=pub)
+    live = {v["episode_id"]: v["url"] for v in pub.get("videos", [])
+            if v.get("episode_id") not in withdrawn and v.get("video_id") and v.get("url")}
     for e in log.get("episodes", []):
-        if e.get("id") in urls:
-            e["status"] = "published"
-            e["url"] = urls[e["id"]]
+        epid = e.get("id")
+        if not epid:
+            continue
+        if epid in withdrawn:
+            e["status"] = "withdrawn"
+            e.pop("url", None)
+            e.pop("public_episode", None)
+        else:
+            e["public_episode"] = EN.public_eps_number(epid, pub=pub)
+            if epid in live:
+                e["status"] = "published"
+                e["url"] = live[epid]
     logf.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n")
 
 

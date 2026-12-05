@@ -24,7 +24,7 @@ from PIL import Image
 import drama_ambient as A
 
 W, H = 1920, 1080
-SIZE = {"kucing": 2.0, "burung": 1.8, "tupai": 2.0, "ikan": 2.2, "tikus": 1.8, "kecoa": 2.2, "bunga": 2.4,
+SIZE = {"kucing": 2.0, "burung": 1.8, "tupai": 2.0, "ikan": 2.2, "tikus": 1.8, "kecoa": 2.2, "bunga": 1.55,
         "kupu_kupu": 2.0, "ayam": 2.2, "bebek": 2.2, "katak": 1.8, "capung": 2.0, "cicak": 2.0, "semut": 3.0,
         "pohon": 2.0, "tanaman_pot": 2.2, "rumput": 2.5}
 
@@ -62,23 +62,23 @@ def _p(places, rules):
         P[k] = rules
 WATER_FISH = [("ikan", 4, 7, {}), ("bebek", 1, 3, {"zone": "water"}), ("capung", 2, 4, {"night": False}),
               ("burung", 1, 3, {"variants": ["pipit", "kutilang", "murai", "jalak", "burung_biru"]}),
-              ("katak", 1, 2, {"zone": "ground"}), ("bunga", 1, 2, {"variants": ["teratai"], "zone": "water"}),
+              ("katak", 1, 2, {"zone": "ground"}), ("bunga", 0, 1, {"variants": ["teratai"], "zone": "water", "night": False}),
               ("pohon", 1, 2, {"variants": ["kelapa", "ketapang", "mangga", "pisang"]}), ("rumput", 2, 4, {}),
               ("kupu_kupu", 1, 2, {"night": False})]
 _p("danau_diamond pemancingan waduk", WATER_FISH)
-_p("sungai_mancing sungai", WATER_FISH + [("bunga", 2, 3, {"variants": ["daisy", "bunga_pink", "kembang_sepatu"], "zone": "ground"})])
+_p("sungai_mancing sungai", WATER_FISH)
 _p("pantai", [("burung", 2, 4, {"variants": ["merpati", "pipit", "gagak"]}), ("pohon", 1, 2, {"variants": ["kelapa"]}),
               ("rumput", 1, 2, {}), ("kucing", 0, 1, {})])
 _p("warung warung_kopi warkop_pinggir", [("kucing", 1, 2, {}), ("cicak", 1, 3, {}), ("ayam", 1, 2, {"night": False}),
               ("tanaman_pot", 1, 2, {}), ("semut", 1, 1, {"night": False}), ("kecoa", 1, 2, {"night": True}),
               ("burung", 1, 1, {"night": False})])
-_p("kos_teras gang_kos gang kamar_bayu kamar dapur_kos gudang", [("kecoa", 2, 3, {"night": True}), ("tikus", 1, 2, {"night": True}),
+_p("kos_teras gang_kos gang gudang", [("kecoa", 2, 3, {"night": True}), ("tikus", 1, 2, {"night": True}),
               ("cicak", 1, 3, {}), ("kucing", 0, 1, {"night": False}), ("tanaman_pot", 1, 2, {}), ("semut", 1, 1, {})])
-_p("taman jemuran", [("bunga", 4, 7, {}), ("kupu_kupu", 2, 4, {"night": False}), ("capung", 1, 2, {"night": False}),
+_p("taman", [("bunga", 0, 2, {"variants": ["daisy", "bunga_pink"], "night": False}), ("kupu_kupu", 2, 4, {"night": False}), ("capung", 1, 2, {"night": False}),
               ("burung", 2, 3, {}), ("tupai", 1, 2, {"night": False}), ("pohon", 1, 3, {}), ("rumput", 3, 5, {}),
               ("tanaman_pot", 1, 2, {}), ("katak", 0, 1, {}), ("kucing", 0, 1, {})])
-_p("rumah_bu_yati rumah_bayu rumah_darmi rumah_pak_rt rumah_suzuki rumah_udin depan_gedung_tua lapangan", [
-              ("bunga", 3, 5, {}), ("tanaman_pot", 1, 2, {}), ("kucing", 1, 1, {}), ("burung", 1, 2, {}),
+_p("rumah_bu_yati rumah_bayu rumah_darmi rumah_pak_rt rumah_suzuki rumah_udin", [
+              ("bunga", 0, 1, {"variants": ["daisy", "bunga_pink"], "night": False}), ("tanaman_pot", 0, 1, {}), ("kucing", 1, 1, {}), ("burung", 1, 2, {}),
               ("kupu_kupu", 1, 2, {"night": False}), ("rumput", 2, 3, {}), ("pohon", 1, 1, {}), ("ayam", 0, 1, {"night": False})])
 _p("sawah", [("burung", 3, 5, {"variants": ["pipit", "kutilang", "merpati", "jalak"]}), ("capung", 2, 3, {"night": False}),
               ("katak", 1, 3, {}), ("ayam", 0, 1, {}), ("bebek", 1, 2, {}), ("rumput", 3, 5, {}), ("pohon", 1, 2, {"variants": ["kelapa", "pisang"]})])
@@ -89,9 +89,12 @@ _p("pom_bensin cuci_mobil bengkel_mobil pangkalan_ojol jalan jalan_tol bandara_d
               ("tanaman_pot", 0, 1, {}), ("kecoa", 0, 1, {"night": True})])
 _p("kafe minimarket mall puskesmas rumah_sakit kelurahan kantor_rw kampus sekolah_sd sekolah_sma musala kua", [
               ("tanaman_pot", 2, 3, {}), ("cicak", 1, 2, {}), ("kucing", 0, 1, {}), ("burung", 0, 1, {"night": False})])
-_p("ruang_tamu rumah_angker gedung_tua rental_ps studio_podcast", [("tanaman_pot", 1, 2, {}), ("cicak", 1, 2, {}),
+_p("ruang_tamu kamar_bayu kamar dapur_kos", [("cicak", 0, 1, {})])
+_p("rumah_angker gedung_tua gedung_lantai1 gedung_lantai2 depan_gedung_tua", [
+    ("cicak", 0, 1, {}), ("tikus", 0, 1, {"night": True}), ("kecoa", 0, 1, {"night": True})])
+_p("rental_ps studio_podcast", [("tanaman_pot", 1, 2, {}), ("cicak", 1, 2, {}),
               ("kecoa", 0, 1, {"night": True}), ("tikus", 0, 1, {"night": True}), ("kucing", 0, 1, {})])
-FALLBACK_OUT = [("burung", 1, 2, {}), ("rumput", 2, 3, {}), ("bunga", 1, 3, {}), ("kucing", 0, 1, {}), ("kupu_kupu", 0, 1, {"night": False})]
+FALLBACK_OUT = [("burung", 1, 2, {}), ("rumput", 2, 3, {}), ("kucing", 0, 1, {}), ("kupu_kupu", 0, 1, {"night": False})]
 FALLBACK_IN = [("tanaman_pot", 1, 2, {}), ("cicak", 0, 2, {})]
 
 
@@ -450,6 +453,8 @@ def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.
         if night and species in ("kupu_kupu", "capung", "ayam") :
             continue
         n = int(round(rnd.randint(lo, hi) * density))
+        if species == "bunga":
+            n = min(n, hi)
         for _ in range(n):
             inst = _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid_air)
             if inst and any(o["species"] == species and abs(o["x0"] - inst["x0"]) < 110 and abs(o["y"] - inst["y"]) < 50 for o in out):

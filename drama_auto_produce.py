@@ -176,7 +176,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         music = sc.get("music") or None   # BT-49: mood picker + no-repeat rotation (explicit sc["music"] respected)
         if si == 0:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
-        if sc.get("card"):
+        if sc.get("card") and not sc.get("run_continuation"):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night else None, music=music))
         ST.CUR_SET[0] = sc["set"]
@@ -293,7 +293,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                     actors[c]["scale"] = 1.22
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
-        beats = [("cam", "wide"), ("wait", 0.4)]
+        beats = [("cam", "wide")]
+        if not sc.get("run_continuation"):
+            beats.append(("wait", 0.4))
         _fl = {"gedung_lantai1": "LANTAI 1", "gedung_lantai2": "LANTAI 2"}.get(sc["set"])
         if _fl:       # BT-40 t749u: every floor announces itself (lift plate) so the viewer knows where we are
             beats.append(("fx", "floor_label", None, 2.2, {"text": _fl, "wait": False}))
@@ -362,7 +364,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         boarded = any(b[0] == "fx" and b[1] == "angkot_door" for b in beats)
         if si == len(ep["scenes"]) - 1 and not travel:
             beats += [("sfx", "whoosh"), ("wait", 0.3), ("fx", "bersambung", None, 3.0, {}), ("wait", 2.2)]
-        elif not boarded and not travel:
+        elif not boarded and not travel and not ep["scenes"][si + 1].get("run_continuation"):
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action

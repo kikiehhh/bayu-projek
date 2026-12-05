@@ -130,7 +130,7 @@ def R_SETS():
 
 
 STEPS_DOC = (
-    'Langkah SILENT (tanpa suara/dialog, tidak memakai kuota suara): {"do": "react|walk|ghost|caption|wait", "who": "id", '
+    'Langkah SILENT (tanpa suara/dialog, tidak memakai kuota suara): {"do": "react|walk|run|ghost|caption|wait", "who": "id", '
     '"emo": "...", "gesture": "...", "dur": detik 1-5, "sfx": "...", "to": "left|center|right|off_left|off_right|pintu_geser|pintu_supir" (walk/board; di set gedung_tangga: lantai1|tangga_bawah|tangga_tengah|tangga_atas|lantai2), '
     '"at": "left|center|right" (ghost), "mood": "spooky|cute|shy|angry" (ghost), "reactors": ["id"] (ghost), "text": "teks pendek maks 34 huruf" (caption)}. '
     "react = ekspresi/reaksi karakter; walk = berjalan masuk/keluar/pindah; ghost = Hantu Kenari melayang muncul (lucu, tanpa bicara); "
@@ -175,6 +175,7 @@ def _owner_brief(cfg: dict, ep_num: int) -> str:
 
 
 def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
+    import drama_auto_number as EN
     import drama_world as Wd
     cfg, roster, log_ = load("config.json"), load("roster.json")["cast"], load("episodes_log.json")
     allowed = set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))
@@ -183,21 +184,25 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
         for c in roster if c["id"] in allowed)
     places = _places(cfg)
     sets_txt = "\n".join(f"- {s}: {d}" for s, d in places.items())
-    eps = log_["episodes"][-3:]
-    hist = "\n".join(f"Eps.{int(e['id'][2:])} \"{e['title']}\": {e['summary']} CLIFFHANGER: {e.get('cliffhanger', '-')}" for e in eps)
+    pub = load("published.json")
+    withdrawn = EN.withdrawn_ids(cfg=cfg, pub=pub)
+    history = [e for e in log_["episodes"] if e.get("id") not in withdrawn]
+    eps = history[-3:]
+    public_num = EN.public_eps_number(f"ep{ep_num:02d}", cfg=cfg, pub=pub)
+    hist = "\n".join(f"Eps.{EN.public_eps_number(e['id'], cfg=cfg, pub=pub)} \"{e['title']}\": {e['summary']} CLIFFHANGER: {e.get('cliffhanger', '-')}" for e in eps)
     recent_titles = [e.get('title') or '' for e in (eps or [])[-3:]]
     shape_note = ("Pola judul 3 episode terakhir (JANGAN ulang pola yang sama 3 kali): "
                    + ", ".join(f'{t!r} [{title_pool.classify_shape(t)}]' for t in recent_titles if t)
                    + ". Variasikan bentuk judul (pertanyaan, pernyataan, nama tokoh, peristiwa), tetap jujur.")
-    facts = sorted({f for e in log_["episodes"][-12:] for f in e.get("facts", [])})
-    used_backup = sorted({c for e in log_["episodes"] for c in e.get("cast", []) if c in cfg.get("backup_cast_enabled", [])})
+    facts = sorted({f for e in history[-12:] for f in e.get("facts", [])})
+    used_backup = sorted({c for e in history for c in e.get("cast", []) if c in cfg.get("backup_cast_enabled", [])})
     lo, hi = cfg.get("target_lines", [26, 34])
     world = Wd.world_context(set(allowed))
     if arc_ctx:
         a, idx, total, last = arc_ctx["arc"], arc_ctx["index"], arc_ctx["total"], arc_ctx["is_last"]
         beats = a.get("beats", [])
         arc_txt = (f"ARC CERITA: \"{a['title']}\" - {a.get('logline', '')}\n"
-                   f"Ini episode {idx} dari {total} untuk arc ini (Eps.{ep_num}). RENCANA ARC: " +
+                   f"Ini episode {idx} dari {total} untuk arc ini (Eps.{public_num}). RENCANA ARC: " +
                    " || ".join(f"[{i + 1}] {b}" for i, b in enumerate(beats)) +
                    f"\nTULIS HANYA bagian [{idx}]. " +
                    ("INI EPISODE PENUNTAS: selesaikan SEMUA konflik arc, ending hangat dan lucu, JANGAN akhiri dengan cliffhanger; "
@@ -213,7 +218,7 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
         "Kamu penulis naskah serial kartun komedi YouTube berbahasa Indonesia. Tulis naskah ORISINAL, lucu, natural, "
         "dengan dialog sehari-hari yang hidup (bukan bahasa baku/terjemahan). Jangan menjiplak karya/channel lain. "
         "Balas HANYA dengan JSON valid sesuai skema.")
-    user = f"""SERIAL: {cfg['series']} (channel {cfg.get('channel_name', '')}). Episode ke-{ep_num}.
+    user = f"""SERIAL: {cfg['series']} (channel {cfg.get('channel_name', '')}). Episode publik ke-{public_num}.
 ATURAN SERIAL: {cfg.get('notes_for_writer', '')}
 {_owner_brief(cfg, ep_num)}
 
@@ -239,7 +244,7 @@ KETENTUAN:
 - Struktur: 2-4 scene dialog + 3-6 scene silent (kind "silent", tiap scene silent 4-8 langkah, TOTAL 8-12 detik, WAJIB "card" seperti "SORE HARINYA..." dan minimal satu langkah caption + sfx) = 6-12 scene. JANGAN membuat satu scene silent/transisi lebih dari 12 detik. Boleh "intro" singkat (maks 8 detik, ada caption) dan "after" singkat (maks 4 detik, ada sfx) setelah baris dialog. Di setiap pindah scene harus ada suara (dialog, sfx, atau kartu caption), bukan musik saja.
 - {STEPS_DOC}
 - Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 3 karakter di layar per scene (lebih dari itu bikin karakter numpuk); maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
-- KEJELASAN CERITA (dicek otomatis oleh satpam QA): tiap scene menyambung dari scene sebelumnya; kalau pindah tempat WAJIB ada card ("DI GEDUNG TUA...") atau alasan di dialog; scene silent hanya memakai karakter yang ada di scene sebelum/sesudahnya atau yang masuk lewat langkah walk; setiap AKSI yang disebut di dialog/caption harus tampil: air nyembur -> {{"do":"fx","kind":"spray","who":id}}, ketiduran -> {{"do":"fx","kind":"zzz","who":id}}, putar/ganti lagu -> {{"do":"music","track":"dj_funkot_ugal|dj_kazoo_kocak|dj_cicit_bebek|dj_koplo_mabuk|dj_drop_dulu|dj_kendang_kesandung|dj_terompet_goyang","gain":0.9,"label":"judul lucu"}}, lari/dikejar -> {{"do":"fx","kind":"chase"}} atau walk, HP/live mati -> {{"do":"fx","kind":"phone_dead"}}, penonton naik -> {{"do":"fx","kind":"live_hud","viewers":angka}}, angkot lewat -> {{"do":"fx","kind":"angkot_pass"}} + {{"do":"music","mode":"pass"}}. Taruh langkah itu di "before"/"after" baris yang bersangkutan. Subtitle = persis kalimat yang diucapkan; jangan tulis dialog di caption. SETIAP EFEK SUARA (sfx) HARUS ADA AKSINYA di layar pada saat yang sama: tabrakan/jatuh -> fx shake/punch + reaksi kaget atau duduk jatuh, kendaraan (horn/engine/brake) -> angkot_pass terlihat, HP mati/nyala -> HP di tangan + fx phone_dead, ngorok -> fx zzz, jeritan hantu -> semua kaget, langkah lari -> walk/chase, pintu -> ada yang masuk/keluar. Jangan pernah suara tanpa aksi (karakter diam saja = ditolak satpam).
+- KEJELASAN CERITA (dicek otomatis oleh satpam QA): tiap scene menyambung dari scene sebelumnya; kalau pindah tempat WAJIB ada card ("DI GEDUNG TUA...") atau alasan di dialog; scene silent hanya memakai karakter yang ada di scene sebelum/sesudahnya atau yang masuk lewat langkah walk; setiap AKSI yang disebut di dialog/caption harus tampil: air nyembur -> {{"do":"fx","kind":"spray","who":id}}, ketiduran -> {{"do":"fx","kind":"zzz","who":id}}, putar/ganti lagu -> {{"do":"music","track":"dj_funkot_ugal|dj_kazoo_kocak|dj_cicit_bebek|dj_koplo_mabuk|dj_drop_dulu|dj_kendang_kesandung|dj_terompet_goyang","gain":0.9,"label":"judul lucu"}}, lari/dikejar -> {{"do":"run","who":"id","with":[],"direction":"left","distance":1050,"dur":1.8}} di shot wide. Sambung ke latar lain dengan cast yang sama bergerak ke kiri dari sisi kanan lagi, tanpa putar arah. Isi "with" dengan id pelari lain agar mereka bergerak bersamaan dan jaga jarak, HP/live mati -> {{"do":"fx","kind":"phone_dead"}}, penonton naik -> {{"do":"fx","kind":"live_hud","viewers":angka}}, angkot lewat -> {{"do":"fx","kind":"angkot_pass"}} + {{"do":"music","mode":"pass"}}. Taruh langkah itu di "before"/"after" baris yang bersangkutan. Subtitle = persis kalimat yang diucapkan; jangan tulis dialog di caption. SETIAP EFEK SUARA (sfx) HARUS ADA AKSINYA di layar pada saat yang sama: tabrakan/jatuh -> fx shake/punch + reaksi kaget atau duduk jatuh, kendaraan (horn/engine/brake) -> angkot_pass terlihat, HP mati/nyala -> HP di tangan + fx phone_dead, ngorok -> fx zzz, jeritan hantu -> semua kaget, langkah lari -> run, pintu -> ada yang masuk/keluar. Jangan pernah suara tanpa aksi (karakter diam saja = ditolak satpam).
 - Setiap baris dialog maksimal 110 karakter, satu kalimat/ucapan pendek yang enak diucapkan. Tulis angka dengan huruf. Tanpa emoji, tanpa tanda kurung.
 - Lucu: salah paham, sindiran, running gag, catchphrase, punchline di akhir scene. Bersih, ramah keluarga, tanpa SARA/politik/kekerasan/kata kasar.
 - emo salah satu dari: {', '.join(EMOS)}. gesture salah satu dari: {', '.join(GESTURES)}.
