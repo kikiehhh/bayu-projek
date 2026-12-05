@@ -445,7 +445,7 @@
     {
       "id": "ep14",
       "title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu??",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "udin",
@@ -467,7 +467,8 @@
         "title": "Udin & Angkot Goyang",
         "index": 3,
         "total": 5
-      }
+      },
+      "url": "https://youtu.be/emRx22VpAsI"
     }
   ]
 }
