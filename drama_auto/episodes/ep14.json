@@ -71,7 +71,7 @@
           "gesture": "phone_r",
           "dir": "bisik keras tapi tetap pamer",
           "sfx": "creak",
-          "enter": true,
+          "enter": false,
           "exit": false,
           "before": [
             {
@@ -91,7 +91,7 @@
           "gesture": "clasp",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat pelan",
           "sfx": "",
-          "enter": true,
+          "enter": false,
           "exit": false
         },
         {
@@ -166,7 +166,11 @@
         }
       ],
       "mood": "spooky",
-      "music": "monsters-in-hotel"
+      "music": "monsters-in-hotel",
+      "pos": {
+        "bayu": 610,
+        "udin": 1300
+      }
     },
     {
       "kind": "silent",
@@ -185,6 +189,13 @@
           "emo": "normal",
           "sfx": "creak",
           "text": "BAYU PAMER KEBERANIAN..."
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "normal",
+          "gesture": "phone_r",
+          "dur": 0.8
         },
         {
           "do": "walk",
@@ -575,54 +586,60 @@
           "wait": false
         },
         {
-          "do": "walk",
-          "dur": 1.2,
+          "do": "react",
           "who": "udin",
-          "emo": "normal",
-          "to": "off_right"
+          "emo": "scared",
+          "gesture": "shock",
+          "dur": 0.8
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "gesture": "phone_r",
+          "dur": 0.8
+        },
+        {
+          "do": "react",
+          "who": "kunti",
+          "emo": "smug",
+          "gesture": "both_out",
+          "dur": 0.8,
+          "sfx": "scream_f"
         },
         {
           "do": "walk",
+          "who": "udin",
+          "to": "center",
+          "dur": 1.6,
+          "sfx": "run_steps"
+        },
+        {
+          "do": "walk",
+          "who": "udin",
+          "to": "right",
+          "dur": 1.5
+        },
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "center",
           "dur": 1.4,
+          "sfx": "run_steps"
+        },
+        {
+          "do": "walk",
           "who": "bayu",
-          "emo": "normal",
-          "to": "off_right"
+          "to": "left",
+          "dur": 1.4
         },
         {
-          "do": "walk",
-          "dur": 2.0,
+          "do": "react",
           "who": "kunti",
-          "emo": "normal",
-          "sfx": "scream_f",
-          "to": "off_right"
-        },
-        {
-          "do": "wait",
-          "dur": 0.6,
-          "emo": "normal"
-        },
-        {
-          "do": "walk",
-          "dur": 2.0,
-          "who": "bayu",
-          "emo": "normal",
-          "sfx": "run_steps",
-          "to": "off_left"
-        },
-        {
-          "do": "walk",
-          "dur": 2.4,
-          "who": "udin",
-          "emo": "normal",
-          "to": "off_left"
-        },
-        {
-          "do": "walk",
-          "dur": 2.4,
-          "who": "kunti",
-          "emo": "normal",
-          "sfx": "scream_f",
-          "to": "off_left"
+          "emo": "smug",
+          "gesture": "both_out",
+          "dur": 1.2,
+          "sfx": "scream_f"
         },
         {
           "do": "caption",
@@ -633,7 +650,12 @@
       ],
       "lines": [],
       "long": true,
-      "music": ""
+      "music": "",
+      "pos": {
+        "kunti": 240,
+        "bayu": 600,
+        "udin": 1540
+      }
     },
     {
       "set": "gedung_tangga",
@@ -654,77 +676,68 @@
           "text": "KABUR NAIK TANGGA..."
         },
         {
-          "do": "walk",
-          "dur": 1.0,
+          "do": "react",
           "who": "bayu",
-          "emo": "normal",
-          "to": "left"
+          "emo": "scared",
+          "gesture": "phone_r",
+          "dur": 0.8
         },
         {
-          "do": "walk",
-          "dur": 1.0,
+          "do": "react",
           "who": "udin",
-          "emo": "normal",
-          "to": "right"
+          "emo": "scared",
+          "gesture": "shock",
+          "dur": 0.8
         },
         {
           "do": "walk",
-          "dur": 1.0,
           "who": "bayu",
-          "emo": "normal",
-          "sfx": "thump",
-          "to": "left"
+          "to": "tangga_bawah",
+          "dur": 1.0
         },
         {
           "do": "walk",
-          "dur": 1.0,
           "who": "bayu",
-          "emo": "normal",
-          "to": "left"
+          "to": "tangga_tengah",
+          "dur": 1.0,
+          "sfx": "thump"
         },
         {
           "do": "walk",
-          "dur": 1.0,
-          "who": "udin",
-          "emo": "normal",
-          "sfx": "thump",
-          "to": "right"
-        },
-        {
-          "do": "walk",
-          "dur": 1.0,
           "who": "bayu",
-          "emo": "normal",
-          "to": "left"
+          "to": "tangga_atas",
+          "dur": 1.0
         },
         {
           "do": "walk",
-          "dur": 1.0,
-          "who": "udin",
-          "emo": "normal",
-          "to": "right"
-        },
-        {
-          "do": "walk",
-          "dur": 1.0,
           "who": "bayu",
-          "emo": "normal",
-          "to": "left"
+          "to": "lantai2",
+          "dur": 1.0
         },
         {
           "do": "walk",
-          "dur": 1.0,
           "who": "udin",
-          "emo": "normal",
-          "sfx": "thump",
-          "to": "right"
+          "to": "tangga_bawah",
+          "dur": 1.0
         },
         {
           "do": "walk",
-          "dur": 1.0,
           "who": "udin",
-          "emo": "normal",
-          "to": "right"
+          "to": "tangga_tengah",
+          "dur": 1.0,
+          "sfx": "thump"
+        },
+        {
+          "do": "walk",
+          "who": "udin",
+          "to": "tangga_atas",
+          "dur": 1.0
+        },
+        {
+          "do": "walk",
+          "who": "udin",
+          "to": "lantai2_dekat",
+          "dur": 1.0
         },
         {
           "do": "fx",
@@ -735,7 +748,12 @@
           "wait": false
         }
       ],
-      "music": "fright-night-twist"
+      "music": "fright-night-twist",
+      "long": true,
+      "pos": {
+        "bayu": 425,
+        "udin": 160
+      }
     },
     {
       "kind": "silent",
@@ -754,6 +772,20 @@
           "emo": "normal",
           "sfx": "run_steps",
           "text": "SAMPAI DI LANTAI DUA..."
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dur": 0.8
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dur": 0.8
         },
         {
           "do": "walk",
@@ -987,7 +1019,7 @@
     }
   ],
   "id": "ep14",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -998,8 +1030,5 @@
   "written_wita": "2026-12-02 23:30",
   "author": "owner arc (BT-40)",
   "voice_missing": 0,
-  "voice_low_asr": [],
-  "held_reasons": [
-    "(b) (b) bayu is standing on unwalkable ground in gedung_tua (x=-85,y=1000) for 0.2s at 8.9s; (b) scene 3 bayu/udin overlap 79% for 0.5s at 16.4s; (b) bayu is standing on unwalkable ground in gedung_tua (x=-55,y=1000) for 0.2s at 57.2s; (b) udin is standing on unwalkable ground in gedung_tua (x=-50,y=1000) for 0.2s at 154.0s"
-  ]
+  "voice_low_asr": []
 }
