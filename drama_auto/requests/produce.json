@@ -1,6 +1,6 @@
 {
   "task": "produce",
-  "mode": "restore_ep14",
-  "episode": "ep14",
-  "note": "Restore original 36/36 approved sound takes for the corrected episode before rendering."
+  "mode": "full",
+  "episode": "ep15",
+  "note": "Continue the existing Bayu Vlog Eps. 13 script from Eps. 12. Reuse archived voices and the enabled location-appropriate BT-55 ambient fauna."
 }
