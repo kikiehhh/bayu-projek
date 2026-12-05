@@ -66,7 +66,7 @@ jobs:
           fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
           if [ "$ON" != "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then TASK=none; fi
-          case "$MODE" in full|plan|selftest|rerender) ;; *) MODE=full ;; esac
+          case "$MODE" in full|plan|selftest|rerender|restore_ep14) ;; *) MODE=full ;; esac
           # rerender (revisi dari Loki): hanya untuk id episode yang valid
           if [ "$MODE" = "rerender" ] && ! echo "$EP" | grep -Eq '^ep[0-9]{1,3}$'; then MODE=full; TASK=none; fi
           echo "task=$TASK" >> "$GITHUB_OUTPUT"; echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
@@ -125,6 +125,12 @@ jobs:
             plan) python drama_auto_produce.py --plan-only ;;
             selftest) python drama_auto_produce.py --selftest ;;
             rerender) python drama_auto_produce.py --rerender "$EPISODE" --output-id "$EPISODE" --max-episodes 0 ;;
+            restore_ep14)
+              test "$EPISODE" = ep14
+              git fetch --no-tags --depth=1 origin 7a826a41209a60454222d9256d4a9d0b4e5d7b40
+              python drama_auto/recover_verified_ep14.py
+              python drama_auto_produce.py --max-episodes 1
+              ;;
             *) python drama_auto_produce.py ;;
           esac
       - name: Save state (scripts, voice cache, episode log)
