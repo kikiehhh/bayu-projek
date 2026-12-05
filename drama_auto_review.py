@@ -28,7 +28,7 @@ from drama_auto_writer import _post, extract_json
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
 CACHE = Path(os.environ.get("DRAMA_REVIEW_CACHE") or (ROOT / "drama_cache" / "review"))
-PROMPT_VERSION = "t790u-v5"
+PROMPT_VERSION = "t790u-v5-prop-contact"
 # Cheaper/faster first; fall back if a model 404s. Text writer uses the same key pool.
 MODELS = (
     "gemini-3.5-flash-lite",
@@ -52,6 +52,10 @@ SYSTEM = (
     '{"ok": true, "issues": [{"severity": "block"|"warn", "kind": "unclear"|"vanish"|"teleport"|"clipping"|"action_mismatch"|"physics"|"lean"|"floating"|"stairs"|"other", "t": 0.0, "detail": "...", "fix": "none"|"auto_fix"|"add_fx:angkot_drift"|"add_fx:shake"}]}'
     "Use severity=block when the action is unreadable, a character pops in/out or teleports, "
     "dialogue names a literal on-screen action that is not shown in any frame, a living character floats, or a brake/drift/turn has no lean and no camera tilt in any frame. "
+    "For a literal interaction with an object, verify where it comes from or where it was already visible, and that the actor actually reaches and touches the relevant part at the action beat. "
+    "For a piano, show the instrument in the location, the hands touching the keys, and the resulting reaction; a piano sound, caption, or hovering hands alone do not establish contact. "
+    "Unestablished, missing, or unreachable props that are needed for the action are blocking action_mismatch issues. "
+    "For running, use the actor's displacement across sampled frames, with the camera movement accounted for; speed lines alone are not evidence. If the brief gives a travel direction, flag a visible reversal without an on-screen turn. "
     "Use warn for minor awkwardness. If the scene is clear, ok=true and issues=[]."
 )
 
@@ -207,23 +211,33 @@ def contact_sheet(mp4: Path, times, out: Path, label=True, width=960) -> Path | 
     return out if out.exists() else None
 
 
+def _step_label(step):
+    action = step.get("do") or "?"
+    if action == "run":
+        runners = [str(step.get("who") or "?")] + [str(x) for x in (step.get("with") or [])]
+        return f"run({', '.join(runners)} toward screen-{step.get('direction') or '?'})"
+    return action + (":" + str(step["kind"]) if step.get("kind") else "")
+
+
 def _scene_brief(si, t0, t1, sc, names):
     lines = []
     for l in sc.get("lines") or []:
         who = names.get(l.get("who"), l.get("who"))
         lines.append(f"- {who}: \"{l.get('text', '')}\"")
     steps = []
-    for src in (sc.get("steps") or []):
+    for src in (sc.get("intro") or []) + (sc.get("steps") or []):
         if isinstance(src, dict):
-            steps.append(src.get("do") or src.get("kind") or "?")
+            steps.append(_step_label(src))
     for l in sc.get("lines") or []:
         for src in list(l.get("before") or []) + list(l.get("after") or []):
             if isinstance(src, dict):
-                steps.append((src.get("do") or "") + (":" + src["kind"] if src.get("kind") else ""))
+                steps.append(_step_label(src))
     return (
         f"Scene {si} set={sc.get('set')} time={sc.get('time')} kind={sc.get('kind') or 'scene'} "
         f"t={t0:.1f}-{t1:.1f}s card={sc.get('card') or '(none)'} "
-        f"cast={sc.get('cast')} drive={sc.get('drive') or []} sit={sc.get('sit') or []}\n"
+        f"cast={sc.get('cast')} drive={sc.get('drive') or []} sit={sc.get('sit') or []} "
+        f"run_continuation={bool(sc.get('run_continuation'))}\n"
+        f"Action/prop direction: {sc.get('action') or '(none listed)'}\n"
         f"Dialogue:\n{chr(10).join(lines) or '(no dialogue, silent staging)'}\n"
         f"Staged steps/fx: {', '.join(steps) or '(none listed)'}"
     )
