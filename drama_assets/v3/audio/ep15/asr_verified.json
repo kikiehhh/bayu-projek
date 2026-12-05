@@ -144,9 +144,9 @@
     "cid": "udin"
   },
   "line_3b9808abea30ef6e.wav": {
-    "sha": "8cd293678d445e91",
+    "sha": "117927193eba2b8e",
     "ok": true,
-    "score": 0.89,
+    "score": 0.8,
     "cid": "udin"
   },
   "line_b0df1bc5f91a6e65.wav": {
@@ -156,21 +156,21 @@
     "cid": "udin"
   },
   "line_a34a6b64f2999946.wav": {
-    "sha": "bf0940c6b193069d",
+    "sha": "e03d81bd809d7ff6",
     "ok": true,
-    "score": 0.49,
+    "score": 0.5,
     "cid": "udin"
   },
   "line_f09e782432325d67.wav": {
-    "sha": "2fa775d64da41a7a",
+    "sha": "9941890f4543b72f",
     "ok": true,
-    "score": 0.81,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_de7b4fd651ce3ccf.wav": {
-    "sha": "f4b699aa1059f640",
+    "sha": "c82ec86c994ab2a4",
     "ok": true,
-    "score": 0.55,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_de8a620b2dc8a8b3.wav": {
@@ -208,5 +208,65 @@
     "ok": true,
     "score": 1.0,
     "cid": "udin"
+  },
+  "line_5eac5f82f4bb1f54.wav": {
+    "sha": "55b3cfa57f771462",
+    "ok": true,
+    "score": 0.8,
+    "cid": "kunti"
+  },
+  "line_ac01c62037e6377e.wav": {
+    "sha": "f5089e5a84496044",
+    "ok": true,
+    "score": 1.0,
+    "cid": "kunti"
+  },
+  "line_604d70bcc8661511.wav": {
+    "sha": "5f83aab8e5e10877",
+    "ok": true,
+    "score": 1.0,
+    "cid": "kunti"
+  },
+  "line_f94abb5c0a10c003.wav": {
+    "sha": "064fb49857fcf15f",
+    "ok": true,
+    "score": 0.81,
+    "cid": "kunti"
+  },
+  "line_0d9bc9fa2a472b27.wav": {
+    "sha": "2695be81d53e96b5",
+    "ok": true,
+    "score": 0.74,
+    "cid": "kunti"
+  },
+  "line_c4a626623cfd4991.wav": {
+    "sha": "eaa329b3555c5d63",
+    "ok": true,
+    "score": 1.0,
+    "cid": "kunti"
+  },
+  "line_52947f643fa38db9.wav": {
+    "sha": "c9689ae4a9f2db29",
+    "ok": true,
+    "score": 1.0,
+    "cid": "kunti"
+  },
+  "line_a84374ff46628e5b.wav": {
+    "sha": "64ae5ea644eacf57",
+    "ok": true,
+    "score": 0.85,
+    "cid": "kunti"
+  },
+  "line_6e84d0bd74a6ca1e.wav": {
+    "sha": "624830fd95ae5a20",
+    "ok": true,
+    "score": 0.86,
+    "cid": "kunti"
+  },
+  "line_12fe620542e4743e.wav": {
+    "sha": "a378f96b15b14c27",
+    "ok": true,
+    "score": 0.75,
+    "cid": "kunti"
   }
 }

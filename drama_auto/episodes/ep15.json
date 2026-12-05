@@ -734,7 +734,9 @@
         {
           "do": "run",
           "who": "udin",
-          "with": ["bayu"],
+          "with": [
+            "bayu"
+          ],
           "direction": "left",
           "distance": 1170,
           "dur": 1.65
@@ -752,15 +754,23 @@
       "set": "gedung_lantai1",
       "time": "night",
       "mood": "spooky",
-      "cast": ["bayu", "udin"],
+      "cast": [
+        "bayu",
+        "udin"
+      ],
       "card": "LOBI BIOSKOP...",
       "run_continuation": true,
-      "pos": {"udin": 1480, "bayu": 1890},
+      "pos": {
+        "udin": 1480,
+        "bayu": 1890
+      },
       "steps": [
         {
           "do": "run",
           "who": "udin",
-          "with": ["bayu"],
+          "with": [
+            "bayu"
+          ],
           "direction": "left",
           "distance": 1060,
           "dur": 1.5
@@ -984,7 +994,7 @@
     }
   ],
   "id": "ep15",
-  "status": "voices_pending",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -995,6 +1005,10 @@
   "written_wita": "2026-12-02 23:30",
   "author": "owner arc (BT-40)",
   "edited_by_owner": "2026-12-03 15:06",
-  "voice_missing": 10,
-  "voice_low_asr": []
+  "voice_missing": 0,
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(c) missing wav: udin: 'Bang, Udin lapar. Lari bikin lapar.'",
+    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }
