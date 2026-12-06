@@ -1,6 +1,32 @@
 {
   "pararel": {
-    "history": []
+    "history": [
+      {
+        "epid": "ep15",
+        "used": [
+          [
+            "kecoa",
+            "coklat"
+          ],
+          [
+            "cicak",
+            "hijau_muda"
+          ],
+          [
+            "cicak",
+            "coklat"
+          ],
+          [
+            "cicak",
+            "abu"
+          ],
+          [
+            "cicak",
+            "abu"
+          ]
+        ]
+      }
+    ]
   },
   "diamond": {
     "history": []
