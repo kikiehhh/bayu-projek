@@ -182,6 +182,44 @@ def video_exists(tok: str, vid: str) -> bool:
     return bool((js or {}).get("items"))
 
 
+def reconcile_scheduled(pub):
+    pending = pub.get("scheduled", [])
+    if not pending:
+        return pub
+    tok = access_token()
+    channel = cfg()["channel_id"]
+    channel_guard(tok, channel)
+    remaining = []
+    for record in pending:
+        query = urllib.parse.urlencode({"part": "snippet,status", "id": record["video_id"]})
+        st, payload, _ = http("GET", f"https://www.googleapis.com/youtube/v3/videos?{query}", tok)
+        if st != 200 or len(payload.get("items", [])) != 1:
+            raise SystemExit(f"Cannot verify scheduled Bayu video (HTTP {st}).")
+        video = payload["items"][0]
+        if video["snippet"]["channelId"] != channel:
+            raise SystemExit("Unexpected channel in scheduled Bayu video.")
+        status = video["status"]
+        if status["privacyStatus"] == "public":
+            pub["videos"].append({k: v for k, v in record.items() if k not in ("publish_at", "target_playlist")})
+            log(f"Scheduled Bayu video is public: {record['url']}")
+        else:
+            if not status.get("publishAt") and record.get("target_playlist") == record.get("playlist"):
+                target = datetime.fromisoformat(record["publish_at"])
+                update = {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                          "containsSyntheticMedia": True, "embeddable": True}
+                if target > datetime.now(WITA):
+                    update.update(privacyStatus="private", publishAt=target.isoformat())
+                st, _, _ = http("PUT", "https://www.googleapis.com/youtube/v3/videos?part=status",
+                                tok, body={"id": record["video_id"], "status": update})
+                if st != 200:
+                    raise SystemExit(f"Cannot resume Bayu schedule (HTTP {st}).")
+            remaining.append(record)
+    if remaining != pending:
+        pub["scheduled"] = remaining
+        PUBLISHED.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return pub
+
+
 def main(argv=None) -> int:
 
     ap = argparse.ArgumentParser()
@@ -189,12 +227,13 @@ def main(argv=None) -> int:
     ap.add_argument("--thumb")
     ap.add_argument("--meta", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--publish-at", type=datetime.fromisoformat)
     a = ap.parse_args(argv)
     c = cfg()
     meta = json.loads(Path(a.meta).read_text(encoding="utf-8"))
     epid = meta["episode_id"]
     pub = json.loads(PUBLISHED.read_text(encoding="utf-8")) if PUBLISHED.exists() else {"videos": []}
-    if any(v.get("episode_id") == epid for v in pub["videos"]):
+    if any(v.get("episode_id") == epid for v in pub["videos"] + pub.get("scheduled", [])):
         log(f"{epid} already published -> skip (no double post).")
         return SKIPPED_DUPLICATE
     if not c.get("upload_enabled"):
@@ -237,9 +276,14 @@ def main(argv=None) -> int:
         except Exception as exc:  # noqa: BLE001  fail open
             log(f"guard error ignored: {type(exc).__name__}")
             pre = None
-    vid = upload(tok, video, meta, c.get("privacy", "public"))
+    if a.publish_at and a.publish_at.tzinfo is None:
+        ap.error("--publish-at requires an explicit time zone.")
+    publish_at = a.publish_at if a.publish_at and a.publish_at > datetime.now(WITA) else None
+    if publish_at and (pub.get("scheduled") or not pid):
+        raise SystemExit("Bayu has a pending scheduled upload, or its playlist could not be verified.")
+    vid = upload(tok, video, meta, "private" if publish_at else c.get("privacy", "public"))
     url = f"https://youtu.be/{vid}"
-    if pre is not None:
+    if pre is not None and not publish_at:
         try:
             yt_guard.record(pre, vid, url)
         except Exception as exc:  # noqa: BLE001
@@ -257,11 +301,27 @@ def main(argv=None) -> int:
                          body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
         rec["playlist"] = pid if st in (200, 201) else f"HTTP {st}"
         log(f"playlist add: {rec['playlist']}")
-    pub["videos"].append(rec)
+    if publish_at:
+        rec.update(publish_at=publish_at.isoformat(), published_wita=publish_at.strftime("%Y-%m-%d %H:%M"),
+                   target_playlist=pid)
+        pub.setdefault("scheduled", []).append(rec)
+        PUBLISHED.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if rec.get("playlist") != pid:
+            raise SystemExit(f"Playlist assignment failed for private draft {url}")
+        status = {"privacyStatus": "private", "publishAt": publish_at.isoformat(),
+                  "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}
+        st, response, _ = http("PUT", "https://www.googleapis.com/youtube/v3/videos?part=status",
+                               tok, body={"id": vid, "status": status})
+        actual = response.get("status", {}).get("publishAt")
+        if st != 200 or not actual or datetime.fromisoformat(actual.replace("Z", "+00:00")) != publish_at:
+            raise SystemExit(f"YouTube did not confirm the schedule for private draft {url} (HTTP {st}).")
+        log(f"Scheduled for {publish_at.isoformat()} {url}")
+    else:
+        pub["videos"].append(rec)
     PUBLISHED.write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-            f.write(f"### Uploaded {epid}\n{meta['title']}\n\n{url}\n")
+            f.write(f"### {'Scheduled' if publish_at else 'Uploaded'} {epid}\n{meta['title']}\n\n{url}\n")
     return 0
 
 
