@@ -294,6 +294,35 @@
       "height": 1.0,
       "base": "bayu",
       "name": "Iqbal"
+    },
+    "niko": {
+      "hair": [
+        24,
+        22,
+        26
+      ],
+      "head_wear": "short",
+      "top": "jacket",
+      "lower": "pants",
+      "top_c": [
+        40,
+        150,
+        70
+      ],
+      "low_c": [
+        24,
+        22,
+        26
+      ],
+      "skin": [
+        196,
+        140,
+        98
+      ],
+      "width": 1.0,
+      "height": 1.08,
+      "base": "bayu",
+      "name": "Nicol"
     }
   }
 }

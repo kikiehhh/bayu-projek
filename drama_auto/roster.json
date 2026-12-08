@@ -555,6 +555,23 @@
       "voice_style": "Jawa medok santai",
       "props": [],
       "look_override": true
+    },
+    {
+      "id": "niko",
+      "name": "Nicol",
+      "tier": "backup",
+      "age": 30,
+      "role": "Driver Ojol Baru",
+      "bio": "Mantan preman pasar yang sudah bertaubat dan mencari nafkah halal. Seringkali cemas berlebihan meski wajahnya terlihat mengancam.",
+      "catchphrases": [
+        "Aduh mampus gue",
+        "Ampun bang jago",
+        "Gue kudu kalem"
+      ],
+      "voice": "Aoede",
+      "voice_style": "Betawi kental dengan tempo cepat saat bicara batin.",
+      "props": [],
+      "look_override": true
     }
   ]
 }
