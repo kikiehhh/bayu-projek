@@ -540,6 +540,21 @@
       "voice_style": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari.",
       "catchphrases": [],
       "props": []
+    },
+    {
+      "id": "iqbal",
+      "name": "Iqbal",
+      "tier": "main",
+      "age": 30,
+      "role": "Teman Bayu, vlogger amatir",
+      "bio": "Teman lama Bayu dari kampung yang baru saja pindah ke komplek. Dia anak yang ceria, suka membantu, tapi sering kali tidak sengaja menyebabkan masalah karena terlalu antusias dengan hal baru. Sering membawa kamera kecil untuk merekam aktivitasnya.",
+      "catchphrases": [
+        "Halo, aku Iqbal!"
+      ],
+      "voice": "Puck",
+      "voice_style": "Jawa medok santai",
+      "props": [],
+      "look_override": true
     }
   ]
 }

@@ -289,6 +289,11 @@
         37,
         41
       ]
+    },
+    "iqbal": {
+      "height": 1.0,
+      "base": "bayu",
+      "name": "Iqbal"
     }
   }
 }
