@@ -964,7 +964,7 @@
     }
   ],
   "id": "ep15",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -978,6 +978,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 2 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ]
 }
