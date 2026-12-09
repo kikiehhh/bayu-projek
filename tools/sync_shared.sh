@@ -13,7 +13,26 @@ S="$TMP/s/cast"
 [ -d "$S" ] || { echo "::warning::drama-shared/cast kosong"; exit 0; }
 mkdir -p "$DEST/drama_auto/world" "$DEST/drama_assets/v3/chars"
 for f in roster.json cast_looks.json; do [ -f "$S/$f" ] && cp "$S/$f" "$DEST/drama_auto/$f"; done
-for f in bible.json komplek.json; do [ -f "$S/world/$f" ] && cp "$S/world/$f" "$DEST/drama_auto/world/$f"; done
+[ -f "$S/world/komplek.json" ] && cp "$S/world/komplek.json" "$DEST/drama_auto/world/komplek.json"
+# bible.json: only the SHARED parts (places, setting, komplek) come from drama-shared; this series' own
+# memory / relations / timeline stay local. Other series' memory is readable in drama_auto/world/shared_memory/.
+python3 - "$S/world/bible.json" "$DEST/drama_auto/world/bible.json" <<'PY' || echo "::warning::bible merge skipped"
+import json, sys
+src, dst = sys.argv[1], sys.argv[2]
+try:
+    s = json.load(open(src))
+except Exception:
+    sys.exit(0)
+try:
+    d = json.load(open(dst))
+except Exception:
+    d = {}
+for k in ("places", "setting", "komplek"):
+    if k in s:
+        d[k] = s[k]
+open(dst, "w", encoding="utf-8").write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+PY
+[ -d "$S/memory" ] && mkdir -p "$DEST/drama_auto/world/shared_memory" && cp "$S/memory/"*.json "$DEST/drama_auto/world/shared_memory/" 2>/dev/null
 [ -d "$S/chars" ] && cp -rn "$S/chars/." "$DEST/drama_assets/v3/chars/" 2>/dev/null
 [ -d "$S/loki_art" ] && mkdir -p "$DEST/drama_auto/loki_art" && cp -rn "$S/loki_art/." "$DEST/drama_auto/loki_art/"
 # shared voice bank: lines voiced by the other series are reusable here (append-only, never overwritten)
