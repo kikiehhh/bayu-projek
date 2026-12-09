@@ -8,13 +8,12 @@
   "privacy": "public",
   "playlist": "Bayu Vlog",
   "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
-  "episodes_per_day": 2,
+  "episodes_per_day": 1,
   "drive_archive_from_internal": null,
   "drive_archive_folder_id": "1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz",
   "_drive_archive_help": "Set an episode number to require a verified Drive review archive from that internal episode onward. Null leaves publication subject to the normal quality checks.",
   "publish_slots_wita": [
-    "06:00",
-    "18:00"
+    "06:00"
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
@@ -138,8 +137,8 @@
   "protagonist": "bayu",
   "ready_buffer_target": 3,
   "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
-  "shorts_per_day": 2,
-  "short_slot_wita": "18:00",
+  "shorts_per_day": 1,
+  "short_slot_wita": "06:30",
   "arc_length": [
     3,
     4
@@ -187,5 +186,8 @@
   "max_backlog": 4,
   "_max_backlog_help": "t866u: produksi jalan terus sampai sekian episode jadi menunggu slot tayang di release drama-queue.",
   "repo": "kikiehhh/bayu-projek",
-  "enabled_cutover_note": "enabled=false sampai cutover dari fb-auto-poster selesai (anti dobel posting)."
+  "enabled_cutover_note": "enabled=false sampai cutover dari fb-auto-poster selesai (anti dobel posting).",
+  "short_window_end_wita": "12:00",
+  "short_same_day": true,
+  "_schedule_help": "t871u: Pararel Story harian: 06:00 WITA episode Bayu baru, 06:30 Short-nya (dipotong dari episode itu, link ke episode penuh). 19:00/19:30 WITA = Nicol (nicolas-projek). Slot 18:00 dihapus."
 }

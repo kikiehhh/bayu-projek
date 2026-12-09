@@ -11,8 +11,17 @@ riwayat git ikut. Semua jalan sendiri di GitHub Actions — tidak butuh box Grok
 | `drama_yt.yml` | **1 · Plan** → **2 · Naskah & Suara** → **3 · Render & Fisika + QA produser** → **4 · Publikasi**, plus *Salin ke Drive review* (tidak memblokir) dan *Lanjut otomatis* (rantai). |
 | `satpam.yml` | Tiap 10 menit: run macet > 340 menit dibatalkan & diulang, run gagal dicoba lagi (maks 3x/3 jam), rantai mati dihidupkan lagi. Tidak pernah memicu upload. |
 
-Jadwal (WITA): produksi 16:30 & 22:30 (+ rantai terus-menerus), upload 06:00 / 18:00 (Short) / 19:00,
-catch-up tiap jam di sekitar slot. Episode yang selesai lebih dulu **ditahan** di release `drama-queue`
+Jadwal tayang Pararel Story (t871u, mulai 10 Des 2026), satu episode baru per serial per hari:
+
+| WITA | UTC | Isi | Repo |
+|---|---|---|---|
+| 06:00 | 22:00 (hari sebelumnya) | episode Bayu baru | bayu-projek |
+| 06:30 | 22:30 (hari sebelumnya) | Short dari episode Bayu pagi itu (momen hook terbaik, vertikal, link ke episode penuh) | bayu-projek |
+| 19:00 | 11:00 | episode Nicol baru | nicolas-projek |
+| 19:30 | 11:30 | Short dari episode Nicol itu | nicolas-projek |
+
+Slot 18:00 dihapus. Di repo ini: unggah privat + `publishAt` 01:00 WITA, cek slot 06:00, Short 06:30, catch-up 06:50
+& 08:20 (jendela Short sampai 12:00). Produksi 16:30 & 22:30 WITA (+ rantai terus-menerus). Episode yang selesai lebih dulu **ditahan** di release `drama-queue`
 dan baru tayang di slotnya (YouTube `publishAt`, maks 5 jam sebelum slot). Produksi jalan terus sampai
 `max_backlog` (default 4) episode jadi menunggu.
 

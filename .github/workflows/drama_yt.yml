@@ -3,31 +3,19 @@ name: Bayu Vlog - Kos Bu Darmi (Pararel Story)
 # Repo bayu-projek. Serial "Kos Bu Darmi" / Bayu Vlog -> channel Pararel Story (UCsYXONkxl1DxkmvkLUdhmnA).
 # 4 tahap terpisah: 1 Plan -> 2 Naskah & Suara -> 3 Render & Fisika (+QA produser) -> 4 Publikasi.
 # Produksi TIDAK menunggu jam tayang: episode jadi disimpan di release "drama-queue" lalu tayang di slotnya
-# (06:00 / 18:00 / 19:00 WITA, YouTube publishAt). Begitu satu produksi selesai, job "Lanjut otomatis"
+# (06:00 WITA episode, 06:30 WITA Short-nya; YouTube publishAt). Begitu satu produksi selesai, job "Lanjut otomatis"
 # langsung memicu produksi berikutnya sampai antrean penuh (max_backlog). Satpam (satpam.yml, tiap 10 menit)
 # menghidupkan lagi rantai yang mati/macet. Semua jalan di GitHub tanpa box/Loki.
 on:
   schedule:
-    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
-    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
+    # t871u jadwal Pararel Story: 06:00 WITA episode Bayu, 06:30 WITA Short-nya. (19:00/19:30 = Nicol, repo lain.)
+    - cron: "0 17 * * *"    # 01:00 WITA  unggah privat + publishAt 06:00 (tahan sampai slot)
+    - cron: "0 22 * * *"    # 06:00 WITA  slot episode Bayu (verifikasi/terbitkan)
+    - cron: "30 22 * * *"   # 06:30 WITA  slot Short Bayu (dipotong dari episode hari ini, link ke episode penuh)
+    - cron: "50 22 * * *"   # 06:50 WITA  catch-up slot pagi
+    - cron: "20 0 * * *"    # 08:20 WITA  catch-up (jendela Short sampai 12:00)
     - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
     - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan
-    - cron: "0 22 * * *"    # 06:00 WITA  upload episode slot 1
-    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel
-    - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
-    - cron: "20 22 * * *"   # catch-up after 06:00 WITA
-    - cron: "20 23 * * *"
-    - cron: "20 0 * * *"
-    - cron: "20 1 * * *"
-    - cron: "20 10 * * *"   # catch-up after 18:00/19:00 WITA
-    - cron: "20 11 * * *"
-    - cron: "20 12 * * *"
-    - cron: "20 13 * * *"
-    - cron: "20 14 * * *"
-    - cron: "20 3 * * *"    # 11:20 WITA late-morning catch-up
-    - cron: "20 7 * * *"    # 15:20 WITA afternoon catch-up
-    - cron: "20 15 * * *"   # 23:20 WITA late-evening catch-up
-    - cron: "20 16 * * *"   # 00:20 WITA overnight catch-up
   push:
     branches: [main]
     paths:

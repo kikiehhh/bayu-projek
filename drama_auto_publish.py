@@ -243,9 +243,10 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     if _slot_gated(ev) and not explicit:
         now = datetime.now(WITA)
         sl = tuple(int(x) for x in str(cfg.get("short_slot_wita", "18:00")).split(":"))
-        # Window until 21:00 WITA: 18:20 catch-up still works; late-night kicks
-        # cannot post tomorrow's Short early.
-        if ((now.hour, now.minute) < sl or (now.hour, now.minute) >= (21, 0)
+        # Window until short_window_end_wita (default 21:00): catch-ups after the slot still work;
+        # late kicks cannot post the next day's Short early. t871u: Bayu 06:30-12:00 WITA.
+        end = tuple(int(x) for x in str(cfg.get("short_window_end_wita", "21:00")).split(":"))
+        if ((now.hour, now.minute) < sl or (now.hour, now.minute) >= end
                 or n_short >= int(cfg.get("shorts_per_day", 1))):
             return 0
     done = {v["episode_id"] for v in pub["videos"]}
@@ -266,9 +267,15 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
                 held.append(c)
             else:
                 kept.append(c)
-        if held:
-            print(f"Holding Short(s) {held} until tomorrow: source episode published today ({today}).")
-        cands = kept
+        if cfg.get("short_same_day"):
+            # t871u: the Short is cut from TODAY's episode and goes out 30 min after it (links to the full episode).
+            if kept:
+                print(f"Short(s) {kept} skipped: only the Short of today's episode goes out at the Short slot.")
+            cands = held
+        else:
+            if held:
+                print(f"Holding Short(s) {held} until tomorrow: source episode published today ({today}).")
+            cands = kept
     if not cands:
         print("No Short ready (or its source episode is not published yet).")
         return 0
