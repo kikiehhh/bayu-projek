@@ -32,3 +32,44 @@ def gemini_key_names(preferred=(), disabled=()) -> list[str]:
 
 def gemini_keys(preferred=(), disabled=()) -> list[tuple[str, str]]:
     return [(k, os.environ[k].strip()) for k in gemini_key_names(preferred, disabled)]
+
+
+# ---------------------------------------------------------------- t867u: persisted quota cooldowns
+# A (model, key) pair that answered HTTP 429 is out of free quota until the daily reset (16:00 WITA =
+# 08:00 UTC). It is written to drama_auto/key_cooldown.json (committed with the run state) so the next run
+# skips it instead of burning requests. Only env var NAMES are stored, never key values.
+import json as _json
+import time as _time
+from pathlib import Path as _Path
+
+COOLDOWN = _Path(os.environ.get("DRAMA_KEY_COOLDOWN") or (_Path(__file__).resolve().parent / "drama_auto" / "key_cooldown.json"))
+RESET_UTC_HOUR = 8
+
+
+def next_reset(now=None):
+    now = _time.time() if now is None else now
+    day = int(now // 86400) * 86400
+    r = day + RESET_UTC_HOUR * 3600
+    return r if r > now else r + 86400
+
+
+def _load():
+    try:
+        return _json.loads(COOLDOWN.read_text())
+    except Exception:  # noqa
+        return {}
+
+
+def cooled_pairs(now=None):
+    now = _time.time() if now is None else now
+    return {tuple(k.split("|", 1)) for k, until in _load().items() if until > now and "|" in k}
+
+
+def mark_exhausted(model, keyvar, now=None):
+    d = {k: v for k, v in _load().items() if v > (_time.time() if now is None else now)}
+    d[f"{model}|{keyvar}"] = next_reset(now)
+    try:
+        COOLDOWN.parent.mkdir(parents=True, exist_ok=True)
+        COOLDOWN.write_text(_json.dumps(d, indent=1, sort_keys=True))
+    except OSError:
+        pass

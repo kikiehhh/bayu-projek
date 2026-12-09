@@ -76,9 +76,72 @@ def find(cid, voice, text, style, audio=AUDIO, manifest=None, exclude_ep=None):
     return None
 
 
+# ---------------------------------------------------------------- t859u: loose reuse of common lines
+# Greetings, screams and short replies ("Iya, Bang!", "AAAAA!", "Hah?!") are said again and again with tiny
+# spelling/punctuation differences. They are matched per character + voice on a loose key, so they come from
+# the bank instead of a new TTS request. Long lines still need an exact match (different words = new take).
+SHORT_MAX_WORDS = 5
+FUZZY_MIN = 0.9
+
+
+def loose_text(t):
+    t = (t or "").lower()
+    t = re.sub(r"\([^)]*\)", " ", t)                 # stage directions never spoken
+    t = re.sub(r"[^\w\s]", " ", t)                   # punctuation / emoji
+    t = re.sub(r"(\w)\1{2,}", r"\1\1", t)            # "aaaaah" == "aaah", "cokelaaat" == "cokelaat"
+    t = re.sub(r"\b(nggak|ngga|gak|ga|enggak|engga)\b", "gak", t)
+    t = re.sub(r"\b(bang|bng)\b", "bang", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _wc(t):
+    return len(loose_text(t).split())
+
+
+def find_loose(cid, voice, text, audio=AUDIO, manifest=None, exclude_ep=None):
+    """Short line (<= SHORT_MAX_WORDS words): same character + voice, loose text equal, or difflib ratio >= FUZZY_MIN.
+    Style/direction is ignored for these short lines. Returns a Path or None."""
+    import difflib
+    lt = loose_text(text)
+    if not lt or _wc(text) > SHORT_MAX_WORDS:
+        return None
+    try:
+        m = manifest if manifest is not None else load_manifest()
+        best = (0.0, None)
+        for e in (m.get("entries") or {}).values():
+            if e.get("character") != cid or (voice and e.get("voice") and e.get("voice") != voice):
+                continue
+            et = loose_text(e.get("text"))
+            if not et or abs(len(et.split()) - len(lt.split())) > 1:
+                continue
+            r = 1.0 if et == lt else difflib.SequenceMatcher(None, et, lt).ratio()
+            if r < FUZZY_MIN or r <= best[0]:
+                continue
+            for loc in e.get("files", []):
+                p = Path(audio) / loc
+                if p.is_file() and duration(p) and (exclude_ep is None or p.parent.name != exclude_ep):
+                    best = (r, p)
+                    break
+            if best[0] == 1.0:
+                break
+        return best[1]
+    except Exception:
+        return None
+
+
+STATS = {"exact": 0, "loose": 0}
+
+
 def restore(cid, voice, text, style, dest_path, **kw):
-    """Copy a banked take to dest_path (the working-cache path). True if reused."""
+    """Copy a banked take to dest_path (the working-cache path). True if reused.
+    Exact match first (same text + style); then the loose match for short common lines."""
     p = find(cid, voice, text, style, **kw)
+    if p:
+        STATS["exact"] += 1
+    else:
+        p = find_loose(cid, voice, text, **kw)
+        if p:
+            STATS["loose"] += 1
     if not p:
         return False
     Path(dest_path).parent.mkdir(parents=True, exist_ok=True)

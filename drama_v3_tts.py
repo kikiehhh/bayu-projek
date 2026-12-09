@@ -3,6 +3,7 @@ import base64, json, os, sys, time, urllib.request, urllib.error, wave
 
 LAST_HTTP = None
 REQUESTS = []   # (keyvar, ok) per HTTP request made in this process
+SUCCESS = []    # keyvars of requests that returned audio (what the per-run quota budget counts)
 
 
 def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
@@ -37,6 +38,7 @@ def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
             pcm = src.readframes(src.getnframes())
     with wave.open(out_wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+    SUCCESS.append(keyvar)
     print("ok", out_wav, part.get("mimeType"), round(len(pcm) / 48000, 2), "s"); return True
 
 if __name__ == "__main__":
@@ -402,17 +404,19 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                       "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(lines))
         raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
         if not raw.exists():
-            ok = False
-            for kv in keyvars:
-                if kv in DEAD_KEYS:
-                    continue
-                ok = tts(prompt, voice, str(raw), keyvar=kv)
-                if ok:
-                    break
-                if LAST_HTTP == 429:
-                    DEAD_KEYS.add(kv)
-                    log(f"  quota exhausted on {kv}")
+            ok = tts_rotate(prompt, voice, str(raw), keyvars, log=log)
             if not ok:
+                if edge_enabled():
+                    # t859u: every Gemini model/key is out of quota -> free Edge TTS, one line per request,
+                    # FLAGGED in fallback_lines.json so the next run with Gemini quota re-voices it.
+                    for t, d in ch:
+                        if len(t.split()) > edge_max_words():
+                            out.append((t, "failed", None))   # long lines wait for Gemini quota
+                        elif edge_line(cid, voice, t, d, line_path(cid, t), log=log):
+                            out.append((t, "edge_fallback", None))
+                        else:
+                            out.append((t, "failed", None))
+                    continue
                 out += [(t, "failed", None) for t in lines]
                 continue
             time.sleep(6)
@@ -497,4 +501,158 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
     return out
 
 
-DEAD_KEYS = set()
+DEAD_KEYS = set()          # keys that are out of quota on EVERY model (voices_stage stops asking)
+DEAD_PAIRS = set()         # (model, keyvar) pairs that returned 429
+DEAD_MODELS = set()        # models that do not exist / are not allowed for TTS (404/400)
+EDGE_USED = []             # lines voiced by the Edge fallback in this process
+
+DEFAULT_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-pro-preview-tts")
+
+
+def tts_models():
+    """Model rotation order. Env DRAMA_TTS_MODELS (comma list) or DRAMA_TTS_MODEL (first) override."""
+    env = [m.strip() for m in (os.environ.get("DRAMA_TTS_MODELS") or "").split(",") if m.strip()]
+    first = (os.environ.get("DRAMA_TTS_MODEL") or "").strip()
+    out = []
+    for m in ([first] if first else []) + env + list(DEFAULT_MODELS):
+        if m and m not in out:
+            out.append(m)
+    return out
+
+
+def _refresh_dead_keys(keyvars):
+    live_models = [m for m in tts_models() if m not in DEAD_MODELS]
+    for kv in keyvars:
+        if all((m, kv) in DEAD_PAIRS for m in live_models):
+            DEAD_KEYS.add(kv)
+
+
+def _load_cooldowns():
+    try:
+        import drama_keys
+        for pair in drama_keys.cooled_pairs():
+            DEAD_PAIRS.add(pair)   # (model, keyvar) still out of quota from an earlier run
+    except Exception:  # noqa
+        pass
+
+
+_COOLDOWNS_LOADED = []
+
+
+def tts_rotate(prompt, voice, out_wav, keyvars, log=print, _sleep=time.sleep):
+    """Try every (model, key) pair until one returns audio. 429 = that pair is out of quota for today,
+    404/400 on a model = model unavailable (skip it for all keys), 5xx / network = one short retry.
+    Returns True on success. Key values are never printed (only env var names)."""
+    if not _COOLDOWNS_LOADED:
+        _COOLDOWNS_LOADED.append(1)
+        _load_cooldowns()
+    for model in tts_models():
+        if model in DEAD_MODELS:
+            continue
+        for kv in keyvars:
+            if kv in DEAD_KEYS or (model, kv) in DEAD_PAIRS:
+                continue
+            for attempt in range(2):
+                ok = tts(prompt, voice, out_wav, model=model, keyvar=kv)
+                if ok:
+                    if model != tts_models()[0]:
+                        log(f"  TTS fallback model in use: {model} via {kv}")
+                    return True
+                code = LAST_HTTP
+                if code in (500, 502, 503, 504) or code is None:
+                    _sleep(4 * (attempt + 1))
+                    continue
+                break
+            if code == 429:
+                DEAD_PAIRS.add((model, kv))
+                log(f"  quota exhausted on {kv} ({model})")
+                try:
+                    import drama_keys
+                    drama_keys.mark_exhausted(model, kv)
+                except Exception:  # noqa
+                    pass
+            elif code in (400, 404):
+                DEAD_MODELS.add(model)
+                log(f"  TTS model unavailable: {model} (HTTP {code}) -> next model")
+                break
+    _refresh_dead_keys(keyvars)
+    return False
+
+
+# ---------------------------------------------------------------- Edge TTS last resort (flagged)
+EDGE_FLAG = Path(__file__).resolve().parent / "drama_assets" / "v3" / "fallback_lines.json"
+EDGE_MALE, EDGE_FEMALE = "id-ID-ArdiNeural", "id-ID-GadisNeural"
+FEMALE_GEMINI = {"Aoede", "Kore", "Leda", "Zephyr", "Autonoe", "Callirrhoe", "Despina", "Erinome", "Gacrux",
+                 "Laomedeia", "Pulcherrima", "Sulafat", "Vindemiatrix", "Achernar"}
+
+
+def edge_enabled():
+    return (os.environ.get("DRAMA_TTS_EDGE_FALLBACK", "1").strip().lower() not in ("0", "false", "no", ""))
+
+
+def edge_max_words():
+    try:
+        return int(os.environ.get("DRAMA_TTS_EDGE_MAX_WORDS") or 6)
+    except ValueError:
+        return 6
+
+
+def _edge_params(cid, voice):
+    """Two Indonesian Edge voices only, so characters are told apart by a stable pitch/rate per character."""
+    h = int(hashlib.sha1(cid.encode()).hexdigest()[:6], 16)
+    base = EDGE_FEMALE if voice in FEMALE_GEMINI else EDGE_MALE
+    pitch = (h % 9 - 4) * 4          # -16..+16 Hz
+    rate = (h // 9 % 5 - 2) * 4      # -8..+8 %
+    return base, f"{pitch:+d}Hz", f"{rate:+d}%"
+
+
+def _edge_synth(text, ev, pitch, rate, mp3):   # isolated for tests
+    import subprocess
+    r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", ev, "--pitch", pitch, "--rate", rate,
+                        "--text", text, "--write-media", str(mp3)], capture_output=True, timeout=90)
+    return r.returncode == 0 and Path(mp3).is_file() and Path(mp3).stat().st_size > 1000
+
+
+def edge_line(cid, voice, text, direction, out_path, log=print):
+    import subprocess, tempfile
+    ev, pitch, rate = _edge_params(cid, voice)
+    with tempfile.TemporaryDirectory() as td:
+        mp3 = Path(td) / "e.mp3"
+        try:
+            if not _edge_synth(text, ev, pitch, rate, mp3):
+                log(f"  edge fallback failed for {cid}: {text[:40]!r}")
+                return False
+            Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SR_G),
+                            "-sample_fmt", "s16", str(out_path)], check=True, timeout=60)
+        except Exception as e:  # noqa
+            log(f"  edge fallback error {type(e).__name__} for {cid}")
+            return False
+    EDGE_USED.append(dict(cid=cid, text=text, file=Path(out_path).name))
+    try:
+        cur = json.loads(EDGE_FLAG.read_text()) if EDGE_FLAG.exists() else {"lines": []}
+        if not any(x["file"] == Path(out_path).name for x in cur["lines"]):
+            cur["lines"].append(dict(cid=cid, text=text, file=Path(out_path).name, voice=ev,
+                                     at=time.strftime("%Y-%m-%d %H:%M")))
+        EDGE_FLAG.parent.mkdir(parents=True, exist_ok=True)
+        EDGE_FLAG.write_text(json.dumps(cur, ensure_ascii=False, indent=1))
+    except Exception:  # noqa
+        pass
+    log(f"  EDGE TTS fallback (flagged, re-voiced later with Gemini): {cid} {text[:40]!r}")
+    return True
+
+
+def edge_flagged_files():
+    try:
+        return {x["file"] for x in json.loads(EDGE_FLAG.read_text())["lines"]}
+    except Exception:  # noqa
+        return set()
+
+
+def unflag_edge(name):
+    try:
+        cur = json.loads(EDGE_FLAG.read_text())
+        cur["lines"] = [x for x in cur["lines"] if x["file"] != name]
+        EDGE_FLAG.write_text(json.dumps(cur, ensure_ascii=False, indent=1))
+    except Exception:  # noqa
+        pass

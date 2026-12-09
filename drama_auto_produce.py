@@ -451,6 +451,10 @@ def voices_stage(epid, ep, roster, cfg, budget):
     dest.mkdir(parents=True, exist_ok=True)
     by = lines_by_char(ep)
     import drama_voice_bank as VB
+    try:   # t859u: rebuild the bank index every run so lines made in earlier runs are reusable at once
+        VB.build()
+    except Exception as exc:  # noqa
+        log(f"  voice bank rebuild skipped: {type(exc).__name__}")
     bank = VB.load_manifest()
     # restore archived lines into the working cache
     for cid, items in by.items():
@@ -494,8 +498,8 @@ def voices_stage(epid, ep, roster, cfg, budget):
         missing = [(t, d) for t, d in items if not G.line_path(cid, t).exists()]
         if not missing:
             continue
-        left = budget - len(G.REQUESTS)
-        if left <= 0 or len(G.DEAD_KEYS) >= len(keys):
+        left = budget - len(getattr(G, "SUCCESS", G.REQUESTS))   # 429s do not spend quota
+        if left <= 0 or (len(G.DEAD_KEYS) >= len(keys) and not G.edge_enabled()):
             log(f"  quota/budget exhausted; {cid}: {len(missing)} lines wait for the next run")
             break
         take = missing[: left * 7]
@@ -505,14 +509,19 @@ def voices_stage(epid, ep, roster, cfg, budget):
         report[cid] = res
     # archive (committed) + count missing
     missing_total, low = 0, []
+    status_of = {(cid, t): st for cid, rows in report.items() for t, st, _ in rows}
     for cid, items in by.items():
-        for t, _ in items:
+        nm = (roster.get(cid) or {}).get("name") or cid
+        for k, (t, _) in enumerate(items, 1):
             p = G.line_path(cid, t)
             if p.exists():
                 if not (dest / p.name).exists():
                     shutil.copy2(p, dest / p.name)
+                st = status_of.get((cid, t), "bank/cache")
+                log(f"  {nm} suara {k}/{len(items)} OK ({st})")
             else:
                 missing_total += 1
+                log(f"  {nm} suara {k}/{len(items)} BELUM ({status_of.get((cid, t), 'menunggu kuota')})")
         for t, st, sc in report.get(cid, []):
             if sc is not None and sc < 0.35:
                 low.append(dict(cid=cid, text=t, asr_score=sc))
@@ -910,9 +919,23 @@ def main():
     for _ in range(min(a.max_episodes, 1)):
         EPS.mkdir(parents=True, exist_ok=True)
         path = EPS / f"{next_episode}.json"
-        if f"{next_episode}.mp4" in assets and (A / "meta" / path.name).is_file() and not a.plan_only:
-            log(f"{next_episode}: ready, waiting for YouTube publication before producing the next episode.")
-            summary.append(dict(episode=next_episode, status="awaiting_publication"))
+        # t866u: production is decoupled from publishing. Finished episodes wait in the drama-queue release for
+        # their slot; production keeps going on the next episode until `max_backlog` finished ones are waiting.
+        backlog = []
+        max_backlog = int(cfg.get("max_backlog", 4))
+        withdrawn = EN.withdrawn_ids(cfg=cfg, pub=pub)
+        while f"{next_episode}.mp4" in assets and (A / "meta" / path.name).is_file():
+            backlog.append(next_episode)
+            n_ = EN.internal_eps_number(next_episode) + 1
+            while f"ep{n_:02d}" in withdrawn:
+                n_ += 1
+            next_episode = f"ep{n_:02d}"
+            path = EPS / f"{next_episode}.json"
+        if backlog:
+            log(f"backlog ready in queue (waiting for their slots): {backlog}")
+        if len(backlog) >= max_backlog and not a.plan_only:
+            log(f"backlog full ({len(backlog)}/{max_backlog}) -> nothing to produce until a slot publishes one.")
+            summary.append(dict(episode=next_episode, status="backlog_full", backlog=backlog))
             break
         if path.is_file():
             ep = jload(path)

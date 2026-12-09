@@ -278,7 +278,25 @@ SKEMA JSON:
   {{"kind": "silent", "set": "id latar", "time": "night", "mood": "fun|spooky", "card": "SEMENTARA ITU...", "cast": ["id", "..."], "steps": [langkah silent], "lines": []}}
  ]}}
 """
+    try:   # t859u: steer short reactions to lines already in the voice bank (no new TTS request)
+        bank_txt = bank_phrases_hint(allowed)
+        if bank_txt:
+            user += ("\n\nBANK SUARA (hemat kuota): untuk reaksi pendek (sapaan, teriakan, jawaban 1-5 kata) PAKAI PERSIS "
+                     "salah satu kalimat tersimpan ini bila cocok dengan adegan, jangan bikin variasi ejaan baru:\n" + bank_txt)
+    except Exception:  # noqa
+        pass
     return system, user
+
+
+def bank_phrases_hint(cast_ids, per_char=8):
+    import drama_voice_bank as VB
+    m = VB.load_manifest()
+    by = {}
+    for e in (m.get("entries") or {}).values():
+        c = e.get("character")
+        if c in cast_ids and VB._wc(e.get("text")) <= VB.SHORT_MAX_WORDS and "(" not in (e.get("text") or ""):
+            by.setdefault(c, set()).add(e["text"].strip())
+    return "\n".join(f"- {c}: " + " | ".join(sorted(v, key=len)[:per_char]) for c, v in sorted(by.items()))
 
 
 def validate(ep: dict, min_est: float = 230.0) -> list[str]:

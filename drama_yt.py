@@ -1889,6 +1889,7 @@ def build_audio(epc, dest):
     light = np.repeat(1.0 - 0.45 * act, hop)[:N]
     mix = voice * 1.0 + fx * 0.9 + music * 0.20 * duck * (1.0 - cue_on) + cue * 0.62 * light
     mix = mix / max(1.0, np.max(np.abs(mix)) / 0.95)
+    mix = fill_dead_air(mix, tracks, epc)   # t859u early QA: dead air is fixed BEFORE the 20-minute frame render
     tmp = dest.with_suffix(".raw.wav")
     with wave.open(str(tmp), "wb") as w:
         w.setnchannels(1)
@@ -1897,6 +1898,76 @@ def build_audio(epc, dest):
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
     _run(["ffmpeg", "-y", "-i", str(tmp), "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2", str(dest)])
     tmp.unlink(missing_ok=True)
+
+
+# ------------------------------------------------------------------ t859u early audio QA
+EARLY_QA = {}
+DEAD_AIR_DB = -36.0      # pre-loudnorm; loudnorm adds a few dB, final QA threshold is -32 dB
+DEAD_AIR_MAX_S = 2.5
+
+
+def dead_air_runs(x, sr=None, thr_db=DEAD_AIR_DB, min_s=DEAD_AIR_MAX_S):
+    sr = sr or SR
+    hop = int(0.1 * sr)
+    n = len(x) // hop
+    if n <= 0:
+        return []
+    env = np.sqrt(np.mean(x[: n * hop].reshape(n, hop).astype(np.float64) ** 2, axis=1) + 1e-12)
+    quiet = 20 * np.log10(env) < thr_db
+    runs, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if (j - i) * 0.1 >= min_s:
+                runs.append((i * 0.1, j * 0.1))
+            i = j
+        else:
+            i += 1
+    return runs
+
+
+def fill_dead_air(mix, tracks, epc, sr=None):
+    """Find silent stretches in the finished mix (no voice, no fx, no music) and lay a soft music/room-tone bed
+    under them. Logs EARLY QA so a bad episode is visible before any frame is rendered."""
+    sr = sr or SR
+    total = epc.get("total") or len(mix) / sr
+    runs = [(a, b) for a, b in dead_air_runs(mix, sr) if a < total - 0.5]
+    EARLY_QA.clear()
+    EARLY_QA.update(dead_air=[dict(start=round(a, 1), end=round(min(b, total), 1)) for a, b in runs])
+    if not runs:
+        log("EARLY QA audio: no dead air > %.1fs" % DEAD_AIR_MAX_S)
+        return mix
+    bed = None
+    for t in (tracks or {}).values():
+        try:
+            arr = np.asarray(t, np.float32)
+            if arr.ndim == 1 and len(arr) > sr:
+                bed = arr
+                break
+        except Exception:  # noqa
+            continue
+    if bed is None:   # soft brown-noise room tone
+        rng = np.random.default_rng(7)
+        bed = np.cumsum(rng.standard_normal(sr * 8).astype(np.float32))
+        bed -= np.convolve(bed, np.ones(2048) / 2048, mode="same")
+    target = 10 ** (-27.0 / 20)
+    out = mix.copy()
+    for a, b in runs:
+        s0, s1 = int(a * sr), min(len(mix), int(min(b, total) * sr))
+        if s1 - s0 < sr:
+            continue
+        seg = np.resize(bed, s1 - s0).astype(np.float32)
+        r = float(np.sqrt(np.mean(seg ** 2)) + 1e-9)
+        seg *= target / r
+        f = min(int(0.3 * sr), (s1 - s0) // 3)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        out[s0:s1] += seg
+    log(f"EARLY QA audio: filled {len(runs)} dead-air gap(s) before render: {EARLY_QA['dead_air'][:6]}")
+    EARLY_QA["filled"] = len(runs)
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -1944,6 +2015,9 @@ def main():
     ap.add_argument("--satpam", default="", help="write the satpam geometry check (overlap / half-cut) JSON; with --strict exit 3 on failure")
     ap.add_argument("--commit-ambient", action="store_true",
                     help="record this episode's ambient variants in drama_auto/ambient_state.json (per channel)")
+    ap.add_argument("--audio-only", action="store_true",
+                    help="t859u preflight: compile + build the final audio mix (with early dead-air QA) into --out (.wav), no frames")
+    ap.add_argument("--early-qa", default="", help="write the early audio QA JSON here")
     args = ap.parse_args()
     import importlib
     global VOICE_ENGINE
@@ -1977,6 +2051,12 @@ def main():
             log(f"      {t0:6.1f} {cid:8s} {text}")
         for f in S["fx"]:
             log(f"      {f['t0']:6.1f} fx {f['kind']}")
+    if args.audio_only:
+        build_audio(epc, Path(args.out))
+        if args.early_qa:
+            Path(args.early_qa).write_text(json.dumps(dict(EARLY_QA, total=round(epc["total"], 2)), ensure_ascii=False))
+        log("audio-only preflight wrote", args.out)
+        return
     if args.frames:
         _worker_init(epc)
         for s in args.frames.split(","):
@@ -1986,6 +2066,8 @@ def main():
             AMB.record(epc["ambient_channel"], epc["ambient_epid"], epc.get("ambient_used") or [])
         return
     render(epc, Path(args.out), args.workers, args.start, args.end)
+    if args.early_qa:
+        Path(args.early_qa).write_text(json.dumps(dict(EARLY_QA, total=round(epc["total"], 2)), ensure_ascii=False))
     if args.commit_ambient or os.environ.get("DRAMA_AMBIENT_COMMIT"):
         AMB.record(epc["ambient_channel"], epc["ambient_epid"], epc.get("ambient_used") or [])
 

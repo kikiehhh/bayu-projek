@@ -41,7 +41,7 @@ class GateTest(unittest.TestCase):
         self.cache.stop()
         self.tmp.cleanup()
 
-    def fake_tts(self, prompt, voice, out, keyvar=None):
+    def fake_tts(self, prompt, voice, out, keyvar=None, model=None):
         said = [l for l in LINES if l in prompt]
         self.requests.append(len(said))
         if len(said) > 1:      # Gemini batch take with lines 1 and 2 SWAPPED (the BT-40 bug)
