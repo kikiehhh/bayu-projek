@@ -43,7 +43,12 @@ def fake_tts(script):
     return tts, calls
 
 
+def test_single_model_by_default():
+    assert G.tts_models() == ["gemini-2.5-flash-preview-tts"]
+
+
 def test_rotates_keys_then_models(monkeypatch):
+    monkeypatch.setenv("DRAMA_TTS_MODELS", "gemini-2.5-flash-preview-tts,model-b")
     m0, m1 = G.tts_models()[:2]
     tts, calls = fake_tts({(m1, "GEMINI_API_KEY_3"): 200})
     monkeypatch.setattr(G, "tts", tts)
@@ -69,6 +74,7 @@ def test_cooldown_persists_to_next_run(monkeypatch):
 
 
 def test_unknown_model_skipped_for_all_keys(monkeypatch):
+    monkeypatch.setenv("DRAMA_TTS_MODELS", "gemini-2.5-flash-preview-tts,model-b")
     m0, m1 = G.tts_models()[:2]
     tts, calls = fake_tts({m0: 404, (m1, "GEMINI_API_KEY_2"): 200})
     monkeypatch.setattr(G, "tts", tts)

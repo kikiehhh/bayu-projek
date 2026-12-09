@@ -9,7 +9,7 @@ SUCCESS = []    # keyvars of requests that returned audio (what the per-run quot
 def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
     # Same PREBUILT voice names on every Gemini TTS model; DRAMA_TTS_MODEL picks another model when
     # the default one is out of daily quota (owner deadline runs). Default unchanged.
-    model = model or os.environ.get("DRAMA_TTS_MODEL") or "gemini-2.5-flash-preview-tts"
+    model = model or "gemini-2.5-flash-preview-tts"
     key = os.environ[keyvar]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": text}]}],
@@ -509,7 +509,11 @@ DEAD_PAIRS = set()         # (model, keyvar) pairs that returned 429
 DEAD_MODELS = set()        # models that do not exist / are not allowed for TTS (404/400)
 EDGE_USED = []             # lines voiced by the Edge fallback in this process
 
-DEFAULT_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-pro-preview-tts")
+# t882u: ONE TTS model for every drama voice in every repo. Mixing models changes the timbre of the same prebuilt
+# voice (the deleted Nicol Ep1 used gemini-3.1-flash-tts and sounded like another person). When every key is out of
+# quota the line waits for the next run (or the Edge fallback below) instead of switching Gemini model.
+# DRAMA_TTS_MODELS may add models explicitly (tests / emergencies only).
+DEFAULT_MODELS = ("gemini-2.5-flash-preview-tts",)
 
 
 def tts_models():

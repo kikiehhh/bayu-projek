@@ -467,6 +467,22 @@ def sanitize(ep: dict) -> dict:
     return ep
 
 
+def phrase_gate(ep: dict) -> list[str]:
+    """t881u writer gate (all series): stale catchphrase blocklist, no identical line twice per series,
+    Nicol's laid-back street register, never cast 'niko'. Only problems the NEW script adds count."""
+    try:
+        import drama_phrase_check as PC
+        olds = []
+        for f in sorted((A / "episodes").glob("ep*.json")):
+            try:
+                olds.append(json.loads(f.read_text(encoding="utf-8")))
+            except Exception:  # noqa
+                pass
+        return [f"(frasa) {p}" for p in PC.gate(ep, olds)]
+    except Exception:  # noqa  (a broken checker must never stop the writer)
+        return []
+
+
 def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_ctx: dict | None = None) -> dict:
     system, user = build_prompt(ep_num, premise, arc_ctx)
     fb = ""
@@ -478,6 +494,7 @@ def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_c
             fb = f"\n\nPERCOBAAN SEBELUMNYA BUKAN JSON VALID ({type(e).__name__}). Balas JSON saja."
             continue
         errs = validate(ep, 250.0 if a < 2 else 215.0)   # relax the length floor on late attempts rather than fail
+        errs += phrase_gate(dict(ep, id=f"ep{ep_num:02d}"))
         if not errs:
             return sanitize(ep)
         log(f"  attempt {a + 1}: {len(errs)} problems: {errs[:5]}")

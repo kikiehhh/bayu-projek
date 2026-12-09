@@ -56,8 +56,7 @@
     "inem",
     "burhan",
     "dedi",
-    "petugas",
-    "niko"
+    "petugas"
   ],
   "max_new_backup_per_episode": 2,
   "sets_enabled": [

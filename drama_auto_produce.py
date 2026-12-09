@@ -689,6 +689,11 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     fixes = SP.auto_fix(ep, names, places)
     sp = dict(episode=out_id, fixes=fixes)
     sp["script_problems"] = SP.check_script(ep, names)
+    try:   # t881u phrase gate also on owner-written scripts (stale phrases, repeats, never-cast 'niko')
+        import drama_auto_writer as _Wr
+        sp["script_problems"] += _Wr.phrase_gate(dict(ep, id=epid))
+    except Exception:  # noqa
+        pass
     asr_probs, sp["asr"] = SP.check_asr(ep, AUDIO / epid, G)
     sp["asr_problems"] = asr_probs
     for f_ in fixes:

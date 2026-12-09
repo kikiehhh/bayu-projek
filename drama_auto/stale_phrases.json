@@ -1,0 +1,107 @@
+{
+ "_help": "Blocklist + repetition rules for Nicol scripts (owner t881u: 'jangan terlalu pakai kata lama'). Each group is one catchphrase with its variants; total occurrences of all variants together are limited.",
+ "groups": [
+  {
+   "id": "sarah_berubah",
+   "label": "Sarah: 'Mas udah berubah. Aku yang paling tahu.'",
+   "patterns": [
+    "udah berubah",
+    "sudah berubah",
+    "dah berubah",
+    "paling tahu",
+    "paling tau"
+   ],
+   "max_total": 1,
+   "max_per_arc": 0,
+   "_note": "Used in old deleted Nicol Ep1 (nd01) and reused in nc01 + nc04. Now blocked entirely: write fresh variations instead."
+  },
+  {
+   "id": "sangarnya_pensiun",
+   "label": "Nicol: 'Sangarnya pensiun. Muka gue belum.'",
+   "patterns": [
+    "sangarnya pensiun",
+    "sangarnya udah pensiun",
+    "sangarnya sudah pensiun"
+   ],
+   "max_total": 1,
+   "max_per_arc": 1
+  },
+  {
+   "id": "nyari_ribut",
+   "label": "Nicol: 'Dulu gue nyari ribut. Mulai besok, gue nyari alamat.'",
+   "patterns": [
+    "nyari ribut"
+   ],
+   "max_total": 1,
+   "max_per_arc": 1
+  },
+  {
+   "id": "konten_masuk",
+   "label": "Nicol: 'Asal gue nggak masuk kontennya' / 'gue bakal masuk kontennya'",
+   "patterns": [
+    "masuk kontennya"
+   ],
+   "max_total": 1,
+   "max_per_arc": 1
+  },
+  {
+   "id": "bukan_order",
+   "label": "'Ini bukan order' (PR #40 catchphrase)",
+   "patterns": [
+    "bukan order"
+   ],
+   "max_total": 1,
+   "max_per_arc": 1
+  },
+  {
+   "id": "keamanan_terminal",
+   "label": "'Keamanan terminal'",
+   "patterns": [
+    "keamanan terminal"
+   ],
+   "max_total": 2,
+   "max_per_arc": 2
+  },
+  {
+   "id": "kebaikan_kecil",
+   "label": "'kebaikan kecil'",
+   "patterns": [
+    "kebaikan kecil"
+   ],
+   "max_total": 1,
+   "max_per_arc": 1
+  }
+ ],
+ "exact_repeat": {
+  "max_same_line_per_series": 1,
+  "_note": "No identical dialogue line (same speaker + same text) may appear in two episodes of nc01-nc07."
+ },
+ "bank_reuse": {
+  "max_lines_per_episode": 3,
+  "max_lines_per_arc": 8,
+  "_note": "Lines copied verbatim from the old Komplek Diamond nd01 voice bank (voice reuse). Owner (t882u) likes nc01 as it is, so nc01 is exempt from this cap."
+ },
+ "exempt_episodes_from_bank_cap": [
+  "nc01"
+ ],
+ "formal_words": {
+  "nicol": [
+   "saya",
+   "anda",
+   "tidak",
+   "apakah",
+   "sudah",
+   "benar",
+   "silakan",
+   "mohon",
+   "bapak"
+  ],
+  "others_flag_only": [
+   "anda",
+   "apakah",
+   "silakan",
+   "mohon"
+  ],
+  "_note": "Nicol: calm, laid-back 'Preman Pensiun' street talk (gue/lo/euy/atuh/lah/bro/santai weh). Formal words in Nicol's lines fail the check."
+ }
+}
