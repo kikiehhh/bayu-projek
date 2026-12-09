@@ -114,7 +114,8 @@
     }
    ],
    "lines": [],
-   "music": ""
+   "music": "",
+   "face_rest": "scared"
   },
   {
    "set": "gedung_tua",
@@ -199,9 +200,9 @@
     {
      "who": "bayu",
      "text": "Boleh banget, Mbak! Penonton ke lima!",
-     "emo": "happy",
+     "emo": "scared",
      "gesture": "phone_wave",
-     "dir": "girang pamer",
+     "dir": "panik ketakutan, napas terengah-engah, suara gemetar, girang pamer",
      "sfx": "",
      "enter": false,
      "exit": false,
@@ -249,7 +250,8 @@
     "bayu": 960,
     "udin": 1540
    },
-   "music": ""
+   "music": "",
+   "face_rest": "scared"
   },
   {
    "kind": "silent",
@@ -289,7 +291,8 @@
      "sfx": "ding"
     }
    ],
-   "lines": []
+   "lines": [],
+   "face_rest": "scared"
   },
   {
    "set": "gedung_tua",
@@ -313,7 +316,7 @@
     {
      "who": "bayu",
      "text": "Pulang ke lantai tiga, katanya mau nonton siaran ulang.",
-     "emo": "smug",
+     "emo": "worried",
      "gesture": "phone_r",
      "dir": "santai bangga",
      "sfx": "",
@@ -367,7 +370,7 @@
     {
      "who": "udin",
      "text": "ITU MAS SUZUKI, BANG! DIA BALIK LAGI!",
-     "emo": "happy",
+     "emo": "worried",
      "gesture": "point_l",
      "dir": "BERTERIAK keras karena musik angkot sangat kencang, senang",
      "sfx": "",
@@ -387,7 +390,7 @@
     {
      "who": "udin",
      "text": "Iya, Bang. Udin jalan pelan-pelan... sambil jinjit.",
-     "emo": "normal",
+     "emo": "worried",
      "gesture": "clasp",
      "dir": "berbisik, suara berat",
      "sfx": "",
@@ -396,7 +399,8 @@
     }
    ],
    "mood": "spooky",
-   "music": ""
+   "music": "",
+   "face_rest": "worried"
   },
   {
    "kind": "silent",
@@ -431,30 +435,34 @@
      "who": "udin",
      "to": "center",
      "dur": 1.8,
-     "sfx": "thump"
+     "sfx": "thump",
+     "emo": "worried"
     },
     {
      "do": "walk",
      "who": "suzuki",
      "to": "right",
-     "dur": 1.6
+     "dur": 1.6,
+     "emo": "worried"
     },
     {
      "do": "walk",
      "who": "bayu",
      "to": "left",
-     "dur": 1.6
+     "dur": 1.6,
+     "emo": "worried"
     },
     {
      "do": "react",
      "who": "suzuki",
-     "emo": "happy",
+     "emo": "worried",
      "dur": 1.4,
      "gesture": "wave_r",
      "sfx": "horn"
     }
    ],
-   "lines": []
+   "lines": [],
+   "face_rest": "worried"
   },
   {
    "set": "depan_gedung_tua",
@@ -469,7 +477,7 @@
     {
      "who": "suzuki",
      "text": "Cong! Engkok lewat tadi, kayaknya di dalam ada yang joget lagu engkok!",
-     "emo": "happy",
+     "emo": "worried",
      "gesture": "point_r",
      "dir": "heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
      "sfx": "",
@@ -479,7 +487,7 @@
     {
      "who": "bayu",
      "text": "Itu penonton baru saya, Mas. Penonton gaib.",
-     "emo": "smug",
+     "emo": "worried",
      "gesture": "akimbo",
      "dir": "bangga, sok misterius",
      "sfx": "",
@@ -489,7 +497,7 @@
     {
      "who": "suzuki",
      "text": "Ma'! Berarti lagu engkok laku sampai alam lain! Naik, naik!",
-     "emo": "happy",
+     "emo": "worried",
      "gesture": "fist_up",
      "dir": "senang heboh, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
      "sfx": "",
@@ -509,7 +517,7 @@
     {
      "who": "suzuki",
      "text": "Siap, Cong! Volume... setengah mentok, la!",
-     "emo": "smug",
+     "emo": "worried",
      "gesture": "fist_up",
      "dir": "bangga, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
      "sfx": "",
@@ -519,7 +527,7 @@
     {
      "who": "bayu",
      "text": "Mas, tadi kenapa lewat gedung tua terus? Muter-muter?",
-     "emo": "normal",
+     "emo": "worried",
      "gesture": "point_r",
      "dir": "curiga",
      "sfx": "",
@@ -529,7 +537,7 @@
     {
      "who": "suzuki",
      "text": "Engkok nyari penumpang, Cong. Plus nyari sinyal buat download lagu baru!",
-     "emo": "happy",
+     "emo": "worried",
      "gesture": "explain",
      "dir": "santai heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
      "sfx": "",
@@ -543,7 +551,8 @@
       }
      ]
     }
-   ]
+   ],
+   "face_rest": "worried"
   },
   {
    "kind": "silent",
@@ -773,7 +782,7 @@
     {
      "who": "udin",
      "text": "Uji nyali, Bu. Hantunya baik. Dia subscribe.",
-     "emo": "normal",
+     "emo": "worried",
      "gesture": "explain",
      "dir": "polos, lambat",
      "sfx": "",

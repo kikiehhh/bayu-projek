@@ -65,19 +65,22 @@ def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
             continue
         start = {c: (a or {}).get("x") for c, a in (s.get("actors") or {}).items()}
         end = {}
+        arrived = set()
         for b in runs:
+            if b[1] in arrived:
+                continue                    # runs after a run-in are the same arrival (they came in and stop here)
             if s.get("run_entry") and _off(start.get(b[1])) and b[1] not in end:
-                start[b[1]] = b[2]          # came running in from off screen: the next run starts at its mark
-                end[b[1]] = None
+                arrived.add(b[1])           # came running in from off screen = travelled from the previous set
                 continue
             end[b[1]] = b[2]
-        end = {c: x for c, x in end.items() if x is not None}
         nxt = acted[i + 1] if i + 1 < len(acted) else None
         for c, x1 in end.items():
             x0 = start.get(c)
             entered, exited = _off(x0), _off(x1)
             if exited:
-                if nxt is not None and nxt.get("bg") == s.get("bg"):
+                # leaving is fine if the camera stays in the room on OTHER characters; the runner himself must
+                # not show up again in the same set (that would be running in place)
+                if nxt is not None and nxt.get("bg") == s.get("bg") and c in (nxt.get("actors") or {}):
                     issues.append(f"scene {i} ({s.get('bg')}): {c} lari keluar tapi adegan berikut di set yang sama - "
                                   "harus pindah ke ruangan/set lain")
             elif not entered:
@@ -112,8 +115,9 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
         if not run_pos:
             continue
         nxt = module_scenes[acted_idx[n + 1]] if n + 1 < len(acted_idx) else None
-        if nxt is None or nxt.get("bg") == s.get("bg"):
+        if nxt is None:
             continue
+        same_set = nxt.get("bg") == s.get("bg")
         # every runner's LAST run in this scene carries them out (not only the final consecutive group);
         # run-in beats added for a run_entry scene are never turned into exits.
         acts = s.get("actors") or {}
@@ -136,6 +140,9 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
         for c in [c for c, k0 in last_by.items() if any(isinstance(bt, (list, tuple)) and bt and bt[0] == "say"
                                                         and bt[1] == c for bt in beats[k0 + 1:])]:
             last_by.pop(c)      # they still talk here after running -> no exit (gate decides)
+        if same_set:   # camera stays in this room: only runners who are NOT in the next shot may leave
+            for c in [c for c in last_by if c in (nxt.get("actors") or {})]:
+                last_by.pop(c)
         if not last_by:
             continue
         group = sorted(last_by.values())
@@ -153,25 +160,31 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
             beats[k] = tuple(bl)
         s["beats"] = beats
         notes.append(f"{s.get('bg')}: {runners} lari keluar frame ({'kiri' if left else 'kanan'})")
-        # entry in the next set: from the opposite edge (they keep running the same screen direction)
-        na = nxt.get("actors") or {}
-        entering = [c for c in runners if c in na]
-        if not entering:
-            continue
-        pre = [("cam", "wide")]
-        for j, c in enumerate(sorted(entering, key=lambda c: na[c].get("x", 960), reverse=not left)):
-            target = na[c].get("x", 960)
-            if _off(target):
-                continue
-            na[c]["x"] = (2180 + 140 * j) if left else (-260 - 140 * j)
-            pre.append(("run", c, target, 1.6, False))
-        if len(pre) > 1:
-            pre.append(("wait", 1.7))
-            nb = list(nxt.get("beats") or [])
-            # keep the scene's own leading camera beat, then the run-in
-            nxt["beats"] = pre + nb
-            nxt["run_entry"] = True
-            notes.append(f"{nxt.get('bg')}: {entering} masuk berlari dari {'kanan' if left else 'kiri'}")
+        # entry: each runner comes running IN (from the opposite edge) in the next shot he appears in, when that
+        # shot is in another set (the next scene, or a later one after a cutaway to other characters)
+        targets = {}
+        for c in runners:
+            for j2 in acted_idx[n + 1:]:
+                sc2 = module_scenes[j2]
+                if c in (sc2.get("actors") or {}):
+                    if sc2.get("bg") != s.get("bg"):
+                        targets.setdefault(j2, []).append(c)
+                    break
+        for j2, entering in targets.items():
+            ns = module_scenes[j2]
+            na = ns.get("actors") or {}
+            pre = [("cam", "wide")]
+            for j, c in enumerate(sorted(entering, key=lambda c: na[c].get("x", 960), reverse=not left)):
+                target = na[c].get("x", 960)
+                if _off(target):
+                    continue
+                na[c]["x"] = (2180 + 140 * j) if left else (-260 - 140 * j)
+                pre.append(("run", c, target, 1.6, False))
+            if len(pre) > 1:
+                pre.append(("wait", 1.7))
+                ns["beats"] = pre + list(ns.get("beats") or [])
+                ns["run_entry"] = True
+                notes.append(f"{ns.get('bg')}: {entering} masuk berlari dari {'kanan' if left else 'kiri'}")
     return notes
 
 

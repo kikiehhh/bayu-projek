@@ -343,14 +343,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
     "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
     "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
     "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
     "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
     "Punya partner konten baru, Udin, yang selalu ketiduran.",
-    "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua."
+    "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua.",
+    "Minta hantu menunggu karena live-nya mati, dan hantunya mau."
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
@@ -459,7 +459,9 @@
   "udin": {
    "memory": [
     "Baru pindah dari kampung ke Kos Darmi; Bu Darmi tetap menagih uang kos walau dia anak Pak Karto.",
-    "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
+    "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua.",
+    "Ketiduran di gedung tua dan bangun dengan hantu di belakangnya.",
+    "Menarik Bayu kabur waktu Bayu malah sibuk dengan HP."
    ],
    "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
    "fears": "gelap, hantu, dan disuruh mikir berat, rumah sakit malam",
@@ -488,7 +490,10 @@
    "lives_at": "rumah_suzuki"
   },
   "kunti": {
-   "memory": [],
+   "memory": [
+    "Dua manusia berisik masuk ke gedungnya sambil live.",
+    "Menunggu manusia berisik itu membetulkan HP; suka lagu dari angkot yang lewat."
+   ],
    "wants": "gedung tuanya sepi",
    "fears": "-",
    "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly"
@@ -653,7 +658,7 @@
   "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
   "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
   "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
-  "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
+  "bayu|udin": "Udin ternyata lebih sigap menyelamatkan Bayu.",
   "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang.",
   "ucil|harjo": "Ucil anak Pak Harjo; Pak Harjo sering ditagih ulah Ucil sambil ngutang kopi",
   "ucil|ningsih": "Ucil anak Bu Ningsih; kena omel tiap kali jebakannya kena pembeli warung",
@@ -673,7 +678,8 @@
   "bayu|nicol": "Kenal di pos depan Komplek Diamond; Nicol menolong mereka dari RS Harapan Kota (bukan order) tapi menolak jadi bintang tamu.",
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
   "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
-  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Nicol Eps 2)."
+  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Nicol Eps 2).",
+  "bayu|kunti": "Dikejar hantu gedung tua."
  },
  "timeline": [
   {
@@ -771,6 +777,18 @@
   {
    "ep": "ep13",
    "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
+  },
+  {
+   "ep": "ep14",
+   "event": "Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."
+  },
+  {
+   "ep": "ep15",
+   "event": "Live Bayu mati di tengah kejaran hantu; hantu menunggu."
+  },
+  {
+   "ep": "ep15",
+   "event": "Angkot Goyang lewat di jendela gedung tua."
   }
  ],
  "running_gags": [
@@ -794,16 +812,16 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 12,
+  "subs": 17,
   "live_viewers": [
-   8,
-   10
+   0,
+   4
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep13"
+  "last_ep": "ep15"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

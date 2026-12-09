@@ -14,6 +14,60 @@
         "used": [
           "bgm_mystery_02"
         ]
+      },
+      {
+        "id": "ep16",
+        "used": [
+          "bgm_mystery_02",
+          "managing-mischief",
+          "bgm_mystery_03",
+          "silly-boy",
+          "bgm_night_01"
+        ]
+      },
+      {
+        "id": "ep17",
+        "used": [
+          "bgm_tense_02",
+          "happy-whistling-ukulele",
+          "bgm_tense_04",
+          "busybody",
+          "bgm_tense_03",
+          "bgm_comedy_01"
+        ]
+      },
+      {
+        "id": "ep18",
+        "used": [
+          "bgm_comedy_02",
+          "bgm_tense_02",
+          "bgm_comedy_03",
+          "bgm_comedy_04",
+          "bgm_mystery_04"
+        ]
+      },
+      {
+        "id": "ep19",
+        "used": [
+          "bgm_mystery_05"
+        ]
+      },
+      {
+        "id": "ep20",
+        "used": [
+          "bgm_mystery_01",
+          "bgm_tense_05",
+          "monsters-in-hotel"
+        ]
+      },
+      {
+        "id": "ep21",
+        "used": [
+          "monsters-in-hotel",
+          "fright-night-twist",
+          "bgm_comedy_05",
+          "bgm_tense_01"
+        ]
       }
     ]
   },

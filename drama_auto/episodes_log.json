@@ -479,6 +479,42 @@
       },
       "url": "https://youtu.be/emRx22VpAsI",
       "public_episode": 12
+    },
+    {
+      "id": "ep15",
+      "title": "Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live",
+      "status": "published",
+      "cast": [
+        "bayu",
+        "udin",
+        "kunti"
+      ],
+      "sets": [
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_lantai1",
+        "gedung_lantai1"
+      ],
+      "summary": "Saat dikejar, HP Bayu mati dan live terputus. Bayu berhenti dan minta hantu menunggu, dan hantu itu benar-benar menunggu. Angkot Goyang Mas Suzuki lewat di jendela dengan musik kencang. Live tersambung lagi dengan empat penonton dan Bayu merasa jadi miliarder; Udin menarik Bayu kabur lagi.",
+      "cliffhanger": "Bayu dan Udin terpojok di ujung lorong buntu; hantu itu berbisik: ketemu...",
+      "facts": [
+        "Hantu Gedung Tua mau menunggu Bayu membetulkan live.",
+        "Angkot Goyang Mas Suzuki lewat di depan jendela gedung tua.",
+        "Penonton live Bayu jatuh ke nol lalu naik jadi empat.",
+        "Channel Bayu naik ke tujuh belas subscriber."
+      ],
+      "arc": {
+        "id": "arc_udin",
+        "title": "Udin & Angkot Goyang",
+        "index": 4,
+        "total": 5
+      },
+      "public_episode": 13,
+      "url": "https://youtu.be/nkoSU4gAKt0"
     }
   ]
 }
