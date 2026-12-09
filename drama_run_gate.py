@@ -114,26 +114,43 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
         nxt = module_scenes[acted_idx[n + 1]] if n + 1 < len(acted_idx) else None
         if nxt is None or nxt.get("bg") == s.get("bg"):
             continue
-        last = run_pos[-1]
-        first = last
-        while first - 1 >= 0 and (_is_run(beats[first - 1]) or (beats[first - 1][0] in ("set", "cam"))):
-            first -= 1
-        group = [k for k in range(first, last + 1) if _is_run(beats[k])]
+        # every runner's LAST run in this scene carries them out (not only the final consecutive group);
+        # run-in beats added for a run_entry scene are never turned into exits.
+        acts = s.get("actors") or {}
+        entry_ks, seen = set(), set()
+        if s.get("run_entry"):
+            for k in run_pos:
+                c = beats[k][1]
+                if c not in seen:
+                    seen.add(c)
+                    if _off((acts.get(c) or {}).get("x")):
+                        entry_ks.add(k)
+        last_by, pos_before = {}, {}
+        cur = {c: (a or {}).get("x", 960) for c, a in acts.items()}
+        for k, bt in enumerate(beats):
+            if isinstance(bt, (list, tuple)) and bt and bt[0] in ("run", "walk") and len(bt) >= 3:
+                if bt[0] == "run" and k not in entry_ks:
+                    last_by[bt[1]] = k
+                    pos_before[k] = cur.get(bt[1], 960)
+                cur[bt[1]] = bt[2]
+        for c in [c for c, k0 in last_by.items() if any(isinstance(bt, (list, tuple)) and bt and bt[0] == "say"
+                                                        and bt[1] == c for bt in beats[k0 + 1:])]:
+            last_by.pop(c)      # they still talk here after running -> no exit (gate decides)
+        if not last_by:
+            continue
+        group = sorted(last_by.values())
         runners = [beats[k][1] for k in group]
-        if any(b[0] == "say" and b[1] in runners for b in beats[last + 1:] if isinstance(b, (list, tuple)) and b):
-            continue   # they still talk here after running -> no exit (gate decides)
-        start = {c: (s.get("actors") or {}).get(c, {}).get("x", 960) for c in runners}
-        # direction = where the group was heading
-        d = sum(beats[k][2] - start.get(beats[k][1], 960) for k in group)
+        start = {beats[k][1]: pos_before[k] for k in group}
+        d = sum(beats[k][2] - pos_before[k] for k in group)
         left = d < 0
         order = sorted(runners, key=lambda c: start[c], reverse=not left)   # leader first
-        for rank, k in enumerate(group):
+        for k in group:
             c = beats[k][1]
             off = (-260 - 140 * order.index(c)) if left else (2180 + 140 * order.index(c))
-            b = list(beats[k])
-            b[2] = off
-            b[3] = max(float(b[3]), 1.8)
-            beats[k] = tuple(b)
+            bl = list(beats[k])
+            bl[2] = off
+            bl[3] = max(float(bl[3]), 1.8)
+            beats[k] = tuple(bl)
         s["beats"] = beats
         notes.append(f"{s.get('bg')}: {runners} lari keluar frame ({'kiri' if left else 'kanan'})")
         # entry in the next set: from the opposite edge (they keep running the same screen direction)
