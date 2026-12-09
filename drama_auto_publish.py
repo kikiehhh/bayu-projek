@@ -372,6 +372,43 @@ def replace_live(cfg, pub, epid, asset_name, ev) -> int:
     return 0
 
 
+def start_after_hold(cfg, now=None, fetch=None):
+    """Series overlay ordering (Kisah Nicol starts only after Bayu's hospital ep21 airs).
+    cfg["start_after"] = {"repo": "kikiehhh/bayu-projek", "episode": "ep21", "lead_hours": 6}
+    Returns a hold message, or "" when uploads may proceed. Fails closed (holds) when the other repo's
+    published.json cannot be read. Once this series has published anything the gate is skipped."""
+    sa = cfg.get("start_after") or {}
+    if not sa.get("repo") or not sa.get("episode"):
+        return ""
+    try:
+        own = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {}
+        if own.get("videos") or own.get("scheduled"):
+            return ""
+    except Exception:  # noqa
+        pass
+    now = now or datetime.now(WITA)
+    try:
+        if fetch is None:
+            import urllib.request
+            url = f"https://raw.githubusercontent.com/{sa['repo']}/main/drama_auto/published.json"
+            with urllib.request.urlopen(url, timeout=30) as r:
+                other = json.loads(r.read().decode())
+        else:
+            other = fetch()
+    except Exception as e:  # noqa
+        return f"start_after: cannot read {sa['repo']} published.json ({type(e).__name__}) -> hold"
+    rows = [v for v in (other.get("videos") or []) + (other.get("scheduled") or []) if v.get("episode_id") == sa["episode"]]
+    if not rows:
+        return f"start_after: {sa['repo']} {sa['episode']} not uploaded yet -> hold (series starts after it airs)"
+    try:
+        t = datetime.strptime(rows[0]["published_wita"], "%Y-%m-%d %H:%M").replace(tzinfo=WITA)
+    except Exception:  # noqa
+        return f"start_after: {sa['episode']} air time unknown -> hold"
+    if t > now + timedelta(hours=float(sa.get("lead_hours", 6))):
+        return f"start_after: {sa['episode']} airs {t:%Y-%m-%d %H:%M} WITA -> hold until then"
+    return ""
+
+
 def main() -> int:
     cfg = json.loads((A / "config.json").read_text())
     pub = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {"videos": []}
@@ -382,6 +419,9 @@ def main() -> int:
     ev = os.environ.get("EVENT", "")
     if not cfg.get("upload_enabled") or not cfg.get("enabled", True):
         print("Uploads are switched off in drama_auto/config.json"); return 0
+    hold = start_after_hold(cfg)
+    if hold:
+        print(hold); return 0
     repl = os.environ.get("REPLACE", "").strip()
     if repl:
         asset = os.environ.get("REPLACE_ASSET", "").strip() or f"{repl}_fixed.mp4"
