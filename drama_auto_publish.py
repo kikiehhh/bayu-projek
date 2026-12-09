@@ -376,13 +376,16 @@ def start_after_hold(cfg, now=None, fetch=None):
     """Series overlay ordering (Kisah Nicol starts only after Bayu's hospital ep21 airs).
     cfg["start_after"] = {"repo": "kikiehhh/bayu-projek", "episode": "ep21", "lead_hours": 6}
     Returns a hold message, or "" when uploads may proceed. Fails closed (holds) when the other repo's
-    published.json cannot be read. Once this series has published anything the gate is skipped."""
+    published.json cannot be read. Once this series has published anything (except cfg start_after.exempt ids and Shorts) the gate is skipped."""
     sa = cfg.get("start_after") or {}
     if not sa.get("repo") or not sa.get("episode"):
         return ""
     try:
         own = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {}
-        if own.get("videos") or own.get("scheduled"):
+        exempt = set(sa.get("exempt") or [])  # e.g. a one-off early release (Nicol Eps 1, t886u)
+        mine = [v for v in (own.get("videos") or []) + (own.get("scheduled") or [])
+                if v.get("episode_id") not in exempt and not str(v.get("episode_id", "")).startswith("short_")]
+        if mine:
             return ""
     except Exception:  # noqa
         pass
