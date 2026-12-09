@@ -13,6 +13,25 @@ S="$TMP/s/cast"
 [ -d "$S" ] || { echo "::warning::drama-shared/cast kosong"; exit 0; }
 mkdir -p "$DEST/drama_auto/world" "$DEST/drama_assets/v3/chars"
 for f in roster.json cast_looks.json; do [ -f "$S/$f" ] && cp "$S/$f" "$DEST/drama_auto/$f"; done
+# one shared voice registry for every series (cast/voices.json): voice + voice_style always win over roster copies
+if [ -f "$S/voices.json" ] && [ -f "$DEST/drama_auto/roster.json" ]; then
+python3 - "$S/voices.json" "$DEST/drama_auto/roster.json" <<'PY' || echo "::warning::voice registry overlay skipped"
+import json, sys
+reg = json.load(open(sys.argv[1])).get("voices", {})
+r = json.load(open(sys.argv[2]))
+n = 0
+for c in r.get("cast", []):
+    v = reg.get(c.get("id"))
+    if v and v.get("voice"):
+        if (c.get("voice"), c.get("voice_style")) != (v["voice"], v.get("voice_style", c.get("voice_style"))):
+            n += 1
+        c["voice"] = v["voice"]
+        if v.get("voice_style"):
+            c["voice_style"] = v["voice_style"]
+open(sys.argv[2], "w", encoding="utf-8").write(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
+print(f"voice registry applied ({len(reg)} entries, {n} changed)")
+PY
+fi
 [ -f "$S/world/komplek.json" ] && cp "$S/world/komplek.json" "$DEST/drama_auto/world/komplek.json"
 # bible.json: only the SHARED parts (places, setting, komplek) come from drama-shared; this series' own
 # memory / relations / timeline stay local. Other series' memory is readable in drama_auto/world/shared_memory/.
