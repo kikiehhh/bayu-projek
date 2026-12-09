@@ -25,7 +25,8 @@
         "Sebelum ngekos di Kos Darmi, Bayu tinggal di Gang Kenari dekat Warung Bu Ningsih",
         "Misteri isi paket COD Pak Harjo belum terjawab: kardus masih di warung Bu Ningsih dan masih bergerak (wajib disinggung di Eps.3, dibawa ke kos di Eps.4, dibuka di Eps.5)"
       ],
-      "url": "https://youtu.be/6mWXUNsnHGM"
+      "url": "https://youtu.be/6mWXUNsnHGM",
+      "public_episode": 1
     },
     {
       "id": "ep02",
@@ -50,7 +51,8 @@
         "Bayu punya channel BayuVlog, penonton live terbanyak 12",
         "Token listrik kos sering bunyi"
       ],
-      "url": "https://youtu.be/bMKglaj0t7A"
+      "url": "https://youtu.be/bMKglaj0t7A",
+      "public_episode": 2
     },
     {
       "id": "ep03",
@@ -84,7 +86,8 @@
         "index": 2,
         "total": 4
       },
-      "url": "https://youtu.be/lQQXtxgomI4"
+      "url": "https://youtu.be/lQQXtxgomI4",
+      "public_episode": 3
     },
     {
       "id": "ep04",
@@ -119,7 +122,8 @@
         "index": 3,
         "total": 4
       },
-      "url": "https://youtu.be/PcPI7J6YghY"
+      "url": "https://youtu.be/PcPI7J6YghY",
+      "public_episode": 4
     },
     {
       "id": "ep05",
@@ -157,7 +161,8 @@
         "index": 4,
         "total": 4
       },
-      "url": "https://youtu.be/IvzzvBm3uHo"
+      "url": "https://youtu.be/IvzzvBm3uHo",
+      "public_episode": 5
     },
     {
       "id": "ep06",
@@ -193,7 +198,8 @@
         "index": 1,
         "total": 4
       },
-      "url": "https://youtu.be/m5CzUVxB694"
+      "url": "https://youtu.be/m5CzUVxB694",
+      "public_episode": 6
     },
     {
       "id": "ep07",
@@ -227,7 +233,8 @@
         "index": 2,
         "total": 4
       },
-      "url": "https://youtu.be/ACs5ifgqUrs"
+      "url": "https://youtu.be/ACs5ifgqUrs",
+      "public_episode": 7
     },
     {
       "id": "ep08",
@@ -263,7 +270,8 @@
         "index": 3,
         "total": 4
       },
-      "url": "https://youtu.be/93fyO-oOSOw"
+      "url": "https://youtu.be/93fyO-oOSOw",
+      "public_episode": 8
     },
     {
       "id": "ep09",
@@ -298,12 +306,13 @@
         "index": 4,
         "total": 4
       },
-      "url": "https://youtu.be/0wYOttIDvX8"
+      "url": "https://youtu.be/0wYOttIDvX8",
+      "public_episode": 9
     },
     {
       "id": "ep10",
       "title": "Bisakah Bayu Menggantikan Bu Darmi Mengurus Kosan Seharian?",
-      "status": "published",
+      "status": "withdrawn",
       "cast": [
         "darmi",
         "bayu",
@@ -332,13 +341,12 @@
         "title": "Sehari Jadi Ibu Kos",
         "index": 1,
         "total": 3
-      },
-      "url": "https://youtu.be/_nw7UpYKZU0"
+      }
     },
     {
       "id": "ep11",
       "title": "Hari Kedua Jadi Ibu Kos Malah Bikin Seisi Kosan Ngamuk",
-      "status": "published",
+      "status": "withdrawn",
       "cast": [
         "bayu",
         "rara",
@@ -368,8 +376,7 @@
         "title": "Sehari Jadi Ibu Kos",
         "index": 2,
         "total": 3
-      },
-      "url": "https://youtu.be/rfw3AyzLG4k"
+      }
     },
     {
       "id": "ep12",
@@ -407,7 +414,8 @@
         "index": 1,
         "total": 5
       },
-      "url": "https://youtu.be/0uhTwhP1d-w"
+      "url": "https://youtu.be/0uhTwhP1d-w",
+      "public_episode": 10
     },
     {
       "id": "ep13",
@@ -440,7 +448,8 @@
         "index": 2,
         "total": 5
       },
-      "url": "https://youtu.be/sgSOCWWVYI8"
+      "url": "https://youtu.be/sgSOCWWVYI8",
+      "public_episode": 11
     },
     {
       "id": "ep14",
@@ -468,7 +477,8 @@
         "index": 3,
         "total": 5
       },
-      "url": "https://youtu.be/emRx22VpAsI"
+      "url": "https://youtu.be/emRx22VpAsI",
+      "public_episode": 12
     }
   ]
 }
