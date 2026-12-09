@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Pararel Story: daily original Indonesian horror-comedy cartoon for YouTube.
 
-Separate from Rahasia Dunia (Rosa) and Kids Family. Never reads or writes
-YT_REFRESH_TOKEN / YT_KIDS_REFRESH_TOKEN, secrets/yt_token.json, or
-secrets/yt_kids_token.json. Uploads use only YT_HORROR_REFRESH_TOKEN
+Separate from Rahasia Dunia (Rosa). Never reads or writes
+YT_REFRESH_TOKEN or secrets/yt_token.json. Uploads use only YT_HORROR_REFRESH_TOKEN
 (or secrets/yt_horror_token.json) and abort unless the token belongs to
 channel UCsYXONkxl1DxkmvkLUdhmnA (@pararelstory). Cron stays off and
 dry-run stays on until a v2 sample is approved.
@@ -1294,7 +1293,7 @@ def exchange_callback(callback: str) -> Path:
         shutil.rmtree(work, ignore_errors=True)
     print(
         "Refresh token channel Pararel Story disimpan di secrets/yt_horror_token.json (tidak di-commit). "
-        "Pasang sebagai GitHub secret YT_HORROR_REFRESH_TOKEN — jangan pakai YT_REFRESH_TOKEN atau YT_KIDS_REFRESH_TOKEN. "
+        "Pasang sebagai GitHub secret YT_HORROR_REFRESH_TOKEN — jangan pakai YT_REFRESH_TOKEN. "
         "Contoh (nilai tidak ditampilkan):\n"
         "  python -c \"import json;from pathlib import Path;print(json.loads(Path('secrets/yt_horror_token.json').read_text())['refresh_token'], end='')\" | gh secret set YT_HORROR_REFRESH_TOKEN",
         flush=True,

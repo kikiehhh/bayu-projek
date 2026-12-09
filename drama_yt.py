@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drama channel (name TBD): original Indonesian 2D comedy-drama episodes.
 
-Separate module from horror_yt.py (Pararel Story), kids_yt.py and the Rosa
+Separate module from horror_yt.py (Pararel Story) and the Rosa
 pipelines. It never reads/writes any YouTube/TikTok/Meta tokens and has NO
 upload code yet: the channel is undecided. Output is a local MP4.
 
