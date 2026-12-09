@@ -40,7 +40,7 @@ on:
         description: "produce | publish | both"
         default: "produce"
       mode:
-        description: "(produce) full | plan | selftest | rerender"
+        description: "(produce) full | plan | selftest | rerender | chaintest"
         default: "full"
       episode:
         description: "(publish/rerender) id episode tertentu, mis. ep15; kosong = berikutnya"
@@ -113,7 +113,7 @@ jobs:
             echo "Invalid episode ID." >&2
             exit 2
           fi
-          case "$MODE" in full|plan|selftest|rerender) ;; *) MODE=full ;; esac
+          case "$MODE" in full|plan|selftest|rerender|chaintest) ;; *) MODE=full ;; esac
           case "$CHAIN" in true|false) ;; *) CHAIN=true ;; esac
           { echo "task=$TASK"; echo "episode=$EP"; echo "mode=$MODE"; echo "chain=$CHAIN"; } >> "$GITHUB_OUTPUT"
           echo "### Plan: task=$TASK episode=${EP:-berikutnya} mode=$MODE chain=$CHAIN event=$EVENT" >> "$GITHUB_STEP_SUMMARY"
@@ -122,7 +122,7 @@ jobs:
   voices:
     name: "2 · Naskah & Suara"
     needs: plan
-    if: (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode != 'rerender'
+    if: (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode != 'rerender' && needs.plan.outputs.mode != 'chaintest'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     concurrency:
@@ -357,7 +357,7 @@ jobs:
   chain:
     name: "Lanjut otomatis (rantai produksi)"
     needs: [plan, voices, render]
-    if: always() && needs.plan.outputs.chain == 'true' && (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode == 'full'
+    if: always() && needs.plan.outputs.chain == 'true' && (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && (needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'chaintest')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -370,9 +370,13 @@ jobs:
           RRESULT: ${{ needs.render.result }}
           REPO: ${{ github.repository }}
           NEXT_REPO: kikiehhh/nicolas-projek
+          MODE: ${{ needs.plan.outputs.mode }}
         run: |
           set -uo pipefail
           S="${RSTATUS:-$VSTATUS}"
+          NEXT_MODE=full; NEXT_CHAIN=true
+          # chaintest: proves the chain without producing (next run = mode plan, chain off, so it stops there)
+          if [ "$MODE" = "chaintest" ]; then S=ready; NEXT_MODE=plan; NEXT_CHAIN=false; fi
           echo "status tahap terakhir: ${S:-?} (render=$RRESULT)"
           case "$S" in
             ready) WHY="episode siap masuk antrean -> lanjut episode berikutnya" ;;
@@ -381,7 +385,7 @@ jobs:
           esac
           echo "$WHY"
           for i in 1 2 3; do
-            gh workflow run drama_yt.yml -R "$REPO" -f task=produce -f mode=full -f gated=true -f chain=true && break
+            gh workflow run drama_yt.yml -R "$REPO" -f task=produce -f mode=$NEXT_MODE -f gated=true -f chain=$NEXT_CHAIN && break
             sleep 15
           done
           # optional: kick the next project too (needs a PAT secret CHAIN_PAT; GITHUB_TOKEN cannot reach other repos)
