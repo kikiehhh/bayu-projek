@@ -34,6 +34,11 @@ def autofix(ep: dict) -> list[str]:
         if not runs:
             continue
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
+        for st in runs:   # scripts may say "to": "off_left"/"left"/"kiri" instead of direction (nc scripts)
+            if st.get("direction") not in ("left", "right"):
+                to = str(st.get("to") or "").lower()
+                st["direction"] = "left" if ("left" in to or "kiri" in to) else "right"
+                fixes.append(f"scene {si}: run {st.get('who')} direction <- '{to or 'default'}'")
         exit_run = not sc.get("run_continuation") or (nxt is not None and nxt.get("set") != sc.get("set"))
         if exit_run:
             for st in runs:

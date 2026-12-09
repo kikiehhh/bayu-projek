@@ -974,6 +974,11 @@ def main():
         if path.is_file():
             ep = jload(path)
             log(f"continuing {path.stem} ({ep.get('status')})")
+        elif cfg.get("auto_write", True) is False:
+            # series overlay without an LLM writer (Kisah Nicol: owner-written arcs only)
+            log(f"no script for {next_episode} and auto_write=false -> nothing to produce.")
+            summary.append(dict(episode=next_episode, status="no_script"))
+            break
         else:
             num = EN.internal_eps_number(next_episode)
             import drama_auto_writer as Wr

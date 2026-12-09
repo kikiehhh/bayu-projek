@@ -395,6 +395,15 @@ def soften_staged_false_positives(sc: dict, issues: list) -> list:
             elif any(w in detail for w in ("belok", "turn")):
                 if staged & {"turn", "angkot_drift"}:
                     hit = "turn"
+            if not hit and (kind == "action_mismatch" or kind == "physics") and any(
+                    w in detail for w in ("run", "lari", "chase", "kejar", "stride", "standing", "moving across", "flee")):
+                # issue #39: sparse review frames read chase scenes as "standing, not running" and held ep15 for days.
+                # Run verdicts are warn-only and never block publish; real travel between sets is enforced before
+                # render by drama_run_gate (t874u), which checks the actual staged beats.
+                hit = "run-warn-only"
+            if not hit and kind == "action_mismatch" and "caption" in detail and "caption" in staged:
+                # an on-screen caption/title card is narration, not a staged action
+                hit = "caption-text"
             if hit:
                 it["severity"] = "warn"
                 it["downgraded"] = hit
