@@ -39,8 +39,8 @@
   },
   {
    "id": "warung_kopi",
-   "name": "Warung kopi gerobak",
-   "desc": "kopi, gorengan, es teh; nongkrong sore/malam"
+   "name": "Warkop Mbak Tari",
+   "desc": "warung kopi di pinggir jalan dekat Komplek Diamond; pemilik TETAP: Tari (19, Klaten) dengan kucing jahe bernama Jahe; papan menu, kopi jahe kucing; tempat nongkrong siang Bayu, Udin, Iqbal."
   },
   {
    "id": "warung",
@@ -285,12 +285,52 @@
   {
    "id": "cuci_mobil",
    "name": "Cuci Mobil Kinclong Rp35rb",
-   "desc": "mobil berbusa, ngobrol sambil nunggu, Nicol bangga mobilnya kinclong."
+   "desc": "kendaraan berbusa, ngobrol sambil nunggu, Nicol bangga motornya kinclong."
   },
   {
    "id": "peta_kota",
    "name": "Peta Kota",
    "desc": "peta ilustrasi kota: Gang Kenari, Komplek Diamond, Danau Diamond, semua tempat kota; dipakai untuk adegan 'kita ke mana?'"
+  },
+  {
+   "id": "pos_perbatasan",
+   "name": "Pos Satpam Depan Komplek Diamond",
+   "desc": "pos Pak Burhan di gerbang Komplek Diamond; tempat ngopi, nunggu angkot, dan 'ADU NASIB' Bayu vs Nicol."
+  },
+  {
+   "id": "rs_lobi",
+   "name": "Lobi Gedung Lama RS Harapan Kota",
+   "desc": "kursi tunggu berdebu, loket kosong, lampu TL berkedip; ditutup lima tahun."
+  },
+  {
+   "id": "rs_lorong",
+   "name": "Lorong Lantai Dua RS Harapan Kota",
+   "desc": "lorong panjang, pintu bangsal, bekas seretan merah di lantai; wilayah suster ngesot."
+  },
+  {
+   "id": "rs_bangsal",
+   "name": "Bangsal Lama RS Harapan Kota",
+   "desc": "ranjang-ranjang besi bertirai; tempat visite tengah malam hantu dokter jaga."
+  },
+  {
+   "id": "rs_kamar_mayat",
+   "name": "Kamar Mayat RS Harapan Kota",
+   "desc": "laci-laci jenazah, brankar bertutup kain, dingin; pintu terbuka sendiri."
+  },
+  {
+   "id": "rs_parkir",
+   "name": "Parkiran Belakang RS Harapan Kota",
+   "desc": "parkiran belakang gelap (BUKAN depan IGD!), lampu jalan redup, ambulans tua."
+  },
+  {
+   "id": "polres_skck",
+   "name": "Polres Kota - Loket SKCK",
+   "desc": "tempat Nicol bikin SKCK untuk daftar ojol motor."
+  },
+  {
+   "id": "mobil_depan",
+   "name": "Dalam MPV Putih Sewaan",
+   "desc": "kabin MPV putih sewaan (bukan milik Nicol; Nicol hanya mengendarai motor ojol)."
   }
  ],
  "ghost": {
@@ -422,8 +462,8 @@
     "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
    ],
    "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
-   "fears": "gelap, hantu, dan disuruh mikir berat",
-   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon",
+   "fears": "gelap, hantu, dan disuruh mikir berat, rumah sakit malam",
+   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon; PENAKUT",
    "lives_at": "rumah_udin"
   },
   "suzuki": {
@@ -440,7 +480,9 @@
     "kumis putih tebal ala Santa Claus",
     "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
     "Angkot Goyang warna reggae dengan 2 salon besar di atap",
-    "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+    "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok",
+    "SETIAP menyetir penumpang memutar LAGU ACAK (DJ/funkot asli, bebas hak cipta) dengan VOLUME FULL: penumpang harus berteriak dan saling salah dengar; subtitle membawa dialog.",
+    "Gaspol sampai kelewatan penumpang yang melambai, lalu mundur lagi lebih cepat dari majunya."
    ],
    "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'.",
    "lives_at": "rumah_suzuki"
@@ -465,9 +507,10 @@
   },
   "tari": {
    "memory": [],
-   "wants": "teman dan kucing di sekitarnya",
+   "wants": "warkopnya rame dan kucing-kucing kenyang",
    "fears": "orang kota yang galak",
-   "personality": "ramah banget, suka kucing"
+   "personality": "ramah banget, medok Klaten, suka kucing; PEMILIK TETAP Warkop Mbak Tari (warung_kopi)",
+   "owns": "warung_kopi"
   },
   "ratna": {
    "memory": [],
@@ -572,16 +615,30 @@
   },
   "iqbal": {
    "memory": [],
-   "wants": "",
-   "fears": "",
-   "personality": "Antusias, ceria, agak ceroboh, vlogger amatir",
-   "home": "rumah_bayu"
+   "wants": "mencoba semua hal baru dan naik rank",
+   "fears": "hantu, gelap, rumah sakit malam",
+   "personality": "18 tahun, gamer anak Blok C Komplek Diamond; rambut Goku, kacamata keren, sneakers; ceria, ramah, pintar (statistik & peluang dalam persen), suka hal baru, PENAKUT.",
+   "home": "komplek_diamond"
   },
   "niko": {
    "memory": [],
    "wants": "Ingin hidup tenang dan disukai warga Gang Kenari.",
    "fears": "Takut istrinya, Sarah, tahu kalau dia masih sering gemetaran saat menolak ajakan preman lama.",
    "personality": "Muka sangar namun hatinya sangat penakut dan penuh kecemasan."
+  },
+  "suster_ngesot": {
+   "memory": [],
+   "wants": "memeriksa kaki orang yang sehat",
+   "fears": "suara berisik",
+   "personality": "hantu suster ngesot RS Harapan Kota; serem, serak, cepat walau menyeret badan",
+   "ghost": true
+  },
+  "hantu_dokter": {
+   "memory": [],
+   "wants": "semua pasien dioperasi dan diam",
+   "fears": "suara berisik",
+   "personality": "hantu dokter jaga 30 tahun tidak pulang; jas putih & masker berdarah; dingin dan serem",
+   "ghost": true
   }
  },
  "relations": {
@@ -610,7 +667,13 @@
   "sastro|inem": "Suami-istri; Nek Inem dominan, curiga Mbah makan gorengan",
   "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
   "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
-  "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber"
+  "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber",
+  "bayu|iqbal": "Iqbal anggota tetap tim uji nyali Bayu; ahli statistik dan strategi, penakut.",
+  "iqbal|udin": "Sama-sama penakut; Iqbal suka menghitung, Udin suka tidur.",
+  "bayu|nicol": "Kenal di pos depan Komplek Diamond; Nicol menolong mereka dari RS Harapan Kota (bukan order) tapi menolak jadi bintang tamu.",
+  "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
+  "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
+  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Nicol Eps 2)."
  },
  "timeline": [
   {
@@ -722,7 +785,12 @@
   "Udin ketiduran di tengah obrolan serius (Zzz)",
   "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
   "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'",
-  "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan."
+  "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan.",
+  "Mas Suzuki SELALU memutar lagu acak volume full di angkot; penumpang teriak dan salah dengar (KECILIN, MAS! BUKAN GEDEIN!)",
+  "Angkot Suzuki kelewatan penumpang karena gaspol, lalu mundur lebih cepat dari majunya",
+  "Iqbal menghitung peluang dalam persen di saat paling tidak tepat",
+  "Udin salah kasih titik jemput",
+  "Nicol: 'Jangan direkam. Muka gue lagi gugup.'"
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
@@ -899,5 +967,12 @@
    "kuburan",
    "rumah_angker"
   ]
+ },
+ "warkop_owner": {
+  "set": "warung_kopi",
+  "owner": "tari",
+  "name": "Warkop Mbak Tari",
+  "since": "ep17 (Eps.15)",
+  "rule": "Pemilik warung_kopi SELALU Tari; dia selalu ada di cast adegan warung_kopi."
  }
 }
