@@ -185,6 +185,18 @@ def build(eps_dir=None, roster=None, audio=AUDIO, extra=(), out=MANIFEST):
                                            duration=duration(p), legacy_file=p.name, files=[]))
             if loc not in e["files"]:
                 e["files"].append(loc)
+    # t859u: lines voiced by the other series (drama-shared voice bank, synced into audio/_shared/)
+    shared = Path(audio) / "_shared" / "manifest.json"
+    if shared.is_file():
+        try:
+            for k, e in json.loads(shared.read_text()).get("entries", {}).items():
+                if k in entries:
+                    continue
+                files = [f"_shared/{f}" for f in e.get("files", []) if (Path(audio) / "_shared" / f).is_file()]
+                if files:
+                    entries[k] = dict(e, files=files, shared=True)
+        except Exception:  # noqa
+            pass
     Path(out).write_text(json.dumps({"version": 1, "key": "sha1('vb1|cid|voice|normtext|style')[:20]",
                                      "entries": entries}, ensure_ascii=False, indent=1, sort_keys=True))
     return entries
