@@ -284,7 +284,10 @@ import re as _re
 
 ACTING = ("Ini rekaman dubbing film kartun komedi: kamu MEMERANKAN tokoh ini seperti aktor pengisi suara, BUKAN membacakan teks. "
           "Bicara seperti ngobrol sungguhan: naik-turun nada yang jelas, tekan kata penting, ada napas dan jeda alami, tempo berubah "
-          "mengikuti emosi tiap kalimat. Dilarang datar, monoton, intonasi membaca daftar, atau terdengar seperti robot/pembaca berita.")
+          "mengikuti emosi tiap kalimat. Dilarang datar, monoton, intonasi membaca daftar, atau terdengar seperti robot/pembaca berita. "
+          # t877u: as funny as possible, still matching the scene's emotion (scared stays scared, just comically so)
+          "Main SELUCU MUNGKIN: timing komedi (jeda sebentar sebelum punchline, ngegas lalu ngerem), reaksi lebay yang khas "
+          "kartun, warna suara tokoh yang kuat; takut/panik tetap terdengar takut tapi kocak, bukan ceria.")
 _WHISPER_RE = _re.compile(r"bisik|whisper|lirih|desis", _re.I)
 
 
