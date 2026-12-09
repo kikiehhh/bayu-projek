@@ -719,8 +719,14 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     qa["problems"].extend(voice_probs)
     gaps = QA.silence_scan(mp4, min_gap=QA.SILENCE_MAX_GAP)
     qa["silence_gaps"] = gaps
-    if gaps:
-        qa["problems"].append("silence/hiss gaps >3s: " + QA.format_gaps(gaps))
+    # t859u owner: loosen QA. Gaps 3s..qa_silence_hold_s are warnings (tense pauses, action beats);
+    # only longer dead air holds the episode.
+    hold_s = float(cfg.get("qa_silence_hold_s", 6.0))
+    long_gaps = [g for g in gaps if g.get("duration") is None or g["duration"] > hold_s]
+    if gaps and not long_gaps:
+        qa.setdefault("warnings", []).append("silence/hiss gaps >3s (allowed): " + QA.format_gaps(gaps))
+    if long_gaps:
+        qa["problems"].append(f"silence/hiss gaps >{hold_s:g}s: " + QA.format_gaps(long_gaps))
     qa["ok"] = not qa["problems"]
     import drama_auto_number as EN
     pub_n = EN.public_eps_number(epid if write_meta else out_id, num)

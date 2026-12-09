@@ -526,7 +526,11 @@ def pre_render(epid, ep, audio_dir, G, roster, cfg, names, log=log_default, judg
     rep["voice_regen"] = used
     if not v.get("judge_available"):
         rep["hold_reasons"].append("penilai suara AI tidak tersedia (kuota/API) - tidak dinilai buta")
-    if len(v["failing"]) > TH["max_fail_lines_after_fix"]:
+    # t859u owner: "longgarkan QA" - a few borderline lines (default <=2) are a warning, not a hold.
+    max_fail = int((cfg or {}).get("producer_max_fail_lines", TH["max_fail_lines_after_fix"]))
+    if v["failing"] and len(v["failing"]) <= max_fail:
+        rep.setdefault("warnings", []).append(f"{len(v['failing'])} baris suara agak robot (<= {max_fail}, diloloskan)")
+    if len(v["failing"]) > max_fail:
         rep["hold_reasons"].append(f"{len(v['failing'])} baris suara masih kayak robot/bermasalah setelah diperbaiki")
     if rep["action"]["missing"]:
         rep["hold_reasons"].append(f"{len(rep['action']['missing'])} aktivitas belum dianimasikan")

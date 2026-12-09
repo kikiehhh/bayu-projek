@@ -177,5 +177,8 @@
       "notes": "Suara dalam hati: Bayu: 'Sial, subscriber gue malah nambah gara-gara ngelihat orang tidur mangap, bukan karena vlog estetik gue!'; Pengait: Karena dengkuran Udin yang terlalu keras, Suzuki tidak mendengar suara klakson bus dari arah berlawanan di persimpangan jalan.; Gaya Tekotok: tempo cepat, punchline tiap adegan, aksi benar-benar diperagakan",
       "by": "loki"
     }
-  }
+  },
+  "producer_max_fail_lines": 2,
+  "qa_silence_hold_s": 6.0,
+  "_qa_loosen_help": "t859u: producer_max_fail_lines = jumlah baris suara agak robot yang masih diloloskan; qa_silence_hold_s = jeda sunyi > ini baru ditahan (3s..ini cuma peringatan)."
 }
