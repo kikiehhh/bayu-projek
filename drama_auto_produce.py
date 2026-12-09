@@ -700,6 +700,17 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         held += [f"(lari) {r}" for r in _rg]
     except Exception as _e:  # noqa
         log(f"  run-gate check failed to run: {type(_e).__name__}: {_e}")
+    # t875u prop-check hook: the auto-prop module (drama-yt PR, pending) is vendored as drama_props.py.
+    # Until then this is a no-op. Contract: drama_props.check(ep, module_path) -> list[str] hold reasons.
+    try:
+        import importlib.util as _ilu
+        if _ilu.find_spec("drama_props") is not None:
+            import drama_props as _DP
+            _pp = list(_DP.check(ep, build / f"auto_{out_id}.py") or [])
+            sp["prop_gate"] = _pp
+            held += [f"(properti) {r}" for r in _pp]
+    except Exception as _e:  # noqa  a broken prop module must never block production
+        log(f"  prop-check hook failed: {type(_e).__name__}: {_e}")
     rc = None
     if not held:
         # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging
