@@ -77,3 +77,18 @@ Actions: read & write di nicolas-projek/rahasiadunia, untuk memicu proyek beriku
 Setelah arc hantu gedung tua (`arc_udin`, ep15–ep16) selesai, arc rumah sakit Iqbal (5 episode) dimasukkan
 sebagai `premise_queue[0]` / `drama_auto/world/arcs.json` → `current` oleh penulis naskah. Sistem memakai
 arc itu lebih dulu daripada bank arc.
+
+## Mesin bersama (Bayu Vlog + Kisah Nicol)
+bayu-projek juga MESIN untuk [nicolas-projek](https://github.com/kikiehhh/nicolas-projek): workflow Nicol mengambil kode repo
+ini tiap run dan hanya menimpa `drama_auto/config.json` + state seri Nicol. Semua teks publik yang menyebut nama seri
+(logo, judul, deskripsi, tag, Short, lencana thumbnail, release antrean) datang dari `drama_series.py` / config
+`series` + `branding`, jadi judul & thumbnail kedua seri berbeda. Jangan hardcode "Bayu Vlog" di kode baru.
+
+Gerbang yang berlaku untuk semua film:
+* `drama_run_gate.py` (t874u): lari = keluar dari satu set dan masuk set berikutnya; lari di tempat ditahan.
+* `drama_phrase_check.py` + `drama_auto/stale_phrases.json` (t881u): frasa basi, baris identik dua kali, Nicol
+  harus santai/jalanan, `niko` tidak pernah dipakai. Hanya masalah yang dibawa naskah BARU yang menahan.
+* Peninjau visual: verdict lari/kejar = peringatan saja (issue #39), tidak pernah memblokir upload.
+* Hook properti `drama_props.check` (modul auto-prop, dipasang begitu PR-nya merge).
+* Suara: satu model TTS `gemini-2.5-flash-preview-tts`; suara & gaya tiap tokoh dari registri bersama
+  drama-shared `cast/voices.json` (ditimpakan oleh `tools/sync_shared.sh`).
