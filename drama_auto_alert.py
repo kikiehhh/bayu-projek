@@ -25,10 +25,15 @@ def alert(topic: str, body: str) -> int:
         run = f"\n\nRun: {os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     when = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M WITA")
     text = f"{body.strip()}{run}\n\n_{when}_"
-    gh("label", "create", LABEL, "--color", "d93f0b", "--description", "Bayu Vlog automation needs attention", "--force")
+    gh("label", "create", LABEL, "--color", "d93f0b", "--description", "Drama automation needs attention", "--force")
     rc, out, _ = gh("issue", "list", "--label", LABEL, "--state", "open", "--json", "number,title,updatedAt", "--limit", "50")
     issues = json.loads(out or "[]") if rc == 0 else []
-    title = f"[Bayu Vlog] {topic}"[:120]
+    try:
+        import drama_series
+        _series = drama_series.info()["series"]
+    except Exception:  # noqa
+        _series = "Bayu Vlog"
+    title = f"[{_series}] {topic}"[:120]
     for i in issues:
         if i["title"] == title:
             upd = datetime.fromisoformat(i["updatedAt"].replace("Z", "+00:00"))
