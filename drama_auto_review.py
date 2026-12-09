@@ -395,16 +395,6 @@ def soften_staged_false_positives(sc: dict, issues: list) -> list:
             elif any(w in detail for w in ("belok", "turn")):
                 if staged & {"turn", "angkot_drift"}:
                     hit = "turn"
-            elif any(w in detail for w in ("run", "lari", "chase", "kejar", "moving across")):
-                # t859u: chase scenes are staged run() steps; in Bayu's vlog close-ups and the opening
-                # title card the sparse review frames often catch no visible stride. Satpam/producer already
-                # verified the run beats exist and the geometry is clean, so this alone must not hold.
-                if staged & {"run", "chase", "flee", "run_away"}:
-                    hit = "run"
-            if not hit and kind == "action_mismatch" and "caption" in detail and "caption" in staged:
-                # t859u: an on-screen caption/title card (cold-open teaser, "SEBELUMNYA ...") is narration, not a
-                # staged action; the vision model reads it literally over an empty establishing shot.
-                hit = "caption-text"
             if hit:
                 it["severity"] = "warn"
                 it["downgraded"] = hit
