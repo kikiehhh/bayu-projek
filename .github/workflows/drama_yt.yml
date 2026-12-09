@@ -1,64 +1,101 @@
-name: Kos Bu Darmi (Pararel Story drama)
+name: Bayu Vlog - Kos Bu Darmi (Pararel Story)
 
-# Serial kartun "Kos Bu Darmi" -> channel Pararel Story (UCsYXONkxl1DxkmvkLUdhmnA).
-# Kontrol (on/off, jadwal, cast, ide episode) ada di drama_auto/config.json di branch drama-yt.
-# Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
+# Repo bayu-projek. Serial "Kos Bu Darmi" / Bayu Vlog -> channel Pararel Story (UCsYXONkxl1DxkmvkLUdhmnA).
+# 4 tahap terpisah: 1 Plan -> 2 Naskah & Suara -> 3 Render & Fisika (+QA produser) -> 4 Publikasi.
+# Produksi TIDAK menunggu jam tayang: episode jadi disimpan di release "drama-queue" lalu tayang di slotnya
+# (06:00 / 18:00 / 19:00 WITA, YouTube publishAt). Begitu satu produksi selesai, job "Lanjut otomatis"
+# langsung memicu produksi berikutnya sampai antrean penuh (max_backlog). Satpam (satpam.yml, tiap 10 menit)
+# menghidupkan lagi rantai yang mati/macet. Semua jalan di GitHub tanpa box/Loki.
 on:
   schedule:
-    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
-    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan: selesaikan antrean supaya episode jam 06:00 siap
+    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
+    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
+    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
+    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan
     - cron: "0 22 * * *"    # 06:00 WITA  upload episode slot 1
-    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel (cuplikan dari episode yang sudah tayang)
+    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel
     - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
-    - cron: "20 22-23,0-1,10-14 * * *"  # catch-up setelah 06:00 dan setelah 18:00/19:00 (cron sering telat/terlewat)
+    - cron: "20 22 * * *"   # catch-up after 06:00 WITA
+    - cron: "20 23 * * *"
+    - cron: "20 0 * * *"
+    - cron: "20 1 * * *"
+    - cron: "20 10 * * *"   # catch-up after 18:00/19:00 WITA
+    - cron: "20 11 * * *"
+    - cron: "20 12 * * *"
+    - cron: "20 13 * * *"
+    - cron: "20 14 * * *"
+    - cron: "20 3 * * *"    # 11:20 WITA late-morning catch-up
+    - cron: "20 7 * * *"    # 15:20 WITA afternoon catch-up
+    - cron: "20 15 * * *"   # 23:20 WITA late-evening catch-up
+    - cron: "20 16 * * *"   # 00:20 WITA overnight catch-up
   push:
-    branches: [drama-yt]
+    branches: [main]
     paths:
       - "drama_auto/requests/**"
+  repository_dispatch:
+    types: [chain-produce]
   workflow_dispatch:
     inputs:
       task:
         description: "produce | publish | both"
         default: "produce"
       mode:
-        description: "(produce) full | plan | selftest"
+        description: "(produce) full | plan | selftest | rerender"
         default: "full"
       episode:
-        description: "(publish) id episode tertentu, mis. ep02; kosong = berikutnya"
+        description: "(publish/rerender) id episode tertentu, mis. ep15; kosong = berikutnya"
         default: ""
+      gated:
+        description: "true = hormati jam tayang 06:00/18:00/19:00. false = unggah sekarang."
+        default: "true"
+      replace:
+        description: "Kosong, atau ep03 untuk hapus video live lalu unggah ep03_fixed.mp4. Jangan diisi dari cron."
+        default: ""
+      chain:
+        description: "true = setelah selesai langsung lanjut produksi berikutnya"
+        default: "true"
 
 permissions:
   contents: write
   issues: write      # laporan masalah otomatis (label drama-yt-alert)
+  actions: write     # rantai: memicu run berikutnya dengan GITHUB_TOKEN
 
-concurrency:
-  group: drama-kos-bu-darmi
-  cancel-in-progress: false
+env:
+  DRIVE_REVIEW_FOLDER: 1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz   # riplexyz45 Loki Review / Pararel Story
 
 jobs:
   plan:
+    name: "1 · Plan (tugas & parameter)"
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       task: ${{ steps.p.outputs.task }}
       episode: ${{ steps.p.outputs.episode }}
       mode: ${{ steps.p.outputs.mode }}
+      chain: ${{ steps.p.outputs.chain }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: drama-yt
           fetch-depth: 2
       - id: p
         env:
           REQUESTED_TASK: ${{ inputs.task }}
           REQUESTED_EPISODE: ${{ inputs.episode }}
           REQUESTED_MODE: ${{ inputs.mode }}
+          REQUESTED_REPLACEMENT: ${{ inputs.replace }}
+          REQUESTED_CHAIN: ${{ inputs.chain }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          TASK=none; EP=""; MODE=full
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TASK="$REQUESTED_TASK"; EP="$REQUESTED_EPISODE"; MODE="$REQUESTED_MODE"
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=produce; else TASK=publish; fi
+          TASK=none; EP=""; MODE=full; CHAIN=true
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            TASK="$REQUESTED_TASK"; EP="$REQUESTED_EPISODE"; MODE="$REQUESTED_MODE"; CHAIN="${REQUESTED_CHAIN:-true}"
+            if [ -n "$REQUESTED_REPLACEMENT" ]; then TASK=replace; EP="$REQUESTED_REPLACEMENT"; CHAIN=false; fi
+          elif [ "$EVENT" = "repository_dispatch" ]; then
+            TASK=produce
+          elif [ "$EVENT" = "schedule" ]; then
+            if [ "$SCHEDULE" = "30 8 * * *" ] || [ "$SCHEDULE" = "30 14 * * *" ]; then TASK=both; else TASK=publish; fi
           else
             # push of drama_auto/requests/*.json : {"task": "publish"|"produce"|"both", "episode": "ep01"}
             F=$(git diff --name-only HEAD~1 HEAD -- drama_auto/requests | head -1 || true)
@@ -69,42 +106,130 @@ jobs:
             fi
           fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
-          if [ "$ON" != "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then TASK=none; fi
-          case "$TASK" in none|produce|publish|both) ;; *) exit 2 ;; esac
+          if [ "$ON" != "true" ] && [ "$EVENT" != "workflow_dispatch" ]; then TASK=none; fi
+          case "$TASK" in none|produce|publish|both|replace) ;; *) echo "Invalid task." >&2; exit 2 ;; esac
           if [[ -n "$EP" && ! "$EP" =~ ^(short|((short_)?ep[0-9]+(_[a-z0-9]+)?))$ ]]; then
             echo "Invalid episode ID." >&2
             exit 2
           fi
-          case "$MODE" in full|plan|selftest|rerender|restore_ep14) ;; *) MODE=full ;; esac
-          # rerender (revisi dari Loki): hanya untuk id episode yang valid
-          if [ "$MODE" = "rerender" ] && ! echo "$EP" | grep -Eq '^ep[0-9]{1,3}$'; then MODE=full; TASK=none; fi
-          echo "task=$TASK" >> "$GITHUB_OUTPUT"; echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          echo "task=$TASK episode=$EP mode=$MODE event=${{ github.event_name }}"
+          case "$MODE" in full|plan|selftest|rerender) ;; *) MODE=full ;; esac
+          case "$CHAIN" in true|false) ;; *) CHAIN=true ;; esac
+          { echo "task=$TASK"; echo "episode=$EP"; echo "mode=$MODE"; echo "chain=$CHAIN"; } >> "$GITHUB_OUTPUT"
+          echo "### Plan: task=$TASK episode=${EP:-berikutnya} mode=$MODE chain=$CHAIN event=$EVENT" >> "$GITHUB_STEP_SUMMARY"
+          echo "task=$TASK episode=$EP mode=$MODE chain=$CHAIN event=$EVENT"
 
-  produce:
+  voices:
+    name: "2 · Naskah & Suara"
     needs: plan
-    if: needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both'
+    if: (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode != 'rerender'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 150
+    concurrency:
+      group: bayu-voices
+      cancel-in-progress: false
+    outputs:
+      status: ${{ steps.v.outputs.status }}
+      episode: ${{ steps.v.outputs.episode }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: drama-yt
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 10; done
           python -m pip install -q --upgrade pip
-          python -m pip install -q -r drama_auto/requirements.txt
+          for i in 1 2 3; do python -m pip install -q -r drama_auto/requirements.txt && break; sleep 10; done
+      - name: Sync shared cast (drama-shared)
+        run: bash tools/sync_shared.sh
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
-      - name: Produce episodes (script -> voices -> render -> QA)
+      - name: Naskah + suara per tokoh (bank suara dulu, lalu Gemini, cadangan Edge)
+        id: v
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            plan) python drama_auto_produce.py --plan-only ;;
+            selftest) python drama_auto_produce.py --selftest ;;
+            *) python drama_auto_produce.py --no-render ;;
+          esac
+          python tools/summary_status.py drama_out/produce_summary.json >> "$GITHUB_OUTPUT"
+      - name: Save state (scripts, voices, bank, cooldowns)
+        if: always()
+        run: bash tools/save_state.sh "drama - voices $(date -u +%F)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: bayu-voices-${{ github.run_id }}
+          path: |
+            drama_out/
+            drama_assets/v3/fallback_lines.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Alert on failure (GitHub issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_auto_alert.py --topic "Job naskah/suara gagal" --body "Tahap Naskah & Suara gagal. Lihat log run. Kuota suara habis bukan kegagalan (otomatis pindah kunci/model, lalu ditunda)."
+
+  render:
+    name: "3 · Render & Fisika + QA produser"
+    needs: [plan, voices]
+    if: always() && (needs.plan.outputs.mode == 'rerender' || (needs.voices.result == 'success' && needs.plan.outputs.mode == 'full' && (needs.voices.outputs.status == 'voiced' || needs.voices.outputs.status == 'held' || needs.voices.outputs.status == 'review_deferred')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: bayu-render
+      cancel-in-progress: false
+    outputs:
+      status: ${{ steps.r.outputs.status }}
+      episode: ${{ steps.r.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 10; done
+          python -m pip install -q --upgrade pip
+          for i in 1 2 3; do python -m pip install -q -r drama_auto/requirements.txt && break; sleep 10; done
+      - name: Sync shared cast (drama-shared)
+        run: bash tools/sync_shared.sh
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Render seluruh episode sekali jalan (pra-cek audio, fisika, satpam, QA produser, peninjau)
+        id: r
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
@@ -123,33 +248,15 @@ jobs:
           EPISODE: ${{ needs.plan.outputs.episode }}
         run: |
           set -euo pipefail
-          case "$MODE" in
-            plan) python drama_auto_produce.py --plan-only ;;
-            selftest) python drama_auto_produce.py --selftest ;;
-            rerender) python drama_auto_produce.py --rerender "$EPISODE" --output-id "$EPISODE" --max-episodes 0 ;;
-            restore_ep14)
-              test "$EPISODE" = ep14
-              git fetch --no-tags --depth=1 origin 7a826a41209a60454222d9256d4a9d0b4e5d7b40
-              python drama_auto/recover_verified_ep14.py
-              python drama_auto_produce.py --max-episodes 1
-              ;;
-            *) python drama_auto_produce.py ;;
-          esac
-      - name: Save state (scripts, voice cache, episode log)
+          if [ "$MODE" = "rerender" ]; then
+            python drama_auto_produce.py --rerender "$EPISODE" --output-id "$EPISODE" --max-episodes 0
+          else
+            python drama_auto_produce.py
+          fi
+          python tools/summary_status.py drama_out/produce_summary.json >> "$GITHUB_OUTPUT"
+      - name: Save state (episode log, meta, bgm/ambient)
         if: always()
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drama_auto/episodes drama_auto/meta drama_auto/world drama_auto/episodes_log.json drama_auto/state.json drama_auto/bgm_state.json drama_assets/v3/audio || true
-          git diff --cached --quiet && exit 0
-          git commit -m "drama: produce state $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase origin drama-yt && git push origin HEAD:drama-yt && break; sleep 5; done
-      - name: Alert on failure (GitHub issue)
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 drama_auto_alert.py --topic "Job produce gagal" --body "Produksi episode gagal (naskah/suara/render/QA). Lihat log run untuk penyebabnya. Kuota suara habis bukan kegagalan (otomatis ditunda)."
+        run: bash tools/save_state.sh "drama - produce state $(date -u +%F)"
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true
@@ -158,44 +265,126 @@ jobs:
           path: drama_out/
           if-no-files-found: ignore
           retention-days: 14
+      - name: Alert on failure (GitHub issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_auto_alert.py --topic "Job render gagal" --body "Render/fisika/QA episode gagal. Lihat log run. Satpam akan mencoba lagi otomatis."
 
-  publish:
-    needs: [plan, produce]
-    if: always() && (needs.plan.outputs.task == 'publish' || needs.plan.outputs.task == 'both')
+  drive:
+    name: "Salin ke Drive review (tidak memblokir)"
+    needs: render
+    if: always() && needs.render.result != 'skipped'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: drama-yt
+          sparse-checkout: tools
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: drama-produce-${{ github.run_id }}
+          path: drama_out
+      - name: Copy finished film to riplexyz45 Drive (replace on revision)
+        continue-on-error: true
+        env:
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+        run: |
+          python -m pip install -q requests || true
+          shopt -s nullglob
+          python tools/drive_review_copy.py --folder "$DRIVE_REVIEW_FOLDER" drama_out/*.mp4 drama_out/*_thumb.png || true
+
+  publish:
+    name: "4 · Publikasi YouTube Pararel Story"
+    needs: [plan, render]
+    if: always() && (needs.plan.outputs.task == 'publish' || (needs.plan.outputs.task == 'both' && (needs.render.result == 'success' || needs.render.result == 'skipped')) || needs.plan.outputs.task == 'replace')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: bayu-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Install publish deps (vision reviewer gate needs ffmpeg + Pillow)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          python -m pip install -q pillow numpy
-      - name: Upload next episode to Pararel Story
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 10; done
+          python -m pip install -q pillow numpy requests
+      - name: Upload episode yang sudah jatuh tempo ke Pararel Story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_HORROR_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          PYTHONPATH: tools
           GH_TOKEN: ${{ github.token }}
           EPISODE: ${{ needs.plan.outputs.episode }}
           EVENT: ${{ github.event_name }}
+          AFTER_PRODUCTION: ${{ needs.plan.outputs.task == 'both' }}
+          GATED: ${{ github.event_name == 'schedule' && 'true' || inputs.gated }}
+          REPLACE: ${{ inputs.replace }}
         run: python drama_auto_publish.py
       - name: Save published.json
         if: always()
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drama_auto/published.json drama_auto/episodes_log.json 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "drama: record upload"
-          for i in 1 2 3; do git pull --rebase origin drama-yt && git push origin HEAD:drama-yt && break; sleep 5; done
+        run: bash tools/save_state.sh "drama - record upload"
       - name: Alert on failure (GitHub issue)
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 drama_auto_alert.py --topic "Job publish gagal" --body "Upload episode/Short ke Pararel Story gagal. Cek log run (token YouTube, quota API, channel guard)."
+
+  chain:
+    name: "Lanjut otomatis (rantai produksi)"
+    needs: [plan, voices, render]
+    if: always() && needs.plan.outputs.chain == 'true' && (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Picu produksi berikutnya
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN_PAT: ${{ secrets.CHAIN_PAT }}
+          VSTATUS: ${{ needs.voices.outputs.status }}
+          RSTATUS: ${{ needs.render.outputs.status }}
+          RRESULT: ${{ needs.render.result }}
+          REPO: ${{ github.repository }}
+          NEXT_REPO: kikiehhh/nicolas-projek
+        run: |
+          set -uo pipefail
+          S="${RSTATUS:-$VSTATUS}"
+          echo "status tahap terakhir: ${S:-?} (render=$RRESULT)"
+          case "$S" in
+            ready) WHY="episode siap masuk antrean -> lanjut episode berikutnya" ;;
+            awaiting_publication) WHY="lanjut" ;;
+            *) echo "Tidak dirantai (status '$S': kuota habis / ditahan / antrean penuh). Satpam akan memicu lagi bila perlu."; exit 0 ;;
+          esac
+          echo "$WHY"
+          for i in 1 2 3; do
+            gh workflow run drama_yt.yml -R "$REPO" -f task=produce -f mode=full -f gated=true -f chain=true && break
+            sleep 15
+          done
+          # optional: kick the next project too (needs a PAT secret CHAIN_PAT; GITHUB_TOKEN cannot reach other repos)
+          if [ -n "${CHAIN_PAT:-}" ]; then
+            GH_TOKEN="$CHAIN_PAT" gh api "repos/$NEXT_REPO/dispatches" -f event_type=chain-produce >/dev/null 2>&1 \
+              && echo "kick $NEXT_REPO" || echo "::warning::kick $NEXT_REPO gagal"
+          fi

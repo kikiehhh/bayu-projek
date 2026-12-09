@@ -1,0 +1,54 @@
+name: Satpam rantai produksi (tiap 10 menit)
+
+# Penjaga otomatis, jalan sendiri di GitHub tanpa box/Loki:
+# - run produksi macet > 340 menit -> dibatalkan lalu dijalankan ulang
+# - run terakhir gagal -> dicoba lagi (maks 3x per 3 jam, lalu mundur; job yang gagal sudah bikin Issue)
+# - tidak ada yang jalan & antrean belum penuh & kunci TTS tidak sedang cooldown -> produksi berikutnya dipicu
+# Satpam TIDAK pernah memicu upload (upload hanya di slot jam tayang), jadi tidak mungkin dobel posting.
+# Repo publik: menit Actions gratis, satu run ~20 detik.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "true = hanya lapor, tidak memicu apa pun"
+        default: "false"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: satpam
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: "Satpam: cek & hidupkan rantai"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            drama_auto
+      - name: Cek run produksi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 != '' && 'set' || '' }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 != '' && 'set' || '' }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 != '' && 'set' || '' }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 != '' && 'set' || '' }}
+        run: |
+          ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
+          if [ "$ON" != "true" ]; then echo "config.enabled=false -> satpam diam"; exit 0; fi
+          DRY=""; [ "${{ inputs.dry }}" = "true" ] && DRY="--dry"
+          MAXB=$(python3 -c "import json;print(json.load(open('drama_auto/config.json')).get('max_backlog',4))")
+          python3 tools/satpam_guard.py --workflow drama_yt.yml \
+            --dispatch task=produce mode=full gated=true chain=true \
+            --queue-tag drama-queue --published drama_auto/published.json --max-backlog "$MAXB" \
+            --cooldown drama_auto/key_cooldown.json \
+            --pool GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_6,GEMINI_API_KEY_4,GEMINI_API_KEY_5 $DRY

@@ -33,3 +33,10 @@ drama_cache/
 drama_auto_build/
 drama_out/
 guard_state.local.json
+
+# t859u
+drama_assets/v3/audio/_shared/
+drama_auto_build/
+drama_cache/
+drama_out/
+__pycache__/

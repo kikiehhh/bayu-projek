@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Satpam (guard) for one production workflow - runs every 10 minutes on GitHub, needs no box / Loki.
+
+1. A run of the workflow stuck longer than --stuck-min minutes -> cancel it, then dispatch a fresh one.
+2. Nothing running/queued and the last production run FAILED -> re-dispatch (max --max-retries in 3 hours).
+3. Nothing running/queued and the chain is idle -> dispatch the next production (unless the backlog is full
+   or every primary TTS key is still in its quota cooldown) so production never sits idle.
+Publishing is NOT dispatched here (publish runs only at its slots), so the guard can never double-post.
+Uses GH_TOKEN = github.token (GITHUB_TOKEN may trigger workflow_dispatch in the same repo).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def gh(*args, check=True):
+    r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"gh {' '.join(args[:3])}: {r.stderr.strip()[:300]}")
+    return r.stdout
+
+
+def ts(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+
+
+def runs(wf, n=30):
+    out = gh("run", "list", "-w", wf, "-L", str(n), "--json",
+             "databaseId,status,conclusion,createdAt,updatedAt,event,displayTitle,startedAt")
+    return json.loads(out or "[]")
+
+
+def backlog_count(tag, published_json):
+    try:
+        assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
+    except Exception:  # noqa
+        return 0
+    try:
+        done = {v["episode_id"] for v in json.loads(Path(published_json).read_text()).get("videos", [])}
+    except Exception:  # noqa
+        done = set()
+    import re
+    eps = {a["name"][:-4] for a in assets if re.fullmatch(r"ep\d+\.mp4", a["name"])}
+    return len(eps - done)
+
+
+def all_keys_cooled(cooldown_file, pool):
+    try:
+        d = json.loads(Path(cooldown_file).read_text())
+    except Exception:  # noqa
+        return False
+    now = time.time()
+    live = [k for k in pool if os.environ.get(k)] or pool
+    if not live:
+        return False
+    cooled = {k.split("|", 1)[1] for k, until in d.items() if until > now and "|" in k}
+    return all(k in cooled for k in live)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workflow", required=True)
+    ap.add_argument("--dispatch", nargs="*", default=[], help="-f key=value pairs for a production dispatch")
+    ap.add_argument("--stuck-min", type=int, default=340)
+    ap.add_argument("--max-retries", type=int, default=3)
+    ap.add_argument("--queue-tag", default="")
+    ap.add_argument("--published", default="")
+    ap.add_argument("--max-backlog", type=int, default=4)
+    ap.add_argument("--cooldown", default="")
+    ap.add_argument("--pool", default="")
+    ap.add_argument("--idle-min", type=int, default=15, help="minutes after the last run before the guard refills")
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    now = datetime.now(timezone.utc)
+    rs = runs(a.workflow)
+    active = [r for r in rs if r["status"] in ("in_progress", "queued", "waiting", "pending", "requested")]
+    report = dict(time=now.isoformat(), active=len(active), action="none")
+
+    def dispatch(why):
+        report["action"] = f"dispatch ({why})"
+        args = ["workflow", "run", a.workflow]
+        for kv in a.dispatch:
+            args += ["-f", kv]
+        if not a.dry:
+            gh(*args)
+        print(f"satpam: {why} -> dispatched {a.workflow} {a.dispatch}")
+
+    for r in active:
+        start = ts(r.get("startedAt") or r["createdAt"])
+        age = (now - start).total_seconds() / 60
+        if r["status"] == "in_progress" and age > a.stuck_min:
+            print(f"satpam: run {r['databaseId']} stuck {age:.0f} min -> cancel")
+            if not a.dry:
+                gh("run", "cancel", str(r["databaseId"]), check=False)
+            report["cancelled"] = r["databaseId"]
+            active.remove(r)
+            dispatch("restart after stuck run")
+            print(json.dumps(report))
+            return 0
+    if active:
+        print(f"satpam: {len(active)} run(s) active -> chain alive, nothing to do")
+        print(json.dumps(report))
+        return 0
+    done = [r for r in rs if r["status"] == "completed"]
+    last = done[0] if done else None
+    if last and (now - ts(last["updatedAt"])).total_seconds() < a.idle_min * 60 and last["conclusion"] == "success":
+        print("satpam: last run finished recently and succeeded -> chain step decides")
+        print(json.dumps(report))
+        return 0
+    if a.queue_tag and backlog_count(a.queue_tag, a.published) >= a.max_backlog:
+        report["action"] = "backlog full"
+        print(f"satpam: backlog >= {a.max_backlog} finished episodes waiting for slots -> idle on purpose")
+        print(json.dumps(report))
+        return 0
+    if a.cooldown and a.pool and all_keys_cooled(a.cooldown, [k for k in a.pool.split(",") if k]):
+        report["action"] = "tts cooldown"
+        print("satpam: every primary TTS key is in quota cooldown until 16:00 WITA -> wait")
+        print(json.dumps(report))
+        return 0
+    if last and last["conclusion"] in ("failure", "timed_out", "startup_failure"):
+        recent_fail = [r for r in done if r["conclusion"] in ("failure", "timed_out")
+                       and (now - ts(r["updatedAt"])).total_seconds() < 3 * 3600]
+        if len(recent_fail) > a.max_retries:
+            report["action"] = "too many failures"
+            print(f"satpam: {len(recent_fail)} failures in 3h -> back off (issue alert is raised by the job)")
+            print(json.dumps(report))
+            return 0
+        dispatch(f"retry after {last['conclusion']} run {last['databaseId']}")
+    else:
+        dispatch("idle chain -> next production")
+    print(json.dumps(report))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
