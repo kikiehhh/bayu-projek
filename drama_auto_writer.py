@@ -64,7 +64,10 @@ def llm(system: str, user: str, log=print, rounds: int = 4) -> str:
 def _llm_once(system: str, user: str, log=print) -> str:
     errs = []
     import drama_keys
-    keys = drama_keys.gemini_keys()
+    # Per-repo primary pool first (env DRAMA_KEY_POOL, e.g. "GEMINI_API_KEY_2,GEMINI_API_KEY_3"), then every
+    # other GEMINI_API_KEY* as overflow. Models fall back flash -> flash-lite, then Groq / OpenRouter.
+    pool = [k for k in os.environ.get("DRAMA_KEY_POOL", "").split(",") if k.strip()]
+    keys = drama_keys.gemini_keys(pool)
     for model in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
         for kv, key in keys:
             try:
