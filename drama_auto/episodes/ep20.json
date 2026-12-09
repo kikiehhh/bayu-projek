@@ -2,7 +2,7 @@
   "title": "VISITE TENGAH MALAM",
   "yt_title": "Jam Besuk Sudah Habis... Tiga Puluh Tahun yang Lalu",
   "thumb_text": "DOKTER JAGA SIAPA INI??",
-  "description": "Udin ngorok di ranjang pasien tepat saat jam visite. Dokter jaga yang tidak pernah pulang datang memeriksa, di lorong ada yang menyeret badan, dan satu-satunya pintu terbuka bertuliskan KAMAR MAYAT. Udin menelepon seseorang...",
+  "description": "Udin ngorok di ranjang pasien tepat saat jam visite. Dokter jaga yang tidak pernah pulang datang memeriksa, di lorong ada yang menyeret badan, dan satu-satunya pintu terbuka bertuliskan KAMAR MAYAT. Udin menelepon seseorang yang baru dapat motor...",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -19,17 +19,17 @@
   ],
   "end_question": "KALAU TERJEBAK DI KAMAR MAYAT, KAMU TELEPON SIAPA?",
   "recap": "UDIN TIDUR DI RANJANG PASIEN",
-  "summary": "Hantu dokter jaga yang sudah tiga puluh tahun tidak pulang memergoki Udin ngorok saat visite dan mau 'mengoperasi' semua orang. Mereka kabur, terjepit antara suster ngesot dan hantu dokter di lorong, lalu sembunyi di kamar mayat. Udin menelepon Bang Nicol, yang baru selesai SKCK dan baru pegang kunci mobil.",
+  "summary": "Hantu dokter jaga yang sudah tiga puluh tahun tidak pulang memergoki Udin ngorok saat visite dan mau 'mengoperasi' semua orang. Mereka kabur, terjepit antara suster ngesot dan hantu dokter di lorong, lalu sembunyi di kamar mayat. Udin menelepon Bang Nicol, yang baru selesai SKCK dan baru pegang motor pinjaman.",
   "cliffhanger": "Pintu kamar mayat terbuka sendiri: tidak ada pasien yang pulang sebelum sembuh.",
   "facts": [
     "Hantu dokter jaga RS Harapan Kota: jas putih, masker berdarah, tiga puluh tahun tidak pulang; benci pasien berisik.",
-    "Nicol sudah selesai SKCK dan pegang kunci MPV putih dari Om Dedi.",
+    "Nicol sudah selesai SKCK dan pegang motor Revo pinjaman dari Om Dedi (servis selesai sore itu).",
     "Udin menelepon Nicol dari kamar mayat."
   ],
   "memory": [
     {
       "who": "nicol",
-      "remembers": "Hari pertama pegang kunci mobil langsung ditelepon Udin dari kamar mayat."
+      "remembers": "Hari pertama pegang motor langsung ditelepon Udin dari kamar mayat."
     },
     {
       "who": "iqbal",
@@ -602,9 +602,9 @@
       "face_rest": "worried"
     },
     {
-      "set": "mobil_depan",
+      "set": "bengkel",
       "time": "night",
-      "card": "DI MOBIL PUTIH BANG NICOL...",
+      "card": "DI BENGKEL OM DEDI, MOTORNYA BARU JADI...",
       "cast": [
         "nicol"
       ],
@@ -622,7 +622,7 @@
         },
         {
           "who": "nicol",
-          "text": "Hari pertama pegang kunci mobil, langsung ditelepon dari kamar mayat.",
+          "text": "Hari pertama pegang motor, langsung ditelepon dari kamar mayat.",
           "emo": "scared",
           "gesture": "think_r",
           "dir": "suara hati, pelan dan heboh di dalam kepala",
@@ -651,10 +651,17 @@
           "sfx": "",
           "enter": false,
           "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Motor gue cuma muat dua orang. Kalian bertiga... Mas Joko! Kang Ujang! Kita konvoi!",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         }
-      ],
-      "drive": [
-        "nicol"
       ]
     },
     {

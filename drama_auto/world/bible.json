@@ -285,7 +285,7 @@
   {
    "id": "cuci_mobil",
    "name": "Cuci Mobil Kinclong Rp35rb",
-   "desc": "mobil berbusa, ngobrol sambil nunggu, Nicol bangga mobilnya kinclong."
+   "desc": "kendaraan berbusa, ngobrol sambil nunggu, Nicol bangga motornya kinclong."
   },
   {
    "id": "peta_kota",
@@ -325,12 +325,12 @@
   {
    "id": "polres_skck",
    "name": "Polres Kota - Loket SKCK",
-   "desc": "tempat Nicol bikin SKCK untuk daftar Gojek mobil (Komplek Diamond Ep2)."
+   "desc": "tempat Nicol bikin SKCK untuk daftar ojol motor."
   },
   {
    "id": "mobil_depan",
-   "name": "Dalam MPV Putih Nicol",
-   "desc": "kabin MPV putih Nicol (sewa-beli dari Om Dedi), Nicol menyetir."
+   "name": "Dalam MPV Putih Sewaan",
+   "desc": "kabin MPV putih sewaan (bukan milik Nicol; Nicol hanya mengendarai motor ojol)."
   }
  ],
  "ghost": {
@@ -673,7 +673,7 @@
   "bayu|nicol": "Kenal di pos depan Komplek Diamond; Nicol menolong mereka dari RS Harapan Kota (bukan order) tapi menolak jadi bintang tamu.",
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
   "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
-  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Komplek Diamond Ep3)."
+  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Nicol Eps 2)."
  },
  "timeline": [
   {

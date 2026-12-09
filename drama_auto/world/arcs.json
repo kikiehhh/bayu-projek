@@ -4,7 +4,7 @@
   "id": "arc_rs",
   "title": "Uji Nyali Rumah Sakit Harapan Kota",
   "eps": 5,
-  "logline": "Bayu dan Udin kedatangan anggota tim baru: Iqbal, gamer delapan belas tahun dari Komplek Diamond yang pintar berhitung tapi penakut parah. Setelah kenalan dengan Bang Nicol yang mau bikin SKCK, mereka diantar Angkot Goyang Mas Suzuki ke gedung lama Rumah Sakit Harapan Kota, lalu dikejar suster ngesot dan hantu dokter jaga. Bang Nicol, yang baru pegang kunci mobil, datang menjemput... di titik yang salah.",
+  "logline": "Bayu dan Udin kedatangan anggota tim baru: Iqbal, gamer delapan belas tahun dari Komplek Diamond yang pintar berhitung tapi penakut parah. Setelah kenalan dengan Bang Nicol yang mau bikin SKCK, mereka diantar Angkot Goyang Mas Suzuki ke gedung lama Rumah Sakit Harapan Kota, lalu dikejar suster ngesot dan hantu dokter jaga. Bang Nicol, yang baru dapat motor pinjaman, datang menjemput bersama dua ojol temannya (satu motor maksimal dua orang)... di titik yang salah.",
   "beats": [
    "Siang di Warkop Mbak Tari: kenalan dengan Iqbal; ke pos depan, kenalan dengan Bang Nicol yang mau bikin SKCK; angkot Suzuki kelewatan.",
    "Angkot mundur; funkot full volume, semua salah dengar; Nicol turun di polres; malam tiba di rumah sakit lama; ada suara seretan di lobi.",
@@ -25,7 +25,7 @@
    "rs_bangsal",
    "rs_kamar_mayat",
    "rs_parkir",
-   "mobil_depan"
+   "bengkel"
   ],
   "ghost": true,
   "new_cast": [

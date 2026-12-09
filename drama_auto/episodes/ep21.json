@@ -2,7 +2,7 @@
   "title": "JEMPUTAN BUKAN ORDER",
   "yt_title": "Telepon Tengah Malam: Bang, Jemput di Kamar Mayat",
   "thumb_text": "SALAH TITIK JEMPUT LAGI!",
-  "description": "Terjebak di kamar mayat, Iqbal punya rencana gila: lagu funkot Mas Suzuki full volume. Mereka kabur ke parkiran, tapi mobil Bang Nicol tidak ada... karena Udin kasih titik jemput yang salah. TAMAT arc Rumah Sakit Harapan Kota.",
+  "description": "Terjebak di kamar mayat, Iqbal punya rencana gila: lagu funkot Mas Suzuki full volume. Mereka kabur ke parkiran, tapi motor Bang Nicol tidak ada... karena Udin kasih titik jemput yang salah. TAMAT arc Rumah Sakit Harapan Kota.",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -15,17 +15,18 @@
     "rumah sakit",
     "komplek diamond",
     "nicol",
-    "gojek mobil",
+    "ojol motor",
     "tamat"
   ],
   "end_question": "KAMU PERNAH SALAH KASIH TITIK JEMPUT?",
   "recap": "TERJEBAK DI KAMAR MAYAT",
-  "summary": "Iqbal memutar rekaman funkot Mas Suzuki full volume; hantu dokter dan suster ngesot yang benci berisik menutup telinga. Mereka kabur sampai parkiran belakang, padahal Nicol menunggu di depan IGD; Nicol datang, ikut kabur, dan mengantar mereka gratis, bukan order, sementara Udin tidur di jok belakang. Paginya di Warkop Mbak Tari subscriber Bayu naik jadi 29, Udin minta jadi penumpang order pertama Nicol, dan Tari bercerita ada pelanggan subuh yang duduk di lantai. TAMAT.",
+  "summary": "Iqbal memutar rekaman funkot Mas Suzuki full volume; hantu dokter dan suster ngesot yang benci berisik menutup telinga. Mereka kabur sampai parkiran belakang, padahal Nicol menunggu di depan IGD; Nicol datang, ikut kabur, dan mengantar mereka gratis dengan tiga motor ojol (Nicol, Mas Joko, Kang Ujang; satu motor maksimal dua orang), bukan order, sementara Udin tidur di boncengan Kang Ujang. Paginya di Warkop Mbak Tari subscriber Bayu naik jadi 29, Udin minta jadi penumpang order pertama Nicol, dan Tari bercerita ada pelanggan subuh yang duduk di lantai. TAMAT.",
   "facts": [
     "Hantu RS Harapan Kota benci suara berisik; funkot Suzuki membuat mereka menutup telinga.",
     "Nicol menjemput gratis, 'bukan order'; order pertamanya nanti siang adalah Udin.",
     "Subscriber Bayu Vlog naik jadi 29.",
-    "Iqbal resmi anggota tetap tim uji nyali Bayu."
+    "Iqbal resmi anggota tetap tim uji nyali Bayu.",
+    "Satu motor maksimal dua orang: Nicol membawa Mas Joko dan Kang Ujang (ojol Gang Kenari) untuk menjemput tiga orang."
   ],
   "memory": [
     {
@@ -42,7 +43,7 @@
     },
     {
       "who": "udin",
-      "remembers": "Tidur di jok belakang mobil Bang Nicol; mau jadi penumpang order pertamanya."
+      "remembers": "Tidur di boncengan motor Kang Ujang; mau jadi penumpang order pertamanya."
     }
   ],
   "relations": [
@@ -71,7 +72,7 @@
     "scene": 7,
     "from_line": 0,
     "to_line": 5,
-    "hook": "ADA YANG NEMPEL DI KACA BELAKANG??"
+    "hook": "ADA YANG NEMPEL DI PLAT NOMOR??"
   },
   "subs_after": 29,
   "live_viewers": [
@@ -383,7 +384,7 @@
       "lines": [
         {
           "who": "iqbal",
-          "text": "Parkiran! Tapi kosong! Mobil Bang Nicol mana?",
+          "text": "Parkiran! Tapi kosong! Motor Bang Nicol mana?",
           "emo": "scared",
           "gesture": "both_out",
           "dir": "ngos-ngosan, panik",
@@ -451,7 +452,7 @@
       "lines": [
         {
           "who": "nicol",
-          "text": "MASUK! Mobil gue di sini! Ini bukan order, gratis!",
+          "text": "NAIK! Ojol datang! Ini bukan order, gratis!",
           "emo": "angry",
           "gesture": "both_out",
           "dir": "keras, berwibawa, panik ditahan",
@@ -504,7 +505,7 @@
         },
         {
           "who": "nicol",
-          "text": "MASUK MOBIL! SEKARANG!",
+          "text": "NAIK MOTOR! SEKARANG!",
           "emo": "scared",
           "gesture": "shock",
           "dir": "berteriak",
@@ -580,107 +581,152 @@
     {
       "set": "jalan",
       "time": "night",
-      "card": "MOBIL PUTIH BANG NICOL...",
+      "card": "KONVOI OJOL BANG NICOL...",
       "cast": [
         "nicol",
-        "bayu",
-        "iqbal"
+        "bayu"
       ],
+      "ride": {
+        "vehicle": "matic_ojol_polos",
+        "riders": {
+          "pengemudi": "nicol",
+          "boncengan": "bayu"
+        }
+      },
       "lines": [
         {
           "who": "nicol",
-          "text": "Pegangan! Gue bukan sopir ugal-ugalan, tapi malam ini pengecualian!",
+          "text": "Pegangan! Gue bukan ojol ugal-ugalan, tapi malam ini pengecualian!",
           "emo": "strain",
-          "gesture": "fist_up",
-          "dir": "tegas, napas berat",
+          "gesture": "explain",
+          "dir": "",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
-          "who": "iqbal",
-          "text": "Bang, ada... suster nempel di kaca belakang!",
+          "who": "bayu",
+          "text": "Bang, ada suster nempel di plat nomor!",
           "emo": "scared",
-          "gesture": "shock",
-          "dir": "panik melengking",
-          "sfx": "heartbeat",
+          "gesture": "point_r",
+          "dir": "",
+          "sfx": "",
           "enter": false,
           "exit": false
         },
         {
-          "who": "bayu",
-          "text": "Gas, Bang! GAS!",
+          "who": "nicol",
+          "text": "JANGAN NGOMONG GITU! GUE JADI NGEBUT!",
           "emo": "scared",
-          "gesture": "both_out",
+          "gesture": "shock",
           "dir": "berteriak",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
-          "who": "iqbal",
+          "who": "bayu",
           "text": "...Eh, bukan. Itu kantong plastik.",
           "emo": "worried",
           "gesture": "scratch_r",
-          "dir": "malu, pelan",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "beat": "joke"
-        },
-        {
-          "who": "bayu",
-          "text": "BAL!",
-          "emo": "angry",
-          "gesture": "facepalm_r",
-          "dir": "kesal campur lega",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "beat": "joke"
-        },
-        {
-          "who": "nicol",
-          "text": "Udin mana?",
-          "emo": "worried",
-          "gesture": "idle",
-          "dir": "berat, khawatir",
+          "dir": "",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
-          "who": "iqbal",
-          "text": "Rebahan di jok paling belakang, Bang. Tidur. Dari tadi.",
-          "emo": "shock",
-          "gesture": "point_l",
-          "dir": "tidak percaya",
+          "who": "nicol",
+          "text": "Bay, jangan bikin jantung gue kerja dua kali.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "beat": "joke"
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bang, Iqbal sama Udin mana?",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "nicol",
-          "text": "Persis kayak dulu di terminal. Anak ini bisa tidur di mana aja.",
-          "emo": "happy",
-          "gesture": "think_r",
-          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "text": "Dibonceng Mas Joko sama Kang Ujang. Motor gue cuma muat dua, Bay. Fisika.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "inner": true,
-          "beat": "joke"
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Udin malah tidur di boncengan. Persis kayak dulu di terminal. Anak ini bisa tidur di mana aja.",
+          "emo": "happy",
+          "gesture": "idle",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jalan",
+      "time": "night",
+      "mood": "fun",
+      "card": "",
+      "cast": [
+        "joko",
+        "iqbal"
       ],
       "ride": {
-        "vehicle": "mpv_putih",
+        "vehicle": "matic_ojol_polos",
         "riders": {
-          "driver": "nicol",
-          "front": "iqbal",
-          "rear": "bayu"
+          "pengemudi": "joko",
+          "boncengan": "iqbal"
         }
-      }
+      },
+      "steps": [
+        {
+          "do": "walk",
+          "who": "joko",
+          "to": "center",
+          "dur": 1.4
+        },
+        {
+          "do": "walk",
+          "who": "iqbal",
+          "to": "center",
+          "dur": 1.0
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "clasp",
+          "sfx": "gulp"
+        },
+        {
+          "do": "caption",
+          "text": "IQBAL: PELUANG SELAMAT? TINGGI. TAPI TETAP TAKUT.",
+          "dur": 2.6,
+          "sfx": "pop"
+        },
+        {
+          "do": "caption",
+          "text": "MOTOR KANG UJANG DI BELAKANG: UDIN MASIH PULAS",
+          "dur": 2.6,
+          "sfx": "pop"
+        }
+      ]
     },
     {
       "set": "warung_kopi",
@@ -760,7 +806,7 @@
       "lines": [
         {
           "who": "nicol",
-          "text": "Gue mampir. SKCK jadi, mobil jadi. Order pertama... nanti siang.",
+          "text": "Gue mampir. SKCK jadi, motor jadi. Order pertama... nanti siang.",
           "emo": "happy",
           "gesture": "fist_up",
           "dir": "bangga, kering",

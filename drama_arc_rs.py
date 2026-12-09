@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE (t876u, 2026-12-09): this generator is LEGACY for ep17/ep20/ep21. drama_auto/episodes/ep17|20|21.json were hand-patched so Nicol uses a MOTOR
+# (ojol motor, max 2 per bike; Joko/Ujang convoy), not the MPV. Do not regenerate those episodes from this file.
 """Hand-written arc 'Uji Nyali Rumah Sakit Harapan Kota' (owner t859u) - crossover Bayu Vlog x Komplek Diamond.
 
 5 episodes, internal ep17..ep21 (public Eps.15..19), starting right after arc_udin (Hantu Gedung Tua, TAMAT ep16).

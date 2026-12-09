@@ -20,12 +20,12 @@
   ],
   "end_question": "KAMU PERNAH DILEWATIN ANGKOT PAS UDAH MELAMBAI?",
   "recap": "BAYU PUNYA SEMBILAN BELAS SUBSCRIBER",
-  "summary": "Di Warkop Mbak Tari, Bayu dan Udin kenalan dengan Iqbal, gamer 18 tahun dari Blok C Komplek Diamond yang pintar tapi penakut. Mereka sepakat live uji nyali di gedung lama RS Harapan Kota. Di pos depan, Udin bertemu abangnya dari terminal, Bang Nicol, yang mau bikin SKCK untuk daftar Gojek mobil; Iqbal menyebut syarat SKCK dan Nicol sadar lupa pas foto. Angkot Suzuki malah kelewatan.",
+  "summary": "Di Warkop Mbak Tari, Bayu dan Udin kenalan dengan Iqbal, gamer 18 tahun dari Blok C Komplek Diamond yang pintar tapi penakut. Mereka sepakat live uji nyali di gedung lama RS Harapan Kota. Di pos depan, Udin kaget bertemu abangnya dari terminal, Bang Nicol, yang tadi pagi ia temani ke polres tapi ia tinggal karena lapar; SKCK Nicol tinggal pas foto, dan Iqbal menyebut syaratnya (enam lembar, latar merah). Angkot Suzuki malah kelewatan.",
   "cliffhanger": "Angkot Goyang Mas Suzuki melesat melewati mereka di depan pos.",
   "facts": [
     "Tari sekarang pemilik tetap Warkop Mbak Tari; kucing jahenya bernama Jahe.",
     "Iqbal, 18 tahun, gamer anak Blok C Komplek Diamond: pintar berhitung, ramah, suka hal baru, tapi penakut.",
-    "Nicol, abang Udin dari terminal, hari ini bikin SKCK untuk daftar Gojek mobil.",
+    "Nicol, abang Udin dari terminal, hari ini bikin SKCK untuk daftar ojol motor (tinggal pas foto).",
     "Iqbal memberi nomornya ke Nicol."
   ],
   "memory": [
@@ -490,7 +490,7 @@
         },
         {
           "who": "nicol",
-          "text": "Bukan sidang, Pak. SKCK. Hari ini gue bikin SKCK, buat daftar Gojek mobil.",
+          "text": "Bukan sidang, Pak. SKCK buat daftar ojol. Tadi udah ke polres, tinggal pas foto. Gue balik ambil dulu.",
           "emo": "worried",
           "gesture": "scratch_r",
           "dir": "berat, gugup tapi ditahan",
@@ -545,14 +545,23 @@
         },
         {
           "who": "nicol",
-          "text": "Udin? Adik gue dari terminal!",
-          "emo": "happy",
-          "gesture": "wave_r",
-          "dir": "sangar tapi senang",
+          "text": "Din?! Lu ninggalin gue di polres!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "beat": "joke"
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Maaf, Bang. Udin laper. Terus Udin ke warkop, ketemu Bang Bayu.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "bayu",
@@ -566,10 +575,10 @@
         },
         {
           "who": "udin",
-          "text": "Ini Bang Nicol. Dulu yang jagain Udin waktu nyasar di terminal.",
+          "text": "Ini Bang Nicol, abangnya Udin dari terminal. Tadi pagi Udin yang temenin ke polres.",
           "emo": "normal",
           "gesture": "explain",
-          "dir": "polos, bangga",
+          "dir": "",
           "sfx": "",
           "enter": false,
           "exit": false
