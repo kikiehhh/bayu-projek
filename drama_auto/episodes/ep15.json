@@ -137,18 +137,18 @@
         },
         {
           "do": "music",
-          "dur": 0,
+          "dur": 0.0,
           "emo": "normal",
           "track": "chase_ngeri",
           "gain": 0.85,
           "mode": "loop",
           "label": "",
           "wait": false,
-          "offset": 0
+          "offset": 0.0
         },
         {
           "do": "fx",
-          "dur": 12,
+          "dur": 12.0,
           "emo": "normal",
           "kind": "chase",
           "text": "LARIII!",
@@ -156,13 +156,14 @@
         },
         {
           "do": "run",
-          "who": "bayu",
-          "direction": "left",
-          "distance": 500,
           "dur": 1.6,
+          "who": "bayu",
+          "emo": "normal",
+          "direction": "left",
+          "distance": 500.0,
           "with": [
-            "udin",
-            "kunti"
+            "kunti",
+            "udin"
           ]
         }
       ],
@@ -702,7 +703,7 @@
           "who": "udin",
           "emo": "normal",
           "direction": "left",
-          "distance": 1170,
+          "distance": 1170.0,
           "with": [
             "bayu"
           ]
@@ -738,7 +739,7 @@
           "who": "udin",
           "emo": "normal",
           "direction": "left",
-          "distance": 1060,
+          "distance": 1060.0,
           "with": [
             "bayu"
           ]
@@ -964,7 +965,7 @@
     }
   ],
   "id": "ep15",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_udin",
@@ -978,6 +979,10 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ]
+    "sc0 action_mismatch: The caption states BAYU DAN UDIN LARI DI DALAM GEDUNG TUA, but frames 0.2s and 7.7s show an empty room with no characters running.",
+    "sc1 action_mismatch: Staged steps require run(bayu, kunti, udin toward screen-left) as part of a chase, but Bayu is standing still holding a phone and Udin and Kunti are completely",
+    "sc5 action_mismatch: Staged steps require running (udin, bayu toward screen-left), but characters are standing still facing the ghost, not running.",
+    "sc6 action_mismatch: Staged steps specify run(udin, bayu toward screen-left), but neither character is shown running or moving across the screen in the frames; only Bayu is visible"
+  ],
+  "thumb_layout": 1
 }
