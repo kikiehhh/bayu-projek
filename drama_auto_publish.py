@@ -16,7 +16,8 @@ import drama_auto_number as EN
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
 WITA = timezone(timedelta(hours=8))
-QUEUE_TAG = "drama-queue"
+import drama_series as _SER
+QUEUE_TAG = _SER.queue_tag()
 
 # Replacement assets (ep03_fixed.mp4 etc.) are only for the replace-live path.
 # They must not sort ahead of the next unpublished episode (ep03_fixed < ep04).

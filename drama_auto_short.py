@@ -46,7 +46,7 @@ def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log
     hook_txt = " ".join(words[:half]) + ("\n" + " ".join(words[half:]) if half < len(words) else "")
     tdir = out.parent
     (tdir / "short_hook.txt").write_text(hook_txt, encoding="utf-8")
-    (tdir / "short_cta.txt").write_text(f"BAYU VLOG EPS. {epnum}\nEpisode lengkap di channel!", encoding="utf-8")
+    (tdir / "short_cta.txt").write_text(f"{__import__('drama_series').info()['logo']} EPS. {epnum}\nEpisode lengkap di channel!", encoding="utf-8")
     f = str(FONT)
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:3,eq=brightness=-0.12[bg];"
           "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2+40,"
