@@ -1,0 +1,426 @@
+{
+ "characters": {
+  "bayu": {
+   "memory": [
+    "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
+    "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
+    "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
+    "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
+    "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
+    "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
+    "Punya partner konten baru, Udin, yang selalu ketiduran.",
+    "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua."
+   ],
+   "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
+   "fears": "Bu Darmi dan sapu ijuknya",
+   "personality": "periang, lucu, suka pamer dan bangga, agak sombong",
+   "lives_at": "rumah_bayu"
+  },
+  "darmi": {
+   "memory": [
+    "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
+    "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
+    "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
+    "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
+    "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya.",
+    "Melarang keras Bayu mencari perkara di bioskop tua kosong.",
+    "Hantu putih dari bioskop tua ternyata penakut dan bisa diajak damai pakai es lilin.",
+    "Menyerahkan buku catatan sewa kos kepada Bayu untuk membuktikan susahnya jadi pengurus kos."
+   ],
+   "wants": "kos tertib dan uang kos tepat waktu",
+   "fears": "token listrik bunyi dan kehilangan wibawa",
+   "lives_at": "rumah_darmi",
+   "personality": "galak tapi jago ngatur kos"
+  },
+  "karto": {
+   "memory": [
+    "Usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
+    "Terpaksa pasrah bagi hasil 60:40",
+    "Es lilin kebanjiran pesanan, laku seratus biji sehari",
+    "Melihat kain putih melayang di dekat freezer gudang dan mengiranya pocong es lilin.",
+    "Menitipkan Udin dan berpesan jangan ikut-ikutan orang aneh."
+   ],
+   "wants": "tenang, ngopi, usaha es lilin jalan",
+   "fears": "Bu Darmi marah",
+   "personality": "suka bikin jokes bapak-bapak yang garing tapi lucu, bikin heran"
+  },
+  "dewi": {
+   "memory": [
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
+    "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
+    "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang.",
+    "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi.",
+    "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali.",
+    "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi.",
+    "Mendapat tagihan ganda dari Bayu dan diiming-imingi wifi gratis oleh Pak Gondo."
+   ],
+   "wants": "ikut keseruan kos meski canggung",
+   "fears": "hantu, kecoak",
+   "personality": "canggungan orangnya, tapi tingkahnya lucu"
+  },
+  "sumi": {
+   "memory": [
+    "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan",
+    "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
+   ],
+   "wants": "info pertama",
+   "fears": "ketinggalan gosip",
+   "personality": "sumber gosip, mulutnya ember"
+  },
+  "gondo": {
+   "memory": [
+    "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong",
+    "Melihat celah besar untuk merebut Mbak Dewi dan Rara pindah ke Kos Gondo."
+   ],
+   "wants": "anak kos Bu Darmi pindah ke Kos Gondo lewat promo",
+   "fears": "rugi",
+   "personality": "suka marketing nawarin ini itu, mulutnya nggak ada rem"
+  },
+  "harjo": {
+   "memory": [
+    "Paket COD empat juta tujuh ratus ribu atas namanya di Eps.1; dia menyangkal pesan, kardusnya bergerak sendiri, isinya belum dibuka",
+    "Suami Bu Ningsih, pensiunan pegawai kelurahan, tinggal di Gang Kenari",
+    "Punya anak laki-laki Mas Rian yang kerja di luar kota",
+    "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
+   ],
+   "wants": "ngopi bareng, utangnya ditunda",
+   "fears": "Bu Ningsih marah soal uang",
+   "personality": "suka ngajakin ngopi, tapi kerjaannya ngutang mulu"
+  },
+  "ningsih": {
+   "memory": [
+    "Kardus COD Pak Harjo masih dititip di warungnya sejak Eps.1, kadang masih bergerak, Pak Harjo menolak bayar",
+    "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit",
+    "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
+   ],
+   "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
+   "fears": "rugi dan paket COD mahal",
+   "personality": "cerewet kalau ada yang mau ngutang di warung"
+  },
+  "ujang": {
+   "memory": [
+    "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai",
+    "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
+   ],
+   "wants": "paket cepat selesai dan rating bagus",
+   "fears": "paket COD ditolak terus",
+   "personality": "kurir paling ramah"
+  },
+  "rara": {
+   "memory": [
+    "Kran air di wastafel kamarnya copot dan menyembur sampai membuat panik seisi kos."
+   ],
+   "wants": "jadi pusat perhatian",
+   "fears": "",
+   "personality": "pick-me, alay, caper terus"
+  },
+  "udin": {
+   "memory": [
+    "Baru pindah dari kampung ke Kos Darmi; Bu Darmi tetap menagih uang kos walau dia anak Pak Karto.",
+    "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
+   ],
+   "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
+   "fears": "gelap, hantu, dan disuruh mikir berat",
+   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon",
+   "lives_at": "rumah_udin"
+  },
+  "suzuki": {
+   "memory": [
+    "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti."
+   ],
+   "wants": "jadi DJ jalanan paling terkenal se-Konoha",
+   "fears": "angkotnya mogok di tengah lagu",
+   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok. Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), bukan ejekan. Sifatnya bar-bar, gampang ngamukan, tapi tetap gokil.",
+   "signature": true,
+   "fixed_traits": [
+    "rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART",
+    "headset gaming dengan lampu hijau",
+    "kumis putih tebal ala Santa Claus",
+    "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
+    "Angkot Goyang warna reggae dengan 2 salon besar di atap",
+    "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+   ],
+   "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'.",
+   "lives_at": "rumah_suzuki"
+  },
+  "kunti": {
+   "memory": [],
+   "wants": "gedung tuanya sepi",
+   "fears": "-",
+   "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly"
+  },
+  "doni": {
+   "memory": [],
+   "wants": "ikut setiap keributan",
+   "fears": "ketinggalan drama",
+   "personality": "suka keributan: di mana ada ribut, di situ ada dia"
+  },
+  "ucup": {
+   "memory": [],
+   "wants": "tahu semua kabar tanpa ketahuan kepo",
+   "fears": "dipaksa nongol lama-lama",
+   "personality": "kalem, introvert, tapi kepoan"
+  },
+  "tari": {
+   "memory": [],
+   "wants": "teman dan kucing di sekitarnya",
+   "fears": "orang kota yang galak",
+   "personality": "ramah banget, suka kucing"
+  },
+  "ratna": {
+   "memory": [],
+   "wants": "paling hedon dan mencolok se-RT",
+   "fears": "kalah flexing",
+   "personality": "hedon banget, suka flexing"
+  },
+  "kevin": {
+   "memory": [],
+   "wants": "sebenarnya ingin berhasil, tapi sudah pesimis duluan",
+   "fears": "kegagalan yang dia sendiri sudah ramalkan",
+   "personality": "pesimis banget"
+  },
+  "joko": {
+   "memory": [],
+   "wants": "antar sampai tujuan meski sering kesasar",
+   "fears": "salah gang terus",
+   "personality": "ojol yang sering kesasar"
+  },
+  "asep": {
+   "memory": [],
+   "wants": "bikin pembeli ketawa dan beli bakso",
+   "fears": "baksonya dingin",
+   "personality": "lucu, ngelawak terus orangnya"
+  },
+  "bambang": {
+   "memory": [],
+   "wants": "RT yang jujur dan bersih dari korupsi",
+   "fears": "warga tidak percaya",
+   "personality": "berkarisma, jujur, anti korupsi"
+  },
+  "wiryo": {
+   "memory": [],
+   "wants": "dinasihati dan didengarkan",
+   "fears": "orang tidak mau dengar nasihat",
+   "personality": "penasihat handal"
+  },
+  "tole": {
+   "memory": [],
+   "wants": "nendang bola dan masuk vlog Bayu",
+   "fears": "bola disita Bu Darmi",
+   "personality": "nakal banget, suka nendang bola sembarangan"
+  },
+  "nicol": {
+   "memory": [],
+   "wants": "",
+   "fears": "",
+   "personality": "Mantan preman muka sangar hatinya lembut & kocak, punya suara hati (monolog batin) kontras (di luar tenang/sanggar, di batin panik/curhat ala Tekotok), takut sama Sarah (istrinya), mau hidup jujur jadi tukang ojek."
+  },
+  "sarah": {
+   "memory": [],
+   "wants": "",
+   "fears": "",
+   "personality": "Tegas, galak tapi perhatian, paling ditakuti Nicol kalau kumat sifat premannya"
+  },
+  "ucil": {
+   "memory": [],
+   "wants": "rencana prank besar yang akhirnya berhasil tanpa kena sapu ijuk dan masuk vlog Bayu",
+   "fears": "sapu ijuk Bu Darmi dan catatan Naya",
+   "personality": "jail level dewa pakai jebakan dan skema bertingkat, selalu bilang percobaan ilmiah, cengengesan kalau gagal",
+   "lives_at": "rumah_pak_harjo"
+  },
+  "naya": {
+   "memory": [],
+   "wants": "jadi ilmuwan dan membuktikan semua orang dewasa salah, dibayar permen",
+   "fears": "nilai 99 (bukan 100) dan kecoak",
+   "personality": "sangat pintar, ngomong baku penuh fakta, hobi koreksi orang dewasa, polos soal perasaan",
+   "lives_at": "rumah_pak_rt"
+  },
+  "bejo": {
+   "memory": [],
+   "wants": "punya ikan peliharaan dan dikasih es lilin gratis",
+   "fears": "gelap dan disuruh berhitung",
+   "personality": "polos, bloon lucu, lambat nyambung, jawabannya nyasar tapi kadang benar tanpa sengaja",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "sastro": {
+   "memory": [],
+   "wants": "didengar dan dihormati sebagai mantan guru, gorengan tanpa ketahuan",
+   "fears": "Nek Inem dan alat bantu dengarnya mati",
+   "personality": "kakek sering salah dengar, cerita zaman dulu makin ngawur, sok bijak tapi nasihatnya melenceng, sabar dan lucu",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "inem": {
+   "memory": [],
+   "wants": "jamu laris dan sinetron tamat tanpa gangguan",
+   "fears": "cucunya sakit dan sinyal TV hilang",
+   "personality": "nenek blak-blakan bertangan baja, jual jamu, suka sinetron, sok gaul dengan kata salah pakai, lembut hanya ke cucu",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "burhan": {
+   "memory": [],
+   "personality": "Bapak satpam umur 55, suara berat, ramah dan agak mengantuk."
+  },
+  "dedi": {
+   "memory": [],
+   "personality": "Om Indonesia umur 40, humoris dan bijak, santai."
+  },
+  "petugas": {
+   "memory": [],
+   "personality": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari."
+  },
+  "iqbal": {
+   "memory": [],
+   "wants": "",
+   "fears": "",
+   "personality": "Antusias, ceria, agak ceroboh, vlogger amatir",
+   "home": "rumah_bayu"
+  },
+  "niko": {
+   "memory": [],
+   "wants": "Ingin hidup tenang dan disukai warga Gang Kenari.",
+   "fears": "Takut istrinya, Sarah, tahu kalau dia masih sering gemetaran saat menolak ajakan preman lama.",
+   "personality": "Muka sangar namun hatinya sangat penakut dan penuh kecemasan."
+  }
+ },
+ "relations": {
+  "bayu|darmi": "Terikat perjanjian taruhan sehari mengurus kosan dengan taruhan utang sewa kamar lunas.",
+  "bayu|dewi": "Kompak merahasiakan kepulangan hantu bioskop tua dari Bu Darmi demi keselamatan nyawa.",
+  "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
+  "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
+  "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
+  "darmi|gondo": "saingan juragan kos",
+  "harjo|ningsih": "Rukun kembali setelah kebenaran kado Mas Rian terungkap",
+  "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
+  "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
+  "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
+  "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
+  "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
+  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang.",
+  "ucil|harjo": "Ucil anak Pak Harjo; Pak Harjo sering ditagih ulah Ucil sambil ngutang kopi",
+  "ucil|ningsih": "Ucil anak Bu Ningsih; kena omel tiap kali jebakannya kena pembeli warung",
+  "ucil|tole": "Beda gaya: Tole nendang bola sembarangan, Ucil ngerjain pakai skema. Kadang kolaborasi, sering saling sabotase",
+  "ucil|naya": "Rival: Naya mencatat semua ulah Ucil; Ucil diam-diam hormat padanya",
+  "naya|bambang": "Naya putri Pak RT Bambang; Pak RT bangga tapi sering dikoreksi anaknya",
+  "naya|bejo": "Naya guru pribadi Bejo yang selalu menyerah",
+  "bejo|ucil": "Sahabat; Bejo korban rencana Ucil tanpa sadar",
+  "bejo|sastro": "Bejo cucu Mbah Sastro; Mbah salah dengar tiap Bejo bicara",
+  "bejo|inem": "Bejo cucu kesayangan Nek Inem",
+  "sastro|inem": "Suami-istri; Nek Inem dominan, curiga Mbah makan gorengan",
+  "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
+  "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
+  "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber"
+ },
+ "timeline": [
+  {
+   "ep": "ep01",
+   "event": "Bayu ngevlog di Gang Kenari; paket COD 4,7 juta atas nama Pak Harjo bikin heboh (misteri isi paket belum terjawab)."
+  },
+  {
+   "ep": "ep02",
+   "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
+  },
+  {
+   "ep": "ep03",
+   "event": "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari"
+  },
+  {
+   "ep": "ep03",
+   "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
+  },
+  {
+   "ep": "ep03",
+   "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
+  },
+  {
+   "ep": "ep04",
+   "event": "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin."
+  },
+  {
+   "ep": "ep04",
+   "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
+  },
+  {
+   "ep": "ep05",
+   "event": "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan."
+  },
+  {
+   "ep": "ep05",
+   "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
+  },
+  {
+   "ep": "ep05",
+   "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
+  },
+  {
+   "ep": "ep06",
+   "event": "Bayu menyetujui kontrak sponsor konten uji nyali satu malam di Gedung Bioskop Lama."
+  },
+  {
+   "ep": "ep07",
+   "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
+  },
+  {
+   "ep": "ep07",
+   "event": "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
+  },
+  {
+   "ep": "ep08",
+   "event": "Hantu Kenari ikut pulang dari Gedung Bioskop Lama dan menyusup ke lingkungan Kos Darmi."
+  },
+  {
+   "ep": "ep08",
+   "event": "Pak Karto panik di gudang karena melihat sosok putih di samping freezer es lilin."
+  },
+  {
+   "ep": "ep09",
+   "event": "Hantu Kenari resmi menjadi maskot rahasia Kos Darmi."
+  },
+  {
+   "ep": "ep09",
+   "event": "Arc Uji Nyali Gedung Bioskop Lama selesai sepenuhnya."
+  },
+  {
+   "ep": "ep10",
+   "event": "Bayu resmi memulai tantangan 24 jam menjadi ibu kos pengganti di Kos Darmi."
+  },
+  {
+   "ep": "ep10",
+   "event": "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
+  },
+  {
+   "ep": "ep11",
+   "event": "Kekacauan administrasi perdana Bayu saat bertindak sebagai pengurus Kos Darmi."
+  },
+  {
+   "ep": "ep11",
+   "event": "Pak Gondo memulai manuver sabotase promo diskon sewa di Gang Kenari."
+  },
+  {
+   "ep": "ep12",
+   "event": "Udin, anak Pak Karto, menjadi anak kos baru di Kos Darmi."
+  },
+  {
+   "ep": "ep12",
+   "event": "Bayu dan Udin sepakat live uji nyali di gedung tua."
+  },
+  {
+   "ep": "ep13",
+   "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
+  }
+ ],
+ "running_gags": [
+  "token listrik bunyi 'tit!'",
+  "'Sabar to, Bu...' Pak Karto",
+  "'BAYUUU!' Bu Darmi",
+  "penonton live Bayu cuma belasan",
+  "jadwal piket yang diperdebatkan",
+  "kulkas JANGAN DIAMBIL!",
+  "kardus COD Pak Harjo masih gerak",
+  "Bayu memamerkan jumlah penonton live yang cuma dua-sepuluh orang seperti jutaan",
+  "Udin ketiduran di tengah obrolan serius (Zzz)",
+  "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
+  "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'",
+  "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan."
+ ]
+}
