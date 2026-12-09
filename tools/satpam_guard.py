@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--cooldown", default="")
     ap.add_argument("--pool", default="")
     ap.add_argument("--idle-min", type=int, default=15, help="minutes after the last run before the guard refills")
+    ap.add_argument("--retry-only", action="store_true", help="only restart stuck/failed runs, never refill when idle")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
@@ -133,6 +134,8 @@ def main():
             print(json.dumps(report))
             return 0
         dispatch(f"retry after {last['conclusion']} run {last['databaseId']}")
+    elif a.retry_only:
+        print("satpam: nothing stuck or failed (retry-only mode) -> crons drive production")
     else:
         dispatch("idle chain -> next production")
     print(json.dumps(report))

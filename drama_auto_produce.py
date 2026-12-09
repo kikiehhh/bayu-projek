@@ -853,6 +853,7 @@ def selftest():
         build = ROOT / "drama_auto_build"
         build.mkdir(exist_ok=True)
         (build / "__init__.py").write_text("")
+        cfg = jload(A / "config.json")
         build_module(ep, int(pend[0].stem[2:]), roster, build / f"auto_{pend[0].stem}.py", cfg=cfg, epid=pend[0].stem, commit_bgm=False)
         thumbnail(ep, int(pend[0].stem[2:]), OUT / f"selftest_{pend[0].stem}_thumb.png")
         by = lines_by_char(ep)
