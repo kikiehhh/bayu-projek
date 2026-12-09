@@ -382,6 +382,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         scenes.append(scn)
         for tr in travel:
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
+    try:   # t874u: chase runs travel - exit this set, enter the next one running (never run in place)
+        import drama_run_gate as RG
+        for _n in RG.stage_transitions(scenes, ep):
+            print(f"  run-gate: {_n}")
+    except Exception as _e:  # noqa - the gate below still rejects a run that stays in one set
+        print(f"  run-gate staging skipped: {type(_e).__name__}: {_e}")
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
     scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=(last.get("music") or first_track)))
@@ -684,6 +690,16 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     held = sp["script_problems"] + asr_probs
     if prod:
         held += [f"(produser) {r}" for r in prod["hold_reasons"]]
+    try:   # t874u gate: reject 'running' that stays in one set (checked on the module that will be rendered)
+        import drama_run_gate as RG
+        for _f in RG.autofix(ep):
+            log(f"  run-gate auto-fix: {_f}")
+        build_module(ep, num, roster, build / f"auto_{out_id}.py", cfg=cfg, epid=out_id)
+        _rg = RG.check_module(build / f"auto_{out_id}.py", ep)
+        sp["run_gate"] = _rg
+        held += [f"(lari) {r}" for r in _rg]
+    except Exception as _e:  # noqa
+        log(f"  run-gate check failed to run: {type(_e).__name__}: {_e}")
     rc = None
     if not held:
         # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging

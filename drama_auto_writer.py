@@ -288,6 +288,17 @@ SKEMA JSON:
                      "salah satu kalimat tersimpan ini bila cocok dengan adegan, jangan bikin variasi ejaan baru:\n" + bank_txt)
     except Exception:  # noqa
         pass
+    # t874u / t877u owner rules for every film
+    user += ("\n\nATURAN PEMILIK (wajib):\n"
+             "- KONTINUITAS & LOGIS: adegan nyambung sebab-akibat. Kalau tokoh LARI, mereka benar-benar pindah ruangan: "
+             "langkah run di adegan ini, lalu adegan berikutnya di SET LAIN (lorong/tangga/luar) dengan run_continuation: true. "
+             "Jangan pernah lari lalu adegan berikut masih di set yang sama (dianggap lari di tempat, episode ditolak).\n"
+             "- EKSPRESI sesuai situasi: di tempat seram / ketemu hantu / dikejar = scared/shock/worried, napas tersengal; "
+             "jangan senyum terus. Senyum/happy hanya di momen lucu atau senang.\n"
+             "- SELUCU MUNGKIN: tiap adegan minimal satu punchline; pakai timing komedi (jeda, salah paham, callback, "
+             "reaksi berlebihan), dan isi \"dir\" tiap baris dengan arahan suara komedi yang ekspresif "
+             "(mis. 'teriak panik lebay lalu pelan malu', 'datar polos, jeda sebelum punchline').\n"
+             "- NICOL selalu naik MOTOR ojol ke mana-mana, tidak pernah mobil.")
     return system, user
 
 
