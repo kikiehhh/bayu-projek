@@ -15,7 +15,7 @@ def _global_index(ep: dict, scene: int, line: int) -> int:
     return sum(len(s.get("lines") or []) for s in ep["scenes"][:scene]) + line
 
 
-def pick_window(ep: dict, marks: dict, max_s: float = 56.0, min_s: float = 14.0):
+def pick_window(ep: dict, marks: dict, max_s: float = 18.0, min_s: float = 12.0):   # Loki v1 audit: Shorts ~15 s
     lines = marks["lines"]
     sh = ep.get("short")
     if sh:

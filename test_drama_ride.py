@@ -44,11 +44,11 @@ class NoSteeringWheel(unittest.TestCase):
         self.assertNotIn("steering", src.lower())
         self.assertNotIn("setir", src.lower())
 
-    def test_front_cabin_driver_reaches_forward(self):
+    def test_front_cabin_driver_hands_hidden_low(self):
         st = ACT.apply({"pose": "sit"}, "nyetir", 1.0, 1.0, 1.0, "bayu", bg="mobil_depan")
         (rx, ry), (lx, ly) = st["hands"]
         self.assertLess(abs(rx - lx), 25)
-        self.assertLess(ry, -40)   # hands up in front of the chest, not in the lap
+        self.assertGreater(ry, -30)   # Loki v1 audit: hands low behind the dashboard, never on an invisible wheel
 
 
 class RideRender(unittest.TestCase):

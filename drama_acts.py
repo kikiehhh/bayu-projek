@@ -236,7 +236,8 @@ def apply(st: dict, act: str, t_in: float, t: float, seed: float, cid: str, side
             import drama_cabins as CB
             stw = CB.steer_angle(t)
             sway = 0.07 * stw
-            st["hands"] = ((9.0 + sway, -50.0), (-9.0 + sway, -50.0))
+            # Loki v1 audit: hands low behind the dashboard (no visible hands on an invisible wheel)
+            st["hands"] = ((9.0 + sway, -22.0), (-9.0 + sway, -22.0))
             st["hand_kind"] = ("fist", "fist")
             st["pose"] = "sit"
             st["lean"] = st.get("lean", 0.0) - 0.15 * stw

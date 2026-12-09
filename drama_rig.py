@@ -1492,6 +1492,9 @@ def sit_legs_sprite(cid, ppu, face=1, which="both"):
 
 # t854u: no steering-wheel graphic anywhere (it looked odd): the driver just reaches forward with both arms.
 SHOW_STEERING_WHEEL = False
+# Loki v1 audit: no visible hands on an invisible wheel either; the driver's arms stay hidden below the seat
+# back / dashboard (a free right hand for a phone gesture is still drawn).
+SHOW_DRIVER_HANDS = False
 
 
 def _wheel_pov_sprite(kk, steer=0.0):
@@ -1682,6 +1685,9 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
             else:
                 gx, gy = forward_grips[idx]
                 mx, my = (sx + gx) / 2, (sy + gy) / 2 + 1.5
+            if not SHOW_DRIVER_HANDS and not (idx == 0 and free_r):
+                arm_pts.append((sx, sy, mx, my, gx, gy, "fist", 13, 12))
+                continue
             up = arm_seg_sprite(cid, kk, "upper", 13)
             fo = arm_seg_sprite(cid, kk, "fore", 12)
             _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, mx, my), S(sx, sy))
