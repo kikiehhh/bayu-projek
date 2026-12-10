@@ -361,8 +361,7 @@ jobs:
           set -euo pipefail
           S="${RSTATUS:-$VSTATUS}"
           NEXT_MODE=full; NEXT_CHAIN=true
-          # chaintest: proves the chain without producing (next run = mode plan, chain off, so it stops there)
-          if [ "$MODE" = "chaintest" ]; then S=ready; NEXT_MODE=plan; NEXT_CHAIN=false; fi
+          if [ "$MODE" = "chaintest" ]; then exit 0; fi
           echo "status tahap terakhir: ${S:-?} (render=$RRESULT)"
           case "$S" in
             ready) WHY="episode siap masuk antrean -> lanjut episode berikutnya" ;;
@@ -377,7 +376,7 @@ jobs:
           done
 
       - name: Check relay credentials
-        if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && needs.render.result == 'success' && needs.render.outputs.status == 'ready' }}
+        if: ${{ !cancelled() && (needs.plan.outputs.mode == 'chaintest' || (needs.plan.outputs.mode == 'full' && needs.render.result == 'success' && needs.render.outputs.status == 'ready')) }}
         id: relay
         env:
           RELAY_TOKEN: ${{ secrets.GH_PAT || secrets.CHAIN_PAT }}
@@ -395,4 +394,5 @@ jobs:
           token: ${{ secrets.GH_PAT || secrets.CHAIN_PAT }}
           repository: kikiehhh/nicolas-projek
           event-type: chain-produce
-          client-payload: '{"source":"${{ github.repository }}","run_id":"${{ github.run_id }}"}'
+          client-payload: >-
+            {"source":"${{ github.repository }}","run_id":"${{ github.run_id }}","relay_check":${{ needs.plan.outputs.mode == 'chaintest' }}}
