@@ -888,7 +888,7 @@
     }
   ],
   "id": "ep16",
-  "status": "voiced",
+  "status": "review_deferred",
   "final": true,
   "arc": {
     "id": "arc_udin",
@@ -901,6 +901,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(b) (b) suzuki is standing on unwalkable ground in depan_gedung_tua (x=-27,y=1000) for 0.2s at 114.9s"
+    "vision reviewer unavailable: penilai suara produser (Gemini audio) tidak tersedia"
   ]
 }
