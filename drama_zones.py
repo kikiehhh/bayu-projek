@@ -315,8 +315,6 @@ def check_footing(bg, cid, x, y=FLOOR, pose=None, act=None, scale=None):
             if role != "driver" or s.get("row") != "front":
                 return f"{cid} is driving from the {role} seat in {bg} (driver must be in the front seat at the wheel)"
         return None
-    if is_water(bg, x, y):
-        return f"{cid} is standing on the water in {bg} (x={x:.0f},y={y:.0f})"
     if bg in {"tangga", "gedung_tangga"} and 0 <= x <= 1920:
         from drama_sets_komplek import foot_y
 
@@ -325,7 +323,12 @@ def check_footing(bg, cid, x, y=FLOOR, pose=None, act=None, scale=None):
         if min(tread, step) - 1 <= y <= max(tread, step) + 1:
             return None
         return f"{cid} is off the stair tread in {bg} (x={x:.0f},y={y:.0f})"
-    if not is_walkable(bg, x, y):
+    # Feet can briefly cross the cropped edge during a walk-on. Check the
+    # nearest point on the plate so edges above the ground or in water still fail.
+    plate_x = min(max(x, 0), 1920)
+    if is_water(bg, plate_x, y):
+        return f"{cid} is standing on the water in {bg} (x={x:.0f},y={y:.0f})"
+    if not is_walkable(bg, plate_x, y):
         kind = "the sky" if y < 700 else "unwalkable ground"
         return f"{cid} is standing on {kind} in {bg} (x={x:.0f},y={y:.0f})"
     return None
