@@ -181,6 +181,9 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
     import drama_auto_number as EN
     import drama_world as Wd
     cfg, roster, log_ = load("config.json"), load("roster.json")["cast"], load("episodes_log.json")
+    lead = cfg.get("lead_character", "bayu")
+    lead_name = lead.capitalize()
+    opener_rule = _opener_rule(ep_num) if lead == "bayu" else "Buka dengan situasi Nicol yang spesifik dan baru."
     allowed = set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))
     cast_txt = "\n".join(
         f"- id={c['id']} | {c['name']} ({c['age']} th) | {c['role']} | {c['bio']} | ciri ucapan: " + " / ".join(c["catchphrases"])
@@ -216,7 +219,7 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
         if a.get("ghost"):
             arc_txt += " Arc ini boleh memunculkan Hantu Kenari lewat langkah silent 'ghost'."
     else:
-        arc_txt = f"PREMIS EPISODE INI: {premise or 'Bebas, berpusat pada Bayu.'}"
+        arc_txt = f"PREMIS EPISODE INI: {premise or f'Bebas, berpusat pada {lead_name}.'}"
     system = (
         "Kamu penulis naskah serial kartun komedi YouTube berbahasa Indonesia. Tulis naskah ORISINAL, lucu, natural, "
         "dengan dialog sehari-hari yang hidup (bukan bahasa baku/terjemahan). Jangan menjiplak karya/channel lain. "
@@ -242,7 +245,7 @@ Pemeran cadangan yang sudah pernah muncul: {', '.join(used_backup) or '-'}
 {arc_txt}
 
 KETENTUAN:
-- Tokoh utama Bayu: dia muncul di setiap scene dialog dan punya dialog terbanyak. Karakter harus ingat kejadian lalu (lihat INGATAN) dan bersikap konsisten.
+- Tokoh utama {lead_name}: dia muncul di setiap scene dialog dan punya dialog terbanyak. Karakter harus ingat kejadian lalu (lihat INGATAN) dan bersikap konsisten.
 - Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi beberapa adegan SILENT PENDEK (reaksi, jalan, hantu, gag visual) YANG SELALU PUNYA CARD + CAPTION + SFX — jangan ada jeda musik-saja atau hening di pergantian scene.
 - Struktur: 2-4 scene dialog + 3-6 scene silent (kind "silent", tiap scene silent 4-8 langkah, TOTAL 8-12 detik, WAJIB "card" seperti "SORE HARINYA..." dan minimal satu langkah caption + sfx) = 6-12 scene. JANGAN membuat satu scene silent/transisi lebih dari 12 detik. Boleh "intro" singkat (maks 8 detik, ada caption) dan "after" singkat (maks 4 detik, ada sfx) setelah baris dialog. Di setiap pindah scene harus ada suara (dialog, sfx, atau kartu caption), bukan musik saja.
 - {STEPS_DOC}
@@ -258,7 +261,7 @@ KETENTUAN:
 - "enter": true pada baris pertama tokoh yang masuk ke scene di tengah adegan; "exit": true jika tokoh pergi setelah baris itu.
 - time: "day" atau "night". card (opsional) = teks transisi pendek seperti "SORE HARINYA..." sebelum scene.
 - ANTI-SPOILER: kalau ada hantu, judul/yt_title/thumb_text/recap/hook JANGAN menyebut hantu/kunti/setan atau apa yang terjadi (contoh terlarang: 'Dikejar Hantu'). Buat misterius tapi samar ("SIAPA ITU??", "Penontonnya Nambah Satu??"). Scene 0 (pembuka) dan momen short TIDAK BOLEH memperlihatkan hantu; di pembuka cukup bayangannya: {{"do":"fx","kind":"ghost_shadow","dur":4,"x0":1700,"x1":200,"sfx":"ghost_reveal"}}. Hantu baru muncul utuh di tengah episode.
-- {_opener_rule(ep_num)}
+- {opener_rule}
 - EKSPRESI SESUAI LOGIKA ADEGAN (dicek bot produser, wajah senyum di adegan seram = DITOLAK): lari -> emo "strain" (ngos-ngosan) atau "scared"; ada hantu / adegan seram / tegang -> "scared", "shock" atau "worried", JANGAN "happy"/"smug"/"normal"/"talk". Senyum hanya di momen lucu/senang; kalau di adegan seram ada momen lucu yang memang boleh senyum, tulis "beat": "joke" di baris itu.
 - LARI = PINDAH TEMPAT SUNGGUHAN: pakai langkah run (direction + distance >= 900) di shot wide, lalu scene berikutnya di LATAR LAIN dengan "run_continuation": true dan langkah run ke arah yang sama. Dilarang lari di tempat.
 - SUARA HATI / LAMUNAN (gaya Tekotok): baris yang hanya dipikirkan tokoh tulis "inner": true (mulut tertutup, subtitle "(dalam hati)"); pakai 1-2 kali per episode untuk lamunan lucu.
@@ -282,8 +285,8 @@ SKEMA JSON:
  "memory": [{{"who": "id", "remembers": "..."}}], "relations": [{{"a": "id", "b": "id", "note": "..."}}], "events": ["..."],
  "short": {{"scene": 0, "from_line": 0, "to_line": 2, "hook": "..."}},
  "scenes": [
-  {{"set": "id latar", "time": "day", "card": "", "cast": ["bayu", "..."], "intro": [langkah silent opsional],
-    "lines": [{{"who": "bayu", "text": "...", "emo": "happy", "gesture": "phone_r", "dir": "...", "sfx": "", "enter": false, "exit": false, "after": [langkah silent opsional]}}]}},
+  {{"set": "id latar", "time": "day", "card": "", "cast": ["{lead}", "..."], "intro": [langkah silent opsional],
+    "lines": [{{"who": "{lead}", "text": "...", "emo": "happy", "gesture": "phone_r", "dir": "...", "sfx": "", "enter": false, "exit": false, "after": [langkah silent opsional]}}]}},
   {{"kind": "silent", "set": "id latar", "time": "night", "mood": "fun|spooky", "card": "SEMENTARA ITU...", "cast": ["id", "..."], "steps": [langkah silent], "lines": []}}
  ]}}
 """
@@ -331,6 +334,7 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
     import drama_auto_stage as ST
     cfg, roster = load("config.json"), {c["id"] for c in load("roster.json")["cast"]}
     allowed = (set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))) & roster & set(R.CAST)
+    lead = cfg.get("lead_character", "bayu")
     sets = set(_places(cfg))
     errs = []
     for k in ("title", "yt_title", "thumb_text", "description", "summary", "scenes"):
@@ -366,8 +370,8 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         who = {l.get("who") for l in lines}
         if len(who | set(sc.get("cast", []))) > 3:
             errs.append(f"scene {si}: more than 3 characters on screen (max 3; split the scene)")
-        if "bayu" not in who:
-            errs.append(f"scene {si}: Bayu must appear")
+        if lead not in who:
+            errs.append(f"scene {si}: {lead} must appear")
         for li, l in enumerate(lines):
             w = l.get("who")
             if w not in allowed:
@@ -384,8 +388,8 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         errs.append(f"need {lo}-{hi} dialogue lines, got {n}")
     if len(cast) > cfg.get("max_cast_per_episode", 5) + 1:
         errs.append(f"too many speaking characters: {sorted(cast)}")
-    if nb and max(nb, key=nb.get) != "bayu":
-        errs.append("Bayu must have the most lines")
+    if nb and max(nb, key=nb.get) != lead:
+        errs.append(f"{lead} must have the most lines")
     try:   # satpam reviewer rules: every described action is staged; continuity; no unexplained extras
         import drama_satpam as SP
         names = {c["id"]: c["name"] for c in load("roster.json")["cast"]}
@@ -394,7 +398,8 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         errs.append(f"satpam check error: {type(e).__name__}")
     try:   # t859u: Bayu's opener changes every episode (no 'penonton... rekor baru' formula)
         import drama_openers as OP
-        errs += OP.problems(OP.first_bayu_line(ep), OP.recent_openers(4, before=ep.get("id")))
+        if lead == "bayu":
+            errs += OP.problems(OP.first_bayu_line(ep), OP.recent_openers(4, before=ep.get("id")))
     except Exception:  # noqa
         pass
     try:
@@ -446,7 +451,7 @@ def sanitize(ep: dict) -> dict:
             stepw = [x.get("who") for x in sc.get("steps") or [] if isinstance(x, dict)]
             reac = [r for x in sc.get("steps") or [] if isinstance(x, dict) for r in (x.get("reactors") or [])]
             ids = [c for c in dict.fromkeys(extra + stepw + reac) if c in R.CAST][:3]
-            sc["cast"] = ids or ["bayu"]
+            sc["cast"] = ids or [load("config.json").get("lead_character", "bayu")]
             ST.prepare_silent_scene(sc, EMOS, gestures)
         else:
             sc["cast"] = list(dict.fromkeys(spoken + extra))[:3]

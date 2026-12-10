@@ -352,15 +352,13 @@ jobs:
       - name: Picu produksi berikutnya
         env:
           GH_TOKEN: ${{ github.token }}
-          CHAIN_PAT: ${{ secrets.CHAIN_PAT }}
           VSTATUS: ${{ needs.voices.outputs.status }}
           RSTATUS: ${{ needs.render.outputs.status }}
           RRESULT: ${{ needs.render.result }}
           REPO: ${{ github.repository }}
-          NEXT_REPO: kikiehhh/nicolas-projek
           MODE: ${{ needs.plan.outputs.mode }}
         run: |
-          set -uo pipefail
+          set -euo pipefail
           S="${RSTATUS:-$VSTATUS}"
           NEXT_MODE=full; NEXT_CHAIN=true
           # chaintest: proves the chain without producing (next run = mode plan, chain off, so it stops there)
@@ -374,10 +372,27 @@ jobs:
           echo "$WHY"
           for i in 1 2 3; do
             gh workflow run drama_yt.yml -R "$REPO" -f task=produce -f mode=$NEXT_MODE -f gated=true -f chain=$NEXT_CHAIN && break
+            if [ "$i" = 3 ]; then exit 1; fi
             sleep 15
           done
-          # optional: kick the next project too (needs a PAT secret CHAIN_PAT; GITHUB_TOKEN cannot reach other repos)
-          if [ -n "${CHAIN_PAT:-}" ]; then
-            GH_TOKEN="$CHAIN_PAT" gh api "repos/$NEXT_REPO/dispatches" -f event_type=chain-produce >/dev/null 2>&1 \
-              && echo "kick $NEXT_REPO" || echo "::warning::kick $NEXT_REPO gagal"
+
+      - name: Check relay credentials
+        if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && needs.render.result == 'success' && needs.render.outputs.status == 'ready' }}
+        id: relay
+        env:
+          RELAY_TOKEN: ${{ secrets.GH_PAT || secrets.CHAIN_PAT }}
+        run: |
+          if [ -n "$RELAY_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::GH_PAT is unavailable; the downstream schedule will continue independently."
           fi
+
+      - name: Send production relay
+        if: ${{ !cancelled() && steps.relay.outputs.enabled == 'true' }}
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GH_PAT || secrets.CHAIN_PAT }}
+          repository: kikiehhh/nicolas-projek
+          event-type: chain-produce
+          client-payload: '{"source":"${{ github.repository }}","run_id":"${{ github.run_id }}"}'

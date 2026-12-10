@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -1063,7 +1064,13 @@ def main():
             log("time budget used -> render next run"); break
         try:
             import drama_auto_review
-            qa = finish_episode(epid, num, ep, roster, cfg, a.offline)
+            published_ids = {row.get("episode_id") for row in pub.get("videos", [])}
+            short_backlog = sum(
+                1 for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
+                and Path(name).stem not in published_ids
+            )
+            qa = finish_episode(epid, num, ep, roster, cfg, a.offline,
+                                make_short=short_backlog < int(cfg.get("max_short_backlog", 10)))
         except SatpamHold as e:
             ep["status"] = "held"
             ep["held_reasons"] = e.reasons[:12]
