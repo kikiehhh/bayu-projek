@@ -676,6 +676,64 @@ class SatpamHold(RuntimeError):
         self.reasons = reasons
 
 
+def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True):
+    try:   # Short/Reel cut from the funny moment (no TTS); failure must never block the episode
+        import drama_auto_short as SH
+        sp = OUT / f"short_{out_id}.mp4"
+        info = SH.make_short(ep, pub_n, mp4, marks, sp, log=log)
+        hook = info["hook"].title()
+        sid = f"short_{out_id}"
+        smeta = dict(episode_id=sid, source_episode=epid if write_meta else out_id, kind="short",
+                     title=f"{hook} | {_SER.info(cfg)['series']} Eps. {pub_n} #Shorts"[:100],
+                     description=(f"{ep['description']}\n\nEpisode lengkap: {{FULL_URL}}\n\n"
+                                  + _SER.info(cfg)["short_about"] + "\n#Shorts " + _SER.info(cfg)["hashtags"] + " #kartunlucu"),
+                     tags=list(dict.fromkeys(["Shorts"] + list(_SER.info(cfg)["series_tags"])[:1] + ["kartun lucu", "komedi indonesia"]
+                                             + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
+                     playlist=_SER.info(cfg)["short_playlist"], window=info)
+        jsave(A / "meta" / f"{sid}.json", smeta)
+        return sp
+    except Exception as e:  # noqa
+        log(f"  WARN short not made: {type(e).__name__}: {e}")
+    return None
+
+
+def refill_shorts(assets, pub, cfg):
+    published = {row["episode_id"] for row in pub.get("videos", [])}
+    ready = {Path(name).stem for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)}
+    available = int(cfg.get("max_short_backlog", 10)) - len(ready - published)
+    if available <= 0:
+        return
+    from tempfile import TemporaryDirectory
+
+    episodes = sorted(
+        (Path(name).stem for name in assets if re.fullmatch(r"ep[0-9]+[.]mp4", name)),
+        key=lambda episode: int(episode[2:]),
+    )
+    for epid in episodes:
+        sid = f"short_{epid}"
+        if sid in ready or sid in published or EN.is_withdrawn(epid, cfg, pub):
+            continue
+        script = EPS / f"{epid}.json"
+        marks = f"{epid}_marks.json"
+        if not script.is_file() or marks not in assets:
+            continue
+        with TemporaryDirectory(prefix="short-refill-") as directory:
+            folder = Path(directory)
+            gh("release", "download", QUEUE_TAG, "-p", f"{epid}.mp4",
+               "-p", marks, "-D", directory)
+            short = make_episode_short(
+                epid, epid, jload(script), EN.public_eps_number(epid, cfg=cfg, pub=pub),
+                cfg, folder / f"{epid}.mp4", folder / marks,
+            )
+            if short is None:
+                continue
+            gh("release", "upload", QUEUE_TAG, str(short), "--clobber")
+            assets.add(short.name)
+            available -= 1
+            if available <= 0:
+                break
+
+
 def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True, make_short=True):
     import importlib
     import drama_audio_qa as QA
@@ -861,26 +919,8 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         jsave(A / "meta" / f"{epid}.json", meta)
     else:
         jsave(A / "meta" / f"{out_id}.json", dict(meta, episode_id=out_id, source_episode=epid, kind="fixed"))
-    short_file = None
-    try:   # Short/Reel cut from the funny moment (no TTS); failure must never block the episode
-        if not make_short:
-            raise RuntimeError("short skipped for repair render")
-        import drama_auto_short as SH
-        sp = OUT / f"short_{out_id}.mp4"
-        info = SH.make_short(ep, pub_n, mp4, OUT / f"{out_id}_marks.json", sp, log=log)
-        hook = info["hook"].title()
-        sid = f"short_{out_id}"
-        smeta = dict(episode_id=sid, source_episode=epid if write_meta else out_id, kind="short",
-                     title=f"{hook} | {_SER.info(cfg)['series']} Eps. {pub_n} #Shorts"[:100],
-                     description=(f"{ep['description']}\n\nEpisode lengkap: {{FULL_URL}}\n\n"
-                                  + _SER.info(cfg)["short_about"] + "\n#Shorts " + _SER.info(cfg)["hashtags"] + " #kartunlucu"),
-                     tags=list(dict.fromkeys(["Shorts"] + list(_SER.info(cfg)["series_tags"])[:1] + ["kartun lucu", "komedi indonesia"]
-                                             + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
-                     playlist=_SER.info(cfg)["short_playlist"], window=info)
-        jsave(A / "meta" / f"{sid}.json", smeta)
-        short_file = sp
-    except Exception as e:  # noqa
-        log(f"  WARN short not made: {type(e).__name__}: {e}")
+    short_file = make_episode_short(epid, out_id, ep, pub_n, cfg, mp4,
+                                    OUT / f"{out_id}_marks.json", write_meta) if make_short else None
     if not offline:
         dest = OUT / f"{out_id}_thumb.png"
         if Path(thumb).resolve() != dest.resolve():
@@ -888,9 +928,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         gh("release", "upload", QUEUE_TAG, str(mp4), str(dest), "--clobber")
         if (OUT / f"{out_id}_marks.json").exists():   # for the publish-time vision gate
             gh("release", "upload", QUEUE_TAG, str(OUT / f"{out_id}_marks.json"), "--clobber", check=False)
-        if short_file and write_meta:
-            gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
-        elif short_file:
+        if short_file:
             gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
         log(f"  {out_id} queued in release {QUEUE_TAG}")
     return qa
@@ -967,6 +1005,11 @@ def main():
     pub = jload(A / "published.json", {"videos": []})
     next_episode = EN.next_full_episode(pub, cfg)
     assets = queue_assets(a.offline)
+    if not (a.offline or a.no_render or a.plan_only or a.rerender):
+        try:
+            refill_shorts(assets, pub, cfg)
+        except Exception as exc:
+            log(f"Short reserve refill deferred: {type(exc).__name__}: {exc}")
     elog = jload(A / "episodes_log.json")
     budget = int(cfg.get("tts_max_requests_per_run", 18))
     summary = []
