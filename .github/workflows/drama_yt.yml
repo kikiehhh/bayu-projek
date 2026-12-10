@@ -187,7 +187,7 @@ jobs:
   render:
     name: "3 · Render & Fisika + QA produser"
     needs: [plan, voices]
-    if: always() && (needs.plan.outputs.mode == 'rerender' || (needs.voices.result == 'success' && needs.plan.outputs.mode == 'full' && (needs.voices.outputs.status == 'voiced' || needs.voices.outputs.status == 'held' || needs.voices.outputs.status == 'review_deferred')))
+    if: always() && (needs.plan.outputs.mode == 'rerender' || (needs.voices.result == 'success' && needs.plan.outputs.mode == 'full' && (needs.voices.outputs.status == 'voiced' || needs.voices.outputs.status == 'held' || needs.voices.outputs.status == 'review_deferred' || needs.voices.outputs.status == 'backlog_full')))
     runs-on: ubuntu-latest
     timeout-minutes: 330
     concurrency:
