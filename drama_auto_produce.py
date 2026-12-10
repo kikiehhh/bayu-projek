@@ -77,9 +77,8 @@ def queue_assets(offline=False) -> set[str]:
         return set()
     try:
         return {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets")).get("assets", [])}
-    except Exception as e:  # noqa
-        log("WARN cannot list queue:", e)
-        return set()
+    except Exception as exc:
+        raise RuntimeError(f"Cannot verify reserve capacity in {QUEUE_TAG}; retry production later.") from exc
 
 
 # ------------------------------------------------------------------ episode -> renderer format
