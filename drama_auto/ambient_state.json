@@ -25,6 +25,71 @@
             "abu"
           ]
         ]
+      },
+      {
+        "epid": "ep16",
+        "used": [
+          [
+            "tikus",
+            "putih"
+          ],
+          [
+            "kecoa",
+            "coklat_muda"
+          ],
+          [
+            "cicak",
+            "hijau_muda"
+          ],
+          [
+            "tikus",
+            "abu"
+          ],
+          [
+            "cicak",
+            "coklat"
+          ],
+          [
+            "cicak",
+            "hijau_muda"
+          ],
+          [
+            "burung",
+            "pipit"
+          ],
+          [
+            "burung",
+            "gagak"
+          ],
+          [
+            "kucing",
+            "belang_tiga"
+          ],
+          [
+            "rumput",
+            "ilalang"
+          ],
+          [
+            "rumput",
+            "rumput"
+          ],
+          [
+            "kecoa",
+            "hitam"
+          ],
+          [
+            "cicak",
+            "hijau_muda"
+          ],
+          [
+            "cicak",
+            "coklat"
+          ],
+          [
+            "cicak",
+            "abu"
+          ]
+        ]
       }
     ]
   },

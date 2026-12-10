@@ -515,6 +515,42 @@
       },
       "public_episode": 13,
       "url": "https://youtu.be/nkoSU4gAKt0"
+    },
+    {
+      "id": "ep16",
+      "title": "Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan...",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "kunti",
+        "udin",
+        "suzuki",
+        "darmi"
+      ],
+      "sets": [
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "gedung_tua",
+        "depan_gedung_tua",
+        "depan_gedung_tua",
+        "jalan",
+        "angkot_dalam",
+        "kos_teras"
+      ],
+      "summary": "Hantu gedung tua ternyata hanya ingin gedungnya tidak berisik, dan dia penasaran dengan live Bayu. Ia malah jadi penonton dan subscriber. Mas Suzuki menjemput Bayu dan Udin; di kos Udin akhirnya mendapat tiga Chocolatos lalu ketiduran. TAMAT.",
+      "cliffhanger": "",
+      "facts": [
+        "Hantu Gedung Tua ternyata jadi penonton dan subscriber Bayu Vlog.",
+        "Udin mendapat tiga Chocolatos.",
+        "Channel Bayu naik ke sembilan belas subscriber."
+      ],
+      "arc": {
+        "id": "arc_udin",
+        "title": "Udin & Angkot Goyang",
+        "index": 5,
+        "total": 5
+      }
     }
   ]
 }
