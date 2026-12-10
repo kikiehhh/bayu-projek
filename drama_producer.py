@@ -117,15 +117,19 @@ _DEAD = set()   # models that answered 404 in this process (not offered on this 
 def _gemini_json(parts, system, log=log_default, models=None, temperature=0.1):
     import drama_keys
     from drama_auto_writer import _post, extract_json
-    keys = drama_keys.gemini_keys()
+    preferred = os.environ.get("DRAMA_KEY_POOL", "").split(",")
+    keys = drama_keys.gemini_keys(preferred)
     if not keys:
         raise RuntimeError("no GEMINI_API_KEY* in env")
     models = models or ("gemini-3.5-flash", "gemini-2.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-2.0-flash")
     errs = []
+    cooled = drama_keys.cooled_pairs()
     for model in models:
         if model in _DEAD:
             continue
         for kv, key in keys:
+            if (model, kv) in cooled:
+                continue
             try:
                 d = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                           {"systemInstruction": {"parts": [{"text": system}]},
@@ -138,6 +142,9 @@ def _gemini_json(parts, system, log=log_default, models=None, temperature=0.1):
                 return extract_json(txt) if not txt.strip().startswith("{") else json.loads(txt)
             except urllib.error.HTTPError as e:
                 errs.append(f"{model}/{kv}:HTTP{e.code}")
+                if e.code == 429:
+                    cooled.add((model, kv))
+                    drama_keys.mark_exhausted(model, kv)
                 if e.code == 404:
                     _DEAD.add(model)
                     break
@@ -145,7 +152,7 @@ def _gemini_json(parts, system, log=log_default, models=None, temperature=0.1):
             except Exception as e:  # noqa
                 errs.append(f"{model}/{kv}:{type(e).__name__}")
                 continue
-    raise RuntimeError("producer LLM unavailable: " + "; ".join(errs[:6]))
+    raise RuntimeError("producer LLM unavailable: " + ("; ".join(dict.fromkeys(errs[:6])) or "no model/key outside quota cooldown"))
 
 
 LAST_ERRS = []
