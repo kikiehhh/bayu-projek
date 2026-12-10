@@ -83,34 +83,36 @@
       "steps": [
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 5.0,
-          "wait": false,
+          "emo": "normal",
+          "sfx": "ghost_reveal",
+          "kind": "ghost_shadow",
           "x0": 150,
           "x1": 900,
           "y": 990,
-          "scale": 1.35,
-          "sfx": "ghost_reveal"
+          "wait": false,
+          "scale": 1.35
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "udin",
           "emo": "scared",
-          "dur": 1.6,
           "gesture": "clasp",
           "sfx": "heartbeat"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "shock"
         },
         {
           "do": "caption",
-          "text": "??",
-          "dur": 2.2
+          "dur": 2.2,
+          "emo": "normal",
+          "text": "??"
         }
       ],
       "lines": [],
@@ -265,34 +267,37 @@
       "steps": [
         {
           "do": "caption",
-          "text": "HANTUNYA SIBUK SENDIRI...",
           "dur": 2.4,
-          "sfx": "pop"
+          "emo": "normal",
+          "sfx": "pop",
+          "text": "HANTUNYA SIBUK SENDIRI..."
         },
         {
           "do": "react",
+          "dur": 2.0,
           "who": "kunti",
           "emo": "happy",
-          "dur": 2.0,
           "gesture": "phone_r",
           "sfx": "giggle"
         },
         {
           "do": "caption",
-          "text": "NONTON SIARAN ULANG BAYU VLOG",
-          "dur": 2.6
+          "dur": 2.6,
+          "emo": "normal",
+          "text": "NONTON SIARAN ULANG BAYU VLOG"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "kunti",
           "emo": "smug",
-          "dur": 1.6,
           "gesture": "phone_r",
           "sfx": "ding"
         }
       ],
       "lines": [],
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_02"
     },
     {
       "set": "gedung_tua",
@@ -416,53 +421,48 @@
       "steps": [
         {
           "do": "caption",
-          "text": "KABUR DARI GEDUNG TUA...",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "KABUR DARI GEDUNG TUA..."
         },
         {
           "do": "fx",
-          "kind": "angkot_pass",
           "dur": 3.6,
-          "wait": true,
+          "emo": "normal",
+          "sfx": "brake",
+          "kind": "angkot_pass",
           "x0": 2700,
           "x1": 980,
           "y": 1040,
-          "ease": "out",
-          "sfx": "brake"
+          "wait": true,
+          "ease": "out"
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "center",
           "dur": 1.8,
+          "who": "udin",
+          "emo": "worried",
           "sfx": "thump",
-          "emo": "worried"
+          "to": "center"
         },
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "right",
           "dur": 1.6,
-          "emo": "worried"
-        },
-        {
-          "do": "walk",
-          "who": "bayu",
-          "to": "left",
-          "dur": 1.6,
-          "emo": "worried"
-        },
-        {
-          "do": "react",
           "who": "suzuki",
           "emo": "worried",
-          "dur": 1.4,
-          "gesture": "wave_r",
-          "sfx": "horn"
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 1.6,
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         }
       ],
       "lines": [],
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "managing-mischief"
     },
     {
       "set": "depan_gedung_tua",
@@ -552,7 +552,8 @@
           ]
         }
       ],
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_03"
     },
     {
       "kind": "silent",
@@ -564,36 +565,41 @@
       "steps": [
         {
           "do": "caption",
-          "text": "PULANG KE GANG KENARI...",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "PULANG KE GANG KENARI..."
         },
         {
           "do": "fx",
-          "kind": "angkot_pass",
           "dur": 3.4,
-          "wait": true,
+          "emo": "normal",
+          "sfx": "horn",
+          "kind": "angkot_pass",
           "x0": -800,
           "x1": 2800,
           "y": 1040,
-          "sfx": "horn"
+          "wait": true
         },
         {
           "do": "music",
+          "dur": 3.6,
+          "emo": "normal",
           "track": "dj_koplo_mabuk",
-          "label": "",
           "gain": 0.9,
           "mode": "pass",
-          "dur": 3.6,
+          "label": "",
           "wait": false,
           "offset": 0.0
         },
         {
           "do": "caption",
-          "text": "VOLUME SETENGAH MENTOK",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "VOLUME SETENGAH MENTOK"
         }
       ],
-      "lines": []
+      "lines": [],
+      "music": "silly-boy"
     },
     {
       "set": "angkot_dalam",
@@ -877,11 +883,12 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "bgm_night_01"
     }
   ],
   "id": "ep16",
-  "status": "voiced",
+  "status": "held",
   "final": true,
   "arc": {
     "id": "arc_udin",
@@ -892,5 +899,8 @@
   "written_wita": "2026-12-02 23:30",
   "author": "owner arc (BT-40)",
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(b) (b) suzuki is standing on unwalkable ground in depan_gedung_tua (x=-27,y=1000) for 0.2s at 114.9s"
+  ]
 }
