@@ -611,6 +611,36 @@
       "voice_style": "Kamu hantu dokter laki-laki tua yang menyeramkan; suara berat, dalam, dingin dan datar seperti dokter yang lelah, bicara sangat pelan dengan jeda panjang, lalu membentak menggema di kata terakhir. Membuat merinding, tidak lucu.",
       "props": [],
       "ghost": true
+    },
+    {
+      "id": "jago",
+      "name": "Bang Jago",
+      "tier": "backup",
+      "age": 52,
+      "role": "Mantan komandan terminal, kini pensiun dan jual nasi uduk; kawan lama Nicol",
+      "bio": "Pria 52 tahun bertubuh besar, kepala plontos, kumis tebal, jaket kulit hitam lusuh. Dulu komandan terminal yang disegani, sekarang jual nasi uduk. Bicara pelan dan berat, jarang senyum, tapi diam-diam lembut; takut istri dan panci.",
+      "catchphrases": [
+        "Dulu kami dorong truk, masa motor nggak bisa.",
+        "Sangarnya nggak pensiun."
+      ],
+      "voice": "Orus",
+      "voice_style": "Cowok Jakarta umur lima puluhan, suara berat dalam, bicara pelan dan berwibawa, jeda panjang, humor kering.",
+      "props": []
+    },
+    {
+      "id": "kardi",
+      "name": "Kardi",
+      "tier": "backup",
+      "age": 45,
+      "role": "Mantan penagih pasar, kini tukang jamu keliling; kawan lama Nicol",
+      "bio": "Pria 45 tahun gempal, rambut cepak, kaos loreng, bawa termos jamu. Dulu penagih pasar, sekarang tukang jamu. Ramah, heboh, suka memeluk orang, selalu menyebut kangen.",
+      "catchphrases": [
+        "Kangen setengah mati!",
+        "Yang pegang botol, bukan golok."
+      ],
+      "voice": "Sadaltager",
+      "voice_style": "Cowok umur empat puluhan, suara ramah dan heboh, cepat, logat Jawa-Jakarta, suka tertawa.",
+      "props": []
     }
   ]
 }
