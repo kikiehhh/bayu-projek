@@ -72,14 +72,14 @@ def next_arc_slot(ep_num: int, cfg: dict, log=print, llm_fn=None):
     arc = None
     if manual and llm_fn:
         try:
-            arc = generate_arc(llm_fn, premise=manual[0], log=log)
+            arc = generate_arc(llm_fn, premise=manual[0], log=log, cfg=cfg)
             used_prem.append(manual[0])
         except Exception as e:  # noqa
             log(f"  WARN could not plan owner premise ({type(e).__name__}); using the bank")
     if arc is None:
         if len(unused) < LOW_BANK and llm_fn:
             try:
-                g = generate_arc(llm_fn, log=log)
+                g = generate_arc(llm_fn, log=log, cfg=cfg)
                 st.setdefault("generated", []).append(g)
                 unused.append(g)
                 log(f"  bank low ({len(unused) - 1} left): generated new arc '{g['title']}'")
@@ -87,6 +87,8 @@ def next_arc_slot(ep_num: int, cfg: dict, log=print, llm_fn=None):
                 log(f"  WARN arc generation failed ({type(e).__name__}); continuing with the bank")
         if not unused:
             # last resort: recycle the oldest completed arc as 'season 2' (never stop the series)
+            if not bank:
+                raise RuntimeError("No arc available; next production run can retry generation.")
             old = bank[0]
             unused = [dict(old, id=old["id"] + f"r{len(st['completed'])}",
                            title=old["title"] + " (Musim Baru)", logline="Versi baru dari: " + old["logline"])]
@@ -108,22 +110,26 @@ ARC_SCHEMA = ('{"id": "arcNN", "title": "judul arc singkat", "eps": 3 atau 4, "l
               '"sets": ["id latar yang dipakai"], "ghost": true/false, "new_cast": ["id pemeran cadangan baru, boleh kosong"]}')
 
 
-def generate_arc(llm_fn, premise: str | None = None, log=print) -> dict:
+def generate_arc(llm_fn, premise: str | None = None, log=print, cfg=None) -> dict:
     b = bible()
     st = arcs_state()
     places = "; ".join(f"{p['id']} ({p['name']})" for p in b.get("places", []))
     done = "; ".join(c["title"] for c in st.get("completed", [])[-12:])
     timeline = " | ".join(t["event"] for t in b.get("timeline", [])[-8:])
     rels = "; ".join(f"{k}: {v}" for k, v in list(b.get("relations", {}).items())[:12])
+    cfg = cfg or {}
+    lead = cfg.get("lead_character", "bayu").capitalize()
+    series = cfg.get("series", "Bayu Vlog")
     system = "Kamu penulis serial kartun komedi keluarga Indonesia. Balas HANYA JSON valid."
-    user = f"""Rancang SATU arc cerita baru (3-4 episode, TAMAT di episode terakhir) untuk serial Bayu Vlog.
+    user = f"""Rancang SATU arc cerita baru (3-4 episode, TAMAT di episode terakhir) untuk serial {series}.
+ATURAN SERIAL: {cfg.get("notes_for_writer", "")}
 DUNIA: {b.get('setting', '')}
 TEMPAT (id): {places}
 HUBUNGAN: {rels}
 KEJADIAN TERAKHIR: {timeline}
 ARC YANG SUDAH PERNAH ADA (jangan diulang): {done or '-'}
 {('IDE DARI PEMILIK: ' + premise) if premise else 'Pilih ide segar yang masuk akal di dunia ini: konflik kecil sehari-hari, uji nyali/tempat baru, tamu baru, lomba, salah paham, kerja sambilan, dsb.'}
-Syarat: tokoh utama Bayu; lucu, bersih, ramah keluarga, orisinal; pakai tempat dari daftar (variasikan, jangan hanya di kos); \
+Syarat: tokoh utama {lead}; lucu, bersih, ramah keluarga, orisinal; pakai tempat dari daftar (variasikan, jangan hanya di kos); \
 tiap episode punya tujuan jelas yang menyambung ke episode berikutnya; episode terakhir menyelesaikan masalah.
 Skema: {ARC_SCHEMA}"""
     txt = llm_fn(system, user, log)
