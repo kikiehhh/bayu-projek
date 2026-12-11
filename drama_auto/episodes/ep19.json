@@ -331,7 +331,7 @@
             {
               "do": "walk",
               "who": "suster_ngesot",
-              "to": "left",
+              "to": "right",
               "dur": 2.4,
               "sfx": "creak"
             }
@@ -394,8 +394,9 @@
       ],
       "mood": "spooky",
       "pos": {
-        "iqbal": 420,
-        "bayu": 760
+        "bayu": 380,
+        "iqbal": 960,
+        "suster_ngesot": 1540
       },
       "face_rest": "scared",
       "music": "bgm_mystery_05"
@@ -442,9 +443,9 @@
       "lines": [],
       "run_continuation": true,
       "pos": {
-        "bayu": 1350,
-        "iqbal": 1650,
-        "suster_ngesot": 2050
+        "bayu": 520,
+        "iqbal": 1020,
+        "suster_ngesot": 1520
       },
       "face_rest": "scared",
       "music": "bgm_mystery_05"
@@ -466,7 +467,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1000.0,
+          "distance": 800,
           "with": [
             "iqbal"
           ]
@@ -509,8 +510,8 @@
       "lines": [],
       "run_continuation": true,
       "pos": {
-        "bayu": 1500,
-        "iqbal": 1800
+        "bayu": 1250,
+        "iqbal": 1680
       },
       "face_rest": "scared",
       "music": "bgm_mystery_05"
