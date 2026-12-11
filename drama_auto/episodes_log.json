@@ -519,7 +519,7 @@
     {
       "id": "ep16",
       "title": "Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan...",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "kunti",
@@ -550,7 +550,9 @@
         "title": "Udin & Angkot Goyang",
         "index": 5,
         "total": 5
-      }
+      },
+      "public_episode": 14,
+      "url": "https://youtu.be/yNPYyUGm73I"
     }
   ]
 }
