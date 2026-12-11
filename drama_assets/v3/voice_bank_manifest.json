@@ -399,6 +399,21 @@
    ],
    "voice": "Alnilam"
   },
+  "0bd0226771265574908e": {
+   "character": "iqbal",
+   "duration": 2.52,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_d63070dc07dbcbb0.wav"
+   ],
+   "legacy_file": "line_d63070dc07dbcbb0.wav",
+   "style": "berbisik ke HP, girang",
+   "text": "Tapi lagunya enak. Aku rekam, ah.",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Achird"
+  },
   "0c131159bec3e0b422f3": {
    "character": "bayu",
    "duration": 2.0,
@@ -445,6 +460,21 @@
     "ep17#s6"
    ],
    "voice": "Fenrir"
+  },
+  "0e3680964abfa91b24ef": {
+   "character": "udin",
+   "duration": 4.9,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_5ccc204a5afb6013.wav"
+   ],
+   "legacy_file": "line_5ccc204a5afb6013.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "BANG NICOL, UDIN BISA TIDUR DI SINI. ENAK, GOYANG-GOYANG.",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Alnilam"
   },
   "0efedee55a7924022337": {
    "character": "kunti",
@@ -509,6 +539,21 @@
     "ep07#s5"
    ],
    "voice": "Fenrir"
+  },
+  "100bbd39a8c9784c8415": {
+   "character": "suzuki",
+   "duration": 3.18,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_6ac5c91727117090.wav"
+   ],
+   "legacy_file": "line_6ac5c91727117090.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "OH, KIRI! BILANG DARI TADI, CONG!",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Sadachbia"
   },
   "1138727d44fd048759b9": {
    "character": "darmi",
@@ -1096,6 +1141,21 @@
     "ep16#s4"
    ],
    "voice": "Fenrir"
+  },
+  "1eb3ed94b4571c11a3cd": {
+   "character": "nicol",
+   "duration": 2.79,
+   "emotion": "normal",
+   "files": [
+    "ep18/line_1aa743fcc0ed4cfc.wav"
+   ],
+   "legacy_file": "line_1aa743fcc0ed4cfc.wav",
+   "style": "berat, pusing",
+   "text": "Makasih. Kuping gue masih dangdutan.",
+   "uses": [
+    "ep18#s6"
+   ],
+   "voice": "Algieba"
   },
   "1edc5ece5d4f3174dc3f": {
    "character": "bayu",
@@ -2177,6 +2237,21 @@
    ],
    "voice": "Alnilam"
   },
+  "3e5df3c798f77e44bab7": {
+   "character": "iqbal",
+   "duration": 3.8,
+   "emotion": "angry",
+   "files": [
+    "ep18/line_59ed95b61bc39aa2.wav"
+   ],
+   "legacy_file": "line_59ed95b61bc39aa2.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "BUKAN TURUN! BARU! B, A, R, U!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Achird"
+  },
   "3f3e8d62cb0efb65eda8": {
    "character": "dewi",
    "duration": 3.1,
@@ -2224,6 +2299,21 @@
     "ep15#s8"
    ],
    "voice": "Fenrir"
+  },
+  "3fdf7069d8e6a558efc5": {
+   "character": "suzuki",
+   "duration": 5.45,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_abfbf3564e4cd60f.wav"
+   ],
+   "legacy_file": "line_abfbf3564e4cd60f.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "Hari ini lagu baru, Cong! Funkot Kentongan, seratus tujuh puluh delapan BPM!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Sadachbia"
   },
   "404dacca893272948d48": {
    "character": "bayu",
@@ -2414,6 +2504,21 @@
     "ep05#s5"
    ],
    "voice": "Fenrir"
+  },
+  "471cc67f8997bc404a6b": {
+   "character": "nicol",
+   "duration": 5.34,
+   "emotion": "angry",
+   "files": [
+    "ep18/line_e1a2af731a4049a2.wav"
+   ],
+   "legacy_file": "line_e1a2af731a4049a2.wav",
+   "style": "suara hati, pelan dan heboh di dalam kepala",
+   "text": "Sabar. Calon driver harus sabar. Bintang lima, Nicol. Bintang lima.",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Algieba"
   },
   "475056fdf8f2eb8b5b91": {
    "character": "dewi",
@@ -2714,6 +2819,21 @@
    ],
    "voice": "Achird"
   },
+  "4f030f9858d5416ed35b": {
+   "character": "iqbal",
+   "duration": 2.33,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_7c08ab09c187fad2.wav"
+   ],
+   "legacy_file": "line_7c08ab09c187fad2.wav",
+   "style": "takjub",
+   "text": "Angkotnya mundur lebih cepat dari majunya!",
+   "uses": [
+    "ep18#s1"
+   ],
+   "voice": "Achird"
+  },
   "4f6f5dad6282d65a58c4": {
    "character": "bayu",
    "duration": 2.41,
@@ -2729,6 +2849,21 @@
     "ep08#s4"
    ],
    "voice": "Fenrir"
+  },
+  "4fa424bb29a018252b39": {
+   "character": "nicol",
+   "duration": 3.62,
+   "emotion": "normal",
+   "files": [
+    "ep18/line_4bc393c1e51a3ab1.wav"
+   ],
+   "legacy_file": "line_4bc393c1e51a3ab1.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, suara hati, pelan dan heboh di dalam kepala",
+   "text": "Anak ini bisa tidur di tengah konser. Gue iri.",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Algieba"
   },
   "5027fcab4070a678323a": {
    "character": "bayu",
@@ -2873,6 +3008,36 @@
    ],
    "voice": "Achird"
   },
+  "52b7740f5dc4e394d32e": {
+   "character": "nicol",
+   "duration": 2.77,
+   "emotion": "angry",
+   "files": [
+    "ep18/line_757cd0dadc384b84.wav"
+   ],
+   "legacy_file": "line_757cd0dadc384b84.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "MAS! POLRES DI DEPAN! KIRI!",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Algieba"
+  },
+  "52f25605f2216a5f12dd": {
+   "character": "iqbal",
+   "duration": 4.21,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_d0753d835ad48f1c.wav"
+   ],
+   "legacy_file": "line_d0753d835ad48f1c.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, suara hati, pelan dan heboh di dalam kepala",
+   "text": "Kalau telingaku rusak, statistik pendengaranku turun empat puluh persen.",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Achird"
+  },
   "53d9b12c4d7ac8844634": {
    "character": "udin",
    "duration": 3.66,
@@ -2888,6 +3053,21 @@
     "ep12#s9"
    ],
    "voice": "Alnilam"
+  },
+  "53da11dd90b7884cb6f4": {
+   "character": "iqbal",
+   "duration": 4.27,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_7604f35a341a7ea2.wav"
+   ],
+   "legacy_file": "line_7604f35a341a7ea2.wav",
+   "style": "ramah, cepat",
+   "text": "Bang, nomorku sudah aku kasih. Butuh edit pas foto latar merah, aku bisa!",
+   "uses": [
+    "ep18#s6"
+   ],
+   "voice": "Achird"
   },
   "557297e31b3bd68b7cbe": {
    "character": "bayu",
@@ -3094,6 +3274,21 @@
     "ep06#s5"
    ],
    "voice": "Fenrir"
+  },
+  "5bc005599f74e1119837": {
+   "character": "iqbal",
+   "duration": 2.92,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_6c07f8c427303b94.wav"
+   ],
+   "legacy_file": "line_6c07f8c427303b94.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "MAS! INI LAGUNYA BARU? AKU SUKA YANG BARU!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Achird"
   },
   "5c2f6bb352cb78420770": {
    "character": "udin",
@@ -3444,6 +3639,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "660b0247e4b089cff3b6": {
+   "character": "suzuki",
+   "duration": 3.05,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_3c6eff3fd347e83b.wav"
+   ],
+   "legacy_file": "line_3c6eff3fd347e83b.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "HAH? KIRI-KIRI-KIRI? LAGU APA ITU, CONG?",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Sadachbia"
+  },
   "6624c0246721b9e2b1cb": {
    "character": "bayu",
    "duration": 2.82,
@@ -3584,6 +3794,21 @@
     "ep17#s3"
    ],
    "voice": "Sulafat"
+  },
+  "6c866fd9c1847c535679": {
+   "character": "nicol",
+   "duration": 4.38,
+   "emotion": "normal",
+   "files": [
+    "ep18/line_7fb69b13563bbc4d.wav"
+   ],
+   "legacy_file": "line_7fb69b13563bbc4d.wav",
+   "style": "berat, pendek",
+   "text": "Gue yang ke polres. Bikin SKCK.",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Algieba"
   },
   "6cc63d70571fdbd8e79e": {
    "character": "darmi",
@@ -3917,6 +4142,21 @@
     "ep03#s3"
    ],
    "voice": "Pulcherrima"
+  },
+  "77239cc6143988eb3853": {
+   "character": "nicol",
+   "duration": 2.87,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_b5534a8ae89b5b61.wav"
+   ],
+   "legacy_file": "line_b5534a8ae89b5b61.wav",
+   "style": "suara hati, pelan dan heboh di dalam kepala",
+   "text": "Kenapa gue jadi khawatir sama bocah-bocah ini?",
+   "uses": [
+    "ep18#s6"
+   ],
+   "voice": "Algieba"
   },
   "77534d9ed7fc4d8625af": {
    "character": "bayu",
@@ -4517,6 +4757,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "891aff28c498bc41d912": {
+   "character": "nicol",
+   "duration": 4.25,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_31b295b0d1f8abad.wav"
+   ],
+   "legacy_file": "line_31b295b0d1f8abad.wav",
+   "style": "berat, serius, khawatir",
+   "text": "Kalian... hati-hati di rumah sakit. Jangan aneh-aneh.",
+   "uses": [
+    "ep18#s6"
+   ],
+   "voice": "Algieba"
+  },
   "89762dc5b538bbcbb4b6": {
    "character": "udin",
    "duration": 5.11,
@@ -4564,6 +4819,21 @@
     "ep12#s1"
    ],
    "voice": "Fenrir"
+  },
+  "89d3d1e7371f37a44226": {
+   "character": "iqbal",
+   "duration": 2.87,
+   "emotion": "scared",
+   "files": [
+    "ep18/line_1c3b49ce50d827d7.wav"
+   ],
+   "legacy_file": "line_1c3b49ce50d827d7.wav",
+   "style": "suara bergetar",
+   "text": "Peluang kita pulang tanpa angkot... nol persen.",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Achird"
   },
   "8b1960d6a001b10bff1b": {
    "character": "darmi",
@@ -4802,6 +5072,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "9400f32dad5049fbd4ce": {
+   "character": "suzuki",
+   "duration": 5.04,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_592513830a6b2d71.wav"
+   ],
+   "legacy_file": "line_592513830a6b2d71.wav",
+   "style": "polos ngakak, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "Bâ'na mukanya kayak yang mau ditangkep, Cong, bukan yang mau bikin surat!",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Sadachbia"
+  },
   "94acc40d49a9dc3c88d0": {
    "character": "bayu",
    "duration": 2.08,
@@ -5008,6 +5293,21 @@
     "ep10#s4"
    ],
    "voice": "Autonoe"
+  },
+  "98c3472ddc5d5d684d04": {
+   "character": "udin",
+   "duration": 4.42,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_8f2add2b3abcb584.wav"
+   ],
+   "legacy_file": "line_8f2add2b3abcb584.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
+   "text": "Bang... lampunya tinggal satu. Rumah sakitnya juga ngantuk.",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Alnilam"
   },
   "98f3a285506584725e02": {
    "character": "gondo",
@@ -5217,6 +5517,36 @@
    ],
    "voice": "Fenrir"
   },
+  "9c637500a5c589800390": {
+   "character": "suzuki",
+   "duration": 4.25,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_5c6e312522e7700c.wav"
+   ],
+   "legacy_file": "line_5c6e312522e7700c.wav",
+   "style": "energik, keras, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "Maaaaf, Cong! Remnya kalah sama bass! Naik, naik!",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Sadachbia"
+  },
+  "9ccf2a49cc960f3b3a20": {
+   "character": "suzuki",
+   "duration": 2.06,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_05f59a642c184296.wav"
+   ],
+   "legacy_file": "line_05f59a642c184296.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "SIAP, CONG! ENGKOK GEDEIN!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Sadachbia"
+  },
   "9cfb67c2a2bf393d2a45": {
    "character": "darmi",
    "duration": 2.6,
@@ -5295,6 +5625,21 @@
     "ep09#s1"
    ],
    "voice": "Fenrir"
+  },
+  "9e29c1011f1b2b29916e": {
+   "character": "nicol",
+   "duration": 1.94,
+   "emotion": "angry",
+   "files": [
+    "ep18/line_df2fe5be0fb784f2.wav"
+   ],
+   "legacy_file": "line_df2fe5be0fb784f2.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "KIRI! BERHENTI! STOP!",
+   "uses": [
+    "ep18#s5"
+   ],
+   "voice": "Algieba"
   },
   "9e5bb025b821d2d866cc": {
    "character": "nicol",
@@ -5532,6 +5877,21 @@
     "ep15#s5"
    ],
    "voice": "Vindemiatrix"
+  },
+  "a6a515a97299f46c0a0d": {
+   "character": "suzuki",
+   "duration": 1.85,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_2381e500bd04ee11.wav"
+   ],
+   "legacy_file": "line_2381e500bd04ee11.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "HAH? BÂ'NA MAU TURUN?",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Sadachbia"
   },
   "a732e0b70d2c76591490": {
    "character": "udin",
@@ -5944,6 +6304,21 @@
     "ep14#s9"
    ],
    "voice": "Alnilam"
+  },
+  "aff4e7755c15881fbeee": {
+   "character": "nicol",
+   "duration": 2.25,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_3e12bb3959d50c1f.wav"
+   ],
+   "legacy_file": "line_3e12bb3959d50c1f.wav",
+   "style": "datar, kering",
+   "text": "Gue pernah ditilang polisi. Nggak sengebut ini.",
+   "uses": [
+    "ep18#s1"
+   ],
+   "voice": "Algieba"
   },
   "b0e9f8cf51957e0f4c9e": {
    "character": "kunti",
@@ -6985,6 +7360,21 @@
    ],
    "voice": "Alnilam"
   },
+  "cf27dbdc2dea0c04e718": {
+   "character": "udin",
+   "duration": 3.37,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_e29fb8a834bbb379.wav"
+   ],
+   "legacy_file": "line_e29fb8a834bbb379.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, polos, takut",
+   "text": "Mas Suzuki kabur, Bang. Katanya ada setoran.",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Alnilam"
+  },
   "cf726a4ede777a8bd596": {
    "character": "udin",
    "duration": 1.84,
@@ -7109,6 +7499,21 @@
     "ep17#s4"
    ],
    "voice": "Alnilam"
+  },
+  "d5443c1747a693f367f1": {
+   "character": "iqbal",
+   "duration": 1.37,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_c6a68916d387643a.wav"
+   ],
+   "legacy_file": "line_c6a68916d387643a.wav",
+   "style": "panik",
+   "text": "Kak, Mas Suzuki mana?",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Achird"
   },
   "d5526523b8134538e335": {
    "character": "bayu",
@@ -7788,6 +8193,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "eb8b89bc77830fecfbe6": {
+   "character": "suzuki",
+   "duration": 3.16,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_73b3eb18dda7232c.wav"
+   ],
+   "legacy_file": "line_73b3eb18dda7232c.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "OH, BAYAR DULU? DUA PULUH RIBU, CONG!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Sadachbia"
+  },
   "eb9aecc3376dddd4ffd6": {
    "character": "bayu",
    "duration": 3.12,
@@ -8309,6 +8729,21 @@
     "ep09#s3"
    ],
    "voice": "Rasalgethi"
+  },
+  "fa68547b9c9ec0f51e8c": {
+   "character": "suzuki",
+   "duration": 5.64,
+   "emotion": "scared",
+   "files": [
+    "ep18/line_d5b2788acc5d29f2.wav"
+   ],
+   "legacy_file": "line_d5b2788acc5d29f2.wav",
+   "style": "panik, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "Polres? Engkok ta' salah apa-apa, Cong! SIM engkok lengkap... kayaknya.",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Sadachbia"
   },
   "faa5a69bc5d83e4c3571": {
    "character": "bayu",

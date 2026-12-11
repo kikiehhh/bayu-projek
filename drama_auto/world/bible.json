@@ -472,7 +472,8 @@
   "suzuki": {
    "memory": [
     "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti.",
-    "Menjemput Bayu dan Udin dari gedung tua; jadi sopir langganan."
+    "Menjemput Bayu dan Udin dari gedung tua; jadi sopir langganan.",
+    "Kelewatan menjemput lalu mundur; menurunkan Nicol di polres."
    ],
    "wants": "jadi DJ jalanan paling terkenal se-Konoha",
    "fears": "angkotnya mogok di tengah lagu",
@@ -566,7 +567,8 @@
   },
   "nicol": {
    "memory": [
-    "Kenalan dengan Bayu dan Iqbal di pos; lupa pas foto latar merah untuk SKCK."
+    "Kenalan dengan Bayu dan Iqbal di pos; lupa pas foto latar merah untuk SKCK.",
+    "Berpesan pada Bayu, Udin dan Iqbal untuk hati-hati di rumah sakit."
    ],
    "wants": "",
    "fears": "",
@@ -627,7 +629,8 @@
   },
   "iqbal": {
    "memory": [
-    "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen."
+    "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen.",
+    "Merekam lagu funkot Mas Suzuki di HP."
    ],
    "wants": "mencoba semua hal baru dan naik rank",
    "fears": "hantu, gelap, rumah sakit malam",
@@ -688,7 +691,9 @@
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
   "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
   "nicol|udin": "Abang-adik dari terminal; Udin langsung memeluknya.",
-  "bayu|kunti": "Hantu gedung tua sekarang penonton setia live Bayu."
+  "bayu|kunti": "Hantu gedung tua sekarang penonton setia live Bayu.",
+  "nicol|suzuki": "Nicol menahan sabar di angkot yang musiknya mentok.",
+  "iqbal|suzuki": "Iqbal suka lagu baru Suzuki dan merekamnya."
  },
  "timeline": [
   {
@@ -814,6 +819,18 @@
   {
    "ep": "ep17",
    "event": "Bayu dan Iqbal kenalan dengan Nicol di pos depan Komplek Diamond."
+  },
+  {
+   "ep": "ep18",
+   "event": "Angkot Suzuki mundur menjemput."
+  },
+  {
+   "ep": "ep18",
+   "event": "Nicol turun di polres untuk SKCK."
+  },
+  {
+   "ep": "ep18",
+   "event": "Tim tiba di gedung lama RS Harapan Kota."
   }
  ],
  "running_gags": [
@@ -837,15 +854,15 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 21,
+  "subs": 22,
   "live_viewers": [
-   3
+   5
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep17"
+  "last_ep": "ep18"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

@@ -590,6 +590,42 @@
         "index": 1,
         "total": 5
       }
+    },
+    {
+      "id": "ep18",
+      "title": "Angkotnya Kelewatan Terus Mundur, Musiknya Bikin Budek",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol",
+        "suzuki",
+        "udin"
+      ],
+      "sets": [
+        "pos_perbatasan",
+        "jalan_angkot",
+        "jalan_angkot",
+        "angkot_dalam",
+        "angkot_dalam",
+        "polres_skck",
+        "jalan",
+        "rumah_sakit",
+        "rs_lobi"
+      ],
+      "summary": "Angkot Suzuki mundur menjemput Bayu, Udin, Iqbal dan Nicol. Di dalam, Suzuki memutar funkot baru full volume sehingga semua salah dengar; Nicol turun di polres untuk SKCK dan berpesan agar mereka hati-hati. Malam hari mereka tiba di gedung lama RS Harapan Kota, Suzuki langsung kabur, dan di lobi terdengar suara seretan.",
+      "cliffhanger": "Bayangan yang lewat sambil duduk menyeret badan di lobi rumah sakit.",
+      "facts": [
+        "Suzuki selalu memutar lagu acak full volume di angkot; kali ini Funkot Kentongan Ronda.",
+        "Nicol turun di polres untuk bikin SKCK.",
+        "Suzuki meninggalkan mereka di rumah sakit karena 'ada setoran'."
+      ],
+      "arc": {
+        "id": "arc_rs",
+        "title": "Uji Nyali Rumah Sakit Harapan Kota",
+        "index": 2,
+        "total": 5
+      }
     }
   ]
 }

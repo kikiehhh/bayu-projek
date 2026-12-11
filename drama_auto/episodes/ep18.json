@@ -125,7 +125,8 @@
           "exit": false,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_comedy_02"
     },
     {
       "set": "jalan_angkot",
@@ -202,7 +203,8 @@
           "inner": true,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_03"
     },
     {
       "kind": "silent",
@@ -217,25 +219,36 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "SEMUA NAIK... UDIN SUDAH DULUAN DI"
+        },
+        {
           "do": "board",
+          "dur": 2.0,
           "who": "nicol",
-          "to": "pintu_geser",
-          "dur": 2.0
+          "emo": "normal",
+          "to": "pintu_geser"
         },
         {
           "do": "board",
+          "dur": 2.0,
           "who": "iqbal",
-          "to": "pintu_geser",
-          "dur": 2.0
+          "emo": "normal",
+          "to": "pintu_geser"
         },
         {
           "do": "board",
+          "dur": 2.0,
           "who": "bayu",
-          "to": "pintu_geser",
-          "dur": 2.0
+          "emo": "normal",
+          "to": "pintu_geser"
         }
       ],
-      "lines": []
+      "lines": [],
+      "music": "bgm_comedy_03"
     },
     {
       "set": "angkot_dalam",
@@ -602,7 +615,8 @@
           "exit": false,
           "inner": true
         }
-      ]
+      ],
+      "music": "bgm_comedy_04"
     },
     {
       "kind": "silent",
@@ -614,28 +628,32 @@
       "steps": [
         {
           "do": "caption",
-          "text": "ANGKOT GOYANG SEMPAT NYASAR TIGA KALI...",
           "dur": 2.4,
-          "sfx": "whoosh"
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "ANGKOT GOYANG SEMPAT NYASAR TIGA KALI..."
         },
         {
           "do": "fx",
-          "kind": "angkot_pass",
           "dur": 2.6,
-          "wait": true,
+          "emo": "normal",
+          "sfx": "horn",
+          "kind": "angkot_pass",
           "x0": -800,
           "x1": 2800,
           "y": 1040,
-          "sfx": "horn"
+          "wait": true
         },
         {
           "do": "caption",
-          "text": "...SAMPAI MALAM TIBA",
           "dur": 2.4,
-          "sfx": "crickets"
+          "emo": "normal",
+          "sfx": "crickets",
+          "text": "...SAMPAI MALAM TIBA"
         }
       ],
-      "lines": []
+      "lines": [],
+      "music": "bgm_comedy_04"
     },
     {
       "set": "rumah_sakit",
@@ -732,7 +750,8 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_04"
     },
     {
       "kind": "silent",
@@ -748,51 +767,55 @@
       "steps": [
         {
           "do": "music",
+          "dur": 0.0,
+          "emo": "normal",
           "track": "rs_horor_lorong",
-          "label": "",
           "gain": 0.7,
           "mode": "loop",
-          "dur": 0.0,
+          "label": "",
           "wait": false,
           "offset": 0.0
         },
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.6,
-          "wait": true,
-          "sfx": "hum"
+          "emo": "normal",
+          "sfx": "hum",
+          "kind": "flicker",
+          "wait": true
         },
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 4.2,
-          "wait": true,
-          "ghost": "suster_ngesot",
+          "emo": "normal",
+          "sfx": "creak",
+          "kind": "ghost_shadow",
           "x0": 1750,
           "x1": 300,
           "y": 990,
-          "sfx": "creak"
+          "wait": true,
+          "ghost": "suster_ngesot"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "iqbal",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "clasp",
           "sfx": "heartbeat"
         },
         {
           "do": "caption",
-          "text": "SRET... SRET...",
           "dur": 2.4,
-          "sfx": "creak"
+          "emo": "normal",
+          "sfx": "creak",
+          "text": "SRET... SRET..."
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "udin",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "shock",
           "sfx": "gulp"
         }
@@ -803,11 +826,12 @@
         "iqbal": 960,
         "udin": 1320
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_04"
     }
   ],
   "id": "ep18",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -819,5 +843,6 @@
   "author": "owner arc (t859u)",
   "cold_open": true,
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "thumb_layout": 2
 }
