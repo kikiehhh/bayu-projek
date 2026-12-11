@@ -431,6 +431,21 @@
    ],
    "voice": "Fenrir"
   },
+  "0d179a161925839a8865": {
+   "character": "bayu",
+   "duration": 3.75,
+   "emotion": "scared",
+   "files": [
+    "ep17/line_515078b732d94034.wav"
+   ],
+   "legacy_file": "line_515078b732d94034.wav",
+   "style": "berbisik, gemetar",
+   "text": "Din... kamu kenal abang yang tatonya banyak ini?",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Fenrir"
+  },
   "0efedee55a7924022337": {
    "character": "kunti",
    "duration": 2.35,
@@ -1512,6 +1527,21 @@
    ],
    "voice": "Iapetus"
   },
+  "2cc564ec99438ab31e32": {
+   "character": "udin",
+   "duration": 5.33,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_a838d5c2eeddceb6.wav"
+   ],
+   "legacy_file": "line_a838d5c2eeddceb6.wav",
+   "style": "polos, cepat setuju",
+   "text": "Udin... tiba-tiba sakit perut, Bang. Jadi boleh ke rumah sakit.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Alnilam"
+  },
   "2cc7d77fc5b2df79cccb": {
    "character": "dewi",
    "duration": 4.22,
@@ -2087,6 +2117,21 @@
    ],
    "voice": "Kore"
   },
+  "3d90df076c088595915d": {
+   "character": "udin",
+   "duration": 6.45,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_6462e178e332f957.wav"
+   ],
+   "legacy_file": "line_6462e178e332f957.wav",
+   "style": "",
+   "text": "Maaf, Bang. Udin laper. Terus Udin ke warkop, ketemu Bang Bayu.",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Alnilam"
+  },
   "3f3e8d62cb0efb65eda8": {
    "character": "dewi",
    "duration": 3.1,
@@ -2448,6 +2493,21 @@
    "text": "Mas, kali ini lagunya pelan aja ya. Perut Udin masih goyang.",
    "uses": [
     "ep16#s6"
+   ],
+   "voice": "Alnilam"
+  },
+  "4ba33e0dc679021d045e": {
+   "character": "udin",
+   "duration": 6.04,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_dafc509fd7237687.wav"
+   ],
+   "legacy_file": "line_dafc509fd7237687.wav",
+   "style": "polos, lambat",
+   "text": "Tapi Bang, kopinya keburu dingin. Udin sudah tiup tiga kali.",
+   "uses": [
+    "ep17#s1"
    ],
    "voice": "Alnilam"
   },
@@ -3245,6 +3305,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "64d7f38e16bfa5a3f5b7": {
+   "character": "bayu",
+   "duration": 2.87,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_c9e928db6c7b2977.wav"
+   ],
+   "legacy_file": "line_c9e928db6c7b2977.wav",
+   "style": "sopan tapi gemetar",
+   "text": "Bayu, Bang. Bayu Vlog. Boleh direkam?",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Fenrir"
+  },
   "64f959a32b2cb0e283bc": {
    "character": "dewi",
    "duration": 3.01,
@@ -3419,6 +3494,21 @@
     "ep03#s1"
    ],
    "voice": "Fenrir"
+  },
+  "6aefec7f6fe3db94650e": {
+   "character": "tari",
+   "duration": 3.15,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_c0f9a2ab69738c4f.wav"
+   ],
+   "legacy_file": "line_c0f9a2ab69738c4f.wav",
+   "style": "malu, medok, tertawa kecil",
+   "text": "Ndak, Mas! Jahe itu nama kucing saya.",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Sulafat"
   },
   "6cc63d70571fdbd8e79e": {
    "character": "darmi",
@@ -3881,6 +3971,21 @@
    ],
    "voice": "Fenrir"
   },
+  "7b6f412a70ed4034f579": {
+   "character": "udin",
+   "duration": 6.93,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_ada4db965e00ba01.wav"
+   ],
+   "legacy_file": "line_ada4db965e00ba01.wav",
+   "style": "",
+   "text": "Ini Bang Nicol, abangnya Udin dari terminal. Tadi pagi Udin yang temenin ke polres.",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Alnilam"
+  },
   "7bc4893e52f55fe26b20": {
    "character": "bayu",
    "duration": 4.46,
@@ -3976,6 +4081,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "7e48f1ec2acb62cb60a1": {
+   "character": "burhan",
+   "duration": 6.13,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_8dc5621e378abf94.wav"
+   ],
+   "legacy_file": "line_8dc5621e378abf94.wav",
+   "style": "santai, sok bijak",
+   "text": "Kopi Warkop Mbak Tari itu manjur. Bikin berani. Bikin melek juga.",
+   "uses": [
+    "ep17#s5"
+   ],
+   "voice": "Schedar"
+  },
   "7e6d99aaec3e412cf02c": {
    "character": "bayu",
    "duration": 7.04,
@@ -4055,6 +4175,21 @@
     "ep03#s3"
    ],
    "voice": "Callirrhoe"
+  },
+  "8109866067f05abe4d4c": {
+   "character": "udin",
+   "duration": 1.16,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_9629b5a5832feaf7.wav"
+   ],
+   "legacy_file": "line_9629b5a5832feaf7.wav",
+   "style": "girang, lambat",
+   "text": "Bang Nicol!",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Alnilam"
   },
   "815f92e4052712a07f13": {
    "character": "bayu",
@@ -4408,6 +4543,21 @@
    ],
    "voice": "Rasalgethi"
   },
+  "9073761408481a4a839a": {
+   "character": "burhan",
+   "duration": 4.99,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_22cdacf8b5eb1ced.wav"
+   ],
+   "legacy_file": "line_22cdacf8b5eb1ced.wav",
+   "style": "berat, ngantuk, ramah",
+   "text": "Nic, kopinya diminum. Mukamu tegang kayak mau sidang.",
+   "uses": [
+    "ep17#s5"
+   ],
+   "voice": "Schedar"
+  },
   "90ade445fa5773f4397d": {
    "character": "bayu",
    "duration": 3.17,
@@ -4421,6 +4571,21 @@
    "text": "Jadi... boleh numpang tinggal di kamar tiga kan, Bu?",
    "uses": [
     "ep09#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "912538ebd3a80f88136b": {
+   "character": "bayu",
+   "duration": 1.65,
+   "emotion": "angry",
+   "files": [
+    "ep17/line_65e0855ef76077e0.wav"
+   ],
+   "legacy_file": "line_65e0855ef76077e0.wav",
+   "style": "kesal, cepat",
+   "text": "Jangan dibandingin sama kucing!",
+   "uses": [
+    "ep17#s1"
    ],
    "voice": "Fenrir"
   },
@@ -4550,6 +4715,21 @@
     "ep08#s2"
    ],
    "voice": "Laomedeia"
+  },
+  "9620f35961ae1f766102": {
+   "character": "bayu",
+   "duration": 4.21,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_14a30f8334249e4c.wav"
+   ],
+   "legacy_file": "line_14a30f8334249e4c.wav",
+   "style": "membantu",
+   "text": "Bang, di dekat polres ada tukang foto kilat. Searah sama angkot kita!",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Fenrir"
   },
   "96a83636d9826b50bc97": {
    "character": "bayu",
@@ -4935,6 +5115,21 @@
    ],
    "voice": "Alnilam"
   },
+  "9de19e35a9c398d689dc": {
+   "character": "bayu",
+   "duration": 4.95,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_3f0f714b4037d6e5.wav"
+   ],
+   "legacy_file": "line_3f0f714b4037d6e5.wav",
+   "style": "semangat",
+   "text": "Sip! Tim baru: Bayu, Udin, Iqbal. Kita tunggu angkot di pos depan.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "9df5fdc2b5cfea920dca": {
    "character": "bayu",
    "duration": 4.13,
@@ -5062,6 +5257,21 @@
     "ep12#s9"
    ],
    "voice": "Fenrir"
+  },
+  "a1a56e9efdf1287a0b34": {
+   "character": "tari",
+   "duration": 5.11,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_5c33b837887dbeb6.wav"
+   ],
+   "legacy_file": "line_5c33b837887dbeb6.wav",
+   "style": "ramah, medok",
+   "text": "Wah, Mas Iqbal pintar. Mau coba menu baru? Kopi jahe kucing.",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Sulafat"
   },
   "a22a2eaf34c22fc56338": {
    "character": "bayu",
@@ -5380,6 +5590,21 @@
     "ep12#s1"
    ],
    "voice": "Fenrir"
+  },
+  "ad77234952edff0ae90e": {
+   "character": "udin",
+   "duration": 4.67,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_20e4c240eddf385c.wav"
+   ],
+   "legacy_file": "line_20e4c240eddf385c.wav",
+   "style": "polos bangga",
+   "text": "Lebih banyak kucingnya, Bang. Udin hitung dua puluh.",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Alnilam"
   },
   "ae6b8ee79be9259003c7": {
    "character": "rara",
@@ -6187,6 +6412,21 @@
    ],
    "voice": "Alnilam"
   },
+  "c1ee9654ec5fa1a076cd": {
+   "character": "bayu",
+   "duration": 2.92,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_7cd6e77f3b6fe433.wav"
+   ],
+   "legacy_file": "line_7cd6e77f3b6fe433.wav",
+   "style": "kaget senang",
+   "text": "Eh, kamu anak Blok C, kan? Yang rambutnya kayak Goku!",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Fenrir"
+  },
   "c28d4fa53890ba8689bc": {
    "character": "darmi",
    "duration": 4.11,
@@ -6296,6 +6536,21 @@
     "ep04#s1"
    ],
    "voice": "Rasalgethi"
+  },
+  "c43002098f879abaa87e": {
+   "character": "bayu",
+   "duration": 3.9,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_0f2e6ff20eb1fb01.wav"
+   ],
+   "legacy_file": "line_0f2e6ff20eb1fb01.wav",
+   "style": "girang",
+   "text": "Kamu penonton aku? Mbak Tari, catat! Ini penggemar!",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Fenrir"
   },
   "c43b78ba01a6dccbe485": {
    "character": "udin",
@@ -6456,6 +6711,36 @@
    ],
    "voice": "Vindemiatrix"
   },
+  "cb35c0fed659fcebc9ac": {
+   "character": "bayu",
+   "duration": 3.83,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_483c29a3f1699566.wav"
+   ],
+   "legacy_file": "line_483c29a3f1699566.wav",
+   "style": "panik heboh menahan tangan Udin, cepat",
+   "text": "STOP, Din! Kopinya jangan diminum dulu! Ini konten Ngopi Estetik!",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "cb959c8c27dad0d33cd5": {
+   "character": "bayu",
+   "duration": 2.25,
+   "emotion": "smug",
+   "files": [
+    "ep17/line_16c1b9b34b4aa6ad.wav"
+   ],
+   "legacy_file": "line_16c1b9b34b4aa6ad.wav",
+   "style": "merayu pelan",
+   "text": "Din... ada tiga Chocolatos.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "cbda5b071f364c618b16": {
    "character": "bayu",
    "duration": 5.12,
@@ -6600,6 +6885,21 @@
    ],
    "voice": "Fenrir"
   },
+  "d2eadcf53bb4eed61f9f": {
+   "character": "udin",
+   "duration": 3.08,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_89491e06044f70c5.wav"
+   ],
+   "legacy_file": "line_89491e06044f70c5.wav",
+   "style": "lambat, menguap",
+   "text": "Bang... Udin ngantuk dengar iklan.",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "d37f7d2a66831ce24f67": {
    "character": "suzuki",
    "duration": 3.13,
@@ -6614,6 +6914,21 @@
     "ep16#s6"
    ],
    "voice": "Sadachbia"
+  },
+  "d3d4d9c0df23c87da444": {
+   "character": "udin",
+   "duration": 5.51,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_4c1d6372bd4fc5c9.wav"
+   ],
+   "legacy_file": "line_4c1d6372bd4fc5c9.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, baru bangun, lambat, takut",
+   "text": "Udin nggak ikut. Bapak bilang jangan ke rumah sakit kalau nggak sakit.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Alnilam"
   },
   "d5526523b8134538e335": {
    "character": "bayu",
@@ -6757,6 +7072,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "dc01cf31352845ecc7dc": {
+   "character": "tari",
+   "duration": 6.91,
+   "emotion": "sad",
+   "files": [
+    "ep17/line_f99cc3f2c7601858.wav"
+   ],
+   "legacy_file": "line_f99cc3f2c7601858.wav",
+   "style": "lembut, medok Klaten, sedikit merajuk",
+   "text": "Mas Bayu, kopi itu saya bikin pakai hati. Kalau dingin, hati saya ikut dingin.",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Sulafat"
+  },
   "dd798a0b8830ec1cf725": {
    "character": "bayu",
    "duration": 3.74,
@@ -6788,6 +7118,21 @@
     "ep09#s3"
    ],
    "voice": "Rasalgethi"
+  },
+  "debf606ebb38ba93826e": {
+   "character": "bayu",
+   "duration": 4.7,
+   "emotion": "smug",
+   "files": [
+    "ep17/line_338728e837af210d.wav"
+   ],
+   "legacy_file": "line_338728e837af210d.wav",
+   "style": "pamer",
+   "text": "Tenang, Mbak Tari. Warkop Mbak masuk YouTube. Penonton saya sembilan belas!",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Fenrir"
   },
   "df7d5f90f40a1c590343": {
    "character": "bayu",
@@ -6931,6 +7276,36 @@
     "ep13#s5"
    ],
    "voice": "Sadachbia"
+  },
+  "e32b42a98794fbe38e98": {
+   "character": "bayu",
+   "duration": 3.96,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_e05049859198b1ec.wav"
+   ],
+   "legacy_file": "line_e05049859198b1ec.wav",
+   "style": "suara hati, pelan dan heboh di dalam kepala",
+   "text": "Rambutnya tinggi banget. Kalau naik angkot, pasti nyangkut di atap.",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "e32cba54ec3410cfb90f": {
+   "character": "tari",
+   "duration": 6.25,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_c4d32ce33bd476f2.wav"
+   ],
+   "legacy_file": "line_c4d32ce33bd476f2.wav",
+   "style": "manis, medok",
+   "text": "Ya sudah, saya bikinin baru. Gratis... asal warkop saya disebut tiga kali.",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Sulafat"
   },
   "e37fc83e204baebd563f": {
    "character": "bayu",
@@ -7184,6 +7559,21 @@
    "text": "Sumpah, Mbak, ini murni manajemen profesional berbasis konten!",
    "uses": [
     "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "eacfc7cf9ed951b89df6": {
+   "character": "bayu",
+   "duration": 4.39,
+   "emotion": "smug",
+   "files": [
+    "ep17/line_303985885ae86add.wav"
+   ],
+   "legacy_file": "line_303985885ae86add.wav",
+   "style": "sok berani",
+   "text": "Bal, malam ini aku live uji nyali di gedung lama Rumah Sakit Harapan Kota. Ikut?",
+   "uses": [
+    "ep17#s4"
    ],
    "voice": "Fenrir"
   },
@@ -7522,6 +7912,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "f60034e84fa01af749ad": {
+   "character": "tari",
+   "duration": 4.48,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_739152982d0add9c.wav"
+   ],
+   "legacy_file": "line_739152982d0add9c.wav",
+   "style": "polos, medok",
+   "text": "Sembilan belas itu... sama kayak jumlah kucing di gang belakang, nggih?",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Sulafat"
+  },
   "f612e95422aa6e0ba8e1": {
    "character": "dewi",
    "duration": 3.14,
@@ -7537,6 +7942,21 @@
     "ep07#s5"
    ],
    "voice": "Laomedeia"
+  },
+  "f67082aa80444d40bcc2": {
+   "character": "bayu",
+   "duration": 2.41,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_8b464e8092ad7711.wav"
+   ],
+   "legacy_file": "line_8b464e8092ad7711.wav",
+   "style": "super cepat seperti iklan radio",
+   "text": "Warkop Mbak Tari! Warkop Mbak Tari! Warkop Mbak Tari!",
+   "uses": [
+    "ep17#s1"
+   ],
+   "voice": "Fenrir"
   },
   "f6f84216515961ef6c71": {
    "character": "bayu",
