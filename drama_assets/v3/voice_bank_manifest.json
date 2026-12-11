@@ -1397,6 +1397,21 @@
    ],
    "voice": "Fenrir"
   },
+  "274f1dd928e04fbd512d": {
+   "character": "bayu",
+   "duration": 3.42,
+   "emotion": "happy",
+   "files": [
+    "ep18/line_3c49523a2b4d35f3.wav"
+   ],
+   "legacy_file": "line_3c49523a2b4d35f3.wav",
+   "style": "tulus",
+   "text": "Semangat, Bang! Kalau SKCK-nya jadi, kabarin kami!",
+   "uses": [
+    "ep18#s6"
+   ],
+   "voice": "Fenrir"
+  },
   "2782bb6829de92127cde": {
    "character": "bayu",
    "duration": 3.46,
@@ -3288,6 +3303,21 @@
    ],
    "voice": "Callirrhoe"
   },
+  "6300a6c722b0bf7a8071": {
+   "character": "bayu",
+   "duration": 1.9,
+   "emotion": "angry",
+   "files": [
+    "ep18/line_cf67b011da7df28c.wav"
+   ],
+   "legacy_file": "line_cf67b011da7df28c.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "KECILIN, MAS! BUKAN GEDEIN!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "6353cadd8c3245069502": {
    "character": "bayu",
    "duration": 7.34,
@@ -3413,6 +3443,21 @@
     "ep03#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "6624c0246721b9e2b1cb": {
+   "character": "bayu",
+   "duration": 2.82,
+   "emotion": "shock",
+   "files": [
+    "ep18/line_1b23ca4d4d99533a.wav"
+   ],
+   "legacy_file": "line_1b23ca4d4d99533a.wav",
+   "style": "berteriak sambil melambai heboh",
+   "text": "MUNDUR, MAS! MUNDUR! Kami di sini!",
+   "uses": [
+    "ep18#s1"
+   ],
+   "voice": "Fenrir"
   },
   "665ca6c10fa41dffa76b": {
    "character": "bayu",
@@ -4298,6 +4343,21 @@
    ],
    "voice": "Algieba"
   },
+  "82021547032fb90b332a": {
+   "character": "bayu",
+   "duration": 6.76,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_6069df1ea0dc0244.wav"
+   ],
+   "legacy_file": "line_6069df1ea0dc0244.wav",
+   "style": "berbisik tegang",
+   "text": "Guys, kita live. Rumah Sakit Harapan Kota. Gedung lamanya sudah lima tahun ditutup.",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Fenrir"
+  },
   "827b5369f8acda0f2d77": {
    "character": "karto",
    "duration": 4.1,
@@ -4313,6 +4373,21 @@
     "ep08#s4"
    ],
    "voice": "Rasalgethi"
+  },
+  "84710e361b918f4f7c06": {
+   "character": "bayu",
+   "duration": 1.96,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_a0a2e2d31b472963.wav"
+   ],
+   "legacy_file": "line_a0a2e2d31b472963.wav",
+   "style": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+   "text": "MAS! KECILIN DIKIT VOLUMENYA!",
+   "uses": [
+    "ep18#s4"
+   ],
+   "voice": "Fenrir"
   },
   "84bd45c346f6fd86871a": {
    "character": "darmi",
@@ -7713,6 +7788,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "eb9aecc3376dddd4ffd6": {
+   "character": "bayu",
+   "duration": 3.12,
+   "emotion": "normal",
+   "files": [
+    "ep18/line_4300eaae061b330e.wav"
+   ],
+   "legacy_file": "line_4300eaae061b330e.wav",
+   "style": "santai",
+   "text": "Mas, ke Rumah Sakit Harapan Kota. Lewat polres dulu.",
+   "uses": [
+    "ep18#s2"
+   ],
+   "voice": "Fenrir"
+  },
   "eba6185f58b13e1e3aaa": {
    "character": "bayu",
    "duration": 4.57,
@@ -7935,6 +8025,21 @@
     "ep03#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "f3842b0a50131f0da058": {
+   "character": "bayu",
+   "duration": 4.37,
+   "emotion": "worried",
+   "files": [
+    "ep18/line_be5e1bc52e193c3f.wav"
+   ],
+   "legacy_file": "line_be5e1bc52e193c3f.wav",
+   "style": "sok tenang, suara goyah",
+   "text": "Tenang. Masuk lobi, live sepuluh menit, terus pulang.",
+   "uses": [
+    "ep18#s8"
+   ],
+   "voice": "Fenrir"
   },
   "f3b40944a0b329b85b35": {
    "character": "udin",
