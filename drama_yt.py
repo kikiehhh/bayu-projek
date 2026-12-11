@@ -616,9 +616,6 @@ def camera(S, t):
     """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
     post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
-    # Fixed shot per acted scene, including dialogue and chase transitions.
-    if S.get("kind") == "scene":
-        return (W / 2, H / 2, 1.0), (1.0, 0.0, 0.0, 0.0), False
     allc = S["cams"]
     idx = [i for i, c in enumerate(allc) if c[0] <= t + 1e-6]
     moving = False
