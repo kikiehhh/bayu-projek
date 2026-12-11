@@ -15,26 +15,43 @@ def _global_index(ep: dict, scene: int, line: int) -> int:
     return sum(len(s.get("lines") or []) for s in ep["scenes"][:scene]) + line
 
 
-def pick_window(ep: dict, marks: dict, max_s: float = 18.0, min_s: float = 12.0):   # Loki v1 audit: Shorts ~15 s
+def pick_window(ep: dict, marks: dict, max_s: float = 33.0, min_s: float = 27.0):
+    """Prefer a complete exchange around the chosen hook, leaving the payoff out."""
     lines = marks["lines"]
-    sh = ep.get("short")
-    if sh:
-        a = _global_index(ep, sh["scene"], sh["from_line"])
-        b = _global_index(ep, sh["scene"], sh["to_line"])
-    else:  # fallback: the middle of the dialogue-heaviest scene
-        si = max(range(len(ep["scenes"])), key=lambda i: len(ep["scenes"][i].get("lines") or []))
-        n = len(ep["scenes"][si].get("lines") or [])
-        a = _global_index(ep, si, max(0, n // 2 - 1))
-        b = min(len(lines) - 1, a + 3)
-    a, b = max(0, min(a, len(lines) - 1)), max(0, min(b, len(lines) - 1))
-    t0, t1 = lines[a]["t0"] - 1.0, lines[b]["t1"] + 1.4
-    while t1 - t0 > max_s and b > a:
-        b -= 1
-        t1 = lines[b]["t1"] + 1.4
-    while t1 - t0 < min_s and b + 1 < len(lines):
-        b += 1
-        t1 = lines[b]["t1"] + 1.4
-    return max(0.0, t0), min(marks["total"], t1)
+    if not lines:
+        raise ValueError("No dialogue timestamps for Short")
+    sh = ep.get("short") or {}
+    scenes = ep["scenes"]
+    dialogue = [i for i, scene in enumerate(scenes) if scene.get("lines")]
+    stop = len(lines)
+    if len(dialogue) > 1:
+        cutoff = _global_index(ep, dialogue[-1], 0)
+        if 0 < cutoff < stop and lines[cutoff-1]["t1"] >= min_s:
+            stop = cutoff
+    si = sh.get("scene", -1)
+    if not isinstance(si, int) or not 0 <= si < len(scenes):
+        si = max(dialogue[:-1] or dialogue, key=lambda i: len(scenes[i]["lines"])) if dialogue else 0
+    anchor = _global_index(ep, si, int(sh.get("from_line", 0)))
+    if not 0 <= anchor < stop:
+        anchor = stop // 2
+    end = min(stop-1, max(anchor, _global_index(ep, si, int(sh.get("to_line", 0)))))
+    target = min(max_s, max(min_s, 30.0))
+    choices = []
+    for i in range(stop):
+        start = max(0., lines[i]["t0"] - .45, lines[i-1]["t1"] if i else 0.)
+        for j in range(i, stop):
+            finish = min(marks["total"], lines[j]["t1"] + .65,
+                         lines[j+1]["t0"] if j+1 < len(lines) else marks["total"])
+            dur = finish - start
+            if dur > max_s:
+                break
+            if dur > 0:
+                gap = max(i-end, anchor-j, 0)
+                score = (dur < min_s, gap, not i <= anchor <= j, abs(dur-target), abs(j-end))
+                choices.append((score,start,finish))
+    if not choices:
+        raise ValueError("No complete dialogue fits the Short")
+    return min(choices)[1:]
 
 
 def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log=print) -> dict:
