@@ -514,7 +514,9 @@
    "personality": "kalem, introvert, tapi kepoan"
   },
   "tari": {
-   "memory": [],
+   "memory": [
+    "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis."
+   ],
    "wants": "warkopnya rame dan kucing-kucing kenyang",
    "fears": "orang kota yang galak",
    "personality": "ramah banget, medok Klaten, suka kucing; PEMILIK TETAP Warkop Mbak Tari (warung_kopi)",
@@ -563,7 +565,9 @@
    "personality": "nakal banget, suka nendang bola sembarangan"
   },
   "nicol": {
-   "memory": [],
+   "memory": [
+    "Kenalan dengan Bayu dan Iqbal di pos; lupa pas foto latar merah untuk SKCK."
+   ],
    "wants": "",
    "fears": "",
    "personality": "Mantan preman muka sangar hatinya lembut & kocak, punya suara hati (monolog batin) kontras (di luar tenang/sanggar, di batin panik/curhat ala Tekotok), takut sama Sarah (istrinya), mau hidup jujur jadi tukang ojek."
@@ -622,7 +626,9 @@
    "personality": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari."
   },
   "iqbal": {
-   "memory": [],
+   "memory": [
+    "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen."
+   ],
    "wants": "mencoba semua hal baru dan naik rank",
    "fears": "hantu, gelap, rumah sakit malam",
    "personality": "18 tahun, gamer anak Blok C Komplek Diamond; rambut Goku, kacamata keren, sneakers; ceria, ramah, pintar (statistik & peluang dalam persen), suka hal baru, PENAKUT.",
@@ -676,12 +682,12 @@
   "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
   "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
   "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber",
-  "bayu|iqbal": "Iqbal anggota tetap tim uji nyali Bayu; ahli statistik dan strategi, penakut.",
+  "bayu|iqbal": "Anggota tim baru; Iqbal suka statistik channel Bayu.",
   "iqbal|udin": "Sama-sama penakut; Iqbal suka menghitung, Udin suka tidur.",
-  "bayu|nicol": "Kenal di pos depan Komplek Diamond; Nicol menolong mereka dari RS Harapan Kota (bukan order) tapi menolak jadi bintang tamu.",
+  "bayu|nicol": "Baru kenal; Bayu takut tapi pengin bikin konten, Nicol menolak direkam.",
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
   "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
-  "nicol|udin": "Abang-adik dari terminal; Udin akan jadi penumpang order pertama Nicol (Nicol Eps 2).",
+  "nicol|udin": "Abang-adik dari terminal; Udin langsung memeluknya.",
   "bayu|kunti": "Hantu gedung tua sekarang penonton setia live Bayu."
  },
  "timeline": [
@@ -800,6 +806,14 @@
   {
    "ep": "ep16",
    "event": "Udin resmi jadi partner konten Bayu."
+  },
+  {
+   "ep": "ep17",
+   "event": "Iqbal bergabung dengan Bayu dan Udin."
+  },
+  {
+   "ep": "ep17",
+   "event": "Bayu dan Iqbal kenalan dengan Nicol di pos depan Komplek Diamond."
   }
  ],
  "running_gags": [
@@ -823,16 +837,15 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 19,
+  "subs": 21,
   "live_viewers": [
-   4,
-   12
+   3
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep16"
+  "last_ep": "ep17"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

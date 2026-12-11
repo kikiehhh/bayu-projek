@@ -805,7 +805,7 @@
     }
   ],
   "id": "ep17",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -818,7 +818,5 @@
   "cold_open": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": [
-    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ]
+  "thumb_layout": 1
 }
