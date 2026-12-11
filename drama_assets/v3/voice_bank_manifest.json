@@ -2149,7 +2149,7 @@
   },
   "3d90df076c088595915d": {
    "character": "udin",
-   "duration": 6.45,
+   "duration": 6.71,
    "emotion": "worried",
    "files": [
     "ep17/line_6462e178e332f957.wav"
@@ -4018,7 +4018,7 @@
   },
   "7b6f412a70ed4034f579": {
    "character": "udin",
-   "duration": 6.93,
+   "duration": 8.4,
    "emotion": "normal",
    "files": [
     "ep17/line_ada4db965e00ba01.wav"
@@ -4238,7 +4238,7 @@
   },
   "8109866067f05abe4d4c": {
    "character": "udin",
-   "duration": 1.16,
+   "duration": 0.85,
    "emotion": "happy",
    "files": [
     "ep17/line_9629b5a5832feaf7.wav"
@@ -5762,7 +5762,7 @@
   },
   "aeb20b8aaee01c61c03a": {
    "character": "nicol",
-   "duration": 2.36,
+   "duration": 2.74,
    "emotion": "shock",
    "files": [
     "ep17/line_2072f45e3a0f8194.wav"
