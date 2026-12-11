@@ -127,3 +127,46 @@ def test_key_pool_order(monkeypatch):
     names = drama_keys.gemini_key_names(["GEMINI_API_KEY_6", "GEMINI_API_KEY_4"])
     assert names[0] == "GEMINI_API_KEY_6" and "GEMINI_API_KEY_4" not in names   # unset keys are ignored
     assert set(names) == {"GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_6"}   # overflow = the rest
+
+
+def test_temporary_quota_walks_full_pool_before_wait(monkeypatch):
+    keys = ["GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
+    events = []
+    def respond(*args, keyvar, **kwargs):
+        events.append(keyvar)
+        G.LAST_HTTP = 429
+        return len(events) == 4
+    monkeypatch.setattr(G, "LAST_DELAY", drama_keys.quota_delay("retry in 3.5s"))
+    monkeypatch.setattr(G, "tts", respond)
+    assert G.tts_rotate("p", "Puck", "unused", keys, _sleep=events.append)
+    assert events == [*keys, 4, keys[0]]
+    assert not drama_keys.cooled_pairs()
+
+
+def test_only_last_key_works(monkeypatch):
+    names = ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(1, 13)]
+    for name in names:
+        monkeypatch.setenv(name, "test-" + name)
+    for prefs in (names[2:7], names[7:9], []):
+        G.DEAD_PAIRS.clear()
+        keys = drama_keys.gemini_key_names(prefs)
+        calls = []
+        def respond(*args, keyvar, **kwargs):
+            calls.append(keyvar)
+            G.LAST_HTTP = 429
+            return keyvar == names[0]
+        monkeypatch.setattr(G, "tts", respond)
+        assert G.tts_rotate("p", "v", "unused", keys, _sleep=lambda _: pytest.fail("early wait"))
+        assert calls == keys
+
+
+def test_guard_ignores_text_limits_and_checks_reserve(tmp_path, monkeypatch):
+    from tools.satpam_guard import all_keys_cooled
+    keys = ["GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
+    drama_keys.mark_exhausted(G.tts_models()[0], keys[0])
+    drama_keys.mark_exhausted("text-model", keys[1])
+    assert not all_keys_cooled(drama_keys.COOLDOWN, keys)
+    drama_keys.mark_exhausted(G.tts_models()[0], keys[1])
+    assert all_keys_cooled(drama_keys.COOLDOWN, keys)
+    assert drama_keys.quota_delay("RequestsPerDay") is None
+    assert drama_keys.quota_delay("HTTP 429") == 60

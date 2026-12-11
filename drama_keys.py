@@ -35,7 +35,7 @@ def gemini_keys(preferred=(), disabled=()) -> list[tuple[str, str]]:
 
 
 # ---------------------------------------------------------------- t867u: persisted quota cooldowns
-# A (model, key) pair that answered HTTP 429 is out of free quota until the daily reset (16:00 WITA =
+# Only explicit daily limits last until the configured reset (16:00 WITA =
 # 08:00 UTC). It is written to drama_auto/key_cooldown.json (committed with the run state) so the next run
 # skips it instead of burning requests. Only env var NAMES are stored, never key values.
 import json as _json
@@ -65,9 +65,20 @@ def cooled_pairs(now=None):
     return {tuple(k.split("|", 1)) for k, until in _load().items() if until > now and "|" in k}
 
 
-def mark_exhausted(model, keyvar, now=None):
+def quota_delay(body, retry_after=None):
+    """None means daily. Unknown 429s get a temporary cooldown."""
+    low = body.lower()
+    if re.search(r"per[ _-]*day|daily|\brpd\b", low):
+        return None
+    delays = re.findall(r'(?:retry in |retrydelay"\s*:\s*")([0-9]+(?:\.[0-9]+)?)s', low)
+    if str(retry_after).isdigit():
+        delays.append(retry_after)
+    return max(1, int(max(map(float, delays))) + 1) if delays else 60
+
+
+def mark_exhausted(model, keyvar, now=None, delay=None):
     d = {k: v for k, v in _load().items() if v > (_time.time() if now is None else now)}
-    d[f"{model}|{keyvar}"] = next_reset(now)
+    d[f"{model}|{keyvar}"] = next_reset(now) if delay is None else (_time.time() if now is None else now) + delay
     try:
         COOLDOWN.parent.mkdir(parents=True, exist_ok=True)
         COOLDOWN.write_text(_json.dumps(d, indent=1, sort_keys=True))

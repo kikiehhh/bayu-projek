@@ -526,7 +526,8 @@ def voices_stage(epid, ep, roster, cfg, budget):
         missing = [(t, d) for t, d in items if not G.line_path(cid, t).exists()]
         if not missing:
             continue
-        left = budget - len(getattr(G, "SUCCESS", G.REQUESTS))   # 429s do not spend quota
+        # A zero cap lets the current episode finish on any remaining key.
+        left = len(missing) if budget == 0 else budget - len(getattr(G, "SUCCESS", G.REQUESTS))
         if left <= 0 or (len(G.DEAD_KEYS) >= len(keys) and not G.edge_enabled()):
             log(f"  quota/budget exhausted; {cid}: {len(missing)} lines wait for the next run")
             break

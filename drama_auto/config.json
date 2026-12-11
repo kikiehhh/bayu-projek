@@ -137,7 +137,7 @@
     "GEMINI_API_KEY_4",
     "GEMINI_API_KEY_5"
   ],
-  "tts_max_requests_per_run": 16,
+  "tts_max_requests_per_run": 0,
   "premise_queue": [
     "Turnamen Mabar Komplek Diamond: Iqbal (gamer 18 tahun, rank Mythic, Blok C Komplek Diamond, anggota tim uji nyali Bayu Vlog) mengajak Bayu dan Udin ikut turnamen mabar antar-gang demi hadiah galon dan nasi kotak. Bayu yang payah main game sok jadi kapten demi konten, Udin ketiduran di tengah pertandingan, dan Iqbal harus menghitung peluang menang sambil menenangkan Bu Darmi yang listriknya anjlok gara-gara empat HP dicas sekaligus. Episode lucu, hangat, tanpa hantu; Bayu akhirnya belajar bahwa kapten yang baik itu mendengarkan."
   ],

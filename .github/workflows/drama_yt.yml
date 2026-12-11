@@ -50,6 +50,7 @@ permissions:
 
 env:
   DRIVE_REVIEW_FOLDER: 1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz   # riplexyz45 Loki Review / Pararel Story
+  DRAMA_TTS_EDGE_FALLBACK: "0"  # resume with the same voices after quota recovery
   DRAMA_KEY_POOL: GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_6,GEMINI_API_KEY_4,GEMINI_API_KEY_5   # pool utama Bayu (LLM); TTS: config tts_keys
 
 jobs:

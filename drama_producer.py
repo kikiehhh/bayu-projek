@@ -144,7 +144,8 @@ def _gemini_json(parts, system, log=log_default, models=None, temperature=0.1):
                 errs.append(f"{model}/{kv}:HTTP{e.code}")
                 if e.code == 429:
                     cooled.add((model, kv))
-                    drama_keys.mark_exhausted(model, kv)
+                    delay = drama_keys.quota_delay(e.read().decode(errors="replace"), (e.headers or {}).get("Retry-After"))
+                    drama_keys.mark_exhausted(model, kv, delay=delay)
                 if e.code == 404:
                     _DEAD.add(model)
                     break

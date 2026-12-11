@@ -37,11 +37,19 @@ jobs:
       - name: Cek run produksi
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'set' || '' }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 != '' && 'set' || '' }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 != '' && 'set' || '' }}
-          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 != '' && 'set' || '' }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 != '' && 'set' || '' }}
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 != '' && 'set' || '' }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 != '' && 'set' || '' }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 != '' && 'set' || '' }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 != '' && 'set' || '' }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 != '' && 'set' || '' }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 != '' && 'set' || '' }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 != '' && 'set' || '' }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 != '' && 'set' || '' }}
         run: |
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
           if [ "$ON" != "true" ]; then echo "config.enabled=false -> satpam diam"; exit 0; fi
@@ -51,4 +59,4 @@ jobs:
             --dispatch task=produce mode=full gated=true chain=true \
             --queue-tag drama-queue --published drama_auto/published.json --max-backlog "$MAXB" \
             --cooldown drama_auto/key_cooldown.json \
-            --pool GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_6,GEMINI_API_KEY_4,GEMINI_API_KEY_5 $DRY
+            --pool GEMINI_API_KEY,GEMINI_API_KEY_1,GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_4,GEMINI_API_KEY_5,GEMINI_API_KEY_6,GEMINI_API_KEY_7,GEMINI_API_KEY_8,GEMINI_API_KEY_9,GEMINI_API_KEY_10,GEMINI_API_KEY_11,GEMINI_API_KEY_12 $DRY

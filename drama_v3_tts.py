@@ -2,6 +2,7 @@
 import base64, json, os, sys, time, urllib.request, urllib.error, wave
 
 LAST_HTTP = None
+LAST_DELAY = None
 REQUESTS = []   # (keyvar, ok) per HTTP request made in this process
 SUCCESS = []    # keyvars of requests that returned audio (what the per-run quota budget counts)
 
@@ -10,7 +11,9 @@ def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
     # Same PREBUILT voice names on every Gemini TTS model; DRAMA_TTS_MODEL picks another model when
     # the default one is out of daily quota (owner deadline runs). Default unchanged.
     model = model or "gemini-2.5-flash-preview-tts"
-    key = os.environ[keyvar]
+    global LAST_HTTP, LAST_DELAY
+    LAST_HTTP = LAST_DELAY = None
+    key = os.environ[keyvar].strip()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
@@ -21,9 +24,12 @@ def tts(text, voice, out_wav, model=None, keyvar="GEMINI_API_KEY_3"):
         with urllib.request.urlopen(req, timeout=120) as r:
             d = json.load(r)
     except urllib.error.HTTPError as e:
-        global LAST_HTTP
         LAST_HTTP = e.code
-        msg = e.read().decode()[:400]
+        msg = e.read().decode(errors="replace")
+        if e.code == 429:
+            import drama_keys
+            LAST_DELAY = drama_keys.quota_delay(msg, (e.headers or {}).get("Retry-After"))
+        msg = msg[:400]
         print("HTTP", e.code, msg.replace(key, "***")); return False
     except Exception as e:  # network/timeout: report without the key
         print("ERR", type(e).__name__, str(e).replace(key, "***")[:200]); return False
@@ -547,41 +553,37 @@ _COOLDOWNS_LOADED = []
 
 
 def tts_rotate(prompt, voice, out_wav, keyvars, log=print, _sleep=time.sleep):
-    """Try every (model, key) pair until one returns audio. 429 = that pair is out of quota for today,
-    404/400 on a model = model unavailable (skip it for all keys), 5xx / network = one short retry.
-    Returns True on success. Key values are never printed (only env var names)."""
+    """Walk the full pool before retrying temporary failures once."""
+    import drama_keys
     if not _COOLDOWNS_LOADED:
         _COOLDOWNS_LOADED.append(1)
         _load_cooldowns()
-    for model in tts_models():
-        if model in DEAD_MODELS:
-            continue
-        for kv in keyvars:
-            if kv in DEAD_KEYS or (model, kv) in DEAD_PAIRS:
+    pending = [(m, k) for m in tts_models() for k in keyvars
+               if k not in DEAD_KEYS and (m, k) not in DEAD_PAIRS]
+    for attempt in range(2):
+        retry = []
+        for model, kv in pending:
+            if model in DEAD_MODELS:
                 continue
-            for attempt in range(2):
-                ok = tts(prompt, voice, out_wav, model=model, keyvar=kv)
-                if ok:
-                    if model != tts_models()[0]:
-                        log(f"  TTS fallback model in use: {model} via {kv}")
-                    return True
-                code = LAST_HTTP
-                if code in (500, 502, 503, 504) or code is None:
-                    _sleep(4 * (attempt + 1))
-                    continue
-                break
+            if tts(prompt, voice, out_wav, model=model, keyvar=kv):
+                return True
+            code = LAST_HTTP
             if code == 429:
-                DEAD_PAIRS.add((model, kv))
-                log(f"  quota exhausted on {kv} ({model})")
-                try:
-                    import drama_keys
-                    drama_keys.mark_exhausted(model, kv)
-                except Exception:  # noqa
-                    pass
-            elif code in (400, 404):
+                log(f"  quota limit on {kv} ({model}), trying next")
+                if attempt == 0 and LAST_DELAY is not None and LAST_DELAY <= 60:
+                    retry.append((model, kv, LAST_DELAY))
+                else:
+                    DEAD_PAIRS.add((model, kv))
+                    drama_keys.mark_exhausted(model, kv, delay=LAST_DELAY)
+            elif code == 404:
                 DEAD_MODELS.add(model)
-                log(f"  TTS model unavailable: {model} (HTTP {code}) -> next model")
-                break
+            elif code in (500, 502, 503, 504, None) and not attempt:
+                retry.append((model, kv, 4))
+        retry = [r for r in retry if r[0] not in DEAD_MODELS]
+        if not retry:
+            break
+        _sleep(max(delay for _, _, delay in retry))
+        pending = [(m, k) for m, k, _ in retry]
     _refresh_dead_keys(keyvars)
     return False
 

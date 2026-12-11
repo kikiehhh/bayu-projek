@@ -60,7 +60,7 @@ def all_keys_cooled(cooldown_file, pool):
     live = [k for k in pool if os.environ.get(k)] or pool
     if not live:
         return False
-    cooled = {k.split("|", 1)[1] for k, until in d.items() if until > now and "|" in k}
+    cooled = {k.split("|", 1)[1] for k, until in d.items() if until > now and k.startswith("gemini-2.5-flash-preview-tts|")}
     return all(k in cooled for k in live)
 
 
@@ -122,7 +122,7 @@ def main():
         return 0
     if a.cooldown and a.pool and all_keys_cooled(a.cooldown, [k for k in a.pool.split(",") if k]):
         report["action"] = "tts cooldown"
-        print("satpam: every primary TTS key is in quota cooldown until 16:00 WITA -> wait")
+        print("satpam: every configured TTS key is cooling down -> wait")
         print(json.dumps(report))
         return 0
     if last and last["conclusion"] in ("failure", "timed_out", "startup_failure"):
