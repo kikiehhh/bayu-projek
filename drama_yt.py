@@ -616,6 +616,9 @@ def camera(S, t):
     """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
     post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
+    # Fixed shot per acted scene, including dialogue and chase transitions.
+    if S.get("kind") == "scene":
+        return (W / 2, H / 2, 1.0), (1.0, 0.0, 0.0, 0.0), False
     allc = S["cams"]
     idx = [i for i, c in enumerate(allc) if c[0] <= t + 1e-6]
     moving = False
@@ -833,17 +836,10 @@ def actor_state(S, cid, t):
 
     # --- idle life: breathing, weight shift, head drift
     br = math.sin(2 * math.pi * (t / 3.4) + seed)
-    st["bob"] = 0.42 * br
-    st["sway"] = 0.0 if pose in ("sit", "drive") else 0.9 * math.sin(2 * math.pi * t / 6.3 + seed)
-    st["lean"] = 0.8 * math.sin(2 * math.pi * t / 6.3 + seed + 1.3)
-    tilt = 1.3 * noise1(t * 0.55, seed) + st["lean"] * 0.5
-    head_dy = 0.22 * math.sin(2 * math.pi * ((t - 0.25) / 3.4) + seed)  # head lags the breath
-
-    # --- talking: head motion scaled by loudness, nods on stressed syllables
+    # Keep the resting pose still. Keep scripted gestures and deliberate nods.
+    st["bob"] = st["sway"] = st["lean"] = 0.0
+    tilt = head_dy = 0.0
     act = talk_activity(S, cid, t)
-    if act > 0:
-        tilt += act * (1.8 * noise1(t * 1.6, seed + 3) + 1.1 * v)
-        st["bob"] += 0.35 * v * act
     nod = 0.0
     for i, tp in enumerate(S["peaks"].get(cid, [])):
         n = _nod(t - tp)
