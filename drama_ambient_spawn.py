@@ -51,7 +51,30 @@ INDOOR = {"kamar", "kamar_bayu", "dapur_kos", "gudang", "ruang_tamu", "gedung_tu
           "gedung_lantai1", "gedung_lantai2", "gedung_tangga", "tangga", "musala", "kua"}
 NO_AMBIENT = {"mobil_depan", "mobil_belakang", "mobil_dashboard", "angkot_dalam", "komplek_map", "peta_kota", "gedung_tangga", "tangga"}
 SKY = (0, 40, 1920, 360)
-WALL = (0, 140, 1920, 640)     # indoor/outdoor wall band for cicak
+# Clear wall strips in set coordinates, inset from windows, posters and doors.
+WALL_PATHS = {
+    "ruang_tamu": (360, 94, 690, 114),
+    "kamar": (790, 155, 1190, 240),
+    "kamar_bayu": (470, 65, 860, 78),
+    "dapur_kos": (360, 68, 670, 85),
+    "gudang": (380, 150, 730, 205),
+}
+FOLIAGE = {"pohon", "tanaman_pot", "rumput"}
+LEAF_VARIANTS = {"rumput": ["rumput", "semak"],
+                 "tanaman_pot": ["monstera", "lidah_mertua", "puring", "pucuk_merah"]}
+MAX_ANIMALS = 2
+ROAD = {"jalan", "jalan_tol", "jalan_angkot", "bandara_dropoff", "pom_bensin", "cuci_mobil"}
+QUIET = {"puskesmas", "rumah_sakit", "polres_skck", "mall", "minimarket", "musala", "kua",
+         "kantor_rw", "kelurahan", "studio_podcast", "rental_ps", "kafe", "bengkel_mobil"}
+
+
+def wall_path(place, rnd):
+    left, top, right, bottom = WALL_PATHS[place]
+    a, b = rnd.uniform(left, left + 60), rnd.uniform(right - 60, right)
+    if rnd.randrange(2):
+        a, b = b, a
+    return a, b, rnd.uniform(top, bottom)
+
 TREE_CROWN = {"mangga": (0, -260), "kelapa": (10, -330), "beringin": (0, -300), "pisang": (0, -150),
               "cemara": (0, -330), "ketapang": (0, -250)}
 
@@ -62,7 +85,7 @@ def _p(places, rules):
         P[k] = rules
 WATER_FISH = [("ikan", 4, 7, {}), ("bebek", 1, 3, {"zone": "water"}), ("capung", 2, 4, {"night": False}),
               ("burung", 1, 3, {"variants": ["pipit", "kutilang", "murai", "jalak", "burung_biru"]}),
-              ("katak", 1, 2, {"zone": "ground"}), ("bunga", 0, 1, {"variants": ["teratai"], "zone": "water", "night": False}),
+              ("katak", 1, 2, {"zone": "ground"}),
               ("pohon", 1, 2, {"variants": ["kelapa", "ketapang", "mangga", "pisang"]}), ("rumput", 2, 4, {}),
               ("kupu_kupu", 1, 2, {"night": False})]
 _p("danau_diamond pemancingan waduk", WATER_FISH)
@@ -74,11 +97,11 @@ _p("warung warung_kopi warkop_pinggir", [("kucing", 1, 2, {}), ("cicak", 1, 3, {
               ("burung", 1, 1, {"night": False})])
 _p("kos_teras gang_kos gang gudang", [("kecoa", 2, 3, {"night": True}), ("tikus", 1, 2, {"night": True}),
               ("cicak", 1, 3, {}), ("kucing", 0, 1, {"night": False}), ("tanaman_pot", 1, 2, {}), ("semut", 1, 1, {})])
-_p("taman", [("bunga", 0, 2, {"variants": ["daisy", "bunga_pink"], "night": False}), ("kupu_kupu", 2, 4, {"night": False}), ("capung", 1, 2, {"night": False}),
+_p("taman", [("kupu_kupu", 2, 4, {"night": False}), ("capung", 1, 2, {"night": False}),
               ("burung", 2, 3, {}), ("tupai", 1, 2, {"night": False}), ("pohon", 1, 3, {}), ("rumput", 3, 5, {}),
               ("tanaman_pot", 1, 2, {}), ("katak", 0, 1, {}), ("kucing", 0, 1, {})])
 _p("rumah_bu_yati rumah_bayu rumah_darmi rumah_pak_rt rumah_suzuki rumah_udin", [
-              ("bunga", 0, 1, {"variants": ["daisy", "bunga_pink"], "night": False}), ("tanaman_pot", 0, 1, {}), ("kucing", 1, 1, {}), ("burung", 1, 2, {}),
+              ("tanaman_pot", 0, 1, {}), ("kucing", 1, 1, {}), ("burung", 1, 2, {}),
               ("kupu_kupu", 1, 2, {"night": False}), ("rumput", 2, 3, {}), ("pohon", 1, 1, {}), ("ayam", 0, 1, {"night": False})])
 _p("sawah", [("burung", 3, 5, {"variants": ["pipit", "kutilang", "merpati", "jalak"]}), ("capung", 2, 3, {"night": False}),
               ("katak", 1, 3, {}), ("ayam", 0, 1, {}), ("bebek", 1, 2, {}), ("rumput", 3, 5, {}), ("pohon", 1, 2, {"variants": ["kelapa", "pisang"]})])
@@ -94,8 +117,6 @@ _p("rumah_angker gedung_tua gedung_lantai1 gedung_lantai2 depan_gedung_tua", [
     ("cicak", 0, 1, {}), ("tikus", 0, 1, {"night": True}), ("kecoa", 0, 1, {"night": True})])
 _p("rental_ps studio_podcast", [("tanaman_pot", 1, 2, {}), ("cicak", 1, 2, {}),
               ("kecoa", 0, 1, {"night": True}), ("tikus", 0, 1, {"night": True}), ("kucing", 0, 1, {})])
-FALLBACK_OUT = [("burung", 1, 2, {}), ("rumput", 2, 3, {}), ("kucing", 0, 1, {}), ("kupu_kupu", 0, 1, {"night": False})]
-FALLBACK_IN = [("tanaman_pot", 1, 2, {}), ("cicak", 0, 2, {})]
 
 
 # ------------------------------------------------------------------ geometry
@@ -323,16 +344,10 @@ def _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid
                 xa = rnd.uniform(w[0] + 80, w[2] - 400); xb = xa + rnd.uniform(150, 380)
                 inst = _make(species, v, mode="swim", state="swim", move_state="swim", x0=xa, x1=min(xb, w[2] - 60), y=y, speed=22,
                              zone="water", t0=t0, scale=SIZE[species] * _depth(y))
-            elif species == "bunga" and v == "teratai":
-                if not wr:
-                    continue
-                w = rnd.choice(wr)
-                y = rnd.uniform(w[1] + 60, min(w[3] - 40, w[1] + 240)); x = rnd.uniform(w[0] + 80, w[2] - 80)
-                inst = _make(species, v, mode="static", x0=x, y=y, zone="water", t0=t0, scale=1.6 * _depth(y))
             elif species == "cicak":
-                x = rnd.uniform(120, W - 120); y = rnd.uniform(WALL[1] + 40, WALL[3] - 40)
-                inst = _make(species, v, mode="scurry", state="idle", move_state="walk", x0=x, x1=x + rnd.choice((-1, 1)) * rnd.uniform(160, 340),
-                             y=y, cycle=rnd.uniform(5, 8), dash=1.2, zone="wall", t0=t0)
+                x, end, y = wall_path(place, rnd)
+                inst = _make(species, v, mode="scurry", state="idle", move_state="walk", x0=x, x1=end,
+                             scale=1.2, y=y, cycle=rnd.uniform(5, 8), dash=1.2, zone="wall", t0=t0)
             else:
                 y = _ground_y(rnd, gr, wr)
                 if species in ("pohon",):
@@ -405,7 +420,7 @@ def _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid
                          scale=SIZE[species] * _depth(y + 200), fps=4 if species == "capung" else 3)
         elif zone_kind == "perch":
             r = rnd.random()
-            if r < .35:
+            if place in ROAD or r < .35:
                 y = rnd.uniform(70, 300)
                 ltr = rnd.random() < .5
                 inst = _make(species, v, mode="fly", state="fly", x0=-80 if ltr else W + 80, x1=W + 80 if ltr else -80, y=y,
@@ -434,18 +449,35 @@ def _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid
 
 
 def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.0, recent=()):
-    """Pick fitting ambient creatures for `place`. `recent` = [(species, variant)] used in neighbouring episodes (avoided)."""
+    """Pick at most two animals total, without flowers, for `place`. `recent` = [(species, variant)] used in neighbouring episodes (avoided)."""
     if place in NO_AMBIENT:
         return []
     rnd = random.Random(f"{place}|{seed}|{int(night)}")
     foc = [tuple(focus)] if focus else []
     avoid_air = list(avoid) + head_rects(chars) + foc
     avoid = list(avoid) + char_rects(chars) + foc
-    rules = P.get(place) or (FALLBACK_IN if place in INDOOR else FALLBACK_OUT)
+    rules = P.get(place, ())
     recent = set(map(tuple, recent))
     used, out, trees = {}, [], []
-    order = sorted(rules, key=lambda r: 0 if r[0] == "pohon" else 1)   # trees first so birds can perch
-    for species, lo, hi, opts in order:
+    # One budget for all animals, including insects and fish. Keep trees first.
+    budget = rnd.randint(1, MAX_ANIMALS)
+    plants = [r for r in rules if r[0] in FOLIAGE]
+    animals = [r for r in rules if r[0] not in FOLIAGE and r[0] != "bunga"]
+    rnd.shuffle(animals)
+    for species, lo, hi, opts in plants + animals:
+        animal = species not in FOLIAGE
+        if animal and (budget == 0 or place in QUIET):
+            continue
+        if animal and place in ROAD and species != "burung":
+            continue
+        if species == "cicak" and place not in WALL_PATHS:
+            continue
+        if species == "kupu_kupu" and place != "taman":
+            continue
+        if species == "burung" and (night or place in INDOOR):
+            continue
+        if species in LEAF_VARIANTS:
+            opts = dict(opts, variants=LEAF_VARIANTS[species])
         if opts.get("night") is True and not night:
             continue
         if opts.get("night") is False and night:
@@ -453,8 +485,8 @@ def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.
         if night and species in ("kupu_kupu", "capung", "ayam") :
             continue
         n = int(round(rnd.randint(lo, hi) * density))
-        if species == "bunga":
-            n = min(n, hi)
+        if animal:
+            n = min(n, budget)
         for _ in range(n):
             inst = _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid_air)
             if inst and any(o["species"] == species and abs(o["x0"] - inst["x0"]) < 110 and abs(o["y"] - inst["y"]) < 50 for o in out):
@@ -462,6 +494,8 @@ def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.
             if inst:
                 inst["id"] = f"{species}-{len(out)}"
                 out.append(inst)
+                if animal:
+                    budget -= 1
                 if species == "pohon":
                     trees.append((inst["x0"], inst["y"], inst["variant"], inst["scale"]))
     return out
@@ -492,8 +526,8 @@ def hook(hook_id, place, target_x, target_y=980, t_start=1.0, side=None, chars=(
     gr, wr = zones(place)
     side = side or ("L" if target_x > 960 else "R")
     stop = target_x - 260 if side == "L" else target_x + 260
-    y = target_y + 30 if h["needs"] == "floor" else rnd_wall_y(target_x)
     if h["needs"] == "floor":
+        y = target_y + 30
         spans = _spans(gr, wr, y, 60)
         if not spans:
             raise ValueError("no walkable floor in " + place)
@@ -501,19 +535,17 @@ def hook(hook_id, place, target_x, target_y=980, t_start=1.0, side=None, chars=(
         start = a if side == "L" else b
         stop = max(a, min(b, stop))
     else:
-        start, stop = target_x - 400, target_x - 120
+        if place not in WALL_PATHS:
+            raise ValueError("no clear wall in " + place)
+        start, stop, y = wall_path(place, random.Random(str(target_x)))
     inst = _make(h["species"], h["variant"], mode="scurry", state="idle", move_state={"kecoa": "scurry", "tikus": "run", "cicak": "walk",
                  "kucing": "walk", "katak": "hop", "ayam": "walk"}[h["species"]], x0=start, x1=stop, y=y, cycle=7.0, dash=1.6, t0=-(7.0 - 1.6) + 0.0 - (-t_start) * 0 + 0.0,
-                 zone="wall" if h["needs"] == "wall" else "ground", scale=SIZE[h["species"]] * _depth(y))
+                 zone="wall" if h["needs"] == "wall" else "ground", scale=1.2 if h["needs"] == "wall" else SIZE[h["species"]] * _depth(y))
     inst["t0"] = 5.4 - t_start      # dash begins at t_start
     inst["id"] = hook_id
     ok, why = validate(inst, place, char_rects(chars, 20))
     cue = dict(hook=hook_id, t=t_start, who=h["who"], emote=h["emote"], sfx=h["sfx"], line=h["line"], note=h["note"], valid=ok, why=why)
     return inst, cue
-
-
-def rnd_wall_y(x):
-    return 420
 
 
 # ------------------------------------------------------------------ render
