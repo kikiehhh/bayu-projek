@@ -110,6 +110,21 @@
    ],
    "voice": "Alnilam"
   },
+  "01e4dc437bdc5d3ab175": {
+   "character": "bayu",
+   "duration": 6.4,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_ce7149207b765034.wav"
+   ],
+   "legacy_file": "line_ce7149207b765034.wav",
+   "style": "berbisik, gemetar",
+   "text": "Kalian pernah ngumpet di balik tirai sambil nahan napas? Aku lagi... sekarang.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "01ff8a655cdec4990c59": {
    "character": "bayu",
    "duration": 3.25,
@@ -189,6 +204,21 @@
     "ep04#s1"
    ],
    "voice": "Pulcherrima"
+  },
+  "04039b8eab710891eae7": {
+   "character": "iqbal",
+   "duration": 2.75,
+   "emotion": "shock",
+   "files": [
+    "ep20/line_aee5bbb12ce7b2ca.wav"
+   ],
+   "legacy_file": "line_aee5bbb12ce7b2ca.wav",
+   "style": "berbisik kaget",
+   "text": "Kak, live-nya! Penonton tiga belas!",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Achird"
   },
   "055b09218c14615df7f3": {
    "character": "iqbal",
@@ -533,6 +563,21 @@
    "text": "Din... kamu kenal abang yang tatonya banyak ini?",
    "uses": [
     "ep17#s6"
+   ],
+   "voice": "Fenrir"
+  },
+  "0deb938456a75cdf4ec0": {
+   "character": "bayu",
+   "duration": 1.0,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_5c0e537dc1bbdc9e.wav"
+   ],
+   "legacy_file": "line_5c0e537dc1bbdc9e.wav",
+   "style": "berteriak",
+   "text": "Ada strategi lain?!",
+   "uses": [
+    "ep20#s5"
    ],
    "voice": "Fenrir"
   },
@@ -1656,6 +1701,21 @@
    ],
    "voice": "Alnilam"
   },
+  "29538939d03337ddaf86": {
+   "character": "hantu_dokter",
+   "duration": 7.56,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_98de0a6858167c16.wav"
+   ],
+   "legacy_file": "line_98de0a6858167c16.wav",
+   "style": "dingin, datar, menyeramkan",
+   "text": "Saya dokter jaga. Tiga puluh tahun. Tidak pernah... pulang.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
+  },
   "297e41ede3aff796ce89": {
    "character": "karto",
    "duration": 4.08,
@@ -2259,6 +2319,21 @@
    "text": "Halo Mbak Hantu, kenalin nama saya Bayu, vlogger Gang Kenari!",
    "uses": [
     "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "3af91ddcd0e57640680f": {
+   "character": "bayu",
+   "duration": 2.54,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_4e588c563c681861.wav"
+   ],
+   "legacy_file": "line_4e588c563c681861.wav",
+   "style": "panik, cepat",
+   "text": "Dok, kami cuma pengunjung! Jam besuk!",
+   "uses": [
+    "ep20#s2"
    ],
    "voice": "Fenrir"
   },
@@ -3065,6 +3140,21 @@
    ],
    "voice": "Fenrir"
   },
+  "5209c947ea6c91459408": {
+   "character": "hantu_dokter",
+   "duration": 8.95,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_828443e0c37f14ec.wav"
+   ],
+   "legacy_file": "line_828443e0c37f14ec.wav",
+   "style": "pelan lalu membentak menggema",
+   "text": "Semua yang di sini... pasien. Semua... perlu... OPERASI!",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
+  },
   "52442152d10fa492aa29": {
    "character": "bayu",
    "duration": 3.58,
@@ -3188,6 +3278,21 @@
     "ep18#s6"
    ],
    "voice": "Achird"
+  },
+  "53e12ab9c761b5db1b89": {
+   "character": "bayu",
+   "duration": 3.2,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_cbe2d98a17dc1dcc.wav"
+   ],
+   "legacy_file": "line_cbe2d98a17dc1dcc.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, bingung antara senang dan takut",
+   "text": "Tiga belas?! Rekor... ah, bukan waktunya!",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Fenrir"
   },
   "557297e31b3bd68b7cbe": {
    "character": "bayu",
@@ -3441,6 +3546,21 @@
    ],
    "voice": "Alnilam"
   },
+  "5c6b20ff17e62715f93f": {
+   "character": "hantu_dokter",
+   "duration": 8.73,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_4bdeba5d7008520d.wav"
+   ],
+   "legacy_file": "line_4bdeba5d7008520d.wav",
+   "style": "berat, dingin, pelan, menggema",
+   "text": "Pasien ranjang tiga... kenapa... berisik... saat... visite?",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
+  },
   "5cfd56a7bbccd63b580a": {
    "character": "darmi",
    "duration": 4.54,
@@ -3552,6 +3672,21 @@
     "ep04#s3"
    ],
    "voice": "Pulcherrima"
+  },
+  "605802751a560635fad9": {
+   "character": "suster_ngesot",
+   "duration": 9.73,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_e377164c2bbb2261.wav"
+   ],
+   "legacy_file": "line_e377164c2bbb2261.wav",
+   "style": "serak, menyeret kata",
+   "text": "Mau... ke mana...? Kakinya... belum... diperiksa...",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Gacrux"
   },
   "613ea2cc57b2b9fa8f61": {
    "character": "karto",
@@ -4261,6 +4396,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "7625d8dcbdd114e3ae4d": {
+   "character": "iqbal",
+   "duration": 3.65,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_8cd28e6736b55ad7.wav"
+   ],
+   "legacy_file": "line_8cd28e6736b55ad7.wav",
+   "style": "panik cepat",
+   "text": "Peluang selamat kalau dioperasi hantu... nol koma nol satu persen!",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Achird"
+  },
   "7654a79f60a0153100d9": {
    "character": "karto",
    "duration": 4.8,
@@ -4276,6 +4426,21 @@
     "ep08#s2"
    ],
    "voice": "Rasalgethi"
+  },
+  "76962d0a7fec66096138": {
+   "character": "iqbal",
+   "duration": 4.2,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_be237dc53ad28c55.wav"
+   ],
+   "legacy_file": "line_be237dc53ad28c55.wav",
+   "style": "berbisik, gemetar",
+   "text": "Kak, Udin ngorok. Ngoroknya kayak sirene ambulans.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Achird"
   },
   "76eeb116108552adfea7": {
    "character": "darmi",
@@ -4497,6 +4662,21 @@
     "ep11#s7"
    ],
    "voice": "Laomedeia"
+  },
+  "7cc40ac63be77159d240": {
+   "character": "bayu",
+   "duration": 3.85,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_95f0c87a6ff0fb76.wav"
+   ],
+   "legacy_file": "line_95f0c87a6ff0fb76.wav",
+   "style": "panik",
+   "text": "Pintu itu! Tulisannya... kamar mayat!",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Fenrir"
   },
   "7dabb624b512fb9a17e4": {
    "character": "karto",
@@ -6038,6 +6218,21 @@
    ],
    "voice": "Sulafat"
   },
+  "a1c74b1600893e15aa2a": {
+   "character": "bayu",
+   "duration": 3.06,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_98575d6fd3e19891.wav"
+   ],
+   "legacy_file": "line_98575d6fd3e19891.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ketakutan",
+   "text": "UDIN, BANGUN! LARIII!",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Fenrir"
+  },
   "a22a2eaf34c22fc56338": {
    "character": "bayu",
    "duration": 4.34,
@@ -6212,6 +6407,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "a818db3b4048e4930d1f": {
+   "character": "iqbal",
+   "duration": 2.33,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_24d7a6df4f4169b0.wav"
+   ],
+   "legacy_file": "line_24d7a6df4f4169b0.wav",
+   "style": "berbisik, gemetar",
+   "text": "Kak... pintunya... kebuka sendiri.",
+   "uses": [
+    "ep20#s9"
+   ],
+   "voice": "Achird"
+  },
   "a892cca679ff3981ca91": {
    "character": "bayu",
    "duration": 3.42,
@@ -6242,6 +6452,21 @@
     "ep09#s5"
    ],
    "voice": "Laomedeia"
+  },
+  "a992cbc98d215ea438e1": {
+   "character": "hantu_dokter",
+   "duration": 6.82,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_4cf102bf5f86a272.wav"
+   ],
+   "legacy_file": "line_4cf102bf5f86a272.wav",
+   "style": "pelan, menekan",
+   "text": "Jam besuk... sudah habis. Tiga puluh tahun... yang lalu.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
   },
   "aa8f0e3788c9d1ebab89": {
    "character": "udin",
@@ -6622,6 +6847,21 @@
    ],
    "voice": "Fenrir"
   },
+  "b20d3a49b999d0e59c94": {
+   "character": "iqbal",
+   "duration": 3.17,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_c6ea8c056a1ef767.wav"
+   ],
+   "legacy_file": "line_c6ea8c056a1ef767.wav",
+   "style": "berbisik bingung",
+   "text": "Aku cuma punya keripik. Keripik pedas level lima.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Achird"
+  },
   "b21acdebb47c0d8d9fbb": {
    "character": "bayu",
    "duration": 5.0,
@@ -6745,6 +6985,21 @@
    "text": "Bang... eh, Om... eh, Abang mau bikin SKCK? Aku hafal syaratnya!",
    "uses": [
     "ep17#s7"
+   ],
+   "voice": "Achird"
+  },
+  "b4edb27bbad975a54b3e": {
+   "character": "iqbal",
+   "duration": 3.7,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_7480b31d91ad06dd.wav"
+   ],
+   "legacy_file": "line_7480b31d91ad06dd.wav",
+   "style": "panik, cepat",
+   "text": "Kabur dari hantu ke kamar mayat? Itu strategi paling buruk sedunia!",
+   "uses": [
+    "ep20#s5"
    ],
    "voice": "Achird"
   },
@@ -7046,6 +7301,21 @@
     "ep09#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "bacd3c11daa0f9a5f514": {
+   "character": "iqbal",
+   "duration": 2.66,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_8e7939875f00c624.wav"
+   ],
+   "legacy_file": "line_8e7939875f00c624.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
+   "text": "Dokter... yang maskernya... berdarah.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Achird"
   },
   "bb3c5725e732d79a5974": {
    "character": "dewi",
@@ -8017,6 +8287,21 @@
    ],
    "voice": "Sulafat"
   },
+  "dcc041e21c74c95f33fd": {
+   "character": "bayu",
+   "duration": 2.3,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_0b2ef873aec53033.wav"
+   ],
+   "legacy_file": "line_0b2ef873aec53033.wav",
+   "style": "berbisik keras",
+   "text": "Tutup mulutnya! Pakai apa saja!",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "dd798a0b8830ec1cf725": {
    "character": "bayu",
    "duration": 3.74,
@@ -8206,6 +8491,21 @@
     "ep13#s5"
    ],
    "voice": "Sadachbia"
+  },
+  "e2a75700152023fa5f64": {
+   "character": "bayu",
+   "duration": 4.04,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_88b5ef41cb127401.wav"
+   ],
+   "legacy_file": "line_88b5ef41cb127401.wav",
+   "style": "berbisik putus asa",
+   "text": "Bang Nicol... cepetan... please.",
+   "uses": [
+    "ep20#s9"
+   ],
+   "voice": "Fenrir"
   },
   "e32b42a98794fbe38e98": {
    "character": "bayu",
@@ -8821,6 +9121,21 @@
     "ep15#s3"
    ],
    "voice": "Alnilam"
+  },
+  "f4309468b71c5d1f13c5": {
+   "character": "iqbal",
+   "duration": 3.63,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_480104c96ece0aac.wav"
+   ],
+   "legacy_file": "line_480104c96ece0aac.wav",
+   "style": "panik, napas tersengal",
+   "text": "Depan suster, belakang dokter! Ini level boss dobel!",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Achird"
   },
   "f4ea16f1d938f15c5ee1": {
    "character": "bayu",
