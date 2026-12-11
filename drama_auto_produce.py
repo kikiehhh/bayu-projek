@@ -1009,7 +1009,7 @@ def main():
             refill_shorts(assets, pub, cfg)
         except Exception as exc:
             log(f"Short reserve refill deferred: {type(exc).__name__}: {exc}")
-    elog = jload(A / "episodes_log.json")
+    elog = jload(A / "episodes_log.json", {"episodes": []})
     budget = int(cfg.get("tts_max_requests_per_run", 18))
     summary = []
     rerender = (a.rerender or "").strip()
