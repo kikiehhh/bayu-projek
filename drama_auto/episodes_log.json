@@ -557,7 +557,7 @@
     {
       "id": "ep17",
       "title": "Ketemu Abang Bertato di Pos Satpam, Ternyata Abangnya Udin",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "udin",
@@ -589,7 +589,9 @@
         "title": "Uji Nyali Rumah Sakit Harapan Kota",
         "index": 1,
         "total": 5
-      }
+      },
+      "public_episode": 15,
+      "url": "https://youtu.be/_EDY26syV1E"
     },
     {
       "id": "ep18",
@@ -625,7 +627,8 @@
         "title": "Uji Nyali Rumah Sakit Harapan Kota",
         "index": 2,
         "total": 5
-      }
+      },
+      "public_episode": 16
     }
   ]
 }
