@@ -1,0 +1,44 @@
+{
+  "line_1b23ca4d4d99533a.wav": {
+    "sha": "a4beebaaa63d134d",
+    "ok": true,
+    "score": 0.85,
+    "cid": "bayu"
+  },
+  "line_4300eaae061b330e.wav": {
+    "sha": "c08c8fb7ba4c14f9",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_a0a2e2d31b472963.wav": {
+    "sha": "71eca78b4fd2ed41",
+    "ok": true,
+    "score": 0.81,
+    "cid": "bayu"
+  },
+  "line_cf67b011da7df28c.wav": {
+    "sha": "254777e10db48024",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_3c49523a2b4d35f3.wav": {
+    "sha": "0ff079d8a1a8f441",
+    "ok": true,
+    "score": 0.85,
+    "cid": "bayu"
+  },
+  "line_6069df1ea0dc0244.wav": {
+    "sha": "a5827cd6b73ca414",
+    "ok": true,
+    "score": 0.92,
+    "cid": "bayu"
+  },
+  "line_be5e1bc52e193c3f.wav": {
+    "sha": "5b19428cdb3de75a",
+    "ok": true,
+    "score": 0.8,
+    "cid": "bayu"
+  }
+}
