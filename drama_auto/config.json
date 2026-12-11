@@ -145,7 +145,7 @@
   "protagonist": "bayu",
   "ready_buffer_target": 3,
   "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
-  "shorts_per_day": 2,
+  "shorts_per_day": 1,
   "short_slot_wita": "06:30",
   "arc_length": [
     3,
