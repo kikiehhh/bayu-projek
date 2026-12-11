@@ -211,7 +211,8 @@
           ],
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_03"
     },
     {
       "kind": "silent",
@@ -225,24 +226,31 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "PELANGGAN BARU DATANG..."
+        },
+        {
           "do": "walk",
-          "who": "iqbal",
-          "to": "center",
           "dur": 1.8,
-          "sfx": "whoosh"
+          "who": "iqbal",
+          "emo": "normal",
+          "sfx": "whoosh",
+          "to": "center"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "shock",
-          "dur": 1.2,
           "sfx": "boing"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "iqbal",
           "emo": "happy",
-          "dur": 1.4,
           "gesture": "wave_r",
           "sfx": "pop"
         }
@@ -251,7 +259,8 @@
       "pos": {
         "bayu": 1450,
         "iqbal": 960
-      }
+      },
+      "music": "happy-whistling-ukulele"
     },
     {
       "set": "warung_kopi",
@@ -372,7 +381,8 @@
           "exit": false,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_04"
     },
     {
       "set": "warung_kopi",
@@ -467,7 +477,8 @@
           "exit": false,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_04"
     },
     {
       "set": "pos_perbatasan",
@@ -520,7 +531,8 @@
           "exit": false,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_04"
     },
     {
       "set": "pos_perbatasan",
@@ -620,7 +632,8 @@
         "bayu": 380,
         "udin": 900,
         "nicol": 1460
-      }
+      },
+      "music": "busybody"
     },
     {
       "set": "pos_perbatasan",
@@ -707,7 +720,8 @@
           "exit": false,
           "beat": "joke"
         }
-      ]
+      ],
+      "music": "bgm_tense_02"
     },
     {
       "kind": "silent",
@@ -723,57 +737,61 @@
       "steps": [
         {
           "do": "caption",
-          "text": "ITU DIA... ANGKOT GOYANG!",
           "dur": 2.4,
-          "sfx": "whoosh"
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "ITU DIA... ANGKOT GOYANG!"
         },
         {
           "do": "music",
+          "dur": 1.6,
+          "emo": "normal",
           "track": "dj_funkot_jedag",
-          "label": "",
           "gain": 1.0,
           "mode": "pass",
-          "dur": 1.6,
+          "label": "",
           "wait": false,
           "offset": 0.0
         },
         {
           "do": "fx",
-          "kind": "angkot_pass",
           "dur": 1.5,
-          "wait": true,
+          "emo": "normal",
+          "sfx": "horn",
+          "kind": "angkot_pass",
           "x0": -900,
           "x1": 2900,
           "y": 1040,
-          "sfx": "horn"
+          "wait": true
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "happy",
-          "dur": 1.2,
           "gesture": "wave_r",
           "sfx": "skid"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "iqbal",
           "emo": "shock",
-          "dur": 1.2,
           "gesture": "shock",
           "sfx": "boing"
         },
         {
           "do": "caption",
-          "text": "...KELEWATAN?!",
           "dur": 2.2,
-          "sfx": "sad_trombone"
+          "emo": "normal",
+          "sfx": "sad_trombone",
+          "text": "...KELEWATAN?!"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "nicol",
           "emo": "shock",
-          "dur": 1.4,
           "gesture": "cross"
         }
       ],
@@ -782,11 +800,12 @@
         "bayu": 520,
         "iqbal": 960,
         "nicol": 1400
-      }
+      },
+      "music": "bgm_comedy_01"
     }
   ],
   "id": "ep17",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -798,5 +817,8 @@
   "author": "owner arc (t859u)",
   "cold_open": true,
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }

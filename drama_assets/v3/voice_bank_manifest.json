@@ -812,6 +812,21 @@
    ],
    "voice": "Fenrir"
   },
+  "19696859250fce2055d0": {
+   "character": "nicol",
+   "duration": 1.41,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_5b2a41d303cdf95f.wav"
+   ],
+   "legacy_file": "line_5b2a41d303cdf95f.wav",
+   "style": "pelan, syok",
+   "text": "...Pas foto?",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Algieba"
+  },
   "1971034856f73c7d9ca9": {
    "character": "bayu",
    "duration": 4.33,
@@ -1193,6 +1208,21 @@
     "ep08#s5"
    ],
    "voice": "Rasalgethi"
+  },
+  "2266ad890911b6250811": {
+   "character": "nicol",
+   "duration": 2.23,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_f205916afeaed2fe.wav"
+   ],
+   "legacy_file": "line_f205916afeaed2fe.wav",
+   "style": "berat, pasrah",
+   "text": "Ya udah. Gue ikut angkot kalian.",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Algieba"
   },
   "22859fc72c2ec145d599": {
    "character": "dewi",
@@ -3701,6 +3731,21 @@
    ],
    "voice": "Fenrir"
   },
+  "730febdea636f041eb92": {
+   "character": "nicol",
+   "duration": 7.07,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_df610d5b32333f98.wav"
+   ],
+   "legacy_file": "line_df610d5b32333f98.wav",
+   "style": "berat, gugup tapi ditahan",
+   "text": "Bukan sidang, Pak. SKCK buat daftar ojol. Tadi udah ke polres, tinggal pas foto. Gue balik ambil dulu.",
+   "uses": [
+    "ep17#s5"
+   ],
+   "voice": "Algieba"
+  },
   "7316cc1133ede4817041": {
    "character": "darmi",
    "duration": 8.12,
@@ -4144,6 +4189,21 @@
    ],
    "voice": "Iapetus"
   },
+  "7f985211b58eda13d843": {
+   "character": "nicol",
+   "duration": 4.04,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_19f3d121c2992f8e.wav"
+   ],
+   "legacy_file": "line_19f3d121c2992f8e.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, suara hati, pelan dan heboh di dalam kepala",
+   "text": "Tenang, Nicol. Dulu lo preman. Masa takut sama loket.",
+   "uses": [
+    "ep17#s5"
+   ],
+   "voice": "Algieba"
+  },
   "7fd85346bbb1792e3357": {
    "character": "suzuki",
    "duration": 1.7,
@@ -4222,6 +4282,21 @@
     "ep09#s1"
    ],
    "voice": "Fenrir"
+  },
+  "81f3dabc99e1c0e97681": {
+   "character": "nicol",
+   "duration": 3.42,
+   "emotion": "angry",
+   "files": [
+    "ep17/line_c41c7ad692427086.wav"
+   ],
+   "legacy_file": "line_c41c7ad692427086.wav",
+   "style": "tegas, pendek",
+   "text": "Jangan. Muka gue lagi gugup. Nanti jadi thumbnail.",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Algieba"
   },
   "827b5369f8acda0f2d77": {
    "character": "karto",
@@ -5146,6 +5221,21 @@
    ],
    "voice": "Fenrir"
   },
+  "9e5bb025b821d2d866cc": {
+   "character": "nicol",
+   "duration": 5.58,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_94bf221f9367fec5.wav"
+   ],
+   "legacy_file": "line_94bf221f9367fec5.wav",
+   "style": "suara hati, pelan dan heboh di dalam kepala",
+   "text": "Mampus. Foto gue cuma satu. Itu pun foto KTP tahun dua ribu lima belas.",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Algieba"
+  },
   "9e82f38a2a14b8e646dd": {
    "character": "bayu",
    "duration": 4.66,
@@ -5669,6 +5759,21 @@
     "ep12#s7"
    ],
    "voice": "Alnilam"
+  },
+  "aeb20b8aaee01c61c03a": {
+   "character": "nicol",
+   "duration": 2.36,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_2072f45e3a0f8194.wav"
+   ],
+   "legacy_file": "line_2072f45e3a0f8194.wav",
+   "style": "",
+   "text": "Din?! Lu ninggalin gue di polres!",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Algieba"
   },
   "aee9ace62980f15788ad": {
    "character": "bayu",
@@ -7071,6 +7176,21 @@
     "ep09#s5"
    ],
    "voice": "Pulcherrima"
+  },
+  "db64d754b419c9278d14": {
+   "character": "nicol",
+   "duration": 3.48,
+   "emotion": "normal",
+   "files": [
+    "ep17/line_2e4d34dbcecfd4af.wav"
+   ],
+   "legacy_file": "line_2e4d34dbcecfd4af.wav",
+   "style": "berat, singkat, humor kering",
+   "text": "Nicol. Mantan... ya, mantan aja.",
+   "uses": [
+    "ep17#s6"
+   ],
+   "voice": "Algieba"
   },
   "dc01cf31352845ecc7dc": {
    "character": "tari",
