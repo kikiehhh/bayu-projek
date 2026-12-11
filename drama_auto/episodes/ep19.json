@@ -467,7 +467,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 800,
+          "distance": 800.0,
           "with": [
             "iqbal"
           ]
@@ -669,7 +669,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -682,7 +682,5 @@
   "cold_open": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": [
-    "(b) (b) scene 5 suster_ngesot/iqbal overlap 99% for 1.0s at 109.0s; (b) scene 5 bayu/iqbal overlap 100% for 1.0s at 109.0s; (b) scene 5 suster_ngesot/bayu overlap 100% for 0.5s at 109.5s; (b) scene 6 bayu/iqbal overlap 91% for 1.0s at 114.9s"
-  ]
+  "thumb_layout": 0
 }

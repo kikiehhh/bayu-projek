@@ -343,14 +343,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
     "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
     "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
     "Punya partner konten baru, Udin, yang selalu ketiduran.",
     "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua.",
     "Minta hantu menunggu karena live-nya mati, dan hantunya mau.",
-    "Hantu gedung tua jadi subscriber ke sembilan belas."
+    "Hantu gedung tua jadi subscriber ke sembilan belas.",
+    "Pura-pura berani demi penonton, lalu kabur paling depan."
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
@@ -462,7 +462,8 @@
     "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua.",
     "Ketiduran di gedung tua dan bangun dengan hantu di belakangnya.",
     "Menarik Bayu kabur waktu Bayu malah sibuk dengan HP.",
-    "Akhirnya dapat tiga Chocolatos dari Bayu."
+    "Akhirnya dapat tiga Chocolatos dari Bayu.",
+    "Ke toilet, lalu ketiduran di ranjang bangsal."
    ],
    "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
    "fears": "gelap, hantu, dan disuruh mikir berat, rumah sakit malam",
@@ -630,7 +631,8 @@
   "iqbal": {
    "memory": [
     "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen.",
-    "Merekam lagu funkot Mas Suzuki di HP."
+    "Merekam lagu funkot Mas Suzuki di HP.",
+    "Dikejar suster ngesot; aplikasinya bunyi makin cepat."
    ],
    "wants": "mencoba semua hal baru dan naik rank",
    "fears": "hantu, gelap, rumah sakit malam",
@@ -693,7 +695,8 @@
   "nicol|udin": "Abang-adik dari terminal; Udin langsung memeluknya.",
   "bayu|kunti": "Hantu gedung tua sekarang penonton setia live Bayu.",
   "nicol|suzuki": "Nicol menahan sabar di angkot yang musiknya mentok.",
-  "iqbal|suzuki": "Iqbal suka lagu baru Suzuki dan merekamnya."
+  "iqbal|suzuki": "Iqbal suka lagu baru Suzuki dan merekamnya.",
+  "bayu|suster_ngesot": "Dikejar suster ngesot di lorong lantai dua."
  },
  "timeline": [
   {
@@ -831,6 +834,14 @@
   {
    "ep": "ep18",
    "event": "Tim tiba di gedung lama RS Harapan Kota."
+  },
+  {
+   "ep": "ep19",
+   "event": "Suster ngesot muncul dan mengejar Bayu dan Iqbal."
+  },
+  {
+   "ep": "ep19",
+   "event": "Udin tertidur di ranjang pasien."
   }
  ],
  "running_gags": [
@@ -854,15 +865,16 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 22,
+  "subs": 24,
   "live_viewers": [
-   5
+   7,
+   11
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep18"
+  "last_ep": "ep19"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",
