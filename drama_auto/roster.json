@@ -641,6 +641,22 @@
       "voice": "Sadaltager",
       "voice_style": "Cowok umur empat puluhan, suara ramah dan heboh, cepat, logat Jawa-Jakarta, suka tertawa.",
       "props": []
+    },
+    {
+      "id": "allyss",
+      "name": "Allyss",
+      "tier": "main",
+      "age": 19,
+      "role": "Warga Komplek Diamond, sepupu Iqbal dari arc 2 Bayu Vlog, penumpang pertama Nicol.",
+      "bio": "Rambut panjang bergelombang sampai pinggang, cokelat gelap dengan poni menyamping, ujung ikal dan jepit mint, jaket ungu lavender, celana gelap dan sepatu putih. Suasana hatinya gampang berubah. Kalau sedang malas bicara, jawabannya pendek dan dingin. Begitu ada hal baru, ia mendadak banyak tanya dan ingin mencoba sendiri. Kalau ketahuan antusias, ia kembali sok tenang. Sepupunya, Iqbal, paling tahu cara memancing rasa penasarannya.",
+      "catchphrases": [
+        "Bentar. Itu baru, ya?",
+        "Aku cuma mau lihat. Sebentar aja."
+      ],
+      "voice": "Vindemiatrix",
+      "voice_style": "Perempuan muda Indonesia. Suara lembut, halus, hangat dan jernih, volume pelan tapi artikulasi jelas, tanpa berbisik. Bahasa sehari-hari aku-kamu. Saat cuek, jawab pendek dengan jeda kecil, tetap lembut tanpa ketus. Saat penasaran tempo sedikit lebih cepat, intonasi naik tipis dan terdengar senyum kecil, tanpa meninggikan volume.",
+      "props": [],
+      "look_override": true
     }
   ]
 }

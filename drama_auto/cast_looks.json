@@ -371,7 +371,7 @@
         140,
         98
       ],
-      "width": 1.0,
+      "width": 1,
       "height": 1.08,
       "base": "bayu",
       "name": "Nicol"
@@ -410,8 +410,63 @@
         96,
         58
       ],
-      "height": 1.0,
+      "height": 1,
       "width": 1.2
+    },
+    "allyss": {
+      "base": "rara",
+      "name": "Allyss",
+      "skin": [
+        249,
+        220,
+        197
+      ],
+      "hair": [
+        57,
+        34,
+        39
+      ],
+      "head_wear": "long",
+      "hair_clip": [
+        155,
+        247,
+        212
+      ],
+      "face": "oval",
+      "top": "jacket",
+      "top_c": [
+        154,
+        128,
+        213
+      ],
+      "top_c2": [
+        176,
+        243,
+        215
+      ],
+      "graphic": null,
+      "sleeve": "long",
+      "lower": "pants",
+      "low_c": [
+        43,
+        46,
+        70
+      ],
+      "shoe": [
+        250,
+        246,
+        232
+      ],
+      "shoe2": [
+        117,
+        83,
+        176
+      ],
+      "height": 0.96,
+      "width": 0.89,
+      "blush": true,
+      "desc": "Warga Komplek Diamond, sepupu Iqbal dari arc 2 Bayu Vlog, penumpang pertama Nicol. Rambut panjang bergelombang sampai pinggang, cokelat gelap dengan poni menyamping, ujung ikal dan jepit mint, jaket ungu lavender, celana gelap dan sepatu putih. Suasana hatinya gampang berubah. Kalau sedang malas bicara, jawabannya pendek dan dingin. Begitu ada hal baru, ia mendadak banyak tanya dan ingin mencoba sendiri. Kalau ketahuan antusias, ia kembali sok tenang. Sepupunya, Iqbal, paling tahu cara memancing rasa penasarannya.",
+      "long_waves": true
     }
   }
 }
