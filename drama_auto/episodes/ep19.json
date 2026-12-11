@@ -156,7 +156,8 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_05"
     },
     {
       "kind": "silent",
@@ -171,25 +172,32 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "LORONG LANTAI DUA..."
+        },
+        {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.2,
-          "wait": true,
-          "sfx": "hum"
+          "emo": "normal",
+          "sfx": "hum",
+          "kind": "flicker",
+          "wait": true
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "worried",
-          "dur": 1.4,
           "gesture": "clasp",
           "sfx": "creak"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "udin",
           "emo": "scared",
-          "dur": 1.2,
           "gesture": "clasp",
           "sfx": "gulp"
         }
@@ -200,7 +208,8 @@
         "iqbal": 520,
         "bayu": 780
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_05"
     },
     {
       "set": "rs_lorong",
@@ -276,7 +285,8 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_05"
     },
     {
       "set": "rs_lorong",
@@ -321,7 +331,7 @@
             {
               "do": "walk",
               "who": "suster_ngesot",
-              "to": "center",
+              "to": "left",
               "dur": 2.4,
               "sfx": "creak"
             }
@@ -371,7 +381,7 @@
               "do": "run",
               "who": "iqbal",
               "direction": "left",
-              "distance": 1100,
+              "distance": 2400.0,
               "dur": 1.6,
               "with": [
                 "bayu",
@@ -387,7 +397,8 @@
         "iqbal": 420,
         "bayu": 760
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_05"
     },
     {
       "kind": "silent",
@@ -402,22 +413,28 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "KABUR LEWAT LOBI..."
+        },
+        {
           "do": "run",
-          "who": "bayu",
-          "direction": "left",
-          "distance": 1150,
           "dur": 1.5,
+          "who": "bayu",
+          "emo": "scared",
+          "direction": "left",
+          "distance": 1920,
           "with": [
             "iqbal",
             "suster_ngesot"
-          ],
-          "emo": "scared"
+          ]
         },
         {
           "do": "react",
+          "dur": 1.0,
           "who": "iqbal",
           "emo": "scared",
-          "dur": 1.0,
           "gesture": "shock",
           "sfx": "scream_f"
         }
@@ -429,7 +446,8 @@
         "iqbal": 1650,
         "suster_ngesot": 2050
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_05"
     },
     {
       "kind": "silent",
@@ -444,45 +462,47 @@
       "steps": [
         {
           "do": "run",
-          "who": "bayu",
-          "direction": "left",
-          "distance": 1000,
           "dur": 1.4,
+          "who": "bayu",
+          "emo": "scared",
+          "direction": "left",
+          "distance": 1000.0,
           "with": [
             "iqbal"
-          ],
-          "emo": "scared"
+          ]
         },
         {
           "do": "caption",
-          "text": "NGUMPET DI BALIK TIRAI...",
           "dur": 2.0,
-          "sfx": "heartbeat"
+          "emo": "normal",
+          "sfx": "heartbeat",
+          "text": "NGUMPET DI BALIK TIRAI..."
         },
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 4.0,
-          "wait": true,
-          "ghost": "suster_ngesot",
+          "emo": "normal",
+          "sfx": "creak",
+          "kind": "ghost_shadow",
           "x0": 2000,
           "x1": 300,
           "y": 990,
-          "sfx": "creak"
+          "wait": true,
+          "ghost": "suster_ngesot"
         },
         {
           "do": "react",
+          "dur": 1.6,
           "who": "iqbal",
           "emo": "scared",
-          "dur": 1.6,
           "gesture": "clasp",
           "sfx": "gulp"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "bayu",
           "emo": "worried",
-          "dur": 1.2,
           "gesture": "clasp"
         }
       ],
@@ -492,7 +512,8 @@
         "bayu": 1500,
         "iqbal": 1800
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_05"
     },
     {
       "set": "rs_bangsal",
@@ -581,14 +602,15 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_05"
     },
     {
       "kind": "silent",
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
-      "card": "",
+      "card": "MALAM ITU...",
       "cast": [
         "bayu",
         "iqbal",
@@ -597,52 +619,56 @@
       "steps": [
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 4.4,
-          "wait": true,
-          "ghost": "hantu_dokter",
+          "emo": "normal",
+          "sfx": "ghost_reveal",
+          "kind": "ghost_shadow",
           "x0": 1800,
           "x1": 700,
           "y": 990,
-          "sfx": "ghost_reveal"
+          "wait": true,
+          "ghost": "hantu_dokter"
         },
         {
           "do": "caption",
-          "text": "TOK... TOK... VISITE TENGAH MALAM...",
           "dur": 2.6,
-          "sfx": "thump"
+          "emo": "normal",
+          "sfx": "thump",
+          "text": "TOK... TOK... VISITE TENGAH MALAM..."
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "bayu",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "shock",
           "sfx": "heartbeat"
         },
         {
           "do": "react",
+          "dur": 1.4,
           "who": "iqbal",
           "emo": "scared",
-          "dur": 1.4,
           "gesture": "clasp",
           "sfx": "gulp"
         },
         {
           "do": "fx",
-          "kind": "zzz",
           "dur": 2.0,
-          "wait": true,
           "who": "udin",
-          "sfx": "snore"
+          "emo": "normal",
+          "sfx": "snore",
+          "kind": "zzz",
+          "wait": true
         }
       ],
       "lines": [],
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_05"
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -654,5 +680,8 @@
   "author": "owner arc (t859u)",
   "cold_open": true,
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(b) (b) scene 5 suster_ngesot/iqbal overlap 99% for 1.0s at 109.0s; (b) scene 5 bayu/iqbal overlap 100% for 1.0s at 109.0s; (b) scene 5 suster_ngesot/bayu overlap 100% for 0.5s at 109.5s; (b) scene 6 bayu/iqbal overlap 91% for 1.0s at 114.9s"
+  ]
 }

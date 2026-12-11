@@ -96,9 +96,9 @@
     "cid": "udin"
   },
   "line_a49a5346271c0dff.wav": {
-    "sha": "238393fcaa3ee581",
+    "sha": "c324968b3984f995",
     "ok": true,
-    "score": 1.0,
+    "score": 0.86,
     "cid": "udin"
   },
   "line_64c25b292abd3860.wav": {
@@ -138,9 +138,9 @@
     "cid": "suster_ngesot"
   },
   "line_804d24d3767ccc30.wav": {
-    "sha": "e2ba2d843fc9f7d8",
+    "sha": "e8b07d59b6702e6d",
     "ok": true,
-    "score": 0.85,
+    "score": 1.0,
     "cid": "suster_ngesot"
   }
 }

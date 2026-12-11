@@ -16,6 +16,21 @@
    ],
    "voice": "Iapetus"
   },
+  "0086452a477d15631ca1": {
+   "character": "bayu",
+   "duration": 2.98,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_7708d429efa1bd9b.wav"
+   ],
+   "legacy_file": "line_7708d429efa1bd9b.wav",
+   "style": "berbisik, gemetar",
+   "text": "Bal... bunyinya kenapa makin cepat?",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "00d6d970338db24d781d": {
    "character": "suzuki",
    "duration": 4.04,
@@ -79,6 +94,21 @@
     "ep08#s2"
    ],
    "voice": "Fenrir"
+  },
+  "01c786b5b62ded5fa6d6": {
+   "character": "udin",
+   "duration": 3.56,
+   "emotion": "normal",
+   "files": [
+    "ep19/line_fc3f26c663bdb716.wav"
+   ],
+   "legacy_file": "line_fc3f26c663bdb716.wav",
+   "style": "polos, keras, tidak sadar bahaya",
+   "text": "Bang? Kok ngumpet? Main petak umpet, ya?",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
   },
   "01ff8a655cdec4990c59": {
    "character": "bayu",
@@ -160,6 +190,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "055b09218c14615df7f3": {
+   "character": "iqbal",
+   "duration": 6.71,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_efd96944a5b504a2.wav"
+   ],
+   "legacy_file": "line_efd96944a5b504a2.wav",
+   "style": "berbisik cepat",
+   "text": "Duduk tapi lewat? Itu nggak masuk akal. Kecuali... dia ngesot.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Achird"
+  },
   "057f459f7d7905b8dc2d": {
    "character": "iqbal",
    "duration": 6.97,
@@ -206,6 +251,21 @@
     "ep13#s7"
    ],
    "voice": "Fenrir"
+  },
+  "06c6cc147ccfe9f67f05": {
+   "character": "suster_ngesot",
+   "duration": 8.2,
+   "emotion": "angry",
+   "files": [
+    "ep19/line_92780f64f2d341a4.wav"
+   ],
+   "legacy_file": "line_92780f64f2d341a4.wav",
+   "style": "serak, menyeret tiap kata, makin dekat",
+   "text": "Kaki suster... sakit. Kaki kalian... sehat...?",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Gacrux"
   },
   "06dba7ded1c9624693eb": {
    "character": "suzuki",
@@ -318,6 +378,21 @@
     "ep08#s2"
    ],
    "voice": "Fenrir"
+  },
+  "0a349ffb9997d2e6c2e4": {
+   "character": "iqbal",
+   "duration": 0.95,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_6b49d1949e9e586c.wav"
+   ],
+   "legacy_file": "line_6b49d1949e9e586c.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ketakutan",
+   "text": "LARIII!",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
   },
   "0a66ffc1e92ac96076fa": {
    "character": "dewi",
@@ -460,6 +535,21 @@
     "ep17#s6"
    ],
    "voice": "Fenrir"
+  },
+  "0e2fea5a7fb2af0dd204": {
+   "character": "udin",
+   "duration": 2.9,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_64c25b292abd3860.wav"
+   ],
+   "legacy_file": "line_64c25b292abd3860.wav",
+   "style": "lambat, menahan",
+   "text": "Udin pipis dulu ya, Bang. Sebentar.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Alnilam"
   },
   "0e3680964abfa91b24ef": {
    "character": "udin",
@@ -1111,6 +1201,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "1da170601c6102cd2636": {
+   "character": "bayu",
+   "duration": 2.77,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_5231a64497f6673f.wav"
+   ],
+   "legacy_file": "line_5231a64497f6673f.wav",
+   "style": "panik, napas tersengal",
+   "text": "Sehat, Sus! Sehat semua! Kami pamit!",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "1dafd343e34ee832fcac": {
    "character": "darmi",
    "duration": 5.82,
@@ -1172,6 +1277,21 @@
     "ep03#s6"
    ],
    "voice": "Fenrir"
+  },
+  "1f19199451abac706ae7": {
+   "character": "udin",
+   "duration": 2.65,
+   "emotion": "normal",
+   "files": [
+    "ep19/line_bb4d818ae9839aaa.wav"
+   ],
+   "legacy_file": "line_bb4d818ae9839aaa.wav",
+   "style": "polos",
+   "text": "Suster? Udin mau minta obat ngantuk.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
   },
   "200404d8116f17639cd0": {
    "character": "sumi",
@@ -3116,6 +3236,21 @@
    ],
    "voice": "Alnilam"
   },
+  "573b02db1d1b682e01ea": {
+   "character": "bayu",
+   "duration": 8.19,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_7d7e50a4c8ea10a0.wav"
+   ],
+   "legacy_file": "line_7d7e50a4c8ea10a0.wav",
+   "style": "berbisik, gemetar",
+   "text": "Psst... guys, aku bisik-bisik ya. Barusan ada bayangan lewat... sambil duduk.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "57d37991dda20b765141": {
    "character": "bayu",
    "duration": 3.97,
@@ -4032,6 +4167,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "74355cadbbe36119c307": {
+   "character": "bayu",
+   "duration": 5.28,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_d5ecb5ea99d42999.wav"
+   ],
+   "legacy_file": "line_d5ecb5ea99d42999.wav",
+   "style": "berbisik keras",
+   "text": "Din! Jangan pisah! Itu aturan nomor satu film horor!",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
+  },
   "74a8655a0f19cd917666": {
    "character": "suzuki",
    "duration": 2.23,
@@ -4661,6 +4811,21 @@
    ],
    "voice": "Fenrir"
   },
+  "86555157fa90df0c5a27": {
+   "character": "iqbal",
+   "duration": 5.12,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_d0e93969829bcdf2.wav"
+   ],
+   "legacy_file": "line_d0e93969829bcdf2.wav",
+   "style": "berbisik antusias, suka hal baru",
+   "text": "Tunggu! Aku baru download aplikasi pendeteksi hantu. Bintang lima!",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Achird"
+  },
   "872b1880c556530d8267": {
    "character": "darmi",
    "duration": 5.59,
@@ -4788,6 +4953,21 @@
    ],
    "voice": "Alnilam"
   },
+  "8977720734fdbf819318": {
+   "character": "iqbal",
+   "duration": 5.64,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_fe80ef92f2b5f9cc.wav"
+   ],
+   "legacy_file": "line_fe80ef92f2b5f9cc.wav",
+   "style": "berbisik, gemetar",
+   "text": "Kak, lihat lantainya. Bekas seretan. Panjang banget.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Achird"
+  },
   "897c1ee234a0d4a3ac1c": {
    "character": "bayu",
    "duration": 3.76,
@@ -4835,6 +5015,21 @@
    ],
    "voice": "Achird"
   },
+  "8afc8ae05610259f1968": {
+   "character": "udin",
+   "duration": 5.08,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_43aa6198fa7e65f4.wav"
+   ],
+   "legacy_file": "line_43aa6198fa7e65f4.wav",
+   "style": "lambat, menahan",
+   "text": "Bang, Udin mau pipis. Tapi toiletnya di lorong.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "8b1960d6a001b10bff1b": {
    "character": "darmi",
    "duration": 2.44,
@@ -4850,6 +5045,21 @@
     "ep12#s5"
    ],
    "voice": "Pulcherrima"
+  },
+  "8b1b34ade27d7e921dfe": {
+   "character": "udin",
+   "duration": 3.74,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_a49a5346271c0dff.wav"
+   ],
+   "legacy_file": "line_a49a5346271c0dff.wav",
+   "style": "polos, pelan",
+   "text": "Bang, kalau bekas pel, kenapa warnanya merah?",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Alnilam"
   },
   "8b8b9bf507fc2739439c": {
    "character": "bayu",
@@ -4962,6 +5172,21 @@
     "ep07#s1"
    ],
    "voice": "Rasalgethi"
+  },
+  "8f5a28cbfda189988122": {
+   "character": "bayu",
+   "duration": 4.67,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_c958047214b4f615.wav"
+   ],
+   "legacy_file": "line_c958047214b4f615.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, suara hati, pelan dan heboh di dalam kepala",
+   "text": "Jangan panik, Bayu. Penonton lagi naik. Kalau kabur sekarang, citra pemberani hancur.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
   },
   "9073761408481a4a839a": {
    "character": "burhan",
@@ -5134,6 +5359,21 @@
     "ep12#s3"
    ],
    "voice": "Rasalgethi"
+  },
+  "95c5c269906d8647cc58": {
+   "character": "suster_ngesot",
+   "duration": 6.42,
+   "emotion": "angry",
+   "files": [
+    "ep19/line_804d24d3767ccc30.wav"
+   ],
+   "legacy_file": "line_804d24d3767ccc30.wav",
+   "style": "berbisik serak lalu membentak tiba-tiba",
+   "text": "Sini... suster... PERIKSA!",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Gacrux"
   },
   "95db408310e09cad75d1": {
    "character": "dewi",
@@ -5562,6 +5802,21 @@
     "ep12#s1"
    ],
    "voice": "Pulcherrima"
+  },
+  "9d15f33df04c76bf01b9": {
+   "character": "suster_ngesot",
+   "duration": 3.91,
+   "emotion": "normal",
+   "files": [
+    "ep19/line_9b32571bb7257342.wav"
+   ],
+   "legacy_file": "line_9b32571bb7257342.wav",
+   "style": "serak, pelan, menggema dari jauh",
+   "text": "Pasien... baru...?",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Gacrux"
   },
   "9d35e4f4b2474e4f3d52": {
    "character": "bayu",
@@ -6003,6 +6258,21 @@
     "ep13#s5"
    ],
    "voice": "Alnilam"
+  },
+  "aae2ad5967cb41a930ca": {
+   "character": "iqbal",
+   "duration": 4.33,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_1adbfd1b06a7097b.wav"
+   ],
+   "legacy_file": "line_1adbfd1b06a7097b.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
+   "text": "Kak... itu suster. Tapi kenapa... ngesot?!",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
   },
   "aae93a9ed0d3fc73bdc3": {
    "character": "karto",
@@ -6746,6 +7016,21 @@
    ],
    "voice": "Sadachbia"
   },
+  "ba191940cf10809b758f": {
+   "character": "iqbal",
+   "duration": 3.52,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_913d288bd2a8e4ad.wav"
+   ],
+   "legacy_file": "line_913d288bd2a8e4ad.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, bingung, takut",
+   "text": "Artinya dia makin dekat. Atau... baterai HP-ku mau habis.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Achird"
+  },
   "ba2bfaae0ba2e88b02fa": {
    "character": "dewi",
    "duration": 3.38,
@@ -7186,6 +7471,21 @@
    ],
    "voice": "Fenrir"
   },
+  "c7d8203af5633cb464c6": {
+   "character": "bayu",
+   "duration": 4.3,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_95af49ecc33a6a49.wav"
+   ],
+   "legacy_file": "line_95af49ecc33a6a49.wav",
+   "style": "berbisik keras, panik",
+   "text": "Din! Jangan keras-keras! Ada suster... ngesot!",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Fenrir"
+  },
   "c7ebdd371b44627f9e2d": {
    "character": "bayu",
    "duration": 3.65,
@@ -7249,6 +7549,21 @@
     "ep08#s7"
    ],
    "voice": "Fenrir"
+  },
+  "c8bb8e0d7783a713c9a9": {
+   "character": "udin",
+   "duration": 3.67,
+   "emotion": "normal",
+   "files": [
+    "ep19/line_9700f7b5461f7e2c.wav"
+   ],
+   "legacy_file": "line_9700f7b5461f7e2c.wav",
+   "style": "lambat, menguap",
+   "text": "Udin capek, Bang. Rebahan sebentar, ya.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
   },
   "ca633a3964a8cbf43020": {
    "character": "kunti",
@@ -7327,6 +7642,21 @@
     "ep13#s5"
    ],
    "voice": "Fenrir"
+  },
+  "cd3e60bc688cb597bcbc": {
+   "character": "iqbal",
+   "duration": 2.92,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_6800cac956cd6f48.wav"
+   ],
+   "legacy_file": "line_6800cac956cd6f48.wav",
+   "style": "berbisik kesal",
+   "text": "Kamu sudah ngantuk terus, Din! Jangan ditambah!",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Achird"
   },
   "ce0ef6cd3b70bd7ce229": {
    "character": "bayu",
@@ -8018,6 +8348,21 @@
     "ep11#s7"
    ],
    "voice": "Laomedeia"
+  },
+  "e724bd062cb0a46baa18": {
+   "character": "iqbal",
+   "duration": 4.78,
+   "emotion": "shock",
+   "files": [
+    "ep19/line_be8177e84bc40062.wav"
+   ],
+   "legacy_file": "line_be8177e84bc40062.wav",
+   "style": "berbisik tidak percaya",
+   "text": "Dia tidur. Di rumah sakit angker. Di ranjang pasien.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Achird"
   },
   "e73452b6a94f82394b29": {
    "character": "bayu",
@@ -8934,6 +9279,21 @@
     "ep12#s7"
    ],
    "voice": "Alnilam"
+  },
+  "ffe9ca32498e005599c4": {
+   "character": "bayu",
+   "duration": 4.62,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_b4fd336d2e9fc776.wav"
+   ],
+   "legacy_file": "line_b4fd336d2e9fc776.wav",
+   "style": "sok logis, suara goyah",
+   "text": "Paling bekas pel. Petugas kebersihan yang... malas angkat pel.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
   }
  },
  "key": "sha1('vb1|cid|voice|normtext|style')[:20]",
