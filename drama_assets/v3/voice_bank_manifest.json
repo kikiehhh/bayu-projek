@@ -2507,7 +2507,7 @@
   },
   "471cc67f8997bc404a6b": {
    "character": "nicol",
-   "duration": 5.34,
+   "duration": 5.46,
    "emotion": "angry",
    "files": [
     "ep18/line_e1a2af731a4049a2.wav"
@@ -3797,7 +3797,7 @@
   },
   "6c866fd9c1847c535679": {
    "character": "nicol",
-   "duration": 4.38,
+   "duration": 2.71,
    "emotion": "normal",
    "files": [
     "ep18/line_7fb69b13563bbc4d.wav"
@@ -6307,7 +6307,7 @@
   },
   "aff4e7755c15881fbeee": {
    "character": "nicol",
-   "duration": 2.25,
+   "duration": 4.04,
    "emotion": "shock",
    "files": [
     "ep18/line_3e12bb3959d50c1f.wav"
