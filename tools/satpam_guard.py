@@ -38,17 +38,30 @@ def runs(wf, n=30):
 
 
 def backlog_count(tag, published_json):
-    try:
-        assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
-    except Exception:  # noqa
-        return 0
-    try:
-        done = {v["episode_id"] for v in json.loads(Path(published_json).read_text()).get("videos", [])}
-    except Exception:  # noqa
-        done = set()
+    # Mirror the publisher: count only consecutive, unpublished episodes
+    # with video and metadata. API failures must never look like an empty queue.
+    pub_path = Path(published_json)
+    pub = json.loads(pub_path.read_text())
+    cfg = json.loads((pub_path.parent / "config.json").read_text())
+    assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
+    files = {a["name"] for a in assets if a.get("size", 0) > 0}
     import re
-    eps = {a["name"][:-4] for a in assets if re.fullmatch(r"ep\d+\.mp4", a["name"])}
-    return len(eps - done)
+    def number(ep):
+        match = re.fullmatch(r"ep(\d+)(?:_fixed)?", ep)
+        return int(match[1]) if match else 0
+    excluded = set(cfg.get("withdrawn_episodes", []))
+    live = [number(v["episode_id"]) for v in pub["videos"] if v["episode_id"] not in excluded]
+    scheduled = {v["episode_id"] for v in pub.get("scheduled", [])}
+    n = max(live, default=0) + 1
+    count = 0
+    while True:
+        eid = f"ep{n:02d}"
+        n += 1
+        if eid in excluded or eid in scheduled:
+            continue
+        if eid + ".mp4" not in files or not (pub_path.parent / "meta" / (eid+".json")).is_file():
+            return count
+        count += 1
 
 
 def all_keys_cooled(cooldown_file, pool):
