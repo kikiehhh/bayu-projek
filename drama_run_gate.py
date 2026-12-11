@@ -150,13 +150,18 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
         start = {beats[k][1]: pos_before[k] for k in group}
         d = sum(beats[k][2] - pos_before[k] for k in group)
         left = d < 0
-        order = sorted(runners, key=lambda c: start[c], reverse=not left)   # leader first
+        # Translate the formation as a unit. Reversing the endpoint order
+        # made runners pass through each other just before the cut.
+        shift = -260 - max(start.values()) if left else 2180 - min(start.values())
         for k in group:
             c = beats[k][1]
-            off = (-260 - 140 * order.index(c)) if left else (2180 + 140 * order.index(c))
+            off = start[c] + shift
             bl = list(beats[k])
             bl[2] = off
-            bl[3] = max(float(bl[3]), 1.8)
+            # Parallel runs have a matching wait. Extending just the motion
+            # causes a cut before the last runner clears the frame.
+            if len(bl) < 5 or bl[4]:
+                bl[3] = max(float(bl[3]), 1.8)
             beats[k] = tuple(bl)
         s["beats"] = beats
         notes.append(f"{s.get('bg')}: {runners} lari keluar frame ({'kiri' if left else 'kanan'})")
@@ -174,11 +179,15 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
             ns = module_scenes[j2]
             na = ns.get("actors") or {}
             pre = [("cam", "wide")]
-            for j, c in enumerate(sorted(entering, key=lambda c: na[c].get("x", 960), reverse=not left)):
+            marks = [na[c].get("x", 960) for c in entering if not _off(na[c].get("x", 960))]
+            if not marks:
+                continue
+            offset = 2180 - min(marks) if left else -260 - max(marks)
+            for c in entering:
                 target = na[c].get("x", 960)
                 if _off(target):
                     continue
-                na[c]["x"] = (2180 + 140 * j) if left else (-260 - 140 * j)
+                na[c]["x"] = target + offset
                 pre.append(("run", c, target, 1.6, False))
             if len(pre) > 1:
                 pre.append(("wait", 1.7))
