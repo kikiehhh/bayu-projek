@@ -381,7 +381,7 @@
   },
   "0a349ffb9997d2e6c2e4": {
    "character": "iqbal",
-   "duration": 0.95,
+   "duration": 0.47,
    "emotion": "scared",
    "files": [
     "ep19/line_6b49d1949e9e586c.wav"
@@ -5362,7 +5362,7 @@
   },
   "95c5c269906d8647cc58": {
    "character": "suster_ngesot",
-   "duration": 4.75,
+   "duration": 5.46,
    "emotion": "angry",
    "files": [
     "ep19/line_804d24d3767ccc30.wav"

@@ -1,0 +1,128 @@
+{
+  "line_ce7149207b765034.wav": {
+    "sha": "590abc4e4d465eb3",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_0b2ef873aec53033.wav": {
+    "sha": "bfad92f24860ec65",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_4e588c563c681861.wav": {
+    "sha": "97be9cb9a31c5c36",
+    "ok": true,
+    "score": 0.82,
+    "cid": "bayu"
+  },
+  "line_98575d6fd3e19891.wav": {
+    "sha": "13d9092f16d5c8dc",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_95f0c87a6ff0fb76.wav": {
+    "sha": "8bb4f89de82f2e71",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_5c0e537dc1bbdc9e.wav": {
+    "sha": "874e0ab48c4d4561",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_cbe2d98a17dc1dcc.wav": {
+    "sha": "8fbbcac93d67bf86",
+    "ok": true,
+    "score": 0.84,
+    "cid": "bayu"
+  },
+  "line_88b5ef41cb127401.wav": {
+    "sha": "e557fd6b384c7587",
+    "ok": true,
+    "score": 0.81,
+    "cid": "bayu"
+  },
+  "line_be237dc53ad28c55.wav": {
+    "sha": "67a7e4123cfdb9f4",
+    "ok": true,
+    "score": 0.79,
+    "cid": "iqbal"
+  },
+  "line_c6ea8c056a1ef767.wav": {
+    "sha": "1e7446824ed57246",
+    "ok": true,
+    "score": 0.82,
+    "cid": "iqbal"
+  },
+  "line_8e7939875f00c624.wav": {
+    "sha": "b3b54df48c9668fd",
+    "ok": true,
+    "score": 0.83,
+    "cid": "iqbal"
+  },
+  "line_8cd28e6736b55ad7.wav": {
+    "sha": "edfbc6648e1ec74c",
+    "ok": true,
+    "score": 0.7,
+    "cid": "iqbal"
+  },
+  "line_480104c96ece0aac.wav": {
+    "sha": "ff1282a56d9abf20",
+    "ok": true,
+    "score": 0.78,
+    "cid": "iqbal"
+  },
+  "line_7480b31d91ad06dd.wav": {
+    "sha": "d51e7767c2cedd4f",
+    "ok": true,
+    "score": 0.87,
+    "cid": "iqbal"
+  },
+  "line_aee5bbb12ce7b2ca.wav": {
+    "sha": "2a36c7467dc09c30",
+    "ok": true,
+    "score": 0.72,
+    "cid": "iqbal"
+  },
+  "line_24d7a6df4f4169b0.wav": {
+    "sha": "d381951f68bd9c91",
+    "ok": true,
+    "score": 0.71,
+    "cid": "iqbal"
+  },
+  "line_4bdeba5d7008520d.wav": {
+    "sha": "99a76c79652a784f",
+    "ok": true,
+    "score": 1.0,
+    "cid": "hantu_dokter"
+  },
+  "line_98de0a6858167c16.wav": {
+    "sha": "d033e37a7f0b1be7",
+    "ok": true,
+    "score": 1.0,
+    "cid": "hantu_dokter"
+  },
+  "line_4cf102bf5f86a272.wav": {
+    "sha": "7e0ed2aa360cbe76",
+    "ok": true,
+    "score": 1.0,
+    "cid": "hantu_dokter"
+  },
+  "line_828443e0c37f14ec.wav": {
+    "sha": "f1e7bd3318dc2ed0",
+    "ok": true,
+    "score": 0.85,
+    "cid": "hantu_dokter"
+  },
+  "line_e377164c2bbb2261.wav": {
+    "sha": "c6df9631bfe6240a",
+    "ok": true,
+    "score": 0.85,
+    "cid": "suster_ngesot"
+  }
+}
