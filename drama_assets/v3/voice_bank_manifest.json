@@ -1168,7 +1168,7 @@
   },
   "1bba487910ca62245cb3": {
    "character": "bayu",
-   "duration": 4.04,
+   "duration": 4.35,
    "emotion": "scared",
    "files": [
     "ep19/line_b74d6d033636fc06.wav"
@@ -1573,6 +1573,21 @@
    ],
    "voice": "Alnilam"
   },
+  "238e7e9d8ba236a50a08": {
+   "character": "iqbal",
+   "duration": 2.92,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_592b9df6b948f58a.wav"
+   ],
+   "legacy_file": "line_592b9df6b948f58a.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Aku ingat. Jangan sampai beloknya kalah cepat sama suster.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
+  },
   "240b28fe6ddfed0a3f83": {
    "character": "darmi",
    "duration": 3.77,
@@ -1968,21 +1983,6 @@
    ],
    "voice": "Pulcherrima"
   },
-  "2eda0f29b23a1a0e524a": {
-   "character": "iqbal",
-   "duration": 3.72,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_944b144ab145b00f.wav"
-   ],
-   "legacy_file": "line_944b144ab145b00f.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
-   "uses": [
-    "ep19#s4"
-   ],
-   "voice": "Achird"
-  },
   "2edcb507c112ab901bf2": {
    "character": "dewi",
    "duration": 4.2,
@@ -2030,6 +2030,21 @@
     "ep13#s5"
    ],
    "voice": "Sadachbia"
+  },
+  "2f8993619fc690cd9afe": {
+   "character": "iqbal",
+   "duration": 3.67,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_010d38f0d8978786.wav"
+   ],
+   "legacy_file": "line_010d38f0d8978786.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kak, dia terus lihat ke bawah. Pelan-pelan geser ke arah lobi, ya.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
   },
   "310cd46621c079bc4e32": {
    "character": "bayu",
@@ -2602,21 +2617,6 @@
    ],
    "voice": "Fenrir"
   },
-  "410ed454266cea4b1fdf": {
-   "character": "iqbal",
-   "duration": 2.92,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_592b9df6b948f58a.wav"
-   ],
-   "legacy_file": "line_592b9df6b948f58a.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Aku ingat. Jangan sampai beloknya kalah cepat sama suster.",
-   "uses": [
-    "ep19#s4"
-   ],
-   "voice": "Achird"
-  },
   "416deff0e5966bc8c05f": {
    "character": "bayu",
    "duration": 3.67,
@@ -2632,6 +2632,21 @@
     "ep15#s4"
    ],
    "voice": "Fenrir"
+  },
+  "432049cb67f2085550eb": {
+   "character": "iqbal",
+   "duration": 3.72,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_944b144ab145b00f.wav"
+   ],
+   "legacy_file": "line_944b144ab145b00f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
   },
   "43b4a2c02c099ede3c5f": {
    "character": "udin",
@@ -3167,7 +3182,7 @@
   },
   "4fd017f4605851fe76c9": {
    "character": "iqbal",
-   "duration": 4.51,
+   "duration": 6.71,
    "emotion": "scared",
    "files": [
     "ep19/line_4d4966c370794a95.wav"
@@ -3416,7 +3431,7 @@
   },
   "5439c0cc9462f49f2f14": {
    "character": "bayu",
-   "duration": 4.05,
+   "duration": 4.67,
    "emotion": "scared",
    "files": [
     "ep19/line_7bb5df2334e4695a.wav"
@@ -4842,6 +4857,21 @@
    ],
    "voice": "Fenrir"
   },
+  "7c8ad9dccfef9d456ef3": {
+   "character": "bayu",
+   "duration": 5.29,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_b2fc1622a07f55f8.wav"
+   ],
+   "legacy_file": "line_b2fc1622a07f55f8.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Sus, kami salah gedung. Daftarnya juga belum diisi. Jadi kami pulang dulu, ya?",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "7cb2dc71aa57a6f4a6c0": {
    "character": "dewi",
    "duration": 4.08,
@@ -5501,7 +5531,7 @@
   },
   "8d7e691505d5d5af935f": {
    "character": "bayu",
-   "duration": 4.14,
+   "duration": 4.29,
    "emotion": "scared",
    "files": [
     "ep19/line_68d2d1e22224a370.wav"
@@ -7039,21 +7069,6 @@
    ],
    "voice": "Pulcherrima"
   },
-  "af9481d19eb5891de584": {
-   "character": "bayu",
-   "duration": 5.29,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_b2fc1622a07f55f8.wav"
-   ],
-   "legacy_file": "line_b2fc1622a07f55f8.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Sus, kami salah gedung. Daftarnya juga belum diisi. Jadi kami pulang dulu, ya?",
-   "uses": [
-    "ep19#s4"
-   ],
-   "voice": "Fenrir"
-  },
   "af981ba77c67befb847e": {
    "character": "udin",
    "duration": 4.05,
@@ -7398,21 +7413,6 @@
     "ep06#s3"
    ],
    "voice": "Pulcherrima"
-  },
-  "b6d671f00d568584dc48": {
-   "character": "iqbal",
-   "duration": 3.67,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_010d38f0d8978786.wav"
-   ],
-   "legacy_file": "line_010d38f0d8978786.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Kak, dia terus lihat ke bawah. Pelan-pelan geser ke arah lobi, ya.",
-   "uses": [
-    "ep19#s4"
-   ],
-   "voice": "Achird"
   },
   "b79c600129aeb612139e": {
    "character": "suzuki",
