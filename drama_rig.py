@@ -1274,6 +1274,15 @@ def arm_seg_sprite(cid, ppu, seg, length):
         cv.shade_in(_sh, shade(col, 0.88))
         if sleeve == "long":
             cv.poly([(-r1 - 0.35, L - 2.3), (r1 + 0.35, L - 2.3), (r1 + 0.35, L + 0.3), (-r1 - 0.35, L + 0.3)], shade(col, 0.82))
+    # The ink lives on the arm sprite so it follows the elbow/pose.
+    # Long sleeves (including the ojol jacket) cover the tattoo.
+    tattoo = ch.get("tattoo")
+    if seg == "fore" and sleeve in ("short", "none") and tattoo:
+        ink = tuple(tattoo)
+        cv.poly([(-1.85, L * 0.19), (1.7, L * 0.25), (0.85, L * 0.42),
+                 (1.65, L * 0.61), (0, L * 0.73), (-1.45, L * 0.57),
+                 (-0.45, L * 0.43)], ink)
+        cv.line([(-1.45, L * 0.77), (0, L * 0.83), (1.35, L * 0.76)], ink, 0.72)
     return cv.finish(outline=0.8, pivot=(0, 0))
 
 
