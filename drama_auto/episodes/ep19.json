@@ -986,7 +986,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voices_pending",
+  "status": "voiced",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -997,7 +997,7 @@
   "written_wita": "2026-12-09 21:00",
   "author": "owner arc (t859u)",
   "cold_open": true,
-  "voice_missing": 30,
+  "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 0
 }
