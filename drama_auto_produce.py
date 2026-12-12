@@ -905,8 +905,11 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     qa["loudness_lufs"] = loudness(mp4)
     if dur > 600 + human_outro.reserved_seconds(ROOT) + 1:
         raise RuntimeError(f"duration {dur:.0f}s after human outro is too long")
+    minimum = float(cfg.get("episode_min_seconds", 0))
+    if dur < minimum:
+        raise SatpamHold(out_id, [f"Episode {dur:.1f}s kurang dari {minimum:g}s. Tambah bagian cerita sebelum rilis."])
     log(f"  human outro appended, now {dur:.1f}s")
-    meta = dict(episode_id=epid,
+    meta = dict(episode_id=epid, duration_s=round(dur, 3),
                 title=f"{ep['yt_title'][:70]} | {_SER.info(cfg)['series']} Eps. {pub_n}",
                 description=(ep["description"] + "\n\n" + ep["end_question"].capitalize() + " Tulis di kolom komentar!\n\n"
                              + _SER.info(cfg)["about"] + "\n\n"
@@ -1028,7 +1031,12 @@ def main():
         backlog = []
         max_backlog = int(cfg.get("max_backlog", 4))
         withdrawn = EN.withdrawn_ids(cfg=cfg, pub=pub)
+        minimum = float(cfg.get("episode_min_seconds", 0))
         while f"{next_episode}.mp4" in assets and (A / "meta" / path.name).is_file():
+            queued_meta = jload(A / "meta" / path.name)
+            if minimum and float(queued_meta.get("duration_s") or 0) < minimum:
+                log(f"{next_episode}: render antrean belum memenuhi durasi minimum {minimum:g}s")
+                break
             backlog.append(next_episode)
             n_ = EN.internal_eps_number(next_episode) + 1
             while f"ep{n_:02d}" in withdrawn:
