@@ -22,7 +22,7 @@ N_RECENT = 6
 LIBRARY = {
     "comedy": [
         "managing-mischief", "silly-boy", "happy-whistling-ukulele", "busybody",
-        "bgm_comedy_01", "bgm_comedy_02", "bgm_comedy_03", "bgm_comedy_04", "bgm_comedy_05",
+        "bgm_pentatonic_01", "bgm_comedy_01", "bgm_comedy_02", "bgm_comedy_03", "bgm_comedy_04", "bgm_comedy_05",
     ],
     "tense": [
         "bgm_tense_01", "bgm_tense_02", "bgm_tense_03", "bgm_tense_04", "bgm_tense_05",
@@ -38,6 +38,7 @@ LIBRARY = {
         "bgm_action_01", "bgm_action_02", "bgm_action_03", "bgm_action_04", "bgm_action_05",
     ],
     "chill": [
+        "bgm_pentatonic_02",
         "bgm_chill_01", "bgm_chill_02", "bgm_chill_03", "bgm_chill_04", "bgm_chill_05",
     ],
     "night": [
