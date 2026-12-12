@@ -842,7 +842,7 @@
         },
         {
           "who": "nicol",
-          "text": "Hari pertama pegang motor, langsung ditelepon dari kamar mayat.",
+          "text": "Motor baru selesai dibenerin, langsung ditelepon dari kamar mayat.",
           "emo": "scared",
           "gesture": "think_r",
           "dir": "suara hati, pelan dan heboh di dalam kepala",
@@ -884,7 +884,7 @@
         },
         {
           "who": "nicol",
-          "text": "Tunggu di situ! Eh, jangan di situ! Pokoknya gue jemput!",
+          "text": "Tetap bareng di dekat pintu yang kalian pakai masuk. Gue berangkat jemput sekarang!",
           "emo": "angry",
           "gesture": "fist_up",
           "dir": "panik tapi tegas",
@@ -904,7 +904,7 @@
         },
         {
           "who": "nicol",
-          "text": "Motor gue cuma muat dua orang. Kalian bertiga... Mas Joko! Kang Ujang! Kita konvoi!",
+          "text": "Kalian bertiga, gue butuh dua motor lagi. Gue hubungi Mas Joko sama Kang Ujang.",
           "emo": "worried",
           "gesture": "point_r",
           "dir": "",
