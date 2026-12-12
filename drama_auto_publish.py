@@ -157,6 +157,14 @@ def archive_review_package(ep, cfg, video, meta):
         return f"Drive review archive failed ({type(exc).__name__})"
 
 
+def media_seconds(video: Path) -> float:
+    raw = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+        text=True,
+    )
+    return float(raw.strip())
+
+
 def attempt_upload(ep, assets, w, publish_main=None, *, publish_at=None) -> str:
     """Download the queue asset and call drama_publish. Return 'uploaded' or 'skipped'."""
     import drama_publish
@@ -172,6 +180,11 @@ def attempt_upload(ep, assets, w, publish_main=None, *, publish_at=None) -> str:
         cfg = json.loads((A / "config.json").read_text())
     except Exception:
         cfg = {}
+    minimum = float(cfg.get("episode_min_seconds", 0))
+    if minimum:
+        duration = media_seconds(video)
+        if duration < minimum:
+            raise SystemExit(f"{ep}: durasi {duration:.1f}s kurang dari {minimum:g}s; tunggu render naskah revisi.")
     if cfg.get("review_enabled", True):
         import drama_auto_review as RV
         marks = None
@@ -283,9 +296,22 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     sid = cands[0]
     meta = json.loads((A / "meta" / f"{sid}.json").read_text())
     meta["description"] = meta["description"].replace("{FULL_URL}", urls[meta["source_episode"]])
+    short_video = w / f"{sid}.mp4"
+    gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
+    if not 56.9 <= media_seconds(short_video) <= 63.2:
+        # Older reserve Shorts were about 30s. Recut locally from the same full episode.
+        from drama_auto_short import make_short
+        source = meta["source_episode"]
+        full = w / f"{source}.mp4"
+        marks = w / f"{source}_marks.json"
+        script = json.loads((A / "episodes" / f"{source}.json").read_text())
+        gh("release", "download", QUEUE_TAG, "-p", full.name, "-p", marks.name, "-D", str(w), "--clobber")
+        meta["window"] = make_short(script, EN.public_eps_number(source, cfg=cfg, pub=pub),
+                                    full, marks, short_video)
+        if not 56.9 <= media_seconds(short_video) <= 63.2:
+            raise SystemExit(f"{sid}: hasil potongan belum mendekati satu menit.")
     mp = w / f"{sid}.meta.json"
     mp.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-    gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
     print(f"Publishing Short {sid} (source {meta['source_episode']})")
     return drama_publish.main(["--video", str(w / f"{sid}.mp4"), "--meta", str(mp)])
 
