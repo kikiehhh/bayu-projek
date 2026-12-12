@@ -246,7 +246,7 @@ Pemeran cadangan yang sudah pernah muncul: {', '.join(used_backup) or '-'}
 
 KETENTUAN:
 - Tokoh utama {lead_name}: dia muncul di setiap scene dialog dan punya dialog terbanyak. Karakter harus ingat kejadian lalu (lihat INGATAN) dan bersikap konsisten.
-- Durasi episode 4-7 menit, tapi DIALOG HEMAT: total {lo}-{hi} baris dialog saja (suara mahal). Sisa durasi diisi beberapa adegan SILENT PENDEK (reaksi, jalan, hantu, gag visual) YANG SELALU PUNYA CARD + CAPTION + SFX — jangan ada jeda musik-saja atau hening di pergantian scene.
+- Durasi episode 5–7 menit, dengan {lo}–{hi} baris dialog natural. Tambahkan konflik, keputusan, dan aksi yang menghasilkan perkembangan cerita. Jangan memanjangkan jeda untuk mengejar durasi. Sisa durasi diisi beberapa adegan SILENT PENDEK (reaksi, jalan, hantu, gag visual) YANG SELALU PUNYA CARD + CAPTION + SFX — jangan ada jeda musik-saja atau hening di pergantian scene.
 - Struktur: 2-4 scene dialog + 3-6 scene silent (kind "silent", tiap scene silent 4-8 langkah, TOTAL 8-12 detik, WAJIB "card" seperti "SORE HARINYA..." dan minimal satu langkah caption + sfx) = 6-12 scene. JANGAN membuat satu scene silent/transisi lebih dari 12 detik. Boleh "intro" singkat (maks 8 detik, ada caption) dan "after" singkat (maks 4 detik, ada sfx) setelah baris dialog. Di setiap pindah scene harus ada suara (dialog, sfx, atau kartu caption), bukan musik saja.
 - {STEPS_DOC}
 - Maksimal {cfg.get('max_cast_per_episode', 5)} karakter BERBICARA per episode, maksimal 3 karakter di layar per scene (lebih dari itu bikin karakter numpuk); maksimal {cfg.get('max_new_backup_per_episode', 2)} pemeran cadangan yang BELUM pernah muncul. Karakter di scene silent boleh siapa saja dari daftar (tanpa bicara).
@@ -269,7 +269,7 @@ KETENTUAN:
 - WARKOP: kalau ngopi di warung_kopi, pemiliknya SELALU Tari (Warkop Mbak Tari) dan Tari ada di cast scene itu.
 - KARAKTER KHAS: Mas Suzuki (sopir Angkot Goyang, logat Madura) SELALU memutar lagu ACAK dengan volume MENTOK setiap ada penumpang (langkah music track acak dari dj_*, gain 1.0, label judul lucu); semua harus teriak dan saling salah dengar. Mas Suzuki (sopir Angkot Goyang, logat Madura) dapat cameo atau angkotnya lewat di sebagian besar episode, dengan gag "Ma'! Salah lagu!".
 - "recap": satu kalimat ringkas (maks 56 huruf, KAPITAL boleh) tentang apa yang terjadi sebelumnya (kosongkan bila arc baru).
-- "short": momen paling lucu 2-5 baris berurutan DALAM SATU scene dialog (untuk dipotong jadi YouTube Shorts ~30 detik): {{"scene": indeks scene (mulai 0, hitung semua scene termasuk silent), "from_line": indeks baris, "to_line": indeks baris, "hook": "teks pancingan maks 34 huruf KAPITAL"}}.
+- "short": momen paling lucu 2-5 baris berurutan DALAM SATU scene dialog (untuk dipotong jadi YouTube Shorts sekitar 60 detik; pilih momen dengan konteks dan reaksi, simpan kejutan untuk episode penuh): {{"scene": indeks scene (mulai 0, hitung semua scene termasuk silent), "from_line": indeks baris, "to_line": indeks baris, "hook": "teks pancingan maks 34 huruf KAPITAL"}}.
 - "memory": 2-4 hal baru yang akan DIINGAT karakter (who + remembers). "relations": perubahan hubungan (a, b, note), boleh kosong. "events": 1-3 kejadian penting untuk catatan dunia.
 
 SKEMA JSON:
@@ -406,7 +406,7 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         probe = sanitize(json.loads(json.dumps(ep)))
         est = est_seconds(probe)
         if est < min_est:
-            errs.append(f"episode too short (~{est:.0f}s); add more short 8-12s silent scenes with cards (target ~4-7 min), do not lengthen a single silent scene past 12s")
+            errs.append(f"episode too short (~{est:.0f}s); add story developments and short on-screen action, keep individual silent scenes at 8–12s")
         elif est > 500:
             errs.append(f"episode too long (~{est:.0f}s); trim silent steps (each silent scene max 12s)")
     except Exception as e:  # noqa
@@ -509,6 +509,7 @@ def phrase_gate(ep: dict) -> list[str]:
 
 def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_ctx: dict | None = None) -> dict:
     system, user = build_prompt(ep_num, premise, arc_ctx)
+    minimum = float(load("config.json").get("episode_min_seconds", 0))
     fb = ""
     for a in range(attempts):
         txt = llm(system, user + fb, log)
@@ -517,7 +518,8 @@ def write_episode(ep_num: int, premise: str | None, log=print, attempts=4, arc_c
         except Exception as e:  # noqa
             fb = f"\n\nPERCOBAAN SEBELUMNYA BUKAN JSON VALID ({type(e).__name__}). Balas JSON saja."
             continue
-        errs = validate(ep, 250.0 if a < 2 else 215.0)   # relax the length floor on late attempts rather than fail
+        floor = minimum + 8.0 if minimum else (250.0 if a < 2 else 215.0)
+        errs = validate(ep, floor)
         errs += phrase_gate(dict(ep, id=f"ep{ep_num:02d}"))
         if not errs:
             return sanitize(ep)
