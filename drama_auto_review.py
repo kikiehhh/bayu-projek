@@ -317,6 +317,9 @@ def review_scene_sheet(jpeg: Path, brief: str, cache_key: str, log=print, use_ca
         f"{brief}\n\n"
         "Check: Is it clear what is happening and what each visible character is doing? "
         "Does anyone vanish, teleport, or clip through a solid object? "
+        "Check dialogue for every speaker, including supporting cast: replies should follow the preceding line or action, "
+        "and what characters say about location, companions, and prior events should agree with the supplied context. "
+        "Report a definite contradiction with both exact lines or facts. Treat intentional jokes, cutaways, and missing context as non-blocking. "
         "If dialogue names a literal action the character is doing now (ngedrift/drift, ngebut, ngerem/brake, belok, lari, jatuh, "
         "naik/turun tangga, buka pintu, makan, tidur, telepon), is that action visible in at least one frame? "
         "Song titles, radio boasts, and figurative talk are not required actions. "
@@ -492,6 +495,12 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                                              detail=f"could not sample frames {t0:.1f}-{t1:.1f}s"))
                 continue
             brief = _scene_brief(si, t0, t1, sc, names)
+            if si > 0:
+                previous = ep["scenes"][si - 1]
+                last_lines = " | ".join(f"{line.get('who')}: {line.get('text')}"
+                                        for line in (previous.get("lines") or [])[-3:])
+                brief += (f"\nPrevious scene: {previous.get('set')}, {previous.get('card') or ''}; "
+                          f"cast={previous.get('cast')}. Last dialogue: {last_lines or '(silent)'}")
             key = _cache_key(PROMPT_VERSION, vtok, si, times, brief, sheet.stat().st_size)
             cached = (CACHE / f"{key}.json").exists()
             data = review_scene_sheet(sheet, brief, key, log=log)
