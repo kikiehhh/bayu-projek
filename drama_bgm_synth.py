@@ -101,6 +101,14 @@ SPECS = {
         dict(bpm=70, scale="penta", tonic=62, drums=0.04, bass=0.22, pad=0.58, lead="flute", colour=3),
         dict(bpm=76, scale="lydian", tonic=53, drums=0.0, bass=0.26, pad=0.64, lead="bell", colour=4),
     ],
+    "suzuki": [
+        dict(bpm=158, scale="minor", tonic=57, drums=1.1, bass=0.72, pad=0.06, lead="pluck", colour=3),
+        dict(bpm=164, scale="penta", tonic=62, drums=1.1, bass=0.66, pad=0.09, lead="kalimba", colour=0),
+    ],
+    "pentatonic": [
+        dict(bpm=116, scale="penta", tonic=62, drums=0.36, bass=0.29, pad=0.18, lead="pluck", colour=2),
+        dict(bpm=106, scale="penta", tonic=67, drums=0.24, bass=0.24, pad=0.25, lead="flute", colour=1),
+    ],
 }
 
 
