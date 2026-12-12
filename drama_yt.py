@@ -387,6 +387,7 @@ def compile_episode(ep):
     sfx += ghost_reveals(scenes)
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
     epid = EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID") or f"{EPMETA.get('series') or 'ep'}-{EPMETA.get('part') or 0}"
+    cues = suzuki_pass_cues(scenes, cues, epid)
     used = AMB.attach_to_scenes(scenes, channel=ch, epid=str(epid), commit=False)
     return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA),
                 ambient_used=used, ambient_channel=ch, ambient_epid=str(epid))
@@ -1812,7 +1813,29 @@ def make_sfx(name):
     return y if y is not None else np.zeros(10)
 
 
+def suzuki_pass_cues(scenes, cues, episode):
+    """Tie Suzuki's funkot to the visible pass, including its approach and departure."""
+    passes = [(s["idx"], f["t0"], min(f["t1"], s["t1"]))
+              for s in scenes for f in s.get("fx", []) if f["kind"] == "angkot_pass"]
+    if not passes:
+        return cues
+    tracks = ("dj_funkot_ugal", "bgm_suzuki_01", "bgm_suzuki_02")
+    rotation = int(hashlib.sha256(str(episode).encode()).hexdigest()[:8], 16)
+    # Replace overlapping explicit pass cues so the same angkot never plays two songs.
+    result = [c for c in cues if c["mode"] != "pass" or not any(
+        c["t0"] < end and c["t1"] > start for _, start, end in passes)]
+    for n, (scene, start, end) in enumerate(passes):
+        if end > start:
+            result.append(dict(t0=start, t1=end, track=tracks[(rotation + n) % len(tracks)],
+                               gain=0.72, mode="pass", scene=scene, offset=0.0))
+    return result
+
+
 def load_music(name):
+    if name in ("bgm_suzuki_01", "bgm_suzuki_02", "bgm_pentatonic_01", "bgm_pentatonic_02"):
+        import drama_bgm_synth
+        _, mood, index = name.split("_")
+        return drama_bgm_synth.render(mood, int(index) - 1).astype(np.float32)
     p = ASSETS / "music" / f"{name}.mp3"
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          check=True, stdout=subprocess.PIPE).stdout
