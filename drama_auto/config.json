@@ -17,8 +17,8 @@
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
-    26,
-    34
+    49,
+    60
   ],
   "main_cast": [
     "darmi",
@@ -188,7 +188,7 @@
     }
   },
   "producer_max_fail_lines": 2,
-  "qa_silence_hold_s": 6.0,
+  "qa_silence_hold_s": 6,
   "_qa_loosen_help": "t859u: producer_max_fail_lines = jumlah baris suara agak robot yang masih diloloskan; qa_silence_hold_s = jeda sunyi > ini baru ditahan (3s..ini cuma peringatan).",
   "_tts_keys_help": "t867u: kunci UTAMA bayu-projek (2,3,6 + 4,5 bila ditambah). Kunci lain yang ada otomatis jadi cadangan (overflow). nicolas-projek pakai 7,8,10,11; rahasiadunia pakai GEMINI_API_KEY,9,12,1.",
   "max_backlog": 10,
@@ -199,5 +199,6 @@
   "short_same_day": true,
   "_schedule_help": "t871u: Pararel Story harian: 06:00 WITA episode Bayu baru, 06:30 Short-nya (dipotong dari episode itu, link ke episode penuh). 19:00/19:30 WITA = Nicol (nicolas-projek). Slot 18:00 dihapus.",
   "_premise_queue_note": "2026-12-09: premis ojol Nicol dipindah ke seri Kisah Nicol (nicolas-projek, Eps 5-7) supaya tidak ada cerita dobel; premis 'Iqbal vlogger papan atas' diganti sesuai bible (Iqbal = gamer 18 tahun Komplek Diamond).",
-  "max_short_backlog": 10
+  "max_short_backlog": 10,
+  "episode_min_seconds": 300
 }
