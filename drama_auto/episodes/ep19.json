@@ -126,9 +126,9 @@
         {
           "who": "bayu",
           "text": "Oke, kita cari toilet dulu. Kalau ada pintu kebuka sendiri, kita ambil jalan lain.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -146,9 +146,9 @@
         {
           "who": "iqbal",
           "text": "Dari denah tadi, toiletnya di kiri lorong. Kalau ke kanan, kita masuk bangsal.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -156,9 +156,9 @@
         {
           "who": "bayu",
           "text": "Bagus. Kamu jadi penunjuk jalan. Aku urus kamera sama komentar penonton.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "phone_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -176,9 +176,9 @@
         {
           "who": "bayu",
           "text": "Kamu pegang tugas paling penting. Kalau sudah ketemu toilet, jangan lupa balik ke kita.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -186,9 +186,9 @@
         {
           "who": "iqbal",
           "text": "Kita ingat pintu masuknya juga. Kalau sinyal hilang, balik ke lobi. Jangan pencar.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -196,9 +196,9 @@
         {
           "who": "udin",
           "text": "Sip. Udin paling jago ingat jalan pulang kalau sudah nggak kebelet.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -345,7 +345,7 @@
         {
           "who": "bayu",
           "text": "Kalau ada orang yang lagi bersih-bersih, kita minta izin dulu sebelum sorot wajahnya.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -355,7 +355,7 @@
         {
           "who": "udin",
           "text": "Setuju. Kalau dia lagi istirahat, Udin juga nggak mau ganggu.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -385,7 +385,7 @@
         {
           "who": "udin",
           "text": "Mungkin dia buru-buru ke toilet juga. Udin ngerti perasaannya.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -395,7 +395,7 @@
         {
           "who": "iqbal",
           "text": "Din, beloknya di sana. Kalau lampunya mati, panggil nama kita dari dekat pintu.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -405,7 +405,7 @@
         {
           "who": "bayu",
           "text": "Simpan suara buat manggil kita, Din. Jangan malah ngobrol sama siapa pun di dalam.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -550,9 +550,9 @@
         {
           "who": "bayu",
           "text": "Bal, ingat pintu bangsal di kiri lobi? Kalau belok, tunggu aku di tirai pertama.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -777,7 +777,7 @@
         {
           "who": "udin",
           "text": "Tadi lampu toilet padam. Udin balik ke lobi, terus lihat kalian di depan bangsal.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -797,7 +797,7 @@
         {
           "who": "udin",
           "text": "Udin tadi dengar suara serak juga. Ternyata perut Udin sendiri, belum makan.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -817,7 +817,7 @@
         {
           "who": "udin",
           "text": "Kalau Udin diam total, boleh dapat nilai bagus? Soalnya biasanya guru Udin malah curiga.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -837,7 +837,7 @@
         {
           "who": "bayu",
           "text": "Aku awasi pintu bangsal. Nanti aku kasih tanda kalau sudah aman.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -847,7 +847,7 @@
         {
           "who": "udin",
           "text": "Oke. Udin bisa jaga pintu sambil duduk. Kalau matanya merem, itu bagian dari penyamaran.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -986,7 +986,7 @@
     }
   ],
   "id": "ep19",
-  "status": "script",
+  "status": "voices_pending",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -997,7 +997,7 @@
   "written_wita": "2026-12-09 21:00",
   "author": "owner arc (t859u)",
   "cold_open": true,
-  "voice_missing": 0,
+  "voice_missing": 30,
   "voice_low_asr": [],
   "thumb_layout": 0
 }
