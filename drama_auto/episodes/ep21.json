@@ -106,14 +106,14 @@
               "label": "",
               "gain": 0.7,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 5.0,
+              "dur": 5,
               "wait": false,
               "viewers": 15,
               "subs": 26
@@ -210,9 +210,9 @@
               "label": "DJ SIRENE NGEBUT (Funkot Mabok Remix)",
               "gain": 1.15,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ]
         },
@@ -261,11 +261,11 @@
               "do": "music",
               "track": null,
               "label": "",
-              "gain": 0.0,
+              "gain": 0,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             }
           ]
         }
@@ -296,9 +296,9 @@
           "label": "",
           "gain": 0.85,
           "mode": "loop",
-          "dur": 0.0,
+          "dur": 0,
           "wait": false,
-          "offset": 0.0
+          "offset": 0
         },
         {
           "do": "run",
@@ -316,7 +316,7 @@
           "do": "react",
           "who": "udin",
           "emo": "strain",
-          "dur": 1.0,
+          "dur": 1,
           "gesture": "shock",
           "sfx": "gulp"
         }
@@ -358,7 +358,7 @@
           "do": "react",
           "who": "iqbal",
           "emo": "strain",
-          "dur": 1.0,
+          "dur": 1,
           "gesture": "shock",
           "sfx": "run_steps"
         }
@@ -394,7 +394,7 @@
         },
         {
           "who": "udin",
-          "text": "Bang Nicol bilang... dia nunggu di depan IGD.",
+          "text": "Titik lokasi motor Bang Nicol tadi masih di depan IGD.",
           "emo": "worried",
           "gesture": "phone_r",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, polos",
@@ -472,7 +472,7 @@
         },
         {
           "who": "nicol",
-          "text": "Gue muter dua kali. Kayak bakal order pertama gue nanti.",
+          "text": "Tadi gue di IGD, tapi lihat lokasi kalian pindah ke belakang. Makanya gue muter.",
           "emo": "worried",
           "gesture": "scratch_r",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, kering, ngos-ngosan",
@@ -505,9 +505,9 @@
         },
         {
           "who": "nicol",
-          "text": "NAIK MOTOR! SEKARANG!",
+          "text": "Bayu ikut gue! Iqbal sama Mas Joko! Udin sama Kang Ujang!",
           "emo": "scared",
-          "gesture": "shock",
+          "gesture": "point_r",
           "dir": "berteriak",
           "sfx": "",
           "enter": false,
@@ -557,7 +557,7 @@
         {
           "do": "fx",
           "kind": "ghost_shadow",
-          "dur": 3.0,
+          "dur": 3,
           "wait": true,
           "ghost": "suster_ngesot",
           "x0": 300,
@@ -568,7 +568,7 @@
         {
           "do": "caption",
           "text": "PASIEN KABUR...",
-          "dur": 2.0,
+          "dur": 2,
           "sfx": "sting"
         }
       ],
@@ -606,7 +606,7 @@
         },
         {
           "who": "bayu",
-          "text": "Bang, ada suster nempel di plat nomor!",
+          "text": "Bang, dari spion aku lihat kayak ada suster di belakang motor!",
           "emo": "scared",
           "gesture": "point_r",
           "dir": "",
@@ -666,7 +666,7 @@
         },
         {
           "who": "nicol",
-          "text": "Udin malah tidur di boncengan. Persis kayak dulu di terminal. Anak ini bisa tidur di mana aja.",
+          "text": "Kang Ujang di belakang Mas Joko. Kita terus sampai jalan besar, baru berhenti.",
           "emo": "happy",
           "gesture": "idle",
           "dir": "",
@@ -695,18 +695,6 @@
       },
       "steps": [
         {
-          "do": "walk",
-          "who": "joko",
-          "to": "center",
-          "dur": 1.4
-        },
-        {
-          "do": "walk",
-          "who": "iqbal",
-          "to": "center",
-          "dur": 1.0
-        },
-        {
           "do": "react",
           "who": "iqbal",
           "emo": "scared",
@@ -719,12 +707,38 @@
           "text": "IQBAL: PELUANG SELAMAT? TINGGI. TAPI TETAP TAKUT.",
           "dur": 2.6,
           "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "set": "jalan",
+      "time": "night",
+      "kind": "silent",
+      "card": "MOTOR KETIGA, DI BELAKANG MAS JOKO...",
+      "cast": [
+        "ujang",
+        "udin"
+      ],
+      "ride": {
+        "vehicle": "matic_ojol_polos",
+        "riders": {
+          "pengemudi": "ujang",
+          "boncengan": "udin"
+        }
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "udin",
+          "dur": 1.4,
+          "emo": "worried",
+          "gesture": "clasp"
         },
         {
           "do": "caption",
-          "text": "MOTOR KANG UJANG DI BELAKANG: UDIN MASIH PULAS",
-          "dur": 2.6,
-          "sfx": "pop"
+          "text": "KANG UJANG DAN UDIN IKUT KELUAR DARI PARKIRAN",
+          "dur": 3,
+          "sfx": "engine"
         }
       ]
     },
@@ -762,7 +776,7 @@
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 5.0,
+              "dur": 5,
               "wait": false,
               "viewers": 27,
               "subs": 29
@@ -924,7 +938,7 @@
             {
               "do": "fx",
               "kind": "zzz",
-              "dur": 2.0,
+              "dur": 2,
               "wait": true,
               "who": "udin",
               "sfx": "snore"
