@@ -1,4 +1,4 @@
-"""Cut a vertical YouTube Short (9:16, <= 58 s) from a funny moment of a finished episode. No extra TTS, no extra render:
+"""Cut a vertical YouTube Short (9:16, around the requested duration) from a funny moment of a finished episode. No extra TTS, no extra render:
 the moment is chosen by the writer (ep['short']: scene, from_line, to_line, hook) and cut from the episode mp4."""
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _global_index(ep: dict, scene: int, line: int) -> int:
     return sum(len(s.get("lines") or []) for s in ep["scenes"][:scene]) + line
 
 
-def pick_window(ep: dict, marks: dict, max_s: float = 33.0, min_s: float = 27.0):
+def pick_window(ep: dict, marks: dict, max_s: float = 63.0, min_s: float = 57.0):
     """Prefer a complete exchange around the chosen hook, leaving the payoff out."""
     lines = marks["lines"]
     if not lines:
@@ -24,7 +24,7 @@ def pick_window(ep: dict, marks: dict, max_s: float = 33.0, min_s: float = 27.0)
     scenes = ep["scenes"]
     dialogue = [i for i, scene in enumerate(scenes) if scene.get("lines")]
     stop = len(lines)
-    if len(dialogue) > 1:
+    if len(dialogue) > 1 and dialogue[-1] == len(scenes) - 1:
         cutoff = _global_index(ep, dialogue[-1], 0)
         if 0 < cutoff < stop and lines[cutoff-1]["t1"] >= min_s:
             stop = cutoff
@@ -35,7 +35,7 @@ def pick_window(ep: dict, marks: dict, max_s: float = 33.0, min_s: float = 27.0)
     if not 0 <= anchor < stop:
         anchor = stop // 2
     end = min(stop-1, max(anchor, _global_index(ep, si, int(sh.get("to_line", 0)))))
-    target = min(max_s, max(min_s, 30.0))
+    target = (min_s + max_s) / 2
     choices = []
     for i in range(stop):
         start = max(0., lines[i]["t0"] - .45, lines[i-1]["t1"] if i else 0.)
@@ -45,12 +45,12 @@ def pick_window(ep: dict, marks: dict, max_s: float = 33.0, min_s: float = 27.0)
             dur = finish - start
             if dur > max_s:
                 break
-            if dur > 0:
+            if dur >= min_s:
                 gap = max(i-end, anchor-j, 0)
-                score = (dur < min_s, gap, not i <= anchor <= j, abs(dur-target), abs(j-end))
+                score = (gap, not i <= anchor <= j, abs(dur-target), abs(j-end))
                 choices.append((score,start,finish))
     if not choices:
-        raise ValueError("No complete dialogue fits the Short")
+        raise ValueError(f"No complete dialogue fits the {min_s:g}–{max_s:g}s Short")
     return min(choices)[1:]
 
 
