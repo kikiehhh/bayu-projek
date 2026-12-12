@@ -512,7 +512,7 @@
           "text": "Kak, dia terus lihat ke bawah. Pelan-pelan geser ke arah lobi, ya.",
           "emo": "scared",
           "gesture": "clasp",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -520,9 +520,9 @@
         {
           "who": "bayu",
           "text": "Sus, kami salah gedung. Daftarnya juga belum diisi. Jadi kami pulang dulu, ya?",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "both_out",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -542,7 +542,7 @@
           "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
           "emo": "scared",
           "gesture": "clasp",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -560,9 +560,9 @@
         {
           "who": "iqbal",
           "text": "Aku ingat. Jangan sampai beloknya kalah cepat sama suster.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "shock",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -653,7 +653,7 @@
         },
         {
           "do": "react",
-          "dur": 1,
+          "dur": 1.0,
           "who": "iqbal",
           "emo": "scared",
           "gesture": "shock",
@@ -687,7 +687,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 800,
+          "distance": 800.0,
           "with": [
             "iqbal"
           ]
@@ -701,14 +701,14 @@
         },
         {
           "do": "caption",
-          "dur": 2,
+          "dur": 2.0,
           "emo": "normal",
           "sfx": "heartbeat",
           "text": "NGUMPET DI BALIK TIRAI..."
         },
         {
           "do": "fx",
-          "dur": 4,
+          "dur": 4.0,
           "emo": "normal",
           "sfx": "creak",
           "kind": "ghost_shadow",
@@ -725,13 +725,6 @@
           "emo": "scared",
           "gesture": "clasp",
           "sfx": "gulp"
-        },
-        {
-          "do": "react",
-          "dur": 1.2,
-          "who": "bayu",
-          "emo": "worried",
-          "gesture": "clasp"
         }
       ],
       "lines": [],
@@ -967,7 +960,7 @@
         },
         {
           "do": "fx",
-          "dur": 2,
+          "dur": 2.0,
           "who": "udin",
           "emo": "normal",
           "sfx": "snore",
@@ -986,7 +979,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -999,5 +992,8 @@
   "cold_open": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0
+  "thumb_layout": 0,
+  "held_reasons": [
+    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }

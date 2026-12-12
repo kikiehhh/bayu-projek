@@ -144,21 +144,21 @@
     "cid": "suster_ngesot"
   },
   "line_68d2d1e22224a370.wav": {
-    "sha": "8bc9138c649c175e",
+    "sha": "6f08472597f9eb4b",
     "ok": true,
     "score": 1.0,
     "cid": "bayu"
   },
   "line_7bb5df2334e4695a.wav": {
-    "sha": "ce6b13ffa36b78a2",
+    "sha": "3a8f477ea4786472",
     "ok": true,
     "score": 1.0,
     "cid": "bayu"
   },
   "line_b74d6d033636fc06.wav": {
-    "sha": "fbb522fd899b2cf0",
+    "sha": "f94f041602b0d2f8",
     "ok": true,
-    "score": 1.0,
+    "score": 0.86,
     "cid": "bayu"
   },
   "line_4c2f5b3c93a5973d.wav": {
@@ -204,7 +204,7 @@
     "cid": "bayu"
   },
   "line_4d4966c370794a95.wav": {
-    "sha": "cbe82506dfd131b8",
+    "sha": "ce945d01cf4dd8bc",
     "ok": true,
     "score": 0.85,
     "cid": "iqbal"

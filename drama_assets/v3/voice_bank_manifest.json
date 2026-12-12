@@ -282,6 +282,21 @@
    ],
    "voice": "Fenrir"
   },
+  "0670fd26aa966fe90690": {
+   "character": "udin",
+   "duration": 4.25,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_7e4538f4332ccad0.wav"
+   ],
+   "legacy_file": "line_7e4538f4332ccad0.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Mungkin dia buru-buru ke toilet juga. Udin ngerti perasaannya.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Alnilam"
+  },
   "06c6cc147ccfe9f67f05": {
    "character": "suster_ngesot",
    "duration": 8.2,
@@ -1151,6 +1166,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "1bba487910ca62245cb3": {
+   "character": "bayu",
+   "duration": 4.04,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_b74d6d033636fc06.wav"
+   ],
+   "legacy_file": "line_b74d6d033636fc06.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kamu pegang tugas paling penting. Kalau sudah ketemu toilet, jangan lupa balik ke kita.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "1c0b6f4b29c1ada67479": {
    "character": "ujang",
    "duration": 4.65,
@@ -1245,6 +1275,21 @@
     "ep08#s2"
    ],
    "voice": "Laomedeia"
+  },
+  "1d7fe7d2247331e540e2": {
+   "character": "bayu",
+   "duration": 3.9,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_4c2f5b3c93a5973d.wav"
+   ],
+   "legacy_file": "line_4c2f5b3c93a5973d.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau ada orang yang lagi bersih-bersih, kita minta izin dulu sebelum sorot wajahnya.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
   },
   "1da170601c6102cd2636": {
    "character": "bayu",
@@ -1923,6 +1968,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "2eda0f29b23a1a0e524a": {
+   "character": "iqbal",
+   "duration": 3.72,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_944b144ab145b00f.wav"
+   ],
+   "legacy_file": "line_944b144ab145b00f.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
+  },
   "2edcb507c112ab901bf2": {
    "character": "dewi",
    "duration": 4.2,
@@ -2542,6 +2602,21 @@
    ],
    "voice": "Fenrir"
   },
+  "410ed454266cea4b1fdf": {
+   "character": "iqbal",
+   "duration": 2.92,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_592b9df6b948f58a.wav"
+   ],
+   "legacy_file": "line_592b9df6b948f58a.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Aku ingat. Jangan sampai beloknya kalah cepat sama suster.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
+  },
   "416deff0e5966bc8c05f": {
    "character": "bayu",
    "duration": 3.67,
@@ -2795,6 +2870,21 @@
    ],
    "voice": "Alnilam"
   },
+  "494f85dc032565737d3f": {
+   "character": "bayu",
+   "duration": 4.23,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_6eb3d6745a31e108.wav"
+   ],
+   "legacy_file": "line_6eb3d6745a31e108.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Satu... dua... Kok baru dua suaranya sudah di belakang kita?",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
+  },
   "4af7e713c3a42d64d3e8": {
    "character": "bayu",
    "duration": 3.58,
@@ -2999,6 +3089,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "4ed4e57415af96ab50be": {
+   "character": "bayu",
+   "duration": 4.75,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_913cbdc10a47bdbf.wav"
+   ],
+   "legacy_file": "line_913cbdc10a47bdbf.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Fokus, Din. Kita tunggu di dekat tirai sampai lorong sepi. Jangan bikin bunyi.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Fenrir"
+  },
   "4ef8d7d4f7d534860a20": {
    "character": "iqbal",
    "duration": 5.81,
@@ -3059,6 +3164,21 @@
     "ep18#s5"
    ],
    "voice": "Algieba"
+  },
+  "4fd017f4605851fe76c9": {
+   "character": "iqbal",
+   "duration": 4.51,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_4d4966c370794a95.wav"
+   ],
+   "legacy_file": "line_4d4966c370794a95.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Dari denah tadi, toiletnya di kiri lorong. Kalau ke kanan, kita masuk bangsal.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Achird"
   },
   "5027fcab4070a678323a": {
    "character": "bayu",
@@ -3294,6 +3414,21 @@
    ],
    "voice": "Fenrir"
   },
+  "5439c0cc9462f49f2f14": {
+   "character": "bayu",
+   "duration": 4.05,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_7bb5df2334e4695a.wav"
+   ],
+   "legacy_file": "line_7bb5df2334e4695a.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bagus. Kamu jadi penunjuk jalan. Aku urus kamera sama komentar penonton.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "557297e31b3bd68b7cbe": {
    "character": "bayu",
    "duration": 1.02,
@@ -3340,6 +3475,21 @@
     "ep16#s4"
    ],
    "voice": "Alnilam"
+  },
+  "56ac466b021ebf5c48bb": {
+   "character": "iqbal",
+   "duration": 4.46,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_dbb058cae012656c.wav"
+   ],
+   "legacy_file": "line_dbb058cae012656c.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kita ingat pintu masuknya juga. Kalau sinyal hilang, balik ke lobi. Jangan pencar.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Achird"
   },
   "573b02db1d1b682e01ea": {
    "character": "bayu",
@@ -3515,6 +3665,21 @@
    ],
    "voice": "Fenrir"
   },
+  "5ad3e85f7d1e3c9d3afc": {
+   "character": "udin",
+   "duration": 9.98,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_ebd61e672d6ee6f9.wav"
+   ],
+   "legacy_file": "line_ebd61e672d6ee6f9.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Oke. Udin bisa jaga pintu sambil duduk. Kalau matanya merem, itu bagian dari penyamaran.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
+  },
   "5bc005599f74e1119837": {
    "character": "iqbal",
    "duration": 2.92,
@@ -3606,6 +3771,21 @@
    "text": "Aduh, Bu Darmi mah hitung-hitungannya tajam banget kayak silet warung.",
    "uses": [
     "ep05#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "5eae5e94aa595abd40df": {
+   "character": "bayu",
+   "duration": 3.42,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_ac15da598108fdd2.wav"
+   ],
+   "legacy_file": "line_ac15da598108fdd2.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Aku awasi pintu bangsal. Nanti aku kasih tanda kalau sudah aman.",
+   "uses": [
+    "ep19#s7"
    ],
    "voice": "Fenrir"
   },
@@ -4489,6 +4669,21 @@
    ],
    "voice": "Fenrir"
   },
+  "77c9a171f9d01bb2e63c": {
+   "character": "iqbal",
+   "duration": 4.95,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_86af7ad4b6328588.wav"
+   ],
+   "legacy_file": "line_86af7ad4b6328588.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bagus kamu ketemu kami. Lain kali, kalau ada yang manggil dengan suara serak, jangan jawab.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Achird"
+  },
   "7882c95f67ad7d965d8f": {
    "character": "bayu",
    "duration": 4.93,
@@ -4991,6 +5186,21 @@
    ],
    "voice": "Fenrir"
   },
+  "85309898703537d46e9d": {
+   "character": "udin",
+   "duration": 7.46,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_46a4588f66a25452.wav"
+   ],
+   "legacy_file": "line_46a4588f66a25452.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Tadi lampu toilet padam. Udin balik ke lobi, terus lihat kalian di depan bangsal.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
+  },
   "86555157fa90df0c5a27": {
    "character": "iqbal",
    "duration": 5.12,
@@ -5289,6 +5499,21 @@
    ],
    "voice": "Fenrir"
   },
+  "8d7e691505d5d5af935f": {
+   "character": "bayu",
+   "duration": 4.14,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_68d2d1e22224a370.wav"
+   ],
+   "legacy_file": "line_68d2d1e22224a370.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Oke, kita cari toilet dulu. Kalau ada pintu kebuka sendiri, kita ambil jalan lain.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "8d84f0f68ea71e4cd1b1": {
    "character": "bayu",
    "duration": 4.7,
@@ -5320,6 +5545,21 @@
     "ep06#s3"
    ],
    "voice": "Fenrir"
+  },
+  "8dd62c26708200088e2f": {
+   "character": "udin",
+   "duration": 4.46,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_a96d8fbd8dc7cc6c.wav"
+   ],
+   "legacy_file": "line_a96d8fbd8dc7cc6c.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Setuju. Kalau dia lagi istirahat, Udin juga nggak mau ganggu.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Alnilam"
   },
   "8e6e1735361baada6835": {
    "character": "bayu",
@@ -6014,6 +6254,21 @@
    ],
    "voice": "Fenrir"
   },
+  "9d4dc5bda29e89aa1f73": {
+   "character": "iqbal",
+   "duration": 2.81,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_371123b8409586d1.wav"
+   ],
+   "legacy_file": "line_371123b8409586d1.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Boleh, asal jangan bilang dulu tiap kali mau diam.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Achird"
+  },
   "9db6025e8e02fc051c9a": {
    "character": "udin",
    "duration": 3.31,
@@ -6453,6 +6708,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "a9542639a78b1ba23a57": {
+   "character": "suster_ngesot",
+   "duration": 7.53,
+   "emotion": "normal",
+   "files": [
+    "ep19/line_ccdece5be37ca280.wav"
+   ],
+   "legacy_file": "line_ccdece5be37ca280.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Daftar... nanti. Kaki... sekarang.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Gacrux"
+  },
   "a992cbc98d215ea438e1": {
    "character": "hantu_dokter",
    "duration": 6.82,
@@ -6768,6 +7038,21 @@
     "ep10#s1"
    ],
    "voice": "Pulcherrima"
+  },
+  "af9481d19eb5891de584": {
+   "character": "bayu",
+   "duration": 5.29,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_b2fc1622a07f55f8.wav"
+   ],
+   "legacy_file": "line_b2fc1622a07f55f8.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Sus, kami salah gedung. Daftarnya juga belum diisi. Jadi kami pulang dulu, ya?",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Fenrir"
   },
   "af981ba77c67befb847e": {
    "character": "udin",
@@ -7113,6 +7398,21 @@
     "ep06#s3"
    ],
    "voice": "Pulcherrima"
+  },
+  "b6d671f00d568584dc48": {
+   "character": "iqbal",
+   "duration": 3.67,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_010d38f0d8978786.wav"
+   ],
+   "legacy_file": "line_010d38f0d8978786.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kak, dia terus lihat ke bawah. Pelan-pelan geser ke arah lobi, ya.",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
   },
   "b79c600129aeb612139e": {
    "character": "suzuki",
@@ -7693,6 +7993,21 @@
    ],
    "voice": "Fenrir"
   },
+  "c59e6d53db0b9e69ee6c": {
+   "character": "iqbal",
+   "duration": 2.17,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_7b324b8b62f98f9a.wav"
+   ],
+   "legacy_file": "line_7b324b8b62f98f9a.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Tapi suara seretannya masih ada, Kak. Coba diam sebentar dan hitung sampai tiga.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Achird"
+  },
   "c5bf9b0071dc448684c6": {
    "character": "bayu",
    "duration": 5.35,
@@ -7835,6 +8150,21 @@
    ],
    "voice": "Alnilam"
   },
+  "c9da749c182468baded6": {
+   "character": "iqbal",
+   "duration": 4.33,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_bd9334c3740c4e42.wav"
+   ],
+   "legacy_file": "line_bd9334c3740c4e42.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Din, beloknya di sana. Kalau lampunya mati, panggil nama kita dari dekat pintu.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Achird"
+  },
   "ca633a3964a8cbf43020": {
    "character": "kunti",
    "duration": 0.93,
@@ -7912,6 +8242,21 @@
     "ep13#s5"
    ],
    "voice": "Fenrir"
+  },
+  "cca71ecfcfcdf7caf2fc": {
+   "character": "udin",
+   "duration": 7.01,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_020019778a56f802.wav"
+   ],
+   "legacy_file": "line_020019778a56f802.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau Udin diam total, boleh dapat nilai bagus? Soalnya biasanya guru Udin malah curiga.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
   },
   "cd3e60bc688cb597bcbc": {
    "character": "iqbal",
@@ -8194,6 +8539,21 @@
    ],
    "voice": "Alnilam"
   },
+  "d8518333a151cd52daf2": {
+   "character": "bayu",
+   "duration": 4.62,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_92492c7adde9cb37.wav"
+   ],
+   "legacy_file": "line_92492c7adde9cb37.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Simpan suara buat manggil kita, Din. Jangan malah ngobrol sama siapa pun di dalam.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Fenrir"
+  },
   "d8d420e9609a6b189e43": {
    "character": "dewi",
    "duration": 3.46,
@@ -8238,6 +8598,21 @@
    "text": "Jangan panggil Bu Darmi dulu! Reputasi konten saya dipertaruhkan di sini!",
    "uses": [
     "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "d9fc93378ff56fbf0db9": {
+   "character": "bayu",
+   "duration": 4.88,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_e20b0bae1bd4f524.wav"
+   ],
+   "legacy_file": "line_e20b0bae1bd4f524.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bal, ingat pintu bangsal di kiri lobi? Kalau belok, tunggu aku di tirai pertama.",
+   "uses": [
+    "ep19#s4"
    ],
    "voice": "Fenrir"
   },
@@ -8428,6 +8803,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "e0e448421160f86a4c63": {
+   "character": "udin",
+   "duration": 4.14,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_c46738abecd6a358.wav"
+   ],
+   "legacy_file": "line_c46738abecd6a358.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Sip. Udin paling jago ingat jalan pulang kalau sudah nggak kebelet.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "e0f00aa602af24b22d53": {
    "character": "bayu",
    "duration": 5.06,
@@ -8616,6 +9006,21 @@
     "ep12#s7"
    ],
    "voice": "Fenrir"
+  },
+  "e5b9edbfff974178c7b2": {
+   "character": "udin",
+   "duration": 7.98,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_d7483990377dad95.wav"
+   ],
+   "legacy_file": "line_d7483990377dad95.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Udin tadi dengar suara serak juga. Ternyata perut Udin sendiri, belum makan.",
+   "uses": [
+    "ep19#s7"
+   ],
+   "voice": "Alnilam"
   },
   "e6780a8d1c4d5cb1c00e": {
    "character": "udin",
@@ -8962,6 +9367,21 @@
     "ep05#s5"
    ],
    "voice": "Fenrir"
+  },
+  "ed34837960101ea6d883": {
+   "character": "udin",
+   "duration": 4.41,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_b1483bf4599c3841.wav"
+   ],
+   "legacy_file": "line_b1483bf4599c3841.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Terus Udin kebagian apa? Jangan bilang jadi umpan lagi, Bang.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Alnilam"
   },
   "ee26fad9ee4ade1fdbc9": {
    "character": "darmi",
@@ -9358,6 +9778,21 @@
    ],
    "voice": "Fenrir"
   },
+  "f95f2d7af87978060246": {
+   "character": "udin",
+   "duration": 5.91,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_e47aa3bb5a4d4734.wav"
+   ],
+   "legacy_file": "line_e47aa3bb5a4d4734.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau toiletnya buka sendiri juga, Udin boleh masuk? Ini sudah darurat, Bang.",
+   "uses": [
+    "ep19#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "f98f2c582586dbc49439": {
    "character": "bayu",
    "duration": 2.5,
@@ -9498,6 +9933,21 @@
     "ep15#s4"
    ],
    "voice": "Fenrir"
+  },
+  "fcb4fcf030f53f5fc066": {
+   "character": "iqbal",
+   "duration": 6.73,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_13f5433f630e13f4.wav"
+   ],
+   "legacy_file": "line_13f5433f630e13f4.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bekasnya berhenti dekat dinding. Habis itu muncul lagi persis di tengah lorong.",
+   "uses": [
+    "ep19#s3"
+   ],
+   "voice": "Achird"
   },
   "fd6ce00247076d385b4a": {
    "character": "dewi",
