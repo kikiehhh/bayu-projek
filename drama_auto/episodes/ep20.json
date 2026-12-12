@@ -60,8 +60,8 @@
   "short": {
     "scene": 7,
     "from_line": 0,
-    "to_line": 3,
-    "hook": "TELEPON DARI KAMAR MAYAT??"
+    "to_line": 5,
+    "hook": "NICOL DITELEPON DARI KAMAR MAYAT?!"
   },
   "subs_after": 26,
   "live_viewers": [
@@ -95,9 +95,9 @@
               "label": "",
               "gain": 0.7,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
               "do": "fx",
@@ -140,6 +140,66 @@
             }
           ],
           "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Jangan nyalain lampu utama. Dari luar tirainya tipis, bayangan kita kelihatan jelas.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku masih bisa lihat pintunya dari sini. Tadi bunyi ketukan berhenti di situ.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Siapa yang ketuk? Kalau orangnya bawa bantal, bilang Udin masih mau tidur.",
+          "emo": "normal",
+          "gesture": "think_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din, kita di rumah sakit kosong. Siapa juga yang keliling nganterin bantal tengah malam?",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Mungkin dokter jaga, Kak. Tapi yang berani jaga gedung ini pasti lebih serem dari gedungnya.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau dia nanya, kita cuma numpang berlindung. Jawab sopan, terus langsung cari jalan keluar.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "bayu",
@@ -227,6 +287,66 @@
           "exit": false
         },
         {
+          "who": "bayu",
+          "text": "Lihat, Dok. Kami berdiri semua. Nggak ada yang minta diperiksa.",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Yang duduk... yang berdiri... tetap masuk daftar saya.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kalau pendaftarannya sudah tutup, boleh kami balik besok? Besoknya tahun depan juga boleh.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Besok... saya masih di sini.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal, hafalin jalan ke lorong. Kalau aku panggil Udin, kita keluar bareng-bareng.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, matanya belum lepas dari ranjang. Udin bisa bangun nggak kalau dipanggil sekali?",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "hantu_dokter",
           "text": "Semua yang di sini... pasien. Semua... perlu... OPERASI!",
           "emo": "angry",
@@ -270,9 +390,9 @@
               "label": "",
               "gain": 0.85,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
               "do": "run",
@@ -375,7 +495,7 @@
           "do": "react",
           "who": "udin",
           "emo": "strain",
-          "dur": 1.0,
+          "dur": 1,
           "gesture": "shock",
           "sfx": "gulp"
         }
@@ -425,6 +545,56 @@
           "emo": "scared",
           "gesture": "point_r",
           "dir": "panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, ingat denah di lobi? Dari pintu sini ada lorong servis. Bisa jadi ada jalan keluar lain.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau nggak ada, kita tunggu di dalam dan telepon orang. Kita jangan pisah lagi.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Lorong... boleh. Kakinya... sini dulu.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Terima kasih sudah kasih arah, Sus. Bagian pemeriksaannya kami lewati dulu.",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal, jangan berhenti buat pamit. Lihat pintu, masuk, terus kasih ruang buat Udin.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -559,7 +729,7 @@
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 5.0,
+              "dur": 5,
               "wait": false,
               "viewers": 13,
               "subs": 24
@@ -576,6 +746,56 @@
           "enter": false,
           "exit": false,
           "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku kirim lokasi dulu. Kalau cuma bilang rumah sakit, nanti orangnya nyari di rumah sakit yang masih buka.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tulis masuk dari lobi lama. Pintu utamanya sebelah papan parkir yang miring.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin juga ingat rumah sakitnya. Yang nggak ada warung bakso di depan.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Din, itu ciri hampir semua gedung yang tutup malam-malam. Pakai lokasi saja.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Pastikan volumenya kecil. Kalau bisa, telepon dari dekat dinding sini biar suaranya nggak nyebar.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "udin",
@@ -634,6 +854,36 @@
         },
         {
           "who": "nicol",
+          "text": "Gue kenal gedung bekas itu. Gerbang sampingnya sering ketutup. Kirim pintu masuk yang tadi kalian pakai.",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Kalau sinyal putus, kirim pesan pendek. Cukup lokasi, jumlah orang, sama pintu mana yang masih bisa dibuka.",
+          "emo": "normal",
+          "gesture": "phone_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Gue bawa senter. Jangan keluar sendiri demi nyari sinyal. Tetap bareng sampai kami sampai.",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
           "text": "Tunggu di situ! Eh, jangan di situ! Pokoknya gue jemput!",
           "emo": "angry",
           "gesture": "fist_up",
@@ -687,7 +937,7 @@
             {
               "do": "fx",
               "kind": "flicker",
-              "dur": 2.0,
+              "dur": 2,
               "wait": true,
               "sfx": "hum"
             },
@@ -713,7 +963,7 @@
             {
               "do": "fx",
               "kind": "ghost_shadow",
-              "dur": 3.0,
+              "dur": 3,
               "wait": true,
               "ghost": "hantu_dokter",
               "x0": 1850,
@@ -743,7 +993,7 @@
     }
   ],
   "id": "ep20",
-  "status": "voices_pending",
+  "status": "script",
   "final": false,
   "arc": {
     "id": "arc_rs",
