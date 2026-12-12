@@ -53,9 +53,9 @@
   ],
   "short": {
     "scene": 6,
-    "from_line": 0,
-    "to_line": 6,
-    "hook": "TIDUR DI TEMPAT PALING SALAH!"
+    "from_line": 2,
+    "to_line": 9,
+    "hook": "NGUMPET DI BANGSAL, UDIN MALAH NGANTUK!"
   },
   "subs_after": 24,
   "live_viewers": [
@@ -89,14 +89,14 @@
               "label": "",
               "gain": 0.7,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
               "do": "fx",
               "kind": "live_hud",
-              "dur": 5.0,
+              "dur": 5,
               "wait": false,
               "viewers": 7,
               "subs": 22
@@ -119,6 +119,86 @@
           "emo": "scared",
           "gesture": "clasp",
           "dir": "lambat, menahan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Oke, kita cari toilet dulu. Kalau ada pintu kebuka sendiri, kita ambil jalan lain.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Kalau toiletnya buka sendiri juga, Udin boleh masuk? Ini sudah darurat, Bang.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Dari denah tadi, toiletnya di kiri lorong. Kalau ke kanan, kita masuk bangsal.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bagus. Kamu jadi penunjuk jalan. Aku urus kamera sama komentar penonton.",
+          "emo": "normal",
+          "gesture": "phone_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Terus Udin kebagian apa? Jangan bilang jadi umpan lagi, Bang.",
+          "emo": "worried",
+          "gesture": "shrug",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kamu pegang tugas paling penting. Kalau sudah ketemu toilet, jangan lupa balik ke kita.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kita ingat pintu masuknya juga. Kalau sinyal hilang, balik ke lobi. Jangan pencar.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Sip. Udin paling jago ingat jalan pulang kalau sudah nggak kebelet.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -253,6 +333,86 @@
           "exit": false
         },
         {
+          "who": "iqbal",
+          "text": "Bekasnya berhenti dekat dinding. Habis itu muncul lagi persis di tengah lorong.",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau ada orang yang lagi bersih-bersih, kita minta izin dulu sebelum sorot wajahnya.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Setuju. Kalau dia lagi istirahat, Udin juga nggak mau ganggu.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tapi suara seretannya masih ada, Kak. Coba diam sebentar dan hitung sampai tiga.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Satu... dua... Kok baru dua suaranya sudah di belakang kita?",
+          "emo": "worried",
+          "gesture": "shock",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Mungkin dia buru-buru ke toilet juga. Udin ngerti perasaannya.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Din, beloknya di sana. Kalau lampunya mati, panggil nama kita dari dekat pintu.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Simpan suara buat manggil kita, Din. Jangan malah ngobrol sama siapa pun di dalam.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "bayu",
           "text": "Jangan panik, Bayu. Penonton lagi naik. Kalau kabur sekarang, citra pemberani hancur.",
           "emo": "scared",
@@ -348,6 +508,66 @@
           "exit": false
         },
         {
+          "who": "iqbal",
+          "text": "Kak, dia terus lihat ke bawah. Pelan-pelan geser ke arah lobi, ya.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sus, kami salah gedung. Daftarnya juga belum diisi. Jadi kami pulang dulu, ya?",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Daftar... nanti. Kaki... sekarang.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal, ingat pintu bangsal di kiri lobi? Kalau belok, tunggu aku di tirai pertama.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku ingat. Jangan sampai beloknya kalah cepat sama suster.",
+          "emo": "worried",
+          "gesture": "shock",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "suster_ngesot",
           "text": "Sini... suster... PERIKSA!",
           "emo": "angry",
@@ -373,15 +593,15 @@
               "label": "",
               "gain": 0.85,
               "mode": "loop",
-              "dur": 0.0,
+              "dur": 0,
               "wait": false,
-              "offset": 0.0
+              "offset": 0
             },
             {
               "do": "run",
               "who": "iqbal",
               "direction": "left",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 1.6,
               "with": [
                 "bayu",
@@ -433,7 +653,7 @@
         },
         {
           "do": "react",
-          "dur": 1.0,
+          "dur": 1,
           "who": "iqbal",
           "emo": "scared",
           "gesture": "shock",
@@ -455,7 +675,7 @@
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
-      "card": "BANGSAL...",
+      "card": "MASUK BANGSAL DARI LOBI...",
       "cast": [
         "bayu",
         "iqbal"
@@ -467,21 +687,28 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 800.0,
+          "distance": 800,
           "with": [
             "iqbal"
           ]
         },
         {
           "do": "caption",
-          "dur": 2.0,
+          "dur": 2.1,
+          "emo": "normal",
+          "sfx": "thump",
+          "text": "DARI LOBI, MASUK LEWAT PINTU BANGSAL!"
+        },
+        {
+          "do": "caption",
+          "dur": 2,
           "emo": "normal",
           "sfx": "heartbeat",
           "text": "NGUMPET DI BALIK TIRAI..."
         },
         {
           "do": "fx",
-          "dur": 4.0,
+          "dur": 4,
           "emo": "normal",
           "sfx": "creak",
           "kind": "ghost_shadow",
@@ -549,6 +776,86 @@
         },
         {
           "who": "udin",
+          "text": "Tadi lampu toilet padam. Udin balik ke lobi, terus lihat kalian di depan bangsal.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Bagus kamu ketemu kami. Lain kali, kalau ada yang manggil dengan suara serak, jangan jawab.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin tadi dengar suara serak juga. Ternyata perut Udin sendiri, belum makan.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Fokus, Din. Kita tunggu di dekat tirai sampai lorong sepi. Jangan bikin bunyi.",
+          "emo": "worried",
+          "gesture": "phone_low",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Kalau Udin diam total, boleh dapat nilai bagus? Soalnya biasanya guru Udin malah curiga.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Boleh, asal jangan bilang dulu tiap kali mau diam.",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku awasi pintu bangsal. Nanti aku kasih tanda kalau sudah aman.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Oke. Udin bisa jaga pintu sambil duduk. Kalau matanya merem, itu bagian dari penyamaran.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
           "text": "Suster? Udin mau minta obat ngantuk.",
           "emo": "normal",
           "gesture": "explain",
@@ -604,7 +911,12 @@
       ],
       "mood": "spooky",
       "face_rest": "worried",
-      "music": "bgm_mystery_05"
+      "music": "bgm_mystery_05",
+      "pos": {
+        "bayu": 450,
+        "iqbal": 880,
+        "udin": 1510
+      }
     },
     {
       "kind": "silent",
@@ -655,7 +967,7 @@
         },
         {
           "do": "fx",
-          "dur": 2.0,
+          "dur": 2,
           "who": "udin",
           "emo": "normal",
           "sfx": "snore",
@@ -665,11 +977,16 @@
       ],
       "lines": [],
       "face_rest": "scared",
-      "music": "bgm_mystery_05"
+      "music": "bgm_mystery_05",
+      "pos": {
+        "bayu": 450,
+        "iqbal": 880,
+        "udin": 1510
+      }
     }
   ],
   "id": "ep19",
-  "status": "ready",
+  "status": "script",
   "final": false,
   "arc": {
     "id": "arc_rs",
