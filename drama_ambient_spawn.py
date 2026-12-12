@@ -448,7 +448,7 @@ def _try_one(rnd, place, species, opts, night, avoid, used, recent, trees, avoid
     return None
 
 
-def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.0, recent=()):
+def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.0, recent=(), animal_limit=MAX_ANIMALS):
     """Pick at most two animals total, without flowers, for `place`. `recent` = [(species, variant)] used in neighbouring episodes (avoided)."""
     if place in NO_AMBIENT:
         return []
@@ -460,7 +460,7 @@ def spawn(place, seed=0, night=False, chars=(), avoid=(), focus=None, density=1.
     recent = set(map(tuple, recent))
     used, out, trees = {}, [], []
     # One budget for all animals, including insects and fish. Keep trees first.
-    budget = rnd.randint(1, MAX_ANIMALS)
+    budget = min(MAX_ANIMALS, max(0, animal_limit))
     plants = [r for r in rules if r[0] in FOLIAGE]
     animals = [r for r in rules if r[0] not in FOLIAGE and r[0] != "bunga"]
     rnd.shuffle(animals)
@@ -699,14 +699,17 @@ def attach_to_scenes(scenes, channel="pararel", epid="", recent=None, commit=Fal
     if recent is None:
         recent = list(recent_used(channel, path=path, except_id=epid))
     used = []
+    remaining_animals = MAX_ANIMALS
     for S in scenes:
         if S.get("kind") not in (None, "scene"):
             S["ambient"] = []
             continue
         seed = int(hashlib.md5(f"{epid}|{S.get('idx')}|{S.get('bg')}|{S.get('grade')}".encode()).hexdigest()[:8], 16)
         insts = spawn(S.get("bg") or "jalan", seed, night=S.get("grade") == "night",
-                      chars=chars_from_compiled(S), recent=list(recent) + used, density=density)
+                      chars=chars_from_compiled(S), recent=list(recent) + used, density=density,
+                      animal_limit=min(1, remaining_animals))
         S["ambient"] = insts
+        remaining_animals -= sum(i["species"] not in FOLIAGE for i in insts)
         used.extend((i["species"], i["variant"]) for i in insts)
     if commit:
         record(channel, epid or "unknown", used, path=path)
