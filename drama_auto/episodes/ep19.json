@@ -979,7 +979,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -994,6 +994,6 @@
   "voice_low_asr": [],
   "thumb_layout": 0,
   "held_reasons": [
-    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(produser) 3 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ]
 }
