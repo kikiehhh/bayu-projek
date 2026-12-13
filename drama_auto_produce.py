@@ -408,6 +408,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["sound_context"] = dict(mood=str(sc.get("mood") or "").lower(),
                                         genre=str(sc.get("genre") or "").lower(),
                                         horror_audio=sc.get("horror_audio"),
+                                        phone_funkot=sc.get("phone_funkot"),
                                         text=" ".join(map(str, text))[:2000])
         if sc.get("face_rest"):
             scn["face_scary"] = True   # t861u: producer face gate checks the whole scene, not only ghost / run moments

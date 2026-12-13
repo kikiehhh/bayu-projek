@@ -132,6 +132,35 @@ def containing_scene(scenes, time):
     return next((sc for sc in scenes if sc["t0"] <= time < sc["t1"]), None)
 
 
+def phone_funkot_end(epc, scene, cue):
+    """Only the staged and visible phone playback in Bayu's hospital escape."""
+    start = cue["t0"]
+    if (epc.get("ambient_channel") not in {"bayu", "pararel"}
+            or epc.get("ambient_epid") != "ep21"
+            or scene.get("bg") != "rs_kamar_mayat"
+            or (scene.get("sound_context") or {}).get("phone_funkot") != "iqbal"
+            or cue.get("track") != "dj_funkot_sirene" or cue.get("mode") != "loop"):
+        return start
+    actor = (scene.get("actors") or {}).get("iqbal") or {}
+    activity, visibility = actor.get("act"), actor.get("vis")
+    if activity is None or visibility is None or not 100 < actor.get("x0", -1) < 1820:
+        return start
+    if any(seg[0] <= start < seg[1] for seg in scene.get("walks", {}).get("iqbal", ())):
+        return start
+    end = min(scene["t1"], cue["t1"], start + 12)
+    # When the phone goes away, the character walks off, or the shot ends,
+    # do not keep its music playing like a soundtrack.
+    for seg in scene.get("walks", {}).get("iqbal", ()):
+        if start < seg[0] < end:
+            end = seg[0]
+    t = start
+    while t < end:
+        if activity.at(t) != "main_hp" or not visibility.at(t):
+            return t
+        t += .05
+    return end
+
+
 def allowed_cues(epc):
     """Only keep authorized diegetic songs, bounded by their visible scene."""
     for c in epc.get("cues", ()):
@@ -149,7 +178,7 @@ def allowed_cues(epc):
                 continue
             end = min(c["t1"], sc["t1"], fx[0]["t1"])
         else:
-            continue
+            end = phone_funkot_end(epc, sc, c)
         if end > c["t0"]:
             yield dict(c, t1=end)
 

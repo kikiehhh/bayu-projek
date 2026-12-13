@@ -72,7 +72,7 @@
     "scene": 7,
     "from_line": 0,
     "to_line": 5,
-    "hook": "ADA YANG NEMPEL DI PLAT NOMOR??"
+    "hook": "BAYU LIHAT APA DI SPION?!"
   },
   "subs_after": 29,
   "live_viewers": [
@@ -212,11 +212,12 @@
               "label": "DJ SIRENE NGEBUT (Funkot Mabok Remix)",
               "gain": 1.15,
               "mode": "loop",
-              "dur": 0,
+              "dur": 12.0,
               "wait": false,
               "offset": 0
             }
-          ]
+          ],
+          "act": "main_hp"
         },
         {
           "who": "hantu_dokter",
@@ -269,7 +270,8 @@
               "wait": false,
               "offset": 0
             }
-          ]
+          ],
+          "act": ""
         }
       ],
       "mood": "spooky",
@@ -278,7 +280,9 @@
         "suster_ngesot": 380,
         "iqbal": 1450
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "phone_funkot": "iqbal",
+      "review_wide_camera": true
     },
     {
       "kind": "silent",
@@ -685,12 +689,11 @@
       ]
     },
     {
-      "kind": "silent",
       "horror_audio": false,
       "set": "jalan",
       "time": "night",
       "mood": "fun",
-      "card": "",
+      "card": "MOTOR KEDUA: MAS JOKO DAN IQBAL...",
       "cast": [
         "joko",
         "iqbal"
@@ -702,7 +705,7 @@
           "boncengan": "iqbal"
         }
       },
-      "steps": [
+      "intro": [
         {
           "do": "react",
           "who": "iqbal",
@@ -717,14 +720,25 @@
           "dur": 2.6,
           "sfx": "pop"
         }
+      ],
+      "lines": [
+        {
+          "who": "joko",
+          "text": "Bal, itu lampu motor Nicol di depan. Kita ikutin sampai jalan besar.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol wajar dari motor, tenang dan jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
       ]
     },
     {
       "horror_audio": false,
       "set": "jalan",
       "time": "night",
-      "kind": "silent",
-      "card": "MOTOR KETIGA, DI BELAKANG MAS JOKO...",
+      "card": "MOTOR KETIGA: KANG UJANG DAN UDIN...",
       "cast": [
         "ujang",
         "udin"
@@ -736,7 +750,7 @@
           "boncengan": "udin"
         }
       },
-      "steps": [
+      "intro": [
         {
           "do": "react",
           "who": "udin",
@@ -749,6 +763,18 @@
           "text": "KANG UJANG DAN UDIN IKUT KELUAR DARI PARKIRAN",
           "dur": 3,
           "sfx": "engine"
+        }
+      ],
+      "lines": [
+        {
+          "who": "ujang",
+          "text": "Din, kita di motor paling belakang. Pegangan ya, bentar lagi nyampe.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol wajar dari motor, tenang dan jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         }
       ]
     },
@@ -854,7 +880,7 @@
         },
         {
           "who": "nicol",
-          "text": "Boleh. Asal titik jemputnya benar.",
+          "text": "Boleh. Asal pin jemputnya pas.",
           "emo": "smug",
           "gesture": "point_r",
           "dir": "datar, menyindir",
