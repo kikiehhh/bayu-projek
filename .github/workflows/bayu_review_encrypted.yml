@@ -73,6 +73,8 @@ jobs:
           
           hits = {"tts": 0, "review": 0, "producer": 0}
           phase, cause = "unknown", "error not classified"
+          http = {401: 0, 403: 0, 404: 0, 429: 0, 500: 0, 502: 0, 503: 0, 504: 0}
+          voice_reject = {"asr": 0, "quality": 0, "delivery": 0, "missing": 0}
           messages = {
               "Gemini TTS/QA secrets are not configured in the review runner": ("preflight", "no Gemini key available"),
               "No reviewed Bayu source script for this episode": ("preflight", "reviewed script missing"),
@@ -91,6 +93,17 @@ jobs:
           with log_path.open(encoding="utf-8", errors="replace") as stream:
               for raw in stream:
                   line = raw.strip()
+                  remote = re.match(r"HTTP (401|403|404|429|500|502|503|504) \{", line)
+                  if remote:
+                      http[int(remote[1])] += 1
+                  if re.search(r"\bsingle take does not match its text\b|\bASR check: [\w-]+ line rejected\b", line):
+                      voice_reject["asr"] += 1
+                  if re.search(r"\bvoice QA failed \(", line):
+                      voice_reject["quality"] += 1
+                  if re.search(r"\bline came out whispered \(voiced ", line):
+                      voice_reject["delivery"] += 1
+                  if re.search(r"\bsuara \d+/\d+ BELUM \(", line):
+                      voice_reject["missing"] += 1
                   # Only emit locally defined labels and integer counts, never log text.
                   if re.search(r"quota limit on " + key + r" \(" + model + r"\), trying next\Z", line):
                       hits["tts"] += 1
@@ -110,6 +123,8 @@ jobs:
                       phase, cause = "quality", "Satpam held the episode"
           
           print(f"Failed stage: {phase}; reason: {cause}.")
+          print("Gemini TTS response codes: " + ", ".join(f"{k}={v}" for k, v in http.items()) + ".")
+          print("Voice checks: " + ", ".join(f"{k}={v}" for k, v in voice_reject.items()) + ".")
           print("Gemini 429 observations: " + ", ".join(f"{k}={v}" for k, v in hits.items()) + ".")
           print("429 means a request was rate limited; it does not prove every key or the daily quota was exhausted.")
           SAFE_DIAGNOSTIC
