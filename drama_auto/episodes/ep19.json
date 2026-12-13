@@ -64,6 +64,7 @@
   ],
   "scenes": [
     {
+      "horror_audio": false,
       "set": "rs_lobi",
       "time": "night",
       "card": "LANJUTAN LIVE...",
@@ -231,6 +232,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "mood": "spooky",
@@ -282,6 +284,7 @@
       "music": "bgm_mystery_05"
     },
     {
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "card": "",
@@ -439,6 +442,7 @@
       "music": "bgm_mystery_05"
     },
     {
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "card": "",
@@ -603,6 +607,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_lobi",
       "time": "night",
       "mood": "spooky",
@@ -653,6 +658,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
@@ -719,6 +725,7 @@
       "review_wide_camera": true
     },
     {
+      "horror_audio": false,
       "set": "rs_bangsal",
       "time": "night",
       "card": "",
@@ -896,6 +903,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
