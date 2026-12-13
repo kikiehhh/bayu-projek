@@ -1,0 +1,867 @@
+{
+  "title": "UDIN AFK, BAYU BARU DENGAR",
+  "yt_title": "Udin AFK Beneran Pas Tim Bayu Nyaris Kalah",
+  "thumb_text": "UDIN AFK BENERAN?!",
+  "description": "Besok sorenya, tim Bayu bertemu juara bertahan. Mereka sempat tertinggal karena banyak komando, lalu Bayu mulai mendengarkan Iqbal dan tim lolos ke ronde berikutnya.",
+  "tags": [
+    "bayu vlog",
+    "komedi indonesia",
+    "kartun lucu",
+    "udin",
+    "iqbal",
+    "mabar"
+  ],
+  "end_question": "KAMU PILIH KAPTEN YANG MANA?",
+  "recap": "RONDE PERTAMA LAWAN JUARA BERTAHAN",
+  "summary": "Besok sorenya, tim Bayu bertemu juara bertahan. Mereka sempat tertinggal karena banyak komando, lalu Bayu mulai mendengarkan Iqbal dan tim lolos ke ronde berikutnya.",
+  "facts": [
+    "Bayu, Iqbal dan Udin lolos ronde pertama; belum memenangi turnamen atau mendapatkan hadiah.",
+    "Iqbal memandu jalur luar; Udin menjaga jalur balik setelah bangun dari jeda resmi."
+  ],
+  "memory": [
+    {
+      "who": "bayu",
+      "remembers": "Bayu, Iqbal dan Udin lolos ronde pertama; belum memenangi turnamen atau mendapatkan hadiah."
+    },
+    {
+      "who": "iqbal",
+      "remembers": "Iqbal memandu jalur luar; Udin menjaga jalur balik setelah bangun dari jeda resmi."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "iqbal",
+      "note": "Iqbal tetap partner tetap Bayu, kini menyusun strategi tim."
+    }
+  ],
+  "events": [
+    "Udin ketiduran hanya saat jeda resmi.",
+    "Bayu berhenti menimpa komando Iqbal.",
+    "Tim lolos ronde pertama dengan pembagian tugas yang jelas."
+  ],
+  "short": {
+    "scene": 4,
+    "from_line": 1,
+    "to_line": 12,
+    "hook": "UDIN AFK BENERAN APA PURA-PURA?!"
+  },
+  "subs_after": 29,
+  "live_viewers": [
+    7,
+    11
+  ],
+  "scenes": [
+    {
+      "set": "gang_kos",
+      "time": "day",
+      "card": "BESOK SORE, DEPAN KOS BU DARMI",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Sebelum berangkat, aku mau bilang satu hal. Hari ini kaptennya nggak bakal nyerobot kalimat orang.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Wah, komitmen bagus. Nanti dites pas permainan mulai dan layar rame banget.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Nasi kotaknya udah datang belum? Udin cuma nanya buat nyiapin mental.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Hadiahnya belum datang ke tangan kita, Din. Hari ini baru ronde pertama.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Lawan kita juara tahun lalu, tapi ronde awal cuma satu pertandingan. Kita masih punya peluang.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau mereka lebih cepat, kita nggak perlu ikut kejar semua benda yang bergerak.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Betul. Kita jaga jalur. Kalau lawan muter, baru aku kasih tahu pilihannya.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Kalau Udin nggak paham satu kode, Udin tanya sebelum pencet tombol, ya?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu justru langkah paling pintar. Kapten juga bakal tanya kalau nggak paham.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tempatnya di pos ronda. Panitia udah pisahin area latihan sama area pertandingan.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku nggak mau salah masuk tempat lagi. Ayo bareng lewat ujung gang.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Nanti pas jeda resmi, Udin boleh duduk biasa kan? Duduk yang nggak harus mikir taktik.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Boleh. Kalau wasit belum bilang jeda, tangan tetap di permainan.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Siap semua? Kita berangkat sebagai tim. Pulangnya juga bareng, apa pun skornya.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true
+    },
+    {
+      "kind": "silent",
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "DARI UJUNG GANG KE POS RONDA",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "RONDE PERTAMA: TIM BAYU LAWAN JUARA BERTAHAN",
+          "dur": 3,
+          "emo": "normal"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dur": 2
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dur": 2
+        },
+        {
+          "do": "caption",
+          "text": "ATURAN: JEDA HANYA KALAU PANITIA MENGIZINKAN",
+          "dur": 3,
+          "emo": "normal"
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true
+    },
+    {
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "GAME MULAI, TIM BAYU TERTINGGAL",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Awas kanan. Eh, kiri! Sebentar, yang kedip di tengah itu lawan atau penanda rute?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Itu penanda tim kita. Kalau kamu panggil dua arah sekaligus, Udin nggak tahu harus jaga mana.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin jaga tengah dulu. Soalnya dari tadi kiri sama kanan bunyinya sama mendesak.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Maaf. Aku cuma lihat skor makin jauh. Rasanya pengin ngasih aba-aba tiap detik.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Skornya memang tertinggal. Tapi jalur luar masih terbuka, dan itu belum mereka tutup.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau ke luar, kita kehilangan titik yang dekat base. Bener begitu, atau aku salah baca lagi?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Bisa kita lepas sebentar. Asal satu orang jaga pintu balik, kita nggak perlu berebut di tengah.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin bisa jaga pintu balik. Yang penting nggak disuruh pindah tiap kali ada yang kedip.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Oke, kamu tahan posisi. Aku nggak akan pindahin kamu tanpa alasan yang jelas.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Bagus. Sekarang kita tahan dulu sampai hitungan terakhir sebelum jeda.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku udah tenang. Tapi kok jempolku rasanya pengin ikut bunyi peluit sendiri?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Jempolnya tahan dulu, Bang. Tangannya jangan balik ke menu pengaturan.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Skor masih tipis selisihnya. Kita bisa ambil napas pas jeda resmi, bukan pas ronde jalan.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Dengar itu, Din? Jeda resmi. Bukan izin buat ngilang dari permainan sendiri.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin dengar. Kalau wasit bilang boleh, Udin istirahatnya sesuai aturan.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true,
+      "acts": {
+        "bayu": "main_game",
+        "iqbal": "main_game",
+        "udin": "main_game"
+      }
+    },
+    {
+      "kind": "silent",
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "JEDA RESMI DARI PANITIA",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "PERTANDINGAN BERHENTI SEMENTARA",
+          "dur": 3,
+          "emo": "normal"
+        },
+        {
+          "do": "fx",
+          "kind": "zzz",
+          "who": "udin",
+          "dur": 2.8,
+          "wait": true,
+          "sfx": "snore"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "shock",
+          "gesture": "clasp",
+          "dur": 1.9
+        },
+        {
+          "do": "caption",
+          "text": "UDIN MALAH KETIDURAN DI WAKTU JEDA",
+          "dur": 2.4,
+          "emo": "normal"
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true
+    },
+    {
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "MASIH JEDA, SEBELUM WASIT LANJUT",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Din, jedanya hampir habis. Jangan bikin kami daftar ulang dengan satu anggota yang lagi mimpi.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Ini masih jeda resmi, bukan waktu permainan. Bangunin sekarang, masih keburu.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin bangun, Bang. Udin cuma latihan fokus dengan mata tertutup sebentar.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau itu cabang olahraga, kamu udah juara bertahan dari tahun lalu.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Dengar, Din. Posisi kamu tetap sama setelah jeda. Nggak ada tugas baru yang ribet.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Tadi botol minumku masih penuh, sekarang kok bunyi galon di kepala Udin?",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Itu penghargaan nanti kalau sampai menang, bukan suara panggilan buat tidur lagi.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Oh, kalau hadiahnya galon, Udin langsung inget posisi. Terus nasi kotaknya berapa?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Masih belum tentu dapat, Din. Sekarang yang dekat cuma peluang nyamain skor.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal, kamu jelasin taktiknya sampai selesai. Aku nggak bakal nyela.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Mereka selalu rapat di tengah. Begitu kita buka kesempatan di luar, mereka harus bagi fokus.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Kalau Udin jaga sisi balik, Bang Bayu nggak perlu nengok dua kali, kan?",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Iya. Kita kasih tempat buat Bayu masuk setelah lawan terpaksa pindah.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku ikut arahanmu. Satu panggilan saja pas waktunya pas, jangan kejar suara paling keras.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Siap. Mata Udin udah kebuka dua-duanya, bukan cuma yang sebelah dekat nasi.",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true,
+      "intro": [
+        {
+          "do": "fx",
+          "kind": "zzz",
+          "who": "udin",
+          "dur": 2.1,
+          "wait": true,
+          "sfx": "snore"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "WASIT MEMBERI ABA-ABA LANJUT",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "JEDA SELESAI",
+          "dur": 2.6,
+          "emo": "normal"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dur": 2.3
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "normal",
+          "gesture": "clasp",
+          "dur": 2.3
+        },
+        {
+          "do": "caption",
+          "text": "SATU TAKTIK, SATU ABA-ABA",
+          "dur": 3,
+          "emo": "normal"
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true
+    },
+    {
+      "set": "pos_ronda",
+      "time": "day",
+      "card": "GAME LANJUT, JALUR LUAR TERBUKA",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Aku lihat ruang di kanan. Bal, ini waktunya atau kita tunggu lawan lewat?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tahan dulu. Mereka belum semua pindah. Din, tetap di posisi balik yang tadi.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin tetap di sini. Dulu Udin suka lupa arah, sekarang satu arah aja cukup.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kelihatan dua orang pindah ke tengah. Aku siap, tapi nggak maju sebelum kamu bilang.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Sekarang, Bay. Ambil jalur luar. Kalau mereka balik, Udin yang tahan jalan pulang kita.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Oke. Satu gerak dulu, bukan semua tombol sekaligus kayak kemarin.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Belakang aman. Udin lihat yang satu datang, tapi dia nggak bisa lewat sini.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Skor udah imbang. Jangan ganti rencana. Kita menyusul kalau tetap sabar sampai akhir.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sekarang hasilnya keluar. Kita lewat ronde pertama! Malah gara-gara aku berhenti metokin komando.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Jadi kita dapet juara dan Udin bisa bawa galon lewat gang depan?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Belum. Kita lolos ke ronde berikutnya, bukan menang turnamen. Galonnya masih sama panitia.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tapi hari ini kita menang satu hal. Kalau Iqbal lagi ngomong, kapten mau denger sampai habis.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Kalau Udin lagi cerita mimpi, kapten juga mau nunggu sampai habis?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Yang itu nanti aja. Sekarang simpan taktik kita buat lawan berikutnya.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Deal. Pulang dulu bareng. Besok kita balik sebagai tim, bukan tiga orang yang ngomong sendiri-sendiri.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "Ngobrol santai, satu gagasan per napas, jangan datar.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "fun",
+      "horror_audio": false,
+      "review_wide_camera": true,
+      "acts": {
+        "bayu": "main_game",
+        "iqbal": "main_game",
+        "udin": "main_game"
+      }
+    }
+  ],
+  "id": "ep23",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_turnamen_mabar",
+    "title": "Turnamen Mabar Komplek Diamond",
+    "index": 2,
+    "total": 4
+  },
+  "author": "Bayu story source, manual draft",
+  "cold_open": true
+}

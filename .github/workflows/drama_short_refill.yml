@@ -1,0 +1,119 @@
+name: Encrypted Short reserve refill
+run-name: Encrypted reserve Short
+on:
+  schedule:
+    - cron: "17 1 * * *"
+permissions:
+  contents: read
+  actions: read
+env:
+  DRAMA_GEMINI_PRIORITY: background
+  DRAMA_KEY_POOL: GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_6,GEMINI_API_KEY_4,GEMINI_API_KEY_5
+jobs:
+  admission:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      episode: ${{ steps.check.outputs.episode }}
+      source_sha256: ${{ steps.check.outputs.source_sha256 }}
+      lease: ${{ steps.check.outputs.lease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_short_refill.py
+  encrypted-render:
+    needs: admission
+    if: needs.admission.outputs.episode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: bayu-render
+      queue: max
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_short_refill.py
+      - uses: actions/setup-python@v5
+        if: steps.recheck.outputs.episode == needs.admission.outputs.episode && steps.recheck.outputs.source_sha256 == needs.admission.outputs.source_sha256 && steps.recheck.outputs.lease == needs.admission.outputs.lease
+        with:
+          python-version: "3.12"
+      - name: Install render tools
+        if: steps.recheck.outputs.episode == needs.admission.outputs.episode && steps.recheck.outputs.source_sha256 == needs.admission.outputs.source_sha256 && steps.recheck.outputs.lease == needs.admission.outputs.lease
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg age
+          python -m pip install -q -r drama_auto/requirements.txt
+      - name: Sync existing cast assets (read only)
+        if: steps.recheck.outputs.episode == needs.admission.outputs.episode && steps.recheck.outputs.source_sha256 == needs.admission.outputs.source_sha256 && steps.recheck.outputs.lease == needs.admission.outputs.lease
+        run: bash tools/sync_shared.sh
+      - name: Encrypt an opaque one-day attempt receipt
+        if: steps.recheck.outputs.episode == needs.admission.outputs.episode && steps.recheck.outputs.source_sha256 == needs.admission.outputs.source_sha256 && steps.recheck.outputs.lease == needs.admission.outputs.lease
+        env:
+          LEASE_DIR: ${{ runner.temp }}/reserve-lease
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$LEASE_DIR"
+          recipient="$(python -c 'import json; print(json.load(open("drama_auto/short_refill.json"))["age_recipient"])')"
+          printf 'reserve-attempt-v1\n' | age --encrypt --recipient "$recipient" --output "$LEASE_DIR/attempt.age" 2>/dev/null
+      - name: Register the attempt before spending quota
+        if: steps.recheck.outputs.episode == needs.admission.outputs.episode && steps.recheck.outputs.source_sha256 == needs.admission.outputs.source_sha256 && steps.recheck.outputs.lease == needs.admission.outputs.lease
+        id: lease
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-lease-${{ steps.recheck.outputs.lease }}
+          path: ${{ runner.temp }}/reserve-lease/attempt.age
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Render current QA Short and encrypt
+        id: encrypted
+        if: steps.lease.outcome == 'success'
+        env:
+          EPISODE: ${{ steps.recheck.outputs.episode }}
+          SOURCE_SHA256: ${{ steps.recheck.outputs.source_sha256 }}
+          OUTDIR: ${{ runner.temp }}/reserve-short-ciphertext
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          DRAMA_TTS_EDGE_FALLBACK: "0"
+        run: |
+          set -euo pipefail
+          umask 077
+          logfile="$(mktemp)"
+          trap 'rm -f "$logfile"' EXIT
+          AGE_RECIPIENT="$(python -c 'import json; print(json.load(open("drama_auto/short_refill.json"))["age_recipient"])')"
+          if ! python drama_short_encrypt.py --episode="$EPISODE" --source-sha256="$SOURCE_SHA256" --recipient="$AGE_RECIPIENT" --artifact-dir="$OUTDIR" >"$logfile" 2>&1; then
+            echo "Reserve Short held by source, resource, quality or encryption gate; no ciphertext uploaded."
+            exit 1
+          fi
+      - name: Upload ciphertext only (one-day retention)
+        if: steps.encrypted.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-reserve-short-${{ steps.recheck.outputs.lease }}
+          path: ${{ runner.temp }}/reserve-short-ciphertext/reserve-short.tar.age
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
