@@ -135,6 +135,35 @@ jobs:
           
           print(f"Failed stage: {phase}; reason: {cause}.")
           target = sys.argv[2]
+          if re.fullmatch(r"ep[0-9]{2,4}", target) and cause == "Satpam held the episode":
+              summary = set()
+              for raw in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                  if not re.match(r"(?:drama_auto_produce\.)?SatpamHold:", raw.strip()):
+                      continue
+                  line = raw.casefold()
+                  rules = (
+                      (r"\(produser\).*(?:baris suara|voice|robot)", "producer_voice"),
+                      (r"\(produser\).*(?:aksi|visual|kamera|framing|terlihat|action|blocking)", "producer_visual"),
+                      (r"\(produser\)", "producer"),
+                      (r"\(lari\)", "running_motion"),
+                      (r"\(properti\)", "prop_contact"),
+                      (r"\(b\)", "geometry"),
+                      (r"episode [0-9.]+s kurang dari [0-9.]+s", "full_duration"),
+                      (r"short dari render pengganti belum lolos", "short_checks"),
+                  )
+                  for expr, label in rules:
+                      if re.search(expr, line):
+                          summary.add(label)
+              try:
+                  sp = json.loads((Path("drama_out") / (target + "_satpam.json")).read_text())
+              except (OSError, ValueError):
+                  sp = {}
+              if sp.get("script_problems"):
+                  summary.add("script")
+              if sp.get("asr_problems"):
+                  summary.add("speech_matching")
+              if summary:
+                  print("Blocked Satpam checks: " + ", ".join(sorted(summary)))
           if re.fullmatch(r"ep[0-9]{2,4}", target) and phase == "quality":
               try:
                   report = json.loads((Path("drama_out") / (target + "_review.json")).read_text())
