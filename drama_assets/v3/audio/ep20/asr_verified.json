@@ -120,7 +120,7 @@
     "cid": "hantu_dokter"
   },
   "line_e377164c2bbb2261.wav": {
-    "sha": "c6df9631bfe6240a",
+    "sha": "5cb0960ff674efe6",
     "ok": true,
     "score": 0.85,
     "cid": "suster_ngesot"
@@ -156,15 +156,15 @@
     "cid": "bayu"
   },
   "line_bea8411ba5889917.wav": {
-    "sha": "2431be50cb26c641",
+    "sha": "866468db5d259009",
     "ok": true,
-    "score": 0.9,
+    "score": 0.93,
     "cid": "bayu"
   },
   "line_5788424d7dbd19cc.wav": {
-    "sha": "a937d280437333f2",
+    "sha": "e5f18159a4e07949",
     "ok": true,
-    "score": 0.96,
+    "score": 0.92,
     "cid": "bayu"
   },
   "line_5f6bd685cf226cb3.wav": {
@@ -204,9 +204,9 @@
     "cid": "iqbal"
   },
   "line_967060310a322bc3.wav": {
-    "sha": "5af9dc1be8249507",
+    "sha": "735ff1928e67a90e",
     "ok": true,
-    "score": 0.82,
+    "score": 0.78,
     "cid": "iqbal"
   },
   "line_5bd1f3abc737859a.wav": {

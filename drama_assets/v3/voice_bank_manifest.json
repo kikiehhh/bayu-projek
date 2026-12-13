@@ -705,6 +705,36 @@
    ],
    "voice": "Sadachbia"
   },
+  "10171ae1c15c849af902": {
+   "character": "iqbal",
+   "duration": 4.59,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_0dea090795dbe9ff.wav"
+   ],
+   "legacy_file": "line_0dea090795dbe9ff.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kak, matanya belum lepas dari ranjang. Udin bisa bangun nggak kalau dipanggil sekali?",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Achird"
+  },
+  "103e44b5eb088c6afd43": {
+   "character": "udin",
+   "duration": 5.22,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_4f099dfb0d563e9b.wav"
+   ],
+   "legacy_file": "line_4f099dfb0d563e9b.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Udin juga ingat rumah sakitnya. Yang nggak ada warung bakso di depan.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Alnilam"
+  },
   "1138727d44fd048759b9": {
    "character": "darmi",
    "duration": 6.23,
@@ -1321,6 +1351,21 @@
     "ep08#s7"
    ],
    "voice": "Pulcherrima"
+  },
+  "1e265d2be2d51834ee5d": {
+   "character": "nicol",
+   "duration": 3.53,
+   "emotion": "angry",
+   "files": [
+    "ep20/line_9501f7c7e61633fb.wav"
+   ],
+   "legacy_file": "line_9501f7c7e61633fb.wav",
+   "style": "panik tapi tegas",
+   "text": "Tetap bareng di dekat pintu yang kalian pakai masuk. Gue berangkat jemput sekarang!",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
   },
   "1e84a88248d90a5276b3": {
    "character": "bayu",
@@ -2365,6 +2410,21 @@
    ],
    "voice": "Fenrir"
   },
+  "3a0b8e8437536c9e3670": {
+   "character": "udin",
+   "duration": 6.28,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_eb62d780fb07e371.wav"
+   ],
+   "legacy_file": "line_eb62d780fb07e371.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Siapa yang ketuk? Kalau orangnya bawa bantal, bilang Udin masih mau tidur.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "3a0bec82b46a717c57f3": {
    "character": "udin",
    "duration": 3.63,
@@ -2662,6 +2722,21 @@
     "ep16#s9"
    ],
    "voice": "Alnilam"
+  },
+  "43fdf7331d91dcddb222": {
+   "character": "bayu",
+   "duration": 5.27,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_da589df44075dcff.wav"
+   ],
+   "legacy_file": "line_da589df44075dcff.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Pastikan volumenya kecil. Kalau bisa, telepon dari dekat dinding sini biar suaranya nggak nyebar.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Fenrir"
   },
   "4404fd0e642886efeef8": {
    "character": "bayu",
@@ -2961,6 +3036,21 @@
    ],
    "voice": "Alnilam"
   },
+  "4beb43eba1e4f0000ba0": {
+   "character": "nicol",
+   "duration": 4.36,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_806c2480b7adcdd2.wav"
+   ],
+   "legacy_file": "line_806c2480b7adcdd2.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Gue bawa senter. Jangan keluar sendiri demi nyari sinyal. Tetap bareng sampai kami sampai.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
+  },
   "4c629008dc6bc0aafda3": {
    "character": "bayu",
    "duration": 5.86,
@@ -3259,6 +3349,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "5176adfbbf2172a969cf": {
+   "character": "bayu",
+   "duration": 4.34,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_5788424d7dbd19cc.wav"
+   ],
+   "legacy_file": "line_5788424d7dbd19cc.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bal, jangan berhenti buat pamit. Lihat pintu, masuk, terus kasih ruang buat Udin.",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Fenrir"
+  },
   "5186a66366ec5bdb9a55": {
    "character": "bayu",
    "duration": 3.31,
@@ -3337,6 +3442,21 @@
     "ep06#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "52741b90eeac3d3fc405": {
+   "character": "udin",
+   "duration": 3.65,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_eb72034089fcfd24.wav"
+   ],
+   "legacy_file": "line_eb72034089fcfd24.wav",
+   "style": "pelan, polos",
+   "text": "Udin punya nomor Bang Nicol. Udin telepon, ya.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Alnilam"
   },
   "527e333dd10eb760c04d": {
    "character": "iqbal",
@@ -3694,6 +3814,21 @@
     "ep19#s7"
    ],
    "voice": "Alnilam"
+  },
+  "5b6fc34de4fb933b8292": {
+   "character": "bayu",
+   "duration": 5.16,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_bea8411ba5889917.wav"
+   ],
+   "legacy_file": "line_bea8411ba5889917.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau nggak ada, kita tunggu di dalam dan telepon orang. Kita jangan pisah lagi.",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Fenrir"
   },
   "5bc005599f74e1119837": {
    "character": "iqbal",
@@ -4434,6 +4569,21 @@
    ],
    "voice": "Fenrir"
   },
+  "701c73493ee9d1075fd0": {
+   "character": "nicol",
+   "duration": 4.05,
+   "emotion": "shock",
+   "files": [
+    "ep20/line_70b41339496deb67.wav"
+   ],
+   "legacy_file": "line_70b41339496deb67.wav",
+   "style": "kaget, suara naik",
+   "text": "KAMAR MAYAT?! Din, lo... udah meninggal?!",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
+  },
   "712a6676da2c9a1e3c06": {
    "character": "bayu",
    "duration": 3.62,
@@ -4449,6 +4599,21 @@
     "ep11#s4"
    ],
    "voice": "Fenrir"
+  },
+  "712d0c2e5e8d708e52c7": {
+   "character": "hantu_dokter",
+   "duration": 5.49,
+   "emotion": "normal",
+   "files": [
+    "ep20/line_fd376d4fe93f1a6c.wav"
+   ],
+   "legacy_file": "line_fd376d4fe93f1a6c.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Besok... saya masih di sini.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
   },
   "720afb67ad7958781e29": {
    "character": "bayu",
@@ -4684,6 +4849,21 @@
    ],
    "voice": "Fenrir"
   },
+  "779a54ca215570c3d870": {
+   "character": "iqbal",
+   "duration": 4.53,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_c967fbfbc9aa9153.wav"
+   ],
+   "legacy_file": "line_c967fbfbc9aa9153.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Din, itu ciri hampir semua gedung yang tutup malam-malam. Pakai lokasi saja.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Achird"
+  },
   "77c9a171f9d01bb2e63c": {
    "character": "iqbal",
    "duration": 4.95,
@@ -4856,6 +5036,21 @@
     "ep06#s5"
    ],
    "voice": "Fenrir"
+  },
+  "7c4857a1b648bbab0520": {
+   "character": "iqbal",
+   "duration": 3.98,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_a90108e5af08f00b.wav"
+   ],
+   "legacy_file": "line_a90108e5af08f00b.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Aku masih bisa lihat pintunya dari sini. Tadi bunyi ketukan berhenti di situ.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Achird"
   },
   "7c8ad9dccfef9d456ef3": {
    "character": "bayu",
@@ -5246,6 +5441,21 @@
    ],
    "voice": "Achird"
   },
+  "86bc9f526eebfb90e6c1": {
+   "character": "bayu",
+   "duration": 3.25,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_2e45a1df95044d1d.wav"
+   ],
+   "legacy_file": "line_2e45a1df95044d1d.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Lihat, Dok. Kami berdiri semua. Nggak ada yang minta diperiksa.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Fenrir"
+  },
   "872b1880c556530d8267": {
    "character": "darmi",
    "duration": 5.59,
@@ -5419,6 +5629,21 @@
     "ep12#s1"
    ],
    "voice": "Fenrir"
+  },
+  "89a23bd72ee47ea551e9": {
+   "character": "nicol",
+   "duration": 2.21,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_2c71aefbf36f843e.wav"
+   ],
+   "legacy_file": "line_2c71aefbf36f843e.wav",
+   "style": "berat, serius",
+   "text": "Ini bukan order. Ini darurat.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
   },
   "89d3d1e7371f37a44226": {
    "character": "iqbal",
@@ -5871,6 +6096,21 @@
     "ep10#s4"
    ],
    "voice": "Fenrir"
+  },
+  "96b65d4b7c422bb3448c": {
+   "character": "iqbal",
+   "duration": 5.82,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_967060310a322bc3.wav"
+   ],
+   "legacy_file": "line_967060310a322bc3.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kak, ingat denah di lobi? Dari pintu sini ada lorong servis. Bisa jadi ada jalan keluar lain.",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Achird"
   },
   "975444d93662645fb2d1": {
    "character": "bayu",
@@ -7084,6 +7324,21 @@
    ],
    "voice": "Alnilam"
   },
+  "afa8d6dd4b30d3b2e909": {
+   "character": "iqbal",
+   "duration": 4.88,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_01e6488e854bc77b.wav"
+   ],
+   "legacy_file": "line_01e6488e854bc77b.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau pendaftarannya sudah tutup, boleh kami balik besok? Besoknya tahun depan juga boleh.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Achird"
+  },
   "afdeb916dc3f178eb844": {
    "character": "udin",
    "duration": 1.92,
@@ -7115,6 +7370,36 @@
    ],
    "voice": "Algieba"
   },
+  "b0b23c46aa41433de2d9": {
+   "character": "nicol",
+   "duration": 5.29,
+   "emotion": "normal",
+   "files": [
+    "ep20/line_96c68f15b0ef85c5.wav"
+   ],
+   "legacy_file": "line_96c68f15b0ef85c5.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau sinyal putus, kirim pesan pendek. Cukup lokasi, jumlah orang, sama pintu mana yang masih bisa dibuka.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
+  },
+  "b0bb192d1fbf40e74703": {
+   "character": "bayu",
+   "duration": 4.01,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_1f255caabc115ecc.wav"
+   ],
+   "legacy_file": "line_1f255caabc115ecc.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bal, hafalin jalan ke lorong. Kalau aku panggil Udin, kita keluar bareng-bareng.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Fenrir"
+  },
   "b0e9f8cf51957e0f4c9e": {
    "character": "kunti",
    "duration": 2.52,
@@ -7130,6 +7415,21 @@
     "ep15#s4"
    ],
    "voice": "Vindemiatrix"
+  },
+  "b1cc2e00f52abdb9524b": {
+   "character": "nicol",
+   "duration": 4.17,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_39381cde27094466.wav"
+   ],
+   "legacy_file": "line_39381cde27094466.wav",
+   "style": "",
+   "text": "Kalian bertiga, gue butuh dua motor lagi. Gue hubungi Mas Joko sama Kang Ujang.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
   },
   "b206f38cb57ab1034ed5": {
    "character": "bayu",
@@ -7192,6 +7492,21 @@
     "ep03#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "b3bdd7bb40f7a8f0f1f4": {
+   "character": "bayu",
+   "duration": 4.21,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_5f6bd685cf226cb3.wav"
+   ],
+   "legacy_file": "line_5f6bd685cf226cb3.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Tulis masuk dari lobi lama. Pintu utamanya sebelah papan parkir yang miring.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Fenrir"
   },
   "b3d700eea1be8d6baa3f": {
    "character": "karto",
@@ -7414,6 +7729,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "b7067d0a7ab51b900504": {
+   "character": "iqbal",
+   "duration": 5.34,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_04bdff3714728bd7.wav"
+   ],
+   "legacy_file": "line_04bdff3714728bd7.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Aku kirim lokasi dulu. Kalau cuma bilang rumah sakit, nanti orangnya nyari di rumah sakit yang masih buka.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Achird"
+  },
   "b79c600129aeb612139e": {
    "character": "suzuki",
    "duration": 4.42,
@@ -7445,6 +7775,21 @@
     "ep08#s2"
    ],
    "voice": "Rasalgethi"
+  },
+  "b84741b8a5cd18dcf11b": {
+   "character": "iqbal",
+   "duration": 4.38,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_5bd1f3abc737859a.wav"
+   ],
+   "legacy_file": "line_5bd1f3abc737859a.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Terima kasih sudah kasih arah, Sus. Bagian pemeriksaannya kami lewati dulu.",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Achird"
   },
   "b87038b5b74ebc88199d": {
    "character": "bayu",
@@ -7570,6 +7915,21 @@
     "ep16#s6"
    ],
    "voice": "Sadachbia"
+  },
+  "b99e976939a03123d2af": {
+   "character": "udin",
+   "duration": 8.94,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_525810248ebfe6a1.wav"
+   ],
+   "legacy_file": "line_525810248ebfe6a1.wav",
+   "style": "pelan, gemetar",
+   "text": "Bang, di sini dingin. Udin suka dingin. Tapi Udin nggak suka... yang tidur di laci.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Alnilam"
   },
   "ba191940cf10809b758f": {
    "character": "iqbal",
@@ -7758,6 +8118,21 @@
     "ep12#s3"
    ],
    "voice": "Rasalgethi"
+  },
+  "bffd62f6fac016ba71b7": {
+   "character": "nicol",
+   "duration": 3.22,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_23a39953b29aed24.wav"
+   ],
+   "legacy_file": "line_23a39953b29aed24.wav",
+   "style": "suara hati, pelan dan heboh di dalam kepala",
+   "text": "Motor baru selesai dibenerin, langsung ditelepon dari kamar mayat.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
   },
   "c02d9ae5a3852c1bcbb3": {
    "character": "bayu",
@@ -8103,6 +8478,21 @@
    ],
    "voice": "Alnilam"
   },
+  "c8432fadfdf37c54383a": {
+   "character": "bayu",
+   "duration": 5.08,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_8fce14528a941804.wav"
+   ],
+   "legacy_file": "line_8fce14528a941804.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Kalau dia nanya, kita cuma numpang berlindung. Jawab sopan, terus langsung cari jalan keluar.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "c879156e37eaee87297f": {
    "character": "karto",
    "duration": 1.86,
@@ -8320,6 +8710,21 @@
    ],
    "voice": "Alnilam"
   },
+  "cf35be975e54a83b41b6": {
+   "character": "hantu_dokter",
+   "duration": 8.88,
+   "emotion": "normal",
+   "files": [
+    "ep20/line_dd0339621a091204.wav"
+   ],
+   "legacy_file": "line_dd0339621a091204.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Yang duduk... yang berdiri... tetap masuk daftar saya.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Charon"
+  },
   "cf726a4ede777a8bd596": {
    "character": "udin",
    "duration": 1.84,
@@ -8476,6 +8881,21 @@
    ],
    "voice": "Fenrir"
   },
+  "d5b7cf769e4ce176a947": {
+   "character": "bayu",
+   "duration": 4.71,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_a7023f3b132fa1f0.wav"
+   ],
+   "legacy_file": "line_a7023f3b132fa1f0.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Din, kita di rumah sakit kosong. Siapa juga yang keliling nganterin bantal tengah malam?",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "d5dbee9e68995a7508d6": {
    "character": "bayu",
    "duration": 5.54,
@@ -8615,6 +9035,21 @@
     "ep19#s4"
    ],
    "voice": "Fenrir"
+  },
+  "da7dae67d012ec4c5dd0": {
+   "character": "suster_ngesot",
+   "duration": 6.97,
+   "emotion": "normal",
+   "files": [
+    "ep20/line_4e01179a927599bb.wav"
+   ],
+   "legacy_file": "line_4e01179a927599bb.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Lorong... boleh. Kakinya... sini dulu.",
+   "uses": [
+    "ep20#s5"
+   ],
+   "voice": "Gacrux"
   },
   "daecf840bf382e2d7f40": {
    "character": "darmi",
@@ -8802,6 +9237,21 @@
     "ep16#s9"
    ],
    "voice": "Pulcherrima"
+  },
+  "e0ac0d6c79a930a7ca72": {
+   "character": "udin",
+   "duration": 3.17,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_005064f6e719cf99.wav"
+   ],
+   "legacy_file": "line_005064f6e719cf99.wav",
+   "style": "polos, pelan, datar",
+   "text": "Halo, Bang Nicol? Udin di kamar mayat.",
+   "uses": [
+    "ep20#s7"
+   ],
+   "voice": "Alnilam"
   },
   "e0e448421160f86a4c63": {
    "character": "udin",
@@ -9243,6 +9693,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "eb83e4405143ce3bf5a2": {
+   "character": "bayu",
+   "duration": 4.16,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_042a7c14349c518c.wav"
+   ],
+   "legacy_file": "line_042a7c14349c518c.wav",
+   "style": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Jangan nyalain lampu utama. Dari luar tirainya tipis, bayangan kita kelihatan jelas.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "eb8b89bc77830fecfbe6": {
    "character": "suzuki",
    "duration": 3.16,
@@ -9511,6 +9976,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "f31971a10c6126e9db19": {
+   "character": "iqbal",
+   "duration": 4.64,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_ac8380f17146094d.wav"
+   ],
+   "legacy_file": "line_ac8380f17146094d.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Mungkin dokter jaga, Kak. Tapi yang berani jaga gedung ini pasti lebih serem dari gedungnya.",
+   "uses": [
+    "ep20#s1"
+   ],
+   "voice": "Achird"
+  },
   "f3842b0a50131f0da058": {
    "character": "bayu",
    "duration": 4.37,
@@ -9746,6 +10226,21 @@
     "ep15#s8"
    ],
    "voice": "Alnilam"
+  },
+  "f8be0561dce33bb4f25c": {
+   "character": "nicol",
+   "duration": 5.2,
+   "emotion": "worried",
+   "files": [
+    "ep20/line_b97ed0314cbda193.wav"
+   ],
+   "legacy_file": "line_b97ed0314cbda193.wav",
+   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Gue kenal gedung bekas itu. Gerbang sampingnya sering ketutup. Kirim pintu masuk yang tadi kalian pakai.",
+   "uses": [
+    "ep20#s8"
+   ],
+   "voice": "Algieba"
   },
   "f8f104d950794dca2433": {
    "character": "iqbal",

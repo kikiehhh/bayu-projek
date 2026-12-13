@@ -224,7 +224,8 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_01"
     },
     {
       "set": "rs_bangsal",
@@ -289,9 +290,9 @@
         {
           "who": "bayu",
           "text": "Lihat, Dok. Kami berdiri semua. Nggak ada yang minta diperiksa.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "both_out",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -329,9 +330,9 @@
         {
           "who": "bayu",
           "text": "Bal, hafalin jalan ke lorong. Kalau aku panggil Udin, kita keluar bareng-bareng.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "clasp",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -398,7 +399,7 @@
               "do": "run",
               "who": "bayu",
               "direction": "left",
-              "distance": 1100,
+              "distance": 2400.0,
               "dur": 1.5,
               "with": [
                 "iqbal"
@@ -414,14 +415,15 @@
         "iqbal": 900,
         "bayu": 600
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_01"
     },
     {
       "kind": "silent",
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
-      "card": "",
+      "card": "MALAM ITU...",
       "cast": [
         "udin",
         "hantu_dokter"
@@ -429,35 +431,36 @@
       "steps": [
         {
           "do": "react",
+          "dur": 1.2,
           "who": "udin",
           "emo": "shock",
-          "dur": 1.2,
           "gesture": "shock",
           "sfx": "boing"
         },
         {
           "do": "caption",
-          "text": "UDIN BANGUN... DI SEBELAH PAK DOKTER",
           "dur": 2.2,
-          "sfx": "sting"
+          "emo": "normal",
+          "sfx": "sting",
+          "text": "UDIN BANGUN... DI SEBELAH PAK DOKTER"
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "hantu_dokter",
           "emo": "angry",
-          "dur": 1.2,
           "gesture": "point_r"
         },
         {
           "do": "run",
-          "who": "udin",
-          "direction": "left",
-          "distance": 1200,
           "dur": 1.6,
+          "who": "udin",
+          "emo": "scared",
+          "direction": "left",
+          "distance": 1920,
           "with": [
             "hantu_dokter"
-          ],
-          "emo": "scared"
+          ]
         }
       ],
       "lines": [],
@@ -465,7 +468,8 @@
         "udin": 1300,
         "hantu_dokter": 1700
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_01"
     },
     {
       "kind": "silent",
@@ -480,22 +484,28 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "LORONG LANTAI DUA LAGI..."
+        },
+        {
           "do": "run",
-          "who": "bayu",
-          "direction": "left",
-          "distance": 1100,
           "dur": 1.5,
+          "who": "bayu",
+          "emo": "scared",
+          "direction": "left",
+          "distance": 1100.0,
           "with": [
             "iqbal",
             "udin"
-          ],
-          "emo": "scared"
+          ]
         },
         {
           "do": "react",
+          "dur": 1.0,
           "who": "udin",
           "emo": "strain",
-          "dur": 1,
           "gesture": "shock",
           "sfx": "gulp"
         }
@@ -507,7 +517,8 @@
         "iqbal": 1700,
         "udin": 2000
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_01"
     },
     {
       "set": "rs_lorong",
@@ -623,7 +634,7 @@
               "do": "run",
               "who": "bayu",
               "direction": "right",
-              "distance": 1100,
+              "distance": 2400.0,
               "dur": 1.5,
               "with": [
                 "iqbal"
@@ -639,7 +650,8 @@
         "iqbal": 820,
         "bayu": 1100
       },
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "bgm_mystery_01"
     },
     {
       "kind": "silent",
@@ -654,35 +666,43 @@
       ],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "KAMAR MAYAT..."
+        },
+        {
           "do": "run",
-          "who": "bayu",
-          "direction": "right",
-          "distance": 1000,
           "dur": 1.4,
+          "who": "bayu",
+          "emo": "scared",
+          "direction": "right",
+          "distance": 1000.0,
           "with": [
             "iqbal",
             "udin"
-          ],
-          "emo": "scared"
+          ]
         },
         {
           "do": "fx",
-          "kind": "shake",
           "dur": 0.8,
-          "sfx": "thump"
+          "emo": "normal",
+          "sfx": "thump",
+          "kind": "shake"
         },
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.4,
-          "wait": true,
-          "sfx": "hum"
+          "emo": "normal",
+          "sfx": "hum",
+          "kind": "flicker",
+          "wait": true
         },
         {
           "do": "react",
+          "dur": 1.2,
           "who": "iqbal",
           "emo": "scared",
-          "dur": 1.2,
           "gesture": "clasp",
           "sfx": "creak"
         }
@@ -694,7 +714,8 @@
         "iqbal": 160,
         "udin": -100
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_01"
     },
     {
       "set": "rs_kamar_mayat",
@@ -819,7 +840,8 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "music": "bgm_mystery_01"
     },
     {
       "set": "bengkel",
@@ -912,7 +934,8 @@
           "enter": false,
           "exit": false
         }
-      ]
+      ],
+      "music": "bgm_tense_05"
     },
     {
       "set": "rs_kamar_mayat",
@@ -989,11 +1012,12 @@
         }
       ],
       "mood": "spooky",
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "music": "monsters-in-hotel"
     }
   ],
   "id": "ep20",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1005,5 +1029,8 @@
   "author": "owner arc (t859u)",
   "cold_open": true,
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(frasa) (stale) ''Ini bukan order' (PR #40 catchphrase)' used 2x (max 1): ep21; ep20"
+  ]
 }
