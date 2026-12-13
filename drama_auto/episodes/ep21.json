@@ -81,6 +81,7 @@
   ],
   "scenes": [
     {
+      "horror_audio": true,
       "set": "rs_kamar_mayat",
       "time": "night",
       "card": "KAMAR MAYAT...",
@@ -165,6 +166,7 @@
       "face_rest": "scared"
     },
     {
+      "horror_audio": true,
       "set": "rs_kamar_mayat",
       "time": "night",
       "card": "",
@@ -280,6 +282,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "mood": "spooky",
@@ -332,6 +335,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_lobi",
       "time": "night",
       "mood": "spooky",
@@ -373,6 +377,7 @@
       "face_rest": "worried"
     },
     {
+      "horror_audio": true,
       "set": "rs_parkir",
       "time": "night",
       "card": "PARKIRAN BELAKANG...",
@@ -441,6 +446,7 @@
       "face_rest": "scared"
     },
     {
+      "horror_audio": true,
       "set": "rs_parkir",
       "time": "night",
       "card": "",
@@ -533,6 +539,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_parkir",
       "time": "night",
       "mood": "spooky",
@@ -579,6 +586,7 @@
       "face_rest": "scared"
     },
     {
+      "horror_audio": false,
       "set": "jalan",
       "time": "night",
       "card": "KONVOI OJOL BANG NICOL...",
@@ -678,6 +686,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": false,
       "set": "jalan",
       "time": "night",
       "mood": "fun",
@@ -711,6 +720,7 @@
       ]
     },
     {
+      "horror_audio": false,
       "set": "jalan",
       "time": "night",
       "kind": "silent",
@@ -743,6 +753,7 @@
       ]
     },
     {
+      "horror_audio": false,
       "set": "warung_kopi",
       "time": "day",
       "card": "BESOK PAGINYA...",
@@ -809,6 +820,7 @@
       ]
     },
     {
+      "horror_audio": false,
       "set": "warung_kopi",
       "time": "day",
       "card": "",
@@ -876,6 +888,7 @@
       ]
     },
     {
+      "horror_audio": false,
       "set": "warung_kopi",
       "time": "day",
       "card": "",
