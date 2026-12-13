@@ -1852,10 +1852,7 @@ def build_audio(epc, dest):
         g = 0.85 if sp["off"] and sp["cid"] != "narrator" else 1.0
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
     import drama_soundscape as H
-    def render_palette(name, sr):
-        from drama_horror_palette import render
-        return render(name, sr)
-    stereo, score_gain, replaced = H.render_layers(epc, N, SR, render_palette, log=log)
+    stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
     fx = np.zeros(N, np.float32)
     cache = {}
     for (t, name) in epc["sfx"]:

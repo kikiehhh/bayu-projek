@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from hashlib import sha256
 
 import numpy as np
 
@@ -13,6 +14,46 @@ DOOR = re.compile(r"\b(?:pintu besi|engsel|pintu berderit|pintu karatan)\b", re.
 RELIEF_MOODS = {"fun", "comedy", "happy", "chill", "calm", "relax", "lucu"}
 TENSION_MOODS = {"scared", "spooky", "horror", "tense", "mystery", "horor", "tegang"}
 BEDS = {"lorong-senyap-loop", "napas-dinding-loop", "kejaran-loop"}
+FEAR_MOODS = {"scared", "spooky", "horror", "horor"}
+REAL_THREAT = re.compile(r"\b(?:ngesot|hantu|arwah|mencekam|dibuntuti|mengintai|dikejar)\b", re.I)
+# The original score is distinct per series, with backups by scene type.
+SCORE_FEATURE = {"pararel": "bayu-besi-berbisik", "diamond": "nicol-denyut-tak-selesai"}
+SCORE_RESERVES = {
+    "fear": ("dinding-merapat", "lorong-bernapas"),
+    "chase": ("lari-tanpa-jalan", "dinding-merapat"),
+    "suspense": ("jejak-belum-terjawab", "lorong-bernapas"),
+}
+SCORE_NAMES = set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
+
+
+def palette(name, sr):
+    if name in SCORE_NAMES:
+        from drama_horror_score import render
+    else:
+        from drama_horror_palette import render
+    return render(name, sr)
+
+
+class ScoreRotation:
+    def __init__(self, epc, channel):
+        episode = epc.get("ambient_epid") or (epc.get("meta") or {}).get("epid") or "ep"
+        self.feature = SCORE_FEATURE[channel]
+        self.used_feature = False
+        self.last = None
+        self.index = int.from_bytes(sha256(f"{channel}:{episode}".encode()).digest()[:4], "big")
+
+    def choose(self, mood):
+        if mood == "fear" and not self.used_feature:
+            self.used_feature = True
+            self.last = self.feature
+            return self.feature
+        choices = [n for n in SCORE_RESERVES[mood] if n != self.last]
+        if not choices:
+            return None
+        name = choices[self.index % len(choices)]
+        self.index += 1
+        self.last = name
+        return name
 
 
 def _first_gap(start, limit, speech, need=.65):
@@ -37,6 +78,7 @@ def plan(epc):
     events = []
     scrape = door = steps = reveal = relief = rise = False
     prev_tension = False
+    score_rotation = ScoreRotation(epc, "diamond" if nicol else "pararel")
     legacy = [float(t) for t, name in epc.get("sfx", []) if name == "ghost_reveal"]
     staged_reveal = any(f.get("kind") == "ghost_glitch" for sc in epc["scenes"]
                         for f in sc.get("fx", ()))
@@ -64,6 +106,18 @@ def plan(epc):
             else:
                 bed = "kejaran-loop" if running else "lorong-senyap-loop"
             add(bed, start, end, .31 if nicol else .38, "bed")
+            # Extra harmonic underscore is a separate bus, never a replacement for spot SFX.
+            fear = bool(gl) or mood in FEAR_MOODS or (
+                mood not in RELIEF_MOODS and bool(REAL_THREAT.search(body))
+                and (bg in TERROR_SETS or (nicol and mood in TENSION_MOODS))
+            )
+            if end - start >= 4.0 and mood not in RELIEF_MOODS:
+                cue_class = "chase" if running and fear else ("fear" if fear else "suspense")
+                name = score_rotation.choose(cue_class)
+                if name:
+                    gain = ({"fear": .60, "chase": .55, "suspense": .34} if not nicol else
+                            {"fear": .49, "chase": .43, "suspense": .27})[cue_class]
+                    add(name, start, end, gain, "underscore")
             if not nicol and not staged_reveal and not scrape and bg in HOSPITAL and SCRAPE.search(body):
                 gap = _first_gap(start + .5, min(end - .1, start + 22), speech)
                 if gap is not None:
@@ -153,23 +207,33 @@ def render_layers(epc, count, sr, synth, log=print):
                 peak = float(np.max(np.abs(x)))
                 if not peak or peak > 1.0:
                     raise ValueError("invalid palette peak")
-                if role != "bed" and peak > .62:
+                if role not in {"bed", "underscore"} and peak > .62:
                     x = x * (.62 / peak)
+                if role == "underscore" and peak > .43:
+                    x = x * (.43 / peak)
                 cache[key] = x
             x = cache[key]
         except (ImportError, ValueError, OSError, KeyError) as ex:
             log(f"soundscape fallback for {key}: {type(ex).__name__}")
             continue
-        if key in BEDS:
+        if key in BEDS or role == "underscore":
             # Absolute timeline phase: whenever a bed continues across cuts it never restarts on beat one.
-            idx = (np.arange(n) + a) % len(x)
+            idx = (np.arange(n) + (0 if role == "underscore" else a)) % len(x)
             y = x[idx]
         else:
             n = min(n, len(x))
             b = a + n
             y = x[:n]
-        env = _faded(n, round(sr * (.50 if role == "bed" else .028)))
-        y = y * (row["gain"] * env * under_speech[a:b])[:, None]
+        ramp = {"bed": .50, "underscore": .78}.get(role, .028)
+        env = _faded(n, round(sr * ramp))
+        speech_gain = under_speech[a:b]
+        if role == "underscore":
+            # Dampen harmonics more than Foley during words, including whispered dialogue.
+            speech_gain = speech_gain ** 1.25
+            # Keep the old room texture audible but get its rhythmic material out of the way.
+            stereo[a:b] *= (1 - .43 * env)[:, None]
+            np.minimum(score[a:b], 1 - .63 * env, out=score[a:b])
+        y = y * (row["gain"] * env * speech_gain)[:, None]
         if row["pan"]:
             pan = row["pan"]
             y = y * np.asarray([1 - max(0, pan), 1 + min(0, pan)], np.float32)

@@ -81,6 +81,50 @@ class SoundscapeTests(unittest.TestCase):
         e["scenes"] = [scene(0, 14, "warung", "Mau berapa?", "fun")]
         self.assertEqual(H.plan(e)[0], [])
 
+    def test_stronger_score_rotates_only_on_fitting_scenes(self):
+        def horror(ch):
+            e = example(ch)
+            e["scenes"] = [
+                scene(0, 7, "rs_lorong", "Ada bayangan hantu.", "spooky"),
+                scene(7, 14, "rumah_angker", "Hantu melangkah ke pintu.", "horror"),
+                scene(14, 22, "rs_bangsal", "Sosok mengejar.", "spooky"),
+                scene(22, 28, "warung", "Makan dulu.", "fun"),
+            ]
+            return e
+        for ch in ("pararel", "diamond"):
+            events = H.plan(horror(ch))[0]
+            beds = [r for r in events if r["role"] == "underscore"]
+            self.assertEqual(beds[0]["name"], H.SCORE_FEATURE[ch])
+            self.assertEqual(len(beds), 3)
+            choices = [r["name"] for r in beds[:3]]
+            self.assertTrue(all(a != b for a,b in zip(choices, choices[1:])))
+            self.assertTrue(all(r["t1"] <= 22 for r in beds))
+        # Ambient command should not turn an everyday comedy scene into a horror beat.
+        neutral = {**example("diamond"), "scenes": [scene(0,14,"warung","Eh, panik karena makanannya habis.","fun")]}
+        self.assertFalse(any(r["role"] == "underscore" for r in H.plan(neutral)[0]))
+
+    def test_new_original_tracks_render_and_survive_voice_ducking(self):
+        for k in H.SCORE_NAMES:
+            x = H.palette(k, 48000)
+            self.assertTrue(np.isfinite(x).all())
+            self.assertEqual(x.shape[1], 2)
+            self.assertGreater(float(np.max(np.abs(x))), .014)
+            self.assertLessEqual(float(np.max(np.abs(x))), .60)
+            self.assertGreater(float(np.sqrt(np.mean((x[:,0] - x[:,1]) ** 2))), .0001)
+        # Check only added underscore, relative to the same timeline with the original mix intact.
+        e = example("pararel")
+        normal = H.render_layers(e, 15*SR, SR, H.palette, lambda *_: None)[0]
+        def legacy(k, sr):
+            if k in H.SCORE_NAMES:
+                raise KeyError(k)
+            return P.render(k, sr)
+        main = H.render_layers(e, 15*SR, SR, legacy, lambda *_: None)[0]
+        delta = normal - main
+        speech = np.linalg.norm(delta[4*SR:5*SR])
+        room = np.linalg.norm(delta[int(2.5*SR):int(3.5*SR)])
+        self.assertGreater(room, .02)
+        self.assertLess(speech, .24*room)
+
     @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for actual mixer")
     def test_render_entry_point_output(self):
         # Use the exact build_audio function and FFmpeg processing from drama_yt, while
