@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 
@@ -16,17 +18,36 @@ TENSION_MOODS = {"scared", "spooky", "horror", "tense", "mystery", "horor", "teg
 BEDS = {"lorong-senyap-loop", "napas-dinding-loop", "kejaran-loop"}
 FEAR_MOODS = {"scared", "spooky", "horror", "horor"}
 REAL_THREAT = re.compile(r"\b(?:ngesot|hantu|arwah|mencekam|dibuntuti|mengintai|dikejar)\b", re.I)
-# The original score is distinct per series, with backups by scene type.
+# Keep the exact owner-approved master, not a new encode of the composition.
+APPROVED_SCORE = "lorong-nada-gesek"
+APPROVED_MP3 = Path(__file__).resolve().parent / "drama_assets" / "score" / "Lorong-Nada-Gesek.mp3"
+APPROVED_SHA256 = "b01e5cc01c48aad773b2e358abd17f2a5ef40008a801d39570a86a4c36c0c387"
+
+# The rest of the original score bank remains available as contrast.
 SCORE_FEATURE = {"pararel": "bayu-besi-berbisik", "diamond": "nicol-denyut-tak-selesai"}
 SCORE_RESERVES = {
     "fear": ("dinding-merapat", "lorong-bernapas"),
     "chase": ("lari-tanpa-jalan", "dinding-merapat"),
     "suspense": ("jejak-belum-terjawab", "lorong-bernapas"),
 }
-SCORE_NAMES = set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
+SCORE_NAMES = {APPROVED_SCORE} | set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
 
 
 def palette(name, sr):
+    if name == APPROVED_SCORE:
+        try:
+            data = APPROVED_MP3.read_bytes()
+            if sha256(data).hexdigest() != APPROVED_SHA256:
+                raise RuntimeError("approved score bytes changed")
+            raw = subprocess.run(
+                ["ffmpeg", "-v", "error", "-f", "mp3", "-i", "pipe:0",
+                 "-f", "f32le", "-ac", "2", "-ar", str(sr), "pipe:1"],
+                input=data, check=True, capture_output=True).stdout
+        except (OSError, subprocess.CalledProcessError) as exc:
+            # A stale or unreadable approved master must never get a new provenance stamp.
+            raise RuntimeError("cannot decode approved score") from exc
+        # ID3/LAME padding at the ends is silent and harmless; do not normalize.
+        return np.frombuffer(raw, dtype="<f4").reshape(-1, 2)
     if name in SCORE_NAMES:
         from drama_horror_score import render
     else:
@@ -39,10 +60,15 @@ class ScoreRotation:
         episode = epc.get("ambient_epid") or (epc.get("meta") or {}).get("epid") or "ep"
         self.feature = SCORE_FEATURE[channel]
         self.used_feature = False
+        self.approved_uses = set()
         self.last = None
         self.index = int.from_bytes(sha256(f"{channel}:{episode}".encode()).digest()[:4], "big")
 
-    def choose(self, mood):
+    def choose(self, mood, *, allow_primary=True):
+        if allow_primary and mood in {"fear", "suspense"} and mood not in self.approved_uses and self.last != APPROVED_SCORE:
+            self.approved_uses.add(mood)
+            self.last = APPROVED_SCORE
+            return APPROVED_SCORE
         if mood == "fear" and not self.used_feature:
             self.used_feature = True
             self.last = self.feature
@@ -83,6 +109,12 @@ def plan(epc):
     staged_reveal = any(f.get("kind") == "ghost_glitch" for sc in epc["scenes"]
                         for f in sc.get("fx", ()))
 
+    first_score_reveal = next((sc for sc in epc["scenes"]
+                               if sc.get("kind") == "scene" and sc.get("sound_context")
+                               and sc["t1"] - sc["t0"] >= 4
+                               and sc["sound_context"].get("mood") not in RELIEF_MOODS
+                               and any(f.get("kind") == "ghost_glitch" for f in sc.get("fx", ()))), None)
+
     def add(name, start, end, gain, role, pan=0):
         if end > start:
             events.append(dict(name=name, t0=start, t1=end, gain=gain, role=role, pan=pan))
@@ -112,8 +144,11 @@ def plan(epc):
                 and (bg in TERROR_SETS or (nicol and mood in TENSION_MOODS))
             )
             if end - start >= 4.0 and mood not in RELIEF_MOODS:
-                cue_class = "chase" if running and fear else ("fear" if fear else "suspense")
-                name = score_rotation.choose(cue_class)
+                cue_class = "fear" if gl else ("chase" if running and fear else ("fear" if fear else "suspense"))
+                # Leave contrast leading up to the first staged reveal; use the
+                # approved theme there rather than spending it on the preceding cue.
+                early = first_score_reveal is not None and start < first_score_reveal["t0"]
+                name = score_rotation.choose(cue_class, allow_primary=not early)
                 if name:
                     gain = ({"fear": .60, "chase": .55, "suspense": .34} if not nicol else
                             {"fear": .49, "chase": .43, "suspense": .27})[cue_class]

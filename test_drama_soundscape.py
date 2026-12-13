@@ -95,7 +95,8 @@ class SoundscapeTests(unittest.TestCase):
         for ch in ("pararel", "diamond"):
             events = H.plan(horror(ch))[0]
             beds = [r for r in events if r["role"] == "underscore"]
-            self.assertEqual(beds[0]["name"], H.SCORE_FEATURE[ch])
+            self.assertEqual(beds[0]["name"], H.APPROVED_SCORE)
+            self.assertEqual(beds[1]["name"], H.SCORE_FEATURE[ch])
             self.assertEqual(len(beds), 3)
             choices = [r["name"] for r in beds[:3]]
             self.assertTrue(all(a != b for a,b in zip(choices, choices[1:])))
@@ -104,6 +105,34 @@ class SoundscapeTests(unittest.TestCase):
         neutral = {**example("diamond"), "scenes": [scene(0,14,"warung","Eh, panik karena makanannya habis.","fun")]}
         self.assertFalse(any(r["role"] == "underscore" for r in H.plan(neutral)[0]))
 
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for approved MP3")
+    def test_approved_score_is_exact_primary_for_both_series(self):
+        from hashlib import sha256
+        self.assertEqual(sha256(H.APPROVED_MP3.read_bytes()).hexdigest(), H.APPROVED_SHA256)
+        x = H.palette(H.APPROVED_SCORE, SR)
+        self.assertAlmostEqual(len(x) / SR, 22.0, delta=.1)
+        self.assertLess(np.abs(x[-100:]).max(), .005)
+        for ch in ("pararel", "diamond"):
+            e = example(ch)
+            e["scenes"] = [
+                scene(0, 7, "rs_lorong", "Ada suara misterius.", "tense"),
+                scene(7, 14, "rs_lorong", "Hantu menoleh.", "horror",
+                      fx=[{"kind": "ghost_glitch", "t0": 10.0}]),
+                scene(14, 22, "rs_lorong", "Ada hantu lain.", "horror"),
+            ]
+            beds = [ev for ev in H.plan(e)[0] if ev["role"] == "underscore"]
+            self.assertIn(beds[0]["name"], H.SCORE_RESERVES["suspense"])
+            self.assertEqual(beds[1]["name"], H.APPROVED_SCORE)
+            self.assertEqual(beds[2]["name"], H.SCORE_FEATURE[ch])
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "changed.mp3"
+            fake.write_bytes(b"different sound")
+            with patch.object(H, "APPROVED_MP3", fake):
+                with self.assertRaisesRegex(RuntimeError, "bytes changed"):
+                    H.palette(H.APPROVED_SCORE, SR)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for approved MP3")
     def test_new_original_tracks_render_and_survive_voice_ducking(self):
         for k in H.SCORE_NAMES:
             x = H.palette(k, 48000)
@@ -217,7 +246,8 @@ class SoundscapeTests(unittest.TestCase):
                   log=lambda *_: None, V=None, make_sfx=lambda _: np.zeros(20, np.float32),
                   FXX=SimpleNamespace(build_cue_layer=lambda cs,n,s,l:(np.zeros(n), np.zeros(n))))
         # Hard assertion: old scene credits, card and fallback must not load the legacy tune.
-        calls = []
+        calls, layers = [], []
+        ns["log"] = layers.append
         def on_screen_only(name):
             calls.append(name)
             self.assertEqual(name, "bgm_suzuki_01")
@@ -237,7 +267,9 @@ class SoundscapeTests(unittest.TestCase):
                 for sc in e["scenes"]:
                     sc["music"] = "bgm_mystery_05"  # archived Ep17's bell-like background
                 e["cues"] = [dict(track="bgm_suzuki_01")]
+                layers.clear()
                 ns["build_audio"](e, dest)
+                self.assertTrue(any(f"{H.APPROVED_SCORE} underscore" in line for line in layers))
                 self.assertEqual(calls[-1], "bgm_suzuki_01")
                 with wave.open(str(dest)) as f:
                     self.assertEqual(f.getnchannels(), 2)

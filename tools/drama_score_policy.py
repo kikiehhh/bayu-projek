@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-SCORE_POLICY = "original-underscore-no-legacy-v1"
+SCORE_POLICY = "lorong-nada-gesek-no-legacy-v2"
 
 
 def read_meta(path):
