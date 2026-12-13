@@ -60,7 +60,8 @@ jobs:
           trap 'rm -f "$logfile"' EXIT
           if ! python bayu_review_encrypted.py --episode="$EPISODE" --recipient="$AGE_RECIPIENT" --artifact-dir="$OUTDIR" >"$logfile" 2>&1; then
             echo "Bayu preflight, production QA, or encryption did not pass; no artifact was uploaded."
-            python - "$logfile" <<'SAFE_DIAGNOSTIC'
+            python - "$logfile" "$EPISODE" <<'SAFE_DIAGNOSTIC'
+          import json
           import os
           import re
           import sys
@@ -133,6 +134,23 @@ jobs:
                       phase, cause = "quality", "full episode exceeded the maximum duration"
           
           print(f"Failed stage: {phase}; reason: {cause}.")
+          target = sys.argv[2]
+          if re.fullmatch(r"ep[0-9]{2,4}", target) and phase == "quality":
+              try:
+                  report = json.loads((Path("drama_out") / (target + "_review.json")).read_text())
+              except (OSError, ValueError):
+                  report = {}
+              allowed = {"unclear", "vanish", "teleport", "clipping", "action_mismatch",
+                         "physics", "lean", "floating", "stairs", "other"}
+              labels = set()
+              for row in report.get("issues", [])[:100]:
+                  if not isinstance(row, dict) or row.get("severity") not in ("block", "fail", "error"):
+                      continue
+                  i, kind = row.get("si"), row.get("kind")
+                  if type(i) is int and 0 <= i < 100 and isinstance(kind, str) and kind in allowed:
+                      labels.add((i + 1, kind))
+              if labels:
+                  print("Blocked visual scenes: " + ", ".join(f"{i}:{kind}" for i, kind in sorted(labels)))
           print("Gemini TTS response codes: " + ", ".join(f"{k}={v}" for k, v in http.items()) + ".")
           print("Voice checks: " + ", ".join(f"{k}={v}" for k, v in voice_reject.items()) + ".")
           print("Gemini 429 observations: " + ", ".join(f"{k}={v}" for k, v in hits.items()) + ".")
