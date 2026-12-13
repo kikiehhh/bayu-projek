@@ -167,7 +167,7 @@
   "producer_enabled": true,
   "producer_judge": true,
   "producer_vision": true,
-  "producer_tts_budget": 4,
+  "producer_tts_budget": 8,
   "tts_lines_per_request": 5,
   "_producer_help": "BT-49 produser: nilai tiap suara (Gemini audio, >=6/10, bukan robot) + cek aktivitas di layar; gagal -> diperbaiki otomatis (maks producer_tts_budget request TTS per episode), masih gagal -> HOLD + issue, tidak di-upload.",
   "episode_briefs": {
