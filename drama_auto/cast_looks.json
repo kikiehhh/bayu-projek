@@ -379,6 +379,12 @@
     "jago": {
       "base": "udin",
       "name": "Bang Jago",
+      "head_wear": "bald",
+      "hair": [48, 44, 42],
+      "hair2": null,
+      "graphic": null,
+      "blush": null,
+      "sleeve": "long",
       "skin": [
         160,
         112,
@@ -398,6 +404,11 @@
     "kardi": {
       "base": "udin",
       "name": "Kardi",
+      "head_wear": "short",
+      "hair": [24, 22, 20],
+      "hair2": null,
+      "graphic": null,
+      "blush": null,
       "skin": [
         150,
         104,
