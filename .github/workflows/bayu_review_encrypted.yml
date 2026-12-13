@@ -74,6 +74,7 @@ jobs:
           
           hits = {"tts": 0, "review": 0, "producer": 0}
           phase, cause = "unknown", "error not classified"
+          coverage = None
           http = {401: 0, 403: 0, 404: 0, 429: 0, 500: 0, 502: 0, 503: 0, 504: 0}
           voice_reject = {"asr": 0, "quality": 0, "delivery": 0, "missing": 0}
           messages = {
@@ -94,6 +95,11 @@ jobs:
           with log_path.open(encoding="utf-8", errors="replace") as stream:
               for raw in stream:
                   line = raw.strip()
+                  count = re.fullmatch(r"producer voice coverage: valid=([0-9]{1,4}) expected=([0-9]{1,4}) "
+                                       r"missing=([0-9]{1,4}) malformed=([0-9]{1,4}) unavailable=([0-9]{1,4})", line)
+                  if count:
+                      coverage = tuple(map(int, count.groups()))
+
                   remote = re.match(r"HTTP (401|403|404|429|500|502|503|504) \{", line)
                   if remote:
                       http[int(remote[1])] += 1
@@ -181,6 +187,10 @@ jobs:
               if labels:
                   print("Blocked visual scenes: " + ", ".join(f"{i}:{kind}" for i, kind in sorted(labels)))
           print("Gemini TTS response codes: " + ", ".join(f"{k}={v}" for k, v in http.items()) + ".")
+          if coverage:
+              done, expected, missing, malformed, unavailable = coverage
+              print(f"Producer voice review coverage: {done}/{expected} complete; "
+                    f"missing={missing}, malformed={malformed}, unavailable={unavailable}.")
           print("Voice checks: " + ", ".join(f"{k}={v}" for k, v in voice_reject.items()) + ".")
           print("Gemini 429 observations: " + ", ".join(f"{k}={v}" for k, v in hits.items()) + ".")
           print("429 means a request was rate limited; it does not prove every key or the daily quota was exhausted.")
