@@ -755,7 +755,7 @@ def refill_shorts(assets, pub, cfg):
 
 
 def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True,
-                   make_short=True, require_short=False):
+                   make_short=True, require_short=False, *, queue_release=True):
     import importlib
     import drama_audio_qa as QA
     import drama_v3_tts as G
@@ -948,7 +948,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                                     OUT / f"{out_id}_marks.json", write_meta) if make_short else None
     if require_short and (not short_file or not (OUT / f"{out_id}_marks.json").is_file()):
         raise SatpamHold(out_id, ["Short dari render pengganti belum lolos; aset lama tetap ditahan."])
-    if not offline:
+    if not offline and queue_release:
         dest = OUT / f"{out_id}_thumb.png"
         if Path(thumb).resolve() != dest.resolve():
             shutil.copy2(thumb, dest)
