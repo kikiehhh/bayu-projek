@@ -70,6 +70,7 @@
   ],
   "scenes": [
     {
+      "horror_audio": true,
       "set": "rs_bangsal",
       "time": "night",
       "card": "BANGSAL, TENGAH MALAM...",
@@ -228,6 +229,7 @@
       "music": "bgm_mystery_01"
     },
     {
+      "horror_audio": true,
       "set": "rs_bangsal",
       "time": "night",
       "card": "",
@@ -420,6 +422,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
@@ -473,6 +476,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "mood": "spooky",
@@ -521,6 +525,7 @@
       "music": "bgm_mystery_01"
     },
     {
+      "horror_audio": true,
       "set": "rs_lorong",
       "time": "night",
       "card": "",
@@ -655,6 +660,7 @@
     },
     {
       "kind": "silent",
+      "horror_audio": true,
       "set": "rs_kamar_mayat",
       "time": "night",
       "mood": "spooky",
@@ -718,6 +724,7 @@
       "music": "bgm_mystery_01"
     },
     {
+      "horror_audio": true,
       "set": "rs_kamar_mayat",
       "time": "night",
       "card": "",
@@ -844,6 +851,7 @@
       "music": "bgm_mystery_01"
     },
     {
+      "horror_audio": false,
       "set": "bengkel",
       "time": "night",
       "card": "DI BENGKEL OM DEDI, MOTORNYA BARU JADI...",
@@ -938,6 +946,7 @@
       "music": "bgm_tense_05"
     },
     {
+      "horror_audio": true,
       "set": "rs_kamar_mayat",
       "time": "night",
       "card": "SEMENTARA ITU, DI KAMAR MAYAT...",
