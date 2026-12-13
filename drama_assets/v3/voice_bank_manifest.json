@@ -2033,7 +2033,7 @@
   },
   "2f8993619fc690cd9afe": {
    "character": "iqbal",
-   "duration": 3.67,
+   "duration": 3.54,
    "emotion": "scared",
    "files": [
     "ep19/line_010d38f0d8978786.wav"
@@ -3682,7 +3682,7 @@
   },
   "5ad3e85f7d1e3c9d3afc": {
    "character": "udin",
-   "duration": 9.98,
+   "duration": 7.9,
    "emotion": "worried",
    "files": [
     "ep19/line_ebd61e672d6ee6f9.wav"
@@ -5531,7 +5531,7 @@
   },
   "8d7e691505d5d5af935f": {
    "character": "bayu",
-   "duration": 4.29,
+   "duration": 4.64,
    "emotion": "scared",
    "files": [
     "ep19/line_68d2d1e22224a370.wav"

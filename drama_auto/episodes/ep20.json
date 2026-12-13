@@ -144,9 +144,9 @@
         {
           "who": "bayu",
           "text": "Jangan nyalain lampu utama. Dari luar tirainya tipis, bayangan kita kelihatan jelas.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -154,9 +154,9 @@
         {
           "who": "iqbal",
           "text": "Aku masih bisa lihat pintunya dari sini. Tadi bunyi ketukan berhenti di situ.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -164,9 +164,9 @@
         {
           "who": "udin",
           "text": "Siapa yang ketuk? Kalau orangnya bawa bantal, bilang Udin masih mau tidur.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "think_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -174,9 +174,9 @@
         {
           "who": "bayu",
           "text": "Din, kita di rumah sakit kosong. Siapa juga yang keliling nganterin bantal tengah malam?",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -194,9 +194,9 @@
         {
           "who": "bayu",
           "text": "Kalau dia nanya, kita cuma numpang berlindung. Jawab sopan, terus langsung cari jalan keluar.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -309,9 +309,9 @@
         {
           "who": "iqbal",
           "text": "Kalau pendaftarannya sudah tutup, boleh kami balik besok? Besoknya tahun depan juga boleh.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -339,9 +339,9 @@
         {
           "who": "iqbal",
           "text": "Kak, matanya belum lepas dari ranjang. Udin bisa bangun nggak kalau dipanggil sekali?",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -552,9 +552,9 @@
         {
           "who": "iqbal",
           "text": "Kak, ingat denah di lobi? Dari pintu sini ada lorong servis. Bisa jadi ada jalan keluar lain.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -562,9 +562,9 @@
         {
           "who": "bayu",
           "text": "Kalau nggak ada, kita tunggu di dalam dan telepon orang. Kita jangan pisah lagi.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -592,9 +592,9 @@
         {
           "who": "bayu",
           "text": "Bal, jangan berhenti buat pamit. Lihat pintu, masuk, terus kasih ruang buat Udin.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -750,7 +750,7 @@
         {
           "who": "iqbal",
           "text": "Aku kirim lokasi dulu. Kalau cuma bilang rumah sakit, nanti orangnya nyari di rumah sakit yang masih buka.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -760,7 +760,7 @@
         {
           "who": "bayu",
           "text": "Tulis masuk dari lobi lama. Pintu utamanya sebelah papan parkir yang miring.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -770,7 +770,7 @@
         {
           "who": "udin",
           "text": "Udin juga ingat rumah sakitnya. Yang nggak ada warung bakso di depan.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -780,7 +780,7 @@
         {
           "who": "iqbal",
           "text": "Din, itu ciri hampir semua gedung yang tutup malam-malam. Pakai lokasi saja.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -790,7 +790,7 @@
         {
           "who": "bayu",
           "text": "Pastikan volumenya kecil. Kalau bisa, telepon dari dekat dinding sini biar suaranya nggak nyebar.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
           "sfx": "",
@@ -993,7 +993,7 @@
     }
   ],
   "id": "ep20",
-  "status": "script",
+  "status": "voiced",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1004,6 +1004,6 @@
   "written_wita": "2026-12-09 21:00",
   "author": "owner arc (t859u)",
   "cold_open": true,
-  "voice_missing": 8,
+  "voice_missing": 0,
   "voice_low_asr": []
 }
