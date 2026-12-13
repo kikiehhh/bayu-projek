@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import bayu_review_encrypted as R
+import drama_voice_identity as V
 
 
 class EncryptedReviewTests(unittest.TestCase):
@@ -49,7 +50,11 @@ class EncryptedReviewTests(unittest.TestCase):
             expected = {"ep19.mp4": b"TEST-FULL-PAYLOAD!!!" * 9000, "short_ep19.mp4": b"TEST-SHORT-PAYLOAD!!!" * 9000}
             full.write_bytes(expected["ep19.mp4"])
             short.write_bytes(expected["short_ep19.mp4"])
-            R.secure_package("ep19", full, short, recipient, dest)
+            proof = dict(voice_identity_policy=V.POLICY, voice_contract_sha256=V.contract_id(),
+                         voice_takes_sha256="c"*64, voice_identity_lines=7)
+            with self.assertRaisesRegex(RuntimeError, "cast-voice proof"):
+                R.secure_package("ep19", full, short, recipient, dest, {})
+            R.secure_package("ep19", full, short, recipient, dest, proof)
             raw = dest / R.CIPHERTEXT
             self.assertEqual(sorted(p.name for p in dest.iterdir()), [R.CIPHERTEXT])
             self.assertNotIn(b"TEST-FULL-PAYLOAD!!!", raw.read_bytes())
@@ -58,6 +63,8 @@ class EncryptedReviewTests(unittest.TestCase):
             with tarfile.open(fileobj=BytesIO(plain)) as tar:
                 self.assertEqual(set(tar.getnames()), {"manifest.json", *expected})
                 manifest = json.load(tar.extractfile("manifest.json"))
+                self.assertEqual(manifest["voice_proof"], proof)
+                self.assertEqual(manifest["score_policy"], "lorong-nada-gesek-horror-only-v3")
                 for name, payload in expected.items():
                     self.assertEqual(tar.extractfile(name).read(), payload)
                     self.assertEqual(manifest["files"][name], {"sha256": sha256(payload).hexdigest(), "size": len(payload)})
