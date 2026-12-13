@@ -979,7 +979,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -992,5 +992,8 @@
   "cold_open": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0
+  "thumb_layout": 0,
+  "held_reasons": [
+    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }

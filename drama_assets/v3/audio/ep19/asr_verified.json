@@ -72,9 +72,9 @@
     "cid": "iqbal"
   },
   "line_6b49d1949e9e586c.wav": {
-    "sha": "7aba7b798e154dee",
+    "sha": "4956de41fc8464be",
     "ok": true,
-    "score": 0.45,
+    "score": 1.0,
     "cid": "iqbal"
   },
   "line_6800cac956cd6f48.wav": {
@@ -186,9 +186,9 @@
     "cid": "bayu"
   },
   "line_e20b0bae1bd4f524.wav": {
-    "sha": "6c4f62d27ec99e0f",
+    "sha": "7203ef8992369d4b",
     "ok": true,
-    "score": 0.86,
+    "score": 0.79,
     "cid": "bayu"
   },
   "line_913cbdc10a47bdbf.wav": {
@@ -294,15 +294,15 @@
     "cid": "udin"
   },
   "line_46a4588f66a25452.wav": {
-    "sha": "e9a3ec0a362a9a95",
+    "sha": "b5d26063ab27533d",
     "ok": true,
     "score": 0.86,
     "cid": "udin"
   },
   "line_d7483990377dad95.wav": {
-    "sha": "0d7d4caf438739fc",
+    "sha": "4ba0492987638c1d",
     "ok": true,
-    "score": 1.0,
+    "score": 0.92,
     "cid": "udin"
   },
   "line_020019778a56f802.wav": {
