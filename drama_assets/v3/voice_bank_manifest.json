@@ -3351,7 +3351,7 @@
   },
   "5176adfbbf2172a969cf": {
    "character": "bayu",
-   "duration": 4.34,
+   "duration": 5.91,
    "emotion": "scared",
    "files": [
     "ep20/line_5788424d7dbd19cc.wav"
@@ -3817,7 +3817,7 @@
   },
   "5b6fc34de4fb933b8292": {
    "character": "bayu",
-   "duration": 5.16,
+   "duration": 4.32,
    "emotion": "scared",
    "files": [
     "ep20/line_bea8411ba5889917.wav"
@@ -4005,7 +4005,7 @@
   },
   "605802751a560635fad9": {
    "character": "suster_ngesot",
-   "duration": 9.73,
+   "duration": 7.47,
    "emotion": "angry",
    "files": [
     "ep20/line_e377164c2bbb2261.wav"
@@ -5441,21 +5441,6 @@
    ],
    "voice": "Achird"
   },
-  "86bc9f526eebfb90e6c1": {
-   "character": "bayu",
-   "duration": 3.25,
-   "emotion": "worried",
-   "files": [
-    "ep20/line_2e45a1df95044d1d.wav"
-   ],
-   "legacy_file": "line_2e45a1df95044d1d.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Lihat, Dok. Kami berdiri semua. Nggak ada yang minta diperiksa.",
-   "uses": [
-    "ep20#s2"
-   ],
-   "voice": "Fenrir"
-  },
   "872b1880c556530d8267": {
    "character": "darmi",
    "duration": 5.59,
@@ -5629,21 +5614,6 @@
     "ep12#s1"
    ],
    "voice": "Fenrir"
-  },
-  "89a23bd72ee47ea551e9": {
-   "character": "nicol",
-   "duration": 2.21,
-   "emotion": "worried",
-   "files": [
-    "ep20/line_2c71aefbf36f843e.wav"
-   ],
-   "legacy_file": "line_2c71aefbf36f843e.wav",
-   "style": "berat, serius",
-   "text": "Ini bukan order. Ini darurat.",
-   "uses": [
-    "ep20#s8"
-   ],
-   "voice": "Algieba"
   },
   "89d3d1e7371f37a44226": {
    "character": "iqbal",
@@ -6099,7 +6069,7 @@
   },
   "96b65d4b7c422bb3448c": {
    "character": "iqbal",
-   "duration": 5.82,
+   "duration": 6.08,
    "emotion": "scared",
    "files": [
     "ep20/line_967060310a322bc3.wav"
@@ -7385,21 +7355,6 @@
    ],
    "voice": "Algieba"
   },
-  "b0bb192d1fbf40e74703": {
-   "character": "bayu",
-   "duration": 4.01,
-   "emotion": "worried",
-   "files": [
-    "ep20/line_1f255caabc115ecc.wav"
-   ],
-   "legacy_file": "line_1f255caabc115ecc.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Bal, hafalin jalan ke lorong. Kalau aku panggil Udin, kita keluar bareng-bareng.",
-   "uses": [
-    "ep20#s2"
-   ],
-   "voice": "Fenrir"
-  },
   "b0e9f8cf51957e0f4c9e": {
    "character": "kunti",
    "duration": 2.52,
@@ -8322,6 +8277,21 @@
    ],
    "voice": "Rasalgethi"
   },
+  "c413df5655538f759363": {
+   "character": "bayu",
+   "duration": 3.25,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_2e45a1df95044d1d.wav"
+   ],
+   "legacy_file": "line_2e45a1df95044d1d.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Lihat, Dok. Kami berdiri semua. Nggak ada yang minta diperiksa.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Fenrir"
+  },
   "c43002098f879abaa87e": {
    "character": "bayu",
    "duration": 3.9,
@@ -8694,6 +8664,21 @@
     "ep12#s3"
    ],
    "voice": "Alnilam"
+  },
+  "ceb901f74e4c4b7150ae": {
+   "character": "bayu",
+   "duration": 4.01,
+   "emotion": "scared",
+   "files": [
+    "ep20/line_1f255caabc115ecc.wav"
+   ],
+   "legacy_file": "line_1f255caabc115ecc.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+   "text": "Bal, hafalin jalan ke lorong. Kalau aku panggil Udin, kita keluar bareng-bareng.",
+   "uses": [
+    "ep20#s2"
+   ],
+   "voice": "Fenrir"
   },
   "cf27dbdc2dea0c04e718": {
    "character": "udin",
