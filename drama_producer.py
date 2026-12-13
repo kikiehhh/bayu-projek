@@ -299,7 +299,7 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
             continue
         cid, text = line["who"], line["text"]
         character = roster.get(cid) or {}
-        bank = _bank_take(cid, text, os.environ.get("DRAMA_VOICE_BANK"))
+        bank = None if G.protected_phrase(text) else _bank_take(cid, text, os.environ.get("DRAMA_VOICE_BANK"))
         direction = (line.get("dir") or "").strip()
         direction = f"{direction}. {EMO_DIR.get(line.get('emo'), '')}. {STRONG_DIR}".strip(". ")
         path = G.line_path(cid, text)

@@ -74,8 +74,33 @@ def _keep_take(p):
     shutil.move(str(p), str(rej / f"{p.stem}.{int(_tm.time() * 1000)}{p.suffix}"))
 
 
+# Pronunciation rules apply only to synthesis, never subtitles or scripts.
+import re as _speech_re
+
+_PHRASE = _speech_re.compile(r"(?<!\w)suster(?:[\s.,…\-–—]+)ngesot(?!\w)", _speech_re.I)
+_CONTINUOUS = (
+    "Selesaikan setiap kelompok kata yang satu makna dalam satu tarikan, tanpa jeda buatan "
+    "di tengah nama, sebutan, atau bagian kalimat yang masih menyambung. "
+    "Jeda dan napas wajar tetap boleh di akhir klausa atau sesuai emosi."
+)
+
+
+def spoken_text(text):
+    def replace(m):
+        phrase = m.group()
+        return ("SUSTERNGESOT" if phrase.isupper() else
+                "Susterngesot" if phrase[0].isupper() else "susterngesot")
+    return _PHRASE.sub(replace, text)
+
+
+def protected_phrase(text):
+    return _PHRASE.search(text) is not None
+
+
 def line_key(cid, text):
-    return hashlib.sha1(f"g1|{cid}|{text}".encode()).hexdigest()[:16]
+    # Retire only known broken phrase takes from the active cache, without deleting old audio.
+    version = "g1-flow1" if protected_phrase(text) else "g1"
+    return hashlib.sha1(f"{version}|{cid}|{text}".encode()).hexdigest()[:16]
 
 
 def line_path(cid, text):
@@ -141,13 +166,15 @@ def gen_character(cid, voice, persona, directions, lines, keyvar="GEMINI_API_KEY
     CACHE.mkdir(parents=True, exist_ok=True)
     if all(line_path(cid, t).exists() for t in lines):
         return "cached"
+    spoken = [spoken_text(t) for t in lines]
+    guide = _CONTINUOUS + (" Ucapkan susterngesot tanpa jeda di tengah." if spoken != list(lines) else "")
     if len(lines) == 1:
-        prompt = f"{persona} {directions[0]} Ucapkan persis kalimat ini saja:\n{lines[0]}"
+        prompt = f"{persona} {guide} {directions[0]} Ucapkan persis kalimat ini saja:\n{spoken[0]}"
     else:
         dirs = " ".join(f"Kalimat ke-{i + 1}: {d}" for i, d in enumerate(directions))
-        prompt = (f"{persona} Bacakan {len(lines)} kalimat di bawah ini secara berurutan. {dirs} "
+        prompt = (f"{persona} {guide} Bacakan {len(lines)} kalimat di bawah ini secara berurutan. {dirs} "
                   "Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan membacakan nomor atau keterangan apa pun, "
-                  "ucapkan hanya kalimatnya:\n" + "\n".join(lines))
+                  "ucapkan hanya kalimatnya:\n" + "\n".join(spoken))
     raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
     if not raw.exists():
         if not tts(prompt, voice, str(raw), keyvar=keyvar):
@@ -197,6 +224,7 @@ _LAUGH = None
 def _norm_words(s):
     import re
     global _LAUGH
+    s = spoken_text(s)
     s = s.lower().replace(".", "") if re.search(r"\d\.\d{3}", s) else s.lower()
     s = re.sub(r"\d+", lambda m: " " + (_NUM.get(m.group(0)) or (_terbilang(int(m.group(0))) if len(m.group(0)) < 10 else m.group(0))) + " ", s)
     s = s.replace("-", " ")
@@ -226,6 +254,16 @@ def _to16(x):
 def asr(x):
     segs, _ = _whisper().transcribe(_to16(x), language="id", beam_size=5, condition_on_previous_text=False)
     return " ".join(s.text.strip() for s in segs)
+
+
+def protected_pause_seconds(audio):
+    """Measure confirmed Whisper word boundaries for the protected name only."""
+    segments, _ = _whisper().transcribe(_to16(audio), language="id", beam_size=5,
+                                         word_timestamps=True, condition_on_previous_text=False)
+    words = [(str(w.word).strip().lower().strip(".,!?;…-"), w.start, w.end)
+             for seg in segments for w in (seg.words or ())]
+    return max((b[1] - a[2] for a, b in zip(words, words[1:])
+                if a[0] == "suster" and b[0] == "ngesot"), default=0.0)
 
 
 def sim(a, b, chars=True):
@@ -399,18 +437,22 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
     for cls, ch in chunks:
         lines = [t for t, _ in ch]
         dirs = [d for _, d in ch]
+        spoken = [spoken_text(t) for t in lines]
+        guide = _CONTINUOUS
+        if spoken != lines:
+            guide += " Ucapkan susterngesot sebagai satu bunyi sambung, tanpa jeda di tengah."
         if cls == "normal":
             reg = ("SEMUA kalimat diucapkan dengan SUARA NORMAL yang bersuara penuh dan berintonasi (bukan berbisik, "
                    "bukan desisan), volume percakapan biasa; emosi tiap kalimat hanya lewat nada dan tempo. " + ACTING)
         else:
             reg = "Kalimat-kalimat ini DIBISIKKAN pelan (suara berbisik), tapi tetap jelas terdengar."
         if len(lines) == 1:
-            prompt = f"{persona} {reg} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{lines[0]}"
+            prompt = f"{persona} {reg} {guide} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{spoken[0]}"
         else:
             dd = " ".join(f"Kalimat ke-{i + 1}: {d}." for i, d in enumerate(dirs))
-            prompt = (f"{persona} {reg} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
+            prompt = (f"{persona} {reg} {guide} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
                       f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
-                      "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(lines))
+                      "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(spoken))
         raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
         if not raw.exists():
             ok = tts_rotate(prompt, voice, str(raw), keyvars, log=log)
@@ -419,7 +461,7 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                     # t859u: every Gemini model/key is out of quota -> free Edge TTS, one line per request,
                     # FLAGGED in fallback_lines.json so the next run with Gemini quota re-voices it.
                     for t, d in ch:
-                        if len(t.split()) > edge_max_words():
+                        if protected_phrase(t) or len(t.split()) > edge_max_words():
                             out.append((t, "failed", None))   # long lines wait for Gemini quota
                         elif edge_line(cid, voice, t, d, line_path(cid, t), log=log):
                             out.append((t, "edge_fallback", None))
@@ -478,6 +520,8 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 continue
             import drama_audio_qa as QA
             probs, dur, db = QA.line_audio_problems(t, p, SR_G, v)
+            if protected_phrase(t) and protected_pause_seconds(p) > 0.25:
+                probs = [*probs, "jeda di tengah suster ngesot"]
             if probs:
                 log(f"  {cid}: voice QA failed ({'; '.join(probs)}): {t[:40]!r}")
                 out.append((t, "qa_rejected", round(v, 2) if v is not None else None))

@@ -313,7 +313,7 @@
         },
         {
           "who": "bayu",
-          "text": "Paling bekas pel. Petugas kebersihan yang... malas angkat pel.",
+          "text": "Paling bekas pel. Petugas kebersihan yang malas angkat pel.",
           "emo": "worried",
           "gesture": "shrug",
           "dir": "sok logis, suara goyah",
@@ -470,7 +470,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Kak... itu suster. Tapi kenapa... ngesot?!",
+          "text": "Kak... itu suster. Tapi kenapa dia ngesot?!",
           "emo": "scared",
           "gesture": "shock",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
@@ -759,7 +759,7 @@
         },
         {
           "who": "bayu",
-          "text": "Din! Jangan keras-keras! Ada suster... ngesot!",
+          "text": "Din! Jangan keras-keras! Ada suster ngesot!",
           "emo": "scared",
           "gesture": "both_out",
           "dir": "berbisik keras, panik",

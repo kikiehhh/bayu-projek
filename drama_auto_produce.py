@@ -493,7 +493,7 @@ def voices_stage(epid, ep, roster, cfg, budget):
             if not p.exists() and archived.is_file():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(archived, p)
-            elif not p.exists():
+            elif not p.exists() and not G.protected_phrase(t):
                 try:
                     if VB.restore(cid, roster[cid]["voice"], t, direction, p,
                                   audio=AUDIO, manifest=bank, exclude_ep=epid):
