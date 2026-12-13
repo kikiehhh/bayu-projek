@@ -121,6 +121,16 @@ jobs:
                           phase, cause = "render", "quality re-render failed"
                   if re.match(r"(?:drama_auto_produce\.)?\w*Satpam\w*(?:Error|Hold)?:", line):
                       phase, cause = "quality", "Satpam held the episode"
+                  if re.match(r"(?:drama_auto_review\.)?ReviewHold:", line):
+                      phase, cause = "quality", "vision review blocked this cut"
+                  elif re.match(r"(?:drama_auto_review\.)?ReviewDeferred:", line):
+                      phase, cause = "quality", "a required online reviewer did not complete"
+                  elif line.startswith("RuntimeError: render failed for "):
+                      phase, cause = "render", "video renderer failed"
+                  elif line.startswith("RuntimeError: QA failed:"):
+                      phase, cause = "quality", "rendered media failed mandatory checks"
+                  elif line.startswith("RuntimeError: duration ") and line.endswith(" after human outro is too long"):
+                      phase, cause = "quality", "full episode exceeded the maximum duration"
           
           print(f"Failed stage: {phase}; reason: {cause}.")
           print("Gemini TTS response codes: " + ", ".join(f"{k}={v}" for k, v in http.items()) + ".")
