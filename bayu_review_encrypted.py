@@ -43,7 +43,7 @@ def digest(path):
 def secure_package(epid, full, short, recipient, out):
     check_output_directory(out)
     paths = {f"{epid}.mp4": Path(full), f"short_{epid}.mp4": Path(short)}
-    manifest = {"episode": epid, "score_policy": "lorong-nada-gesek-no-legacy-v2", "files": {}}
+    manifest = {"episode": epid, "score_policy": "lorong-nada-gesek-horror-only-v3", "files": {}}
     for name, path in paths.items():
         if not stat.S_ISREG(path.lstat().st_mode) or path.stat().st_size == 0:
             raise RuntimeError("Package requires two fresh, regular, non-empty media files")

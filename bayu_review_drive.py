@@ -72,7 +72,7 @@ def verify_pair(epid, qa, score, meta_dir, full, short):
         raise RuntimeError("Full vision review evidence missing")
     full_meta = score.read_meta(meta_dir / f"{epid}.json")
     short_meta = score.read_meta(meta_dir / f"short_{epid}.json")
-    if (score.SCORE_POLICY != "lorong-nada-gesek-no-legacy-v2"
+    if (score.SCORE_POLICY != "lorong-nada-gesek-horror-only-v3"
             or full_meta.get("episode_id") != epid or short_meta.get("source_episode") != epid
             or not score.current(full_meta, full) or not score.current(short_meta, short)):
         raise RuntimeError("Matching full/Short assets or approved score provenance missing")

@@ -10,13 +10,22 @@ import numpy as np
 
 HOSPITAL = {"rs_lorong", "rs_lobi", "rs_bangsal", "rs_toilet", "rs_tangga"}
 TERROR_SETS = HOSPITAL | {"gedung_tua", "rumah_angker", "kuburan", "depan_gedung_tua"}
-SUSPENSE = re.compile(r"\b(?:seret\w*|ngesot|hantu|angker|mencekam|ketakutan|panik|tegang|misterius|misteri|diikuti|dibuntuti|menyusul|seram|arwah|berdebar)\b", re.I)
 SCRAPE = re.compile(r"\b(?:seret\w*|ngesot|gesekan)\b", re.I)
 DOOR = re.compile(r"\b(?:pintu besi|engsel|pintu berderit|pintu karatan)\b", re.I)
 RELIEF_MOODS = {"fun", "comedy", "happy", "chill", "calm", "relax", "lucu"}
-TENSION_MOODS = {"scared", "spooky", "horror", "tense", "mystery", "horor", "tegang"}
+HORROR_LABELS = {"spooky", "horror", "horor", "seram"}
+NORMAL_LABELS = RELIEF_MOODS | {"normal", "ordinary", "neutral", "netral", "komedi", "slice-of-life"}
+HERO_GHOSTS = {"suster_ngesot", "kunti", "hantu_dokter"}
+SHARED_SCORE_CHANNELS = {"pararel", "bayu", "diamond", "nicol"}
+HORROR_FX = {"ghost_reveal", "scream_f", "heartbeat"}
+# Explicit songs staged as sound coming from Suzuki's angkot, not writer music hints.
+SUZUKI_TRACKS = {
+    "bgm_suzuki_01", "bgm_suzuki_02", "dj_funkot_ugal", "dj_kazoo_kocak",
+    "dj_cicit_bebek", "dj_koplo_mabuk", "dj_drop_dulu", "dj_kendang_kesandung",
+    "dj_terompet_goyang", "dj_nanana_ngaco", "dj_funkot_jedag",
+    "dj_funkot_kentongan", "dj_funkot_sirene",
+}
 BEDS = {"lorong-senyap-loop", "napas-dinding-loop", "kejaran-loop"}
-FEAR_MOODS = {"scared", "spooky", "horror", "horor"}
 REAL_THREAT = re.compile(r"\b(?:ngesot|hantu|arwah|mencekam|dibuntuti|mengintai|dikejar)\b", re.I)
 # Keep the exact owner-approved master, not a new encode of the composition.
 APPROVED_SCORE = "lorong-nada-gesek"
@@ -65,7 +74,7 @@ class ScoreRotation:
         self.index = int.from_bytes(sha256(f"{channel}:{episode}".encode()).digest()[:4], "big")
 
     def choose(self, mood, *, allow_primary=True):
-        if allow_primary and mood in {"fear", "suspense"} and mood not in self.approved_uses and self.last != APPROVED_SCORE:
+        if allow_primary and mood not in self.approved_uses and self.last != APPROVED_SCORE:
             self.approved_uses.add(mood)
             self.last = APPROVED_SCORE
             return APPROVED_SCORE
@@ -96,6 +105,63 @@ def _first_gap(start, limit, speech, need=.65):
     return pen if pen + need <= limit else None
 
 
+def supernatural_fx(sc):
+    return [f for f in sc.get("fx", ()) if (
+        (f.get("kind") == "ghost_glitch" and f.get("who") in HERO_GHOSTS)
+        or (f.get("kind") == "ghost_shadow" and (f.get("p") or {}).get("ghost") in HERO_GHOSTS))]
+
+
+def horror_scene(sc):
+    """Only scene-local, affirmative horror staging can enable a horror bus."""
+    if sc.get("kind") != "scene" or sc.get("sound_context") is None:
+        return False
+    ctx = sc.get("sound_context") or {}
+    override = ctx.get("horror_audio")
+    if override is True or override is False:
+        return override
+    mood = str(ctx.get("mood") or "").strip().lower()
+    genre = str(ctx.get("genre") or "").strip().lower()
+    if mood in NORMAL_LABELS or genre in NORMAL_LABELS:
+        return False
+    # Generic writer mood alone is not enough, even if all scenes were "spooky".
+    actors = sc.get("actors") or {}
+    return bool(genre in HORROR_LABELS or supernatural_fx(sc) or HERO_GHOSTS.intersection(actors))
+
+
+def containing_scene(scenes, time):
+    return next((sc for sc in scenes if sc["t0"] <= time < sc["t1"]), None)
+
+
+def allowed_cues(epc):
+    """Only keep authorized diegetic songs, bounded by their visible scene."""
+    for c in epc.get("cues", ()):
+        if c.get("track") not in SUZUKI_TRACKS:
+            continue
+        sc = containing_scene(epc["scenes"], c["t0"])
+        if not sc or sc.get("kind") != "scene":
+            continue
+        if sc.get("bg") == "angkot_dalam" and "suzuki" in (sc.get("actors") or {}):
+            end = min(c["t1"], sc["t1"])
+        elif c.get("mode") == "pass":
+            fx = [f for f in sc.get("fx", ()) if f.get("kind") == "angkot_pass"
+                  and f["t0"] <= c["t0"] < f["t1"]]
+            if not fx:
+                continue
+            end = min(c["t1"], sc["t1"], fx[0]["t1"])
+        else:
+            continue
+        if end > c["t0"]:
+            yield dict(c, t1=end)
+
+
+def horror_fx_stop(name, start, scenes):
+    """Bound authored horror stingers; neutral sound effects keep their normal tails."""
+    if name not in HORROR_FX:
+        return None
+    sc = containing_scene(scenes, start)
+    return sc["t1"] if sc and horror_scene(sc) else start
+
+
 def plan(epc):
     """Return (scene-anchored events, available legacy reveal times)."""
     channel = epc.get("ambient_channel") or "pararel"
@@ -106,31 +172,26 @@ def plan(epc):
     prev_tension = False
     score_rotation = ScoreRotation(epc, "diamond" if nicol else "pararel")
     legacy = [float(t) for t, name in epc.get("sfx", []) if name == "ghost_reveal"]
-    staged_reveal = any(f.get("kind") == "ghost_glitch" for sc in epc["scenes"]
-                        for f in sc.get("fx", ()))
-
+    staged_reveal = any(horror_scene(sc) and any(f["kind"] == "ghost_glitch" for f in supernatural_fx(sc))
+                        for sc in epc["scenes"])
     first_score_reveal = next((sc for sc in epc["scenes"]
-                               if sc.get("kind") == "scene" and sc.get("sound_context")
-                               and sc["t1"] - sc["t0"] >= 4
-                               and sc["sound_context"].get("mood") not in RELIEF_MOODS
-                               and any(f.get("kind") == "ghost_glitch" for f in sc.get("fx", ()))), None)
+                               if horror_scene(sc) and sc["t1"] - sc["t0"] >= 4
+                               and any(f["kind"] == "ghost_glitch" for f in supernatural_fx(sc))), None)
 
     def add(name, start, end, gain, role, pan=0):
         if end > start:
             events.append(dict(name=name, t0=start, t1=end, gain=gain, role=role, pan=pan))
 
-    for sc in epc["scenes"]:
-        if sc.get("kind") != "scene" or not sc.get("sound_context"):
+    for scene_idx, sc in enumerate(epc["scenes"]):
+        if sc.get("kind") != "scene":
             continue
         start, end = sc["t0"], sc["t1"]
-        ctx = sc["sound_context"]
+        ctx = sc.get("sound_context") or {}
         bg = sc.get("bg") or ""
         mood = ctx.get("mood") or ""
         body = ctx.get("text") or ""
-        gl = [f["t0"] for f in sc.get("fx", []) if f.get("kind") == "ghost_glitch"]
-        tension = (bool(gl) or mood in TENSION_MOODS or
-                   (nicol and bool(SUSPENSE.search(body))) or
-                   (not nicol and bg in TERROR_SETS and bool(SUSPENSE.search(body))))
+        gl = [f["t0"] for f in supernatural_fx(sc) if f["kind"] == "ghost_glitch"]
+        tension = horror_scene(sc)
         running = bool(sc.get("runs")) and tension
         if tension:
             if nicol:
@@ -139,10 +200,7 @@ def plan(epc):
                 bed = "kejaran-loop" if running else "lorong-senyap-loop"
             add(bed, start, end, .31 if nicol else .38, "bed")
             # Extra harmonic underscore is a separate bus, never a replacement for spot SFX.
-            fear = bool(gl) or mood in FEAR_MOODS or (
-                mood not in RELIEF_MOODS and bool(REAL_THREAT.search(body))
-                and (bg in TERROR_SETS or (nicol and mood in TENSION_MOODS))
-            )
+            fear = bool(supernatural_fx(sc) or mood in HORROR_LABELS or REAL_THREAT.search(body))
             if end - start >= 4.0 and mood not in RELIEF_MOODS:
                 cue_class = "fear" if gl else ("chase" if running and fear else ("fear" if fear else "suspense"))
                 # Leave contrast leading up to the first staged reveal; use the
@@ -163,7 +221,7 @@ def plan(epc):
                 if gap is not None:
                     add("pintu-besi", gap, min(end, gap + 1.8), .29, "foley", .34)
                     door = True
-            if nicol and not rise and not gl and prev_tension and mood in TENSION_MOODS:
+            if nicol and not rise and not gl and prev_tension:
                 t = _first_gap(start + .6, min(end, start + 7), speech, need=1.05)
                 if t is not None:
                     add("tegang-naik", t, min(end, t + 2.25), .24, "foley", -.16)
@@ -179,13 +237,20 @@ def plan(epc):
             # One alert for the actual appearance. Bed dips before the accent for contrast.
             if gl and not reveal:
                 t = min(gl)
+                # Build-up may cross only a continuous border between two eligible
+                # horror scenes, never into an ordinary scene or a neutral card.
+                opening = start
+                for previous in reversed(epc["scenes"][:scene_idx]):
+                    if not horror_scene(previous) or abs(previous["t1"] - opening) > .001:
+                        break
+                    opening = previous["t0"]
                 if not nicol and bg in HOSPITAL and not scrape:
-                    gap = _first_gap(max(0, t - 3.4), t - .48, speech, need=.7)
+                    gap = _first_gap(max(opening, t - 3.4), t - .48, speech, need=.7)
                     if gap is not None:
                         add("seretan-jauh", gap, min(t - .43, gap + 2.8), .40, "foley", -.34)
                         scrape = True
                 if t >= .45:
-                    add("", max(0, t - .7), t, .17, "dip")
+                    add("", max(opening, t - .7), t, .17, "dip")
                 add("sosok-muncul", t, min(end, t + 1.7), .39 if nicol else .55, "reveal")
                 reveal = True
         elif prev_tension and mood in RELIEF_MOODS and not relief:
@@ -278,7 +343,7 @@ def render_layers(epc, count, sr, synth, log=print):
             gain = 1 - (1 - bed_target) * env
             np.minimum(score[a:b], gain, out=score[a:b])
         if role == "reveal":
-            suppressed.update(legacy_reveals)
+            suppressed.update(t for t in legacy_reveals if abs(t - row["t0"]) <= .10)
             for dip in (r for r in events if r["role"] == "dip"):
                 l, r = _range(dip, count, sr)
                 if r > l:

@@ -19,24 +19,24 @@ HERE = Path(__file__).resolve().parent
 SR = 44100
 
 
-def scene(start, end, bg, text="", mood="", **more):
+def scene(start, end, bg, text="", mood="", *, horror_audio=None, **more):
     return dict(kind="scene", t0=start, t1=end, bg=bg, music=None,
-                sound_context={"mood": mood, "text": text}, **more)
+                sound_context={"mood": mood, "text": text, "horror_audio": horror_audio}, **more)
 
 
 def example(ch):
     speech = [dict(t0=3.6, t1=5.1, room="dry", cid="test", off=False,
                    sm=(.09 * np.sin(2 * np.pi * 280 * np.arange(int(1.5 * SR)) / SR)).astype(np.float32))]
     if ch == "diamond":
-        scenes = [scene(0, 7, "stasiun", "Pintu besi berderit.", "tense"),
-                  scene(7, 11, "ruang_tamu", "Panggilan misterius.", "mystery"),
+        scenes = [scene(0, 7, "stasiun", "Pintu besi berderit.", "horor", horror_audio=True),
+                  scene(7, 11, "ruang_tamu", "Panggilan misterius.", "spooky", horror_audio=True),
                   scene(11, 14, "ruang_tamu", "Sar, sudah makan?", "fun")]
         sfx = []
     else:
-        scenes = [scene(0, 7, "rs_lorong", "Suara seretan", "spooky",
+        scenes = [scene(0, 7, "rs_lorong", "Suara seretan", "spooky", horror_audio=True,
                         walks={"bayu": [(2, 2.8, 165, 500)]}),
                   scene(7, 10, "rs_lorong", "Hantu", "spooky",
-                        fx=[{"kind": "ghost_glitch", "t0": 8.0}]),
+                        fx=[{"kind": "ghost_glitch", "who": "suster_ngesot", "t0": 8.0}]),
                   scene(10, 14, "warung", "Mau makan?", "fun")]
         sfx = [(7.95, "ghost_reveal"), (8.95, "ghost_reveal")]
     return dict(ambient_channel=ch, speech=speech, scenes=scenes, sfx=sfx, cues=[], total=14)
@@ -73,7 +73,7 @@ class SoundscapeTests(unittest.TestCase):
         span = slice(round(3.9 * SR), round(4.9 * SR))
         self.assertLess(np.linalg.norm(x[span]), .19 * np.linalg.norm(no_speech[span]))
         self.assertLess(score[int(7.6 * SR)], .35)
-        self.assertEqual(replace, {7.95, 8.95})
+        self.assertEqual(replace, {7.95})
         def missing(name, sr):
             if name == "sosok-muncul":
                 raise OSError("sample unavailable")
@@ -82,13 +82,57 @@ class SoundscapeTests(unittest.TestCase):
         e["scenes"] = [scene(0, 14, "warung", "Mau berapa?", "fun")]
         self.assertEqual(H.plan(e)[0], [])
 
+    def test_ordinary_adjacent_to_horror_does_not_inherit_tension(self):
+        before = scene(0,6,"rs_lorong","Hantu? Aku panik ketinggalan bus!", "spooky",
+                       runs={("bayu",1):2}, fx=[{"kind":"ghost_glitch","who":"bayu","t0":3}])
+        horror = scene(6,12,"rumah_angker","Mereka melihat hantu.", "mystery",
+                       fx=[{"kind":"ghost_glitch","who":"kunti","t0":6.15}])
+        after = scene(12,18,"warung","Lomba lari: siapa yang takut?", "fun",
+                      runs={("bayu",13):14}, fx=[{"kind":"ghost_glitch","who":"kunti","t0":13}])
+        after2 = scene(18,24,"stasiun","Pintu besi berderit! Misteri hadiah!", "mystery")
+        for ch in ("pararel", "diamond"):
+            e = {**example(ch), "total":24, "scenes":[before,horror,after,after2], "speech":[], "sfx":[]}
+            events,_ = H.plan(e)
+            harsh = [x for x in events if x["role"] != "relief"]
+            self.assertTrue(any(x["name"] == H.APPROVED_SCORE for x in harsh))
+            self.assertTrue(all(6 <= x["t0"] < x["t1"] <= 12 for x in harsh))
+            mix, _, _ = H.render_layers(e, 24*SR, SR, H.palette, lambda *_: None)
+            self.assertEqual(float(np.max(np.abs(mix[:6*SR]))), 0)
+            self.assertEqual(float(np.max(np.abs(mix[18*SR:]))), 0)
+            self.assertGreater(float(np.max(np.abs(mix[6*SR:12*SR]))), .008)
+            self.assertEqual(H.horror_fx_stop("ghost_reveal",5.9,e["scenes"]), 5.9)
+            self.assertEqual(H.horror_fx_stop("scream_f",11.9,e["scenes"]), 12)
+            self.assertEqual(H.horror_fx_stop("heartbeat",12.1,e["scenes"]), 12.1)
+            self.assertIsNone(H.horror_fx_stop("run_steps",3.3,e["scenes"]))
+        tagged = scene(0,7,"gang","Pintu gelap.", "mystery")
+        tagged["sound_context"]["genre"] = "horror"
+        self.assertTrue(H.horror_scene(tagged))
+        self.assertFalse(H.horror_scene({**tagged, "kind":"card"}))
+        self.assertFalse(H.horror_scene(scene(0,7,"gang","Cerita hantu lucu.", "spooky")))
+        self.assertTrue(H.horror_scene(scene(0,7,"gang","Ada yang benar-benar mengikuti.", horror_audio=True)))
+        horror["sound_context"]["horror_audio"] = False
+        self.assertFalse(H.horror_scene(horror))
+
+    def test_diegetic_suzuki_audio_stays_inside_action(self):
+        def fake(start, stop, tr, mode):
+            return dict(t0=start,t1=stop,track=tr,mode=mode)
+        e = {"scenes": [
+            scene(0,7,"angkot_dalam",actors={"suzuki":{}}),
+            scene(7,14,"jalan",fx=[{"kind":"angkot_pass","t0":8,"t1":9}]),
+            scene(14,21,"warung"),
+        ], "cues":[fake(1,13,"dj_funkot_jedag","loop"),fake(2,7,"dj_horor_unknown","loop"),
+                   fake(8,14,"dj_funkot_ugal","pass"),fake(9,12,"bgm_suzuki_01","pass"),
+                   fake(16,19,"bgm_suzuki_01","loop")]}
+        self.assertEqual([(x["track"],x["t0"],x["t1"]) for x in H.allowed_cues(e)],
+                         [("dj_funkot_jedag",1,7),("dj_funkot_ugal",8,9)])
+
     def test_stronger_score_rotates_only_on_fitting_scenes(self):
         def horror(ch):
             e = example(ch)
             e["scenes"] = [
-                scene(0, 7, "rs_lorong", "Ada bayangan hantu.", "spooky"),
-                scene(7, 14, "rumah_angker", "Hantu melangkah ke pintu.", "horror"),
-                scene(14, 22, "rs_bangsal", "Sosok mengejar.", "spooky"),
+                scene(0, 7, "rs_lorong", "Ada bayangan hantu.", "spooky", horror_audio=True),
+                scene(7, 14, "rumah_angker", "Hantu melangkah ke pintu.", "horror", horror_audio=True),
+                scene(14, 22, "rs_bangsal", "Sosok mengejar.", "spooky", horror_audio=True),
                 scene(22, 28, "warung", "Makan dulu.", "fun"),
             ]
             return e
@@ -117,13 +161,14 @@ class SoundscapeTests(unittest.TestCase):
             e["scenes"] = [
                 scene(0, 7, "rs_lorong", "Ada suara misterius.", "tense"),
                 scene(7, 14, "rs_lorong", "Hantu menoleh.", "horror",
-                      fx=[{"kind": "ghost_glitch", "t0": 10.0}]),
-                scene(14, 22, "rs_lorong", "Ada hantu lain.", "horror"),
+                      fx=[{"kind": "ghost_glitch", "who": "suster_ngesot", "t0": 10.0}]),
+                scene(14, 22, "rs_lorong", "Ada hantu lain.", "horror", horror_audio=True),
             ]
             beds = [ev for ev in H.plan(e)[0] if ev["role"] == "underscore"]
-            self.assertIn(beds[0]["name"], H.SCORE_RESERVES["suspense"])
-            self.assertEqual(beds[1]["name"], H.APPROVED_SCORE)
-            self.assertEqual(beds[2]["name"], H.SCORE_FEATURE[ch])
+            self.assertEqual(len(beds), 2)
+            self.assertEqual([ev["t0"] for ev in beds], [7,14])
+            self.assertEqual(beds[0]["name"], H.APPROVED_SCORE)
+            self.assertEqual(beds[1]["name"], H.SCORE_FEATURE[ch])
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as tmp:
             fake = Path(tmp) / "changed.mp3"
@@ -163,6 +208,7 @@ class SoundscapeTests(unittest.TestCase):
             stamp = Score.stamp(full)
             self.assertTrue(Score.current(stamp, full))
             self.assertFalse(Score.current({}))
+            self.assertFalse(Score.current({**stamp, "score_policy": "lorong-nada-gesek-no-legacy-v2"}, full))
             self.assertFalse(Score.current({**stamp, "score_policy": "previous"}, full))
             full.write_bytes(b"old music bytes from stale release asset")
             self.assertFalse(Score.current(stamp, full))
@@ -246,8 +292,12 @@ class SoundscapeTests(unittest.TestCase):
                   log=lambda *_: None, V=None, make_sfx=lambda _: np.zeros(20, np.float32),
                   FXX=SimpleNamespace(build_cue_layer=lambda cs,n,s,l:(np.zeros(n), np.zeros(n))))
         # Hard assertion: old scene credits, card and fallback must not load the legacy tune.
-        calls, layers = [], []
+        calls, layers, effects = [], [], []
         ns["log"] = layers.append
+        def audio_effect(name):
+            effects.append(name)
+            return np.zeros(20, np.float32)
+        ns["make_sfx"] = audio_effect
         def on_screen_only(name):
             calls.append(name)
             self.assertEqual(name, "bgm_suzuki_01")
@@ -266,9 +316,18 @@ class SoundscapeTests(unittest.TestCase):
                 e["scenes"].append(dict(kind="card", t0=13.8, t1=14, music="bgm_mystery_05"))
                 for sc in e["scenes"]:
                     sc["music"] = "bgm_mystery_05"  # archived Ep17's bell-like background
-                e["cues"] = [dict(track="bgm_suzuki_01")]
+                e["scenes"][-2].update(bg="angkot_dalam", actors={"suzuki": {}}, t1=13.8)
+                e["cues"] = [dict(track="bgm_suzuki_01", t0=11, t1=14.0, mode="loop"),
+                             dict(track="rs_horor_lorong", t0=10.2,t1=13,mode="loop"),
+                             dict(track="chase_ngeri", t0=.2,t1=8,mode="loop")]
                 layers.clear()
+                effects.clear()
+                e["sfx"].extend([(11.01,"heartbeat"),(11.1,"crickets"),(11.2,"run_steps"),(12.1,"scream_f")])
                 ns["build_audio"](e, dest)
+                self.assertNotIn("heartbeat", effects)
+                self.assertNotIn("scream_f", effects)
+                self.assertIn("crickets", effects)
+                self.assertIn("run_steps", effects)
                 self.assertTrue(any(f"{H.APPROVED_SCORE} underscore" in line for line in layers))
                 self.assertEqual(calls[-1], "bgm_suzuki_01")
                 with wave.open(str(dest)) as f:

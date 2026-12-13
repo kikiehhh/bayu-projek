@@ -23,7 +23,7 @@ class ReviewTests(unittest.TestCase):
     def test_missing_or_wrong_pair_fails_before_short_probe(self):
         qa = dict(episode="ep19", source="ep19", ok=True, satpam={"ok": True},
                   producer={"verdict": "ACCEPT"}, review={"ok": True, "status": "ok", "issues": 0})
-        score = SimpleNamespace(SCORE_POLICY="lorong-nada-gesek-no-legacy-v2",
+        score = SimpleNamespace(SCORE_POLICY="lorong-nada-gesek-horror-only-v3",
                                 read_meta=lambda p: {"episode_id": "ep19", "source_episode": "ep19",
                                                       "score_media_sha256": "f"*64}, current=lambda m,p: True)
         directory = Path(".")

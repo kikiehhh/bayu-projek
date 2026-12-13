@@ -232,6 +232,8 @@ def walk_profile(u, dur):
 
 
 def compile_episode(ep):
+    import drama_soundscape as H
+    ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
     scenes, speech, sfx, cues = [], [], [], []
     t = 0.0
     for si, sc in enumerate(ep):
@@ -312,6 +314,8 @@ def compile_episode(ep):
                     S["cams"].append((t, ("med", zwho), 0.0))
             elif op == "music":   # ("music", track|None, gain, mode, dur, label): loud on-screen music cue
                 _, track, gain, mode, mdur = b[:5]
+                if ch in H.SHARED_SCORE_CHANNELS and track and track not in H.SUZUKI_TRACKS:
+                    continue  # writer score suggestions must not even interrupt a valid diegetic song
                 offset = b[6] if len(b) > 6 else 0.0
                 for c in cues:
                     if c["t1"] is None or (c["t1"] > t and c["mode"] != "pass" and mode != "pass"):
@@ -385,7 +389,6 @@ def compile_episode(ep):
         if c["t1"] is None:
             c["t1"] = t
     sfx += ghost_reveals(scenes)
-    ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
     epid = EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID") or f"{EPMETA.get('series') or 'ep'}-{EPMETA.get('part') or 0}"
     cues = suzuki_pass_cues(scenes, cues, epid)
     used = AMB.attach_to_scenes(scenes, channel=ch, epid=str(epid), commit=False)
@@ -1852,21 +1855,31 @@ def build_audio(epc, dest):
         g = 0.85 if sp["off"] and sp["cid"] != "narrator" else 1.0
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
     import drama_soundscape as H
+    scene_score_guard = (epc.get("ambient_channel") or "pararel") in H.SHARED_SCORE_CHANNELS
     stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
     fx = np.zeros(N, np.float32)
     cache = {}
     for (t, name) in epc["sfx"]:
         if name == "ghost_reveal" and float(t) in replaced:
             continue
+        stop = H.horror_fx_stop(name, t, epc["scenes"]) if scene_score_guard else None
+        if stop is not None and stop <= t:
+            continue
         if name not in cache:
             cache[name] = make_sfx(name).astype(np.float32)
         s = cache[name]
         s0 = max(0, int(t * SR))
-        fx[s0:s0 + len(s)] += s[: N - s0]
+        s1 = min(N, s0 + len(s)) if stop is None else min(N, s0 + len(s), int(stop * SR))
+        if s1 > s0:
+            sound = s[:s1 - s0]
+            if stop is not None and s1 - s0 < len(s):
+                sound = sound.copy()
+                fade_fx = min(len(sound), max(1, round(.03 * SR)))
+                sound[-fade_fx:] *= np.linspace(1, 0, fade_fx)
+            fx[s0:s1] += sound
     # Bayu/Nicol use the original non-piano score bus above. Never load legacy
     # scene music for these channels, including cards, hardcoded overrides, and fallback.
-    replace_base_score = epc.get("ambient_channel", "pararel") in {"pararel", "bayu", "diamond", "nicol"}
-    legacy_scenes = [] if replace_base_score else epc["scenes"]
+    legacy_scenes = [] if scene_score_guard else epc["scenes"]
     music = np.zeros(N, np.float32)
     tracks = {}
     offs = {}
@@ -1916,7 +1929,8 @@ def build_audio(epc, dest):
     # loud on-screen music cues (Suzuki's DJ tracks, passing angkot): played near FULL volume and only
     # lightly ducked under the (shouted) lines so every word stays intelligible; the background score
     # is muted while a cue plays.
-    cue, cue_on = FXX.build_cue_layer(epc.get("cues", []), N, SR, load_music)
+    allowed_music = list(H.allowed_cues(epc)) if scene_score_guard else epc.get("cues", [])
+    cue, cue_on = FXX.build_cue_layer(allowed_music, N, SR, load_music)
     light = np.repeat(1.0 - 0.45 * act, hop)[:N]
     if score_gain is not None:
         music *= score_gain
