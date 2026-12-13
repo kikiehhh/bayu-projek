@@ -238,7 +238,7 @@ def compile_episode(ep):
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
-                 face_scary=bool(sc.get("face_scary")))
+                 face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"))
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -1851,9 +1851,16 @@ def build_audio(epc, dest):
         sm = sp["sm"] if sp["room"] == "dry" else V.apply_room(sp["sm"], sp["room"])
         g = 0.85 if sp["off"] and sp["cid"] != "narrator" else 1.0
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
+    import drama_soundscape as H
+    def render_palette(name, sr):
+        from drama_horror_palette import render
+        return render(name, sr)
+    stereo, score_gain, replaced = H.render_layers(epc, N, SR, render_palette, log=log)
     fx = np.zeros(N, np.float32)
     cache = {}
     for (t, name) in epc["sfx"]:
+        if name == "ghost_reveal" and float(t) in replaced:
+            continue
         if name not in cache:
             cache[name] = make_sfx(name).astype(np.float32)
         s = cache[name]
@@ -1911,12 +1918,23 @@ def build_audio(epc, dest):
     # is muted while a cue plays.
     cue, cue_on = FXX.build_cue_layer(epc.get("cues", []), N, SR, load_music)
     light = np.repeat(1.0 - 0.45 * act, hop)[:N]
+    if score_gain is not None:
+        music *= score_gain
     mix = voice * 1.0 + fx * 0.9 + music * 0.20 * duck * (1.0 - cue_on) + cue * 0.62 * light
-    mix = mix / max(1.0, np.max(np.abs(mix)) / 0.95)
-    mix = fill_dead_air(mix, tracks, epc)   # t859u early QA: dead air is fixed BEFORE the 20-minute frame render
+    if stereo is not None and np.any(stereo):
+        stereo += mix[:, None]  # existing dialogue and foley stay centered
+        stereo /= max(1.0, float(np.max(np.abs(stereo))) / 0.92)
+        # Inspect the folded-down mix too: don't hide dead air in one channel.
+        mid = stereo.mean(axis=1)
+        filled = fill_dead_air(mid, tracks, epc)
+        stereo += (filled - mid)[:, None]
+        mix = stereo / max(1.0, float(np.max(np.abs(stereo))) / 0.95)
+    else:
+        mix /= max(1.0, float(np.max(np.abs(mix))) / 0.95)
+        mix = fill_dead_air(mix, tracks, epc)
     tmp = dest.with_suffix(".raw.wav")
     with wave.open(str(tmp), "wb") as w:
-        w.setnchannels(1)
+        w.setnchannels(2 if mix.ndim == 2 else 1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())

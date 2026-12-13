@@ -393,6 +393,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if (cfg or {}).get("soundscape_v1", True):
+            text = [sc.get(key) or "" for key in ("card", "action", "desc")]
+            text += [str(line.get("text") or "") for line in sc.get("lines") or []]
+            scn["sound_context"] = dict(mood=str(sc.get("mood") or "").lower(),
+                                        text=" ".join(map(str, text))[:2000])
         if sc.get("face_rest"):
             scn["face_scary"] = True   # t861u: producer face gate checks the whole scene, not only ghost / run moments
         if sc.get("ride"):
