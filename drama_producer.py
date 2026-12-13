@@ -159,8 +159,16 @@ def _gemini_json(parts, system, log=log_default, models=None, temperature=0.1):
 LAST_ERRS = []
 
 
+def valid_judgment(row):
+    if not isinstance(row, dict) or "error" in row:
+        return False
+    score = row.get("naturalness")
+    return (type(score) in (int, float) and 0 <= score <= 10
+            and all(type(row.get(k)) is bool for k in ("robotic", "emotion_match", "clipped")))
+
+
 def judge_clips(clips, names, log=log_default, use_cache=True):
-    """clips: [(id, cid, text, emo, dir, wav_path)] -> {id: verdict}. Batched 8 clips / request, cached by audio hash."""
+    """Judge batches of eight, retry only omitted/malformed IDs, never cache gaps."""
     import hashlib
     CACHE.mkdir(parents=True, exist_ok=True)
     out, todo = {}, []
@@ -169,13 +177,16 @@ def judge_clips(clips, names, log=log_default, use_cache=True):
         cp = CACHE / f"judge_{VERSION}_{h}_{c[3]}.json"
         if use_cache and cp.exists():
             try:
-                out[c[0]] = json.loads(cp.read_text()); continue
-            except Exception:  # noqa
+                cached = json.loads(cp.read_text())
+                if valid_judgment(cached):
+                    out[c[0]] = cached
+                    continue
+            except (OSError, ValueError):
                 pass
         todo.append((c, cp))
-    for i in range(0, len(todo), 8):
-        batch = todo[i:i + 8]
-        parts = [{"text": "Nilai klip-klip berikut (urut sesuai id)."}]
+
+    def assess(batch):
+        parts = [{"text": "Nilai setiap klip berikut; kembalikan satu penilaian lengkap per id."}]
         for (cid_, cid, text, emo, d, wav), _ in batch:
             x, sr = _read_wav(wav)
             parts.append({"text": f"id={cid_} | tokoh={names.get(cid, cid)} | emosi={emo} | arahan={d[:80]} | kalimat: {text}"})
@@ -186,16 +197,33 @@ def judge_clips(clips, names, log=log_default, use_cache=True):
             log(f"  producer judge unavailable: {str(e)[:160]}")
             for (c, _) in batch:
                 out[c[0]] = {"error": "judge_unavailable"}
-            continue
-        got = {str(r.get("id")): r for r in (res.get("clips") or []) if isinstance(r, dict)}
-        for (c, cp) in batch:
-            r = got.get(str(c[0]))
-            if r is None:
-                out[c[0]] = {"error": "judge_missing"}
+            return []
+        got, duplicates = {}, set()
+        rows = res.get("clips") if isinstance(res, dict) else None
+        for r in rows if isinstance(rows, list) else []:
+            if isinstance(r, dict):
+                lid = str(r.get("id"))
+                if lid in got:
+                    duplicates.add(lid)
+                got[lid] = r
+        retry = []
+        for c, cp in batch:
+            lid = str(c[0])
+            r = got.get(lid)
+            if not valid_judgment(r) or lid in duplicates:
+                out[c[0]] = {"error": "judge_malformed" if r is not None else "judge_missing"}
+                retry.append((c, cp))
                 continue
             out[c[0]] = r
             cp.write_text(json.dumps(r, ensure_ascii=False))
+        return retry
+
+    for i in range(0, len(todo), 8):
+        retry = assess(todo[i:i + 8])
         time.sleep(1.0)
+        if retry:  # one bounded attempt, only the clips which Gemini omitted/malformed
+            assess(retry)
+            time.sleep(1.0)
     return out
 
 
@@ -232,9 +260,11 @@ def review_voices(ep, audio_dir, G, names, log=log_default, judge=True, source_o
         clips.append((lid, cid, text, row["emo"], l.get("dir", ""), p))
     verdicts = judge_clips(clips, names, log=log) if judge and clips else {}
     judged = 0
+    reasons = {"missing": 0, "malformed": 0, "unavailable": 0}
+    clip_ids = {c[0] for c in clips}
     for row in rows:
         v = verdicts.get(row["id"])
-        if v and "error" not in v:
+        if valid_judgment(v):
             judged += 1
             row["judge"] = {k: v.get(k) for k in ("naturalness", "robotic", "emotion_match", "clipped", "note")}
             nat = float(v.get("naturalness") or 0)
@@ -244,12 +274,18 @@ def review_voices(ep, audio_dir, G, names, log=log_default, judge=True, source_o
                 row["problems"].append(f"emosi tidak sampai ({row['emo']}): {str(v.get('note') or '')[:60]}")
             if v.get("clipped"):
                 row["problems"].append("terpotong / kata hilang")
-        elif row.get("prosody_flags"):
-            # judge unavailable: the prosody pre-filter alone decides (conservative)
-            row["problems"].append("datar (prosodi): " + "; ".join(row["prosody_flags"][:2]))
+        elif row["id"] in clip_ids:
+            # A local prosody heuristic may inform diagnosis, never replace a missing judgment.
+            error = v.get("error") if isinstance(v, dict) else None
+            reason = ("unavailable" if error == "judge_unavailable" else
+                      "missing" if error == "judge_missing" or v is None else "malformed")
+            reasons[reason] += 1
+    expected = len(clips)
+    log(f"  producer voice coverage: valid={judged} expected={expected} "
+        f"missing={reasons['missing']} malformed={reasons['malformed']} unavailable={reasons['unavailable']}")
     failing = [r["id"] for r in rows if r["problems"]]
     return dict(lines=rows, failing=failing, judged=judged, total=len(rows),
-                judge_available=judged > 0 or not clips)
+                judge_expected=expected, judge_failures=reasons, judge_available=judged == expected)
 
 
 STRONG_DIR = ("AKTING, bukan membaca: ucapkan seperti pengisi suara kartun yang hidup - naik turun nada jelas, "
@@ -532,7 +568,7 @@ def pre_render(epid, ep, audio_dir, G, roster, cfg, names, log=log_default, judg
     rep["voice_first"] = dict(failing=v["failing"], judged=v["judged"], total=v["total"])
     used = 0
     for rnd in range(TH["regen_rounds"]):
-        if not v["failing"]:
+        if not v["judge_available"] or not v["failing"]:
             break
         log(f"  producer round {rnd + 1}: {len(v['failing'])} voice line(s) not natural -> regenerate")
         b = (TH["regen_requests_max"] if budget is None else budget) - used
