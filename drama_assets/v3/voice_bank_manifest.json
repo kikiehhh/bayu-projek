@@ -426,7 +426,7 @@
   },
   "0a349ffb9997d2e6c2e4": {
    "character": "iqbal",
-   "duration": 0.47,
+   "duration": 0.57,
    "emotion": "scared",
    "files": [
     "ep19/line_6b49d1949e9e586c.wav"
@@ -5413,7 +5413,7 @@
   },
   "85309898703537d46e9d": {
    "character": "udin",
-   "duration": 7.46,
+   "duration": 7.44,
    "emotion": "worried",
    "files": [
     "ep19/line_46a4588f66a25452.wav"
@@ -6994,21 +6994,6 @@
    ],
    "voice": "Alnilam"
   },
-  "aae2ad5967cb41a930ca": {
-   "character": "iqbal",
-   "duration": 4.33,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_1adbfd1b06a7097b.wav"
-   ],
-   "legacy_file": "line_1adbfd1b06a7097b.wav",
-   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
-   "text": "Kak... itu suster. Tapi kenapa... ngesot?!",
-   "uses": [
-    "ep19#s4"
-   ],
-   "voice": "Achird"
-  },
   "aae93a9ed0d3fc73bdc3": {
    "character": "karto",
    "duration": 2.83,
@@ -8401,21 +8386,6 @@
    ],
    "voice": "Fenrir"
   },
-  "c7d8203af5633cb464c6": {
-   "character": "bayu",
-   "duration": 4.3,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_95af49ecc33a6a49.wav"
-   ],
-   "legacy_file": "line_95af49ecc33a6a49.wav",
-   "style": "berbisik keras, panik",
-   "text": "Din! Jangan keras-keras! Ada suster... ngesot!",
-   "uses": [
-    "ep19#s7"
-   ],
-   "voice": "Fenrir"
-  },
   "c7ebdd371b44627f9e2d": {
    "character": "bayu",
    "duration": 3.65,
@@ -9008,7 +8978,7 @@
   },
   "d9fc93378ff56fbf0db9": {
    "character": "bayu",
-   "duration": 5.21,
+   "duration": 4.82,
    "emotion": "scared",
    "files": [
     "ep19/line_e20b0bae1bd4f524.wav"
@@ -9444,7 +9414,7 @@
   },
   "e5b9edbfff974178c7b2": {
    "character": "udin",
-   "duration": 7.98,
+   "duration": 7.84,
    "emotion": "worried",
    "files": [
     "ep19/line_d7483990377dad95.wav"
@@ -10524,21 +10494,6 @@
     "ep12#s7"
    ],
    "voice": "Alnilam"
-  },
-  "ffe9ca32498e005599c4": {
-   "character": "bayu",
-   "duration": 4.62,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_b4fd336d2e9fc776.wav"
-   ],
-   "legacy_file": "line_b4fd336d2e9fc776.wav",
-   "style": "sok logis, suara goyah",
-   "text": "Paling bekas pel. Petugas kebersihan yang... malas angkat pel.",
-   "uses": [
-    "ep19#s3"
-   ],
-   "voice": "Fenrir"
   }
  },
  "key": "sha1('vb1|cid|voice|normtext|style')[:20]",

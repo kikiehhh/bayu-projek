@@ -322,5 +322,23 @@
     "ok": true,
     "score": 1.0,
     "cid": "suster_ngesot"
+  },
+  "line_ce631c0ee5484775.wav": {
+    "sha": "cdd4e579bf16dc3e",
+    "ok": true,
+    "score": 0.82,
+    "cid": "bayu"
+  },
+  "line_0b5c93dbe706151e.wav": {
+    "sha": "0dad957e8db0abc7",
+    "ok": true,
+    "score": 0.85,
+    "cid": "bayu"
+  },
+  "line_1c55b87a184076dc.wav": {
+    "sha": "130aa03ca8c776a1",
+    "ok": true,
+    "score": 0.62,
+    "cid": "iqbal"
   }
 }
