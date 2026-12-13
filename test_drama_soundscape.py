@@ -13,6 +13,7 @@ import numpy as np
 
 import drama_horror_palette as P
 import drama_soundscape as H
+from tools import drama_score_policy as Score
 
 HERE = Path(__file__).resolve().parent
 SR = 44100
@@ -125,6 +126,84 @@ class SoundscapeTests(unittest.TestCase):
         self.assertGreater(room, .02)
         self.assertLess(speech, .24*room)
 
+    def test_no_legacy_score_policy_is_bound_to_actual_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp)
+            full = w / "ep01.mp4"
+            full.write_bytes(b"new render bytes")
+            stamp = Score.stamp(full)
+            self.assertTrue(Score.current(stamp, full))
+            self.assertFalse(Score.current({}))
+            self.assertFalse(Score.current({**stamp, "score_policy": "previous"}, full))
+            full.write_bytes(b"old music bytes from stale release asset")
+            self.assertFalse(Score.current(stamp, full))
+            self.assertFalse(Score.current(stamp, w / "missing.mp4"))
+
+    def test_queue_excludes_stale_without_touching_live_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp)
+            directory = w / "meta"
+            directory.mkdir()
+            (w / "config.json").write_text(json.dumps({"episode_min_seconds": 300}))
+            ledger = w / "published.json"
+            previous = {"videos": [{"episode_id": "ep01"}]}
+            ledger.write_text(json.dumps(previous))
+            old = directory / "ep02.json"
+            old.write_text(json.dumps({"duration_s": 340, "music": "bgm_mystery_05"}))
+            names = {"ep02.mp4","ep02_marks.json","short_ep02.mp4"}
+            sd = ast.parse((HERE / "tools" / "satpam_guard.py").read_text())
+            sd.body = [node for node in sd.body if isinstance(node, ast.FunctionDef) and node.name == "reserve_counts"]
+            env = dict(Path=Path, json=json, Score=Score, gh=lambda *a: json.dumps(
+                {"assets": [{"name": n, "size": 1} for n in names]}))
+            exec(compile(sd, "satpam_guard.py", "exec"), env)
+            status = env["reserve_counts"]
+            self.assertEqual(status("demo", ledger), (0, 0, 0, 5))
+            fake = w / "ep02.mp4"
+            fake.write_bytes(b"current")
+            old.write_text(json.dumps({"duration_s": 340, **Score.stamp(fake)}))
+            self.assertEqual(status("demo", ledger), (1, 0, 0, 5))
+            (w / "episodes").mkdir()
+            (w / "episodes" / "ep02.json").touch()
+            self.assertEqual(status("demo", ledger), (1, 0, 1, 5))
+            (directory / "short_ep02.json").write_text(json.dumps(Score.stamp(fake)))
+            self.assertEqual(status("demo", ledger), (1, 1, 0, 5))
+            self.assertEqual(json.loads(ledger.read_text()), previous)
+            pub = ast.parse((HERE / "drama_auto_publish.py").read_text())
+            fs = {"ready_episode_ids", "base_episode_id", "publish_hold_path", "has_publish_hold"}
+            pub.body = [node for node in pub.body if isinstance(node, ast.FunctionDef) and node.name in fs]
+            ex = dict(Path=Path, Score=Score, EN=SimpleNamespace(is_withdrawn=lambda _:False), json=json,
+                      _REPLACED_SUFFIXES=("_fixed",))
+            exec(compile(pub, "publisher.py", "exec"), ex)
+            self.assertEqual(ex["ready_episode_ids"](directory, names, {"ep01"}), ["ep02"])
+            old.write_text("{}")
+            self.assertEqual(ex["ready_episode_ids"](directory, names, {"ep01"}), [])
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for actual mixer")
+    def test_legacy_stays_off_on_palette_failure(self):
+        body = ast.parse((HERE / "drama_yt.py").read_text())
+        names = {"build_audio", "fill_dead_air", "dead_air_runs"}
+        body.body = [node for node in body.body
+                     if isinstance(node, ast.FunctionDef) and node.name in names]
+        def do_not_load(track):
+            self.fail(f"Legacy track {track} leaked through on palette failure")
+        def missing(*args, **kwargs):
+            return None, None, set()
+        ns = dict(SR=SR, wave=wave, np=np, DEAD_AIR_DB=-36.0, DEAD_AIR_MAX_S=2.5,
+                  EARLY_QA={}, _run=lambda args: subprocess.run(args, check=True, capture_output=True),
+                  log=lambda *_: None, V=None, make_sfx=lambda _: np.zeros(20, np.float32),
+                  load_music=do_not_load,
+                  FXX=SimpleNamespace(build_cue_layer=lambda cs,n,s,l:(np.zeros(n), np.zeros(n))))
+        exec(compile(body, "drama_yt.py", "exec"), ns)
+        from unittest.mock import patch
+        for ch in ("pararel", "diamond"):
+            with self.subTest(channel=ch), tempfile.TemporaryDirectory() as tmp, \
+                    patch.object(H, "render_layers", side_effect=missing):
+                e = example(ch)
+                for sc in e["scenes"]:
+                    sc["music"] = "bgm_mystery_05"
+                ns["build_audio"](e, Path(tmp) / "offline.wav")
+                self.assertTrue((Path(tmp) / "offline.wav").is_file())
+
     @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for actual mixer")
     def test_render_entry_point_output(self):
         # Use the exact build_audio function and FFmpeg processing from drama_yt, while
@@ -136,13 +215,30 @@ class SoundscapeTests(unittest.TestCase):
         ns = dict(SR=SR, wave=wave, np=np, DEAD_AIR_DB=-36.0, DEAD_AIR_MAX_S=2.5,
                   EARLY_QA={}, _run=lambda args: subprocess.run(args, check=True, capture_output=True),
                   log=lambda *_: None, V=None, make_sfx=lambda _: np.zeros(20, np.float32),
-                  load_music=lambda _: np.zeros(SR, dtype=np.float32),
                   FXX=SimpleNamespace(build_cue_layer=lambda cs,n,s,l:(np.zeros(n), np.zeros(n))))
+        # Hard assertion: old scene credits, card and fallback must not load the legacy tune.
+        calls = []
+        def on_screen_only(name):
+            calls.append(name)
+            self.assertEqual(name, "bgm_suzuki_01")
+            return np.zeros(SR, dtype=np.float32)
+        ns["load_music"] = on_screen_only
+        def cue_layer(cues, n, sr, loader):
+            for cue in cues:
+                loader(cue["track"])
+            return np.zeros(n), np.zeros(n)
+        ns["FXX"].build_cue_layer = cue_layer
         exec(compile(body, "drama_yt.py", "exec"), ns)
         for ch in ("pararel", "diamond"):
             with self.subTest(channel=ch), tempfile.TemporaryDirectory() as tmp:
                 dest = Path(tmp) / "mix.wav"
-                ns["build_audio"](example(ch), dest)
+                e = example(ch)
+                e["scenes"].append(dict(kind="card", t0=13.8, t1=14, music="bgm_mystery_05"))
+                for sc in e["scenes"]:
+                    sc["music"] = "bgm_mystery_05"  # archived Ep17's bell-like background
+                e["cues"] = [dict(track="bgm_suzuki_01")]
+                ns["build_audio"](e, dest)
+                self.assertEqual(calls[-1], "bgm_suzuki_01")
                 with wave.open(str(dest)) as f:
                     self.assertEqual(f.getnchannels(), 2)
                     x = np.frombuffer(f.readframes(f.getnframes()), np.int16).reshape(-1, 2) / 32768

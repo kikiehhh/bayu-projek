@@ -24,6 +24,7 @@ from pathlib import Path
 
 from pathlib import Path as _P_
 import drama_auto_number as EN
+from tools import drama_score_policy as Score
 from drama_auto_publish import has_publish_hold, publish_hold_path
 import human_outro
 import drama_satpam as SP  # noqa: E402
@@ -171,8 +172,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
     if commit_bgm is None:
         commit_bgm = cfg is not None
     default_mood = "chill" if ch == "diamond" else "comedy"
-    BGM.assign_episode(ep, channel=ch, epid=_epid, default=default_mood, commit=commit_bgm)
-    first_track = (ep["scenes"][0].get("music") if ep.get("scenes") else None) or BGM.pick(default_mood, ch, epid=_epid)
+    legacy_score = ch not in {"pararel", "bayu", "diamond", "nicol"}
+    first_track = None
+    if legacy_score:
+        BGM.assign_episode(ep, channel=ch, epid=_epid, default=default_mood, commit=commit_bgm)
+        first_track = first.get("music") or BGM.pick(default_mood, ch, epid=_epid)
     cold = bool(ep.get("cold_open"))   # t859u Tekotok style: the first line plays within 3 s, title card after scene 0
     if ep.get("recap") and not cold:
         scenes.append(dict(kind="card", bg=first["set"], grade="night" if first.get("time") == "night" else None, dur=3.6,
@@ -184,7 +188,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
         grade = "night" if night else None
-        music = sc.get("music") or None   # BT-49: mood picker + no-repeat rotation (explicit sc["music"] respected)
+        music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
         if sc.get("card") and not sc.get("run_continuation") and not (cold and si == 0):
@@ -418,7 +422,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         print(f"  run-gate staging skipped: {type(_e).__name__}: {_e}")
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys([_SER.info(cfg)["host"]] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
-    scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=(last.get("music") or first_track)))
+    scenes.append(dict(kind="end", bg=last["set"], dur=5.0,
+                       music=(last.get("music") or first_track) if legacy_score else None))
     voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
     end = dict(title=ep["end_question"], sub="Tulis jawabanmu di kolom komentar!",
                cast=[(c, ("happy", "smug", "worried", "shock")[i % 4]) for i, c in enumerate(allc[:4])])
@@ -696,6 +701,7 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
                      tags=list(dict.fromkeys(["Shorts"] + list(_SER.info(cfg)["series_tags"])[:1] + ["kartun lucu", "komedi indonesia"]
                                              + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
                      playlist=_SER.info(cfg)["short_playlist"], window=info)
+        smeta.update(Score.stamp(sp))
         jsave(A / "meta" / f"{sid}.json", smeta)
         return sp
     except Exception as e:  # noqa
@@ -706,7 +712,7 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
 def refill_shorts(assets, pub, cfg):
     published = {row["episode_id"] for row in pub.get("videos", [])}
     ready = {Path(name).stem for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
-             and (A / "meta" / f"{Path(name).stem}.json").is_file()}
+             and Score.current(Score.read_meta(A / "meta" / f"{Path(name).stem}.json"))}
     available = int(cfg.get("max_short_backlog", 10)) - len(ready - published)
     if available <= 0:
         return
@@ -721,6 +727,9 @@ def refill_shorts(assets, pub, cfg):
         if (sid in ready or sid in published or EN.is_withdrawn(epid, cfg, pub)
                 or has_publish_hold(A / "meta", epid)):
             continue
+        source_meta = Score.read_meta(A / "meta" / f"{epid}.json")
+        if not Score.current(source_meta):
+            continue
         script = EPS / f"{epid}.json"
         marks = f"{epid}_marks.json"
         if not script.is_file() or marks not in assets:
@@ -729,6 +738,9 @@ def refill_shorts(assets, pub, cfg):
             folder = Path(directory)
             gh("release", "download", QUEUE_TAG, "-p", f"{epid}.mp4",
                "-p", marks, "-D", directory)
+            if not Score.current(source_meta, folder / f"{epid}.mp4"):
+                log(f"{epid}: release source does not match the current no-legacy-score render; no Short refill.")
+                continue
             short = make_episode_short(
                 epid, epid, jload(script), EN.public_eps_number(epid, cfg=cfg, pub=pub),
                 cfg, folder / f"{epid}.mp4", folder / marks,
@@ -927,6 +939,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                 tags=list(dict.fromkeys(list(_SER.info(cfg)["series_tags"]) + ["kartun lucu", "animasi indonesia", "komedi indonesia",
                                          "Pararel Story"] + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:20],
                 playlist=cfg.get("playlist", _SER.info(cfg)["series"]))
+    meta.update(Score.stamp(mp4))
     if write_meta:
         jsave(A / "meta" / f"{epid}.json", meta)
     else:
@@ -1048,6 +1061,9 @@ def main():
                 log(f"{next_episode}: upload review rejected queued render; produce replacement.")
                 break
             queued_meta = jload(A / "meta" / path.name)
+            if not Score.current(queued_meta):
+                log(f"{next_episode}: old score policy in queued render; re-render full and Short.")
+                break
             if minimum and float(queued_meta.get("duration_s") or 0) < minimum:
                 log(f"{next_episode}: render antrean belum memenuhi durasi minimum {minimum:g}s")
                 break
@@ -1097,6 +1113,8 @@ def main():
             Wd.commit_slot(astate, f"ep{num:02d}")
         epid, num = path.stem, int(path.stem[2:])
         hold_path = publish_hold_path(A / "meta", epid)
+        repairing_score = (f"{epid}.mp4" in assets and
+                           not Score.current(Score.read_meta(A / "meta" / f"{epid}.json")))
         repairing = has_publish_hold(A / "meta", epid) and not a.offline and not a.plan_only
         if repairing and not a.no_render:
             import drama_auto_review as RV
@@ -1150,10 +1168,12 @@ def main():
             short_backlog = sum(
                 1 for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
                 and Path(name).stem not in published_ids
+                and Score.current(Score.read_meta(A / "meta" / f"{Path(name).stem}.json"))
             )
             qa = finish_episode(epid, num, ep, roster, cfg, a.offline,
-                                make_short=repairing or short_backlog < int(cfg.get("max_short_backlog", 10)),
-                                require_short=repairing)
+                                make_short=(repairing or repairing_score
+                                            or short_backlog < int(cfg.get("max_short_backlog", 10))),
+                                require_short=repairing or repairing_score)
         except SatpamHold as e:
             ep["status"] = "held"
             ep["held_reasons"] = e.reasons[:12]

@@ -19,6 +19,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from . import drama_score_policy as Score
+else:
+    import drama_score_policy as Score
+
 
 def gh(*args, check=True):
     r = subprocess.run(["gh", *args], capture_output=True, text=True)
@@ -68,13 +73,16 @@ def reserve_counts(tag, published_json):
         hold = meta_dir / "publish_hold" / f"{eid}.json"
         if hold.is_file() and not json.loads(hold.read_text()).get("cleared", False):
             break
-        if minimum and float(json.loads(meta.read_text()).get("duration_s") or 0) < minimum:
+        data = Score.read_meta(meta)
+        if not Score.current(data):
+            break
+        if minimum and float(data.get("duration_s") or 0) < minimum:
             break
         full += 1
         sid = f"short_{eid}"
         if sid in shorts_done:
             continue
-        if f"{sid}.mp4" in files and (meta_dir / f"{sid}.json").is_file():
+        if f"{sid}.mp4" in files and Score.current(Score.read_meta(meta_dir / f"{sid}.json")):
             shorts += 1
         elif f"{eid}_marks.json" in files and (pub_path.parent / "episodes" / f"{eid}.json").is_file():
             refillable += 1

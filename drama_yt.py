@@ -1863,13 +1863,16 @@ def build_audio(epc, dest):
         s = cache[name]
         s0 = max(0, int(t * SR))
         fx[s0:s0 + len(s)] += s[: N - s0]
-    # music per scene, continuing the same track across consecutive scenes
+    # Bayu/Nicol use the original non-piano score bus above. Never load legacy
+    # scene music for these channels, including cards, hardcoded overrides, and fallback.
+    replace_base_score = epc.get("ambient_channel", "pararel") in {"pararel", "bayu", "diamond", "nicol"}
+    legacy_scenes = [] if replace_base_score else epc["scenes"]
     music = np.zeros(N, np.float32)
     tracks = {}
     offs = {}
     prev = None
     fade = int(0.5 * SR)
-    for S in epc["scenes"]:
+    for S in legacy_scenes:
         name = S.get("music")
         if not name:
             continue
@@ -1881,7 +1884,7 @@ def build_audio(epc, dest):
         # (no 0.5s fade-out hole at a cut). Only fade when the cue actually changes.
         nxt_name = None
         seen = False
-        for T in epc["scenes"]:
+        for T in legacy_scenes:
             if not seen:
                 if T is S:
                     seen = True
@@ -1919,6 +1922,8 @@ def build_audio(epc, dest):
         music *= score_gain
     mix = voice * 1.0 + fx * 0.9 + music * 0.20 * duck * (1.0 - cue_on) + cue * 0.62 * light
     if stereo is not None and np.any(stereo):
+        # Respect visible on-screen audio such as Suzuki's radio; it keeps its own lane.
+        stereo *= (1.0 - .78 * cue_on)[:, None]
         stereo += mix[:, None]  # existing dialogue and foley stay centered
         stereo /= max(1.0, float(np.max(np.abs(stereo))) / 0.92)
         # Inspect the folded-down mix too: don't hide dead air in one channel.
