@@ -60,6 +60,59 @@ jobs:
           trap 'rm -f "$logfile"' EXIT
           if ! python bayu_review_encrypted.py --episode="$EPISODE" --recipient="$AGE_RECIPIENT" --artifact-dir="$OUTDIR" >"$logfile" 2>&1; then
             echo "Bayu preflight, production QA, or encryption did not pass; no artifact was uploaded."
+            python - "$logfile" <<'SAFE_DIAGNOSTIC'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+          
+          log_path = Path(sys.argv[1])
+          key_name = re.compile(r"GEMINI_API_KEY(?:_[0-9]+)?\Z")
+          slots = [v.strip() for k, v in os.environ.items() if key_name.fullmatch(k) and v.strip()]
+          print(f"Gemini key slots: {len(slots)} configured, {len(set(slots))} distinct values (not account count).")
+          
+          hits = {"tts": 0, "review": 0, "producer": 0}
+          phase, cause = "unknown", "error not classified"
+          messages = {
+              "Gemini TTS/QA secrets are not configured in the review runner": ("preflight", "no Gemini key available"),
+              "No reviewed Bayu source script for this episode": ("preflight", "reviewed script missing"),
+              "Approved Bayu score master missing or altered": ("preflight", "approved score failed integrity check"),
+              "Review runner must start in a clean checkout": ("preflight", "stale local output directory"),
+              "Authentic voice takes incomplete; nothing copied": ("voice", "one or more voice takes missing or rejected"),
+              "Full film did not pass all production gates": ("quality", "one or more mandatory full episode checks failed"),
+              "Full vision review evidence missing": ("quality", "vision review evidence missing"),
+              "Short did not pass stream, duration and portrait checks": ("quality", "Short media checks failed"),
+              "Matching full/Short assets or approved score provenance missing": ("quality", "episode identity or approved score check failed"),
+              "Authenticated age encryption failed": ("packaging", "encrypted package failed"),
+              "Input must be one native age public recipient, not an identity or a key file": ("preflight", "invalid public encryption recipient"),
+          }
+          model = r"[A-Za-z0-9._-]+"
+          key = r"GEMINI_API_KEY(?:_[0-9]+)?"
+          with log_path.open(encoding="utf-8", errors="replace") as stream:
+              for raw in stream:
+                  line = raw.strip()
+                  # Only emit locally defined labels and integer counts, never log text.
+                  if re.search(r"quota limit on " + key + r" \(" + model + r"\), trying next\Z", line):
+                      hits["tts"] += 1
+                  if re.search(r"review " + model + "/" + key + r": HTTP 429\Z", line):
+                      hits["review"] += 1
+                  if re.search(r"producer .{0,500}" + model + "/" + key + r":HTTP429(?:[), ]|\Z)", line):
+                      hits["producer"] += 1
+                  if line.startswith("RuntimeError: "):
+                      why = line[len("RuntimeError: "):]
+                      if why in messages:
+                          phase, cause = messages[why]
+                      elif why.startswith("Required production/QA setting is not enabled: "):
+                          phase, cause = "preflight", "a mandatory production gate is disabled"
+                      elif why.startswith("review re-render failed for "):
+                          phase, cause = "render", "quality re-render failed"
+                  if re.match(r"(?:drama_auto_produce\.)?\w*Satpam\w*(?:Error|Hold)?:", line):
+                      phase, cause = "quality", "Satpam held the episode"
+          
+          print(f"Failed stage: {phase}; reason: {cause}.")
+          print("Gemini 429 observations: " + ", ".join(f"{k}={v}" for k, v in hits.items()) + ".")
+          print("429 means a request was rate limited; it does not prove every key or the daily quota was exhausted.")
+          SAFE_DIAGNOSTIC
             exit 1
           fi
           python - "$OUTDIR" <<'PY2'
