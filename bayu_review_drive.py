@@ -61,6 +61,15 @@ def verify_short(short):
                    check=True, capture_output=True)
 
 
+def voice_review_proof(full_meta, short_meta):
+    import drama_voice_identity as voice
+
+    if not voice.same_render_voice(short_meta, full_meta):
+        raise RuntimeError("Full and Short do not have the same verified cast-voice proof")
+    fields = ("voice_identity_policy", "voice_contract_sha256", "voice_takes_sha256", "voice_identity_lines")
+    return {name: full_meta[name] for name in fields}
+
+
 def verify_pair(epid, qa, score, meta_dir, full, short):
     if (qa.get("episode") != epid or qa.get("source") != epid or qa.get("ok") is not True
             or qa.get("satpam", {}).get("ok") is not True
@@ -76,6 +85,7 @@ def verify_pair(epid, qa, score, meta_dir, full, short):
             or full_meta.get("episode_id") != epid or short_meta.get("source_episode") != epid
             or not score.current(full_meta, full) or not score.current(short_meta, short)):
         raise RuntimeError("Matching full/Short assets or approved score provenance missing")
+    voice_review_proof(full_meta, short_meta)
     verify_short(short)
     return (full_meta["score_media_sha256"][:12], short_meta["score_media_sha256"][:12])
 
@@ -182,3 +192,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
