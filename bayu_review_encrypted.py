@@ -14,7 +14,7 @@ import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 
-from bayu_review_drive import production_context, produce_review_pair
+from bayu_review_drive import production_context, produce_review_pair, voice_review_proof
 
 AGE_HEADER = b"age-encryption.org/v1\n"
 RECIPIENT = re.compile(r"age1[023456789acdefghjklmnpqrstuvwxyz]{58}\Z")
@@ -40,10 +40,11 @@ def digest(path):
         return file_digest(f, "sha256").hexdigest()
 
 
-def secure_package(epid, full, short, recipient, out):
+def secure_package(epid, full, short, recipient, out, voice_proof):
     check_output_directory(out)
     paths = {f"{epid}.mp4": Path(full), f"short_{epid}.mp4": Path(short)}
-    manifest = {"episode": epid, "score_policy": "lorong-nada-gesek-horror-only-v3", "files": {}}
+    manifest = {"episode": epid, "score_policy": "lorong-nada-gesek-horror-only-v3",
+                "voice_proof": voice_review_proof(voice_proof, voice_proof), "files": {}}
     for name, path in paths.items():
         if not stat.S_ISREG(path.lstat().st_mode) or path.stat().st_size == 0:
             raise RuntimeError("Package requires two fresh, regular, non-empty media files")
@@ -94,8 +95,14 @@ def main():
     check_output_directory(args.artifact_dir)
     cfg, script = production_context(args.episode, os.environ)
     full, short, _, _ = produce_review_pair(args.episode, cfg, script)
-    secure_package(args.episode, full, short, args.recipient, args.artifact_dir)
+    from tools import drama_score_policy as score
+
+    meta_dir = script.parents[1] / "meta"
+    proof = voice_review_proof(score.read_meta(meta_dir / f"{args.episode}.json"),
+                               score.read_meta(meta_dir / f"short_{args.episode}.json"))
+    secure_package(args.episode, full, short, args.recipient, args.artifact_dir, proof)
 
 
 if __name__ == "__main__":
     main()
+
