@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -142,6 +143,35 @@ def production_context(epid, env):
     return cfg, script
 
 
+class ReserveScriptHold(RuntimeError):
+    """Deterministic script checks stopped production before any TTS requests."""
+
+
+def check_reserve_script(epid, ep, roster, cfg):
+    """Dry-run the deterministic staging and script checks already used after TTS."""
+    import drama_auto_writer as writer
+    import drama_satpam as satpam
+
+    candidate = deepcopy(ep)
+    names = {cid: row["name"] for cid, row in roster.items()}
+    if cfg.get("producer_enabled", True):
+        import drama_expr
+        import drama_producer
+
+        drama_expr.infer_episode(candidate)
+        actions = drama_producer.review_actions(candidate)
+        if actions["missing"]:
+            drama_producer.fix_actions(candidate, actions, log=lambda *args: None)
+    try:
+        import drama_world
+
+        places = {p["id"]: p["name"] for p in drama_world.bible().get("places", [])}
+    except (OSError, ValueError, ImportError, KeyError):
+        places = {}
+    satpam.auto_fix(candidate, names, places)
+    return satpam.check_script(candidate, names) + writer.phrase_gate(dict(candidate, id=epid))
+
+
 def produce_review_pair(epid, cfg, script):
     """Full online QA, always with public release disabled."""
     import drama_auto_produce as produce
@@ -157,6 +187,10 @@ def produce_review_pair(epid, cfg, script):
     # Fail closed: only fresh outputs in a clean checkout, never a prior draft or queue asset.
     if produce.OUT.exists():
         raise RuntimeError("Review runner must start in a clean checkout")
+    script_problems = check_reserve_script(epid, ep, roster, cfg)
+    if script_problems:
+        raise ReserveScriptHold(f"{epid}: {len(script_problems)} deterministic script issue(s) before TTS "
+                                f"(no render started): {script_problems[:4]}")
     missing, _, _ = produce.voices_stage(
         epid, ep, roster, cfg, int(cfg.get("tts_max_requests_per_run", 18)))
     if missing:
