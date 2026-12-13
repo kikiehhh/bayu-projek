@@ -1168,7 +1168,7 @@
   },
   "1bba487910ca62245cb3": {
    "character": "bayu",
-   "duration": 4.35,
+   "duration": 4.62,
    "emotion": "scared",
    "files": [
     "ep19/line_b74d6d033636fc06.wav"
@@ -3493,7 +3493,7 @@
   },
   "56ac466b021ebf5c48bb": {
    "character": "iqbal",
-   "duration": 4.46,
+   "duration": 4.43,
    "emotion": "scared",
    "files": [
     "ep19/line_dbb058cae012656c.wav"
@@ -4859,7 +4859,7 @@
   },
   "7c8ad9dccfef9d456ef3": {
    "character": "bayu",
-   "duration": 5.29,
+   "duration": 4.84,
    "emotion": "scared",
    "files": [
     "ep19/line_b2fc1622a07f55f8.wav"
@@ -8603,7 +8603,7 @@
   },
   "d9fc93378ff56fbf0db9": {
    "character": "bayu",
-   "duration": 4.88,
+   "duration": 5.21,
    "emotion": "scared",
    "files": [
     "ep19/line_e20b0bae1bd4f524.wav"
