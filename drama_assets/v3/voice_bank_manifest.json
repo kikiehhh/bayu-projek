@@ -284,7 +284,7 @@
   },
   "0670fd26aa966fe90690": {
    "character": "udin",
-   "duration": 4.25,
+   "duration": 5.13,
    "emotion": "worried",
    "files": [
     "ep19/line_7e4538f4332ccad0.wav"
@@ -3815,21 +3815,6 @@
    ],
    "voice": "Fenrir"
   },
-  "5ad3e85f7d1e3c9d3afc": {
-   "character": "udin",
-   "duration": 7.9,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_ebd61e672d6ee6f9.wav"
-   ],
-   "legacy_file": "line_ebd61e672d6ee6f9.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Oke. Udin bisa jaga pintu sambil duduk. Kalau matanya merem, itu bagian dari penyamaran.",
-   "uses": [
-    "ep19#s7"
-   ],
-   "voice": "Alnilam"
-  },
   "5b6fc34de4fb933b8292": {
    "character": "bayu",
    "duration": 4.32,
@@ -3936,21 +3921,6 @@
    "text": "Aduh, Bu Darmi mah hitung-hitungannya tajam banget kayak silet warung.",
    "uses": [
     "ep05#s1"
-   ],
-   "voice": "Fenrir"
-  },
-  "5eae5e94aa595abd40df": {
-   "character": "bayu",
-   "duration": 3.42,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_ac15da598108fdd2.wav"
-   ],
-   "legacy_file": "line_ac15da598108fdd2.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Aku awasi pintu bangsal. Nanti aku kasih tanda kalau sudah aman.",
-   "uses": [
-    "ep19#s7"
    ],
    "voice": "Fenrir"
   },
@@ -5426,21 +5396,6 @@
    ],
    "voice": "Fenrir"
   },
-  "85309898703537d46e9d": {
-   "character": "udin",
-   "duration": 7.44,
-   "emotion": "worried",
-   "files": [
-    "ep19/line_46a4588f66a25452.wav"
-   ],
-   "legacy_file": "line_46a4588f66a25452.wav",
-   "style": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-   "text": "Tadi lampu toilet padam. Udin balik ke lobi, terus lihat kalian di depan bangsal.",
-   "uses": [
-    "ep19#s7"
-   ],
-   "voice": "Alnilam"
-  },
   "86555157fa90df0c5a27": {
    "character": "iqbal",
    "duration": 5.12,
@@ -5676,21 +5631,6 @@
    ],
    "voice": "Pulcherrima"
   },
-  "8b1b34ade27d7e921dfe": {
-   "character": "udin",
-   "duration": 4.3,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_a49a5346271c0dff.wav"
-   ],
-   "legacy_file": "line_a49a5346271c0dff.wav",
-   "style": "polos, pelan",
-   "text": "Bang, kalau bekas pel, kenapa warnanya merah?",
-   "uses": [
-    "ep19#s3"
-   ],
-   "voice": "Alnilam"
-  },
   "8b8b9bf507fc2739439c": {
    "character": "bayu",
    "duration": 4.38,
@@ -5788,7 +5728,7 @@
   },
   "8dd62c26708200088e2f": {
    "character": "udin",
-   "duration": 4.46,
+   "duration": 4.72,
    "emotion": "worried",
    "files": [
     "ep19/line_a96d8fbd8dc7cc6c.wav"
@@ -5832,21 +5772,6 @@
     "ep07#s1"
    ],
    "voice": "Rasalgethi"
-  },
-  "8f5a28cbfda189988122": {
-   "character": "bayu",
-   "duration": 4.67,
-   "emotion": "scared",
-   "files": [
-    "ep19/line_c958047214b4f615.wav"
-   ],
-   "legacy_file": "line_c958047214b4f615.wav",
-   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, suara hati, pelan dan heboh di dalam kepala",
-   "text": "Jangan panik, Bayu. Penonton lagi naik. Kalau kabur sekarang, citra pemberani hancur.",
-   "uses": [
-    "ep19#s3"
-   ],
-   "voice": "Fenrir"
   },
   "9073761408481a4a839a": {
    "character": "burhan",
@@ -8480,21 +8405,6 @@
    ],
    "voice": "Fenrir"
   },
-  "c8bb8e0d7783a713c9a9": {
-   "character": "udin",
-   "duration": 3.67,
-   "emotion": "normal",
-   "files": [
-    "ep19/line_9700f7b5461f7e2c.wav"
-   ],
-   "legacy_file": "line_9700f7b5461f7e2c.wav",
-   "style": "lambat, menguap",
-   "text": "Udin capek, Bang. Rebahan sebentar, ya.",
-   "uses": [
-    "ep19#s7"
-   ],
-   "voice": "Alnilam"
-  },
   "c9da749c182468baded6": {
    "character": "iqbal",
    "duration": 4.33,
@@ -8931,7 +8841,7 @@
   },
   "d8518333a151cd52daf2": {
    "character": "bayu",
-   "duration": 4.62,
+   "duration": 4.12,
    "emotion": "worried",
    "files": [
     "ep19/line_92492c7adde9cb37.wav"
@@ -9488,21 +9398,6 @@
     "ep11#s7"
    ],
    "voice": "Laomedeia"
-  },
-  "e724bd062cb0a46baa18": {
-   "character": "iqbal",
-   "duration": 4.78,
-   "emotion": "shock",
-   "files": [
-    "ep19/line_be8177e84bc40062.wav"
-   ],
-   "legacy_file": "line_be8177e84bc40062.wav",
-   "style": "berbisik tidak percaya",
-   "text": "Dia tidur. Di rumah sakit angker. Di ranjang pasien.",
-   "uses": [
-    "ep19#s7"
-   ],
-   "voice": "Achird"
   },
   "e73452b6a94f82394b29": {
    "character": "bayu",
