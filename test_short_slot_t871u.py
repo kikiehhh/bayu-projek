@@ -7,7 +7,15 @@ import drama_auto_publish as P
 def _setup(tmp_path, monkeypatch, now_hm):
     meta = tmp_path / "meta"; meta.mkdir()
     for sid, src in (("short_ep14", "ep14"), ("short_ep15", "ep15")):
-        (meta / f"{sid}.json").write_text(json.dumps({"source_episode": src, "description": "x {FULL_URL}"}))
+        short, full = tmp_path / f"{sid}.mp4", tmp_path / f"{src}.mp4"
+        short.write_bytes(b"short")
+        full.write_bytes(b"full")
+        proof = {"voice_identity_policy": P.VI.POLICY, "voice_contract_sha256": P.VI.contract_id(),
+                 "voice_takes_sha256": "f"*64, "voice_identity_lines": 1}
+        (meta / f"{src}.json").write_text(json.dumps({**P.Score.stamp(full), **proof}))
+        (meta / f"{sid}.json").write_text(json.dumps({**P.Score.stamp(short), **proof, "source_episode": src,
+                                                     "description": "x {FULL_URL}"}))
+    monkeypatch.setattr(P, "media_seconds", lambda _: 60.0)
     monkeypatch.setattr(P, "A", tmp_path)
     monkeypatch.setattr(P, "gh", lambda *a, **k: json.dumps({"assets": [{"name": "short_ep14.mp4"}, {"name": "short_ep15.mp4"}]})
                         if a[:2] == ("release", "view") else "")

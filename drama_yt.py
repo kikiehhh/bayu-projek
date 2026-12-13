@@ -79,6 +79,15 @@ def _gemini_line(text, cid):
     """Pre-generated Gemini line (drama_v3_gen_audio.py), resampled to SR. None if missing."""
     import drama_v3_tts as G
     p = G.line_path(cid, text)
+    if os.environ.get("DRAMA_VOICE_LOCKED") == "1":
+        # The coordinator checked the exact per-line register. Independently
+        # recheck the actual bytes/role/style here; no working-cache fallback.
+        import drama_voice_identity as VI
+        approved = VI.REGISTRY["voices"].get(cid, {})
+        voice, persona = approved.get("voice"), approved.get("voice_style")
+        if not any(VI.matches(p, VI.identity(cid, voice, persona, text, delivery))
+                   for delivery in ("normal", "whisper")):
+            return None
     if not p.exists():  # fall back to the archived copies committed with the episode
         import glob
         hits = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "drama_assets", "v3", "audio", "*", p.name))
@@ -96,6 +105,8 @@ def _gemini_line(text, cid):
 
 
 def tts(text, cid, expr="normal", whisper=False):
+    if os.environ.get("DRAMA_VOICE_LOCKED") == "1" and cid != "narrator" and VOICE_ENGINE != "gemini":
+        raise ValueError("Locked episode rendering requires Gemini character voices")
     if VOICE_ENGINE == "gemini" and cid != "narrator":
         y = _gemini_line(text, cid)
         if y is not None:

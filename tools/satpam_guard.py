@@ -21,8 +21,10 @@ from pathlib import Path
 
 if __package__:
     from . import drama_score_policy as Score
+    from . import drama_voice_identity as VI
 else:
     import drama_score_policy as Score
+    import drama_voice_identity as VI
 
 
 def gh(*args, check=True):
@@ -74,7 +76,7 @@ def reserve_counts(tag, published_json):
         if hold.is_file() and not json.loads(hold.read_text()).get("cleared", False):
             break
         data = Score.read_meta(meta)
-        if not Score.current(data):
+        if not (Score.current(data) and VI.current_render(data)):
             break
         if minimum and float(data.get("duration_s") or 0) < minimum:
             break
@@ -82,7 +84,9 @@ def reserve_counts(tag, published_json):
         sid = f"short_{eid}"
         if sid in shorts_done:
             continue
-        if f"{sid}.mp4" in files and Score.current(Score.read_meta(meta_dir / f"{sid}.json")):
+        smeta = Score.read_meta(meta_dir / f"{sid}.json")
+        if (f"{sid}.mp4" in files and smeta.get("source_episode") == eid
+                and Score.current(smeta) and VI.same_render_voice(smeta, data)):
             shorts += 1
         elif f"{eid}_marks.json" in files and (pub_path.parent / "episodes" / f"{eid}.json").is_file():
             refillable += 1

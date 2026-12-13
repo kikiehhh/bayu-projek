@@ -1,0 +1,210 @@
+{
+  "_help": "Satu registri suara untuk SEMUA seri (bayu-projek, nicolas-projek, crossover). tools/sync_shared.sh di tiap repo menimpa voice/voice_style di drama_auto/roster.json dengan isi file ini sebelum produksi, jadi Udin/Nicol/dll bersuara sama di Bayu Vlog dan Kisah Nicol. Ubah suara di SINI saja. Model TTS untuk semua suara drama: gemini-2.5-flash-preview-tts (satu model, jangan dicampur). 'niko' jangan pernah dipakai (duplikat Nicol).",
+  "voices": {
+    "bayu": {
+      "name": "Bayu",
+      "voice": "Fenrir",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh dua, anak kos dan vlogger yang banyak alasan; bicara cepat, santai, logat Jakarta, natural seperti anak muda Indonesia asli."
+    },
+    "darmi": {
+      "name": "Bu Darmi",
+      "voice": "Pulcherrima",
+      "voice_style": "Kamu ibu kos Jawa berumur lima puluh dua tahun yang galak dan berwibawa. Suaramu penuh, matang, rendah dan tegas seperti ibu-ibu yang disegani; TIDAK melengking, TIDAK cempreng, TIDAK menjerit. Bicara natural seperti ibu kos Indonesia asli."
+    },
+    "karto": {
+      "name": "Pak Karto",
+      "voice": "Rasalgethi",
+      "voice_style": "Kamu bapak-bapak Jawa umur hampir enam puluh, santai, kalem, suka bercanda, suaranya agak serak dan hangat. Bicara natural seperti bapak-bapak Indonesia asli."
+    },
+    "dewi": {
+      "name": "Mbak Dewi",
+      "voice": "Laomedeia",
+      "voice_style": "Kamu cewek Indonesia umur dua puluh tiga, anak kos yang kepo dan suka bergosip; ceria, ekspresif, bicara cepat, logat Jakarta, natural seperti cewek Indonesia asli."
+    },
+    "sumi": {
+      "name": "Bu Sumi",
+      "voice": "Callirrhoe",
+      "voice_style": "Kamu ibu-ibu tetangga Indonesia umur empat puluhan akhir yang hobi bergosip; bicara cepat, berbisik-bisik heboh, penuh rasa ingin tahu, ramah tapi lebay. Suara ibu-ibu yang hangat, tidak melengking. Bicara natural seperti orang Indonesia asli."
+    },
+    "gondo": {
+      "name": "Pak Gondo",
+      "voice": "Algenib",
+      "voice_style": "Kamu bapak-bapak juragan kos umur enam puluh yang pelit dan suka pamer; suara berat, agak serak, bicara lambat penuh perhitungan dan sok berwibawa, sesekali tertawa licik pendek. Bicara natural seperti orang Indonesia asli."
+    },
+    "joko": {
+      "name": "Mas Joko",
+      "voice": "Achird",
+      "voice_style": "Kamu driver ojek online Indonesia umur tiga puluh, ramah, sopan dan sabar; bicara santai dengan logat Jawa ringan, nada bersahabat dan sedikit capek. Bicara natural seperti orang Indonesia asli."
+    },
+    "rara": {
+      "name": "Rara",
+      "voice": "Autonoe",
+      "voice_style": "Kamu mahasiswi Indonesia umur dua puluh yang sangat dramatis dan lebay; bicara dengan emosi berlebihan, kadang merengek, kadang berbisik tragis, logat Jakarta. Suara muda dan cerah tapi tidak cempreng. Bicara natural seperti orang Indonesia asli."
+    },
+    "wiryo": {
+      "name": "Mbah Wiryo",
+      "voice": "Enceladus",
+      "voice_style": "Kamu kakek Jawa umur tujuh puluh delapan; suara tua, pelan, sedikit bergetar dan berdesah, bicara lambat dengan logat Jawa medok, sering bingung tapi hangat. Bicara natural seperti orang Indonesia asli."
+    },
+    "bambang": {
+      "name": "Pak RT Bambang",
+      "voice": "Charon",
+      "voice_style": "Kamu ketua RT Indonesia umur lima puluh yang serius dan berwibawa tapi hangat; suara bapak-bapak yang jelas dan mantap, kadang sok resmi dengan nada lucu, kadang panik atau kesal sungguhan. Bukan pembaca pengumuman. Bicara natural seperti orang Indonesia asli."
+    },
+    "asep": {
+      "name": "Kang Asep",
+      "voice": "Sadaltager",
+      "voice_style": "Kamu tukang bakso keliling asal Sunda umur tiga puluh lima; ceria, bersemangat, logat Sunda yang kental ('atuh', 'mah', 'teh'), nada riang dan ramah. Bicara natural seperti orang Indonesia asli."
+    },
+    "doni": {
+      "name": "Doni",
+      "voice": "Orus",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh empat yang maniak gym; suara laki-laki tegas dan bersemangat, bicara mantap seperti pelatih, logat Jakarta santai. Bicara natural seperti orang Indonesia asli."
+    },
+    "ucup": {
+      "name": "Ucup",
+      "voice": "Umbriel",
+      "voice_style": "Kamu cowok Indonesia umur dua puluh satu, gamer yang kalem dan santai; bicara pelan dan agak malas tapi tetap hidup: ada naik-turun nada, jeda alami, nada menyindir yang lucu dan senyum di suara. Jangan monoton. Bicara natural seperti anak muda Indonesia asli."
+    },
+    "ratna": {
+      "name": "Bu Ratna",
+      "voice": "Gacrux",
+      "voice_style": "Kamu ibu sosialita Indonesia umur lima puluh yang elegan dan suka pamer; suara matang, anggun dan lembut, bicara pelan dengan gaya manja, sesekali menyelipkan kata bahasa Inggris. Bicara natural seperti orang Indonesia asli."
+    },
+    "tole": {
+      "name": "Tole",
+      "voice": "Leda",
+      "voice_style": "Kamu anak laki-laki Indonesia umur delapan tahun; suara anak kecil yang ceria, polos dan cepat, banyak bertanya, nada tinggi alami seperti bocah, logat Jawa ringan. Bicara natural seperti orang Indonesia asli."
+    },
+    "tari": {
+      "name": "Tari",
+      "voice": "Sulafat",
+      "voice_style": "Kamu gadis desa Jawa umur sembilan belas yang polos dan sopan; suara lembut dan hangat, bicara pelan dengan logat Jawa medok, sedikit malu-malu. Bicara natural seperti orang Indonesia asli."
+    },
+    "kevin": {
+      "name": "Kevin",
+      "voice": "Zubenelgenubi",
+      "voice_style": "Kamu influencer Indonesia umur dua puluh tiga yang sok keren dan narsis; bicara santai, pelan, penuh gaya, logat Jakarta gaul, sedikit meremehkan. Bicara natural seperti orang Indonesia asli."
+    },
+    "harjo": {
+      "name": "Pak Harjo",
+      "voice": "Iapetus",
+      "voice_style": "Kamu bapak-bapak Jawa umur lima puluh enam, pensiunan pegawai kelurahan yang gengsian tapi baik hati; suara rendah, tenang, sedikit keras kepala, logat Jawa ringan. Bicara natural seperti orang Indonesia asli."
+    },
+    "ningsih": {
+      "name": "Bu Ningsih",
+      "voice": "Kore",
+      "voice_style": "Kamu ibu pemilik warung Indonesia umur lima puluh tahun yang cerewet dan tegas soal uang; suara jelas, tegas, sedikit meninggi kalau kesal, ngomel dengan irama hidup, natural seperti ibu-ibu warung Jawa-Indonesia asli."
+    },
+    "ujang": {
+      "name": "Kang Ujang",
+      "voice": "Puck",
+      "voice_style": "Kamu kurir paket pria Indonesia umur dua puluh delapan asal Sunda; ramah, cepat bicara, sedikit terburu-buru, logat Sunda ringan (nya, atuh, mah). Suara ceria dan natural seperti orang Indonesia asli."
+    },
+    "udin": {
+      "name": "Udin",
+      "voice": "Alnilam",
+      "voice_style": "Kamu cowok Indonesia sembilan belas tahun yang badannya gemuk bulat; suaramu SANGAT BERAT, BULAT dan MENGGEMA seperti bicara dari dalam galon air, tempo lambat dan polos, sedikit lemot, logat Jawa ringan. Tetap seperti manusia yang sedang berakting: nada naik-turun polos dan lucu, kaget dan senang terdengar jelas, tidak kaku, tidak datar."
+    },
+    "suzuki": {
+      "name": "Mas Suzuki",
+      "voice": "Sadachbia",
+      "voice_style": "Kamu cowok Madura dua puluh tujuh tahun, sopir angkot yang ramah dan heboh. Bicara bahasa Indonesia dengan logat Madura yang kental dan RITME KHAS MADURA: beberapa kata diucapkan pelan dan dipanjangkan (misalnya 'Coooong...', 'engkoook...'), lalu tiba-tiba disambung cepat nyerocos; tekanan suku kata tegas dan menghentak; tempo berubah-ubah di dalam satu kalimat. Kata 'Cong', 'engkok', 'bâ'na', 'la', 'ma'' diucapkan alami. Ceria, hidup, seperti orang Madura asli yang lagi ngobrol di jalan. Suara manusia natural dan hangat, tidak dibuat-buat, tidak datar, tidak seperti robot."
+    },
+    "kunti": {
+      "name": "Hantu Gedung Tua",
+      "voice": "Vindemiatrix",
+      "voice_style": "Kamu hantu perempuan di gedung tua yang sebenarnya pemalu dan ramah; suaramu lembut, sedikit serak dan berbisik, kadang malu-malu, kadang tertawa kecil hihihi yang lucu; emosimu terdengar jelas (sedih, senang, kaget). Tetap jelas terdengar, seperti manusia yang sedang berakting, bukan efek suara."
+    },
+    "nicol": {
+      "name": "Nicol",
+      "voice": "Algieba",
+      "voice_style": "Cowok Jakarta umur 30, suara berat agak serak, santai, humor kering."
+    },
+    "sarah": {
+      "name": "Sarah",
+      "voice": "Despina",
+      "voice_style": "Perempuan Indonesia umur 27, lembut dan tegas, nada hangat."
+    },
+    "ucil": {
+      "name": "Ucil",
+      "voice": "Zephyr",
+      "voice_style": "Kamu anak laki-laki Indonesia umur sembilan tahun yang jail dan licik; suara anak kecil yang lincah, cepat, nakal, suka cekikikan dan berbisik saat merencanakan sesuatu, nada tinggi alami seperti bocah, logat Jakarta. Bicara natural seperti anak Indonesia asli."
+    },
+    "naya": {
+      "name": "Naya",
+      "voice": "Erinome",
+      "voice_style": "Kamu anak perempuan Indonesia umur delapan tahun yang sangat pintar dan percaya diri; suara anak kecil yang jernih, cepat, rapi dan tegas seperti guru kecil, sedikit sok tahu tapi manis, intonasi hidup. Bicara natural seperti anak Indonesia asli."
+    },
+    "bejo": {
+      "name": "Bejo",
+      "voice": "Achernar",
+      "voice_style": "Kamu anak laki-laki Indonesia umur tujuh tahun yang polos, lugu dan lamban nyambung; suara anak kecil yang lembut, agak lambat, sering ragu dan bingung dengan nada naik di akhir kalimat, kadang kaget lalu tertawa lucu. Bicara natural seperti anak Indonesia asli."
+    },
+    "sastro": {
+      "name": "Mbah Sastro",
+      "voice": "Algieba",
+      "voice_style": "Kamu kakek Jawa Indonesia umur tujuh puluh lima tahun, mantan guru; suara tua yang serak dan hangat, agak lambat dan bergetar halus, kadang setengah berteriak karena pendengaran kurang, ramah dan lucu. Bicara natural seperti kakek Indonesia asli."
+    },
+    "inem": {
+      "name": "Nek Inem",
+      "voice": "Despina",
+      "voice_style": "Kamu nenek Jawa Indonesia umur tujuh puluh tahun penjual jamu; suara perempuan tua yang serak, tegas, blak-blakan, cepat naik nada kalau kesal tapi hangat kalau bicara ke cucu. Bicara natural seperti nenek Indonesia asli."
+    },
+    "burhan": {
+      "name": "Pak Burhan",
+      "voice": "Schedar",
+      "voice_style": "Bapak satpam umur 55, suara berat, ramah dan agak mengantuk."
+    },
+    "dedi": {
+      "name": "Om Dedi",
+      "voice": "Enceladus",
+      "voice_style": "Om Indonesia umur 40, humoris dan bijak, santai."
+    },
+    "petugas": {
+      "name": "Petugas",
+      "voice": "Charon",
+      "voice_style": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari."
+    },
+    "iqbal": {
+      "name": "Iqbal",
+      "voice": "Achird",
+      "voice_style": "Kamu cowok Indonesia delapan belas tahun, anak gamer kompleks perumahan yang ceria, ramah dan pintar; suara remaja cowok yang ringan dan jernih, tempo cepat dan bersemangat seperti sedang main game, gampang kaget dan suara melonjak tinggi kalau takut, logat Jakarta santai. Bicara natural seperti orang Indonesia asli, hidup, tidak datar, tidak seperti robot.",
+      "_decided": "2026-12-09: Iqbal never spoke in a published episode (Bayu ep01-ep15 + Shorts, old voice bank), so PR #40's Achird is kept and the registry follows it (was Puck, shared with Ujang)."
+    },
+    "niko": {
+      "name": "Nicol",
+      "voice": "Aoede",
+      "voice_style": "Betawi kental dengan tempo cepat saat bicara batin."
+    },
+    "jago": {
+      "name": "Bang Jago",
+      "voice": "Orus",
+      "voice_style": "Cowok Jakarta umur lima puluhan, suara berat dalam, bicara pelan dan berwibawa, jeda panjang, humor kering."
+    },
+    "kardi": {
+      "name": "Kardi",
+      "voice": "Sadaltager",
+      "voice_style": "Cowok umur empat puluhan, suara ramah dan heboh, cepat, logat Jawa-Jakarta, suka tertawa."
+    },
+    "suster_ngesot": {
+      "name": "Suster Ngesot",
+      "voice": "Gacrux",
+      "voice_style": "Kamu hantu suster perempuan yang menyeramkan; suara serak, dingin dan berbisik menyeret tiap kata dengan jeda panjang, kadang tiba-tiba membentak keras. Pelan, menggema, membuat merinding. Bukan lucu, bukan ramah."
+    },
+    "hantu_dokter": {
+      "name": "Hantu Dokter Jaga",
+      "voice": "Charon",
+      "voice_style": "Kamu hantu dokter laki-laki tua yang menyeramkan; suara berat, dalam, dingin dan datar seperti dokter yang lelah, bicara sangat pelan dengan jeda panjang, lalu membentak menggema di kata terakhir. Membuat merinding, tidak lucu."
+    },
+    "allyss": {
+      "name": "Allyss",
+      "voice": "Vindemiatrix",
+      "voice_style": "Perempuan muda Indonesia. Suara lembut, halus, hangat dan jernih, volume pelan tapi artikulasi jelas, tanpa berbisik. Bahasa sehari-hari aku-kamu. Saat cuek, jawab pendek dengan jeda kecil, tetap lembut tanpa ketus. Saat penasaran tempo sedikit lebih cepat, intonasi naik tipis dan terdengar senyum kecil, tanpa meninggikan volume."
+    }
+  },
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "never_cast": [
+    "niko"
+  ]
+}

@@ -6,12 +6,14 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import drama_auto_number as EN
+import drama_voice_identity as VI
 from tools import drama_score_policy as Score
 
 ROOT = Path(__file__).resolve().parent
@@ -71,6 +73,20 @@ def record_publish_hold(episode: str, report_path: Path) -> None:
     tmp.replace(path)
 
 
+def production_meta_current(meta, medium=None):
+    """Standard releases require both no-legacy score and locked cast evidence."""
+    return VI.current_render(meta) and Score.current(meta, medium)
+
+
+def short_meta_current(sid, meta, meta_dir):
+    src = meta.get("source_episode")
+    if not isinstance(src, str) or not re.fullmatch(r"ep[0-9]+", src) or sid != "short_" + src:
+        return False
+    parent = Score.read_meta(Path(meta_dir) / f"{src}.json")
+    return (production_meta_current(meta) and production_meta_current(parent)
+            and VI.same_render_voice(meta, parent))
+
+
 def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
     """Sorted episode ids that have queue video + meta and are not yet published.
 
@@ -86,7 +102,7 @@ def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
         if f"{epid}.mp4" not in assets or epid in done or EN.is_withdrawn(epid):
             continue
         base = base_episode_id(epid)
-        if not Score.current(Score.read_meta(m)):
+        if not production_meta_current(Score.read_meta(m)):
             continue
         if has_publish_hold(meta_dir, base):
             continue
@@ -218,9 +234,9 @@ def attempt_upload(ep, assets, w, publish_main=None, *, publish_at=None) -> str:
     pats = ["-p", f"{ep}.mp4"] + (["-p", f"{ep}_thumb.png"] if f"{ep}_thumb.png" in assets else [])
     gh("release", "download", QUEUE_TAG, *pats, "-D", str(w), "--clobber")
     video = w / f"{ep}.mp4"
-    if not Score.current(Score.read_meta(A / "meta" / f"{ep}.json"), video):
+    if not production_meta_current(Score.read_meta(A / "meta" / f"{ep}.json"), video):
         record_publish_hold(ep, w / "__missing_score_report.json")
-        raise SystemExit(f"{ep}: queue video does not match current no-legacy-score render; not uploading.")
+        raise SystemExit(f"{ep}: queue video lacks current score and locked voice proof; not uploading.")
     # t790u: vision reviewer after satpam, before every upload (including scheduled GHA slots)
     try:
         cfg = json.loads((A / "config.json").read_text())
@@ -315,7 +331,7 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
     cands = sorted(m.stem for m in (A / "meta").glob("short_ep*.json")
                    if f"{m.stem}.mp4" in assets and m.stem not in done and not EN.is_withdrawn(m.stem)
-                   and Score.current(Score.read_meta(m)))
+                   and short_meta_current(m.stem, Score.read_meta(m), A / "meta"))
     if want.startswith("short_"):
         cands = [c for c in cands if c == want]
     cands = [c for c in cands if json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode") in urls]
@@ -343,10 +359,12 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
         return 0
     sid = cands[0]
     meta = json.loads((A / "meta" / f"{sid}.json").read_text())
+    if not short_meta_current(sid, meta, A / "meta"):
+        raise SystemExit(f"{sid}: source voice proof changed; not uploading.")
     meta["description"] = meta["description"].replace("{FULL_URL}", urls[meta["source_episode"]])
     short_video = w / f"{sid}.mp4"
     gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
-    if not Score.current(meta, short_video) or not 56.9 <= media_seconds(short_video) <= 63.2:
+    if not production_meta_current(meta, short_video) or not 56.9 <= media_seconds(short_video) <= 63.2:
         # Recut only from the verified, current full, never from a piano-bearing master.
         from drama_auto_short import make_short
         source = meta["source_episode"]
@@ -354,7 +372,7 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
         marks = w / f"{source}_marks.json"
         script = json.loads((A / "episodes" / f"{source}.json").read_text())
         gh("release", "download", QUEUE_TAG, "-p", full.name, "-p", marks.name, "-D", str(w), "--clobber")
-        if not Score.current(Score.read_meta(A / "meta" / f"{source}.json"), full):
+        if not production_meta_current(Score.read_meta(A / "meta" / f"{source}.json"), full):
             raise SystemExit(f"{sid}: no verified current full for Short recut; not uploading.")
         meta["window"] = make_short(script, EN.public_eps_number(source, cfg=cfg, pub=pub),
                                     full, marks, short_video)
@@ -390,7 +408,7 @@ def replace_live(cfg, pub, epid, asset_name, ev) -> int:
     if not video.exists():
         raise SystemExit(f"replace: failed to download {asset_name}")
     asset_meta = Score.read_meta(A / "meta" / f"{Path(asset_name).stem}.json")
-    if not Score.current(asset_meta, video):
+    if not production_meta_current(asset_meta, video):
         raise SystemExit(f"replace: {asset_name} does not match the verified no-legacy-score render.")
     gaps = QA.silence_scan(video, min_gap=QA.SILENCE_MAX_GAP)
     if gaps:

@@ -282,6 +282,7 @@ def _bank_take(cid, text, bank_dir):
 def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None, model_env=None):
     """Move failing takes to rejected/, regenerate with a stronger acting prompt (bounded), return #requests used."""
     import drama_keys
+    import drama_voice_identity as VI
     budget = TH["regen_requests_max"] if budget is None else budget
     rej = Path(audio_dir) / "rejected"
     rej.mkdir(parents=True, exist_ok=True)
@@ -299,9 +300,14 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
             continue
         cid, text = line["who"], line["text"]
         character = roster.get(cid) or {}
-        bank = None if G.protected_phrase(text) else _bank_take(cid, text, os.environ.get("DRAMA_VOICE_BANK"))
         direction = (line.get("dir") or "").strip()
+        expected = VI.identity(cid, character.get("voice"), character.get("voice_style"),
+                               text, G.delivery_class(direction))
+        # Preserve the explicit normal/whisper register; strengthening acting
+        # must not introduce a different timbre or cast/style.
         direction = f"{direction}. {EMO_DIR.get(line.get('emo'), '')}. {STRONG_DIR}".strip(". ")
+        if G.delivery_class(direction) != expected["delivery"]:
+            direction = line.get("dir") or ""
         path = G.line_path(cid, text)
         original_cache = G.CACHE
         # An isolated cache requests a fresh take and keeps the current WAV available
@@ -310,24 +316,17 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
             G.CACHE = Path(staging)
             try:
                 candidate = G.line_path(cid, text)
-                if bank:
-                    shutil.copy2(bank, candidate)
-                else:
-                    G.gen_lines(cid, character.get("voice"), character.get("voice_style", ""),
-                                [(text, direction)], keyvars=keys, max_per_req=1, log=log,
-                                _no_retry=True)
-                    used += 1
-                if not candidate.is_file():
+                G.gen_lines(cid, character.get("voice"), character.get("voice_style", ""),
+                            [(text, direction)], keyvars=keys, max_per_req=1, log=log,
+                            _no_retry=True, identity_lock=True)
+                used += 1
+                if not VI.matches(candidate, expected):
                     log(f"  producer: {cid} replacement failed; previous take kept")
                     continue
                 archive = Path(audio_dir) / path.name
-                for label, src in (("working", path), ("archive", archive)):
-                    if src.is_file():
-                        stamp = time.time_ns()
-                        shutil.copy2(src, rej / f"{src.stem}.{stamp}.{label}.producer.wav")
-                path.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(candidate, path)
-                shutil.copy2(candidate, archive)
+                if not (VI.copy_verified(candidate, path, expected) and
+                        VI.copy_verified(candidate, archive, expected)):
+                    raise RuntimeError(f"kunci suara: gagal menyimpan pengganti {cid}")
                 log(f"  producer: {cid} replacement ready for review")
             finally:
                 G.CACHE = original_cache

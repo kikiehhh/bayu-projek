@@ -2,6 +2,7 @@
 """Unit tests for drama_auto_publish candidate selection and skip-and-continue."""
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +14,12 @@ def _meta(tmp: Path, *ids: str) -> Path:
     d = tmp / "meta"
     d.mkdir()
     for i in ids:
-        (d / f"{i}.json").write_text("{}", encoding="utf-8")
+        asset = tmp / f"{i}.mp4"
+        asset.write_bytes(b"fixture")
+        meta = {**P.Score.stamp(asset), "voice_identity_policy": P.VI.POLICY,
+                "voice_contract_sha256": P.VI.contract_id(), "voice_takes_sha256": "f"*64,
+                "voice_identity_lines": 1}
+        (d / f"{i}.json").write_text(json.dumps(meta), encoding="utf-8")
     return d
 
 

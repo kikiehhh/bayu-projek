@@ -71,7 +71,12 @@ def _keep_take(p):
         return
     rej = p.parent / "rejected"
     rej.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(p), str(rej / f"{p.stem}.{int(_tm.time() * 1000)}{p.suffix}"))
+    proof = p.with_name(p.name + ".voice.json")
+    if proof.is_file():
+        import drama_voice_identity as VI
+        VI.archive_previous(p)
+    else:
+        shutil.move(str(p), str(rej / f"{p.stem}.{_tm.time_ns()}{p.suffix}"))
 
 
 # Pronunciation rules apply only to synthesis, never subtitles or scripts.
@@ -418,11 +423,19 @@ def split_mismatches(parts, lines, scores=None):
 
 
 def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_API_KEY_3"), max_per_req=7, log=print,
-              _no_retry=False, _accept_low=False):
+              _no_retry=False, _accept_low=False, identity_lock=False):
     """Generate only the MISSING lines of one character, in chunks of <= max_per_req lines per
     request. Each take is split by silences; if any piece does not match its text (Whisper),
     the take is re-split with Whisper word alignment. Returns list of (text, status, score)."""
     CACHE.mkdir(parents=True, exist_ok=True)
+    if identity_lock:
+        import drama_voice_identity as VI
+        VI.check(cid, voice, persona)
+        for t, d in items:
+            p = line_path(cid, t)
+            expected = VI.identity(cid, voice, persona, t, delivery_class(d))
+            if p.is_file() and not VI.matches(p, expected):
+                VI.archive_previous(p)
     todo = [(t, d) for t, d in items if not line_path(cid, t).exists()]
     out = [(t, "cached", None) for t, d in items if line_path(cid, t).exists()]
     # Delivery isolation: a whisper instruction in a shared prompt bleeds onto the following lines
@@ -439,6 +452,10 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
         dirs = [d for _, d in ch]
         spoken = [spoken_text(t) for t in lines]
         guide = _CONTINUOUS
+        if identity_lock:
+            guide += (" Untuk semua kalimat, pertahankan identitas pengisi suara, warna suara, usia, aksen "
+                      "dan rentang nada alami sesuai profil tetap di awal. Arahan per kalimat hanya mengatur "
+                      "akting, emosi, tempo dan volume; jangan menirukan atau berganti ke pengisi suara lain.")
         if spoken != lines:
             guide += " Ucapkan susterngesot sebagai satu bunyi sambung, tanpa jeda di tengah."
         if cls == "normal":
@@ -453,11 +470,27 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             prompt = (f"{persona} {reg} {guide} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
                       f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
                       "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(spoken))
-        raw = CACHE / f"raw_{hashlib.sha1(f'{voice}|{prompt}'.encode()).hexdigest()[:16]}.wav"
+        raw_key = f"{VI.POLICY}|{VI.MODEL}|{cid}|{voice}|{prompt}" if identity_lock else f"{voice}|{prompt}"
+        raw = CACHE / f"raw_{hashlib.sha1(raw_key.encode()).hexdigest()[:16]}.wav"
+        if identity_lock:
+            raw_proof = dict(policy=VI.POLICY, provider="gemini", model=VI.MODEL, character=cid,
+                             voice=voice, prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest())
+            if raw.is_file() and not VI.matches(raw, raw_proof):
+                VI.archive_previous(raw)
         if not raw.exists():
-            ok = tts_rotate(prompt, voice, str(raw), keyvars, log=log)
+            # Stage Gemini bytes first so interrupted writes never become a cached response.
+            if identity_lock:
+                import tempfile
+                with tempfile.TemporaryDirectory(dir=CACHE) as work:
+                    received = Path(work) / "gemini.wav"
+                    ok = tts_rotate(prompt, voice, str(received), keyvars, log=log, locked_model=VI.MODEL)
+                    if ok:
+                        VI.bind(received, raw_proof)
+                        ok = VI.copy_verified(received, raw, raw_proof)
+            else:
+                ok = tts_rotate(prompt, voice, str(raw), keyvars, log=log)
             if not ok:
-                if edge_enabled():
+                if not identity_lock and edge_enabled():
                     # t859u: every Gemini model/key is out of quota -> free Edge TTS, one line per request,
                     # FLAGGED in fallback_lines.json so the next run with Gemini quota re-voices it.
                     for t, d in ch:
@@ -531,7 +564,18 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
                 continue
             if v is not None and v < QA.ASR_MIN:
                 log(f"  {cid}: ASR warning ({v:.2f} < {QA.ASR_MIN}), accepting (volume/duration OK): {t[:40]!r}")
-            _write(line_path(cid, t), p)
+            line = line_path(cid, t)
+            if identity_lock:
+                import tempfile
+                with tempfile.TemporaryDirectory(dir=CACHE) as work:
+                    fresh = Path(work) / line.name
+                    _write(fresh, p)
+                    expected = VI.identity(cid, voice, persona, t, delivery_class(d))
+                    VI.bind(fresh, expected)
+                    if not VI.copy_verified(fresh, line, expected):
+                        raise RuntimeError(f"kunci suara: gagal menyimpan bukti untuk {cid}")
+            else:
+                _write(line, p)
             out.append((t, "generated", round(v, 2)))
     # isolated retry (one line per request); up to 3 extra attempts, rotates keys, never writes bad audio
     if redo and not _no_retry:
@@ -548,7 +592,7 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             ordered_keys = retry_keys[offset:] + retry_keys[:offset]
             # Keep the existing single-line verification and cap; never publish a rejected take.
             more = gen_lines(cid, voice, persona, left, keyvars=ordered_keys, max_per_req=1, log=log, _no_retry=True,
-                             _accept_low=attempt == 2)
+                             _accept_low=attempt == 2, identity_lock=identity_lock)
             out += [o for o in more if o[1] not in ("whispered_discarded", "qa_rejected", "failed", "asr_rejected")]
             have = {o[0] for o in out if line_path(cid, o[0]).exists()}
             left = [(t, d) for t, d in left if t not in have]
@@ -581,8 +625,8 @@ def tts_models():
     return out
 
 
-def _refresh_dead_keys(keyvars):
-    live_models = [m for m in tts_models() if m not in DEAD_MODELS]
+def _refresh_dead_keys(keyvars, models=None):
+    live_models = [m for m in (models or tts_models()) if m not in DEAD_MODELS]
     for kv in keyvars:
         if all((m, kv) in DEAD_PAIRS for m in live_models):
             DEAD_KEYS.add(kv)
@@ -600,13 +644,14 @@ def _load_cooldowns():
 _COOLDOWNS_LOADED = []
 
 
-def tts_rotate(prompt, voice, out_wav, keyvars, log=print, _sleep=time.sleep):
+def tts_rotate(prompt, voice, out_wav, keyvars, log=print, _sleep=time.sleep, locked_model=None):
     """Walk the full pool before retrying temporary failures once."""
     import drama_keys
     if not _COOLDOWNS_LOADED:
         _COOLDOWNS_LOADED.append(1)
         _load_cooldowns()
-    pending = [(m, k) for m in tts_models() for k in keyvars
+    models = (locked_model,) if locked_model else tts_models()
+    pending = [(m, k) for m in models for k in keyvars
                if k not in DEAD_KEYS and (m, k) not in DEAD_PAIRS]
     for attempt in range(2):
         retry = []
@@ -632,7 +677,7 @@ def tts_rotate(prompt, voice, out_wav, keyvars, log=print, _sleep=time.sleep):
             break
         _sleep(max(delay for _, _, delay in retry))
         pending = [(m, k) for m, k, _ in retry]
-    _refresh_dead_keys(keyvars)
+    _refresh_dead_keys(keyvars, models)
     return False
 
 

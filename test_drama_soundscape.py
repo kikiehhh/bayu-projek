@@ -228,7 +228,8 @@ class SoundscapeTests(unittest.TestCase):
             names = {"ep02.mp4","ep02_marks.json","short_ep02.mp4"}
             sd = ast.parse((HERE / "tools" / "satpam_guard.py").read_text())
             sd.body = [node for node in sd.body if isinstance(node, ast.FunctionDef) and node.name == "reserve_counts"]
-            env = dict(Path=Path, json=json, Score=Score, gh=lambda *a: json.dumps(
+            import drama_voice_identity as VI
+            env = dict(Path=Path, json=json, Score=Score, VI=VI, gh=lambda *a: json.dumps(
                 {"assets": [{"name": n, "size": 1} for n in names]}))
             exec(compile(sd, "satpam_guard.py", "exec"), env)
             status = env["reserve_counts"]
@@ -236,17 +237,23 @@ class SoundscapeTests(unittest.TestCase):
             fake = w / "ep02.mp4"
             fake.write_bytes(b"current")
             old.write_text(json.dumps({"duration_s": 340, **Score.stamp(fake)}))
+            self.assertEqual(status("demo", ledger), (0, 0, 0, 5))
+            proof = dict(voice_identity_policy=VI.POLICY, voice_contract_sha256=VI.contract_id(),
+                         voice_takes_sha256="f"*64, voice_identity_lines=1)
+            old.write_text(json.dumps({"duration_s": 340, **Score.stamp(fake), **proof}))
             self.assertEqual(status("demo", ledger), (1, 0, 0, 5))
             (w / "episodes").mkdir()
             (w / "episodes" / "ep02.json").touch()
             self.assertEqual(status("demo", ledger), (1, 0, 1, 5))
-            (directory / "short_ep02.json").write_text(json.dumps(Score.stamp(fake)))
+            (directory / "short_ep02.json").write_text(json.dumps(
+                {**Score.stamp(fake), **proof, "source_episode":"ep02"}))
             self.assertEqual(status("demo", ledger), (1, 1, 0, 5))
             self.assertEqual(json.loads(ledger.read_text()), previous)
             pub = ast.parse((HERE / "drama_auto_publish.py").read_text())
-            fs = {"ready_episode_ids", "base_episode_id", "publish_hold_path", "has_publish_hold"}
+            fs = {"ready_episode_ids", "base_episode_id", "publish_hold_path", "has_publish_hold",
+                  "production_meta_current"}
             pub.body = [node for node in pub.body if isinstance(node, ast.FunctionDef) and node.name in fs]
-            ex = dict(Path=Path, Score=Score, EN=SimpleNamespace(is_withdrawn=lambda _:False), json=json,
+            ex = dict(Path=Path, Score=Score, VI=VI, EN=SimpleNamespace(is_withdrawn=lambda _:False), json=json,
                       _REPLACED_SUFFIXES=("_fixed",))
             exec(compile(pub, "publisher.py", "exec"), ex)
             self.assertEqual(ex["ready_episode_ids"](directory, names, {"ep01"}), ["ep02"])

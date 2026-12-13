@@ -25,7 +25,7 @@ from pathlib import Path
 from pathlib import Path as _P_
 import drama_auto_number as EN
 from tools import drama_score_policy as Score
-from drama_auto_publish import has_publish_hold, publish_hold_path
+from drama_auto_publish import has_publish_hold, publish_hold_path, production_meta_current, short_meta_current
 import human_outro
 import drama_satpam as SP  # noqa: E402
 import title_pool
@@ -50,7 +50,12 @@ def _keep_take(p):
         return
     rej = p.parent / "rejected"
     rej.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(p), str(rej / f"{p.stem}.{int(_tm.time() * 1000)}{p.suffix}"))
+    proof = p.with_name(p.name + ".voice.json")
+    if proof.is_file():
+        import drama_voice_identity as VI
+        VI.archive_previous(p)
+    else:
+        shutil.move(str(p), str(rej / f"{p.stem}.{_tm.time_ns()}{p.suffix}"))
 
 
 def log(*a):
@@ -491,27 +496,28 @@ def voices_stage(epid, ep, roster, cfg, budget):
     dest = AUDIO / epid
     dest.mkdir(parents=True, exist_ok=True)
     by = lines_by_char(ep)
-    import drama_voice_bank as VB
-    try:   # t859u: rebuild the bank index every run so lines made in earlier runs are reusable at once
-        VB.build()
-    except Exception as exc:  # noqa
-        log(f"  voice bank rebuild skipped: {type(exc).__name__}")
-    bank = VB.load_manifest()
-    # restore archived lines into the working cache
+    import drama_voice_identity as VI
+    VI_contract = {}
     for cid, items in by.items():
+        character = roster.get(cid) or {}
         for t, direction in items:
-            p = G.line_path(cid, t)
-            archived = dest / p.name
-            if not p.exists() and archived.is_file():
-                G.CACHE.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(archived, p)
-            elif not p.exists() and not G.protected_phrase(t):
-                try:
-                    if VB.restore(cid, roster[cid]["voice"], t, direction, p,
-                                  audio=AUDIO, manifest=bank, exclude_ep=epid):
-                        log(f"  voice bank: reused {cid}")
-                except OSError as exc:
-                    log(f"  voice bank unavailable: {type(exc).__name__}")
+            expected = VI.identity(cid, character.get("voice"), character.get("voice_style"),
+                                   t, G.delivery_class(direction))
+            previous = VI_contract.setdefault((cid, t), expected)
+            if previous != expected:
+                raise ValueError(f"kunci suara: {cid} memakai teks sama untuk dua register")
+    bank = VI.bank_index(AUDIO)
+    # Incomplete proof or an old voice is kept for review, never relabeled.
+    for (cid, t), expected in VI_contract.items():
+        p = G.line_path(cid, t)
+        if VI.matches(p, expected):
+            continue
+        if p.is_file():
+            VI.archive_previous(p)
+        archived = dest / p.name
+        if not VI.copy_verified(archived, p, expected) and not G.protected_phrase(t):
+            if VI.from_bank(bank, p, expected, exclude=dest):
+                log(f"  voice bank: bukti suara cocok; reused {cid}")
     # ASR re-check of every finished line (BT-40): the wav must say ITS line, not a neighbour's.
     alone = {c for c, _, _ in asr_check(epid, by, dest, G, log)}
     # Voice QA on lines already on disk: reject whisper-bleed, hiss, or too-long takes (never keep bad audio)
@@ -541,13 +547,13 @@ def voices_stage(epid, ep, roster, cfg, budget):
             continue
         # A zero cap lets the current episode finish on any remaining key.
         left = len(missing) if budget == 0 else budget - len(getattr(G, "SUCCESS", G.REQUESTS))
-        if left <= 0 or (len(G.DEAD_KEYS) >= len(keys) and not G.edge_enabled()):
+        if left <= 0 or len(G.DEAD_KEYS) >= len(keys):
             log(f"  quota/budget exhausted; {cid}: {len(missing)} lines wait for the next run")
             break
         take = missing[: left * 7]
         voice, persona = roster[cid]["voice"], roster[cid]["voice_style"]
         log(f"  {cid} ({voice}): generating {len(take)} of {len(missing)} missing lines")
-        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=1 if cid in alone else int(cfg.get("tts_lines_per_request", 7)), log=log)
+        res = G.gen_lines(cid, voice, persona, take, keyvars=tuple(keys), max_per_req=1 if cid in alone else int(cfg.get("tts_lines_per_request", 7)), log=log, identity_lock=True)
         report[cid] = res
     # archive (committed) + count missing
     missing_total, low = 0, []
@@ -556,9 +562,12 @@ def voices_stage(epid, ep, roster, cfg, budget):
         nm = (roster.get(cid) or {}).get("name") or cid
         for k, (t, _) in enumerate(items, 1):
             p = G.line_path(cid, t)
-            if p.exists():
-                if not (dest / p.name).exists():
-                    shutil.copy2(p, dest / p.name)
+            expected = VI_contract[(cid, t)]
+            archive = dest / p.name
+            if VI.matches(p, expected):
+                if not VI.matches(archive, expected) or VI.sha256(archive) != VI.sha256(p):
+                    if not VI.copy_verified(p, archive, expected):
+                        raise RuntimeError(f"kunci suara: bukti arsip gagal untuk {cid}")
                 st = status_of.get((cid, t), "bank/cache")
                 log(f"  {nm} suara {k}/{len(items)} OK ({st})")
             else:
@@ -580,6 +589,24 @@ def voices_stage(epid, ep, roster, cfg, budget):
 
 
 # ------------------------------------------------------------------ render + QA + thumbnail
+def episode_voice_proof(ep, roster, G):
+    import drama_voice_identity as VI
+    records = []
+    for cid, items in lines_by_char(ep).items():
+        character = roster.get(cid) or {}
+        for t, d in items:
+            expected = VI.identity(cid, character.get("voice"), character.get("voice_style"),
+                                   t, G.delivery_class(d))
+            p = G.line_path(cid, t)
+            if not VI.matches(p, expected):
+                raise ValueError(f"kunci suara: {cid} belum punya rekaman dengan identitas terverifikasi")
+            records.append(dict(expected, wav_sha256=VI.sha256(p)))
+    import hashlib
+    signature = hashlib.sha256(json.dumps(records, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return dict(voice_identity_policy=VI.POLICY, voice_contract_sha256=VI.contract_id(),
+                voice_takes_sha256=signature, voice_identity_lines=len(records))
+
+
 def ffprobe_dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
                                 capture_output=True, text=True).stdout.strip() or 0)
@@ -689,7 +716,7 @@ class SatpamHold(RuntimeError):
         self.reasons = reasons
 
 
-def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True):
+def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True, voice_proof=None):
     try:   # Short/Reel cut from the funny moment (no TTS); failure must never block the episode
         import drama_auto_short as SH
         sp = OUT / f"short_{out_id}.mp4"
@@ -703,6 +730,7 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
                      tags=list(dict.fromkeys(["Shorts"] + list(_SER.info(cfg)["series_tags"])[:1] + ["kartun lucu", "komedi indonesia"]
                                              + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
                      playlist=_SER.info(cfg)["short_playlist"], window=info)
+        smeta.update(voice_proof or {})
         smeta.update(Score.stamp(sp))
         jsave(A / "meta" / f"{sid}.json", smeta)
         return sp
@@ -714,7 +742,7 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
 def refill_shorts(assets, pub, cfg):
     published = {row["episode_id"] for row in pub.get("videos", [])}
     ready = {Path(name).stem for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
-             and Score.current(Score.read_meta(A / "meta" / f"{Path(name).stem}.json"))}
+             and short_meta_current(Path(name).stem, Score.read_meta(A / "meta" / f"{Path(name).stem}.json"), A / "meta")}
     available = int(cfg.get("max_short_backlog", 10)) - len(ready - published)
     if available <= 0:
         return
@@ -730,7 +758,7 @@ def refill_shorts(assets, pub, cfg):
                 or has_publish_hold(A / "meta", epid)):
             continue
         source_meta = Score.read_meta(A / "meta" / f"{epid}.json")
-        if not Score.current(source_meta):
+        if not production_meta_current(source_meta):
             continue
         script = EPS / f"{epid}.json"
         marks = f"{epid}_marks.json"
@@ -740,12 +768,13 @@ def refill_shorts(assets, pub, cfg):
             folder = Path(directory)
             gh("release", "download", QUEUE_TAG, "-p", f"{epid}.mp4",
                "-p", marks, "-D", directory)
-            if not Score.current(source_meta, folder / f"{epid}.mp4"):
+            if not production_meta_current(source_meta, folder / f"{epid}.mp4"):
                 log(f"{epid}: release source does not match the current no-legacy-score render; no Short refill.")
                 continue
             short = make_episode_short(
                 epid, epid, jload(script), EN.public_eps_number(epid, cfg=cfg, pub=pub),
                 cfg, folder / f"{epid}.mp4", folder / marks,
+                voice_proof={k:v for k,v in source_meta.items() if k.startswith("voice_")},
             )
             if short is None:
                 continue
@@ -790,6 +819,10 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
             import drama_auto_review as _RV
             raise _RV.ReviewDeferred(out_id, "penilai suara produser (Gemini audio) tidak tersedia")
     fixes = SP.auto_fix(ep, names, places)
+    try:
+        voice_proof = episode_voice_proof(ep, roster, G)
+    except ValueError as exc:
+        raise SatpamHold(out_id, [str(exc)]) from exc
     sp = dict(episode=out_id, fixes=fixes)
     sp["script_problems"] = SP.check_script(ep, names)
     try:   # t881u phrase gate also on owner-written scripts (stale phrases, repeats, never-cast 'niko')
@@ -837,6 +870,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
             env = os.environ.copy()
             env["DRAMA_AMBIENT_COMMIT"] = "1"
             env["DRAMA_AMBIENT_EPID"] = str(out_id)
+            env["DRAMA_VOICE_LOCKED"] = "1"
             r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}", "--strict",
                                 "--out", str(mp4), "--workers", workers, "--marks", str(OUT / f"{out_id}_marks.json"),
                                 "--satpam", str(OUT / f"{out_id}_satpam_geo.json"),
@@ -900,6 +934,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         env = os.environ.copy()
         env["DRAMA_AMBIENT_COMMIT"] = "1"
         env["DRAMA_AMBIENT_EPID"] = str(out_id)
+        env["DRAMA_VOICE_LOCKED"] = "1"
         r = subprocess.run([sys.executable, "drama_yt.py", "--episode", f"drama_auto_build.auto_{out_id}",
                             "--strict", "--out", str(mp4), "--workers", workers,
                             "--marks", str(marks_path),
@@ -941,13 +976,14 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                 tags=list(dict.fromkeys(list(_SER.info(cfg)["series_tags"]) + ["kartun lucu", "animasi indonesia", "komedi indonesia",
                                          "Pararel Story"] + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:20],
                 playlist=cfg.get("playlist", _SER.info(cfg)["series"]))
+    meta.update(voice_proof)
     meta.update(Score.stamp(mp4))
     if write_meta:
         jsave(A / "meta" / f"{epid}.json", meta)
     else:
         jsave(A / "meta" / f"{out_id}.json", dict(meta, episode_id=out_id, source_episode=epid, kind="fixed"))
     short_file = make_episode_short(epid, out_id, ep, pub_n, cfg, mp4,
-                                    OUT / f"{out_id}_marks.json", write_meta) if make_short else None
+                                    OUT / f"{out_id}_marks.json", write_meta, voice_proof) if make_short else None
     if require_short and (not short_file or not (OUT / f"{out_id}_marks.json").is_file()):
         raise SatpamHold(out_id, ["Short dari render pengganti belum lolos; aset lama tetap ditahan."])
     if not offline and queue_release:
@@ -1063,7 +1099,7 @@ def main():
                 log(f"{next_episode}: upload review rejected queued render; produce replacement.")
                 break
             queued_meta = jload(A / "meta" / path.name)
-            if not Score.current(queued_meta):
+            if not production_meta_current(queued_meta):
                 log(f"{next_episode}: old score policy in queued render; re-render full and Short.")
                 break
             if minimum and float(queued_meta.get("duration_s") or 0) < minimum:
@@ -1116,7 +1152,7 @@ def main():
         epid, num = path.stem, int(path.stem[2:])
         hold_path = publish_hold_path(A / "meta", epid)
         repairing_score = (f"{epid}.mp4" in assets and
-                           not Score.current(Score.read_meta(A / "meta" / f"{epid}.json")))
+                           not production_meta_current(Score.read_meta(A / "meta" / f"{epid}.json")))
         repairing = has_publish_hold(A / "meta", epid) and not a.offline and not a.plan_only
         if repairing and not a.no_render:
             import drama_auto_review as RV
@@ -1170,7 +1206,7 @@ def main():
             short_backlog = sum(
                 1 for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
                 and Path(name).stem not in published_ids
-                and Score.current(Score.read_meta(A / "meta" / f"{Path(name).stem}.json"))
+                and short_meta_current(Path(name).stem, Score.read_meta(A / "meta" / f"{Path(name).stem}.json"), A / "meta")
             )
             qa = finish_episode(epid, num, ep, roster, cfg, a.offline,
                                 make_short=(repairing or repairing_score
