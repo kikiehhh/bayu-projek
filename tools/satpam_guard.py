@@ -3,8 +3,8 @@
 
 1. A run of the workflow stuck longer than --stuck-min minutes -> cancel it, then dispatch a fresh one.
 2. Nothing running/queued and the last production run FAILED -> re-dispatch (max --max-retries in 3 hours).
-3. Nothing running/queued and the chain is idle -> dispatch the next production (unless the backlog is full
-   or every primary TTS key is still in its quota cooldown) so production never sits idle.
+3. When idle, refill the verified episode queue and the paired Short reserve independently.
+   Repair blocks and quota cooldowns remain in effect.
 Publishing is NOT dispatched here (publish runs only at its slots), so the guard can never double-post.
 Uses GH_TOKEN = github.token (GITHUB_TOKEN may trigger workflow_dispatch in the same repo).
 """
@@ -37,7 +37,7 @@ def runs(wf, n=30):
     return json.loads(out or "[]")
 
 
-def backlog_count(tag, published_json):
+def reserve_counts(tag, published_json):
     # Mirror the publisher: count only consecutive, unpublished episodes
     # with video and metadata. API failures must never look like an empty queue.
     pub_path = Path(published_json)
@@ -52,16 +52,34 @@ def backlog_count(tag, published_json):
     excluded = set(cfg.get("withdrawn_episodes", []))
     live = [number(v["episode_id"]) for v in pub["videos"] if v["episode_id"] not in excluded]
     scheduled = {v["episode_id"] for v in pub.get("scheduled", [])}
+    shorts_done = {v["episode_id"] for v in pub["videos"]}
+    minimum = float(cfg.get("episode_min_seconds", 0))
+    full = shorts = refillable = 0
     n = max(live, default=0) + 1
-    count = 0
     while True:
         eid = f"ep{n:02d}"
         n += 1
         if eid in excluded or eid in scheduled:
             continue
-        if eid + ".mp4" not in files or not (pub_path.parent / "meta" / (eid+".json")).is_file():
-            return count
-        count += 1
+        meta_dir = pub_path.parent / "meta"
+        meta = meta_dir / f"{eid}.json"
+        if eid + ".mp4" not in files or not meta.is_file():
+            break
+        hold = meta_dir / "publish_hold" / f"{eid}.json"
+        if hold.is_file() and not json.loads(hold.read_text()).get("cleared", False):
+            break
+        if minimum and float(json.loads(meta.read_text()).get("duration_s") or 0) < minimum:
+            break
+        full += 1
+        sid = f"short_{eid}"
+        if sid in shorts_done:
+            continue
+        if f"{sid}.mp4" in files and (meta_dir / f"{sid}.json").is_file():
+            shorts += 1
+        elif f"{eid}_marks.json" in files and (pub_path.parent / "episodes" / f"{eid}.json").is_file():
+            refillable += 1
+    short_target = min(5, int(cfg.get("max_short_backlog", 10)))
+    return full, shorts, refillable, short_target
 
 
 def all_keys_cooled(cooldown_file, pool):
@@ -128,11 +146,17 @@ def main():
         print("satpam: last run finished recently and succeeded -> chain step decides")
         print(json.dumps(report))
         return 0
-    if a.queue_tag and backlog_count(a.queue_tag, a.published) >= a.max_backlog:
-        report["action"] = "backlog full"
-        print(f"satpam: backlog >= {a.max_backlog} finished episodes waiting for slots -> idle on purpose")
-        print(json.dumps(report))
-        return 0
+    if a.queue_tag:
+        full, shorts, refillable, target = reserve_counts(a.queue_tag, a.published)
+        report.update(full_reserve=full, short_reserve=shorts, short_refillable=refillable)
+        if full >= a.max_backlog:
+            if shorts < target and refillable and not a.retry_only:
+                dispatch("paired Short reserve below target")
+            else:
+                report["action"] = "backlog full"
+                print(f"satpam: {full} episodes, {shorts} paired Shorts waiting -> idle on purpose")
+            print(json.dumps(report))
+            return 0
     if a.cooldown and a.pool and all_keys_cooled(a.cooldown, [k for k in a.pool.split(",") if k]):
         report["action"] = "tts cooldown"
         print("satpam: every configured TTS key is cooling down -> wait")

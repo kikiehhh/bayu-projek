@@ -32,6 +32,44 @@ def base_episode_id(epid: str) -> str:
     return epid
 
 
+def publish_hold_path(meta_dir: Path, episode: str) -> Path:
+    return meta_dir / "publish_hold" / f"{base_episode_id(episode)}.json"
+
+
+def has_publish_hold(meta_dir: Path, episode: str) -> bool:
+    path = publish_hold_path(meta_dir, episode)
+    try:
+        return not json.loads(path.read_text()).get("cleared", False)
+    except FileNotFoundError:
+        return False
+    except (ValueError, TypeError, AttributeError):
+        # Invalid hold records fail closed.
+        return True
+
+
+def record_publish_hold(episode: str, report_path: Path) -> None:
+    """Tell the normal gated producer to repair the rejected asset, without approving any upload."""
+    try:
+        report = json.loads(report_path.read_text())
+    except (OSError, ValueError):
+        report = {}
+    # Keep only the structured scene repair hints; no raw report, file paths or credentials.
+    scenes = []
+    for scene in report.get("scenes", []):
+        if not isinstance(scene.get("si"), int):
+            continue
+        issues = []
+        for issue in scene.get("issues", []):
+            issues.append({k: str(issue.get(k, ""))[:100] for k in ("kind", "severity", "fix")})
+        if issues:
+            scenes.append({"si": scene["si"], "issues": issues})
+    path = publish_hold_path(A / "meta", episode)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"episode": base_episode_id(episode), "scenes": scenes}) + "\n")
+    tmp.replace(path)
+
+
 def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
     """Sorted episode ids that have queue video + meta and are not yet published.
 
@@ -47,6 +85,8 @@ def ready_episode_ids(meta_dir: Path, assets, done) -> list[str]:
         if f"{epid}.mp4" not in assets or epid in done or EN.is_withdrawn(epid):
             continue
         base = base_episode_id(epid)
+        if has_publish_hold(meta_dir, base):
+            continue
         if base != epid and (base in done or EN.is_withdrawn(base)):
             continue
         ready.append(epid)
@@ -200,6 +240,7 @@ def attempt_upload(ep, assets, w, publish_main=None, *, publish_at=None) -> str:
                       "API peninjau video sedang down/kuota. Episode TIDAK di-upload buta; slot ini ditunda.", cfg)
             raise SystemExit(f"vision reviewer unavailable for {ep}; not uploading blind")
         if gate == "block":
+            record_publish_hold(ep, video.with_name(f"{video.stem}_review.json"))
             RV._alert(f"Peninjau video menahan {ep}",
                       "Peninjau AI menolak episode ini setelah satpam. Tidak di-upload. Cek file *_review.json.", cfg)
             raise SystemExit(f"vision reviewer blocked {ep}; not uploading")

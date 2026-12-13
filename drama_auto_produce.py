@@ -24,6 +24,7 @@ from pathlib import Path
 
 from pathlib import Path as _P_
 import drama_auto_number as EN
+from drama_auto_publish import has_publish_hold, publish_hold_path
 import human_outro
 import drama_satpam as SP  # noqa: E402
 import title_pool
@@ -389,7 +390,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
-        if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
+        if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
         if sc.get("face_rest"):
@@ -699,7 +700,8 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
 
 def refill_shorts(assets, pub, cfg):
     published = {row["episode_id"] for row in pub.get("videos", [])}
-    ready = {Path(name).stem for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)}
+    ready = {Path(name).stem for name in assets if re.fullmatch(r"short_ep[0-9]+[.]mp4", name)
+             and (A / "meta" / f"{Path(name).stem}.json").is_file()}
     available = int(cfg.get("max_short_backlog", 10)) - len(ready - published)
     if available <= 0:
         return
@@ -711,7 +713,8 @@ def refill_shorts(assets, pub, cfg):
     )
     for epid in episodes:
         sid = f"short_{epid}"
-        if sid in ready or sid in published or EN.is_withdrawn(epid, cfg, pub):
+        if (sid in ready or sid in published or EN.is_withdrawn(epid, cfg, pub)
+                or has_publish_hold(A / "meta", epid)):
             continue
         script = EPS / f"{epid}.json"
         marks = f"{epid}_marks.json"
@@ -734,7 +737,8 @@ def refill_shorts(assets, pub, cfg):
                 break
 
 
-def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True, make_short=True):
+def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True,
+                   make_short=True, require_short=False):
     import importlib
     import drama_audio_qa as QA
     import drama_v3_tts as G
@@ -924,15 +928,17 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         jsave(A / "meta" / f"{out_id}.json", dict(meta, episode_id=out_id, source_episode=epid, kind="fixed"))
     short_file = make_episode_short(epid, out_id, ep, pub_n, cfg, mp4,
                                     OUT / f"{out_id}_marks.json", write_meta) if make_short else None
+    if require_short and (not short_file or not (OUT / f"{out_id}_marks.json").is_file()):
+        raise SatpamHold(out_id, ["Short dari render pengganti belum lolos; aset lama tetap ditahan."])
     if not offline:
         dest = OUT / f"{out_id}_thumb.png"
         if Path(thumb).resolve() != dest.resolve():
             shutil.copy2(thumb, dest)
         gh("release", "upload", QUEUE_TAG, str(mp4), str(dest), "--clobber")
         if (OUT / f"{out_id}_marks.json").exists():   # for the publish-time vision gate
-            gh("release", "upload", QUEUE_TAG, str(OUT / f"{out_id}_marks.json"), "--clobber", check=False)
+            gh("release", "upload", QUEUE_TAG, str(OUT / f"{out_id}_marks.json"), "--clobber", check=require_short)
         if short_file:
-            gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=False)
+            gh("release", "upload", QUEUE_TAG, str(short_file), "--clobber", check=require_short)
         log(f"  {out_id} queued in release {QUEUE_TAG}")
     return qa
 
@@ -1033,6 +1039,9 @@ def main():
         withdrawn = EN.withdrawn_ids(cfg=cfg, pub=pub)
         minimum = float(cfg.get("episode_min_seconds", 0))
         while f"{next_episode}.mp4" in assets and (A / "meta" / path.name).is_file():
+            if has_publish_hold(A / "meta", next_episode):
+                log(f"{next_episode}: upload review rejected queued render; produce replacement.")
+                break
             queued_meta = jload(A / "meta" / path.name)
             if minimum and float(queued_meta.get("duration_s") or 0) < minimum:
                 log(f"{next_episode}: render antrean belum memenuhi durasi minimum {minimum:g}s")
@@ -1082,6 +1091,23 @@ def main():
             jsave(path, ep)
             Wd.commit_slot(astate, f"ep{num:02d}")
         epid, num = path.stem, int(path.stem[2:])
+        hold_path = publish_hold_path(A / "meta", epid)
+        repairing = has_publish_hold(A / "meta", epid) and not a.offline and not a.plan_only
+        if repairing and not a.no_render:
+            import drama_auto_review as RV
+            hold = jload(hold_path, {})
+            # Apply allowlisted staging corrections once, even across the voice/render split.
+            if not hold.get("applied"):
+                names = {c: v["name"] for c, v in roster.items()}
+                RV.apply_review_fixes(ep, hold, names)
+                for scene in hold.get("scenes", []):
+                    si = scene.get("si")
+                    if isinstance(si, int) and 0 <= si < len(ep["scenes"]):
+                        if any(x.get("kind") == "vanish" for x in scene.get("issues", [])):
+                            ep["scenes"][si]["review_wide_camera"] = True
+                jsave(path, ep)
+                hold["applied"] = True
+                jsave(hold_path, hold)
         try:   # t861u: infer faces + panicked delivery notes BEFORE the voices are made
             import drama_expr as EX
             _ff = EX.infer_episode(ep)
@@ -1121,7 +1147,8 @@ def main():
                 and Path(name).stem not in published_ids
             )
             qa = finish_episode(epid, num, ep, roster, cfg, a.offline,
-                                make_short=short_backlog < int(cfg.get("max_short_backlog", 10)))
+                                make_short=repairing or short_backlog < int(cfg.get("max_short_backlog", 10)),
+                                require_short=repairing)
         except SatpamHold as e:
             ep["status"] = "held"
             ep["held_reasons"] = e.reasons[:12]
@@ -1166,6 +1193,10 @@ def main():
                 except Exception:  # noqa
                     pass
             break
+        if repairing:
+            # Save-state only stages existing paths on both repos; mark repaired first.
+            # Keep the JSON history for audit, but do not gate the replacement with it.
+            jsave(hold_path, {"episode": epid, "cleared": True})
         ep["status"] = "ready"
         ep.pop("held_reasons", None)
         jsave(path, ep)
