@@ -18,20 +18,58 @@ def _order(name: str):
     return (n == 0, n)          # numbered keys first (2,3,4...), the original unnumbered key last
 
 
+def key_priority():
+    """Canonical workflow priority; unset/unknown preserves primary-first behavior."""
+    value = os.environ.get("DRAMA_GEMINI_PRIORITY", "").strip().lower()
+    if value in {"urgent", "background"}:
+        return value
+    alias = os.environ.get("DRAMA_KEY_LANE", "").strip().lower()
+    return {"urgent": "urgent", "secondary": "background"}.get(alias, "urgent")
+
+
+def _preferred(names=()):
+    return tuple(dict.fromkeys(
+        k.strip() for k in (names or os.environ.get("DRAMA_KEY_POOL", "").split(","))
+        if isinstance(k, str) and _PAT.fullmatch(k.strip())
+    ))
+
+
 def gemini_key_names(preferred=(), disabled=()) -> list[str]:
-    """Names of all usable Gemini key env vars. `preferred` (e.g. config tts_keys) go first in that order,
-    then every other GEMINI_API_KEY* found in the environment. `disabled` names are skipped."""
-    found = [k for k, v in os.environ.items() if _PAT.match(k) and v.strip()]
-    found.sort(key=_order)
-    out = []
-    for k in list(preferred) + found:
-        if k in found and k not in out and k not in disabled:
-            out.append(k)
+    """Use only runner-present keys, distinct by value, with priority-aware fallback."""
+    primary = _preferred(preferred)
+    disabled = {k.strip() for k in disabled if isinstance(k, str)}
+    disabled_values = {os.environ.get(k, "").strip() for k in disabled} - {""}
+    found = {k: v.strip() for k, v in os.environ.items()
+             if _PAT.fullmatch(k) and k not in disabled and v.strip() and v.strip() not in disabled_values}
+    primary_values = {found[k] for k in primary if k in found}
+    other = [k for k in sorted(found, key=_order) if k not in primary and found[k] not in primary_values]
+    batches = (other, primary) if key_priority() == "background" else (primary, other)
+    out, seen = [], set()
+    for batch in batches:
+        for k in batch:
+            if k in found and found[k] not in seen:
+                out.append(k)
+                seen.add(found[k])
     return out
 
 
 def gemini_keys(preferred=(), disabled=()) -> list[tuple[str, str]]:
     return [(k, os.environ[k].strip()) for k in gemini_key_names(preferred, disabled)]
+
+
+def rotate_key_names(names, offset):
+    """Vary a rejected take's starting key without crossing the job's priority tiers."""
+    def rotate(pool):
+        pool = tuple(pool)
+        n = offset % len(pool) if pool else 0
+        return pool[n:] + pool[:n]
+    primary = _preferred()
+    if not primary:
+        return rotate(names)
+    preferred_keys = [k for k in names if k in primary]
+    other = [k for k in names if k not in primary]
+    batches = (other, preferred_keys) if key_priority() == "background" else (preferred_keys, other)
+    return rotate(batches[0]) + rotate(batches[1])
 
 
 # ---------------------------------------------------------------- t867u: persisted quota cooldowns
@@ -62,7 +100,17 @@ def _load():
 
 def cooled_pairs(now=None):
     now = _time.time() if now is None else now
-    return {tuple(k.split("|", 1)) for k, until in _load().items() if until > now and "|" in k}
+    pairs = {tuple(k.split("|", 1)) for k, until in _load().items()
+             if isinstance(until, (int, float)) and until > now and "|" in k}
+    # Recent runs may have used a different alias for the same credential.
+    # Resolve matching runner values in memory only; persisted state stays names-only.
+    values = {k: v.strip() for k, v in os.environ.items() if _PAT.fullmatch(k) and v.strip()}
+    aliases = set()
+    for model, name in pairs:
+        value = values.get(name)
+        if value:
+            aliases.update((model, alias) for alias, other in values.items() if value == other)
+    return pairs | aliases
 
 
 def quota_delay(body, retry_after=None):

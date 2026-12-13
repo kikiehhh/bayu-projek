@@ -12,6 +12,10 @@ on:
         type: string
 permissions:
   contents: read
+env:
+  DRAMA_KEY_POOL: GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_6,GEMINI_API_KEY_4,GEMINI_API_KEY_5
+  DRAMA_GEMINI_PRIORITY: background
+
 jobs:
   review:
     if: github.ref == 'refs/heads/main'

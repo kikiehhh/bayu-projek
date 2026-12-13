@@ -112,6 +112,8 @@ jobs:
     name: "2 · Naskah & Suara"
     needs: plan
     if: (needs.plan.outputs.task == 'produce' || needs.plan.outputs.task == 'both') && needs.plan.outputs.mode != 'rerender' && needs.plan.outputs.mode != 'chaintest'
+    env:
+      DRAMA_GEMINI_PRIORITY: ${{ needs.plan.outputs.mode == 'full' && needs.plan.outputs.task == 'both' && 'urgent' || 'background' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     concurrency:
@@ -189,6 +191,8 @@ jobs:
     name: "3 · Render & Fisika + QA produser"
     needs: [plan, voices]
     if: always() && (needs.plan.outputs.mode == 'rerender' || (needs.voices.result == 'success' && needs.plan.outputs.mode == 'full' && (needs.voices.outputs.status == 'voiced' || needs.voices.outputs.status == 'held' || needs.voices.outputs.status == 'review_deferred' || needs.voices.outputs.status == 'backlog_full')))
+    env:
+      DRAMA_GEMINI_PRIORITY: ${{ needs.plan.outputs.mode == 'full' && needs.plan.outputs.task == 'both' && 'urgent' || 'background' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     concurrency:
@@ -292,6 +296,8 @@ jobs:
     name: "4 · Publikasi YouTube Pararel Story"
     needs: [plan, render]
     if: always() && (needs.plan.outputs.task == 'publish' || (needs.plan.outputs.task == 'both' && (needs.render.result == 'success' || needs.render.result == 'skipped')) || needs.plan.outputs.task == 'replace')
+    env:
+      DRAMA_GEMINI_PRIORITY: urgent
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:

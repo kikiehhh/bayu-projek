@@ -588,8 +588,8 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
             log(f"  {cid}: isolated voice-QA retry {attempt + 1}/3 for {len(left)} line(s)")
             # The prior request may have succeeded at the API but produced a rejected take.
             # Start the isolated retry on a different key; tts_rotate still honors model cooldowns.
-            offset = (attempt + 1) % len(retry_keys) if retry_keys else 0
-            ordered_keys = retry_keys[offset:] + retry_keys[:offset]
+            import drama_keys
+            ordered_keys = drama_keys.rotate_key_names(retry_keys, attempt + 1)
             # Keep the existing single-line verification and cap; never publish a rejected take.
             more = gen_lines(cid, voice, persona, left, keyvars=ordered_keys, max_per_req=1, log=log, _no_retry=True,
                              _accept_low=attempt == 2, identity_lock=identity_lock)
