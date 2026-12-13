@@ -280,6 +280,10 @@ def review_voices(ep, audio_dir, G, names, log=log_default, judge=True, source_o
             reason = ("unavailable" if error == "judge_unavailable" else
                       "missing" if error == "judge_missing" or v is None else "malformed")
             reasons[reason] += 1
+            if row.get("prosody_flags"):
+                # Keep the existing local diagnostic even when Gemini is unavailable.
+                # It neither raises judge coverage nor authorizes a regeneration round.
+                row["problems"].append("datar (prosodi): " + "; ".join(row["prosody_flags"][:2]))
     expected = len(clips)
     log(f"  producer voice coverage: valid={judged} expected={expected} "
         f"missing={reasons['missing']} malformed={reasons['malformed']} unavailable={reasons['unavailable']}")
