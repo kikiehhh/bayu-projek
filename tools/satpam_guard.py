@@ -44,6 +44,45 @@ def runs(wf, n=30):
     return json.loads(out or "[]")
 
 
+def completed_production_runs(rows, now):
+    """Use the actual voice/render results, never the publish-only wrapper."""
+    stages = ("Naskah & Suara", "Render & Fisika")
+    # Failures older than the retry window don't need job-role lookups. If idle,
+    # the ordinary queue/cooldown checks will decide whether a refill is needed.
+    for run in rows:
+        if run.get("status") != "completed":
+            continue
+        stamp = ts(run.get("updatedAt"))
+        if not stamp:
+            raise RuntimeError("satpam: completed run missing timestamp; not dispatching")
+        if (now - stamp).total_seconds() >= 3 * 3600:
+            continue
+        rid = run.get("databaseId")
+        if not isinstance(rid, int) or rid <= 0:
+            raise RuntimeError("satpam: run ID unavailable; not dispatching")
+        shown = json.loads(gh("run", "view", str(rid), "--json", "jobs"))
+        jobs = shown.get("jobs") if isinstance(shown, dict) else None
+        if not isinstance(jobs, list):
+            raise RuntimeError("satpam: cannot verify job roles; not dispatching")
+        prod = [j for j in jobs if isinstance(j, dict)
+                and isinstance(j.get("name"), str)
+                and any(role in j["name"] for role in stages)]
+        if not prod:
+            raise RuntimeError("satpam: production role is ambiguous; not dispatching")
+        statuses = [j.get("conclusion") for j in prod]
+        known = {"skipped", "success", "failure", "timed_out", "startup_failure", "cancelled", "neutral"}
+        if any(v not in known for v in statuses):
+            raise RuntimeError("satpam: production result is ambiguous; not dispatching")
+        active_results = [v for v in statuses if v != "skipped"]
+        if not active_results:
+            continue  # both voice/render skipped, independent of publish success or failure
+        # A workflow with task=both can fail only in publication. Retry the
+        # production part only if its own job failed or timed out.
+        result = next((v for v in ("failure", "timed_out", "startup_failure", "cancelled", "neutral")
+                       if v in active_results), "success")
+        yield dict(run, conclusion=result)
+
+
 def reserve_counts(tag, published_json):
     # Mirror the publisher: count only consecutive, unpublished episodes
     # with video and metadata. API failures must never look like an empty queue.
@@ -152,7 +191,7 @@ def main():
         print(f"satpam: {len(active)} run(s) active -> chain alive, nothing to do")
         print(json.dumps(report))
         return 0
-    done = [r for r in rs if r["status"] == "completed"]
+    done = list(completed_production_runs(rs, now))
     last = done[0] if done else None
     if last and (now - ts(last["updatedAt"])).total_seconds() < a.idle_min * 60 and last["conclusion"] == "success":
         print("satpam: last run finished recently and succeeded -> chain step decides")
