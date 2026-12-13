@@ -2693,6 +2693,21 @@
    ],
    "voice": "Fenrir"
   },
+  "4288836bad97c2f74a53": {
+   "character": "iqbal",
+   "duration": 3.69,
+   "emotion": "scared",
+   "files": [
+    "ep19/line_1c55b87a184076dc.wav"
+   ],
+   "legacy_file": "line_1c55b87a184076dc.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
+   "text": "Kak... itu suster. Tapi kenapa dia ngesot?!",
+   "uses": [
+    "ep19#s4"
+   ],
+   "voice": "Achird"
+  },
   "432049cb67f2085550eb": {
    "character": "iqbal",
    "duration": 3.72,
@@ -9064,6 +9079,21 @@
    "text": "Tutup mulutnya! Pakai apa saja!",
    "uses": [
     "ep20#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "dd748d190a49166330d1": {
+   "character": "bayu",
+   "duration": 3.73,
+   "emotion": "worried",
+   "files": [
+    "ep19/line_ce631c0ee5484775.wav"
+   ],
+   "legacy_file": "line_ce631c0ee5484775.wav",
+   "style": "sok logis, suara goyah",
+   "text": "Paling bekas pel. Petugas kebersihan yang malas angkat pel.",
+   "uses": [
+    "ep19#s3"
    ],
    "voice": "Fenrir"
   },
