@@ -1,0 +1,83 @@
+name: Bayu review with encrypted handoff
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Internal episode ID (e.g. ep19)
+        required: true
+        type: string
+      recipient:
+        description: Native age public recipient (age1...), not its private identity
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: bayu-render
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg age
+          python -m pip install -q -r drama_auto/requirements.txt
+      - name: Sync existing cast assets (read only)
+        run: bash tools/sync_shared.sh
+      - name: Render under standard online QA and encrypt its approved pair
+        env:
+          EPISODE: ${{ inputs.episode }}
+          AGE_RECIPIENT: ${{ inputs.recipient }}
+          OUTDIR: ${{ runner.temp }}/bayu-review-ciphertext
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          DRAMA_TTS_EDGE_FALLBACK: "0"
+        run: |
+          set -euo pipefail
+          umask 077
+          logfile="$(mktemp)"
+          trap 'rm -f "$logfile"' EXIT
+          if ! python bayu_review_encrypted.py --episode="$EPISODE" --recipient="$AGE_RECIPIENT" --artifact-dir="$OUTDIR" >"$logfile" 2>&1; then
+            echo "Bayu preflight, production QA, or encryption did not pass; no artifact was uploaded."
+            exit 1
+          fi
+          python - "$OUTDIR" <<'PY2'
+          import sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          assert not out.is_symlink()
+          assert {p.name for p in out.iterdir()} == {"bayu-review.tar.age"}
+          dest = out / "bayu-review.tar.age"
+          assert dest.is_file() and not dest.is_symlink() and dest.stat().st_size > 512
+          with dest.open("rb") as f:
+              assert f.readline() == b"age-encryption.org/v1\n"
+          PY2
+      - name: Upload ciphertext only (one-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayu-review-encrypted
+          path: ${{ runner.temp }}/bayu-review-ciphertext/bayu-review.tar.age
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

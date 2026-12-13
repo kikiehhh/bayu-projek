@@ -21,6 +21,10 @@ def require_inputs(folder, cfg, env):
         raise RuntimeError("Bayu Drive review destination not verified")
     if not all(env.get(n, "").strip() for n in OAUTH):
         raise RuntimeError("Drive OAuth secrets are not configured in the review runner")
+    require_qa_inputs(cfg, env)
+
+
+def require_qa_inputs(cfg, env):
     if not any(env.get(n, "").strip() for n in GEMINI):
         raise RuntimeError("Gemini TTS/QA secrets are not configured in the review runner")
     for field in ("enabled", "producer_enabled", "producer_judge", "producer_vision", "review_enabled"):
@@ -116,25 +120,20 @@ def upload_verified(session, path, name, folder):
         raise RuntimeError("Uploaded Bayu review copy failed Drive integrity readback")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--episode", required=True)
-    args = ap.parse_args()
-    epid = args.episode
+def production_context(epid, env):
     if not re.fullmatch(r"ep[0-9]{2,4}", epid):
         raise RuntimeError("Invalid Bayu internal episode ID")
     root = Path(__file__).resolve().parent
-    folder = os.environ.get("BAYU_REVIEW_DRIVE_FOLDER", "")
     cfg = json.loads((root / "drama_auto/config.json").read_text())
-    require_inputs(folder, cfg, os.environ)
+    require_qa_inputs(cfg, env)
     script = root / "drama_auto" / "episodes" / f"{epid}.json"
     if not script.is_file():
         raise RuntimeError("No reviewed Bayu source script for this episode")
-    from tools.drive_review_copy import session as connect
-    session, err = connect()
-    if err or session is None:
-        raise RuntimeError("Drive OAuth preflight did not authenticate")
-    verify_folder(session, folder)
+    return cfg, script
+
+
+def produce_review_pair(epid, cfg, script):
+    """Full online QA, always with public release disabled."""
     import drama_auto_produce as produce
     from tools import drama_score_policy as score
     ledger = produce.jload(produce.A / "published.json", {"videos": []})
@@ -157,6 +156,23 @@ def main():
     full = produce.OUT / f"{epid}.mp4"
     short = produce.OUT / f"short_{epid}.mp4"
     full_id, short_id = verify_pair(epid, qa, score, produce.A / "meta", full, short)
+    return full, short, full_id, short_id
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", required=True)
+    args = ap.parse_args()
+    epid = args.episode
+    cfg, script = production_context(epid, os.environ)
+    folder = os.environ.get("BAYU_REVIEW_DRIVE_FOLDER", "")
+    require_inputs(folder, cfg, os.environ)
+    from tools.drive_review_copy import session as connect
+    session, err = connect()
+    if err or session is None:
+        raise RuntimeError("Drive OAuth preflight did not authenticate")
+    verify_folder(session, folder)
+    full, short, full_id, short_id = produce_review_pair(epid, cfg, script)
     verify_folder(session, folder)
     # Copy only after BOTH files pass. Revision-specific names never overwrite user's existing videos.
     upload_verified(session, full, f"Bayu-{epid}-{full_id}.mp4", folder)
