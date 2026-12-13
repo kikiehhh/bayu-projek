@@ -537,13 +537,17 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
     if redo and not _no_retry:
         out = [o for o in out if o[1] not in ("whispered_discarded", "qa_rejected", "split_rejected", "asr_rejected")]
         left = redo
+        retry_keys = tuple(keyvars)
         for attempt in range(3):
             if not left:
                 break
             log(f"  {cid}: isolated voice-QA retry {attempt + 1}/3 for {len(left)} line(s)")
-            # drop cached raws so a new key/take is used. On the last attempt a single take that is only
-            # a weak ASR match is accepted (names/slang score low) - it cannot be swapped with another line.
-            more = gen_lines(cid, voice, persona, left, keyvars=keyvars, max_per_req=1, log=log, _no_retry=True,
+            # The prior request may have succeeded at the API but produced a rejected take.
+            # Start the isolated retry on a different key; tts_rotate still honors model cooldowns.
+            offset = (attempt + 1) % len(retry_keys) if retry_keys else 0
+            ordered_keys = retry_keys[offset:] + retry_keys[:offset]
+            # Keep the existing single-line verification and cap; never publish a rejected take.
+            more = gen_lines(cid, voice, persona, left, keyvars=ordered_keys, max_per_req=1, log=log, _no_retry=True,
                              _accept_low=attempt == 2)
             out += [o for o in more if o[1] not in ("whispered_discarded", "qa_rejected", "failed", "asr_rejected")]
             have = {o[0] for o in out if line_path(cid, o[0]).exists()}
