@@ -320,7 +320,7 @@
           "text": "Kalau itu bekas pel, kok merah, Bang?",
           "emo": "scared",
           "gesture": "point_l",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Polos tapi takut. Tahan suara, lalu naikkan intonasi di ujung pertanyaan dalam satu aliran.",
+          "dir": "Cemas dan bingung. Mulai rendah, lalu naikkan nada di «kok merah, Bang?» seperti spontan nanya teman.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -350,7 +350,7 @@
           "text": "Setuju. Kalau dia lagi istirahat, Udin juga nggak mau ganggu.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Setuju kecil, masih waswas. Jeda pendek setelah «Setuju», lalu lanjut kayak komentar polos ke teman dekat.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -380,7 +380,7 @@
           "text": "Mungkin dia buru-buru ke toilet juga. Udin ngerti perasaannya.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Ngomong pelan dan tulus, kayak baru kepikiran. Ringankan «Udin ngerti perasaannya» seperti nyeletuk, bukan punchline yang dipaksa.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -678,7 +678,7 @@
         },
         {
           "do": "react",
-          "dur": 1.0,
+          "dur": 1,
           "who": "iqbal",
           "emo": "scared",
           "gesture": "shock",
@@ -714,7 +714,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 800.0,
+          "distance": 800,
           "with": [
             "iqbal"
           ]
@@ -728,14 +728,14 @@
         },
         {
           "do": "caption",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal",
           "sfx": "heartbeat",
           "text": "NGUMPET DI BALIK TIRAI..."
         },
         {
           "do": "fx",
-          "dur": 4.0,
+          "dur": 4,
           "emo": "normal",
           "sfx": "creak",
           "kind": "ghost_shadow",
@@ -801,7 +801,7 @@
           "text": "Lampu toiletnya mati, Bang. Udin balik ke lobi, terus lihat kalian di sini.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Masih cemas habis dari toilet. Kalimat kedua diucap mengalir seperti cerita ke teman, jangan dibaca per kata.",
+          "dir": "Cemas tapi lega ketemu temannya. Ceritakan kayak habis ngalamin sendiri. «Lampu toiletnya mati, Bang» langsung keluar; kalimat kedua mengalir.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -821,7 +821,7 @@
           "text": "Udin tadi dengar suara serak juga. Ternyata perut Udin sendiri, belum makan.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Mulai agak seram, lalu terdengar geli sama diri sendiri pas «perut Udin sendiri». Tekan kata «perut» sedikit.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -841,7 +841,7 @@
           "text": "Kalau Udin diam total, boleh dapat nilai bagus? Soalnya biasanya guru Udin malah curiga.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Penasaran polos, buka dengan nada pertanyaan beneran. Baris kedua lebih santai, kayak nyeletuk alasan lucu.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -871,7 +871,7 @@
           "text": "Udin jaga sambil duduk, ya. Kalau merem, anggap aja lagi nyamar.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Bercanda polos dan sudah ngantuk. Ucap kalimat kedua utuh; beri senyum tipis di akhir.",
+          "dir": "Sudah mulai ngantuk. Kalimat pertama santai dan rendah; bagian «anggap aja lagi nyamar» ringan, kayak lagi becanda sama teman.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -881,7 +881,7 @@
           "text": "Suster? Udin mau minta obat ngantuk.",
           "emo": "normal",
           "gesture": "explain",
-          "dir": "polos",
+          "dir": "Ngantuk dan polos. Panggilan «Suster?» pendek, lalu minta tolong sungguhan dengan nada ringan di akhir.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -924,7 +924,7 @@
           "text": "Dia ketiduran sambil duduk di rumah sakit angker.",
           "emo": "shock",
           "gesture": "shock",
-          "dir": "Kaget tapi tidak berbisik; satu kalimat utuh.",
+          "dir": "Kaget nggak habis pikir. Awali spontan, tekan ringan «ketiduran», lalu nada turun di akhir. Suara percakapan jelas.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -991,7 +991,7 @@
         },
         {
           "do": "fx",
-          "dur": 2.0,
+          "dur": 2,
           "who": "udin",
           "emo": "normal",
           "sfx": "snore",
@@ -1028,5 +1028,16 @@
   "held_reasons": [
     "(produser) 9 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ],
-  "story_revision": "rescue-bridge-v1-bayu-19"
+  "story_revision": "rescue-bridge-v1-bayu-19",
+  "producer_retake_ids": [
+    "s6l13",
+    "s2l2",
+    "s2l5",
+    "s2l8",
+    "s6l2",
+    "s6l4",
+    "s6l6",
+    "s6l9",
+    "s6l10"
+  ]
 }

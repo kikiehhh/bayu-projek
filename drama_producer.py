@@ -331,7 +331,10 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
     keys = tuple(drama_keys.gemini_key_names(cfg.get("tts_keys", []), cfg.get("tts_keys_disabled", [])))
     if not keys:
         return 0
-    for lid in rep["failing"]:
+    targeted = ep.get("producer_retake_ids") or []
+    failing = rep["failing"]
+    candidates = [lid for lid in dict.fromkeys(targeted) if lid in failing] if targeted else failing
+    for lid in candidates:
         if used >= budget:
             log(f"  producer: TTS budget {budget} used -> remaining voice fixes wait for the next run")
             break
@@ -345,7 +348,8 @@ def fix_voices(ep, rep, audio_dir, G, roster, cfg, log=log_default, budget=None,
                                text, G.delivery_class(direction))
         # Preserve the explicit normal/whisper register; strengthening acting
         # must not introduce a different timbre or cast/style.
-        direction = f"{direction}. {EMO_DIR.get(line.get('emo'), '')}. {STRONG_DIR}".strip(". ")
+        if not targeted:
+            direction = f"{direction}. {EMO_DIR.get(line.get('emo'), '')}. {STRONG_DIR}".strip(". ")
         if G.delivery_class(direction) != expected["delivery"]:
             direction = line.get("dir") or ""
         path = G.line_path(cid, text)
