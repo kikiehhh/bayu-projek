@@ -31,6 +31,7 @@ jobs:
           DRAMA_TTS_EDGE_FALLBACK: '0'
           GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
           GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           PILOT_RECIPIENT: 'age1rsvzhx9ff7nx9gz8a4mwc4477rxt53a076nhucq8w9tz7zrq04sqpyup84'
           PILOT_OUTPUT: ${{ runner.temp }}/pilot-voice.age
         run: |
@@ -52,7 +53,7 @@ jobs:
           assert actor['voice']=='Alnilam'
           voice,persona=actor['voice'],actor['voice_style']
           ident.check('udin',voice,persona)
-          keys=tuple(k for k in ('GEMINI_API_KEY_13','GEMINI_API_KEY_14') if os.environ.get(k))
+          keys=tuple(k for k in ('GEMINI_API_KEY_13','GEMINI_API_KEY_14','GEMINI_API_KEY_2') if os.environ.get(k))
           if not keys:
               raise SystemExit('NO_AUTHORIZED_TTS_SLOT')
           notes={
@@ -73,9 +74,16 @@ jobs:
                   text=l['text']
                   direction=l['dir']+' '+note
                   assert tts.delivery_class(direction)==tts.delivery_class(l['dir'])
-                  tts.gen_lines('udin',voice,persona,[(text,direction)],keyvars=keys,max_per_req=1,log=lambda *_:None,_no_retry=True,identity_lock=True)
                   path=tts.line_path('udin',text)
                   proof=ident.identity('udin',voice,persona,text,tts.delivery_class(direction))
+                  for attempt, current_direction in enumerate((direction, l['dir']+' Lafalkan semua kata lengkap. Beri jeda sangat singkat sebelum yang tidur di laci. Nada dada rendah wajar, tidak berbisik.'), 1):
+                      results=tts.gen_lines('udin',voice,persona,[(text,current_direction)],keyvars=keys,max_per_req=1,log=lambda *_:None,_no_retry=True,identity_lock=True)
+                      states=[(st,score) for _,st,score in results]
+                      raw_code=getattr(tts,'LAST_HTTP',None)
+                      code=raw_code if isinstance(raw_code,int) else None
+                      print(f'PILOT_ATTEMPT={attempt} status={states} provider_http={code}',flush=True)
+                      if ident.matches(path,proof) or not any(st in ('asr_rejected','qa_rejected','whispered_discarded','split_failed') for st,_ in states):
+                          break
                   if not ident.matches(path,proof):
                       raise SystemExit(f'HELD: generated identity or line QA did not pass at s{i}l{j}')
                   x=tts._read(path)
