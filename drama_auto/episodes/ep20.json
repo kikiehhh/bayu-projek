@@ -449,7 +449,8 @@
           "do": "walk",
           "who": "udin",
           "to": "off_left",
-          "dur": 2.3
+          "dur": 2.3,
+          "emo": "worried"
         }
       ],
       "lines": [],
@@ -722,7 +723,8 @@
               "do": "walk",
               "who": "udin",
               "to": "right",
-              "dur": 1.4
+              "dur": 1.4,
+              "emo": "worried"
             }
           ]
         },
@@ -871,7 +873,7 @@
         {
           "who": "bayu",
           "text": "Lampunya balik. Din, ayo rapat sama kami.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -891,7 +893,7 @@
         {
           "who": "bayu",
           "text": "Din? Ini bukan waktunya ngumpet. Jawab sekali aja.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -901,7 +903,7 @@
         {
           "who": "iqbal",
           "text": "Nggak ada jawaban. Aku nggak lihat dia keluar.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -921,7 +923,7 @@
         {
           "who": "iqbal",
           "text": "Waktu lampunya redup, aku lihat ke pintu. Ada bunyi besi dari arah lain.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -931,7 +933,7 @@
         {
           "who": "bayu",
           "text": "Kita cek pinggir tembok dulu. Jangan pisah, Bal.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -941,7 +943,7 @@
         {
           "who": "iqbal",
           "text": "Oke. Tapi kalau ada yang jawab dengan suara selain Udin, kita jangan nyahut.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -951,7 +953,7 @@
         {
           "who": "bayu",
           "text": "Din, kalau dengar, bilang aja kamu di mana. Nggak usah keluar dulu.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
@@ -1037,7 +1039,8 @@
         "bayu": 450,
         "iqbal": 890
       },
-      "action": "Bayu dan Iqbal tetap di kamar mayat. Mereka saling menoleh dan memanggil Udin yang tidak terlihat. Tidak ada percakapan telepon; tubuh Udin tidak terlihat dalam shot ini."
+      "action": "Bayu dan Iqbal tetap di kamar mayat. Mereka saling menoleh dan memanggil Udin yang tidak terlihat. Tidak ada percakapan telepon; tubuh Udin tidak terlihat dalam shot ini.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_kamar_mayat",
@@ -1089,11 +1092,12 @@
         "bayu": 450,
         "iqbal": 890
       },
-      "action": "Bayangan dokter muncul dari sisi kanan; Bayu dan Iqbal tetap berdekatan. Tidak ada Udin di shot ini."
+      "action": "Bayangan dokter muncul dari sisi kanan; Bayu dan Iqbal tetap berdekatan. Tidak ada Udin di shot ini.",
+      "face_rest": "scared"
     }
   ],
   "id": "ep20",
-  "status": "held",
+  "status": "voices_pending",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1104,7 +1108,7 @@
   "written_wita": "2026-12-09 21:00",
   "author": "owner arc (t859u)",
   "cold_open": true,
-  "voice_missing": 0,
+  "voice_missing": 1,
   "voice_low_asr": [],
   "held_reasons": [
     "(frasa) (stale) ''Ini bukan order' (PR #40 catchphrase)' used 2x (max 1): ep21; ep20"
