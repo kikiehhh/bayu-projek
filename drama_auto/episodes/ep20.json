@@ -158,7 +158,7 @@
           "text": "Siapa yang ketuk? Kalau orangnya bawa bantal, bilang Udin masih mau tidur.",
           "emo": "scared",
           "gesture": "think_r",
-          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Berat, bulat, pelan, logat Jawa ringan. Kagetnya kecil; selorohnya tetap polos, jangan mempercepat atau menaikkan nada sampai suaranya menipis.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -409,7 +409,15 @@
         "bayu": 600
       },
       "face_rest": "scared",
-      "music": "bgm_mystery_01"
+      "music": "bgm_mystery_01",
+      "intro": [
+        {
+          "do": "fx",
+          "kind": "shake",
+          "dur": 0.5,
+          "wait": false
+        }
+      ]
     },
     {
       "kind": "silent",
@@ -633,7 +641,15 @@
         "bayu": 1100
       },
       "face_rest": "scared",
-      "music": "bgm_mystery_01"
+      "music": "bgm_mystery_01",
+      "intro": [
+        {
+          "do": "fx",
+          "kind": "shake",
+          "dur": 0.5,
+          "wait": false
+        }
+      ]
     },
     {
       "kind": "silent",
@@ -714,7 +730,7 @@
           "text": "Bang, di sini dingin. Udin suka dingin. Tapi Udin nggak suka... yang tidur di laci.",
           "emo": "scared",
           "gesture": "clasp",
-          "dir": "pelan, gemetar",
+          "dir": "Suara berat, bulat dan pelan, logat Jawa ringan. Cemas tapi tetap bersuara penuh, tidak berbisik. Jeda pendek di tanda baca.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -784,7 +800,7 @@
           "text": "Udin juga ingat rumah sakitnya. Yang nggak ada warung bakso di depan.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Berat, bulat, pelan dengan logat Jawa ringan. Polos dan datar jenaka saat menyebut warung bakso, tetap terdengar seperti orang ngobrol.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -814,7 +830,7 @@
           "text": "Iya, Bang. Udin di sini, deket lemari besi. Udin nggak ke mana-mana.",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Pelan dan jelas, cemas tanpa berbisik.",
+          "dir": "Suara berat, bulat, pelan, logat Jawa ringan. Berusaha menenangkan Bayu; ucapkan utuh tanpa bisikan atau napas terputus.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1062,6 +1078,12 @@
           "emo": "scared",
           "gesture": "clasp",
           "dur": 1.8
+        },
+        {
+          "do": "fx",
+          "kind": "shake",
+          "dur": 0.5,
+          "wait": false
         },
         {
           "do": "fx",
