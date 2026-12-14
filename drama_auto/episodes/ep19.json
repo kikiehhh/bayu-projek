@@ -1011,7 +1011,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1026,7 +1026,7 @@
   "voice_low_asr": [],
   "thumb_layout": 0,
   "held_reasons": [
-    "(produser) 11 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(produser) 9 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ],
   "story_revision": "rescue-bridge-v1-bayu-19"
 }
