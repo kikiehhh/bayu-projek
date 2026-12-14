@@ -1,0 +1,48 @@
+name: Read held Bayu Eps. 17 QA indices
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bayu_ep17_qa_readback.yml']
+permissions:
+  actions: read
+jobs:
+  qa-indices:
+    if: github.repository == 'kikiehhh/bayu-projek'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '49220950770'
+          name: drama-produce-49220950770
+          path: downloaded
+      - name: Read scene and line IDs only
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          files = list(Path("downloaded").rglob("ep19_producer.json"))
+          if len(files) != 1:
+              print("QA_REPORT_UNAVAILABLE")
+              raise SystemExit(1)
+          data = json.loads(files[0].read_text())
+          assert data["episode"] == "ep19"
+          voice = data["voice"]
+          ids = voice["failing"]
+          assert len(ids) == 9 and len(set(ids)) == 9
+          assert all(re.fullmatch(r"s[0-9]{1,2}l[0-9]{1,2}", i) for i in ids)
+          rows = {row["id"]: row for row in voice["lines"]}
+          values = []
+          for lid in ids:
+              r = rows[lid]
+              j = r.get("judge") or {}
+              score = j.get("naturalness")
+              values.append({"id": lid,
+                "score": score if type(score) in (int,float) and 0 <= score <= 10 else None,
+                "robotic": j.get("robotic") is True,
+                "clipped": j.get("clipped") is True,
+                "emotion_match": j.get("emotion_match") is not False,
+                "asr": r.get("asr") if type(r.get("asr")) in (int,float) else None})
+          print("QA_INDICES " + json.dumps(values, separators=(",", ":")))
+          PY
