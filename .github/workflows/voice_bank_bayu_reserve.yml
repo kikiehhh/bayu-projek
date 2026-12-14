@@ -1,0 +1,251 @@
+name: Bayu audio-only reserve
+on:
+  push:
+    branches: [voice-bank-bayu-reserve-20261215]
+    paths: ['.github/workflows/voice_bank_bayu_reserve.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    if: github.repository == 'kikiehhh/bayu-projek' && github.ref == 'refs/heads/voice-bank-bayu-reserve-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: bayu-voices
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kikiehhh/bayu-projek
+          ref: 8aaf67b61301a0a1317d716e0936a7081d9537f9
+          path: _engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Prepare pinned voice tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg age
+          python -m pip install -q -r drama_auto/requirements.txt
+          (cd _engine && bash tools/sync_shared.sh . bayu)
+      - name: Generate approved Bayu episode dialogue only
+        env:
+          DRAMA_GEMINI_PRIORITY: background
+          DRAMA_TTS_EDGE_FALLBACK: '0'
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          VOICE_RECIPIENT: 'age1rsvzhx9ff7nx9gz8a4mwc4477rxt53a076nhucq8w9tz7zrq04sqpyup84'
+          VOICE_OUTPUT: ${{ runner.temp }}/bayu-ep20-voice-bank.age
+        run: |
+          set -euo pipefail
+          cat > "${RUNNER_TEMP}/package_episode.py" <<'PY_PACKAGE'
+          """Audio-only production-bank pass. Emits a single AGE ciphertext or nothing."""
+          from __future__ import annotations
+          import argparse
+          from contextlib import redirect_stdout
+          import hashlib
+          import importlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+          import wave
+
+          SHA1 = re.compile(r"[0-9a-f]{40}\Z")
+          RECIPIENT = re.compile(r"age1[023456789acdefghjklmnpqrstuvwxyz]{58}\Z")
+
+          def json_bytes(obj):
+              return (json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))+"\n").encode()
+
+          def blob_id(data):
+              return hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+
+          UDIN_APPROVED_DELIVERY = ("Suara dada rendah, bulat dan santai, bicara pelan tapi wajar, "
+                                    "lugu dan sopan; ucapkan dengan suara penuh.")
+          def carry_udin_direction(lines, tts):
+              n = 0
+              for _, row in lines:
+                  if row["who"] != "udin":
+                      continue
+                  old = row["dir"]
+                  new = old + " " + UDIN_APPROVED_DELIVERY
+                  if tts.delivery_class(old) != tts.delivery_class(new):
+                      raise ValueError("Approved performance cue changed locked delivery class")
+                  row["dir"] = new
+                  n += 1
+              return n
+
+          def stage(plan, engine, production, tts, identity, temp):
+              raw = plan["script"].read_bytes()
+              if not SHA1.fullmatch(plan["script_blob"]) or blob_id(raw) != plan["script_blob"]:
+                  raise ValueError("Approved episode script Git blob does not match")
+              episode = json.loads(raw)
+              roster = {x["id"]:x for x in json.loads(plan["roster"].read_bytes())["cast"]}
+              cfg = json.loads(plan["config"].read_bytes())
+              lines = [(f"s{si}l{li}", line) for si, sc in enumerate(episode["scenes"])
+                       for li, line in enumerate(sc.get("lines", []))]
+              if not lines or len(lines) != plan["line_count"]:
+                  raise ValueError("Subtitle-order dialogue count does not match approval")
+              if plan.get("approved_udin"):
+                  carry_udin_direction(lines, tts)
+              original_bank = Path(production.AUDIO)
+              bank = temp / "audio-bank"
+              if original_bank.is_dir():
+                  # A true copy, not hard links: rejected takes may be renamed by voices_stage.
+                  shutil.copytree(original_bank, bank, ignore=shutil.ignore_patterns("rejected"),
+                                  symlinks=True)
+                  if any(p.is_symlink() for p in bank.rglob("*")):
+                      raise ValueError("Unexpected symlink in source audio bank")
+              else:
+                  bank.mkdir()
+              old_audio, old_cache = production.AUDIO, tts.CACHE
+              production.AUDIO, tts.CACHE = bank, temp / "cache"
+              try:
+                  tts.CACHE.mkdir()
+                  quiet = io.StringIO()
+                  with redirect_stdout(quiet):
+                      missing, low, requests = production.voices_stage(plan["episode"], episode, roster, cfg, plan["budget"])
+                  if missing != 0 or low:
+                      weak = {(r.get("cid"), r.get("text")) for r in low}
+                      held = [line_id for line_id, line in lines if
+                              (line["who"], line["text"]) in weak
+                              or not Path(tts.line_path(line["who"], line["text"])).is_file()]
+                      rate_hits = len(re.findall(r"(?<![0-9])429(?![0-9])", quiet.getvalue()))
+                      successes = len(getattr(tts, "SUCCESS", []))
+                      raise ValueError(
+                          f"Production audio/ASR stage incomplete or weak: "
+                          f"missing_or_rejected={missing}; weak={len(low)}; "
+                          f"requests={requests}; successes={successes}; budget={plan['budget']}; "
+                          f"rate_mentions={rate_hits}; affected_line_ids={','.join(held) or 'unknown'}")
+                  with redirect_stdout(io.StringIO()):
+                      proof = production.episode_voice_proof(episode, roster, tts)
+                  asr = json.loads((bank / plan["episode"] / "asr_verified.json").read_bytes())
+                  entries, files = [], {}
+                  for line_id, line in lines:
+                      who, text, direction = line["who"], line["text"], line["dir"]
+                      card = roster[who]
+                      expected = identity.identity(who, card["voice"], card["voice_style"], text, tts.delivery_class(direction))
+                      wav = Path(tts.line_path(who, text))
+                      if (not re.fullmatch(r"line_[0-9a-f]{16}\.wav", wav.name) or not wav.is_file()
+                              or wav.is_symlink() or not identity.matches(wav, expected)):
+                          raise ValueError(f"{line_id}: unverified identity")
+                      data = wav.read_bytes()
+                      seal = asr.get(wav.name, {})
+                      if seal.get("ok") is not True or seal.get("sha") != hashlib.sha1(data).hexdigest()[:16]:
+                          raise ValueError(f"{line_id}: exact WAV ASR receipt missing")
+                      with wave.open(io.BytesIO(data)) as f:
+                          if (f.getnchannels(), f.getsampwidth(), f.getframerate()) != (1, 2, tts.SR_G) or not f.getnframes():
+                              raise ValueError(f"{line_id}: invalid decoded WAV")
+                      receipt = wav.with_name(wav.name + ".voice.json").read_bytes()
+                      wav_name, proof_name = f"takes/{line_id}.wav", f"takes/{line_id}.voice.json"
+                      entries.append(dict(line_id=line_id, character=who, text=text, wav=wav_name,
+                                          proof=proof_name, wav_sha256=hashlib.sha256(data).hexdigest(),
+                                          asr=dict(ok=True, production_sha1_prefix=seal["sha"])))
+                      files[wav_name], files[proof_name] = data, receipt
+                  unique_records = {(l["who"], l["text"], l["dir"]) for _, l in lines}
+                  if proof.get("voice_identity_lines") != len(unique_records):
+                      raise ValueError("Production identity count inconsistent")
+                  metadata = dict(type="episode-voice-bank-v1", series=plan["series"], episode=plan["episode"],
+                                  script_blob=plan["script_blob"], engine_commit=engine,
+                                  line_count=len(lines), production_proof=proof, takes=entries,
+                                  scope="tts_and_asr_only_not_mix_or_full_video_qa")
+                  return {"manifest.json": json_bytes(metadata), **files}, requests
+              finally:
+                  production.AUDIO, tts.CACHE = old_audio, old_cache
+
+          def encrypt(files, recipient, output, age="age"):
+              if not RECIPIENT.fullmatch(recipient) or output.suffix != ".age" or output.exists():
+                  raise ValueError("Use a native age public recipient and fresh .age output")
+              fd, name = tempfile.mkstemp(prefix=".voice-cipher-", dir=output.parent)
+              os.close(fd)
+              try:
+                  with open(name, "wb") as cipher:
+                      with subprocess.Popen([age, "--encrypt", "--recipient", recipient],
+                                            stdin=subprocess.PIPE, stdout=cipher) as proc:
+                          with tarfile.open(fileobj=proc.stdin, mode="w|", format=tarfile.USTAR_FORMAT) as tar:
+                              for path, data in files.items():
+                                  info = tarfile.TarInfo(path)
+                                  info.size, info.mode, info.mtime = len(data), 0o600, 0
+                                  tar.addfile(info, io.BytesIO(data))
+                          proc.stdin.close()
+                          if proc.wait() != 0:
+                              raise RuntimeError("AGE encryption failed")
+                  with open(name, "rb") as cipher:
+                      if cipher.read(22) != b"age-encryption.org/v1\n":
+                          raise ValueError("Missing AGE header")
+                  os.link(name, output)
+              finally:
+                  os.unlink(name)
+
+          def main():
+              p=argparse.ArgumentParser()
+              for key in ("script","roster","config","engine","output"):
+                  p.add_argument("--"+key, required=True, type=lambda x:Path(x).resolve())
+              for key in ("script-blob","engine-commit","episode","recipient"):
+                  p.add_argument("--"+key, required=True)
+              p.add_argument("--series", choices=("bayu","nicol"), required=True)
+              p.add_argument("--line-count", type=int, required=True)
+              p.add_argument("--budget", type=int, default=0)
+              p.add_argument("--approved-udin", action="store_true")
+              a=p.parse_args()
+              if (not re.fullmatch(r"ep[0-9]{2,4}",a.episode) or not SHA1.fullmatch(a.engine_commit)
+                      or not RECIPIENT.fullmatch(a.recipient) or a.budget < 0 or a.line_count < 1
+                      or a.output.suffix!=".age" or a.output.exists() or not a.output.parent.is_dir()
+                      or a.script.name!=a.episode+".json" or blob_id(a.script.read_bytes())!=a.script_blob):
+                  p.error("Invalid approved inputs or output")
+              checked=subprocess.check_output(["git","-C",str(a.engine),"rev-parse","HEAD"],text=True).strip()
+              if checked!=a.engine_commit:
+                  p.error("Wrong production engine checkout")
+              # Nicol may overlay approved roster/config and episode data, never the production
+              # code itself. Verify wrappers against the commit before importing them.
+              modules=("drama_auto_produce", "drama_v3_tts", "drama_voice_identity")
+              for module in modules:
+                  path=a.engine/(module+".py")
+                  target=subprocess.check_output(
+                      ["git", "-C", str(a.engine), "rev-parse", f"{checked}:{module}.py"], text=True).strip()
+                  if path.is_symlink() or blob_id(path.read_bytes()) != target:
+                      p.error(f"Production voice module is not the exact pinned version: {module}")
+              os.chdir(a.engine)
+              sys.path.insert(0,str(a.engine))
+              if a.series=="nicol":
+                  os.environ["DRAMA_SERIES"]="nicol"
+              production,tts,identity=(importlib.import_module(m) for m in modules)
+              for module in (production,tts,identity):
+                  if not Path(module.__file__).resolve().is_relative_to(a.engine):
+                      raise ValueError("Production module resolved outside approved engine")
+              with tempfile.TemporaryDirectory(prefix="episode-audio-") as name:
+                  files,requests=stage(vars(a),checked,production,tts,identity,Path(name))
+                  encrypt(files,a.recipient,a.output)
+              print(f"{a.series} {a.episode}: all {a.line_count} dialogue rows encrypted (requests={requests}); no publication")
+
+          if __name__=="__main__":
+              main()
+          PY_PACKAGE
+          python "${RUNNER_TEMP}/package_episode.py" --series bayu --episode ep20 --line-count 60 --budget 11 --approved-udin \
+            --script drama_auto/episodes/ep20.json --script-blob 6dd7c1d59c0941d7d644f5b51c319d55845f64f1 \
+            --config drama_auto/config.json --roster _engine/drama_auto/roster.json \
+            --engine _engine --engine-commit 8aaf67b61301a0a1317d716e0936a7081d9537f9 \
+            --recipient "$VOICE_RECIPIENT" --output "$VOICE_OUTPUT"
+          test -s "$VOICE_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bayu-ep20-voice-bank-encrypted
+          path: ${{ runner.temp }}/bayu-ep20-voice-bank.age
+          if-no-files-found: error
+          retention-days: 3
