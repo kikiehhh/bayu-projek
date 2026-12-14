@@ -1,4 +1,4 @@
-name: Bayu private voice audition
+name: Udin same-line voice audition
 on:
   push:
     branches: [voice-bank-bayu-pilot-20261214]
@@ -43,12 +43,12 @@ jobs:
           import drama_voice_identity as ident
           import drama_audio_qa as qa
           
-          script=Path('drama_auto/episodes/ep20.json')
+          script=Path('drama_auto/episodes/ep12.json')
           raw=script.read_bytes()
           blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
-          assert blob == '6dd7c1d59c0941d7d644f5b51c319d55845f64f1'
+          assert blob == '681547d39f5f8b72f322b7e044923508d4f59b88'
           episode=json.loads(raw)
-          assert episode['story_revision']=='rescue-bridge-v1-bayu-20'
+          assert episode['scenes'][2]['lines'][1]['text']=='Halo, Bang. Saya Udin. Kamar saya yang mana ya?'
           actor=next(c for c in json.loads(Path('drama_auto/roster.json').read_text())['cast'] if c['id']=='udin')
           assert actor['voice']=='Alnilam'
           voice,persona=actor['voice'],actor['voice_style']
@@ -58,7 +58,7 @@ jobs:
               raise SystemExit('NO_AUTHORIZED_TTS_SLOT')
           notes={
 
-            (6,0):'Jeda pendek untuk melihat laci, bukan memenggal kata. Cemas tapi suara tetap penuh.',
+            (2,1):'Suara dada rendah, bulat dan santai, bicara pelan tapi wajar, lugu dan sopan; bukan bisik. Akhiri pertanyaan ringan tanpa nada melengking. Ucapkan nama Udin dengan jelas.',
 
           }
           out=Path(os.environ['PILOT_OUTPUT'])
@@ -76,7 +76,7 @@ jobs:
                   assert tts.delivery_class(direction)==tts.delivery_class(l['dir'])
                   path=tts.line_path('udin',text)
                   proof=ident.identity('udin',voice,persona,text,tts.delivery_class(direction))
-                  for attempt, current_direction in enumerate((direction, l['dir']+' Lafalkan semua kata lengkap. Beri jeda sangat singkat sebelum yang tidur di laci. Nada dada rendah wajar, tidak berbisik.'), 1):
+                  for attempt, current_direction in enumerate((direction, l['dir']+' Ucapkan kalimat lengkap dengan nada dasar rendah dan berat, tidak ditahan atau dipaksakan. Santai, beri jeda alami selepas nama. Jangan berbisik.'), 1):
                       results=tts.gen_lines('udin',voice,persona,[(text,current_direction)],keyvars=keys,max_per_req=1,log=lambda *_:None,_no_retry=True,identity_lock=True)
                       states=[(st,score) for _,st,score in results]
                       raw_code=getattr(tts,'LAST_HTTP',None)
@@ -91,7 +91,7 @@ jobs:
                       raise SystemExit(f'HELD: second delivery verification at s{i}l{j}')
                   takes.append((path, ident.proof_path(path),{'line':f's{i}l{j}','wav':path.name,'sha256':ident.sha256(path),'contract':ident.contract_id(),'qa':'generator checks passed, audition pending'}))
               manifest=stage/'manifest.json'
-              manifest.write_text(json.dumps({'type':'voice-pilot','series':'bayu','episode':'ep20','script_blob':blob,'actor':'udin','model':ident.MODEL,'profile':voice,'takes':[t[2] for t in takes]},indent=2))
+              manifest.write_text(json.dumps({'type':'voice-pilot','series':'bayu','episode':'ep12','script_blob':blob,'actor':'udin','model':ident.MODEL,'profile':voice,'takes':[t[2] for t in takes]},indent=2))
               out.parent.mkdir(parents=True,exist_ok=True)
               with subprocess.Popen(['age','--encrypt','--recipient',recipient,'-o',str(out)],stdin=subprocess.PIPE) as p:
                   with tarfile.open(fileobj=p.stdin,mode='w|') as tf:
