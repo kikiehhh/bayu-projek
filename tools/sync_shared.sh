@@ -32,6 +32,25 @@ open(sys.argv[2], "w", encoding="utf-8").write(json.dumps(r, indent=2, ensure_as
 print(f"voice registry applied ({len(reg)} entries, {n} changed)")
 PY
 fi
+# Install uniquely scoped crossover roles from the checked-out voice contract.
+if [ -f "$DEST/tools/drama_voice_contract.json" ] && [ -f "$DEST/drama_auto/roster.json" ]; then
+python3 - "$DEST/tools/drama_voice_contract.json" "$DEST/drama_auto/roster.json" <<'PY' || exit 1
+import json, sys
+from pathlib import Path
+contract, roster = map(Path, sys.argv[1:])
+data = json.loads(contract.read_text(encoding="utf-8"))
+local = json.loads(roster.read_text(encoding="utf-8"))
+additions = data.get("production_cast_additions", [])
+if additions:
+    edits = {r["id"]: r for r in additions}
+    for cid, row in edits.items():
+        identity = data["additional_voices"][cid]
+        if (row["voice"], row["voice_style"]) != (identity["voice"], identity["voice_style"]):
+            raise ValueError("Crossover role does not match locked voice")
+    local["cast"] = [r for r in local["cast"] if r["id"] not in edits] + list(edits.values())
+    roster.write_text(json.dumps(local, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
+fi
 [ -f "$S/world/komplek.json" ] && cp "$S/world/komplek.json" "$DEST/drama_auto/world/komplek.json"
 # bible.json: only the SHARED parts (places, setting, komplek) come from drama-shared; this series' own
 # memory / relations / timeline stay local. Other series' memory is readable in drama_auto/world/shared_memory/.

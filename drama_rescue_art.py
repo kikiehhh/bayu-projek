@@ -1,0 +1,141 @@
+"""Original non-graphic Bayu rescue props and silent apparition silhouettes."""
+from __future__ import annotations
+
+import math
+from PIL import Image, ImageDraw
+
+VARIANTS = frozenset(("pocong","pocong_merah","tuyul","sundel_bolong_merah","kuntilanak"))
+LOCKER_SETS = frozenset(("loker_rs","loker_rs_open"))
+LOCK_X, LOCK_TOP, LOCK_FOOT = 1420, 330, 892
+
+def doll(cv):
+    ink=(51,38,61)
+    cv.ell(-3.45,-7.85,2.05,2.15,(166,122,103),ink,.62)
+    cv.ell(3.45,-7.85,2.05,2.15,(166,122,103),ink,.62)
+    cv.ell(-3.3,4.8,2.1,3.05,(162,119,97),ink,.65)
+    cv.ell(3.3,4.8,2.1,3.05,(162,119,97),ink,.65)
+    cv.ell(0,1.6,5.0,5.1,(184,136,109),ink,.7)
+    cv.ell(0,-4.5,5.4,4.2,(204,159,125),ink,.7)
+    cv.ell(-1.7,-4.9,.54,.58,ink)
+    cv.ell(1.7,-4.9,.54,.58,ink)
+    cv.ell(0,-3.45,1.55,.82,(228,191,157))
+    cv.line([(0,-3.4),(-.1,-2.9)],ink,.42)
+    cv.poly([(-3.1,-.95),(0,-.25),(3.1,-.95),(2.9,1.75),(0,1.0),(-2.9,1.75)],(142,100,151),ink,.5)
+    cv.line([(-2.3,3.2),(-1.2,4.4),(.1,4.85)],(130,85,86),.5)
+
+def face_detail(cv,ex,ey,side,expr):
+    if side==1:  # one cloth-covered eye, never wounds, same physical side on front turns
+        ink=(62,58,84)
+        cv.line([(ex-6.0,ey-2.2),(ex+7.0,ey-1.3)],ink,1.0)
+        cv.ell(ex,ey,3.55,3.28,(159,145,178),ink,.8)
+        cv.arc(ex-.03,ey-.4,2.23,1.7,193,345,(208,189,224),.52)
+        return True
+    return False
+
+def tear(cv,ex,ey,expr):
+    if expr not in ("sad","worried"):
+        return
+    cv.poly([(ex-1.1,ey+4.6),(ex+.54,ey+5.35),(ex-.05,ey+8.08),(ex-1.5,ey+7.0)],
+            (133,198,218),(69,119,151),.36)
+    cv.line([(ex-.91,ey+5.25),(ex-.9,ey+6.35)],(222,251,252),.35)
+
+def spirit(frame,variant,sx,sy,scale,t,alpha):
+    if variant not in VARIANTS:
+        return False
+    # Temporary sprite render for proper alpha over RGB or RGBA frames.
+    k=max(.2,float(scale))
+    im=Image.new("RGBA",(340,460)); d=ImageDraw.Draw(im)
+    ink=(23,21,33); ash=(174,183,185); silver=(227,228,211)
+    bob=math.sin(t*12)
+    def ellipse(*a,**kw): d.ellipse(*a,**kw)
+    def poly(*a,**kw): d.polygon(*a,**kw)
+    if variant in ("pocong","pocong_merah"):
+        if variant=="pocong_merah":
+            silver,ash=(187,51,57),(139,41,66)  # dyed fabric; no blood, stains or wounds
+        ellipse((100,105,244,418),fill=silver,outline=ink,width=7)
+        poly([(143,103),(127,42),(170,55),(191,30),(204,105)],fill=ash,outline=ink,width=6)
+        ellipse((123,119,219,205),fill=ink,outline=(150,155,151),width=5)
+        for x in (150,190):
+            ellipse((x,151,x+12,161),fill=(207,222,208))
+        for y in (222,290,360):
+            poly([(107,y),(232,y+13),(239,y+29),(103,y+20)],fill=ash,outline=ink,width=3)
+        bob=abs(bob)*-30
+    elif variant=="tuyul":
+        ellipse((102,198,235,338),fill=(114,131,94),outline=ink,width=7)
+        ellipse((79,74,261,234),fill=(167,178,127),outline=ink,width=8)
+        for x in (112,197):
+            ellipse((x,145,x+30,177),fill=(208,225,172),outline=ink,width=5)
+            ellipse((x+11,150,x+24,171),fill=ink)
+        d.arc((130,174,212,211),9,168,fill=ink,width=5)
+        poly([(106,294),(233,297),(217,347),(123,347)],fill=(65,72,76),outline=ink,width=5)
+        bob=bob*7+24
+    elif variant=="kuntilanak":
+        poly([(172,78),(102,109),(102,244),(86,394),(118,429),(250,416),(225,336),
+              (235,137),(197,88)],fill=(224,229,234),outline=ink,width=8)
+        d.line((126,394,146,271,145,206),fill=(156,167,191),width=6)
+        d.line((206,390,189,296,196,191),fill=(168,177,201),width=6)
+        poly([(101,239),(78,197),(98,136),(107,71),(145,54),(191,57),(223,87),
+              (237,187),(223,239),(199,206),(199,135),(178,115),(162,84),
+              (142,107),(127,141),(126,219)],fill=(22,20,30),outline=ink,width=6)
+        ellipse((132,89,191,153),fill=(192,198,208),outline=ink,width=4)
+        d.line((148,124,157,121,163,125),fill=ink,width=4)
+        d.line((173,124,181,124),fill=ink,width=4)
+        bob=bob*6
+    else:
+        poly([(165,82),(103,115),(89,210),(102,262),(114,380),(72,425),(257,425),(224,362),
+              (243,213),(230,110)],fill=(132,44,60),outline=ink,width=8)
+        poly([(165,157),(135,270),(149,330),(109,402),(223,388),(189,334),(194,256)],
+             fill=(156,57,70),outline=(101,36,52),width=3)
+        ellipse((112,63,223,176),fill=(32,24,38),outline=ink,width=6)
+        ellipse((128,87,203,157),fill=(191,166,178),outline=ink,width=4)
+        poly([(128,89),(187,76),(211,100),(193,163),(189,124),(169,114),(139,141)],
+             fill=ink,outline=ink,width=4)
+        d.line((143,127,154,126),fill=(226,198,168),width=4)
+        d.line((187,130,197,131),fill=(226,198,168),width=4)
+        bob=bob*8
+    im=im.resize((max(1,round(340*k)),max(1,round(460*k))),Image.Resampling.LANCZOS)
+    im.putalpha(im.getchannel("A").point(lambda a: round(a*max(0,min(1,alpha)))))
+    frame.paste(im,(round(sx-im.width/2),round(sy-im.height*.47+bob*k)),im)
+    return True
+
+def locker(frame,scene,t,cam):
+    if scene.get("bg") not in LOCKER_SETS:
+        return
+    opened = 1.0 if scene["bg"]=="loker_rs_open" else 0.0
+    for f in scene["fx"]:
+        if f["kind"]=="rescue_locker" and t>=f["t0"]:
+            opened=max(opened,min(1,(t-f["t0"])/max(.1,f["t1"]-f["t0"])))
+    u=opened*opened*(3-2*opened)
+    cx,cy,z=cam
+    w,h=frame.size
+    def pt(x,y): return ((x-cx)*z+w/2,(y-cy)*z+h/2)
+    d=ImageDraw.Draw(frame,"RGBA"); ink=(25,31,39,255)
+    # Stool stays visible across both cuts; seated Udin can rest on it rather than float.
+    d.rounded_rectangle([pt(994,749),pt(1148,789)],radius=max(1,round(6*z)),
+                       fill=(125,140,143),outline=ink,width=max(1,round(5*z)))
+    for leg in (1007,1128):
+        d.line([pt(leg,787),pt(leg,906)],fill=(62,78,87),width=max(1,round(11*z)))
+    l,r=LOCK_X-128,LOCK_X+128
+    top,bot=LOCK_TOP,LOCK_FOOT
+    d.rounded_rectangle([pt(l,top),pt(r,bot)], radius=max(1,round(12*z)),fill=(104,126,129),outline=ink,width=max(1,round(7*z)))
+    d.rectangle([pt(l+14,top+22),pt(r-13,bot-14)],fill=(24,34,42),outline=ink,width=max(1,round(4*z)))
+    d.line([pt(l+20,bot-155),pt(r-17,bot-155)],fill=(68,83,89),width=max(1,round(5*z)))
+    # Hinge stays at right jamb. After the swing is open, interior remains visibly EMPTY.
+    end=l+14+(r-l-28)*u*1.37
+    d.polygon([pt(r-14,top+24),pt(end,top+25-u*35),pt(end,bot-15+u*22),pt(r-14,bot-15)],
+            fill=(92,113,122),outline=ink,width=max(1,round(5*z)))
+    handle=end+(r-14-end)*.15
+    d.line([pt(handle,top+273),pt(handle,top+321)],fill=(199,210,206),width=max(1,round(7*z)))
+    if scene.get("rescue_shoe_outside") and opened < .05:
+        # One loose stock-style LEFT shoe, toe angled out into the floor; no second prop.
+        from drama_rig import CAST, shade
+        style=CAST["udin"]
+        c=style["shoe"]
+        d.polygon([pt(1288,941),pt(1292,915),pt(1315,904),pt(1340,924),pt(1373,938),
+                   pt(1382,953),pt(1376,961),pt(1291,960)],fill=c,outline=ink,width=max(1,round(4*z)))
+        d.line([pt(1292,952),pt(1377,957)],fill=shade(c,.75),width=max(1,round(5*z)))
+        if style.get("shoe2"):
+            d.line([pt(1316,917),pt(1345,939)],fill=style["shoe2"],width=max(1,round(5*z)))
+    for y in (top+75,top+92,top+109):
+        d.line([pt(end+(r-14-end)*.34,y),pt(end+(r-14-end)*.67,y)],fill=(54,70,75),width=max(1,round(4*z)))
+

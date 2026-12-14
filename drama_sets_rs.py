@@ -346,6 +346,16 @@ def set_warung_kopi(p):
     p.line([(cx - 50, cy + 6), (cx - 86, cy - 10)], (236, 150, 60), 8)
 
 
+def set_loker_rs(p):
+    _wall(p,788)
+    _floor(p,788)
+    _tube(p,1110,115,240,on=True)
+    _exit_sign(p,680,244,"RUANG LOKER")
+    _door(p,410,290,788,190,"")
+    p.line([(0,751),(1920,751)],(51,68,82),7)
+    p.line([(0,777),(1920,777)],(28,40,53),9)
+
+
 set_warung_kopi._base = _BASE_WARKOP
 RS = {"rs_lobi": set_rs_lobi, "rs_lorong": set_rs_lorong, "rs_bangsal": set_rs_bangsal, "rs_kamar_mayat": set_rs_kamar_mayat,
       "rs_parkir": set_rs_parkir, "pos_perbatasan": set_pos_perbatasan, "warung_kopi": set_warung_kopi}
@@ -365,6 +375,12 @@ NOTES = {
 ZONES = {"rs_lobi": {"ground": [(-600, 800, 2520, 1080)]}, "rs_lorong": {"ground": [(-600, 820, 2520, 1080)]},
          "rs_bangsal": {"ground": [(-600, 820, 2520, 1080)]}, "rs_kamar_mayat": {"ground": [(-600, 840, 2520, 1080)]},
          "rs_parkir": {"ground": [(-600, 870, 2520, 1080)]}, "pos_perbatasan": {"ground": [(-600, 860, 2520, 1080)]}}
+
+for key in ("loker_rs","loker_rs_open"):
+    RS[key] = set_loker_rs
+    RS_ROOMS[key] = "indoor"
+    NOTES[key] = "Ruang loker RS: loker di kanan, pintu keluar kiri, lantai ubin."
+    ZONES[key] = {"ground":[(-600,858,2520,1080)]}
 
 SETS.update(RS)
 try:

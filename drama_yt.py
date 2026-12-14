@@ -83,7 +83,7 @@ def _gemini_line(text, cid):
         # The coordinator checked the exact per-line register. Independently
         # recheck the actual bytes/role/style here; no working-cache fallback.
         import drama_voice_identity as VI
-        approved = VI.REGISTRY["voices"].get(cid, {})
+        approved = VI.approved_profile(cid) or {}
         voice, persona = approved.get("voice"), approved.get("voice_style")
         if not any(VI.matches(p, VI.identity(cid, voice, persona, text, delivery))
                    for delivery in ("normal", "whisper")):
@@ -247,11 +247,19 @@ def compile_episode(ep):
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
     scenes, speech, sfx, cues = [], [], [], []
     t = 0.0
+    udin_missing_left_shoe = False
     for si, sc in enumerate(ep):
+        for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
+            if key in sc and type(sc[key]) is not bool:
+                raise ValueError("Rescue shoe continuity flags must be boolean")
+        if sc.get("rescue_shoe_outside") and sc["bg"] != "loker_rs":
+            raise ValueError("Loose left shoe is only allowed beside the closed locker")
+        udin_missing_left_shoe |= sc.get("udin_missing_left_shoe",False)
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
-                 face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"))
+                 face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
+                 rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -293,6 +301,8 @@ def compile_episode(ep):
             A["x0"] = a["x"]
             A["y"] = a.get("y", FLOOR)
             A["sit_facing"] = a.get("sit_facing", 0)
+            if cid=="udin" and udin_missing_left_shoe:
+                A["missing_left_shoe"] = True
             A["view"] = a.get("view") or ""
             A["scale"] = a.get("scale", 1.0)
             A["act_side"] = a.get("act_side", 0)
@@ -407,7 +417,7 @@ def compile_episode(ep):
                 ambient_used=used, ambient_channel=ch, ambient_epid=str(epid))
 
 
-GHOST_IDS = {"kunti", "suster_ngesot", "hantu_dokter"}
+GHOST_IDS = {"kunti", "suster_ngesot", "hantu_dokter", "ara_hantu"}
 
 
 def ghost_reveals(scenes):
@@ -418,7 +428,7 @@ def ghost_reveals(scenes):
         if S.get("kind") != "scene":
             continue
         prev = scenes[i - 1] if i else None
-        for g in [c for c in S["actors"] if c in GHOST_IDS]:
+        for g in [c for c in S["actors"] if c in GHOST_IDS and c != "ara_hantu"]:
             if prev is not None and prev.get("kind") == "scene" and g in prev["actors"]:
                 continue   # she was already on screen in the shot before: a cut, not a reveal
             t = S["t0"]
@@ -830,6 +840,8 @@ def actor_state(S, cid, t):
     ch = R.CAST[cid]
     seed = (sum(map(ord, cid)) % 17) * 0.7
     st = {}
+    if cid=="udin" and A.get("missing_left_shoe") is True:
+        st["missing_left_shoe"] = True
     pose = A["pose"].at(t)
     isw, dist, dirn, w_in, w_left = walking(S, cid, t)
     hands, gname = gesture_pose(A["gesture"], t)
@@ -1246,9 +1258,12 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             gy = pp.get("y", 560) + (pp.get("y1", pp.get("y", 560)) - pp.get("y", 560)) * u
             sx = ((gx - cx) * z) * pz + W / 2
             sy = ((gy - cy) * z) * pz + H / 2
-            al = 0.88 * min(1.0, u * 5) * min(1.0, (1 - u) * 5)
-            drama_ghost.draw_ghost(frame, sx, sy, pp.get("size", 1.0) * z * pz * 0.9, t, pp.get("mood", "spooky"), al,
-                                   pp.get("flip", False), pp.get("look", 0.0))
+            al = .89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5)
+            from drama_rescue_art import spirit
+            size = pp.get("size",1.0)*z*pz*.9
+            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al):
+                drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
+                                       pp.get("flip",False),pp.get("look",0.0))
             d = ImageDraw.Draw(frame, "RGBA")
         elif k == "text":
             txt_, fs_ = f["p"]["text"], 54
@@ -1532,6 +1547,9 @@ def render_scene(t, S, info=None):
         if f["kind"] in ("hop", "spit") and f["t0"] <= t < f["t1"]:
             fast = True
     fr = bg_view(S["bg"], cx, cy, z)
+    if S["bg"] in ("loker_rs", "loker_rs_open"):
+        from drama_rescue_art import locker
+        locker(fr,S,t,cam)
     items = []
     for cid in S["actors"]:
         if not S["actors"][cid]["vis"].at(t):      # t758u/t772u: boarded the angkot (hidden)

@@ -360,6 +360,13 @@ BACKUP_CAST = {
         head_wear="bun", glasses=True, glasses_c=(150, 110, 60), blush=True, belly=True, height=0.84, width=1.06,
         desc="Nenek 70 th, penjual jamu gendong. Blak-blakan, tangan baja, hobi sinetron dan bahasa gaul yang salah pakai.",
     ),
+    "ara_hantu": dict(
+        name="Rara", skin=(208,210,226), hair=(48,38,65), face="young",
+        head_wear="long", hair_clip=(189,165,200), blush=True, height=.73,
+        width=.83, head_scale=1.22, top="kaos", top_c=(141,117,164),
+        top_c2=(171,148,192), sleeve="long", lower="pants", low_c=(120,103,153),
+        shoe=(191,177,206), shoe2=(119,103,137),
+    ),
     "kunti": dict(
         name="Hantu Gedung Tua", skin=(226, 234, 238), hair=(8, 6, 10), face="oval", ghost=True,
         top="gamis", top_c=(238, 236, 230), top_c2=(200, 196, 190), sleeve="long",
@@ -778,6 +785,10 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     eo = E["eye"]
     for s in (-1, 1):
         ex = s * 5.0 + fx
+        if cid == "ara_hantu":
+            from drama_rescue_art import face_detail
+            if face_detail(cv, ex, ey, s, expr):
+                continue
         far = (s * T) < 0  # eye on the side away from turn
         wsc = 1.0 - (0.22 * abs(T) if far else 0.0)
         erx, ery = 3.3 * wsc, 4.1
@@ -802,6 +813,9 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                 cv.poly([(ex - erx - 0.6, lid_top), (ex + erx + 0.6, lid_top),
                          (ex + erx + 0.6, lid_y), (ex - erx - 0.6, lid_y)], skin)
                 cv.line([(ex - erx - 0.2, lid_y), (ex + erx + 0.2, lid_y)], INK, 0.7)
+        if cid == "ara_hantu":
+            from drama_rescue_art import tear
+            tear(cv, ex, ey, expr)
         if ch.get("glasses") and ch.get("glasses_style") == "bold":
             # t859u Iqbal: cool thick rectangular frames with a light blue tinted lens (eyes stay readable)
             gc = ch.get("glasses_c", (24, 24, 28))
@@ -1305,7 +1319,7 @@ def hand_sprite(cid, ppu, kind="fist"):
 
 
 @lru_cache(maxsize=96)
-def leg_sprite(cid, ppu, seated=False):
+def leg_sprite(cid, ppu, seated=False, sock=False):
     """One leg from hip pivot (0,0) down to sole (0,34). Front view."""
     ch = CAST[cid]
     low = ch["lower"]
@@ -1328,7 +1342,12 @@ def leg_sprite(cid, ppu, seated=False):
             cv.rrect(-2.4, 24, 2.4, L - 2, 2.0, skin)
     # shoe / sandal
     s = ch["shoe"]
-    if low == "pants":
+    if sock and cid == "udin":
+        # Fitted light sock, no sole and no lace/trim; unmistakable beside the stock right shoe.
+        cv.rrect(-3.1,L-5.5,3.5,L-.6,1.8,(219,224,227),INK,.45)
+        cv.ell(.8,L-1.45,4.3,1.85,(228,232,234),INK,.45)
+        cv.line([(-2.4,L-4.8),(2.8,L-4.8)],(143,164,177),.6)
+    elif low == "pants":
         cv.ell(0.8, L - 1.8, 5.2, 2.8, s)
         if ch.get("shoe2"):
             cv.line([(-3.2, L - 2.6), (4.6, L - 2.6)], ch["shoe2"], 0.8)
@@ -1391,6 +1410,11 @@ def lower_cover_sprite(cid, ppu, seated=False):
 
 @lru_cache(maxsize=64)
 def prop_sprite(kind, ppu, var=0):
+    if kind == "boneka_ara":
+        from drama_rescue_art import doll
+        cv = Cv(-8,-12,8,10,ppu)
+        doll(cv)
+        return cv.finish(outline=.65,pivot=(0,0))
     if kind == "phone":
         cv = Cv(-5, -8, 5, 8, ppu)
         cv.rrect(-3.0, -5.6, 3.0, 5.6, 0.9, (40, 44, 56))
@@ -1585,22 +1609,28 @@ def _rot(x, y, ang_deg, ox, oy):
     return ox + dx * math.cos(t) + dy * math.sin(t), oy - dx * math.sin(t) + dy * math.cos(t)
 
 
-def sit_legs_sprite(cid, ppu, face=1, which="both"):
+def sit_legs_sprite(cid, ppu, face=1, which="both", missing_left=False):
     """Side-sit legs for a bench: thighs go toward `face` (+1 right / -1 left), shins hang, feet on the floor."""
     ch = CAST[cid]
     c, s = ch["low_c"], ch["shoe"]
     x0, x1 = (-8, 34) if face >= 0 else (-34, 8)
     cv = Cv(x0, -8, x1, 36, ppu)
-    pair = ((0.82, -1.6, -2.2), (1.0, 0.6, 0.4))
+    # Face screen-left => anatomical left is nearest; face screen-right => it is farther.
+    missing_left = cid == "udin" and missing_left
+    pair = ((0.82,-1.6,-2.2,face>0), (1.0,.6,.4,face<0))
     if which == "far":
         pair = pair[:1]
     if which == "near":
         pair = pair[1:]
-    for shade_k, ox, oy in pair:
+    for shade_k, ox, oy, is_left in pair:
         col = shade(c, shade_k)
         hx, hy = ox, oy
         kx, ky = face * (16.5 + ox * 0.3), 4.2 + oy
         fx_, fy_ = kx + face * 2.4, 26.5 + oy * 0.4
+        if missing_left:
+            # A stagger makes the sock and the remaining shoe simultaneously legible.
+            fx_ += (-4.6 if is_left else 4.6) * face
+            fy_ += 2.2 if is_left else -.5
         # thigh
         cv.poly([(hx - 3, hy - 3.6), (hx + 3, hy - 2.2), (kx + 3.6, ky - 2.4), (kx + 3.6, ky + 4.2),
                  (hx + 2, hy + 5.4), (hx - 3.2, hy + 3.4)], col, INK, 0.45)
@@ -1609,6 +1639,10 @@ def sit_legs_sprite(cid, ppu, face=1, which="both"):
         # shin
         cv.poly([(kx - 3.2, ky - 1.0), (kx + 3.4, ky - 1.0), (fx_ + 3.0, fy_ - 1.2), (fx_ - 3.0, fy_ + 1.4)],
                 shade(col, 0.94), INK, 0.4)
+        if missing_left and is_left:
+            cv.ell(fx_+face*1.7,fy_+.3,4.0,1.75,(228,232,234),INK,.45)
+            cv.line([(fx_-2,fy_+.4),(fx_+1,fy_+.4)],(143,164,177),.55)
+            continue
         # shoe, pointing in the facing direction
         cv.ell(fx_ + face * 2.2, fy_ + 0.4, 5.6, 2.6, s, INK, 0.4)
         if ch.get("shoe2"):
@@ -1874,6 +1908,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
       tilt (head deg), head_dy (units), head_scale, bob (units, + = down),
       sway (hip x units), lean (torso deg), tail (ponytail deg), prop, box
     """
+    if cid == "ara_hantu":
+        st = dict(st, hands=((6.,-20.),(-3.5,-19.)), prop="boneka_ara")
     if CAST[cid].get("ngesot"):
         # t859u suster ngesot: never stands or walks - she sits on the floor and drags herself along with
         # her arms (jerky scoots). Any walk becomes a floor drag; feet stay on the ground line.
@@ -1921,17 +1957,18 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     kk = round(k, 2)
     lower = ch["lower"]
     hip_dx = 5.6 * W
-    leg = leg_sprite(cid, kk, seated)
-    sprite, piv = leg
+    missing_left = cid == "udin" and st.get("missing_left_shoe") is True
     order = (-1, 1)
     if walk:  # the planted (stance) leg is drawn first, the swinging leg on top
         order = (1, -1) if math.sin(w2) > 0 else (-1, 1)
     sit_face = st.get("sit_facing") or 0
     if seated and sit_face:
-        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far")
+        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
     elif True:
       for s in order:
+        # Front rig screen-right foot is the character's anatomical left, regardless of travel.
+        sprite,piv=leg_sprite(cid,kk,seated,sock=(missing_left and s==1))
         if seated:
             lx = s * (hip_dx + 0.8)
             if lower == "pants":
@@ -1973,7 +2010,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     tor = torso_sprite(cid, kk, seated)
     _paste_rot(frame, tor[0], tor[1], tilt_t, S(hip_x, hip_y))
     if seated and sit_face:
-        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "near")
+        sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "near", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
     if seated and lower == "dress":
         lap = Cv(-24, -4, 24, 30, kk)
@@ -2087,6 +2124,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             elif prop == "senter":
                 p = prop_sprite("senter", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 0.8))
+            elif prop == "boneka_ara":
+                p = prop_sprite("boneka_ara",kk)
+                _paste_rot(frame,p[0],p[1],-8,S(hx,hy-4.1))
             elif prop == "cat":
                 p = prop_sprite("cat", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 2.0))

@@ -209,5 +209,29 @@
   ],
   "delivery_styles": {
     "tari": "Kamu Mbak Tari, penjaga warkop umur sembilan belas tahun. Pertahankan warna suara Sulafat yang lembut dan hangat, tempo santai, polos, sopan, sedikit malu-malu. Bicara bahasa Indonesia dengan logat Sunda ringan yang natural, bukan logat Jawa medok. Jangan karikatural dan jangan menyisipkan kata yang tidak tertulis."
-  }
+  },
+  "additional_voices": {
+    "ara_hantu": {
+      "name": "Rara",
+      "voice": "Aoede",
+      "voice_style": "Kamu Rara; kamu memanggil dirimu Ara. Suara anak perempuan Indonesia yang lembut, natural dan hangat. Sedikit serak habis menangis hanya di awal, bukan melengking. Pakai nada percakapan; beri kenaikan kecil ketika ngajak main dan tenang ketika menolong. Ucapkan tiap kalimat lengkap, jangan memutus nama dan jangan ada gema atau efek hantu."
+    }
+  },
+  "production_cast_additions": [
+    {
+      "id": "ara_hantu",
+      "name": "Rara",
+      "tier": "backup",
+      "role": "Hantu anak yang baik, memanggil diri Ara, anak Mbak Tari",
+      "bio": "Satu mata tertutup kain. Memeluk boneka kalau takut. Menangis pelan, ingin ditemani main, dan membantu menemukan Udin. Bukan Rara mahasiswi.",
+      "voice": "Aoede",
+      "voice_style": "Kamu Rara; kamu memanggil dirimu Ara. Suara anak perempuan Indonesia yang lembut, natural dan hangat. Sedikit serak habis menangis hanya di awal, bukan melengking. Pakai nada percakapan; beri kenaikan kecil ketika ngajak main dan tenang ketika menolong. Ucapkan tiap kalimat lengkap, jangan memutus nama dan jangan ada gema atau efek hantu.",
+      "props": [
+        "boneka_ara"
+      ],
+      "catchphrases": [
+        "Kak, main yuk sama Ara."
+      ]
+    }
+  ]
 }

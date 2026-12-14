@@ -1,17 +1,20 @@
 """Silent staging for Bayu Vlog episodes: reaction shots, walks, ghost gags, captions and b-roll scenes.
 These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -> renderer beats."""
 from __future__ import annotations
+from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 
 SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
-         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker"}
+         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker", "rescue_locker"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
 SET_X = {
+    "loker_rs": {"depan_loker":1010},
+    "loker_rs_open": {"depan_loker":1010},
     "gedung_tangga": {"lantai1": 260, "tangga_bawah": 520, "tangga_tengah": 920, "tangga_atas": 1290, "lantai2_dekat": 1380, "lantai2": 1720},
     "tangga": {"gang_bawah": 220, "tangga_tengah": 900, "teras_atas": 1700},
     "jalan_angkot": {"pintu_geser": 1040, "pintu_supir": 1560, "depan_angkot": 330},
@@ -88,9 +91,14 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["direction"] = st["direction"]
             d["distance"] = clamp(st.get("distance"), 350, 1920, 1050)
             d["dur"] = clamp(st.get("dur"), 1, 3, 1.8)
+            if st.get("pursuit") == "pocong_merah":
+                d["pursuit"] = "pocong_merah"
             partners = st.get("with")
             d["with"] = sorted({c for c in partners if isinstance(c, str) and c in valid_ids and c != who}) if isinstance(partners, list) else []
         if do == "ghost":
+            variant = st.get("variant")
+            if isinstance(variant,str) and variant in RESCUE_GHOSTS:
+                d["variant"] = variant
             d["at"] = st.get("at") if st.get("at") in ("left", "center", "right") else "center"
             d["mood"] = st.get("mood") if st.get("mood") in GHOST_MOODS else "spooky"
             d["size"] = clamp(st.get("size", 1.3), 0.6, 2.2, 1.3)
@@ -211,10 +219,21 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 face = emo if emo in ("scared", "strain") else "strain"   # t861u: running = effort/panic, never a smile
                 for c in runners:
                     beats.append(("set", c, dict(expr=face)))
+                if st.get("pursuit") == "pocong_merah":
+                    trailing = max(current[c] for c in runners) if shift<0 else min(current[c] for c in runners)
+                    gx = trailing + (460 if shift<0 else -460)
+                    # Do not let the effect run through a non-runner; cut to an empty segment.
+                    if any(min(gx,gx+shift)-170 < x < max(gx,gx+shift)+170
+                           for c,x in current.items() if c not in runners):
+                        raise ValueError("Red Pocong pursuit needs an empty trailing route")
+                    beats.append(("fx","ghost",None,dur,dict(
+                        x=gx,x1=gx+shift,y=568,y1=568,size=1.0,variant="pocong_merah",pursuit=True)))
                 for c in runners:
                     current[c] += shift
                     beats.append(("run", c, current[c], dur, False))
                 beats.append(("wait", dur))
+            elif st.get("pursuit") == "pocong_merah":
+                raise ValueError("Red Pocong pursuit requires a clear moving route for the runners")
             i += 1
             continue
         elif do == "fx":
@@ -261,9 +280,18 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             beats.append(("set", who, dict(expr="normal", gesture=r, prop=prop_for(who, r))))
         elif do == "ghost":
             x = resolve_x(st["at"], pos, "__ghost__", occ)
-            beats += [("cam", "wide"), ("sfx", st.get("sfx", "creak")),
+            if st.get("variant"):
+                # Reserve a visible empty zone for these original silhouettes; never paste them
+                # onto an actor (existing generic ghost staging is deliberately unchanged).
+                target = {"left":335, "center":960, "right":1585}[st["at"]]
+                occupied = list((occ if occ is not None else pos).values())
+                possible = [v for v in range(275,1651,25) if all(abs(v-a)>=410 for a in occupied)]
+                if not possible:
+                    raise ValueError("Rescue apparition needs a free wide-shot position")
+                x = min(possible,key=lambda v:abs(v-target))
+            beats += [("cam", "wide"), ("sfx", st.get("sfx", "ghost_reveal" if st.get("variant") else "creak")),
                       ("fx", "ghost", None, dur, dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
-                                                      flip=x > 960, look=-1.0 if x > 960 else 1.0))]
+                                                      flip=x > 960, look=-1.0 if x > 960 else 1.0, variant=st.get("variant")))]
             for r in st.get("reactors", []):
                 if r in pos:
                     beats.append(("set", r, dict(expr="shock", gesture="shock", prop=prop_for(r, "shock"))))

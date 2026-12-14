@@ -1,8 +1,8 @@
 {
   "title": "VISITE TENGAH MALAM",
-  "yt_title": "Jam Besuk Sudah Habis... Tiga Puluh Tahun yang Lalu",
-  "thumb_text": "DOKTER JAGA SIAPA INI??",
-  "description": "Udin ngorok di ranjang pasien tepat saat jam visite. Dokter jaga yang tidak pernah pulang datang memeriksa, di lorong ada yang menyeret badan, dan satu-satunya pintu terbuka bertuliskan KAMAR MAYAT. Udin menelepon seseorang yang baru dapat motor...",
+  "yt_title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam",
+  "thumb_text": "UDIN, KAMU DI MANA?",
+  "description": "Dokter jaga memergoki mereka di bangsal. Ketika lampu kamar mayat meredup, satu orang tidak lagi menjawab.",
   "tags": [
     "bayu vlog",
     "kartun lucu",
@@ -17,51 +17,42 @@
     "kamar mayat",
     "horor komedi"
   ],
-  "end_question": "KALAU TERJEBAK DI KAMAR MAYAT, KAMU TELEPON SIAPA?",
+  "end_question": "KALAU LAMPU MENYALA LAGI, SIAPA YANG MASIH DI SANA?",
   "recap": "UDIN TIDUR DI RANJANG PASIEN",
-  "summary": "Hantu dokter jaga yang sudah tiga puluh tahun tidak pulang memergoki Udin ngorok saat visite dan mau 'mengoperasi' semua orang. Mereka kabur, terjepit antara suster ngesot dan hantu dokter di lorong, lalu sembunyi di kamar mayat. Udin menelepon Bang Nicol, yang baru selesai SKCK dan baru pegang motor pinjaman.",
-  "cliffhanger": "Pintu kamar mayat terbuka sendiri: tidak ada pasien yang pulang sebelum sembuh.",
+  "summary": "Bayu, Iqbal, dan Udin lolos dari visite dokter jaga lalu berlindung di kamar mayat. Udin terakhir terlihat dekat dinding laci baja sebelum cahaya meredup. Ketika cahaya kembali, Bayu dan Iqbal saling memanggil dan tidak mendapat jawaban dari Udin.",
+  "cliffhanger": "Bayangan dokter menutup sisi kanan; Udin hilang.",
   "facts": [
-    "Hantu dokter jaga RS Harapan Kota: jas putih, masker berdarah, tiga puluh tahun tidak pulang; benci pasien berisik.",
-    "Nicol sudah selesai SKCK dan pegang motor Revo pinjaman dari Om Dedi (servis selesai sore itu).",
-    "Udin menelepon Nicol dari kamar mayat."
+    "Dokter jaga mengaku tidak pulang selama tiga puluh tahun.",
+    "Udin terakhir terlihat dekat laci baja sebelum lampu meredup.",
+    "Bayu dan Iqbal tidak melihat ke mana Udin pergi."
   ],
   "memory": [
     {
-      "who": "nicol",
-      "remembers": "Hari pertama pegang motor langsung ditelepon Udin dari kamar mayat."
+      "who": "bayu",
+      "remembers": "Terakhir melihat Udin dekat laci baja sebelum lampu meredup."
     },
     {
       "who": "iqbal",
-      "remembers": "Terjepit dua hantu di lorong: 'level boss dobel'."
-    },
-    {
-      "who": "udin",
-      "remembers": "Bangun di sebelah hantu dokter."
+      "remembers": "Mendengar bunyi besi saat menatap pintu; Udin tidak menjawab setelahnya."
     }
   ],
   "relations": [
     {
-      "a": "udin",
-      "b": "nicol",
-      "note": "Udin minta tolong Nicol; Nicol langsung berangkat menjemput."
-    },
-    {
       "a": "bayu",
-      "b": "hantu_dokter",
-      "note": "Dikejar hantu dokter jaga."
+      "b": "iqbal",
+      "note": "Mereka sepakat tetap berdekatan sambil mencari Udin."
     }
   ],
   "events": [
-    "Hantu dokter muncul saat visite tengah malam.",
-    "Tim bersembunyi di kamar mayat.",
-    "Udin menelepon Nicol."
+    "Mereka bertemu dokter jaga di bangsal.",
+    "Lampu meredup di kamar mayat.",
+    "Udin hilang tanpa terlihat Bayu atau Iqbal."
   ],
   "short": {
-    "scene": 7,
-    "from_line": 0,
-    "to_line": 5,
-    "hook": "NICOL DITELEPON DARI KAMAR MAYAT?!"
+    "scene": 1,
+    "from_line": 3,
+    "to_line": 11,
+    "hook": "DOKTER JAGA BELUM PULANG TIGA PULUH TAHUN?!"
   },
   "subs_after": 26,
   "live_viewers": [
@@ -401,7 +392,7 @@
               "do": "run",
               "who": "bayu",
               "direction": "left",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 1.5,
               "with": [
                 "iqbal"
@@ -455,21 +446,16 @@
           "gesture": "point_r"
         },
         {
-          "do": "run",
-          "dur": 1.6,
+          "do": "walk",
           "who": "udin",
-          "emo": "scared",
-          "direction": "left",
-          "distance": 1920,
-          "with": [
-            "hantu_dokter"
-          ]
+          "to": "off_left",
+          "dur": 2.3
         }
       ],
       "lines": [],
       "pos": {
-        "udin": 1300,
-        "hantu_dokter": 1700
+        "udin": 555,
+        "hantu_dokter": 1320
       },
       "face_rest": "scared",
       "music": "bgm_mystery_01"
@@ -483,8 +469,7 @@
       "card": "LORONG LANTAI DUA LAGI...",
       "cast": [
         "bayu",
-        "iqbal",
-        "udin"
+        "iqbal"
       ],
       "steps": [
         {
@@ -499,19 +484,10 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1100.0,
+          "distance": 1100,
           "with": [
-            "iqbal",
-            "udin"
+            "iqbal"
           ]
-        },
-        {
-          "do": "react",
-          "dur": 1.0,
-          "who": "udin",
-          "emo": "strain",
-          "gesture": "shock",
-          "sfx": "gulp"
         }
       ],
       "lines": [],
@@ -639,7 +615,7 @@
               "do": "run",
               "who": "bayu",
               "direction": "right",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 1.5,
               "with": [
                 "iqbal"
@@ -667,8 +643,7 @@
       "card": "KAMAR MAYAT...",
       "cast": [
         "bayu",
-        "iqbal",
-        "udin"
+        "iqbal"
       ],
       "steps": [
         {
@@ -683,10 +658,9 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "right",
-          "distance": 1000.0,
+          "distance": 1000,
           "with": [
-            "iqbal",
-            "udin"
+            "iqbal"
           ]
         },
         {
@@ -742,7 +716,15 @@
           "dir": "pelan, gemetar",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "walk",
+              "who": "udin",
+              "to": "right",
+              "dur": 1.4
+            }
+          ]
         },
         {
           "who": "iqbal",
@@ -777,7 +759,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Aku kirim lokasi dulu. Kalau cuma bilang rumah sakit, nanti orangnya nyari di rumah sakit yang masih buka.",
+          "text": "Aku simpan lokasi dari sini dulu. Kalau nanti kita dapat sinyal, tinggal kirim.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
@@ -817,7 +799,7 @@
         },
         {
           "who": "bayu",
-          "text": "Pastikan volumenya kecil. Kalau bisa, telepon dari dekat dinding sini biar suaranya nggak nyebar.",
+          "text": "Kita merapat ke dinding. Din, jangan lepas dari kami.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
@@ -827,202 +809,287 @@
         },
         {
           "who": "udin",
-          "text": "Udin punya nomor Bang Nicol. Udin telepon, ya.",
+          "text": "Iya, Bang. Udin di sini, deket lemari besi. Udin nggak ke mana-mana.",
           "emo": "worried",
-          "gesture": "phone_r",
-          "dir": "pelan, polos",
+          "gesture": "clasp",
+          "dir": "Pelan dan jelas, cemas tanpa berbisik.",
           "sfx": "",
           "enter": false,
           "exit": false
         },
-        {
-          "who": "udin",
-          "text": "Halo, Bang Nicol? Udin di kamar mayat.",
-          "emo": "scared",
-          "gesture": "phone_r",
-          "dir": "polos, pelan, datar",
-          "sfx": "phone_on",
-          "enter": false,
-          "exit": false
-        }
-      ],
-      "mood": "spooky",
-      "face_rest": "worried",
-      "music": "bgm_mystery_01"
-    },
-    {
-      "horror_audio": false,
-      "set": "bengkel",
-      "time": "night",
-      "card": "DI BENGKEL OM DEDI, MOTORNYA BARU JADI...",
-      "cast": [
-        "nicol"
-      ],
-      "lines": [
-        {
-          "who": "nicol",
-          "text": "KAMAR MAYAT?! Din, lo... udah meninggal?!",
-          "emo": "shock",
-          "gesture": "phone_r",
-          "dir": "kaget, suara naik",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "beat": "joke"
-        },
-        {
-          "who": "nicol",
-          "text": "Motor baru selesai dibenerin, langsung ditelepon dari kamar mayat.",
-          "emo": "scared",
-          "gesture": "think_r",
-          "dir": "suara hati, pelan dan heboh di dalam kepala",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "inner": true,
-          "beat": "joke"
-        },
-        {
-          "who": "nicol",
-          "text": "Gue kenal gedung bekas itu. Gerbang sampingnya sering ketutup. Kirim pintu masuk yang tadi kalian pakai.",
-          "emo": "worried",
-          "gesture": "phone_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "nicol",
-          "text": "Kalau sinyal putus, kirim pesan pendek. Cukup lokasi, jumlah orang, sama pintu mana yang masih bisa dibuka.",
-          "emo": "normal",
-          "gesture": "phone_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "nicol",
-          "text": "Gue bawa senter. Jangan keluar sendiri demi nyari sinyal. Tetap bareng sampai kami sampai.",
-          "emo": "worried",
-          "gesture": "phone_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "nicol",
-          "text": "Tetap bareng di dekat pintu yang kalian pakai masuk. Gue berangkat jemput sekarang!",
-          "emo": "angry",
-          "gesture": "fist_up",
-          "dir": "panik tapi tegas",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "nicol",
-          "text": "Ini keadaan darurat. Kita mesti bergerak sekarang.",
-          "emo": "worried",
-          "gesture": "idle",
-          "dir": "berat, serius",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "nicol",
-          "text": "Kalian bertiga, gue butuh dua motor lagi. Gue hubungi Mas Joko sama Kang Ujang.",
-          "emo": "worried",
-          "gesture": "point_r",
-          "dir": "",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        }
-      ],
-      "music": "bgm_tense_05"
-    },
-    {
-      "horror_audio": true,
-      "set": "rs_kamar_mayat",
-      "time": "night",
-      "card": "SEMENTARA ITU, DI KAMAR MAYAT...",
-      "cast": [
-        "bayu",
-        "iqbal",
-        "udin"
-      ],
-      "lines": [
         {
           "who": "iqbal",
-          "text": "Kak... pintunya... kebuka sendiri.",
-          "emo": "scared",
+          "text": "Kak, lihat lampunya. Kedipnya makin cepat.",
+          "emo": "worried",
           "gesture": "point_r",
-          "dir": "berbisik, gemetar",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "before": [
-            {
-              "do": "fx",
-              "kind": "flicker",
-              "dur": 2,
-              "wait": true,
-              "sfx": "hum"
-            },
-            {
-              "do": "fx",
-              "kind": "shake",
-              "dur": 0.6,
-              "wait": true,
-              "sfx": "creak"
-            }
-          ]
-        },
-        {
-          "who": "bayu",
-          "text": "Bang Nicol... cepetan... please.",
-          "emo": "scared",
-          "gesture": "clasp",
-          "dir": "berbisik putus asa",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
           "sfx": "",
           "enter": false,
           "exit": false,
           "after": [
             {
               "do": "fx",
-              "kind": "ghost_shadow",
-              "dur": 3,
+              "kind": "flicker",
+              "dur": 2.3,
               "wait": true,
-              "ghost": "hantu_dokter",
-              "x0": 1850,
-              "x1": 1100,
-              "y": 990,
+              "sfx": "hum"
+            },
+            {
+              "do": "fx",
+              "kind": "shake",
+              "dur": 0.7,
+              "wait": true,
               "sfx": "thump"
             },
             {
-              "do": "react",
-              "who": "udin",
-              "emo": "scared",
-              "dur": 1.2,
-              "gesture": "shock",
-              "sfx": "heartbeat"
-            },
-            {
               "do": "caption",
-              "text": "TIDAK ADA PASIEN YANG PULANG... SEBELUM SEMBUH",
-              "dur": 2.8,
-              "sfx": "sting"
+              "text": "LAMPU PADAM SEBENTAR",
+              "dur": 2,
+              "emo": "normal"
             }
           ]
         }
       ],
       "mood": "spooky",
-      "face_rest": "scared",
-      "music": "monsters-in-hotel"
+      "face_rest": "worried",
+      "music": "bgm_mystery_01",
+      "action": "Udin terlihat di dekat dinding laci baja. Bayu dan Iqbal menoleh ke lampu yang berkedip; setelah lampu redup, potong ke shot baru dengan Bayu dan Iqbal saja. Mereka tidak melihat apa yang terjadi pada Udin.",
+      "pos": {
+        "bayu": 370,
+        "iqbal": 805,
+        "udin": 1340
+      }
+    },
+    {
+      "set": "rs_kamar_mayat",
+      "card": "BEBERAPA DETIK KEMUDIAN",
+      "cast": [
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Lampunya balik. Din, ayo rapat sama kami.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, tadi Udin ada di kanan. Sekarang ruangnya kosong.",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din? Ini bukan waktunya ngumpet. Jawab sekali aja.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Nggak ada jawaban. Aku nggak lihat dia keluar.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Udin baru aja bilang dia di samping kita. Masa kita nggak dengar apa-apa?",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Waktu lampunya redup, aku lihat ke pintu. Ada bunyi besi dari arah lain.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kita cek pinggir tembok dulu. Jangan pisah, Bal.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Oke. Tapi kalau ada yang jawab dengan suara selain Udin, kita jangan nyahut.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din, kalau dengar, bilang aja kamu di mana. Nggak usah keluar dulu.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tadi Udin bilang deket lemari besi. Kalau dia geser, mestinya masih kedengeran di sini.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Dari tempatku cuma kelihatan gagang laci. Aku nggak mau nebak-nebak sambil ninggalin kamu.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku inget suaranya tadi. Nggak jauh, Kak. Rasanya dia masih satu ruangan sama kita.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Oke. Kita berhenti sebentar dan dengerin. Kalau dia ketuk atau manggil, kita jawab.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Lampunya sekarang nyala, tapi bagian paling ujung tetap gelap. Jangan gerak sendiri.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak... sekarang suaranya dari arah pintu yang tadi kita lewati.",
+          "emo": "scared",
+          "gesture": "point_r",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kita belum ketemu Udin. Kita tunggu setengah langkah lagi, terus cari cara manggil bantuan.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "time": "night",
+      "mood": "spooky",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 450,
+        "iqbal": 890
+      },
+      "action": "Bayu dan Iqbal tetap di kamar mayat. Mereka saling menoleh dan memanggil Udin yang tidak terlihat. Tidak ada percakapan telepon; tubuh Udin tidak terlihat dalam shot ini."
+    },
+    {
+      "set": "rs_kamar_mayat",
+      "card": "DI BALIK PINTU KAMAR MAYAT",
+      "cast": [
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [],
+      "time": "night",
+      "mood": "spooky",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dur": 1.8
+        },
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 3.8,
+          "wait": true,
+          "x0": 1750,
+          "x1": 1170,
+          "y": 990,
+          "ghost": "hantu_dokter",
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dur": 1.8
+        },
+        {
+          "do": "caption",
+          "text": "UDIN TIDAK MENJAWAB",
+          "dur": 2.6,
+          "emo": "normal"
+        }
+      ],
+      "pos": {
+        "bayu": 450,
+        "iqbal": 890
+      },
+      "action": "Bayangan dokter muncul dari sisi kanan; Bayu dan Iqbal tetap berdekatan. Tidak ada Udin di shot ini."
     }
   ],
   "id": "ep20",
@@ -1041,5 +1108,6 @@
   "voice_low_asr": [],
   "held_reasons": [
     "(frasa) (stale) ''Ini bukan order' (PR #40 catchphrase)' used 2x (max 1): ep21; ep20"
-  ]
+  ],
+  "story_revision": "rescue-bridge-v1-bayu-20"
 }

@@ -1,0 +1,1064 @@
+{
+  "id": "ep26",
+  "status": "script",
+  "author": "Naskah produksi",
+  "title": "SALAM BUAT IBU",
+  "yt_title": "Salam Buat Ibu | Bayu Vlog Eps. 24",
+  "thumb_text": "SALAM BUAT IBU",
+  "description": "Empat sahabat pulang bersama Rara. Permintaan terakhirnya ternyata bukan soal main.",
+  "summary": "Empat sahabat pulang bersama Rara. Permintaan terakhirnya ternyata bukan soal main.",
+  "recap": "MENCARI UDIN DI RUMAH SAKIT HARAPAN KOTA",
+  "cold_open": true,
+  "tags": [
+    "pararel story",
+    "kartun indonesia",
+    "rumah sakit harapan kota",
+    "pencarian udin",
+    "bayu vlog"
+  ],
+  "arc": {
+    "id": "arc_selamatkan_udin",
+    "title": "Pencarian Udin di Rumah Sakit Harapan Kota",
+    "index": 5,
+    "total": 5
+  },
+  "final": true,
+  "story_revision": "rescue-crossover-v1-bayu-5",
+  "events": [],
+  "memory": [],
+  "facts": [],
+  "relations": [],
+  "end_question": "Apa yang ingin kamu bilang ke Ara?",
+  "live_viewers": 0,
+  "scenes": [
+    {
+      "kind": "silent",
+      "time": "night",
+      "cast": [],
+      "set": "rs_lorong",
+      "card": "DARI SISI SEBERANG",
+      "horror_audio": true,
+      "mood": "tense",
+      "rescue_shoe_outside": false,
+      "steps": [
+        {
+          "do": "ghost",
+          "variant": "sundel_bolong_merah",
+          "at": "right",
+          "dur": 1.1,
+          "reactors": []
+        },
+        {
+          "do": "wait",
+          "dur": 2.4
+        },
+        {
+          "do": "wait",
+          "dur": 1.8
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "SATU TANDA, DUA TIM",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Mas, ini giliran kita. Ambil belokan kiri pas dia udah beneran lihat kita.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [],
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Iya, Cong. Biar kuncinya yang rame sebentar. Jangan tabrak rak besinya.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Gue belum pernah ngajak hantu ngeliat gue tanpa kamera nyala.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Ya sekarang bakatmu dipakai buat orang lain. Engkok hitung dalam hati. Habis itu kita jalan.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Eh, Mbak... kita di sini. Jangan ke yang belakang, ya. Gue yang tadi berisik.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Sekarang, Cong. Dekat dinding, terus ke kiri. Jangan berhenti sampai lobi.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "run",
+              "who": "bayu",
+              "with": [
+                "suzuki"
+              ],
+              "direction": "left",
+              "distance": 950,
+              "dur": 1.8,
+              "emo": "scared"
+            }
+          ]
+        }
+      ],
+      "action": "Bayu dan Suzuki keluar dari balik lemari di sisi seberang. Sundel Bolong Merah berpaling ketika gantungan kunci Suzuki berdenting; mereka berlari di depannya menuju lobi, tidak kembali ke loker."
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lobi",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "card": "TIM PENGALIH SAMPAI DI LOBI",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "run_continuation": true,
+      "action": "Bayu dan Suzuki masuk ke lobi dari kanan. Mereka menepi dan berhenti di jalur keluar yang dijanjikan.",
+      "steps": [
+        {
+          "do": "react",
+          "who": "suzuki",
+          "emo": "worried",
+          "gesture": "idle",
+          "dur": 1.8
+        },
+        {
+          "do": "wait",
+          "dur": 2.3
+        },
+        {
+          "do": "wait",
+          "dur": 2.8
+        }
+      ]
+    },
+    {
+      "set": "loker_rs",
+      "card": "TIM NICOL, DI DEPAN LOKER",
+      "time": "night",
+      "cast": [
+        "ara_hantu",
+        "nicol",
+        "iqbal"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "lines": [
+        {
+          "who": "ara_hantu",
+          "text": "Yang merah sudah lihat Kak Bayu. Dia ikut ke kiri, Kak. Ara lihat dari sini.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "nicol",
+          "text": "Bal, sekarang. Rara, tunggu di sisi bintang. Gue tetap kelihatan dari situ.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Yang di loker itu temannya Ara juga. Dia takut kalau nggak bisa denger suara orang.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Sepatu kirinya jangan kita cari dulu. Yang paling penting orangnya keluar.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kaitnya yang atas, Kak. Tadi Ara lihat tangan yang merah berhenti di situ.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Bal angkat ganjalnya. Gue buka pelan. Din, kalau kedengeran, mundur dikit dari pintu.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "rescue_locker",
+              "dur": 1.4,
+              "sfx": "creak"
+            }
+          ]
+        }
+      ],
+      "rescue_shoe_outside": true
+    },
+    {
+      "set": "loker_rs_open",
+      "card": "LOKER TERBUKA",
+      "time": "night",
+      "cast": [
+        "nicol",
+        "iqbal",
+        "udin"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Din, ini Nicol. Jangan buru-buru berdiri. Kaki lo masih bisa gerak?",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.7
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Bisa, Yu. Kaki bisa. Yang lupa nyala tuh otak. Tadi gue mikir ini lemari kos.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Ganjalnya lepas, Bang. Gue tahan sampingnya. Singkirin kaki dulu, Din.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Di sisi gue, Din. Sepatu kiri lo di luar, tapi nanti aja. Jalan pakai satu dulu.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bang, kok baru sekarang ketemu? Gue udah ngobrol sama gantungan baju.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Abis ini gantungan bajunya nggak perlu ditawarin tumpangan. Lo saja.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kaki aman? Gue cek, bukan biar lo disuruh lari.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Aman. Gue lapar, tapi kayaknya itu bukan bagian pemeriksaan.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "udin_missing_left_shoe": true,
+      "intro": [
+        {
+          "do": "sit",
+          "who": "udin",
+          "dur": 1.3
+        }
+      ],
+      "action": "Nicol menahan daun loker dari luar. Iqbal mengangkat ganjal dan pintu membuka ke arah kosong. Pada potongan berikutnya Udin duduk tepat di luar loker, sepatu kiri HILANG dan kaki kiri tanpa sepatu; hanya sepatu kanan tetap terpakai."
+    },
+    {
+      "set": "rs_bangsal",
+      "card": "AMBANG BANGSAL SEBELAH LOKER",
+      "time": "night",
+      "cast": [
+        "nicol",
+        "udin",
+        "ara_hantu"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Din, lihat gue dulu. Pusing nggak? Jawab yang bener, jangan karena pengin cepat keluar.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Nggak pusing, Bang. Cuma tangan dingin. Kok Bang Nicol ikut?",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Lagi narik tadi. Bayu sama Iqbal nyetop gue. Kali ini gue parkirin motornya dulu.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kak Udin, bonekanya nggak Ara tinggalin. Tadi Kakak bilang Ara mesti jagain dia.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Iya. Makasih, Dek. Tadi yang di sana suaranya mirip kamu, tapi dia nggak tahu soal boneka.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Oke. Kaki pelan. Kita nggak masuk jalur tempat kita datang, kita ambil sisi yang Ara tandai.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Tapi mainnya belum, Kak. Sebentar aja. Ara nggak mau mereka jalan terus kayak yang kemarin.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Main boleh. Yang nggak perlu berdiri lama, ya. Gue masih belajar punya dengkul lagi.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "set": "rs_bangsal",
+      "card": "DI BAWAH STIKER BINTANG",
+      "time": "night",
+      "cast": [
+        "ara_hantu",
+        "bayu",
+        "iqbal"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Nih, dua jari di atas. Menurut Ara ini kelinci atau Bayu yang rambutnya belum disisir?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Itu kelinci. Bayu rambutnya nggak bisa rapi walau disisir.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Skor satu buat Ara. Sekarang tebak, yang kupingnya lebar ini apa?",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kucingnya Ibu. Kalau lihat makanan, duduknya dekat kaki Ibu terus.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ibu juga bisa bikin bayangan kayak gini?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Bisa. Kalau Ara nangis, Ibu bilang pegang satu ujung boneka. Ibu pegang ujung satunya.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Pantes bonekanya kamu jaga terus. Giliran Ara bikin bayangan terakhir, ya.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ini burung. Katanya kalau burung pergi, dia masih bisa balik kalau ingat jalannya.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "action": "Mereka main tebak bentuk dari bayang-bayang tangan; Rara mendudukkan boneka di pangkuannya. Tidak ada musik horor pada momen ini."
+    },
+    {
+      "set": "rs_lobi",
+      "card": "MENUJU PINTU KELUAR",
+      "time": "night",
+      "cast": [
+        "nicol",
+        "udin",
+        "iqbal"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Din, injak yang rata. Kita sudah di lobi. Lampu luar kelihatan dari sana.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Tau. Anginnya beda. Gue tadi nggak yakin bakal bisa ngomong begitu lagi.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Bayu sama Ara persis di belakang. Jangan tutup pintunya dulu.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Iya. Sampai kaki mereka nyentuh trotoar, gue tahan pintunya.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bang, gue nggak tidur di motor nanti. Serius. Kalau merem, itu lagi mikir.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kalau mikirnya sampai ngorok, gue minta lo kirim hasil pikirannya besok.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Boleh. Gue tulis satu kata: pulang.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "intro": [],
+      "action": "Nicol menuntun Udin dan Iqbal. Dari sisi luar, Suzuki menahan pintu yang sama; pada reverse shot Bayu dan Rara mengikuti tanpa putus arah."
+    },
+    {
+      "set": "rs_lobi",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "ara_hantu"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "suzuki",
+          "text": "Cepat dikit boleh, Cong. Tapi jangan lari pas trotoarnya udah kelihatan.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Udinnya sudah keluar duluan?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Sudah satu sepatu. Coba nanti cek yang hilang, jangan sampai dikira kembalian ongkos.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kak Bayu, aku masih boleh ikut sampai dekat angkot?",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Boleh, Dek. Ayo bareng. Kita semua udah janji nggak ada yang ketinggalan.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Engkok tahan pintunya. Lampu angkotnya kelihatan dari sini, tinggal lurus.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "action": "Dari seberang pintu, Suzuki menahan daun pintu. Bayu dan Rara menyeberang mengikuti jejak tiga orang di depan."
+    },
+    {
+      "set": "rs_parkir",
+      "card": "DI LUAR, SEMUANYA SAMPAI",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "ara_hantu",
+        "udin"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Makasih banyak, ya, Dek. Kalau nggak ada kamu, kami nggak bakal nemu dia.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Makasih, Ara. Besok kalau gue lihat boneka jatuh, gue yang ambilin.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tadi kamu mau minta tolong apa, Dek?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ara mau Kakak titip salam ke Ibu Ara. Namanya Tari. Yang jaga warung.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mbak Tari? Iya. Besok pagi kami ke warungnya.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Bilang jangan lupa jaga kesehatan, ya, Kak. Kalau warungnya sepi, Ibu jangan lupa makan.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku bilang persis. Bukan aku pendekin, bukan aku jadikan video.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Makasih, Kak. Tadi Ara udah main. Udah nggak sesepi tadi.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "action": "Reverse shot menunjukkan Nicol dan Iqbal di dekat pintu, Suzuki menunggu di dekat angkot. Lima orang dan Rara berada di luar; Udin tetap hanya memakai sepatu kanan."
+    },
+    {
+      "set": "rs_parkir",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Makasih juga dari gue, Dek. Kamu berani, tapi lain kali nggak perlu nunggu sendirian kalau takut.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku juga makasih. Stiker yang kamu pasang itu bikin semua petunjuk jelas.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Yang dekat ranjang jangan dicabut, ya. Barangkali ada yang nyari jalan lagi.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Nggak kami cabut. Kami ingat tempatnya.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kak, bilang juga Ara nggak lupa suara Ibu waktu manggil dari pintu.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Iya. Yang itu juga dititipin. Kami dengerin sampai selesai.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "set": "warung_kopi",
+      "card": "BESOK PAGI, WARKOP MBAK TARI",
+      "time": "morning",
+      "cast": [
+        "tari",
+        "bayu",
+        "udin"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "tari",
+          "text": "Kalian teh baru pulang? Duduk dulu. Mukanya masih kayak belum ketemu matahari.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Mbak, ada yang nitip salam. Katanya jangan lupa jaga kesehatan. Kalau warung sepi, tetap makan.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Siapa yang bilang begitu? Itu mah kalimat yang biasa Tari bilang ke anak Tari.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Ara, Mbak. Bonekanya dia peluk terus. Dia bantu kami keluar semalam.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Ara itu Rara, Nak. Sejak dia meninggal di rumah sakit, Tari sering kebangun kalau ingat dia nangis.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Semalam kami main tebak bayangan sama dia. Dia menang. Katanya rambutku nggak bisa rapi.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Oh, Rara. Itu mah dia pisan. Makasih sudah nemenin anak Tari.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Sama-sama, Mbak. Dia juga yang nemenin kami.",
+          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
+          "gesture": "scratch_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Tehnya diminum dulu, atuh. Habis itu ceritain dari awal. Tari pengin dengar semuanya.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.9
+            }
+          ]
+        }
+      ],
+      "udin_missing_left_shoe": true,
+      "action": "Bayu menaruh ponselnya menghadap ke bawah. Tidak ada kamera aktif. Tari membiarkan teh yang dipegangnya turun ke meja sebelum menjawab."
+    }
+  ],
+  "short": {
+    "scene": 4,
+    "from_line": 0,
+    "to_line": 7,
+    "hook": "UDIN AKHIRNYA KETEMU!"
+  }
+}

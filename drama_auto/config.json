@@ -58,7 +58,8 @@
     "dedi",
     "petugas",
     "suster_ngesot",
-    "hantu_dokter"
+    "hantu_dokter",
+    "ara_hantu"
   ],
   "max_new_backup_per_episode": 2,
   "sets_enabled": [
@@ -128,7 +129,9 @@
     "rs_kamar_mayat",
     "rs_parkir",
     "mobil_depan",
-    "mobil_belakang"
+    "mobil_belakang",
+    "loker_rs",
+    "loker_rs_open"
   ],
   "tts_keys": [
     "GEMINI_API_KEY_2",

@@ -657,6 +657,21 @@
       "voice_style": "Perempuan muda Indonesia. Suara lembut, halus, hangat dan jernih, volume pelan tapi artikulasi jelas, tanpa berbisik. Bahasa sehari-hari aku-kamu. Saat cuek, jawab pendek dengan jeda kecil, tetap lembut tanpa ketus. Saat penasaran tempo sedikit lebih cepat, intonasi naik tipis dan terdengar senyum kecil, tanpa meninggikan volume.",
       "props": [],
       "look_override": true
+    },
+    {
+      "id": "ara_hantu",
+      "name": "Rara",
+      "tier": "backup",
+      "role": "Hantu anak yang baik, memanggil diri Ara, anak Mbak Tari",
+      "bio": "Satu mata tertutup kain. Memeluk boneka kalau takut. Menangis pelan, ingin ditemani main, dan membantu menemukan Udin. Bukan Rara mahasiswi.",
+      "voice": "Aoede",
+      "voice_style": "Kamu Rara; kamu memanggil dirimu Ara. Suara anak perempuan Indonesia yang lembut, natural dan hangat. Sedikit serak habis menangis hanya di awal, bukan melengking. Pakai nada percakapan; beri kenaikan kecil ketika ngajak main dan tenang ketika menolong. Ucapkan tiap kalimat lengkap, jangan memutus nama dan jangan ada gema atau efek hantu.",
+      "props": [
+        "boneka_ara"
+      ],
+      "catchphrases": [
+        "Kak, main yuk sama Ara."
+      ]
     }
   ]
 }

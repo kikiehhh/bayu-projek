@@ -28,8 +28,14 @@ def contract_id():
     return hashlib.sha256(_canonical([MODEL, REGISTRY["voices"]])).hexdigest()
 
 
+def approved_profile(cid):
+    if cid in REGISTRY.get("never_cast", []):
+        return None
+    return REGISTRY["voices"].get(cid) or REGISTRY.get("additional_voices", {}).get(cid)
+
+
 def check(cid, voice, persona):
-    locked = REGISTRY["voices"].get(cid)
+    locked = approved_profile(cid)
     if not locked or cid in REGISTRY.get("never_cast", []):
         raise ValueError(f"kunci suara: peran '{cid}' belum punya profil yang disetujui")
     if (voice, persona) != (locked["voice"], locked["voice_style"]):
