@@ -1,0 +1,59 @@
+name: Bayu private voice access check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bayu_api13_voice_probe.yml'
+permissions: {}
+jobs:
+  voice-access:
+    if: github.repository == 'kikiehhh/bayu-projek'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check one approved Fenrir call, report status only
+        env:
+          PROBE_API_KEY: ${{ secrets.GEMINI_API_KEY_13 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("PROBE_API_KEY", "").strip()
+          if not key:
+              print("PROBE_MISSING_SECRET")
+              sys.exit(1)
+          data = {"contents": [{"parts": [{"text": "Baca dalam bahasa Indonesia dengan nada santai: Eh, bentar. Lo dengar suara itu nggak?"}]}],
+                  "generationConfig": {"responseModalities": ["AUDIO"],
+                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Fenrir"}}}}}
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+          request = urllib.request.Request(url, json.dumps(data).encode("utf-8"),
+              {"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          try:
+              with urllib.request.build_opener(RejectRedirect()).open(request, timeout=45) as response:
+                  result = json.load(response)
+              parts = result["candidates"][0]["content"]["parts"]
+              if not any(len(base64.b64decode(p["inlineData"]["data"], validate=True)) >= 2400
+                         for p in parts if "inlineData" in p):
+                  print("PROBE_NO_AUDIO")
+                  sys.exit(1)
+          except urllib.error.HTTPError as error:
+              print("PROBE_HTTP_" + str(error.code))
+              sys.exit(1)
+          except (KeyError, IndexError, TypeError, ValueError):
+              print("PROBE_INVALID_RESPONSE")
+              sys.exit(1)
+          except (OSError, TimeoutError):
+              print("PROBE_NETWORK_ERROR")
+              sys.exit(1)
+          print("PROBE_AUDIO_OK")
+          PY
