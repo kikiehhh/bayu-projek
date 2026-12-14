@@ -58,7 +58,7 @@ jobs:
               raise SystemExit('NO_AUTHORIZED_TTS_SLOT')
           notes={
 
-            (2,1):'Suara dada rendah, bulat dan santai, bicara pelan tapi wajar, lugu dan sopan; bukan bisik. Akhiri pertanyaan ringan tanpa nada melengking. Ucapkan nama Udin dengan jelas.',
+            (2,1):'Suara dada rendah, bulat dan santai, bicara pelan tapi wajar, lugu dan sopan; ucapkan dengan suara penuh. Akhiri pertanyaan ringan tanpa nada melengking. Ucapkan nama Udin dengan jelas.',
 
           }
           out=Path(os.environ['PILOT_OUTPUT'])
@@ -76,7 +76,8 @@ jobs:
                   assert tts.delivery_class(direction)==tts.delivery_class(l['dir'])
                   path=tts.line_path('udin',text)
                   proof=ident.identity('udin',voice,persona,text,tts.delivery_class(direction))
-                  for attempt, current_direction in enumerate((direction, l['dir']+' Ucapkan kalimat lengkap dengan nada dasar rendah dan berat, tidak ditahan atau dipaksakan. Santai, beri jeda alami selepas nama. Jangan berbisik.'), 1):
+                  for attempt, current_direction in enumerate((direction, l['dir']+' Ucapkan kalimat lengkap dengan nada dasar rendah dan berat, tidak ditahan atau dipaksakan. Santai, beri jeda alami selepas nama. Pertahankan resonansi dada penuh.'), 1):
+                      assert tts.delivery_class(current_direction)==tts.delivery_class(l['dir'])
                       results=tts.gen_lines('udin',voice,persona,[(text,current_direction)],keyvars=keys,max_per_req=1,log=lambda *_:None,_no_retry=True,identity_lock=True)
                       states=[(st,score) for _,st,score in results]
                       raw_code=getattr(tts,'LAST_HTTP',None)
