@@ -402,6 +402,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
+            if key in sc:
+                if type(sc[key]) is not bool:
+                    raise ValueError("Rescue shoe continuity flags must be boolean")
+                if key=="rescue_shoe_outside" and sc[key] and sc["set"]!="loker_rs":
+                    raise ValueError("Loose left shoe is only allowed beside the closed locker")
+                scn[key]=sc[key]
         if (cfg or {}).get("soundscape_v1", True):
             text = [sc.get(key) or "" for key in ("card", "action", "desc")]
             text += [str(line.get("text") or "") for line in sc.get("lines") or []]
@@ -732,6 +739,8 @@ def make_episode_short(epid, out_id, ep, pub_n, cfg, mp4, marks, write_meta=True
                                              + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:15],
                      playlist=_SER.info(cfg)["short_playlist"], window=info)
         smeta.update(voice_proof or {})
+        if ep.get("story_revision"):
+            smeta["story_revision"] = ep["story_revision"]
         smeta.update(Score.stamp(sp))
         jsave(A / "meta" / f"{sid}.json", smeta)
         return sp
@@ -978,6 +987,8 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                                          "Pararel Story"] + [t for t in ep.get("tags", []) if isinstance(t, str)]))[:20],
                 playlist=cfg.get("playlist", _SER.info(cfg)["series"]))
     meta.update(voice_proof)
+    if ep.get("story_revision"):
+        meta["story_revision"] = ep["story_revision"]
     meta.update(Score.stamp(mp4))
     if write_meta:
         jsave(A / "meta" / f"{epid}.json", meta)

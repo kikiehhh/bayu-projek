@@ -73,9 +73,28 @@ def record_publish_hold(episode: str, report_path: Path) -> None:
     tmp.replace(path)
 
 
+def story_revision_current(meta, episodes_dir=None):
+    if not isinstance(meta, dict):
+        return False
+    candidate = meta.get("source_episode") or meta.get("episode_id") or ""
+    if not isinstance(candidate, str):
+        return False
+    base = base_episode_id(candidate.removeprefix("short_"))
+    if not re.fullmatch(r"ep[0-9]+", base):
+        return not meta.get("story_revision")
+    episode = (Path(episodes_dir) if episodes_dir is not None else A / "episodes") / f"{base}.json"
+    if not episode.is_file():
+        return not meta.get("story_revision")
+    try:
+        revision = json.loads(episode.read_text(encoding="utf-8")).get("story_revision")
+    except (ValueError, OSError, AttributeError):
+        return False
+    return not revision or meta.get("story_revision") == revision
+
+
 def production_meta_current(meta, medium=None):
-    """Standard releases require both no-legacy score and locked cast evidence."""
-    return VI.current_render(meta) and Score.current(meta, medium)
+    """Require locked voice, approved score, and the current story revision."""
+    return story_revision_current(meta) and VI.current_render(meta) and Score.current(meta, medium)
 
 
 def short_meta_current(sid, meta, meta_dir):
@@ -510,6 +529,39 @@ def start_after_hold(cfg, now=None, fetch=None):
     return ""
 
 
+def crossover_release_hold(cfg, episode, fetch=None, now=None):
+    """Nicol can render early; its public cut follows the matching public Bayu cut."""
+    ordering = cfg.get("crossover_release_after") or {}
+    if episode not in ordering:
+        return ""
+    counterpart = ordering[episode]
+    expected = {f"ep{i:02d}": f"ep{i+17:02d}" for i in range(5, 10)}
+    if expected.get(episode) != counterpart:
+        return "Crossover held: invalid paired episode"
+    if fetch is None:
+        def fetch():
+            import urllib.request
+            url = "https://raw.githubusercontent.com/kikiehhh/bayu-projek/main/drama_auto/published.json"
+            with urllib.request.urlopen(url, timeout=20) as response:
+                return json.load(response)
+    now = now or datetime.now(WITA)
+    try:
+        rows = fetch().get("videos", [])
+        for row in rows:
+            if (row.get("episode_id") != counterpart or row.get("privacy", "public") != "public"
+                    or row.get("privacy_status", "public") != "public"
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(row.get("video_id", "")))):
+                continue
+            t = datetime.fromisoformat(row["published_wita"])
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=WITA)
+            if t <= now:
+                return ""
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return "Crossover held: could not verify the corresponding public Bayu upload"
+    return f"Crossover held: waiting for public Bayu {counterpart}"
+
+
 def main() -> int:
     cfg = json.loads((A / "config.json").read_text())
     pub = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {"videos": []}
@@ -605,6 +657,10 @@ def main() -> int:
                                        "(kuota suara Gemini / render gagal).")
             except Exception as e:  # noqa
                 print("alert failed:", type(e).__name__)
+        return 0
+    hold = crossover_release_hold(cfg, priority)
+    if hold:
+        print(hold)
         return 0
     first_successful_publish(ready, lambda e: attempt_upload(e, assets, w, publish_at=publish_at))
     return 0

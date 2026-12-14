@@ -522,18 +522,8 @@
           "exit": false
         },
         {
-          "who": "suster_ngesot",
-          "text": "Daftar... nanti. Kaki... sekarang.",
-          "emo": "normal",
-          "gesture": "point_r",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "iqbal",
-          "text": "Jawabannya nggak sesuai formulir, Kak. Kayaknya kita sudah selesai negosiasi.",
+          "text": "Kak, kalau dia nggak kasih jalan, anggap negosiasinya selesai.",
           "emo": "scared",
           "gesture": "clasp",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
@@ -573,10 +563,60 @@
         },
         {
           "who": "iqbal",
-          "text": "LARIII!",
+          "text": "Kak, sisi kiri masih kosong. Aku bisa lihat cahaya lobi dari ujung lorong.",
+          "emo": "worried",
+          "gesture": "point_l",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ambil yang ada cahayanya. Jangan tunggu sampai kita nggak bisa lihat lantai lagi.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Paham. Kalau kedengaran suaraku dari belakang, jangan langsung berbalik.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Aku lihat kamu sekarang. Bareng sampai belokan, baru kita cari tirainya.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Tahan cemas tetapi tetap bersuara, satu frasa utuh per napas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal, begitu dia jawab, kita ambil kiri.",
           "emo": "scared",
-          "gesture": "shock",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ketakutan",
+          "gesture": "phone_low",
+          "dir": "Desis pendek bernada mendesak, tetapi tetap bersuara jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Daftar sekarang. Kaki nanti.",
+          "emo": "normal",
+          "gesture": "point_r",
+          "dir": "Dingin dan serak. Ucap dua kalimat utuh, satu jeda pendek di tengah.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -987,5 +1027,6 @@
   "thumb_layout": 0,
   "held_reasons": [
     "(produser) 5 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ]
+  ],
+  "story_revision": "rescue-bridge-v1-bayu-19"
 }
