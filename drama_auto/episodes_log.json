@@ -634,7 +634,7 @@
     {
       "id": "ep19",
       "title": "Ada Suara Seretan di Lorong Rumah Sakit Lama...",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "iqbal",
@@ -663,7 +663,9 @@
         "title": "Uji Nyali Rumah Sakit Harapan Kota",
         "index": 3,
         "total": 5
-      }
+      },
+      "public_episode": 17,
+      "url": "https://youtu.be/wErFFokKoKw"
     }
   ]
 }
