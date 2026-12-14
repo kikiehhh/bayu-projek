@@ -37,12 +37,18 @@ def check(cid, voice, persona):
     return locked
 
 
-def identity(cid, voice, persona, text, delivery):
+def synthesis_persona(cid, voice, persona):
+    """Keep the locked timbre; apply a separately approved delivery change only to its actor."""
     check(cid, voice, persona)
+    return REGISTRY.get("delivery_styles", {}).get(cid, persona)
+
+
+def identity(cid, voice, persona, text, delivery):
+    effective_persona = synthesis_persona(cid, voice, persona)
     if delivery not in ("normal", "whisper"):
         raise ValueError("invalid delivery")
     values = dict(policy=POLICY, provider="gemini", model=MODEL, character=cid,
-                  voice=voice, style_sha256=hashlib.sha256(persona.encode()).hexdigest(),
+                  voice=voice, style_sha256=hashlib.sha256(effective_persona.encode()).hexdigest(),
                   text_sha256=hashlib.sha256(text.encode()).hexdigest(), delivery=delivery)
     return values
 

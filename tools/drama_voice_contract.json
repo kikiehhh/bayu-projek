@@ -206,5 +206,8 @@
   "tts_model": "gemini-2.5-flash-preview-tts",
   "never_cast": [
     "niko"
-  ]
+  ],
+  "delivery_styles": {
+    "tari": "Kamu Mbak Tari, penjaga warkop umur sembilan belas tahun. Pertahankan warna suara Sulafat yang lembut dan hangat, tempo santai, polos, sopan, sedikit malu-malu. Bicara bahasa Indonesia dengan logat Sunda ringan yang natural, bukan logat Jawa medok. Jangan karikatural dan jangan menyisipkan kata yang tidak tertulis."
+  }
 }

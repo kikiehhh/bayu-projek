@@ -428,9 +428,10 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
     request. Each take is split by silences; if any piece does not match its text (Whisper),
     the take is re-split with Whisper word alignment. Returns list of (text, status, score)."""
     CACHE.mkdir(parents=True, exist_ok=True)
+    prompt_persona = persona
     if identity_lock:
         import drama_voice_identity as VI
-        VI.check(cid, voice, persona)
+        prompt_persona = VI.synthesis_persona(cid, voice, persona)
         for t, d in items:
             p = line_path(cid, t)
             expected = VI.identity(cid, voice, persona, t, delivery_class(d))
@@ -464,10 +465,10 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
         else:
             reg = "Kalimat-kalimat ini DIBISIKKAN pelan (suara berbisik), tapi tetap jelas terdengar."
         if len(lines) == 1:
-            prompt = f"{persona} {reg} {guide} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{spoken[0]}"
+            prompt = f"{prompt_persona} {reg} {guide} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{spoken[0]}"
         else:
             dd = " ".join(f"Kalimat ke-{i + 1}: {d}." for i, d in enumerate(dirs))
-            prompt = (f"{persona} {reg} {guide} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
+            prompt = (f"{prompt_persona} {reg} {guide} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "
                       f"emosinya sendiri. {dd} Beri jeda hening sekitar dua detik di antara setiap kalimat. Jangan "
                       "membacakan nomor atau keterangan apa pun, ucapkan hanya kalimatnya:\n" + "\n".join(spoken))
         raw_key = f"{VI.POLICY}|{VI.MODEL}|{cid}|{voice}|{prompt}" if identity_lock else f"{voice}|{prompt}"

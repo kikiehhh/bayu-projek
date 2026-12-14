@@ -791,10 +791,10 @@
       "lines": [
         {
           "who": "tari",
-          "text": "Mas Bayu, videonya rame lho. Kucing saya sampai ikut nonton.",
+          "text": "Mas Bayu, videonya rame pisan. Si Jahe sampai ikut nonton.",
           "emo": "happy",
           "gesture": "explain",
-          "dir": "ramah, medok",
+          "dir": "ramah, senang",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -834,10 +834,10 @@
         },
         {
           "who": "tari",
-          "text": "Kopinya gratis buat yang selamat. Termasuk Mas Nicol.",
+          "text": "Yang selamat mah kopinya gratis. Mas Nicol juga, atuh.",
           "emo": "happy",
           "gesture": "explain",
-          "dir": "manis, medok",
+          "dir": "hangat, bercanda",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -926,10 +926,10 @@
       "lines": [
         {
           "who": "tari",
-          "text": "Oh iya. Tadi subuh ada yang pesan kopi. Dua orang.",
+          "text": "Oh iya, tadi subuh ada dua orang pesan kopi.",
           "emo": "normal",
           "gesture": "think_r",
-          "dir": "santai, medok",
+          "dir": "santai, lalu serius",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -956,7 +956,7 @@
         },
         {
           "who": "tari",
-          "text": "Lho, Mas Iqbal kok tahu?",
+          "text": "Kok Mas Iqbal tahu, ya?",
           "emo": "normal",
           "gesture": "scratch_r",
           "dir": "polos",
