@@ -49,9 +49,9 @@
     "Udin hilang tanpa terlihat Bayu atau Iqbal."
   ],
   "short": {
-    "scene": 1,
-    "from_line": 3,
-    "to_line": 11,
+    "scene": 0,
+    "from_line": 0,
+    "to_line": 4,
     "hook": "DOKTER JAGA BELUM PULANG TIGA PULUH TAHUN?!"
   },
   "subs_after": 26,
@@ -455,10 +455,10 @@
         },
         {
           "do": "walk",
-          "who": "udin",
-          "to": "off_left",
           "dur": 2.3,
-          "emo": "worried"
+          "who": "udin",
+          "emo": "worried",
+          "to": "off_left"
         }
       ],
       "lines": [],
@@ -485,6 +485,7 @@
           "do": "caption",
           "dur": 2.4,
           "emo": "normal",
+          "sfx": "whoosh",
           "text": "LORONG LANTAI DUA LAGI..."
         },
         {
@@ -493,7 +494,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1100,
+          "distance": 1100.0,
           "with": [
             "iqbal"
           ]
@@ -675,7 +676,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "right",
-          "distance": 1000,
+          "distance": 1000.0,
           "with": [
             "iqbal"
           ]
@@ -1074,40 +1075,42 @@
       "steps": [
         {
           "do": "react",
+          "dur": 1.8,
           "who": "iqbal",
           "emo": "scared",
-          "gesture": "clasp",
-          "dur": 1.8
+          "gesture": "clasp"
         },
         {
           "do": "fx",
-          "kind": "shake",
           "dur": 0.5,
+          "emo": "normal",
+          "kind": "shake",
           "wait": false
         },
         {
           "do": "fx",
-          "kind": "ghost_shadow",
           "dur": 3.8,
-          "wait": true,
+          "emo": "normal",
+          "sfx": "creak",
+          "kind": "ghost_shadow",
           "x0": 1750,
           "x1": 1170,
           "y": 990,
-          "ghost": "hantu_dokter",
-          "sfx": "creak"
+          "wait": true,
+          "ghost": "hantu_dokter"
         },
         {
           "do": "react",
+          "dur": 1.8,
           "who": "bayu",
           "emo": "scared",
-          "gesture": "clasp",
-          "dur": 1.8
+          "gesture": "clasp"
         },
         {
           "do": "caption",
-          "text": "UDIN TIDAK MENJAWAB",
           "dur": 2.6,
-          "emo": "normal"
+          "emo": "normal",
+          "text": "UDIN TIDAK MENJAWAB"
         }
       ],
       "pos": {
@@ -1119,7 +1122,7 @@
     }
   ],
   "id": "ep20",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1133,7 +1136,8 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(frasa) (stale) ''Ini bukan order' (PR #40 catchphrase)' used 2x (max 1): ep21; ep20"
+    "sc8 action_mismatch: Direction states 'Tidak ada Udin di shot ini', but Udin appears on screen in the final frame at 366.3s."
   ],
-  "story_revision": "rescue-bridge-v1-bayu-20"
+  "story_revision": "rescue-bridge-v1-bayu-20",
+  "thumb_layout": 1
 }
