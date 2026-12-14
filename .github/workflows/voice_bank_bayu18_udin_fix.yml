@@ -1,0 +1,118 @@
+name: Bayu targeted Udin reserve fixes
+on:
+  push:
+    branches: [voice-bank-bayu18-udin-fix-20261215]
+    paths: ['.github/workflows/voice_bank_bayu18_udin_fix.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.repository == 'kikiehhh/bayu-projek' && github.ref == 'refs/heads/voice-bank-bayu18-udin-fix-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: bayu-voices
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install standard TTS dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg age
+          python -m pip install -q -r drama_auto/requirements.txt
+          bash tools/sync_shared.sh . bayu
+      - name: Make one isolated sample reading
+        env:
+          DRAMA_TTS_EDGE_FALLBACK: '0'
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PILOT_RECIPIENT: 'age1rsvzhx9ff7nx9gz8a4mwc4477rxt53a076nhucq8w9tz7zrq04sqpyup84'
+          PILOT_OUTPUT: ${{ runner.temp }}/pilot-voice.age
+        run: |
+          set -euo pipefail
+          python - <<'PY_SCRIPT'
+          import hashlib, json, os, subprocess, tarfile, tempfile
+          from pathlib import Path
+          import drama_v3_tts as tts
+          import drama_voice_identity as ident
+          import drama_audio_qa as qa
+          
+          script=Path('drama_auto/episodes/ep20.json')
+          raw=script.read_bytes()
+          blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+          assert blob == '6dd7c1d59c0941d7d644f5b51c319d55845f64f1'
+          episode=json.loads(raw)
+          assert episode['story_revision']=='rescue-bridge-v1-bayu-20'
+          actor=next(c for c in json.loads(Path('drama_auto/roster.json').read_text())['cast'] if c['id']=='udin')
+          assert actor['voice']=='Alnilam'
+          voice,persona=actor['voice'],actor['voice_style']
+          ident.check('udin',voice,persona)
+          keys=tuple(k for k in ('GEMINI_API_KEY_13','GEMINI_API_KEY_14','GEMINI_API_KEY_2') if os.environ.get(k))
+          if not keys:
+              raise SystemExit('NO_AUTHORIZED_TTS_SLOT')
+          notes={
+              (6,0): 'Cemas tetapi suara dada tetap rendah, bulat, penuh, pelan alami. Logat Jawa ringan. Jeda sangat singkat sebelum bagian laci.',
+              (6,8): 'Menenangkan Bayu dengan suara dada rendah, bulat dan penuh. Logat Jawa ringan, baca utuh dalam tempo santai.',
+          }
+          out=Path(os.environ['PILOT_OUTPUT'])
+          recipient=os.environ['PILOT_RECIPIENT']
+          with tempfile.TemporaryDirectory() as temp:
+              stage=Path(temp)
+              tts.CACHE=stage/'cache'
+              tts.CACHE.mkdir()
+              takes=[]
+              for (i,j),note in notes.items():
+                  l=episode['scenes'][i]['lines'][j]
+                  assert l['who']=='udin'
+                  text=l['text']
+                  assert (i,j) in ((6,0),(6,8))
+                  assert tts.delivery_class(l['dir'])=='whisper'
+                  direction=note
+                  assert tts.delivery_class(direction)=='normal'
+                  path=tts.line_path('udin',text)
+                  proof=ident.identity('udin',voice,persona,text,'normal')
+                  for attempt, current_direction in enumerate((direction, direction+' Akhiri klausa dengan tenang; ucapkan tiap kata lengkap.'), 1):
+                      assert tts.delivery_class(current_direction)=='normal'
+                      results=tts.gen_lines('udin',voice,persona,[(text,current_direction)],keyvars=keys,max_per_req=1,log=lambda *_:None,_no_retry=True,identity_lock=True)
+                      states=[(st,score) for _,st,score in results]
+                      raw_code=getattr(tts,'LAST_HTTP',None)
+                      code=raw_code if isinstance(raw_code,int) else None
+                      print(f'PILOT_ATTEMPT={attempt} status={states} provider_http={code}',flush=True)
+                      if ident.matches(path,proof) or not any(st in ('asr_rejected','qa_rejected','whispered_discarded','split_failed') for st,_ in states):
+                          break
+                  if not ident.matches(path,proof):
+                      raise SystemExit(f'HELD: generated identity or line QA did not pass at s{i}l{j}')
+                  x=tts._read(path)
+                  if not tts.delivery_ok(direction,x) or qa.line_audio_problems(text,x,tts.SR_G)[0]:
+                      raise SystemExit(f'HELD: second delivery verification at s{i}l{j}')
+                  takes.append((path, ident.proof_path(path),{'line':f's{i}l{j}','wav':path.name,'sha256':ident.sha256(path),'contract':ident.contract_id(),'qa':'generator checks passed, audition pending'}))
+              manifest=stage/'manifest.json'
+              manifest.write_text(json.dumps({'type':'voice-pilot','series':'bayu','episode':'ep20','script_blob':blob,'actor':'udin','model':ident.MODEL,'profile':voice,'takes':[t[2] for t in takes]},indent=2))
+              out.parent.mkdir(parents=True,exist_ok=True)
+              with subprocess.Popen(['age','--encrypt','--recipient',recipient,'-o',str(out)],stdin=subprocess.PIPE) as p:
+                  with tarfile.open(fileobj=p.stdin,mode='w|') as tf:
+                      tf.add(manifest,arcname='manifest.json')
+                      for wav,proof,_ in takes:
+                          tf.add(wav,arcname=wav.name)
+                          tf.add(proof,arcname=proof.name)
+                  p.stdin.close()
+                  if p.wait()!=0:
+                      out.unlink(missing_ok=True)
+                      raise SystemExit('ENCRYPTION_FAILED')
+          print('TTS_PILOT: 2 targeted takes checked by engine, encrypted; listening pending.')
+          
+          PY_SCRIPT
+          test -s "$PILOT_OUTPUT"
+      - name: Retain encrypted audition only
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayu-ep20-udin-targeted-encrypted
+          path: ${{ runner.temp }}/pilot-voice.age
+          retention-days: 3
+          if-no-files-found: error
