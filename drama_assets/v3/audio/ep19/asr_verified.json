@@ -90,9 +90,9 @@
     "cid": "iqbal"
   },
   "line_43aa6198fa7e65f4.wav": {
-    "sha": "c2b7902f2cd449c4",
+    "sha": "6fd0cb8de4375fb6",
     "ok": true,
-    "score": 0.83,
+    "score": 0.85,
     "cid": "udin"
   },
   "line_a49a5346271c0dff.wav": {
@@ -102,21 +102,21 @@
     "cid": "udin"
   },
   "line_64c25b292abd3860.wav": {
-    "sha": "d1bbddefc9bad827",
+    "sha": "52275c44f6ed44a7",
     "ok": true,
-    "score": 1.0,
+    "score": 0.83,
     "cid": "udin"
   },
   "line_fc3f26c663bdb716.wav": {
-    "sha": "caf890ded733c710",
+    "sha": "1fbf5caf94b78f3c",
     "ok": true,
-    "score": 0.86,
+    "score": 0.7,
     "cid": "udin"
   },
   "line_bb4d818ae9839aaa.wav": {
-    "sha": "19d014aba66edd3f",
+    "sha": "c939bd12faa192f6",
     "ok": true,
-    "score": 0.83,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_9700f7b5461f7e2c.wav": {
@@ -126,21 +126,21 @@
     "cid": "udin"
   },
   "line_9b32571bb7257342.wav": {
-    "sha": "0338f5c49ab697fe",
+    "sha": "21fb9f2fce936bd6",
     "ok": true,
     "score": 1.0,
     "cid": "suster_ngesot"
   },
   "line_92780f64f2d341a4.wav": {
-    "sha": "1271cc38b55d8cbb",
+    "sha": "b0d5593067b2c816",
     "ok": true,
-    "score": 0.84,
+    "score": 1.0,
     "cid": "suster_ngesot"
   },
   "line_804d24d3767ccc30.wav": {
-    "sha": "07e881a3c4c30e4e",
+    "sha": "8643dfb518b9a0ca",
     "ok": true,
-    "score": 1.0,
+    "score": 0.85,
     "cid": "suster_ngesot"
   },
   "line_68d2d1e22224a370.wav": {
@@ -264,33 +264,33 @@
     "cid": "iqbal"
   },
   "line_e47aa3bb5a4d4734.wav": {
-    "sha": "1109d79888c9c877",
+    "sha": "c781807e5afbf646",
     "ok": true,
-    "score": 0.81,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_b1483bf4599c3841.wav": {
-    "sha": "5f451196a8e7e3d4",
+    "sha": "56d6e21a7bb3b47e",
     "ok": true,
     "score": 1.0,
     "cid": "udin"
   },
   "line_c46738abecd6a358.wav": {
-    "sha": "d54ff1258f5973c6",
+    "sha": "2f75dce3ec9347f2",
     "ok": true,
-    "score": 0.91,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_a96d8fbd8dc7cc6c.wav": {
-    "sha": "bfc84977ab51b74b",
+    "sha": "543148ecdc249a02",
     "ok": true,
-    "score": 0.82,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_7e4538f4332ccad0.wav": {
-    "sha": "79c622d774072ad1",
+    "sha": "1b074d9d111fb239",
     "ok": true,
-    "score": 0.9,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_46a4588f66a25452.wav": {
@@ -300,15 +300,15 @@
     "cid": "udin"
   },
   "line_d7483990377dad95.wav": {
-    "sha": "4ba0492987638c1d",
+    "sha": "d13c3442ff964c4b",
     "ok": true,
     "score": 0.92,
     "cid": "udin"
   },
   "line_020019778a56f802.wav": {
-    "sha": "6c1b94452a852d0c",
+    "sha": "13d58c14e3e38a6d",
     "ok": true,
-    "score": 0.86,
+    "score": 1.0,
     "cid": "udin"
   },
   "line_ebd61e672d6ee6f9.wav": {
@@ -360,15 +360,69 @@
     "cid": "iqbal"
   },
   "line_1bd28ab13de6ad5f.wav": {
-    "sha": "f65029fb0e4c9073",
+    "sha": "e8590a589867322d",
     "ok": true,
     "score": 1.0,
     "cid": "udin"
   },
   "line_d8d3020bd56ce743.wav": {
-    "sha": "2f52bdc356a065a0",
+    "sha": "baa9e33faedc83f7",
     "ok": true,
-    "score": 0.92,
+    "score": 0.84,
     "cid": "udin"
+  },
+  "line_7dc917e33c3acb0a.wav": {
+    "sha": "3bf7cf967bca67fb",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_a15ed14e3380feb5.wav": {
+    "sha": "2558677a7d281d9d",
+    "ok": true,
+    "score": 0.91,
+    "cid": "bayu"
+  },
+  "line_c234b4c1e2b15be6.wav": {
+    "sha": "8485451b007cf41e",
+    "ok": true,
+    "score": 0.86,
+    "cid": "bayu"
+  },
+  "line_b2a55d5c70d13298.wav": {
+    "sha": "82d5ab1b8e7250e8",
+    "ok": true,
+    "score": 1.0,
+    "cid": "iqbal"
+  },
+  "line_a64b2fa9bdf86e01.wav": {
+    "sha": "467906ce47fd48f7",
+    "ok": true,
+    "score": 0.81,
+    "cid": "iqbal"
+  },
+  "line_f27edb5cbb09105c.wav": {
+    "sha": "0ecc961b1f004ba0",
+    "ok": true,
+    "score": 1.0,
+    "cid": "iqbal"
+  },
+  "line_f8ad0007ec38b480.wav": {
+    "sha": "3004494466083ed4",
+    "ok": true,
+    "score": 1.0,
+    "cid": "udin"
+  },
+  "line_4a3476cc91462115.wav": {
+    "sha": "698acfc72144ee8c",
+    "ok": true,
+    "score": 1.0,
+    "cid": "udin"
+  },
+  "line_e3c40f0a4ceaab7f.wav": {
+    "sha": "9ba9ea7bc852dbe4",
+    "ok": true,
+    "score": 0.85,
+    "cid": "suster_ngesot"
   }
 }
