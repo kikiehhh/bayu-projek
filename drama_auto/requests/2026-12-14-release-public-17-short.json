@@ -1,0 +1,7 @@
+{
+  "task": "publish",
+  "mode": "full",
+  "episode": "short_ep19",
+  "public_episode": 17,
+  "expected_story_revision": "rescue-bridge-v1-bayu-19"
+}
