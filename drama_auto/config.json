@@ -134,6 +134,7 @@
     "loker_rs_open"
   ],
   "tts_keys": [
+    "GEMINI_API_KEY_13",
     "GEMINI_API_KEY_2",
     "GEMINI_API_KEY_3",
     "GEMINI_API_KEY_6",
