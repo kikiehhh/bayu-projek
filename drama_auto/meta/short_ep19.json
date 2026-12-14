@@ -22,9 +22,16 @@
   ],
   "playlist": "Bayu Vlog Shorts",
   "window": {
-    "start": 209.59,
-    "end": 269.57,
-    "duration": 60.0,
+    "start": 259.16,
+    "end": 319.34,
+    "duration": 60.2,
     "hook": "NGUMPET DI BANGSAL, UDIN MALAH NGANTUK!"
-  }
+  },
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "b778d782c4a6db38d23896cfd83bfbd5a372d3fcb7ddc32f69d0321166778720",
+  "voice_identity_lines": 58,
+  "story_revision": "rescue-bridge-v1-bayu-19",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "a9cb91442cca928c283467be1ffe345845d102a68c0c715a9a351ffd14685f30"
 }

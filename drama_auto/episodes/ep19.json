@@ -678,7 +678,7 @@
         },
         {
           "do": "react",
-          "dur": 1,
+          "dur": 1.0,
           "who": "iqbal",
           "emo": "scared",
           "gesture": "shock",
@@ -714,7 +714,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 800,
+          "distance": 800.0,
           "with": [
             "iqbal"
           ]
@@ -728,14 +728,14 @@
         },
         {
           "do": "caption",
-          "dur": 2,
+          "dur": 2.0,
           "emo": "normal",
           "sfx": "heartbeat",
           "text": "NGUMPET DI BALIK TIRAI..."
         },
         {
           "do": "fx",
-          "dur": 4,
+          "dur": 4.0,
           "emo": "normal",
           "sfx": "creak",
           "kind": "ghost_shadow",
@@ -879,9 +879,9 @@
         {
           "who": "udin",
           "text": "Suster? Udin mau minta obat ngantuk.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
-          "dir": "Ngantuk dan polos. Panggilan «Suster?» pendek, lalu minta tolong sungguhan dengan nada ringan di akhir.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngantuk dan polos. Panggilan «Suster?» pendek, lalu minta tolong sungguhan dengan nada ringan di akhir.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -991,7 +991,7 @@
         },
         {
           "do": "fx",
-          "dur": 2,
+          "dur": 2.0,
           "who": "udin",
           "emo": "normal",
           "sfx": "snore",
@@ -1011,7 +1011,7 @@
     }
   ],
   "id": "ep19",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1025,9 +1025,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 0,
-  "held_reasons": [
-    "(produser) 9 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ],
   "story_revision": "rescue-bridge-v1-bayu-19",
   "producer_retake_ids": [
     "s6l13",

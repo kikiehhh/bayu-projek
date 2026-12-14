@@ -1,6 +1,6 @@
 {
   "episode_id": "ep19",
-  "duration_s": 352.173,
+  "duration_s": 348.631,
   "title": "Ada Suara Seretan di Lorong Rumah Sakit Lama... | Bayu Vlog Eps. 17",
   "description": "Live dari gedung lama Rumah Sakit Harapan Kota. Aplikasi baru Iqbal bunyi makin cepat, lantai lorong penuh bekas seretan, dan Udin malah pamit ke toilet. Lalu ada yang memanggil dari ujung lorong...\n\nKamu berani lewat lorong rumah sakit malam-malam? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
   "tags": [
@@ -20,5 +20,12 @@
     "lorong rumah sakit",
     "horor komedi"
   ],
-  "playlist": "Bayu Vlog"
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "b778d782c4a6db38d23896cfd83bfbd5a372d3fcb7ddc32f69d0321166778720",
+  "voice_identity_lines": 58,
+  "story_revision": "rescue-bridge-v1-bayu-19",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "25f4b2d94621b4f755062d657461f0390b59051de0fccd94dee0970ffb31dc68"
 }

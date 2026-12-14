@@ -463,7 +463,8 @@
     "Ketiduran di gedung tua dan bangun dengan hantu di belakangnya.",
     "Menarik Bayu kabur waktu Bayu malah sibuk dengan HP.",
     "Akhirnya dapat tiga Chocolatos dari Bayu.",
-    "Ke toilet, lalu ketiduran di ranjang bangsal."
+    "Ke toilet, lalu ketiduran di ranjang bangsal.",
+    "Ke toilet, lalu ketiduran sambil duduk di bangsal."
    ],
    "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
    "fears": "gelap, hantu, dan disuruh mikir berat, rumah sakit malam",
@@ -850,6 +851,14 @@
   {
    "ep": "ep19",
    "event": "Udin tertidur di ranjang pasien."
+  },
+  {
+   "ep": "ep19",
+   "event": "Suster ngesot muncul dan mengejar Bayu dan Iqbal."
+  },
+  {
+   "ep": "ep19",
+   "event": "Udin tertidur sambil duduk."
   }
  ],
  "running_gags": [
