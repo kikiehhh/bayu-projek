@@ -256,7 +256,7 @@ def compile_episode(ep):
             raise ValueError("Loose left shoe is only allowed beside the closed locker")
         udin_missing_left_shoe |= sc.get("udin_missing_left_shoe",False)
         kind = sc.get("kind", "scene")
-        S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
+        S = dict(idx=si, source_scene_index=sc.get("source_scene_index"), kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
                  face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
                  rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
@@ -2131,7 +2131,14 @@ def main():
             raise SystemExit(3)
     if args.marks:
         marks = [dict(t0=round(a, 2), t1=round(b, 2), cid=c, text=tx) for S in epc["scenes"] for (a, b, c, tx, off) in S["subs"]]
-        Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks), ensure_ascii=False), encoding="utf-8")
+        scene_marks = [
+            dict(si=S["source_scene_index"], bg=S["bg"], t0=round(S["t0"], 4), t1=round(S["t1"], 4))
+            for S in epc["scenes"] if type(S.get("source_scene_index")) is int
+        ]
+        data = dict(total=round(epc["total"], 2), lines=marks)
+        if scene_marks:
+            data["source_scene_windows"] = scene_marks
+        Path(args.marks).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     for S in epc["scenes"]:
         log(f"  scene {S['idx']} {S['kind']:6s} {S['bg']:11s} {S['t0']:6.1f}-{S['t1']:6.1f}")
         for (t0, t1, cid, text, off) in S["subs"]:

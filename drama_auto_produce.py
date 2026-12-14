@@ -401,7 +401,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
-        scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats, source_scene_index=si)
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:

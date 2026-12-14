@@ -96,6 +96,29 @@ def scene_windows(ep: dict, marks: dict | None, duration: float):
     """(si, t0, t1, scene) for acted scenes, using spoken-line marks when available."""
     scenes = ep.get("scenes") or []
     lines = list((marks or {}).get("lines") or [])
+    pinned = (marks or {}).get("source_scene_windows")
+    if pinned is not None:
+        # The renderer owns the exact boundaries, especially for consecutive silent
+        # scenes and inserted title cards. Refuse an incomplete map rather than
+        # silently borrowing frames from a different scene.
+        expected = [(i, sc) for i, sc in enumerate(scenes)
+                    if sc.get("kind") not in ("title", "end")]
+        if not isinstance(pinned, list) or len(pinned) != len(expected):
+            raise ValueError("Incomplete renderer source scene window map")
+        windows = []
+        for row, (i, sc) in zip(pinned, expected):
+            if not isinstance(row, dict) or type(row.get("si")) is not int or row["si"] != i or row.get("bg") != sc.get("set"):
+                raise ValueError("Renderer source scene window identity mismatch")
+            start, end = float(row["t0"]), float(row["t1"])
+            prev_end = windows[-1][2] if windows else 0.0
+            if not (0 <= prev_end <= start < end <= duration + 0.05):
+                raise ValueError("Invalid renderer source scene window")
+            end = min(end, duration)
+            if start >= end:
+                raise ValueError("Renderer source scene window is past end of video")
+            voiced = [float(m["t1"]) for m in lines if start <= float(m["t0"]) < float(m["t1"]) <= end + 0.01]
+            windows.append((i, start, end, sc, min(max(voiced, default=end), end)))
+        return windows
     li = 0
     last_end = 0.0
     out = []
@@ -475,7 +498,10 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
         raise ReviewDeferred(epid, f"missing video {mp4}")
     duration = _dur(mp4)
     report["duration_s"] = round(duration, 2)
-    windows = scene_windows(ep, marks, duration)
+    try:
+        windows = scene_windows(ep, marks, duration)
+    except (ValueError, TypeError, KeyError) as exc:
+        return dict(status="deferred", ok=False, issues=[], detail=str(exc))
     n_frames = int(cfg.get("review_frames_per_scene") or 4)
     max_scenes = int(cfg.get("review_max_scenes_per_run") or 16)
     vtok = _video_token(mp4)
