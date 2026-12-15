@@ -2120,6 +2120,20 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         l1, l2 = round(L1 * f * 4) / 4, round(L2 * f * 4) / 4
         ew = st.get("elbow_w")
         (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, l1, l2, s, None if ew is None else ew[idx])
+        # Approved in the fixed screen-side preview. Do not mirror this onto the other arm.
+        strength = float(st.get("classic_walk_screen_right", 0.0)) if s == 1 and walk and not running else 0.0
+        if strength > 0.0:
+            classic_x = hip_x + 18.0 + 4.2 * dirn * math.cos(w2)
+            classic_y = hip_y - 2.0
+            angle = math.atan2(classic_y - sy, classic_x - sx)
+            # Rotate each bone toward the same angle. Lengths stay fixed while entering and leaving the walk.
+            def approach(px, py):
+                a = math.atan2(py, px)
+                return a + strength * math.atan2(math.sin(angle - a), math.cos(angle - a))
+            upper_angle = approach(ex - sx, ey - sy)
+            fore_angle = approach(hx - ex, hy - ey)
+            ex, ey = sx + l1 * math.cos(upper_angle), sy + l1 * math.sin(upper_angle)
+            hx, hy = ex + l2 * math.cos(fore_angle), ey + l2 * math.sin(fore_angle)
         # arm in front of the head when the hand is raised on the inner side of the shoulder
         # (forearm/hand over the face or hijab instead of the forearm vanishing behind it)
         af = st.get("arm_front")
