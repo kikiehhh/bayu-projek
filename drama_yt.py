@@ -1048,6 +1048,15 @@ def actor_state(S, cid, t):
         ew = since_walk_end(S, cid, t)
         if ew is not None and ew < 0.4:
             st["bob"] += 1.3 * math.sin(math.pi * ew / 0.4) * (1 - ew / 0.4)  # settle weight
+    if S.get("flashlight_only") and cid in ("bayu", "iqbal") and not isw:
+        # Short uneven breaths and a held recoil, not a full-body shake or smile.
+        elapsed = max(0.0, t - S["t0"])
+        breath = math.sin(math.tau * 1.65 * elapsed + seed) + .24 * math.sin(math.tau * 2.8 * elapsed)
+        st["bob"] += .54 * breath
+        st["lean"] += -.75 if cid == "bayu" else .55
+        tilt += .85 * breath
+        if st["expr"] not in ("scared", "shock"):
+            st["expr"] = "scared"
     st["tilt"] = tilt
     st["head_dy"] = head_dy
     _actk = A["act"].at(t) if "act" in A else None
@@ -1151,6 +1160,20 @@ def draw_subs(frame, S, t):
             for i, ln in enumerate(lines):
                 _outlined_text(d, (W / 2, y + i * 56), ln, f, (255, 255, 255), 5)
             break
+
+
+def draw_blackout_captions(frame, S, t):
+    """Dialogue and practical cues remain accessible; no logos or extra graphics."""
+    if any(t0 <= t < t1 + .15 for t0, t1, *_ in S["subs"]):
+        draw_subs(frame, S, t)
+        return
+    audible = "[Lampu padam]" if S["t0"] <= t < S["t0"] + .38 else ""
+    for f in S["fx"]:
+        if f["kind"] == "flashlight_on" and f["t0"] <= t < f["t0"] + .8:
+            audible = "[Senter Iqbal menyala]" if f["p"]["device"] == "torch" else "[Senter HP Bayu menyala]"
+    if audible:
+        _outlined_text(ImageDraw.Draw(frame), (W / 2, H - 70), audible,
+                       _font(FONT_M, 42), (244, 244, 244), 5)
 
 
 def draw_logo(frame):
@@ -1487,18 +1510,20 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
     for cue, (hx, hy) in active:
         torch = cue["p"]["device"] == "torch"
         age = t - cue["t0"]
-        theta = (0.17 if torch else 0.26) + (0.08 if torch else 0.045) * math.sin(age * 1.48)
+        long_torch = torch and cue["target"] == "iqbal"
+        pitch = .09 if long_torch else (.17 if torch else .26)
+        theta = pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
         hx += (15 if torch else 6) * zoom
         hy -= (1 if torch else 11) * zoom
         dx, dy = xx - hx, yy - hy
         along = dx * math.cos(theta) + dy * math.sin(theta)
         across = abs(-dx * math.sin(theta) + dy * math.cos(theta))
         dist = np.hypot(dx, dy)
-        spread = 0.31 if torch else 0.51
-        reach = (1570 if torch else 880) * zoom
+        spread = .25 if long_torch else (.31 if torch else .51)
+        reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
-        m = (along > 0) * cone * radial * (1.19 if torch else 0.97)
+        m = (along > 0) * cone * radial * (1.40 if long_torch else (1.19 if torch else .91))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
         rgb_light += m[..., None] * tint
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
@@ -1678,7 +1703,9 @@ def render_scene(t, S, info=None):
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
-        return light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer)
+        dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer)
+        draw_blackout_captions(dark, S, t)
+        return dark
     if S.get("outage_lights"):
         fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer)
     elif S.get("grade"):

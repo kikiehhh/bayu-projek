@@ -13,6 +13,7 @@ SCORES={
  "lorong-bernapas":(28, -29, "Cadangan dread lambat — ombak rendah, dengung jauh, banyak ruang dialog"),
  "lari-tanpa-jalan":(16, -25, "Cadangan kejaran — pola denyut 3+3+2, tanpa hit mendadak"),
  "jejak-belum-terjawab":(18, -30, "Cadangan penyelidikan — motif samar, ketegangan sedang tanpa ancaman besar"),
+ "padam-lorong-besi":(18, -25, "Rumah sakit padam — angin sempit, nada rendah tak selaras, gesekan besi pelan"),
 }
 
 
@@ -142,6 +143,17 @@ def _make(name,seconds,idx):
                 if i in {1,3,5,6}:_tap(x,at0+off+.07,.10 if i==3 else .075,(-1)**i*.35,rng)
             _metal(x,at0+1.22,2.2,130.4,rng,.17,-.16)
         return _circulate(x,.55)
+    if name=="padam-lorong-besi":
+        # Original synth only: uneven air, detuned drone, and soft bowed-metal accents.
+        for j in (0,1):
+            swell=.23+.42*(.5+.5*np.sin(h*2+j*.48))**2
+            x[:,j]=swell*(.31*_wave(t,54.8+j*.27,seconds,.23*j,.9)+
+                           .24*_wave(t,61.3-j*.19,seconds,.57*j,.63))
+            x[:,j]+=(.025+.052*(.5+.5*np.sin(h*3+j*.54))**3)*_noise(t,rng,155,720)
+        for at, dur, pitch, gain, pan in [(1.05,3.8,85,.16,-.34),(5.4,5.0,112,.17,.40),
+                                           (10.6,3.2,92,.14,-.26),(14.2,3.3,105,.15,.29)]:
+            _metal(x,at,dur,pitch,rng,gain,pan)
+        return _circulate(x,.84)
     # Sparse investigation motif with open fifths and avoid horror's accent layer.
     for j in (0,1):
         swell=.43+.15*np.cos(h+j*.5)+.15*np.sin(h*2)
@@ -179,6 +191,6 @@ def render(name, sr=SR):
     power=float(np.sqrt(np.mean(x*x)))
     peak=float(np.max(np.abs(x)))
     rms_db={"bayu-besi-berbisik":-28,"nicol-denyut-tak-selesai":-29,"dinding-merapat":-29,
-            "lorong-bernapas":-31,"lari-tanpa-jalan":-28,"jejak-belum-terjawab":-32}[name]
+            "lorong-bernapas":-31,"lari-tanpa-jalan":-28,"jejak-belum-terjawab":-32,"padam-lorong-besi":-27}[name]
     x*=min(10**(rms_db/20)/max(power,1e-10),10**(-11/20)/max(peak,1e-10))
     return x.astype(np.float32)

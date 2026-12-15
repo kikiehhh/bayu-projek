@@ -444,6 +444,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if not any(b[0] == "walk" and b[1] == rail["follow"] for b in beats):
                 raise ValueError("Flat corridor camera requires a real walking lead")
             scn["rail_camera"] = dict(rail)
+        if flashes or scn.get("outage_lights"):
+            # Back the characters into the corridor, leaving foreground room for the moving beams.
+            for actor in actors.values():
+                actor["y"] = 934
+                actor["scale"] = float(actor.get("scale") or 1.0) * .84
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:

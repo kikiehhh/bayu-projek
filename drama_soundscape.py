@@ -39,7 +39,7 @@ SCORE_RESERVES = {
     "chase": ("lari-tanpa-jalan", "dinding-merapat"),
     "suspense": ("jejak-belum-terjawab", "lorong-bernapas"),
 }
-SCORE_NAMES = {APPROVED_SCORE} | set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
+SCORE_NAMES = {APPROVED_SCORE, "padam-lorong-besi"} | set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
 
 
 def palette(name, sr):
@@ -222,6 +222,14 @@ def plan(epc):
         gl = [f["t0"] for f in supernatural_fx(sc) if f["kind"] == "ghost_glitch"]
         tension = horror_scene(sc)
         running = bool(sc.get("runs")) and tension
+        if tension and sc.get("flashlight_only"):
+            ignition = min((f["t0"] for f in sc.get("fx", []) if f["kind"] == "flashlight_on"
+                            and start <= f["t0"] < end), default=end)
+            # Leave the blackout to voices and practical Foley. The cue builds only with light.
+            add("napas-dinding-loop", ignition, end, .16, "bed")
+            add("padam-lorong-besi", ignition + .16, end, .48, "underscore")
+            prev_tension = True
+            continue
         if tension:
             if nicol:
                 bed = "napas-dinding-loop"

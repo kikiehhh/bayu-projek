@@ -529,7 +529,7 @@
         {
           "who": "iqbal",
           "text": "Wah, Bay, lampunya mati semua nih. Gelap banget.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "idle",
           "dir": "Cemas, volume rendah; ucapan singkat tanpa jeda di tengah frasa.",
           "sfx": "",
@@ -540,7 +540,7 @@
         {
           "who": "bayu",
           "text": "Iya, Bal. Gila, aku kesandung apa nih? Kok tiba-tiba semua lampu mati?",
-          "emo": "worried",
+          "emo": "shock",
           "gesture": "idle",
           "dir": "Kaget kecil sehabis kesandung, lalu berbisik; ucapkan tiba-tiba dengan mulus.",
           "sfx": "thump",
@@ -551,7 +551,7 @@
         {
           "who": "iqbal",
           "text": "Bentar, Yu, aku nyalain senter. Untung tadi bawa senter sebelum pergi.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "idle",
           "dir": "Cepat tapi jelas, lega sedikit di kalimat kedua.",
           "sfx": "",
@@ -562,7 +562,7 @@
         {
           "who": "bayu",
           "text": "Bentar, aku nyalain senter HP-ku juga nih. Syukur nih, HP ada senter.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "idle",
           "dir": "Berusaha tenang, lega di kalimat terakhir; baca HP-ku menyambung.",
           "sfx": "",
@@ -576,10 +576,10 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "bayu": 730,
-        "iqbal": 1220
+        "bayu": 620,
+        "iqbal": 1015
       },
-      "face_rest": "worried",
+      "face_rest": "scared",
       "flashlight_only": [
         {
           "after": 2,
@@ -592,7 +592,7 @@
           "device": "phone"
         }
       ],
-      "action": "Tepat setelah mereka berhenti di lorong, listrik padam. Layar benar-benar hitam saat dua tokoh pertama bicara dan Bayu tersandung tanpa terlihat. Setelah Iqbal selesai mengucapkan kalimat ketiganya, senter genggam Iqbal menyorot lantai dan lorong ke kanan, pelan. Setelah Bayu selesai dengan kalimat keempat, LED HP Bayu menambah sorotan yang lebih pendek dan lebar. Di luar sorot tetap hitam. Listrik tidak menyala kembali. Para tokoh terus membawa sumber cahaya masing-masing sampai ke kamar mayat."
+      "action": "Tepat setelah mereka berhenti di lorong, listrik padam. Layar benar-benar hitam saat dua tokoh pertama bicara dan Bayu tersandung tanpa terlihat. Setelah Iqbal selesai mengucapkan kalimat ketiganya, senter genggam Iqbal menyorot jauh ke depan menyusuri lorong, dengan pancaran sempit khas senter genggam. Setelah Bayu selesai dengan kalimat keempat, LED HP Bayu menambah sorotan yang lebih pendek dan lebar. Di luar sorot tetap hitam. Listrik tidak menyala kembali. Para tokoh terus membawa sumber cahaya masing-masing sampai ke kamar mayat. Saat sorot mulai bisa membuka wajah, mata mereka membesar, bahu menegang, napas pendek; tidak tersenyum. Bayu sempat tersentak ketika kesandung, lalu menahan suara."
     },
     {
       "set": "rs_lorong",
@@ -624,7 +624,7 @@
         {
           "who": "bayu",
           "text": "Dulu Udin bilang di sini nggak ada warung bakso. Aku malah kangen dia ngomong ngasal.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "explain",
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
           "sfx": "",
@@ -634,7 +634,7 @@
         {
           "who": "iqbal",
           "text": "Arah yang kita ingat sama. Lagi pula, jalur ke kamar mayat belum berubah.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
@@ -762,7 +762,8 @@
         "suzuki": "torch",
         "iqbal": "torch"
       },
-      "action": "Lorong tetap padam. Bayu dan Iqbal memakai lampu mereka dari sebelumnya; Suzuki menyusul dengan senter genggam, menunjuk arah papan bangsal."
+      "action": "Lorong tetap padam. Bayu dan Iqbal memakai lampu mereka dari sebelumnya; Suzuki menyusul dengan senter genggam, menunjuk arah papan bangsal.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_kamar_mayat",
@@ -779,14 +780,14 @@
           "who": "iqbal",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "scared"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "scared"
         },
         {
           "do": "caption",
@@ -797,7 +798,7 @@
         {
           "do": "react",
           "who": "iqbal",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "point_r",
           "dur": 2.3
         }
@@ -814,7 +815,8 @@
       "outage_lights": {
         "bayu": "phone",
         "iqbal": "torch"
-      }
+      },
+      "face_rest": "scared"
     },
     {
       "set": "rs_kamar_mayat",
@@ -828,7 +830,7 @@
         {
           "who": "bayu",
           "text": "Ini tempat terakhir kita lihat dia. Di sebelah sana ada dinding laci baja.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "explain",
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
           "sfx": "",
@@ -838,7 +840,7 @@
         {
           "who": "iqbal",
           "text": "Iya. Aku ada di dekat pintu waktu lampu redup. Udin sempat ngomong di belakang kita.",
-          "emo": "worried",
+          "emo": "scared",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
@@ -983,7 +985,8 @@
         "bayu": "phone",
         "iqbal": "torch"
       },
-      "action": " Kamar mayat tetap padam. Nicol menyusul tapi HP-nya lowbat dan senternya tidak menyala. Suzuki berjaga di lorong, tidak muncul tiba-tiba di ruangan."
+      "action": " Kamar mayat tetap padam. Nicol menyusul tapi HP-nya lowbat dan senternya tidak menyala. Suzuki berjaga di lorong, tidak muncul tiba-tiba di ruangan.",
+      "face_rest": "worried"
     }
   ],
   "story_revision": "rescue-crossover-v1-bayu-1"
