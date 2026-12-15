@@ -46,9 +46,10 @@
       "set": "rs_parkir",
       "card": "PINTU DARURAT, TENGAH MALAM",
       "cast": [
+        "bayu",
+        "iqbal",
         "nicol",
-        "suzuki",
-        "bayu"
+        "suzuki"
       ],
       "lines": [
         {
@@ -186,11 +187,8 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "pos": {
-        "nicol": 1020,
-        "suzuki": 1370,
-        "bayu": 520
-      }
+      "rescue_quartet": true,
+      "action": "Wide di luar pintu darurat: Bayu, Iqbal, Nicol dan Suzuki tetap terlihat bersama di empat posisi. Mereka belum melewati ambang. Suzuki dan Nicol masuk dulu pada potongan pintu berikutnya; Bayu dan Iqbal menyusul."
     },
     {
       "set": "rs_lobi",
@@ -294,7 +292,8 @@
       "cast": [
         "bayu",
         "iqbal",
-        "nicol"
+        "nicol",
+        "suzuki"
       ],
       "lines": [
         {
@@ -457,7 +456,9 @@
           "dur": 1.2,
           "wait": true
         }
-      ]
+      ],
+      "rescue_quartet": true,
+      "action": "Keempat orang kini berada di lobi: Bayu dan Iqbal di kiri, Nicol dan Suzuki di kanan. Satu wide mempertahankan keempat wajah selama percakapan. Bayu dan Iqbal akan melihat lorong lebih dulu; Nicol dan Suzuki mengikuti dengan jarak."
     },
     {
       "set": "rs_lorong",
@@ -599,9 +600,10 @@
       "set": "rs_lorong",
       "card": "DI BAWAH PAPAN BANGSAL",
       "cast": [
+        "nicol",
         "bayu",
-        "suzuki",
-        "iqbal"
+        "iqbal",
+        "suzuki"
       ],
       "lines": [
         {
@@ -763,9 +765,10 @@
         "suzuki": "torch",
         "iqbal": "torch"
       },
-      "action": "Lorong tetap padam. Bayu dan Iqbal memakai lampu mereka dari sebelumnya; Suzuki menyusul dengan senter genggam, menunjuk arah papan bangsal.",
+      "action": "Keempat orang kembali terlihat di bawah papan bangsal; Nicol berada paling belakang di kiri bingkai. Lorong tetap padam, dengan lampu Bayu, Iqbal dan Suzuki saja. Suzuki memberi isyarat arah papan; Nicol tidak menyalakan lampunya dan tetap menjaga posisi belakang.",
       "face_rest": "worried",
-      "iqbal_wide_torch": true
+      "iqbal_wide_torch": true,
+      "rescue_quartet": true
     },
     {
       "set": "rs_kamar_mayat",

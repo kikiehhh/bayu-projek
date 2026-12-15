@@ -221,6 +221,29 @@ def fix_place_name(ep):
 
 
 
+RESCUE_QUARTET = frozenset(("bayu", "iqbal", "nicol", "suzuki"))
+QUARTET_SETS = frozenset(("rs_parkir", "rs_lobi", "rs_lorong"))
+
+
+def rescue_quartet(sc):
+    """Explicit exception for one established non-moving rescue group, never a global cast bump."""
+    if "rescue_quartet" not in sc:
+        return False
+    cast = sc.get("cast") or []
+    lines = sc.get("lines") or []
+    stage = list(sc.get("intro") or []) + list(sc.get("steps") or [])
+    for line in lines:
+        stage.extend(line.get("before") or [])
+        stage.extend(line.get("after") or [])
+    if (sc["rescue_quartet"] is not True or sc.get("set") not in QUARTET_SETS
+            or len(cast) != 4 or frozenset(cast) != RESCUE_QUARTET
+            or sc.get("ride") or sc.get("rail_camera") or sc.get("pos")
+            or any(l.get("enter") or l.get("exit") or l.get("who") not in RESCUE_QUARTET for l in lines)
+            or any(x.get("do") in ("walk", "run", "board", "ghost") for x in stage if isinstance(x, dict))):
+        raise ValueError("Invalid rescue_quartet: requires four original teammates in one static wide hospital frame")
+    return True
+
+
 def check_script(ep, names=None):
     """Script-level checks (a) + (d). Returns list of problem strings."""
     names = names or {}
@@ -228,8 +251,13 @@ def check_script(ep, names=None):
     scenes = ep.get("scenes") or []
     for si, sc in enumerate(scenes):
         cast = list(dict.fromkeys(list(sc.get("cast") or []) + [l.get("who") for l in sc.get("lines") or []]))
-        if len(cast) > MAX_ON_SCREEN:
-            probs.append(f"(d) scene {si}: {len(cast)} characters on screen (max {MAX_ON_SCREEN}): {cast}")
+        try:
+            limit = 4 if rescue_quartet(sc) else MAX_ON_SCREEN
+        except ValueError as exc:
+            probs.append(f"(d) scene {si}: {exc}")
+            limit = MAX_ON_SCREEN
+        if len(cast) > limit:
+            probs.append(f"(d) scene {si}: {len(cast)} characters on screen (max {limit}): {cast}")
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
         for kind, li, who, text in _texts(sc):
             for name, rx, req in ACTIONS:
@@ -268,7 +296,7 @@ def auto_fix(ep, names=None, places=None):
         cast = list(sc.get("cast") or [])
         # extra NON-speaking cast beyond 3 -> dropped
         speakers = list(dict.fromkeys(l.get("who") for l in lines))
-        if len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
+        if "rescue_quartet" not in sc and len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
             keep = speakers + [c for c in cast if c not in speakers]
             keep = keep[:MAX_ON_SCREEN] if len(speakers) <= MAX_ON_SCREEN else keep
             if len(speakers) <= MAX_ON_SCREEN:

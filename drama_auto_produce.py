@@ -93,7 +93,7 @@ REST = {"bayu": "phone_low"}
 DAY_MUSIC = ["managing-mischief", "silly-boy", "happy-whistling-ukulele", "busybody"]
 NIGHT_MUSIC = ["fright-night-twist", "monsters-in-hotel"]
 # BT-40: max 3 characters on screen, slots wide enough that a med shot never shows half of a neighbour
-SLOTS = {0: [], 1: [960], 2: [620, 1300], 3: [380, 960, 1540]}
+SLOTS = {0: [], 1: [960], 2: [620, 1300], 3: [380, 960, 1540], 4: [390, 770, 1150, 1530]}
 MAX_ON_SCREEN = 3
 
 
@@ -215,7 +215,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night else None, music=music))
         ST.CUR_SET[0] = sc["set"]
-        cast = list(sc["cast"])[:MAX_ON_SCREEN]
+        quartet = SP.rescue_quartet(sc)
+        cast = list(sc["cast"])[:4 if quartet else MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
@@ -365,7 +366,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
-            if sc["set"] == "angkot_dalam" or l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):
+            if quartet or sc["set"] == "angkot_dalam" or l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):
                 cam = "wide"
             elif l.get("cam") == "two" and prev and prev != c:
                 cam = ("two", c, prev)
@@ -420,7 +421,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
-        if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
+        if quartet or sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
         if flashes:
