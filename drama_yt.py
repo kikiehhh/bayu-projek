@@ -912,6 +912,9 @@ def actor_state(S, cid, t):
         (rx, ry), (lx, ly) = hands
         hands = ((rx + w, ry), (lx, ly)) if gname == "wave_r" else ((rx, ry), (lx - w, ly - abs(w) * 0.3))
     st["hands"] = hands
+    if A.get("view") == "back":
+        st["rear_rest_arms"] = (gname == "idle" and act <= 0
+                                and all(math.dist(hand, idle) <= 1.5 for hand, idle in zip(hands, R.GESTURES["idle"])))
     # elbow side: low-pass the IK preference over a 0.3 s window of the gesture track so
     # elbows glide smoothly instead of flipping when a tween crosses the decision boundary
     ews = []
