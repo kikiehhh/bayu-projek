@@ -1,0 +1,531 @@
+{
+  "schema": "diamond-location-map-v1",
+  "map_id": "diamond_canonical",
+  "coord_system": {
+    "units": "blok relatif; bukan skala meter",
+    "x": "barat ke timur; layar kiri ke kanan",
+    "y": "utara ke selatan; utara masuk kedalaman layar"
+  },
+  "boundary_id": "gerbang_diamond",
+  "outside": [
+    "jalan_akses",
+    "akses_pasar",
+    "halte_terminal"
+  ],
+  "nodes": [
+    {
+      "id": "kos_darmi",
+      "name": "Kos Bu Darmi",
+      "x": 1,
+      "y": 1,
+      "origin": "canon",
+      "source": "bayu_ep12"
+    },
+    {
+      "id": "gang_kos",
+      "name": "Gang Kos",
+      "x": 1,
+      "y": 2,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "rumah_warga",
+      "name": "Rumah Warga",
+      "x": 2,
+      "y": 1,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "balai_rt",
+      "name": "Balai RT",
+      "x": 3,
+      "y": 1,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "jalur_utara",
+      "name": "Simpang Utara",
+      "x": 3,
+      "y": 2,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "lapangan",
+      "name": "Lapangan Kecil",
+      "x": 4,
+      "y": 1,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "warkop_tari",
+      "name": "Warkop Mbak Tari",
+      "x": 4,
+      "y": 2,
+      "origin": "canon",
+      "source": "shared_finale"
+    },
+    {
+      "id": "pos_satpam",
+      "name": "Pos Perbatasan (Pos Satpam)",
+      "x": 5,
+      "y": 3,
+      "origin": "canon",
+      "source": "nicol_ep03"
+    },
+    {
+      "id": "mangkal_nicol",
+      "name": "Tempat Mangkal Nicol",
+      "x": 4,
+      "y": 4,
+      "origin": "canon",
+      "source": "nicol_ep05"
+    },
+    {
+      "id": "simpang_kampung",
+      "name": "Simpang Kampung",
+      "x": 3,
+      "y": 3,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "jalan_kampung",
+      "name": "Jalan Kampung",
+      "x": 1,
+      "y": 3,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "bengkel",
+      "name": "Bengkel Gang",
+      "x": 2,
+      "y": 4,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "gerbang_diamond",
+      "name": "Gerbang Komplek Diamond",
+      "x": 6,
+      "y": 3,
+      "origin": "canon",
+      "source": "nicol_ep04"
+    },
+    {
+      "id": "jalan_akses",
+      "name": "Jalan Akses",
+      "x": 7,
+      "y": 3,
+      "origin": "adaptasi",
+      "source": null
+    },
+    {
+      "id": "akses_pasar",
+      "name": "Arah Pasar",
+      "x": 8,
+      "y": 2,
+      "origin": "canon",
+      "source": "nicol_ep04"
+    },
+    {
+      "id": "halte_terminal",
+      "name": "Halte Terminal",
+      "x": 8,
+      "y": 4,
+      "origin": "canon",
+      "source": "nicol_ep04"
+    }
+  ],
+  "routes": [
+    {
+      "a": "kos_darmi",
+      "b": "gang_kos",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "from_a": "toward",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "rumah_warga",
+      "b": "balai_rt",
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "balai_rt",
+      "b": "jalur_utara",
+      "path": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "from_a": "toward",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "balai_rt",
+      "b": "lapangan",
+      "path": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "lapangan",
+      "b": "warkop_tari",
+      "path": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "from_a": "toward",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "gang_kos",
+      "b": "jalur_utara",
+      "path": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "jalur_utara",
+      "b": "warkop_tari",
+      "path": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "gang_kos",
+      "b": "jalan_kampung",
+      "path": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "from_a": "toward",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "jalan_kampung",
+      "b": "simpang_kampung",
+      "path": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "jalur_utara",
+      "b": "simpang_kampung",
+      "path": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "from_a": "toward",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "bengkel",
+      "b": "mangkal_nicol",
+      "path": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "simpang_kampung",
+      "b": "mangkal_nicol",
+      "path": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "simpang_kampung",
+      "b": "pos_satpam",
+      "path": [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "warkop_tari",
+      "b": "pos_satpam",
+      "path": [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "away",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "mangkal_nicol",
+      "b": "pos_satpam",
+      "path": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "toward",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "pos_satpam",
+      "b": "gerbang_diamond",
+      "path": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "gerbang_diamond",
+      "b": "jalan_akses",
+      "path": [
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "left",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "jalan_akses",
+      "b": "akses_pasar",
+      "path": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "toward",
+      "origin": "adaptasi"
+    },
+    {
+      "a": "jalan_akses",
+      "b": "halte_terminal",
+      "path": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "from_a": "right",
+      "from_b": "away",
+      "origin": "adaptasi"
+    }
+  ],
+  "sources": {
+    "bayu_ep12": [
+      "bayu-projek",
+      "ep12",
+      "681547d39f5f8b72f322b7e044923508d4f59b88"
+    ],
+    "bayu_finale": [
+      "bayu-projek",
+      "ep26",
+      "9e02970d58e3f72d42864ff17ad8a593570c8470"
+    ],
+    "nicol_finale": [
+      "nicolas-projek",
+      "ep09",
+      "fb3b5cbb15ce395bf27bd2cf7e56a37eff792b5f"
+    ],
+    "nicol_ep03": [
+      "nicolas-projek",
+      "ep03",
+      "100d12a507bb75e3e2911b892b5fe60aa5aa45c0"
+    ],
+    "nicol_ep04": [
+      "nicolas-projek",
+      "ep04",
+      "a30eee58315085c5301cd23f72e756e02620ceba"
+    ],
+    "nicol_ep05": [
+      "nicolas-projek",
+      "ep05",
+      "b38e161e5f1303ad5e2804bb11540e8738ea8385"
+    ],
+    "shared_finale": [
+      "bayu_finale",
+      "nicol_finale"
+    ]
+  },
+  "notes": [
+    "Nama dan penggunaan lokasi canon diperiksa dari naskah; letak, rute, dan sambungan merupakan adaptasi.",
+    "Dua arah; jangan balik arah layar tanpa shot orientasi. Untuk langkah away/toward, pakai perubahan skala atau cut di simpang.",
+    "Pasar dan halte merupakan lokasi berbeda di luar gerbang. Rumah sakit tidak termasuk denah."
+  ]
+}
