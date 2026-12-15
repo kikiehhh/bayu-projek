@@ -1691,6 +1691,30 @@ def _wheel_pov_layout(hip_x, hip_y, steer=0.0, *, offset_x=-8.0, offset_y=-11.0)
     return wcx, wcy, rx, ry, grips
 
 
+def _rear_rest_arms(ch, hip_y, st):
+    """Projected arms at the rear silhouette, independent of front IK targets."""
+    pose = st.get("pose", "stand")
+    moving = pose in ("walk", "run")
+    amplitude = (3.2 if st.get("running") or pose == "run" else 1.8) if moving else 0.0
+    swing = amplitude * math.sin(2 * math.pi * float(st.get("phase", 0.0)))
+    # The rear shirt polygon has an outer edge of 22 rig units. Arms attach
+    # inside its shoulders, but elbows and hands must remain at either side.
+    shoulder = min(19.0, max(16.0, 16.5 * float(ch.get("width", 1.0))))
+    reach = 19.0 if pose == "sit" else 26.0
+    sy = hip_y - 28.0
+    return [(side * shoulder, sy, side * (23.0 + 0.20 * side * swing), sy + reach * 0.52,
+             side * (25.0 + 0.24 * side * swing), sy + reach + side * swing)
+            for side in (1, -1)]
+
+
+def _rear_use_rest_arms(st):
+    if st.get("pose", "stand") not in ("stand", "sit", "walk", "run") or any(
+            st.get(key) for key in ("grab", "prop", "box")):
+        return False
+    hands = st.get("hands")
+    return st.get("rear_rest_arms", hands is None or hands == GESTURES["idle"])
+
+
 def draw_character_rear(frame, cid, ppu, fx, fy, st):
     """Rear / 3-4 view for the angkot POV: back of the head and shoulders, arms reaching forward
     (driver grips a turning wheel). When the head turns to talk, a sliver of the face peeks out."""
@@ -1804,6 +1828,17 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
 
     wheel_grips = None
 
+    # Relaxed rear arms sit behind the shirt so it occludes their roots.
+    # The driver, grab, props and authored gestures keep their existing layers.
+    resting_arms = _rear_rest_arms(ch, hip_y, st) if _rear_use_rest_arms(st) else ()
+    for sx, sy, ex, ey, wx, wy in resting_arms:
+        upper = arm_seg_sprite(cid, kk, "upper", round(math.hypot(ex - sx, ey - sy), 1))
+        fore = arm_seg_sprite(cid, kk, "fore", round(math.hypot(wx - ex, wy - ey), 1))
+        _paste_rot(frame, upper[0], upper[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
+        _paste_rot(frame, fore[0], fore[1], seg_angle(ex, ey, wx, wy), S(ex, ey))
+        hand = hand_sprite(cid, kk, "fist")
+        _paste_rot(frame, hand[0], hand[1], seg_angle(ex, ey, wx, wy), S(wx, wy))
+
     # shoulders / back of the shirt
     top = ch["top_c"]
     sh = Cv(-30, -8, 30, 28, kk)
@@ -1818,6 +1853,10 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         tq = max(-1.0, min(1.0, round(turn * 4) / 4.0))
         hd_ = head_sprite(cid, hk_, expr, mouth, int(st.get("blink", 0)), round(look * 4) / 4.0, tq)
         _paste_rot(frame, hd_[0], hd_[1], lean * 0.6 + st.get("tilt", 0.0), S(hip_x, neck_y + 1.5 + st.get("head_dy", 0.0)))
+
+    if resting_arms:
+        head_pt = S(hx, hy)
+        return {"head": head_pt, "hand_r": S(*resting_arms[0][4:]), "mouth": S(hx, hy + 8)}
 
     # arms reaching forward (down toward the dash / wheel)
     hands = st.get("hands") or GESTURES["idle"]
