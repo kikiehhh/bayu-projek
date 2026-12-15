@@ -1,0 +1,31 @@
+{
+  "episode_id": "ep20",
+  "duration_s": 381.631,
+  "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam | Bayu Vlog Eps. 18",
+  "description": "Dokter jaga memergoki mereka di bangsal. Ketika lampu kamar mayat meredup, satu orang tidak lagi menjawab.\n\nKalau lampu menyala lagi, siapa yang masih di sana? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
+  "tags": [
+    "Bayu Vlog",
+    "Kos Bu Darmi",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "Pararel Story",
+    "bayu vlog",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "kamar mayat",
+    "horor komedi"
+  ],
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "6aa9d62a0e69dafa00ef91787da69cd89a1d25fce9299f20a08050609b07855f",
+  "voice_identity_lines": 60,
+  "story_revision": "rescue-bridge-v1-bayu-20",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "e41fc61e0edac5c563d0f241902c485300925d8480bc23ef0d2da94a4cbe01ed"
+}

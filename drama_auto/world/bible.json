@@ -343,14 +343,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
     "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
     "Punya partner konten baru, Udin, yang selalu ketiduran.",
     "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua.",
     "Minta hantu menunggu karena live-nya mati, dan hantunya mau.",
     "Hantu gedung tua jadi subscriber ke sembilan belas.",
-    "Pura-pura berani demi penonton, lalu kabur paling depan."
+    "Pura-pura berani demi penonton, lalu kabur paling depan.",
+    "Terakhir melihat Udin dekat laci baja sebelum lampu meredup."
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
@@ -633,7 +633,8 @@
    "memory": [
     "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen.",
     "Merekam lagu funkot Mas Suzuki di HP.",
-    "Dikejar suster ngesot; aplikasinya bunyi makin cepat."
+    "Dikejar suster ngesot; aplikasinya bunyi makin cepat.",
+    "Mendengar bunyi besi saat menatap pintu; Udin tidak menjawab setelahnya."
    ],
    "wants": "mencoba semua hal baru dan naik rank",
    "fears": "hantu, gelap, rumah sakit malam",
@@ -688,7 +689,7 @@
   "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
   "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
   "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber",
-  "bayu|iqbal": "Anggota tim baru; Iqbal suka statistik channel Bayu.",
+  "bayu|iqbal": "Mereka sepakat tetap berdekatan sambil mencari Udin.",
   "iqbal|udin": "Sama-sama penakut; Iqbal suka menghitung, Udin suka tidur.",
   "bayu|nicol": "Baru kenal; Bayu takut tapi pengin bikin konten, Nicol menolak direkam.",
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
@@ -700,18 +701,6 @@
   "bayu|suster_ngesot": "Dikejar suster ngesot di lorong lantai dua."
  },
  "timeline": [
-  {
-   "ep": "ep01",
-   "event": "Bayu ngevlog di Gang Kenari; paket COD 4,7 juta atas nama Pak Harjo bikin heboh (misteri isi paket belum terjawab)."
-  },
-  {
-   "ep": "ep02",
-   "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
-  },
-  {
-   "ep": "ep03",
-   "event": "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari"
-  },
   {
    "ep": "ep03",
    "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
@@ -859,6 +848,18 @@
   {
    "ep": "ep19",
    "event": "Udin tertidur sambil duduk."
+  },
+  {
+   "ep": "ep20",
+   "event": "Mereka bertemu dokter jaga di bangsal."
+  },
+  {
+   "ep": "ep20",
+   "event": "Lampu meredup di kamar mayat."
+  },
+  {
+   "ep": "ep20",
+   "event": "Udin hilang tanpa terlihat Bayu atau Iqbal."
   }
  ],
  "running_gags": [
@@ -882,16 +883,16 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 24,
+  "subs": 26,
   "live_viewers": [
-   7,
-   11
+   9,
+   13
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep19"
+  "last_ep": "ep20"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

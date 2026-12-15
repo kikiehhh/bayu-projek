@@ -1,0 +1,37 @@
+{
+  "episode_id": "short_ep20",
+  "source_episode": "ep20",
+  "kind": "short",
+  "title": "Dokter Jaga Belum Pulang Tiga Puluh Tahun?! | Bayu Vlog Eps. 18 #Shorts",
+  "description": "Dokter jaga memergoki mereka di bangsal. Ketika lampu kamar mayat meredup, satu orang tidak lagi menjawab.\n\nEpisode lengkap: {FULL_URL}\n\nBayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n#Shorts #BayuVlog #KosBuDarmi #kartunlucu",
+  "tags": [
+    "Shorts",
+    "Bayu Vlog",
+    "kartun lucu",
+    "komedi indonesia",
+    "bayu vlog",
+    "animasi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "kamar mayat",
+    "horor komedi"
+  ],
+  "playlist": "Bayu Vlog Shorts",
+  "window": {
+    "start": 23.93,
+    "end": 83.58,
+    "duration": 59.6,
+    "hook": "DOKTER JAGA BELUM PULANG TIGA PULUH TAHUN?!"
+  },
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "6aa9d62a0e69dafa00ef91787da69cd89a1d25fce9299f20a08050609b07855f",
+  "voice_identity_lines": 60,
+  "story_revision": "rescue-bridge-v1-bayu-20",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "eec89bcecee6bac0e5afc5deef3d07d315fbd6bb28c2d490a30f1c7c367b4f42"
+}

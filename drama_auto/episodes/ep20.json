@@ -1126,7 +1126,7 @@
     }
   ],
   "id": "ep20",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1139,9 +1139,6 @@
   "cold_open": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": [
-    "(produser) 8 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ],
   "story_revision": "rescue-bridge-v1-bayu-20",
   "thumb_layout": 1
 }

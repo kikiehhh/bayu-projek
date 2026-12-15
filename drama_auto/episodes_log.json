@@ -666,6 +666,42 @@
       },
       "public_episode": 17,
       "url": "https://youtu.be/wErFFokKoKw"
+    },
+    {
+      "id": "ep20",
+      "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin",
+        "hantu_dokter",
+        "suster_ngesot"
+      ],
+      "sets": [
+        "rs_bangsal",
+        "rs_bangsal",
+        "rs_bangsal",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_kamar_mayat",
+        "rs_kamar_mayat",
+        "rs_kamar_mayat",
+        "rs_kamar_mayat"
+      ],
+      "summary": "Bayu, Iqbal, dan Udin lolos dari visite dokter jaga lalu berlindung di kamar mayat. Udin terakhir terlihat dekat dinding laci baja sebelum cahaya meredup. Ketika cahaya kembali, Bayu dan Iqbal saling memanggil dan tidak mendapat jawaban dari Udin.",
+      "cliffhanger": "Bayangan dokter menutup sisi kanan; Udin hilang.",
+      "facts": [
+        "Dokter jaga mengaku tidak pulang selama tiga puluh tahun.",
+        "Udin terakhir terlihat dekat laci baja sebelum lampu meredup.",
+        "Bayu dan Iqbal tidak melihat ke mana Udin pergi."
+      ],
+      "arc": {
+        "id": "arc_rs",
+        "title": "Uji Nyali Rumah Sakit Harapan Kota",
+        "index": 4,
+        "total": 5
+      }
     }
   ]
 }
