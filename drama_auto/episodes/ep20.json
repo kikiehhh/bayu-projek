@@ -398,6 +398,10 @@
                 "iqbal"
               ],
               "emo": "scared"
+            },
+            {
+              "do": "wait",
+              "dur": 0.9
             }
           ]
         }
@@ -406,7 +410,7 @@
       "pos": {
         "hantu_dokter": 1700,
         "iqbal": 900,
-        "bayu": 600
+        "bayu": 490
       },
       "face_rest": "scared",
       "music": "bgm_mystery_01",
@@ -425,7 +429,7 @@
       "set": "rs_bangsal",
       "time": "night",
       "mood": "spooky",
-      "card": "MALAM ITU...",
+      "card": "BAYU DAN IQBAL KABUR. UDIN TERTINGGAL.",
       "cast": [
         "udin",
         "hantu_dokter"
@@ -444,7 +448,7 @@
           "dur": 2.2,
           "emo": "normal",
           "sfx": "sting",
-          "text": "UDIN BANGUN... DI SEBELAH PAK DOKTER"
+          "text": "UDIN BARU BANGUN DI BALIK TIRAI"
         },
         {
           "do": "react",
@@ -464,7 +468,7 @@
       "lines": [],
       "pos": {
         "udin": 555,
-        "hantu_dokter": 1320
+        "hantu_dokter": 1700
       },
       "face_rest": "scared",
       "music": "bgm_mystery_01"
@@ -494,7 +498,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1100.0,
+          "distance": 1100,
           "with": [
             "iqbal"
           ]
@@ -676,7 +680,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "right",
-          "distance": 1000.0,
+          "distance": 1000,
           "with": [
             "iqbal"
           ]
