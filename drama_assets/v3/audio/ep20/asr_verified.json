@@ -1,8 +1,8 @@
 {
   "line_ce7149207b765034.wav": {
-    "sha": "0b94c8b2237e5d32",
+    "sha": "3da8c5fb7df35fed",
     "ok": true,
-    "score": 0.87,
+    "score": 0.83,
     "cid": "bayu"
   },
   "line_0b2ef873aec53033.wav": {
@@ -108,7 +108,7 @@
     "cid": "hantu_dokter"
   },
   "line_4cf102bf5f86a272.wav": {
-    "sha": "ddca8e888dfb6d36",
+    "sha": "1a43ac3ccee17dc2",
     "ok": true,
     "score": 1.0,
     "cid": "hantu_dokter"
@@ -234,7 +234,7 @@
     "cid": "udin"
   },
   "line_525810248ebfe6a1.wav": {
-    "sha": "b052ac1c34f5db6c",
+    "sha": "a9ef021f3f7d7aac",
     "ok": true,
     "score": 0.9,
     "cid": "udin"
@@ -258,13 +258,13 @@
     "cid": "udin"
   },
   "line_dd0339621a091204.wav": {
-    "sha": "5c86a34247ecf60c",
+    "sha": "6ca2d59145d21a40",
     "ok": true,
     "score": 1.0,
     "cid": "hantu_dokter"
   },
   "line_fd376d4fe93f1a6c.wav": {
-    "sha": "c87e5cad67b63336",
+    "sha": "019f9029168eca21",
     "ok": true,
     "score": 0.85,
     "cid": "hantu_dokter"
@@ -444,15 +444,15 @@
     "cid": "udin"
   },
   "line_aaa3585654b58aee.wav": {
-    "sha": "28a3a83a032af5ec",
+    "sha": "4237c46f61bc7b43",
     "ok": true,
-    "score": 1.0,
+    "score": 0.83,
     "cid": "hantu_dokter"
   },
   "line_8fc00c0d2aad05b8.wav": {
-    "sha": "99dc0c888deeaf72",
+    "sha": "c09ddab2ead3e611",
     "ok": true,
-    "score": 0.85,
+    "score": 0.82,
     "cid": "hantu_dokter"
   }
 }
