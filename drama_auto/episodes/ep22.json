@@ -435,7 +435,15 @@
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "board_card",
+              "text": "LEWAT PINTU · LORONG LANTAI DUA",
+              "dur": 2.4,
+              "emo": "normal"
+            }
+          ]
         }
       ],
       "time": "night",
@@ -462,18 +470,25 @@
       "kind": "silent",
       "steps": [
         {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 0.7
+        },
+        {
           "do": "walk",
           "who": "iqbal",
           "to": "right",
-          "dur": 2.5,
-          "emo": "normal"
+          "dur": 2.8,
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "fx",
@@ -484,7 +499,7 @@
         {
           "do": "caption",
           "text": "NICOL DAN SUZUKI MENYUSUL",
-          "dur": 3,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -493,10 +508,15 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "bayu": 560,
-        "iqbal": 1320
+        "iqbal": 580,
+        "bayu": 1320
       },
-      "action": "Potong ke ujung lorong lantai dua dari arah lobi. Bayu dan Iqbal masuk melalui jalur yang sama. Nicol menunggu di sisi lobi; Suzuki terlihat kembali pada shot papan bangsal berikutnya."
+      "action": "Satu shot 2D menyamping pada lantai yang sama. Iqbal terlihat di kiri, berjalan ke kanan, lalu berhenti. Bayu menyusul lewat tepi kiri yang sama dan berhenti di posisi belakang Iqbal. Nicol tetap di sisi lobi; Suzuki kembali terlihat di papan bangsal pada shot berikutnya.",
+      "rail_camera": {
+        "follow": "iqbal",
+        "zoom": 1.22
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",

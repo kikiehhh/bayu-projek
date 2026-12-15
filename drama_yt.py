@@ -260,6 +260,8 @@ def compile_episode(ep):
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
                  face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
                  rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
+        if sc.get("rail_camera"):
+            S["rail_camera"] = sc["rail_camera"]
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -641,6 +643,13 @@ def camera(S, t):
     """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
     post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
+    rail = S.get("rail_camera")
+    if rail:
+        # One flat camera mount: physical walk motion supplies X continuously;
+        # no speaker-cut, zoom, shake, roll, or vertical move onto another floor.
+        lead = rail["follow"]
+        x = actor_x(S, lead, t)
+        return clamp_cam(x, 600.0, rail["zoom"]), (1.0, 0.0, 0.0, 0.0), True
     allc = S["cams"]
     idx = [i for i, c in enumerate(allc) if c[0] <= t + 1e-6]
     moving = False

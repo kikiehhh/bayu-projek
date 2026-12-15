@@ -147,11 +147,41 @@ Skema: {ARC_SCHEMA}"""
     return arc
 
 
+def continuity_2d_context() -> list[str]:
+    """Music, visual and geography notes used only when opted in by the maps."""
+    try:
+        kampung = _load("diamond-map.json", {})
+        hospital = _load("hospital-routes.json", {})
+    except (OSError, ValueError):
+        return []
+    if kampung.get("schema") != "diamond-location-map-v1" or hospital.get("schema") != "hospital-continuity-v1":
+        return []
+    nodes = {v["id"]: v["name"] for v in kampung.get("nodes", []) if isinstance(v, dict) and "id" in v and "name" in v}
+    directions = {"right": "kanan layar", "left": "kiri layar", "toward": "mendekat", "away": "menjauh"}
+    links = [f"{nodes[r['a']]} ke {nodes[r['b']]} ({directions.get(r.get('from_a'), 'lanjut di jalur')})"
+             for r in kampung.get("routes", []) if isinstance(r, dict) and r.get("a") in nodes and r.get("b") in nodes]
+    names = {n["id"]: n["name"] for n in hospital.get("landmarks", []) if isinstance(n, dict) and "id" in n and "name" in n}
+    rs_routes = [" → ".join(names[x] for x in r.get("via", []) if x in names)
+                 for r in hospital.get("routes", []) if isinstance(r, dict)]
+    return [
+        "DENAH PRODUKSI 2D: satu lokasi yang sama jangan diganti hanya karena kamera geser. "
+        "Ikuti tokoh dari samping di lorong yang lurus. Masuk lokasi baru melalui pintu yang terlihat, "
+        "baru potong ke kartu hitam berjudul lokasi dan lanjut ke sisi dalam. Tidak ada POV 3D.",
+        "DIAMOND: peta ini adaptasi untuk kontinuitas layar, bukan mengganti nama Gang Kenari atau riwayat tokoh. "
+        "Keluar lewat gerbang yang sama sebelum mengambil jalan ke pasar atau halte. Jalur: " + "; ".join(links),
+        "RUMAH SAKIT: " + " | ".join(rs_routes) + ". Alat tua tetap di posisi yang sama, jangan berpindah tanpa adegan.",
+        "AKTING: rapatkan kelompok tiga yang memang bersama tanpa tumpang tindih. Jangan tukar atau hilangkan karakter antarshot. "
+        "Saat takut jangan tersenyum hanya karena giliran bicara selesai. Saat hantu muncul, utamakan reaksi dan bunyi, "
+        "dialog singkat, dan tanda baca untuk jeda wajar tanpa memenggal nama atau frasa.",
+    ]
+
+
 # ----------------------------------------------------------------------------- prompt context
 def world_context(cast_ids, max_events=8) -> str:
     b = bible()
     st = arcs_state()
     out = ["DUNIA: " + b.get("setting", "")]
+    out.extend(continuity_2d_context())
     out.append("TEMPAT (id: nama - ciri): " + "; ".join(f"{p['id']}: {p['name']} - {p['desc']}" for p in b.get("places", [])))
     k = b.get("komplek") or {}
     if k:

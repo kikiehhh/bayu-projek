@@ -1,0 +1,447 @@
+{
+  "schema": "hospital-continuity-v1",
+  "id": "rs_arc_2",
+  "source": "Adaptasi naskah Bayu Eps.20–24 dan Nicol Eps.5–9. Bukan denah nyata.",
+  "floors": 2,
+  "layout": [
+    [
+      "######################################",
+      "#OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO#",
+      "#OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO#",
+      "#OOO##########################d###OOO#",
+      "#OOO#########################CCC##OOO#",
+      "#OOO##TTT#########TTT########CCC##OOO#",
+      "#OOO##TTT#########TTT#####RRRCCC##OOO#",
+      "#OOO##TTT#########TTT#####RRddCC##OOO#",
+      "#OOO##TTT#########TTT#####RRRCCC##OOO#",
+      "#OOO##TTT#########TTT########CCC##OOO#",
+      "#OOO##TTTCCCCCCCCCTTTCCCCCCCCCCC##OOO#",
+      "#OOO###CCCCCCCCCCCCCCCCCCCCCCCCC##OOO#",
+      "#OOO###CCCCCCCCCCCCCCCCCCCCCCCCC##OOO#",
+      "#OOO###CCdCCCCCCCCCCCCCCCCCCCCCC##OOO#",
+      "#OOO###RRdRR#LLLLLLLLLLCCCCCCCCC##OOO#",
+      "#OOO###RRRRR#LLLLLLLLLLLL#########OOO#",
+      "#OOO###RRRRR#LLLLLLLLLLLL#########OOO#",
+      "#OOO###RRRRR#LLLLLLLLLLLL#########OOO#",
+      "#OOO#########LLLLLLLLLLLL#########OOO#",
+      "#OOO#########LLLLLLLLLLLL#########OOO#",
+      "#OOO##############dd##############OOO#",
+      "#OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO#",
+      "#OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO#",
+      "#OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO#",
+      "######################################"
+    ],
+    [
+      "######################################",
+      "######################################",
+      "######################################",
+      "################UUUUUUU#KKKKKKKK######",
+      "################UUUUUUU#KKKKKKKK######",
+      "#####AAAAAAA####UUUUUUdddKKKKKKK######",
+      "#####AAAAAAVVVVVUUUUUUUSSSSKdKKK######",
+      "#####AAAAAAVVVVVVVBdBBBSSSSSdSSSS#####",
+      "#####AAAAAAA###VVVBBBBBSSSSSSSSSS#####",
+      "#####AAAAAAA######CCC#####SSSSSSS#####",
+      "#######d##########CCC#####SSSSSSS#####",
+      "#####CCCCCCCCCCCCCCCCCCCCCSSSSSSSC####",
+      "#####CCCCCCCCCCCCCCCCCCCCCCCCCCCCC####",
+      "#####TTTCCCCCCCCCCCCCCCCCCCCCCCCCC####",
+      "#####TTT##########CCC#################",
+      "#####TTT##########CCC#################",
+      "#####TTT##########CCC##MMMMMMMMM######",
+      "#####TTT##########CCC##MMMMMMMMM######",
+      "#####TTT#########TCCCCCdMMMMMMMM######",
+      "#####TTT#########TCCCT#MMMMMMMMM######",
+      "#####TTT#########TTTTT#MMMMMMMMM######",
+      "#################TTTTT#MMMMMMMMM######",
+      "######################################",
+      "######################################",
+      "######################################"
+    ]
+  ],
+  "entry": "pintu",
+  "stairs": [
+    {
+      "f": 0,
+      "x": 19.4,
+      "y": 6.5,
+      "to": 1,
+      "tx": 19.45,
+      "ty": 19.4,
+      "a": -1.5707963267948966,
+      "label": "Tangga utama · naik"
+    },
+    {
+      "f": 1,
+      "x": 19.45,
+      "y": 20.1,
+      "to": 0,
+      "tx": 19.4,
+      "ty": 7.2,
+      "a": 1.5707963267948966,
+      "label": "Tangga utama · turun"
+    },
+    {
+      "f": 0,
+      "x": 7.45,
+      "y": 5.8,
+      "to": 1,
+      "tx": 6.45,
+      "ty": 17.15,
+      "a": -1.5707963267948966,
+      "label": "Tangga darurat · naik"
+    },
+    {
+      "f": 1,
+      "x": 6.45,
+      "y": 17.8,
+      "to": 0,
+      "tx": 7.45,
+      "ty": 6.5,
+      "a": 1.5707963267948966,
+      "label": "Tangga darurat · turun"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "parkir",
+      "floor": 1,
+      "x": 29.1,
+      "y": 2.05,
+      "angle": 0.28,
+      "name": "Parkir belakang",
+      "note": "Pembuka: angkot Suzuki tiba dekat pintu darurat."
+    },
+    {
+      "id": "pintu",
+      "floor": 1,
+      "x": 30.5,
+      "y": 2.58,
+      "angle": 1.5707963267948966,
+      "name": "Pintu darurat",
+      "note": "Pintu yang sama untuk masuk dan keluar saat menyelamatkan Udin."
+    },
+    {
+      "id": "lobi",
+      "floor": 1,
+      "x": 18.4,
+      "y": 17.7,
+      "angle": -1.5707963267948966,
+      "name": "Lobi lama",
+      "note": "Meja daftar, kursi tunggu, dan jalur menuju tangga."
+    },
+    {
+      "id": "lorong",
+      "floor": 2,
+      "x": 19.5,
+      "y": 17.05,
+      "angle": -1.5707963267948966,
+      "name": "Lorong lantai dua",
+      "note": "Lorong utama menuju persimpangan; kamar mayat di sisi timur."
+    },
+    {
+      "id": "mayat",
+      "floor": 2,
+      "x": 24.2,
+      "y": 18.5,
+      "angle": 0,
+      "name": "Ambang kamar mayat",
+      "note": "Tempat terakhir Udin terlihat sebelum keduanya mundur ke lorong."
+    },
+    {
+      "id": "simpang",
+      "floor": 2,
+      "x": 19.5,
+      "y": 14.6,
+      "angle": -1.5707963267948966,
+      "name": "Simpang Pocong Merah",
+      "note": "Dari sudut pandang menuju utara: Bayu–Suzuki ke kiri, Nicol–Iqbal ke kanan."
+    },
+    {
+      "id": "barat",
+      "floor": 2,
+      "x": 6.55,
+      "y": 14.3,
+      "angle": 1.6336281798666925,
+      "name": "Tangga darurat barat",
+      "note": "Jalur kiri Bayu–Suzuki. Tangga ini bisa dipakai turun."
+    },
+    {
+      "id": "laundry",
+      "floor": 2,
+      "x": 8.25,
+      "y": 8.35,
+      "angle": -1.5707963267948966,
+      "name": "Laundry lama",
+      "note": "Jalur kiri: pintu mati, ranjang lama, dan titik Tuyul."
+    },
+    {
+      "id": "vent",
+      "floor": 2,
+      "x": 12.5,
+      "y": 6.75,
+      "angle": 0,
+      "name": "Lorong ventilasi",
+      "note": "Jalur dari laundry ke lemari tua. Titik cue Kuntilanak di ambang."
+    },
+    {
+      "id": "servis",
+      "floor": 2,
+      "x": 28.8,
+      "y": 11.5,
+      "angle": -1.5707963267948966,
+      "name": "Lorong servis timur",
+      "note": "Jalur kanan Nicol–Iqbal, lewat pipa dan lemari servis."
+    },
+    {
+      "id": "ara",
+      "floor": 2,
+      "x": 28.3,
+      "y": 6.38,
+      "angle": -1.5707963267948966,
+      "name": "Bangsal anak · Rara",
+      "note": "Ranjang dan boneka; tempat Nicol dan Iqbal pertama bertemu Rara."
+    },
+    {
+      "id": "bintang",
+      "floor": 2,
+      "x": 18.6,
+      "y": 7.78,
+      "angle": -0.45,
+      "name": "Lemari tua & bintang biru",
+      "note": "Dua jalur bertemu di balik lemari, sebelum pintu loker."
+    },
+    {
+      "id": "loker",
+      "floor": 2,
+      "x": 19.5,
+      "y": 6.55,
+      "angle": -1.5707963267948966,
+      "name": "Loker Udin",
+      "note": "Satu sepatu kiri dekat loker. Ini titik Sundel Bolong Merah."
+    },
+    {
+      "id": "keluar",
+      "floor": 1,
+      "x": 30.5,
+      "y": 5,
+      "angle": -1.5707963267948966,
+      "name": "Jalur keluar ke angkot",
+      "note": "Balik ke parkir lewat pintu darurat yang sama."
+    }
+  ],
+  "routes": [
+    {
+      "id": "masuk_bersama",
+      "via": [
+        "parkir",
+        "pintu",
+        "lobi",
+        "lorong",
+        "mayat",
+        "simpang"
+      ]
+    },
+    {
+      "id": "tim_bayu_suzuki_kiri",
+      "via": [
+        "simpang",
+        "barat",
+        "laundry",
+        "vent",
+        "bintang"
+      ]
+    },
+    {
+      "id": "tim_nicol_iqbal_kanan",
+      "via": [
+        "simpang",
+        "servis",
+        "ara",
+        "bintang"
+      ]
+    },
+    {
+      "id": "rescue_keluar",
+      "via": [
+        "bintang",
+        "loker",
+        "lobi",
+        "keluar",
+        "pintu",
+        "parkir"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "floor": 1,
+      "x": 28.5,
+      "y": 1.65,
+      "id": "van"
+    },
+    {
+      "floor": 1,
+      "x": 30.85,
+      "y": 2.88,
+      "id": "sign"
+    },
+    {
+      "floor": 1,
+      "x": 18.85,
+      "y": 15.35,
+      "id": "desk"
+    },
+    {
+      "floor": 1,
+      "x": 21.35,
+      "y": 16,
+      "id": "bench"
+    },
+    {
+      "floor": 1,
+      "x": 14.3,
+      "y": 15,
+      "id": "bench"
+    },
+    {
+      "floor": 1,
+      "x": 19.9,
+      "y": 7,
+      "id": "sign"
+    },
+    {
+      "floor": 1,
+      "x": 7.85,
+      "y": 6,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 19.5,
+      "y": 11.3,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 19.88,
+      "y": 19.87,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 5.55,
+      "y": 16.9,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 23.85,
+      "y": 18.78,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 27.8,
+      "y": 18,
+      "id": "trolley"
+    },
+    {
+      "floor": 2,
+      "x": 30.55,
+      "y": 17.5,
+      "id": "cabinet"
+    },
+    {
+      "floor": 2,
+      "x": 6.2,
+      "y": 6.55,
+      "id": "bed"
+    },
+    {
+      "floor": 2,
+      "x": 9,
+      "y": 6.76,
+      "id": "laundry"
+    },
+    {
+      "floor": 2,
+      "x": 13.35,
+      "y": 6.04,
+      "id": "vent"
+    },
+    {
+      "floor": 2,
+      "x": 14.08,
+      "y": 7.05,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 31.6,
+      "y": 9.3,
+      "id": "pipe"
+    },
+    {
+      "floor": 2,
+      "x": 29.75,
+      "y": 8.25,
+      "id": "cabinet"
+    },
+    {
+      "floor": 2,
+      "x": 28.58,
+      "y": 6.4,
+      "id": "sign"
+    },
+    {
+      "floor": 2,
+      "x": 27.15,
+      "y": 4.4,
+      "id": "bed"
+    },
+    {
+      "floor": 2,
+      "x": 26.91,
+      "y": 4.32,
+      "id": "doll"
+    },
+    {
+      "floor": 2,
+      "x": 30.1,
+      "y": 4.2,
+      "id": "bed"
+    },
+    {
+      "floor": 2,
+      "x": 16.55,
+      "y": 7.1,
+      "id": "cabinet"
+    },
+    {
+      "floor": 2,
+      "x": 19.44,
+      "y": 6.83,
+      "id": "star"
+    },
+    {
+      "floor": 2,
+      "x": 20.55,
+      "y": 4,
+      "id": "locker"
+    },
+    {
+      "floor": 2,
+      "x": 19.4,
+      "y": 5.45,
+      "id": "shoe"
+    },
+    {
+      "floor": 2,
+      "x": 21.5,
+      "y": 4.6,
+      "id": "bed"
+    }
+  ],
+  "production": "Di lorong satu denah, gunakan kamera samping yang tetap menghadap layar; saat mereka melintasi ambang menuju lokasi berbeda, judul adegan di layar hitam. Lobi/lorong/parkir tidak ganti arah tanpa perantara."
+}

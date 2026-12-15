@@ -402,6 +402,16 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if "rail_camera" in sc:
+            rail = sc["rail_camera"]
+            if (sc["set"] != "rs_lorong" or not silent or sc.get("ride")
+                    or not isinstance(rail, dict) or set(rail) != {"follow", "zoom"}
+                    or not isinstance(rail["follow"], str) or rail["follow"] not in actors
+                    or type(rail["zoom"]) not in (int, float) or not 1.10 <= rail["zoom"] <= 1.25):
+                raise ValueError("Invalid opt-in flat corridor camera")
+            if not any(b[0] == "walk" and b[1] == rail["follow"] for b in beats):
+                raise ValueError("Flat corridor camera requires a real walking lead")
+            scn["rail_camera"] = dict(rail)
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:
