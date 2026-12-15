@@ -229,7 +229,7 @@
       "lines": [
         {
           "who": "hantu_dokter",
-          "text": "Pasien... kembali... ke ranjang...",
+          "text": "Pasien, kembali ke ranjang.",
           "emo": "angry",
           "gesture": "point_r",
           "dir": "berat, dingin, menggema",
@@ -239,7 +239,7 @@
         },
         {
           "who": "suster_ngesot",
-          "text": "Kalau pulang... daftar dulu...",
+          "text": "Kalau pulang, daftar dulu.",
           "emo": "angry",
           "gesture": "both_out",
           "dir": "serak, menyeret",
@@ -272,7 +272,7 @@
         },
         {
           "who": "hantu_dokter",
-          "text": "INI... RUMAH SAKIT! HARAP... TENANG!",
+          "text": "Ini rumah sakit! Harap tenang!",
           "emo": "angry",
           "gesture": "facepalm_r",
           "dir": "marah kesakitan mendengar musik, menggema",
@@ -283,7 +283,7 @@
         },
         {
           "who": "suster_ngesot",
-          "text": "Telinga suster... BERDENGUNG!",
+          "text": "Telinga suster berdengung!",
           "emo": "angry",
           "gesture": "clasp",
           "dir": "serak, kesakitan",
@@ -549,7 +549,23 @@
           "dir": "Cemas tetapi bersuara jelas; jangan mematahkan frasa.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "iqbal",
+              "to": "off_right",
+              "dur": 1.6,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "bayu",
+              "to": "off_right",
+              "dur": 1.9,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "time": "night",
@@ -560,13 +576,13 @@
         "bayu": 570,
         "iqbal": 1170
       },
-      "action": "Bayu dan Iqbal memeriksa parkir terbuka dengan melihat ke beberapa arah. Iqbal mengangkat ponsel untuk mencoba menelepon. Tidak ada Udin atau Nicol di shot ini.",
+      "action": "Di parkiran belakang, Bayu dan Iqbal masih satu shot dan melihat area kosong. Iqbal memakai ponsel. Keduanya menuju jalan depan bersama; Udin dan Nicol tidak ada di parkiran ini.",
       "face_rest": "worried",
       "run_continuation": true
     },
     {
       "set": "jalan",
-      "card": "DARI PARKIRAN KE JALAN DEPAN",
+      "card": "JALAN DEPAN, DI BAWAH LAMPU",
       "cast": [
         "bayu",
         "iqbal"
@@ -579,43 +595,36 @@
       "kind": "silent",
       "steps": [
         {
-          "do": "run",
-          "dur": 2.2,
-          "who": "bayu",
-          "emo": "scared",
-          "sfx": "whoosh",
-          "direction": "right",
-          "distance": 1920,
-          "with": [
-            "iqbal"
-          ]
-        },
-        {
-          "do": "react",
-          "dur": 2.1,
-          "who": "iqbal",
-          "emo": "worried",
-          "gesture": "clasp"
-        },
-        {
           "do": "caption",
-          "dur": 3.0,
-          "emo": "normal",
-          "text": "DI BAWAH LAMPU JALAN"
+          "text": "DI BAWAH LAMPU JALAN",
+          "dur": 2.5,
+          "emo": "normal"
         },
         {
           "do": "react",
-          "dur": 2.5,
+          "who": "iqbal",
+          "gesture": "clasp",
+          "dur": 1.8,
+          "emo": "worried"
+        },
+        {
+          "do": "react",
           "who": "bayu",
-          "emo": "worried",
-          "gesture": "clasp"
+          "gesture": "wave_r",
+          "dur": 2.4,
+          "emo": "worried"
+        },
+        {
+          "do": "wait",
+          "dur": 1.8
         }
       ],
       "pos": {
-        "bayu": 490,
-        "iqbal": 200
+        "bayu": 420,
+        "iqbal": 880
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "action": "Potong dari pintu belakang ke jalan depan. Bayu dan Iqbal sudah berhenti bersama di bawah lampu sejak frame awal. Mereka tetap di tempat; Bayu melambaikan tangan ke arah motor yang mendekat."
     },
     {
       "set": "jalan",
@@ -653,10 +662,9 @@
         }
       ],
       "pos": {
-        "nicol": 1230,
-        "bayu": 450
+        "nicol": 1230
       },
-      "action": "Nicol narik order malam sebelum jemput pelanggan. Bayu melambaikan tangan di pinggir jalan dari shot sebelumnya. Dari shot motor Nicol melambat; potong ke motor sudah berhenti sebelum ia memegang HP.",
+      "action": "Reverse shot ke Nicol seorang diri yang mengendarai motor saat order belum dijemput. Potong ke posisi berhenti di tepi jalan sebelum ia menyentuh ponsel; Bayu dan Iqbal tetap di area lampu di luar bingkai reverse shot.",
       "ride": {
         "vehicle": "matic_ojol_polos",
         "riders": {
@@ -689,7 +697,7 @@
           "text": "Bang, tolong temenin kami balik ke rumah sakit. Udin belum keluar.",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "Bayu cemas dan sedikit kehabisan napas, tetapi berbicara utuh dan jelas. Jangan berteriak.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -777,7 +785,7 @@
           "text": "Aku baru ingat kata Nenek. Katanya, kalau masuk tempat angker bertiga, suka ada satu yang hilang. Aku takut kejadian lagi.",
           "emo": "scared",
           "gesture": "clasp",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "Iqbal menceritakan kepercayaan neneknya dengan takut yang tertahan. Jeda wajar antar kalimat, tanpa menjerit.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -787,7 +795,7 @@
           "text": "Itu cerita Nenek kamu, Bal. Tapi aku ngerti kenapa kamu takut. Kita cari satu orang lagi buat bantu.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "Bayu menenangkan Iqbal dengan suara hangat tetapi mendesak. Jangan bernapas di tengah satu frasa.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -842,7 +850,7 @@
         "bayu": 420,
         "iqbal": 880
       },
-      "action": "Nicol sudah berdiri di pinggir jalan, tidak berkendara. Ia memegang HP saat membatalkan order sebelum pickup. Ia menyimak kronologi Bayu. Iqbal menyebut cerita nenek sebagai kepercayaan pribadinya; Bayu memegang ponsel saat menelepon Suzuki.",
+      "action": "Wide di bawah lampu yang sama: Bayu di kiri, Iqbal di tengah, Nicol sudah turun dan berdiri di kanan. Nicol membatalkan order sebelum pickup, lalu mendengar Bayu. Bayu memakai ponselnya saat menelepon Suzuki.",
       "face_rest": "worried"
     },
     {
@@ -1016,37 +1024,27 @@
       "cast": [],
       "mood": "tense",
       "horror_audio": true,
-      "action": "Di sudut servis yang luput dari pandangan mereka, Sundel Bolong Merah berjaga di sisi loker besi yang terkunci. Udin tidak terlihat dan tidak terdengar oleh tim di luar.",
+      "action": "Sundel Bolong Merah terlihat utuh dan berjaga di depan loker besi terkunci, di tengah bingkai. Tidak ada tokoh tim atau tubuh Udin. Satu penampakan, tanpa Pocong.",
       "steps": [
         {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "SEMENTARA ITU, DI BALIK PINTU SERV"
-        },
-        {
           "do": "ghost",
-          "dur": 1.3,
-          "emo": "normal",
           "variant": "sundel_bolong_merah",
-          "at": "right",
+          "at": "center",
+          "dur": 6.2,
           "mood": "spooky",
-          "size": 0.68,
+          "size": 1.13,
+          "emo": "normal",
           "reactors": []
         },
         {
-          "do": "wait",
-          "dur": 2.6,
-          "emo": "normal"
-        },
-        {
-          "do": "wait",
-          "dur": 2.4,
+          "do": "caption",
+          "text": "PENJAGA LOKER BESI",
+          "dur": 2.1,
           "emo": "normal"
         }
       ],
-      "face_rest": "scared"
+      "face_rest": "scared",
+      "review_wide_camera": true
     }
   ],
   "id": "ep21",
