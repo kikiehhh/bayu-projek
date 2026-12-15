@@ -676,7 +676,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Sunyi. Terus tadi ada bunyi pendek dari bawah kaca, bukan suara balasan.",
+          "text": "Sunyi. Tadi ada bunyi pendek dari bawah kaca. Bukan suara orang.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
@@ -686,7 +686,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Jangan jongkok terlalu dekat. Kalau kamu nggak lihat sumbernya, bilang belum tahu.",
+          "text": "Jangan dekat-dekat kacanya. Belum tentu bunyinya dari situ.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Logat Madura bawaan Suzuki, mantap, kata jelas.",
@@ -696,7 +696,7 @@
         },
         {
           "who": "bayu",
-          "text": "Aku lihat kaca, tapi nggak ada siapa-siapa yang bisa jawab.",
+          "text": "Aku cuma lihat kaca. Di baliknya gelap.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
@@ -835,7 +835,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Ini tempat terakhir kita lihat dia. Di sebelah sana ada dinding laci baja.",
+          "text": "Ini tempat terakhir kita lihat Udin. Di sana ada deretan laci baja.",
           "emo": "scared",
           "gesture": "explain",
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
@@ -883,7 +883,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Belum ada jawaban. Yang aku dengar barusan bunyi kecil, rapat. Bukan suara orang.",
+          "text": "Belum ada jawaban. Barusan ada bunyi kecil, cepat. Bukan suara orang.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",

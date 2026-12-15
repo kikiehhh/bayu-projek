@@ -610,7 +610,7 @@
       "lines": [
         {
           "who": "iqbal",
-          "text": "Iya, gue di sini. Bang Nicol ikut gue. Ada Rara juga. Dia yang nunjukin tanda birunya.",
+          "text": "Iya, gue di sini. Bang Nicol ikut gue. Ada Ara juga. Dia yang nunjukin tanda birunya.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "normal",
@@ -636,7 +636,7 @@
         },
         {
           "who": "nicol",
-          "text": "Ara nggak perlu maju lagi. Kita sudah bisa lihat jalur kosong dari sini.",
+          "text": "Ara, nggak perlu maju lagi. Dari sini kita udah bisa lihat jalur yang kosong.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "normal",
