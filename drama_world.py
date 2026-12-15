@@ -166,7 +166,12 @@ def continuity_2d_context() -> list[str]:
     return [
         "DENAH PRODUKSI 2D: satu lokasi yang sama jangan diganti hanya karena kamera geser. "
         "Ikuti tokoh dari samping di lorong yang lurus. Masuk lokasi baru melalui pintu yang terlihat, "
-        "baru potong ke kartu hitam berjudul lokasi dan lanjut ke sisi dalam. Tidak ada POV 3D.",
+        "baru potong ke kartu hitam berjudul lokasi dan lanjut ke sisi dalam. 2D tetap utama. "
+        "Untuk jalan yang cukup panjang, selipkan satu-dua kalimat pendek dan alami yang menjaga gerak atau hubungan tokoh. "
+        "Saat suasana mencekam, kurangi bicara. Dalam catatan penyutradaraan terpisah, rencanakan beberapa cut POV 3D singkat "
+        "hanya saat tokoh melihat atau mendengar sesuatu yang penting. Awali dengan teks layar seperti Dari sudut pandang Bayu; "
+        "bukan dialog. Jika renderer tidak mendukung, pakai shot reaksi 2D. Jangan tambahkan kunci JSON di luar skema. "
+        "Jump scare kecil sesekali, hanya untuk horor, tanpa strobo; tetap sambung arah, posisi, dan bunyi.",
         "DIAMOND: peta ini adaptasi untuk kontinuitas layar, bukan mengganti nama Gang Kenari atau riwayat tokoh. "
         "Keluar lewat gerbang yang sama sebelum mengambil jalan ke pasar atau halte. Jalur: " + "; ".join(links),
         "RUMAH SAKIT: " + " | ".join(rs_routes) + ". Alat tua tetap di posisi yang sama, jangan berpindah tanpa adegan.",
