@@ -336,9 +336,9 @@
     "cid": "bayu"
   },
   "line_5a7be8aa72007cb2.wav": {
-    "sha": "dacbccc4ecbdacfa",
+    "sha": "74ccafe815bce1f9",
     "ok": true,
-    "score": 0.93,
+    "score": 0.88,
     "cid": "bayu"
   },
   "line_93cadfeb65312867.wav": {
@@ -442,5 +442,17 @@
     "ok": true,
     "score": 0.82,
     "cid": "udin"
+  },
+  "line_aaa3585654b58aee.wav": {
+    "sha": "28a3a83a032af5ec",
+    "ok": true,
+    "score": 1.0,
+    "cid": "hantu_dokter"
+  },
+  "line_8fc00c0d2aad05b8.wav": {
+    "sha": "99dc0c888deeaf72",
+    "ok": true,
+    "score": 0.85,
+    "cid": "hantu_dokter"
   }
 }
