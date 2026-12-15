@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   guard:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.path == '.github/workflows/drama_yt.yml')
+    if: github.event_name != 'workflow_run' || ((github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out') && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.path == '.github/workflows/drama_yt.yml')
     name: "Satpam: cek & hidupkan rantai"
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -50,6 +50,7 @@ jobs:
           PUSH_BEFORE: ${{ github.event.before }}
           PUBLISH_RUN_ID: ${{ github.event.workflow_run.id }}
           PUBLISH_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          SOURCE_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'set' || '' }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 != '' && 'set' || '' }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
@@ -120,12 +121,27 @@ jobs:
           fi
           if [ "$GUARD_EVENT" = "workflow_run" ]; then
             [[ "$PUBLISH_RUN_ID" =~ ^[0-9]+$ && "$PUBLISH_RUN_ATTEMPT" =~ ^[0-9]+$ ]] || exit 0
-            MARKERS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$PUBLISH_RUN_ID/attempts/$PUBLISH_RUN_ATTEMPT/jobs?per_page=100" \
-              --jq '.jobs[] | select(.conclusion == "success" and .name == "4 · Publikasi YouTube Pararel Story") | .steps[] | select(.name == "Tayang baru tercatat" and .conclusion == "success") | .name')
-            if [ "$MARKERS" != "Tayang baru tercatat" ]; then
-              echo "Tidak ada publikasi baru terverifikasi pada run pemicu."
-              exit 0
-            fi
+            JOBS_ENDPOINT="repos/$GITHUB_REPOSITORY/actions/runs/$PUBLISH_RUN_ID/attempts/$PUBLISH_RUN_ATTEMPT/jobs?per_page=100"
+            case "$SOURCE_CONCLUSION" in
+              success)
+                MARKERS=$(gh api --paginate "$JOBS_ENDPOINT" \
+                  --jq '.jobs[] | select(.conclusion == "success" and .name == "4 · Publikasi YouTube Pararel Story") | .steps[] | select(.name == "Tayang baru tercatat" and .conclusion == "success") | .name')
+                if [ "$MARKERS" != "Tayang baru tercatat" ]; then
+                  echo "Tidak ada publikasi baru terverifikasi pada run pemicu."
+                  exit 0
+                fi
+                ;;
+              failure|timed_out)
+                # Retry real production failures only, not publish failures or QA holds.
+                FAILED=$(gh api --paginate "$JOBS_ENDPOINT" \
+                  --jq '.jobs[] | select((.name | test("Naskah & Suara|Render & Fisika")) and (.conclusion | IN("failure","timed_out","startup_failure"))) | .name')
+                if [ -z "$FAILED" ]; then
+                  echo "Bukan kegagalan produksi; tidak memicu retry."
+                  exit 0
+                fi
+                ;;
+              *) exit 0 ;;
+            esac
             FAST=(--idle-min 0)
           fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
