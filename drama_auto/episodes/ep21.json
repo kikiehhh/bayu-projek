@@ -213,7 +213,8 @@
         "bayu": 470,
         "iqbal": 970
       },
-      "action": "Bayu dan Iqbal saling menoleh. Iqbal memperlihatkan ponsel kepada Bayu sebelum mereka mencoba melewati pintu. Udin tidak terlihat."
+      "action": "Bayu dan Iqbal saling menoleh. Iqbal memperlihatkan ponsel kepada Bayu sebelum mereka mencoba melewati pintu. Udin tidak terlihat.",
+      "face_rest": "worried"
     },
     {
       "horror_audio": true,
@@ -383,7 +384,8 @@
         "bayu": 500,
         "iqbal": 200
       },
-      "run_continuation": true
+      "run_continuation": true,
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -434,7 +436,8 @@
         "bayu": 500,
         "iqbal": 200
       },
-      "run_continuation": true
+      "run_continuation": true,
+      "face_rest": "worried"
     },
     {
       "set": "rs_parkir",
@@ -553,7 +556,8 @@
         "bayu": 570,
         "iqbal": 1170
       },
-      "action": "Bayu dan Iqbal memeriksa parkir terbuka dengan melihat ke beberapa arah. Iqbal mengangkat ponsel untuk mencoba menelepon. Tidak ada Udin atau Nicol di shot ini."
+      "action": "Bayu dan Iqbal memeriksa parkir terbuka dengan melihat ke beberapa arah. Iqbal mengangkat ponsel untuk mencoba menelepon. Tidak ada Udin atau Nicol di shot ini.",
+      "face_rest": "worried"
     },
     {
       "set": "jalan",
@@ -604,7 +608,8 @@
       "pos": {
         "bayu": 490,
         "iqbal": 200
-      }
+      },
+      "face_rest": "worried"
     },
     {
       "set": "jalan",
@@ -627,7 +632,7 @@
         {
           "do": "react",
           "who": "nicol",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "idle",
           "dur": 2.6
         },
@@ -649,7 +654,8 @@
         "riders": {
           "pengemudi": "nicol"
         }
-      }
+      },
+      "face_rest": "worried"
     },
     {
       "set": "jalan",
@@ -683,7 +689,7 @@
         {
           "who": "nicol",
           "text": "Sebentar. Motor udah gue parkir. Gue batalin order dulu, biar penumpangnya nggak nunggu gue.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "phone_low",
           "dir": "Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
@@ -721,7 +727,7 @@
         {
           "who": "bayu",
           "text": "Kami berlindung di kamar mayat. Udin di dekat dinding laci baja. Lampunya padam sebentar, terus Udin nggak ada.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
@@ -731,7 +737,7 @@
         {
           "who": "iqbal",
           "text": "Aku lihat pintu waktu itu. Yang kedengeran cuma bunyi logam dari arah lemari. Kami nggak lihat siapa yang bawa Udin.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
@@ -741,7 +747,7 @@
         {
           "who": "bayu",
           "text": "Kami panggil dari dalam, terus keluar buat nyari bantuan. Kami coba telepon lagi di parkiran, dia nggak jawab.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
@@ -801,7 +807,7 @@
         {
           "who": "iqbal",
           "text": "Iya juga. Tadi sebelum masuk, dia bilang jangan pindah titik jemput tanpa kabar.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "explain",
           "dir": "Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
@@ -828,7 +834,8 @@
         "bayu": 420,
         "iqbal": 880
       },
-      "action": "Nicol sudah berdiri di pinggir jalan, tidak berkendara. Ia memegang HP saat membatalkan order sebelum pickup. Ia menyimak kronologi Bayu. Iqbal menyebut cerita nenek sebagai kepercayaan pribadinya; Bayu memegang ponsel saat menelepon Suzuki."
+      "action": "Nicol sudah berdiri di pinggir jalan, tidak berkendara. Ia memegang HP saat membatalkan order sebelum pickup. Ia menyimak kronologi Bayu. Iqbal menyebut cerita nenek sebagai kepercayaan pribadinya; Bayu memegang ponsel saat menelepon Suzuki.",
+      "face_rest": "worried"
     },
     {
       "set": "jalan_angkot",
@@ -945,7 +952,7 @@
         {
           "who": "suzuki",
           "text": "Siap, Cong. Motor sama angkot tinggal di luar. Temen kita yang dibawa pulang.",
-          "emo": "normal",
+          "emo": "worried",
           "gesture": "point_r",
           "dir": "Nada hangat Suzuki, logat Madura ringan.",
           "sfx": "",
@@ -981,7 +988,8 @@
         "suzuki": 880,
         "bayu": 440
       },
-      "action": "Di luar pintu, kamera melihat Nicol, Suzuki dan Bayu. Iqbal menunggu tepat di belakang Bayu di luar bingkai; empat orang akan menyeberang ambang di awal episode berikutnya, jangan tampilkan mereka sudah masuk."
+      "action": "Di luar pintu, kamera melihat Nicol, Suzuki dan Bayu. Iqbal menunggu tepat di belakang Bayu di luar bingkai; empat orang akan menyeberang ambang di awal episode berikutnya, jangan tampilkan mereka sudah masuk.",
+      "face_rest": "worried"
     },
     {
       "kind": "silent",
@@ -1008,11 +1016,12 @@
           "do": "wait",
           "dur": 2.4
         }
-      ]
+      ],
+      "face_rest": "scared"
     }
   ],
   "id": "ep21",
-  "status": "script",
+  "status": "voiced",
   "final": true,
   "arc": {
     "id": "arc_rs",
@@ -1024,5 +1033,7 @@
   "author": "owner arc (t859u)",
   "cold_open": true,
   "cliffhanger": "Bayu, Iqbal, Nicol dan Suzuki menunggu di luar satu pintu sebelum memasuki rumah sakit bersama. Udin masih hilang.",
-  "story_revision": "rescue-bridge-v1-bayu-21"
+  "story_revision": "rescue-bridge-v1-bayu-21",
+  "voice_missing": 0,
+  "voice_low_asr": []
 }
