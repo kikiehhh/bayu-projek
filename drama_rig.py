@@ -1699,10 +1699,12 @@ def _rear_rest_arms(ch, hip_y, st):
     swing = amplitude * math.sin(2 * math.pi * float(st.get("phase", 0.0)))
     # The rear shirt polygon has an outer edge of 22 rig units. Arms attach
     # inside its shoulders, but elbows and hands must remain at either side.
-    shoulder = min(19.0, max(16.0, 16.5 * float(ch.get("width", 1.0))))
+    # Bury the rounded upper-arm pivot inside the shirt: only the lower
+    # sleeve should emerge at the side, never a second cap above the shoulder.
+    shoulder = min(14.5, max(12.5, 13.5 * float(ch.get("width", 1.0))))
     reach = 19.0 if pose == "sit" else 26.0
     sy = hip_y - 28.0
-    return [(side * shoulder, sy, side * (23.0 + 0.20 * side * swing), sy + reach * 0.52,
+    return [(side * shoulder, sy + 7.0, side * (23.0 + 0.20 * side * swing), sy + reach * 0.52,
              side * (25.0 + 0.24 * side * swing), sy + reach + side * swing)
             for side in (1, -1)]
 
