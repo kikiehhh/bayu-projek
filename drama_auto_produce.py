@@ -434,6 +434,19 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 raise ValueError("Invalid portable lights for an unpowered hospital scene")
             scn["outage_lights"] = dict(lights)
             scn["hard_cut"] = True
+        if "iqbal_wide_torch" in sc:
+            if sc["iqbal_wide_torch"] is not True or not (flashes or scn.get("outage_lights")):
+                raise ValueError("Wide Iqbal beam requires practical outage lighting")
+            scn["iqbal_wide_torch"] = True
+        if "storm_weather" in sc:
+            if sc["storm_weather"] is not True or sc.get("time") != "night":
+                raise ValueError("Episode storm is opt-in, at night only")
+            scn["storm_weather"] = True
+        if "storm_glimpse" in sc:
+            if (sc["storm_glimpse"] is not True or sc["set"] != "rs_lorong"
+                    or not scn.get("outage_lights") or sc.get("ride")):
+                raise ValueError("Storm glimpse requires the dark hospital corridor")
+            scn["storm_glimpse"] = True
         if "rail_camera" in sc:
             rail = sc["rail_camera"]
             if (sc["set"] != "rs_lorong" or not silent or sc.get("ride")

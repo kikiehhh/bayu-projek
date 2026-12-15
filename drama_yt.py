@@ -242,6 +242,38 @@ def walk_profile(u, dur):
     return 1 - vmax * (1 - u) ** 2 / (2 * a)
 
 
+def schedule_storm(scenes, epid):
+    """Sparse, deterministic variation; never flash during the total blackout."""
+    rng = random.Random(f"storm|{epid}")
+    weather = [s for s in scenes if s.get("storm_weather")]
+    if not weather:
+        return
+    cameos = [s for s in weather if s.get("storm_glimpse")]
+    if len(cameos) > 1:
+        raise ValueError("The storm apparition must happen once")
+    eligible = [s for s in weather if not s.get("flashlight_only")]
+    if not eligible:
+        return
+    first = eligible[0]["t0"] + rng.uniform(2.1, 4.0)
+    reveal = cameos[0]["storm_glimpse"][0] if cameos else None
+    # Leave room around the authored surprise. Other bolts never reveal an apparition.
+    pulses = [first] if reveal is None or reveal - first > 95 else [reveal]
+    if reveal is not None and reveal not in pulses:
+        pulses.append(reveal)
+    while pulses[-1] + 95 < eligible[-1]["t1"]:
+        due = pulses[-1] + rng.uniform(95, 150)
+        shot = next((s for s in eligible if s["t1"] > max(s["t0"] + .65, due) + 1.95), None)
+        if not shot:
+            break
+        pulses.append(max(shot["t0"] + .65, due))
+    for at in pulses:
+        if at == reveal:
+            continue
+        shot = next((s for s in eligible if s["t0"] <= at and at + 1.95 < s["t1"]), None)
+        if shot:
+            shot.setdefault("storm_pulses", []).append((at, at + rng.uniform(.20, .31)))
+
+
 def compile_episode(ep):
     import drama_soundscape as H
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
@@ -266,6 +298,18 @@ def compile_episode(ep):
             S["outage_lights"] = sc["outage_lights"]
             S["fx"].extend(dict(kind="flashlight_on", target=who, t0=t, t1=t + 0.1, p={"device": device})
                            for who, device in sc["outage_lights"].items())
+        if sc.get("iqbal_wide_torch"):
+            S["iqbal_wide_torch"] = True
+        if sc.get("storm_weather"):
+            S["storm_weather"] = True
+            S["storm_exterior"] = sc["bg"] in {
+                "rs_parkir", "parkir", "jalan_kampung", "jalan_kota", "pinggir_jalan",
+                "jalan_raya", "halte", "depan_gedung_tua", "warung_teras", "jalan", "depan_rs",
+                "jalan_angkot", "pos_perbatasan"
+            }
+        if sc.get("storm_glimpse"):
+            # One non-repeating pulse. It is not a cast entrance, a story reaction or a ghost FX cue.
+            S["storm_glimpse"] = (t + 3.10, t + 3.38)
         if sc.get("rail_camera"):
             S["rail_camera"] = sc["rail_camera"]
         room = ROOM.get(sc["bg"], "indoor")
@@ -419,6 +463,7 @@ def compile_episode(ep):
             c["t1"] = t
     sfx += ghost_reveals(scenes)
     epid = EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID") or f"{EPMETA.get('series') or 'ep'}-{EPMETA.get('part') or 0}"
+    schedule_storm(scenes, epid)
     cues = suzuki_pass_cues(scenes, cues, epid)
     used = AMB.attach_to_scenes(scenes, channel=ch, epid=str(epid), commit=False)
     return dict(scenes=scenes, speech=speech, sfx=sfx, cues=cues, total=t, meta=dict(EPMETA),
@@ -649,6 +694,8 @@ def camera(S, t):
     """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
     post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
+    if S.get("storm_glimpse"):
+        return clamp_cam(960, 540, 1.0), (1.0, 0.0, 0.0, 0.0), False
     rail = S.get("rail_camera")
     if rail:
         # One flat camera mount: physical walk motion supplies X continuously;
@@ -1519,7 +1566,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         along = dx * math.cos(theta) + dy * math.sin(theta)
         across = abs(-dx * math.sin(theta) + dy * math.cos(theta))
         dist = np.hypot(dx, dy)
-        spread = .25 if long_torch else (.31 if torch else .51)
+        spread = (.25 * (2 if S.get("iqbal_wide_torch") else 1)) if long_torch else (.31 if torch else .51)
         reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
@@ -1534,6 +1581,47 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         alpha = ghost[:, :, 3:] / 255 * lit_mask
         scene = scene * (1 - alpha) + ghost[:, :, :3] * alpha
     return Image.fromarray(np.clip(scene * illumination, 0, 255).astype(np.uint8))
+
+
+def storm_glimpse_frame(frame, scene, t, cam):
+    """Muffled storm beyond the glass; one cool wash reveals the far-side cameo."""
+    reveal = scene.get("storm_glimpse")
+    intervals = [reveal] if reveal else []
+    intervals.extend(scene.get("storm_pulses", []))
+    cx, cy, z = cam
+    def pt(x, y):
+        return (x - cx) * z + W / 2, (y - cy) * z + H / 2
+    active = next(((start, end) for start, end in intervals if start <= t < end), None)
+    if active:
+        start, end = active
+        # Smooth single rise and fall; no white frames, oscillation, or automatic scare sound.
+        power = math.sin(math.pi * (t - start) / (end - start))
+        if scene.get("storm_exterior"):
+            frame = Image.blend(frame, Image.new("RGB", frame.size, (155, 172, 211)), power * .37)
+        else:
+            sx, sy = pt(480, 610)
+            gy, gx = np.ogrid[0:H:4, 0:W:4]
+            falloff = np.exp(-(((gx - sx) / (650*z))**2 + ((gy - sy) / (740*z))**2))
+            wash = Image.fromarray((power * 117 * falloff).astype(np.uint8)).resize(frame.size, Image.Resampling.BILINEAR)
+            frame.paste((153, 177, 213), (0, 0, W, H), wash)
+        if active == reveal:
+            from drama_rescue_art import spirit
+            sx, sy = pt(640, 630)
+            spirit(frame, "pocong_merah", sx, sy, .62*z, scene["t0"], min(.94, power*1.27))
+    # Keep the rain behind the two glazed door panels, not floating through the corridor.
+    d = ImageDraw.Draw(frame, "RGBA")
+    if scene.get("storm_exterior"):
+        for i in range(76):
+            x = (i * 289 + 195 - t * (110 + i%3*12)) % W
+            y = (i * 137 + t * (415 + i%9*16)) % H
+            d.line((x, y, x-5-i%4, y+15+i%9), fill=(159, 184, 209, 43 + i%4*7), width=1)
+        return frame
+    for i in range(10 if scene["bg"] == "rs_lorong" else 0):
+        left = 901 if i < 5 else 981
+        x = left + (i * 17 + 4) % 28
+        y = 230 + (i * 17 + t * (47 + i * 6)) % 45
+        d.line((pt(x, y), pt(x-2, min(279, y+8))), fill=(144, 172, 196, 62), width=max(1, round(z)))
+    return frame
 
 
 def _draw_glitch(fr, ident, ppu, sx, sy, st, u, t):
@@ -1593,6 +1681,16 @@ except Exception:   # noqa
     _CABIN_SETS = set()
 
 
+def draw_storm_caption(fr, S, t):
+    if S.get("storm_weather"):
+        pulses = list(S.get("storm_pulses", []))
+        if S.get("storm_glimpse"):
+            pulses.append(S["storm_glimpse"])
+        if any(end + .13 <= t < end + 1.53 for _, end in pulses):
+            _outlined_text(ImageDraw.Draw(fr), (W/2, 164), "[Hujan dan guntur jauh]",
+                           _font(FONT_B, 38), (229, 237, 247), 4)
+
+
 def _render_ride_scene(t, S, info=None):
     """BT-56: a scene with sc['ride'] is a travelling vehicle (bike/motor/car/train/plane)."""
     import drama_vehicles as V
@@ -1612,8 +1710,11 @@ def _render_ride_scene(t, S, info=None):
     speed = r.get("speed") or {"sepeda": 360, "motor": 720, "mobil": 820, "kereta": 2000, "pesawat": 1600}.get(kind, 700)
     ppc = r.get("ppc") or {"sepeda": 3.0, "motor": 3.0, "mobil": 2.2, "kereta": 0.42, "pesawat": 0.48}.get(kind, 3.0)
     fr, _ = V.ride_frame(vid, riders, t_loc, speed_cm_s=speed, size=(W, H), ppc=ppc, night=night)
+    if S.get("storm_weather"):
+        fr = storm_glimpse_frame(fr, S, t, (960.0, 540.0, 1.0))
     draw_logo(fr)
     draw_subs(fr, S, t)
+    draw_storm_caption(fr, S, t)
     if info is not None:
         info["fast"] = True
     return fr
@@ -1710,6 +1811,8 @@ def render_scene(t, S, info=None):
         fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer)
     elif S.get("grade"):
         fr = apply_grade(fr, S, cam, states, anchors)
+    if S.get("storm_weather") or S.get("storm_glimpse"):
+        fr = storm_glimpse_frame(fr, S, t, cam)
     fr = post_cam(fr, post)
     if post[0] > 1.0005:
         pz = post[0]
@@ -1732,6 +1835,7 @@ def render_scene(t, S, info=None):
             return None
     draw_logo(fr)
     draw_subs(fr, S, t)
+    draw_storm_caption(fr, S, t)
     if info is not None:
         info["fast"] = fast
     return fr
