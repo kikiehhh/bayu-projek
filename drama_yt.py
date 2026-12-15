@@ -995,6 +995,10 @@ def actor_state(S, cid, t):
         st["tail"] += -dirn * 6.0
         # ease the walk energy in/out
         en = ease(min(w_in, w_left) / 0.25)
+        # Classic corridor pose is visual-only: never alter gestures, props, running or rear views.
+        if (S.get("rail_camera") and S.get("bg") == "rs_lorong" and not running
+                and gname == "idle" and not A.get("view") and not st.get("prop") and not st.get("box")):
+            st["classic_walk_screen_right"] = en
         st["bob"] *= 1.0
         tilt += -dirn * 1.5 * en
     else:

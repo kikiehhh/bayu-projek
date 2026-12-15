@@ -14,3 +14,9 @@ Ini arahan episode berikutnya. Tidak mengganti master yang sudah tayang atau men
 
 ## Penerapan teknis
 `rail_camera` saat ini mendukung lintasan 2D sunyi. Obrolan dilakukan di bagian berjalan yang kompatibel atau di shot sambung; jangan memasukkan dialog ke segmen rel yang mensyaratkan hening. POV 3D memerlukan aset atau komposit per shot dan uji preview; perubahan aturan penulis tidak mengaktifkan renderer POV otomatis.
+
+## Tampilan dan ayunan yang disetujui Bos (15 Des, 19.18 WITA)
+- Pakai tampilan karakter 2D asli setiap serial: identitas, rambut, pakaian, bentuk wajah, ekspresi, dan aset kostum tetap. Lorong/kamera POV boleh 3D; karakter jangan diganti model 3D.
+- Di shot jalan dengan kamera lorong menyamping, lengan di **kanan layar** dibuat lebih lurus dengan ayunan kecil dari bahu. Lengan di **kiri layar** tetap gerak semula. Jangan tertukar dengan kiri/kanan anatomi. Untuk pose pegang alat, gestur, lari dan tampak belakang, pertahankan animasi tersendiri.
+- Tilikan QA: lihat satu langkah penuh, saat mulai jalan dan saat berhenti. Pastikan tidak menyenggol teman, bahu tidak meloncat, dan sisi yang benar terlihat sebelum persetujuan penuh.
+- Gaya lengan ini otomatis untuk jalan biasa di pilot `rail_camera` (Bayu Eps. 20 dan Nicol Eps. 6); adegan yang tidak memilih kamera itu tidak berubah. POV 3D belum otomatis di mesin rilis.
