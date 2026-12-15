@@ -783,7 +783,8 @@
         "bayu": 350,
         "iqbal": 760,
         "nicol": 1170
-      }
+      },
+      "action": "Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri."
     },
     {
       "set": "rs_lorong",
@@ -814,11 +815,8 @@
           "emo": "normal"
         },
         {
-          "do": "react",
-          "who": "suzuki",
-          "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.3
+          "do": "wait",
+          "dur": 1.6
         }
       ],
       "time": "night",
@@ -826,10 +824,10 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "bayu": 700,
-        "suzuki": 1030
+        "bayu": 650,
+        "suzuki": 1100
       },
-      "action": "Bayu dan Suzuki berlari ke kiri. Pocong Merah terlihat mengejar dari belakang mereka."
+      "action": "Bayu dan Suzuki berlari ke kiri menuju tangga darurat. Satu Pocong Merah mengejar mereka dari belakang. Tetap pada pasangan kiri sampai keduanya keluar dari bingkai."
     },
     {
       "set": "rs_lorong",
@@ -877,10 +875,7 @@
               "emo": "normal"
             },
             {
-              "do": "react",
-              "who": "iqbal",
-              "emo": "worried",
-              "gesture": "clasp",
+              "do": "wait",
               "dur": 2.3
             }
           ]
@@ -891,10 +886,10 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "nicol": 1200,
-        "iqbal": 880
+        "iqbal": 800,
+        "nicol": 1200
       },
-      "action": "Iqbal dan Nicol berlari keluar ke kanan. Kelanjutan satu pengejar terlihat di sisi kiri bersama Bayu dan Suzuki; jangan gandakan Pocong Merah."
+      "action": "Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini."
     },
     {
       "kind": "silent",

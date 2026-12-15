@@ -705,7 +705,7 @@
           "exit": false
         }
       ],
-      "action": "Cabang tim Nicol tersambung ke titik yang sama; potong balik ke tim Bayu, bukan semua tokoh ditumpuk di bingkai."
+      "action": "Reverse cut menunjukkan Iqbal, Nicol dan Ara di sisi lorong servis, di dekat stiker bintang biru pudar. Bayu dan Suzuki menjawab dari sisi barat di luar bingkai; penyatuan belum terlihat di sini."
     },
     {
       "kind": "silent",
@@ -720,19 +720,22 @@
         {
           "do": "ghost",
           "variant": "sundel_bolong_merah",
-          "at": "right",
-          "dur": 1.1,
+          "at": "center",
+          "dur": 5.8,
+          "mood": "spooky",
+          "size": 1.11,
+          "emo": "normal",
           "reactors": []
         },
         {
-          "do": "wait",
-          "dur": 2.4
-        },
-        {
-          "do": "wait",
-          "dur": 1.8
+          "do": "caption",
+          "text": "LOKER BESI, SATU SEPATU KIRI",
+          "dur": 2.2,
+          "emo": "normal"
         }
-      ]
+      ],
+      "action": "Cutaway pada loker besi tertutup: Sundel Bolong Merah terlihat menjaga loker. Tepat satu sepatu kiri di lantai di dekatnya dari set loker; tidak ada Udin atau sepatu kanan lepas.",
+      "review_wide_camera": true
     },
     {
       "set": "loker_rs",
@@ -855,7 +858,7 @@
         }
       ],
       "rescue_shoe_outside": true,
-      "action": "Dari balik lemari tampak tepat satu sepatu kiri di lantai, dekat loker yang dijaga Sundel Bolong Merah. Udin belum terlihat."
+      "action": "Titik temu pertama setelah berpisah: di balik lemari tua, Bayu dan Suzuki bertemu Iqbal. Nicol ada di sisi lorong yang sama, tepat di luar frame. Tepat satu sepatu kiri ada di lantai; Udin belum terlihat. Mereka menyepakati kembali berpisah dan bertemu di luar."
     }
   ],
   "short": {

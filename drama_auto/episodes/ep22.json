@@ -237,7 +237,8 @@
       "pos": {
         "nicol": 640,
         "suzuki": 1220
-      }
+      },
+      "action": "Ambang yang sama setelah mereka berada di luar: Suzuki menyeberang ke sisi kanan lobi, Nicol masuk dari jalur yang sama setelah Suzuki. Bayu dan Iqbal masih menunggu giliran di luar frame."
     },
     {
       "set": "rs_lobi",
@@ -284,7 +285,8 @@
       "pos": {
         "bayu": 640,
         "iqbal": 1220
-      }
+      },
+      "action": "Potong tetap pada ambang pintu yang sama. Bayu dan Iqbal menyusul masuk ke lobi. Suzuki dan Nicol sudah berada di sisi dalam, di luar sudut kamera."
     },
     {
       "set": "rs_lobi",
@@ -493,7 +495,8 @@
       "pos": {
         "bayu": 560,
         "iqbal": 1320
-      }
+      },
+      "action": "Potong ke ujung lorong lantai dua dari arah lobi. Bayu dan Iqbal masuk melalui jalur yang sama. Nicol menunggu di sisi lobi; Suzuki terlihat kembali pada shot papan bangsal berikutnya."
     },
     {
       "set": "rs_lorong",
@@ -703,7 +706,8 @@
       "pos": {
         "bayu": 570,
         "iqbal": 1300
-      }
+      },
+      "action": "Bayu dan Iqbal menyeberangi ambang kamar mayat dari lorong. Suzuki tetap berjaga di sisi lorong, Nicol menyusul dari belakang pada shot berikutnya."
     },
     {
       "set": "rs_kamar_mayat",
@@ -766,7 +770,7 @@
         },
         {
           "who": "nicol",
-          "text": "Apa arahnya sama dengan bunyi logam tadi malam?",
+          "text": "Apa arahnya sama dengan bunyi logam yang tadi?",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Suara berat natural, tenang dan sigap.",
@@ -806,7 +810,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Sebentar... dua bunyi berat. Jarak di antara keduanya panjang.",
+          "text": "Sebentar. Ada dua bunyi berat. Jarak di antara keduanya panjang.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",

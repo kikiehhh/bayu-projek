@@ -159,7 +159,7 @@
           "exit": false
         }
       ],
-      "action": "Bayu dan Suzuki keluar dari sisi kiri bingkai. Di kejauhan, bunyi dua lompatan berat makin jauh ke cabang lain. Suzuki menutup mulut sendiri sebelum berteriak."
+      "action": "Sesudah belokan kiri, Bayu dan Suzuki terlihat sudah berhenti bersama di cabang tangga darurat. Bunyi dua lompatan menjauh di luar bingkai. Iqbal dan Nicol tetap di jalur kanan, tidak terlihat di sini."
     },
     {
       "set": "rs_bangsal",
@@ -316,7 +316,8 @@
           "do": "wait",
           "dur": 1.8
         }
-      ]
+      ],
+      "action": "Cutaway satu Tuyul di sisi ranjang dekat gantungan kunci, bukan Pocong Merah. Bayu dan Suzuki tetap berada di jalur laundry, di luar bingkai cutaway."
     },
     {
       "set": "rs_bangsal",
@@ -451,7 +452,7 @@
           "exit": false
         }
       ],
-      "action": "Tuyul melintas di bawah ranjang, mendorong gantungan kunci sampai terlihat. Satu kejutan pendek: ia mengintip tepat saat Suzuki jongkok, lalu mundur memeluk kunci."
+      "action": "Potong semula ke Bayu dan Suzuki dekat ranjang. Suzuki merunduk untuk melihat sumber bunyi; Bayu menyorot ke bawah. Gunakan shot Tuyul sebelum ini sebagai sumber gerakan; jangan munculkan Pocong atau pasangan kanan."
     },
     {
       "set": "rs_lorong",
@@ -839,7 +840,7 @@
           "exit": false
         }
       ],
-      "action": "Dari seberang dinding terdengar dua ketuk cepat dan satu ketuk terlambat; lalu terdengar lompatan berat dari arah berlawanan."
+      "action": "Bayu dan Suzuki masih di jalur kiri, berhenti di depan pintu. Dua ketuk cepat lalu satu terlambat terdengar dari seberang dinding; lompatan berat dari arah yang berbeda. Belum ada penyatuan."
     }
   ],
   "short": {
