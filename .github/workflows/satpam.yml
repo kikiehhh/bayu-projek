@@ -9,6 +9,10 @@ name: Satpam rantai produksi (tiap 10 menit)
 on:
   schedule:
     - cron: "*/10 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "drama_auto/episodes/ep*.json"
   workflow_dispatch:
     inputs:
       dry:
@@ -37,6 +41,23 @@ jobs:
       - name: Cek run produksi
         env:
           GH_TOKEN: ${{ github.token }}
+          GUARD_EVENT: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'set' || '' }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 != '' && 'set' || '' }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 != '' && 'set' || '' }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 != '' && 'set' || '' }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 != '' && 'set' || '' }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 != '' && 'set' || '' }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 != '' && 'set' || '' }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 != '' && 'set' || '' }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 != '' && 'set' || '' }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 != '' && 'set' || '' }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 != '' && 'set' || '' }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 != '' && 'set' || '' }}
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 != '' && 'set' || '' }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 != '' && 'set' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'set' || '' }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 != '' && 'set' || '' }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
@@ -53,6 +74,42 @@ jobs:
           GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 != '' && 'set' || '' }}
           GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 != '' && 'set' || '' }}
         run: |
+          # Production-only wake for a real revision of an unpublished held episode.
+          # A paired explicit request already wakes the producer; do not dispatch it twice.
+          FAST=()
+          if [ "$GUARD_EVENT" = "push" ]; then
+            [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ && "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]] || exit 0
+            git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$PUSH_BEFORE"
+            if ! python3 - "$PUSH_BEFORE" <<'PY'
+          import json, pathlib, re, subprocess, sys
+          before = sys.argv[1]
+          changed = subprocess.check_output(["git", "diff", "--name-only", "-z", before, "HEAD", "--",
+                                             "drama_auto/episodes", "drama_auto/requests"]).decode().split("\0")
+          if any(p.startswith("drama_auto/requests/") for p in changed):
+              sys.exit(1)
+          candidates = [p for p in changed if re.fullmatch(r"drama_auto/episodes/ep[0-9]+\.json", p)]
+          if len(candidates) != 1:
+              sys.exit(1)
+          path = candidates[0]
+          prior = subprocess.run(["git", "show", f"{before}:{path}"], capture_output=True, text=True)
+          if prior.returncode or not pathlib.Path(path).is_file():
+              sys.exit(1)
+          old, new = json.loads(prior.stdout), json.loads(pathlib.Path(path).read_text())
+          ledger = json.loads(pathlib.Path("drama_auto/published.json").read_text())
+          occupied = {v.get("episode_id") for v in ledger.get("videos", []) + ledger.get("scheduled", [])}
+          if pathlib.Path(path).stem in occupied:
+              sys.exit(1)
+          if (old.get("status") not in {"held", "held_review", "review_deferred"} and not old.get("held_reasons")) or not isinstance(new.get("scenes"), list) or not new["scenes"] or old.get("scenes") == new["scenes"]:
+              sys.exit(1)
+          print(f"Revisi adegan episode tertahan: {path}")
+          PY
+            then
+              echo "Tidak ada revisi tunggal untuk episode yang ditahan, atau sudah diminta lewat jalur produksi."
+              exit 0
+            fi
+            # Active runs, backlog and cooldown still block duplicate or wasteful production.
+            FAST=(--idle-min 0)
+          fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
           if [ "$ON" != "true" ]; then echo "config.enabled=false -> satpam diam"; exit 0; fi
           DRY=""; [ "${{ inputs.dry }}" = "true" ] && DRY="--dry"
@@ -61,4 +118,4 @@ jobs:
             --dispatch task=produce mode=full gated=true chain=true \
             --queue-tag drama-queue --published drama_auto/published.json --max-backlog "$MAXB" \
             --cooldown drama_auto/key_cooldown.json \
-            --pool GEMINI_API_KEY,GEMINI_API_KEY_1,GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_4,GEMINI_API_KEY_5,GEMINI_API_KEY_6,GEMINI_API_KEY_7,GEMINI_API_KEY_8,GEMINI_API_KEY_9,GEMINI_API_KEY_10,GEMINI_API_KEY_11,GEMINI_API_KEY_12,GEMINI_API_KEY_13,GEMINI_API_KEY_14 $DRY
+            --pool GEMINI_API_KEY,GEMINI_API_KEY_1,GEMINI_API_KEY_2,GEMINI_API_KEY_3,GEMINI_API_KEY_4,GEMINI_API_KEY_5,GEMINI_API_KEY_6,GEMINI_API_KEY_7,GEMINI_API_KEY_8,GEMINI_API_KEY_9,GEMINI_API_KEY_10,GEMINI_API_KEY_11,GEMINI_API_KEY_12,GEMINI_API_KEY_13,GEMINI_API_KEY_14 $DRY "${FAST[@]}"
