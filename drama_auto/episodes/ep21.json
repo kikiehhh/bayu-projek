@@ -306,7 +306,7 @@
               "do": "run",
               "who": "iqbal",
               "direction": "right",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 1.5,
               "with": [],
               "emo": "scared"
@@ -351,7 +351,7 @@
       "steps": [
         {
           "do": "run",
-          "dur": 2.0,
+          "dur": 2,
           "who": "bayu",
           "emo": "scared",
           "sfx": "whoosh",
@@ -405,7 +405,7 @@
       "steps": [
         {
           "do": "run",
-          "dur": 2.0,
+          "dur": 2,
           "who": "bayu",
           "emo": "scared",
           "sfx": "whoosh",
@@ -562,7 +562,8 @@
       },
       "action": "Bayu dan Iqbal memeriksa parkir terbuka dengan melihat ke beberapa arah. Iqbal mengangkat ponsel untuk mencoba menelepon. Tidak ada Udin atau Nicol di shot ini.",
       "face_rest": "worried",
-      "run_continuation": true
+      "run_continuation": true,
+      "storm_weather": true
     },
     {
       "set": "jalan",
@@ -599,7 +600,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "DI BAWAH LAMPU JALAN"
         },
@@ -615,7 +616,8 @@
         "bayu": 490,
         "iqbal": 200
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "storm_weather": true
     },
     {
       "set": "jalan",
@@ -663,7 +665,8 @@
           "pengemudi": "nicol"
         }
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "storm_weather": true
     },
     {
       "set": "jalan",
@@ -843,7 +846,8 @@
         "iqbal": 880
       },
       "action": "Nicol sudah berdiri di pinggir jalan, tidak berkendara. Ia memegang HP saat membatalkan order sebelum pickup. Ia menyimak kronologi Bayu. Iqbal menyebut cerita nenek sebagai kepercayaan pribadinya; Bayu memegang ponsel saat menelepon Suzuki.",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "storm_weather": true
     },
     {
       "set": "jalan_angkot",
@@ -944,7 +948,8 @@
           "y": 1040
         }
       ],
-      "action": "Angkot Suzuki terlihat tiba dari arah jalan; cut ke Suzuki berdiri dengan Bayu dan Iqbal. Nicol menunggu di posisi luar bingkai dan menyambut trio di pintu, bukan menghilang."
+      "action": "Angkot Suzuki terlihat tiba dari arah jalan; cut ke Suzuki berdiri dengan Bayu dan Iqbal. Nicol menunggu di posisi luar bingkai dan menyambut trio di pintu, bukan menghilang.",
+      "storm_weather": true
     },
     {
       "set": "rs_parkir",
@@ -1006,7 +1011,8 @@
         "bayu": 440
       },
       "action": "Di luar pintu, kamera melihat Nicol, Suzuki dan Bayu. Iqbal menunggu tepat di belakang Bayu di luar bingkai; empat orang akan menyeberang ambang di awal episode berikutnya, jangan tampilkan mereka sudah masuk.",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "storm_weather": true
     },
     {
       "kind": "silent",
