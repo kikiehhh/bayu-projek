@@ -315,6 +315,8 @@ jobs:
         run: |
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 10; done
           python -m pip install -q pillow numpy requests
+      - name: Snapshot catatan tayang
+        run: cp drama_auto/published.json "$RUNNER_TEMP/publish-ledger-before.json"
       - name: Upload episode yang sudah jatuh tempo ke Pararel Story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -346,9 +348,31 @@ jobs:
           GATED: ${{ github.event_name == 'schedule' && 'true' || inputs.gated }}
           REPLACE: ${{ inputs.replace }}
         run: python drama_auto_publish.py
+      - name: Deteksi video baru yang sudah publik
+        id: new_public
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def public_rows(path):
+              data = json.loads(Path(path).read_text(encoding="utf-8"))
+              return {(v["episode_id"], v["video_id"]) for v in data.get("videos", [])
+                      if v.get("episode_id") and v.get("video_id") and v.get("published_wita")}
+
+          before = public_rows(Path(os.environ["RUNNER_TEMP"]) / "publish-ledger-before.json")
+          after = public_rows("drama_auto/published.json")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("new_public=" + ("true" if after - before else "false") + "\n")
+          PY
       - name: Save published.json
         if: always()
         run: bash tools/save_state.sh "drama - record upload"
+      - name: Tayang baru tercatat
+        if: success() && steps.new_public.outputs.new_public == 'true'
+        run: echo "Video publik baru sudah dicatat; Satpam boleh memeriksa antrean produksi."
       - name: Alert on failure (GitHub issue)
         if: failure()
         env:
