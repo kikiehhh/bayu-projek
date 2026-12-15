@@ -306,7 +306,7 @@
               "do": "run",
               "who": "iqbal",
               "direction": "right",
-              "distance": 1200,
+              "distance": 2400.0,
               "dur": 1.5,
               "with": [],
               "emo": "scared"
@@ -351,32 +351,34 @@
       "steps": [
         {
           "do": "run",
+          "dur": 2.0,
           "who": "bayu",
+          "emo": "scared",
+          "sfx": "whoosh",
+          "direction": "right",
+          "distance": 1920,
           "with": [
             "iqbal"
-          ],
-          "direction": "right",
-          "distance": 1270,
-          "dur": 2,
-          "emo": "scared"
+          ]
         },
         {
           "do": "react",
+          "dur": 2.7,
           "who": "iqbal",
           "emo": "scared",
-          "gesture": "clasp",
-          "dur": 2.7
+          "gesture": "clasp"
         },
         {
           "do": "caption",
-          "text": "LEWAT LORONG TANPA BERHENTI",
           "dur": 3.2,
-          "emo": "normal"
+          "emo": "normal",
+          "text": "LEWAT LORONG TANPA BERHENTI"
         },
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.6,
+          "emo": "normal",
+          "kind": "flicker",
           "wait": true
         }
       ],
@@ -403,32 +405,34 @@
       "steps": [
         {
           "do": "run",
+          "dur": 2.0,
           "who": "bayu",
+          "emo": "scared",
+          "sfx": "whoosh",
+          "direction": "right",
+          "distance": 1920,
           "with": [
             "iqbal"
-          ],
-          "direction": "right",
-          "distance": 1320,
-          "dur": 2,
-          "emo": "scared"
+          ]
         },
         {
           "do": "react",
+          "dur": 2.7,
           "who": "iqbal",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.7
+          "gesture": "point_r"
         },
         {
           "do": "caption",
-          "text": "PINTU DARURAT DI UJUNG LOBI",
           "dur": 3.1,
-          "emo": "normal"
+          "emo": "normal",
+          "text": "PINTU DARURAT DI UJUNG LOBI"
         },
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.5,
+          "emo": "normal",
+          "kind": "flicker",
           "wait": true
         }
       ],
@@ -557,7 +561,8 @@
         "iqbal": 1170
       },
       "action": "Bayu dan Iqbal memeriksa parkir terbuka dengan melihat ke beberapa arah. Iqbal mengangkat ponsel untuk mencoba menelepon. Tidak ada Udin atau Nicol di shot ini.",
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "run_continuation": true
     },
     {
       "set": "jalan",
@@ -575,34 +580,35 @@
       "steps": [
         {
           "do": "run",
+          "dur": 2.2,
           "who": "bayu",
+          "emo": "scared",
+          "sfx": "whoosh",
+          "direction": "right",
+          "distance": 1920,
           "with": [
             "iqbal"
-          ],
-          "direction": "right",
-          "distance": 1240,
-          "dur": 2.2,
-          "emo": "scared"
+          ]
         },
         {
           "do": "react",
+          "dur": 2.1,
           "who": "iqbal",
           "emo": "worried",
-          "gesture": "clasp",
-          "dur": 2.1
+          "gesture": "clasp"
         },
         {
           "do": "caption",
-          "text": "DI BAWAH LAMPU JALAN",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "DI BAWAH LAMPU JALAN"
         },
         {
           "do": "react",
+          "dur": 2.5,
           "who": "bayu",
           "emo": "worried",
-          "gesture": "clasp",
-          "dur": 2.5
+          "gesture": "clasp"
         }
       ],
       "pos": {
@@ -626,22 +632,24 @@
       "steps": [
         {
           "do": "caption",
-          "text": "ORDER MALAM: NICOL MASIH DI JALAN",
-          "dur": 3.1
+          "dur": 3.1,
+          "emo": "normal",
+          "text": "ORDER MALAM: NICOL MASIH DI JALAN"
         },
         {
           "do": "react",
+          "dur": 2.6,
           "who": "nicol",
           "emo": "worried",
-          "gesture": "idle",
-          "dur": 2.6
+          "gesture": "idle"
         },
         {
           "do": "fx",
-          "kind": "shake",
           "dur": 1.2,
-          "wait": true,
-          "sfx": "brake"
+          "emo": "normal",
+          "sfx": "brake",
+          "kind": "shake",
+          "wait": true
         }
       ],
       "pos": {
@@ -681,7 +689,7 @@
           "text": "Bang, tolong temenin kami balik ke rumah sakit. Udin belum keluar.",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -769,7 +777,7 @@
           "text": "Aku baru ingat kata Nenek. Katanya, kalau masuk tempat angker bertiga, suka ada satu yang hilang. Aku takut kejadian lagi.",
           "emo": "scared",
           "gesture": "clasp",
-          "dir": "Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -779,7 +787,7 @@
           "text": "Itu cerita Nenek kamu, Bal. Tapi aku ngerti kenapa kamu takut. Kita cari satu orang lagi buat bantu.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Ngobrol alami, jelas, satu frasa per napas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol alami, jelas, satu frasa per napas.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -885,7 +893,16 @@
           "dir": "Nada berat, logat Suzuki tetap, jelas dan sigap.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "music",
+              "track": "dj_kendang_kesandung",
+              "gain": 0.8,
+              "mode": "loop",
+              "label": "DJ KENDANG KESANDUNG (Suzuki Remix)"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -1002,26 +1019,38 @@
       "action": "Di sudut servis yang luput dari pandangan mereka, Sundel Bolong Merah berjaga di sisi loker besi yang terkunci. Udin tidak terlihat dan tidak terdengar oleh tim di luar.",
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "SEMENTARA ITU, DI BALIK PINTU SERV"
+        },
+        {
           "do": "ghost",
+          "dur": 1.3,
+          "emo": "normal",
           "variant": "sundel_bolong_merah",
           "at": "right",
-          "dur": 1.3,
-          "size": 0.68
+          "mood": "spooky",
+          "size": 0.68,
+          "reactors": []
         },
         {
           "do": "wait",
-          "dur": 2.6
+          "dur": 2.6,
+          "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal"
         }
       ],
       "face_rest": "scared"
     }
   ],
   "id": "ep21",
-  "status": "voiced",
+  "status": "held",
   "final": true,
   "arc": {
     "id": "arc_rs",
@@ -1035,5 +1064,10 @@
   "cliffhanger": "Bayu, Iqbal, Nicol dan Suzuki menunggu di luar satu pintu sebelum memasuki rumah sakit bersama. Udin masih hilang.",
   "story_revision": "rescue-bridge-v1-bayu-21",
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "thumb_layout": 0,
+  "held_reasons": [
+    "sc5 vanish: Characters Iqbal and an extra character appear at 197.6s without any establishing entry or continuity from the earlier frames where they were missing.",
+    "sc10 action_mismatch: Action direction states Sundel Bolong Merah guards the locked iron locker, but the ghost is completely missing from the frame."
+  ]
 }
