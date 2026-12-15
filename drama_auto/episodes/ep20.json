@@ -232,10 +232,10 @@
       "lines": [
         {
           "who": "hantu_dokter",
-          "text": "Pasien ranjang tiga... kenapa... berisik... saat... visite?",
+          "text": "Pasien ranjang tiga, kenapa berisik saat visite?",
           "emo": "angry",
           "gesture": "point_r",
-          "dir": "Suara dokter tua, rendah dan dingin. Ucapkan sebagai satu teguran yang utuh; tahan sejenak setelah 'ranjang tiga', lanjut tanpa memotong setiap kata.",
+          "dir": "Tegur pasien seperti dokter sungguhan, suara rendah dan dingin. Ambil satu napas sebelum mulai, lalu ucapkan pertanyaannya lancar dalam satu tarikan tanpa jeda di tengah.",
           "sfx": "ghost_reveal",
           "enter": true,
           "exit": false
@@ -342,10 +342,10 @@
         },
         {
           "who": "hantu_dokter",
-          "text": "Semua yang di sini... pasien. Semua... perlu... OPERASI!",
+          "text": "Semua yang di sini pasien. Semua perlu operasi!",
           "emo": "angry",
           "gesture": "both_out",
-          "dir": "Awali dengan tenang dan berbobot, naikkan tekanan secara bertahap lalu serukan 'operasi' pendek dan jelas, dengan tenaga asli tanpa suara mesin.",
+          "dir": "Kalimat pertama rendah dan tenang. Kalimat kedua mengeras sedikit demi sedikit seperti ancaman; ucapkan 'perlu operasi' nyambung, jelas, tanpa teriak melengking.",
           "sfx": "sting",
           "enter": false,
           "exit": false,
@@ -498,7 +498,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1100.0,
+          "distance": 1100,
           "with": [
             "iqbal"
           ]
@@ -590,7 +590,7 @@
           "text": "Terima kasih sudah kasih arah, Sus. Bagian pemeriksaannya kami lewati dulu.",
           "emo": "worried",
           "gesture": "both_out",
-          "dir": "Natural, jelas, dengan jeda singkat saat berpindah gagasan.",
+          "dir": "Iqbal sungkan dan mau cepat pergi. Awali berterima kasih dengan tulus, lalu naikkan sedikit nada karena gugup saat menolak diperiksa. Ucapkan kedua frasa utuh dengan jeda wajar.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -680,7 +680,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "right",
-          "distance": 1000.0,
+          "distance": 1000,
           "with": [
             "iqbal"
           ]
@@ -916,7 +916,7 @@
           "text": "Din? Ini bukan waktunya ngumpet. Jawab sekali aja.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Ngobrol Indonesia alami, satu kalimat utuh dan jeda singkat pada tanda baca.",
+          "dir": "Mulai dengan panggilan 'Din?' yang jelas dan bersuara, bukan bisik dari jauh. Jeda pendek sesudah panggilan, lalu bujuk teman yang hilang dengan nada cemas dan dekat.",
           "sfx": "",
           "enter": false,
           "exit": false
