@@ -188,6 +188,21 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                            text=ep["recap"].upper()[:60], music=first_track or None))
     for si, sc in enumerate(ep["scenes"]):
         silent = sc.get("kind") == "silent"
+        flashes = {}
+        if "flashlight_only" in sc:
+            config = sc["flashlight_only"]
+            lines = sc.get("lines", [])
+            if (sc["set"] != "rs_lorong" or silent or sc.get("rail_camera") or sc.get("ride")
+                    or sc.get("card") or not isinstance(config, list) or not 1 <= len(config) <= 2):
+                raise ValueError("Flashlight-only lighting requires a plain dialogue corridor scene")
+            for cue in config:
+                if not isinstance(cue, dict) or set(cue) != {"after", "who", "device"}:
+                    raise ValueError("Invalid flashlight cue")
+                i, who, device = cue["after"], cue["who"], cue["device"]
+                if (type(i) is not int or not 0 <= i < len(lines) or i in flashes
+                        or who not in sc["cast"] or lines[i]["who"] != who or device not in ("torch", "phone")):
+                    raise ValueError("Invalid flashlight cue timing or holder")
+                flashes[i] = (who, device)
         if silent:
             import drama_rig as R
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
@@ -386,6 +401,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 off = -260 if pos[c] < 960 else 2180
                 occ[c] = off
                 beats += [("cam", "wide"), ("walk", c, off, 1.6, False)]
+            if li in flashes:
+                holder, device = flashes[li]
+                g, prop = ("point_r", "senter") if device == "torch" else ("phone_low", "phone")
+                beats.extend([("set", holder, {"gesture": g, "prop": prop}),
+                              ("fx", "flashlight_on", holder, 0.1, {"device": device}),
+                              ("wait", 0.9 if device == "torch" else 1.7)])
             prev = c
         travel = [b for b in beats if b[0] == "travel_card"]
         beats = [b for b in beats if b[0] != "travel_card"]
@@ -402,6 +423,17 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if flashes:
+            scn["flashlight_only"] = True
+            scn["hard_cut"] = True
+        if "outage_lights" in sc:
+            lights = sc["outage_lights"]
+            if (sc["set"] not in ("rs_lorong", "rs_kamar_mayat") or flashes or sc.get("ride")
+                    or not isinstance(lights, dict) or not lights or not set(lights) <= set(actors)
+                    or any(device not in ("torch", "phone") for device in lights.values())):
+                raise ValueError("Invalid portable lights for an unpowered hospital scene")
+            scn["outage_lights"] = dict(lights)
+            scn["hard_cut"] = True
         if "rail_camera" in sc:
             rail = sc["rail_camera"]
             if (sc["set"] != "rs_lorong" or not silent or sc.get("ride")

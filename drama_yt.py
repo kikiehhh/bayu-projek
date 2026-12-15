@@ -260,6 +260,12 @@ def compile_episode(ep):
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
                  face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
                  rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
+        if sc.get("flashlight_only"):
+            S["flashlight_only"] = True
+        if sc.get("outage_lights"):
+            S["outage_lights"] = sc["outage_lights"]
+            S["fx"].extend(dict(kind="flashlight_on", target=who, t0=t, t1=t + 0.1, p={"device": device})
+                           for who, device in sc["outage_lights"].items())
         if sc.get("rail_camera"):
             S["rail_camera"] = sc["rail_camera"]
         room = ROOM.get(sc["bg"], "indoor")
@@ -427,8 +433,8 @@ def ghost_reveals(scenes):
     jitter, dropped frames) with a creepy reveal sting. Returns extra sfx; adds a 'ghost_glitch' fx."""
     out = []
     for i, S in enumerate(scenes):
-        if S.get("kind") != "scene":
-            continue
+        if S.get("kind") != "scene" or S.get("flashlight_only") or S.get("outage_lights"):
+            continue  # darkness reveals are controlled by actual beam coverage, not actor arrival
         prev = scenes[i - 1] if i else None
         for g in [c for c in S["actors"] if c in GHOST_IDS and c != "ara_hantu"]:
             if prev is not None and prev.get("kind") == "scene" and g in prev["actors"]:
@@ -1467,6 +1473,44 @@ def apply_grade(fr, S, cam, states, anchors):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
+    """Black outside the physical lights; no ambient lamp, logo or post overlay."""
+    active = [(cue, anchors[cue["target"]]["hand_r"])
+              for cue in S["fx"] if cue["kind"] == "flashlight_on" and cue["t0"] <= t < S["t1"]
+              and "hand_r" in anchors.get(cue["target"], {})]
+    if not active:
+        return (fr.point(lambda x: round(x * ambient)).convert("RGB")
+                if ambient else Image.new("RGB", fr.size))
+    w, h = fr.size
+    yy, xx = np.ogrid[0:h:4, 0:w:4]
+    rgb_light = np.full(((h + 3) // 4, (w + 3) // 4, 3), ambient, np.float32)
+    for cue, (hx, hy) in active:
+        torch = cue["p"]["device"] == "torch"
+        age = t - cue["t0"]
+        theta = (0.17 if torch else 0.26) + (0.08 if torch else 0.045) * math.sin(age * 1.48)
+        hx += (15 if torch else 6) * zoom
+        hy -= (1 if torch else 11) * zoom
+        dx, dy = xx - hx, yy - hy
+        along = dx * math.cos(theta) + dy * math.sin(theta)
+        across = abs(-dx * math.sin(theta) + dy * math.cos(theta))
+        dist = np.hypot(dx, dy)
+        spread = 0.31 if torch else 0.51
+        reach = (1570 if torch else 880) * zoom
+        cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
+        radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
+        m = (along > 0) * cone * radial * (1.19 if torch else 0.97)
+        tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
+        rgb_light += m[..., None] * tint
+    illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
+    scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
+    if ghost_layer is not None:
+        ghost = np.asarray(ghost_layer, dtype=np.float32)
+        lit_mask = np.clip((illumination.max(axis=2, keepdims=True) - ambient) * 3.2, 0, 1)
+        alpha = ghost[:, :, 3:] / 255 * lit_mask
+        scene = scene * (1 - alpha) + ghost[:, :, :3] * alpha
+    return Image.fromarray(np.clip(scene * illumination, 0, 255).astype(np.uint8))
+
+
 def _draw_glitch(fr, ident, ppu, sx, sy, st, u, t):
     """Flicker/glitch-in: random dropped frames, horizontal jitter, red/cyan channel split and slice tearing."""
     k = int(t * 30)
@@ -1593,12 +1637,28 @@ def render_scene(t, S, info=None):
         fr = fr.convert("RGB")
     anchors = {}
     states = {}
+    powerless = S.get("flashlight_only") or S.get("outage_lights")
+    ghost_layer = None
     for y, typ, ident, st, x in items:
         if typ == "p":
             draw_prop_world(fr, S, ident, t, cam)
             continue
         sx, sy = (x - cx) * z + W / 2, (y - cy) * z + H / 2
         if sx < -600 * z or sx > W + 600 * z:
+            continue
+        device = (S.get("outage_lights") or {}).get(ident)
+        if device:
+            st = dict(st)
+            g = "point_r" if device == "torch" else "phone_low"
+            st["hands"] = (R.GESTURES[g][0], st["hands"][1])
+            st["arm_free"] = (False, st["arm_free"][1])
+            st["prop"] = "senter" if device == "torch" else "phone"
+        if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
+            if ghost_layer is None:
+                ghost_layer = Image.new("RGBA", fr.size)
+            actor = S["actors"][ident]
+            scale = 1.0 if actor.get("view") else float(actor.get("scale") or 1.0)
+            R.draw_character(ghost_layer, ident, round(PPU * z * scale, 2), sx, sy, st)
             continue
         gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
         if gl is not None:
@@ -1615,7 +1675,13 @@ def render_scene(t, S, info=None):
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
             fast = True
-    if S.get("grade"):
+    if S.get("flashlight_only"):
+        if info is not None:
+            info["fast"] = False
+        return light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer)
+    if S.get("outage_lights"):
+        fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer)
+    elif S.get("grade"):
         fr = apply_grade(fr, S, cam, states, anchors)
     fr = post_cam(fr, post)
     if post[0] > 1.0005:
@@ -1689,13 +1755,15 @@ def render_frame(i):
             bersambung(fr, (t - fb["t0"]) / (fb["t1"] - fb["t0"]))
     # scene transition wipe
     for a, b in zip(_EP["scenes"], _EP["scenes"][1:]):
-        if a["kind"] == "scene" and b["kind"] == "scene" and abs(t - b["t0"]) < 0.22 and not a.get("hard_cut"):
+        if (a["kind"] == "scene" and b["kind"] == "scene" and abs(t - b["t0"]) < 0.22
+                and not a.get("hard_cut") and not a.get("flashlight_only") and not b.get("flashlight_only")):
             u = (t - (b["t0"] - 0.22)) / 0.44
             d = ImageDraw.Draw(fr)
             x = -W * 0.3 + u * (W * 1.6)
             d.polygon([(x - 700, 0), (x + 300, 0), (x + 700, H), (x - 300, H)], fill=(255, 214, 70), outline=(20, 16, 18), width=10)
             _outlined_text(d, (x, H / 2), (_EP.get("meta") or {}).get("logo", "GANG KENARI"), _font(FONT_T, 90), (220, 50, 50), 6)
-    draw_channel_wm(fr)
+    if not S.get("flashlight_only"):
+        draw_channel_wm(fr)
     return fr.tobytes()
 
 
