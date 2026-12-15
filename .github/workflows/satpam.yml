@@ -66,21 +66,6 @@ jobs:
           GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 != '' && 'set' || '' }}
           GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 != '' && 'set' || '' }}
           GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 != '' && 'set' || '' }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'set' || '' }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 != '' && 'set' || '' }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 != '' && 'set' || '' }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 != '' && 'set' || '' }}
-          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 != '' && 'set' || '' }}
-          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 != '' && 'set' || '' }}
-          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 != '' && 'set' || '' }}
-          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 != '' && 'set' || '' }}
-          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 != '' && 'set' || '' }}
-          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 != '' && 'set' || '' }}
-          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 != '' && 'set' || '' }}
-          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 != '' && 'set' || '' }}
-          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 != '' && 'set' || '' }}
-          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 != '' && 'set' || '' }}
-          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 != '' && 'set' || '' }}
         run: |
           set -euo pipefail
           # Production-only wake for a real revision of an unpublished held episode.
