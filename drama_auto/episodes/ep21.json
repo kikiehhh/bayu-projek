@@ -1050,7 +1050,7 @@
     }
   ],
   "id": "ep21",
-  "status": "voiced",
+  "status": "held",
   "final": true,
   "arc": {
     "id": "arc_rs",
@@ -1067,7 +1067,7 @@
   "voice_low_asr": [],
   "thumb_layout": 0,
   "held_reasons": [
-    "sc5 vanish: Characters Iqbal and an extra character appear at 197.6s without any establishing entry or continuity from the earlier frames where they were missing.",
-    "sc10 action_mismatch: Action direction states Sundel Bolong Merah guards the locked iron locker, but the ghost is completely missing from the frame."
+    "sc5 teleport: Iqbal is missing from the scene entirely in frames 181.4s and 189.9s despite being part of the cast moving together from the parking lot, and suddenly new characters ",
+    "sc6 action_mismatch: The action/prop direction states 'Nicol narik order malam sebelum jemput pelanggan. Bayu melambaikan tangan di pinggir jalan dari shot sebelumnya. Dari shot mo"
   ]
 }
