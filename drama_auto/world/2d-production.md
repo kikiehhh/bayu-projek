@@ -7,3 +7,7 @@ Dua set menggunakan peta yang sama pada setiap penggunaan ulang: `diamond-map.js
 - Jika satu trio bersama, rapatkan tanpa tumpang tindih; posisi, tokoh, dan arah harus konsisten. Reaksi takut tidak kembali senyum saat dialog berhenti. Saat seram, utamakan bunyi dan reaksi, lalu dialog pendek jika ada informasi baru.
 - Jaga brankar, kursi roda, tiang infus dan alat lama tetap di sisi jalur yang sama. Jangan pindahkan properti, tokoh, atau pintu antarshot tanpa alasan dalam cerita.
 - Peta hanya memberi konteks lokasi dan arah untuk penulis. Renderer hanya berpindah sesuai naskah yang secara eksplisit memilihnya; semua episode dan Shorts tetap melewati QA asli sebelum tayang.
+
+## Arahan terbaru
+
+Lihat [Panduan 2D + POV singkat](hybrid-production.md). 2D tetap utama; POV 3D hanya selingan. Batas teknis `rail_camera` di atas tetap berlaku.
