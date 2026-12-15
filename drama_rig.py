@@ -1847,7 +1847,10 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
     # shoulders / back of the shirt
     top = ch["top_c"]
     sh = Cv(-30, -8, 30, 28, kk)
-    outline = [(-18, 2), (-22, 16), (-10, 22), (10, 22), (22, 16), (18, 2), (8, -2), (-8, -2)]
+    # Match shoulders to the main torso without changing the lower hem.
+    shoulder_edge = 21.5 if relaxed else 18.0
+    outline = [(-shoulder_edge, 2), (-22, 16), (-10, 22), (10, 22),
+               (22, 16), (shoulder_edge, 2), (8, -2), (-8, -2)]
     sh.poly([(x * rear_width, y) for x, y in outline], top, INK, 0.55)
     sh.rrect(-8 * rear_width, -2, 8 * rear_width, 4, 2, shade(top, 0.8), INK, 0.35)  # collar from behind
     shim, spv = sh.finish(outline=0.8, pivot=(0, 0))
