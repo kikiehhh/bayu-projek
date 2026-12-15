@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Satpam (guard) for one production workflow - runs every 10 minutes on GitHub, needs no box / Loki.
+"""Satpam (guard) for one production workflow - runs right after each production run
+(workflow_run) and every 10 minutes as fallback, needs no box / Loki.
 
 1. A run of the workflow stuck longer than --stuck-min minutes -> cancel it, then dispatch a fresh one.
 2. Nothing running/queued and the last production run FAILED -> re-dispatch (max --max-retries in 3 hours).
@@ -129,7 +130,7 @@ def reserve_counts(tag, published_json):
             shorts += 1
         elif f"{eid}_marks.json" in files and (pub_path.parent / "episodes" / f"{eid}.json").is_file():
             refillable += 1
-    short_target = min(5, int(cfg.get("max_short_backlog", 10)))
+    short_target = int(cfg.get("max_short_backlog", 10))
     return full, shorts, refillable, short_target
 
 
