@@ -25,7 +25,7 @@ SUZUKI_TRACKS = {
     "dj_terompet_goyang", "dj_nanana_ngaco", "dj_funkot_jedag",
     "dj_funkot_kentongan", "dj_funkot_sirene",
 }
-BEDS = {"lorong-senyap-loop", "napas-dinding-loop", "kejaran-loop", "hujan-di-balik-kaca"}
+BEDS = {"lorong-senyap-loop", "napas-dinding-loop", "kejaran-loop"}
 REAL_THREAT = re.compile(r"\b(?:ngesot|hantu|arwah|mencekam|dibuntuti|mengintai|dikejar)\b", re.I)
 # Keep the exact owner-approved master, not a new encode of the composition.
 APPROVED_SCORE = "lorong-nada-gesek"
@@ -42,26 +42,7 @@ SCORE_RESERVES = {
 SCORE_NAMES = {APPROVED_SCORE, "padam-lorong-besi"} | set(SCORE_FEATURE.values()) | {name for bank in SCORE_RESERVES.values() for name in bank}
 
 
-def _storm_sound(name, sr):
-    from scipy.signal import butter, sosfilt
-    rain = name == "hujan-di-balik-kaca"
-    rng = np.random.default_rng(7442 if rain else 79263)
-    t = np.arange(round(sr*(8 if rain else 2.5))) / sr
-    band = (370, 2250) if rain else (27, 124)
-    sos = butter(2, band, btype="bandpass", fs=sr, output="sos")
-    noise = sosfilt(sos, rng.normal(0, 1, (len(t), 2)), axis=0)
-    if rain:
-        env = .85 + .15*np.cos(2*np.pi*.25*t)
-    else:
-        env = np.minimum(1, 6*t)*np.exp(-1.9*t)*(1 + .26*np.sin(2*np.pi*3.1*t))
-    # Seamless quiet bed at boundaries, and a closed tail for the thunder one-shot.
-    env *= np.minimum(1, 18*t)*np.minimum(1, 18*(t[-1] - t))
-    return (.46*noise*env[:, None]/max(.001, np.abs(noise).max())).astype(np.float32)
-
-
 def palette(name, sr):
-    if name in {"hujan-di-balik-kaca", "guntur-jauh-rs"}:
-        return _storm_sound(name, sr)
     if name == APPROVED_SCORE:
         try:
             data = APPROVED_MP3.read_bytes()
@@ -228,11 +209,6 @@ def plan(epc):
 
     def add(name, start, end, gain, role, pan=0):
         if end > start:
-            if name == "hujan-di-balik-kaca":
-                prior = next((row for row in reversed(events) if row["name"] == name), None)
-                if prior and abs(prior["t1"] - start) < 1e-5 and prior["gain"] == gain:
-                    prior["t1"] = end
-                    return
             events.append(dict(name=name, t0=start, t1=end, gain=gain, role=role, pan=pan))
 
     for scene_idx, sc in enumerate(epc["scenes"]):
@@ -246,14 +222,6 @@ def plan(epc):
         gl = [f["t0"] for f in supernatural_fx(sc) if f["kind"] == "ghost_glitch"]
         tension = horror_scene(sc)
         running = bool(sc.get("runs")) and tension
-        if sc.get("storm_weather"):
-            add("hujan-di-balik-kaca", start, end, .46 if sc.get("storm_exterior") else .19, "bed")
-            pulses = list(sc.get("storm_pulses", []))
-            if sc.get("storm_glimpse"):
-                pulses.append(sc["storm_glimpse"])
-            for _, lightning_end in pulses:
-                thunder = lightning_end + .13
-                add("guntur-jauh-rs", thunder, min(end, thunder + 2.5), .66, "foley", -.20)
         if tension and sc.get("flashlight_only"):
             ignition = min((f["t0"] for f in sc.get("fx", []) if f["kind"] == "flashlight_on"
                             and start <= f["t0"] < end), default=end)

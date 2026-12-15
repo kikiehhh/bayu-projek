@@ -190,8 +190,7 @@
         "nicol": 1020,
         "suzuki": 1370,
         "bayu": 520
-      },
-      "storm_weather": true
+      }
     },
     {
       "set": "rs_lobi",
@@ -239,8 +238,7 @@
         "nicol": 640,
         "suzuki": 1220
       },
-      "action": "Ambang yang sama setelah mereka berada di luar: Suzuki menyeberang ke sisi kanan lobi, Nicol masuk dari jalur yang sama setelah Suzuki. Bayu dan Iqbal masih menunggu giliran di luar frame.",
-      "storm_weather": true
+      "action": "Ambang yang sama setelah mereka berada di luar: Suzuki menyeberang ke sisi kanan lobi, Nicol masuk dari jalur yang sama setelah Suzuki. Bayu dan Iqbal masih menunggu giliran di luar frame."
     },
     {
       "set": "rs_lobi",
@@ -288,8 +286,7 @@
         "bayu": 640,
         "iqbal": 1220
       },
-      "action": "Potong tetap pada ambang pintu yang sama. Bayu dan Iqbal menyusul masuk ke lobi. Suzuki dan Nicol sudah berada di sisi dalam, di luar sudut kamera.",
-      "storm_weather": true
+      "action": "Potong tetap pada ambang pintu yang sama. Bayu dan Iqbal menyusul masuk ke lobi. Suzuki dan Nicol sudah berada di sisi dalam, di luar sudut kamera."
     },
     {
       "set": "rs_lobi",
@@ -460,8 +457,7 @@
           "dur": 1.2,
           "wait": true
         }
-      ],
-      "storm_weather": true
+      ]
     },
     {
       "set": "rs_lorong",
@@ -520,8 +516,7 @@
         "follow": "iqbal",
         "zoom": 1.22
       },
-      "face_rest": "worried",
-      "storm_weather": true
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -597,9 +592,8 @@
           "device": "phone"
         }
       ],
-      "action": "Tepat setelah mereka berhenti di lorong, listrik padam. Layar benar-benar hitam saat dua tokoh pertama bicara dan Bayu tersandung tanpa terlihat. Setelah Iqbal selesai mengucapkan kalimat ketiganya, senter genggam Iqbal menyorot jauh ke depan menyusuri lorong, dengan pancaran dua kali lebih lebar daripada sorot senter Iqbal sebelumnya, tetap panjang dan terarah. Setelah Bayu selesai dengan kalimat keempat, LED HP Bayu menambah sorotan yang lebih pendek dan lebar. Di luar sorot tetap hitam. Listrik tidak menyala kembali. Para tokoh terus membawa sumber cahaya masing-masing sampai ke kamar mayat. Saat sorot mulai bisa membuka wajah, mata mereka membesar, bahu menegang, napas pendek; tidak tersenyum. Bayu sempat tersentak ketika kesandung, lalu menahan suara.",
-      "iqbal_wide_torch": true,
-      "storm_weather": true
+      "action": "Tepat setelah mereka berhenti di lorong, listrik padam. Layar benar-benar hitam saat dua tokoh pertama bicara dan Bayu tersandung tanpa terlihat. Setelah Iqbal selesai mengucapkan kalimat ketiganya, senter genggam Iqbal menyorot jauh ke depan menyusuri lorong, dengan pancaran dua kali lebih lebar daripada sorot Iqbal sebelumnya, tetap panjang dan terarah. Setelah Bayu selesai dengan kalimat keempat, LED HP Bayu menambah sorotan yang lebih pendek dan lebar. Di luar sorot tetap hitam. Listrik tidak menyala kembali. Para tokoh terus membawa sumber cahaya masing-masing sampai ke kamar mayat. Saat sorot mulai bisa membuka wajah, mata mereka membesar, bahu menegang, napas pendek; tidak tersenyum. Bayu sempat tersentak ketika kesandung, lalu menahan suara.",
+      "iqbal_wide_torch": true
     },
     {
       "set": "rs_lorong",
@@ -769,11 +763,9 @@
         "suzuki": "torch",
         "iqbal": "torch"
       },
-      "action": "Lorong tetap padam. Bayu dan Iqbal memakai lampu mereka dari sebelumnya; Suzuki menyusul dengan senter genggam, menunjuk arah papan bangsal. Hujan terdengar teredam dari luar, dengan gurat air di kaca. Sekali saja, kilat dingin dari luar menerangi sisi kiri di belakang siaga mereka selama sekitar seperempat detik. Pocong Merah terlihat hanya oleh penonton di sudut jauh, lalu lenyap saat cahaya surut. Semua tetap menghadap arah semula dan tak melihatnya; lampu gedung tetap mati.",
+      "action": "Lorong tetap padam. Bayu dan Iqbal memakai lampu mereka dari sebelumnya; Suzuki menyusul dengan senter genggam, menunjuk arah papan bangsal.",
       "face_rest": "worried",
-      "iqbal_wide_torch": true,
-      "storm_glimpse": true,
-      "storm_weather": true
+      "iqbal_wide_torch": true
     },
     {
       "set": "rs_kamar_mayat",
@@ -827,8 +819,7 @@
         "iqbal": "torch"
       },
       "face_rest": "scared",
-      "iqbal_wide_torch": true,
-      "storm_weather": true
+      "iqbal_wide_torch": true
     },
     {
       "set": "rs_kamar_mayat",
@@ -999,8 +990,7 @@
       },
       "action": " Kamar mayat tetap padam. Nicol menyusul tapi HP-nya lowbat dan senternya tidak menyala. Suzuki berjaga di lorong, tidak muncul tiba-tiba di ruangan.",
       "face_rest": "worried",
-      "iqbal_wide_torch": true,
-      "storm_weather": true
+      "iqbal_wide_torch": true
     }
   ],
   "story_revision": "rescue-crossover-v1-bayu-1"
