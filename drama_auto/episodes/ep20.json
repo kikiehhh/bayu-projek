@@ -498,7 +498,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "left",
-          "distance": 1100,
+          "distance": 1100.0,
           "with": [
             "iqbal"
           ]
@@ -680,7 +680,7 @@
           "who": "bayu",
           "emo": "scared",
           "direction": "right",
-          "distance": 1000,
+          "distance": 1000.0,
           "with": [
             "iqbal"
           ]
@@ -1126,7 +1126,7 @@
     }
   ],
   "id": "ep20",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1140,7 +1140,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 5 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ],
   "story_revision": "rescue-bridge-v1-bayu-20",
   "thumb_layout": 1
