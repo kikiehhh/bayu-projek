@@ -670,7 +670,7 @@
     {
       "id": "ep20",
       "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "iqbal",
@@ -701,7 +701,9 @@
         "title": "Uji Nyali Rumah Sakit Harapan Kota",
         "index": 4,
         "total": 5
-      }
+      },
+      "public_episode": 18,
+      "url": "https://youtu.be/uqlEfHAQTiw"
     }
   ]
 }
