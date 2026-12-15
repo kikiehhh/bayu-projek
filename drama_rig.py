@@ -1691,7 +1691,7 @@ def _wheel_pov_layout(hip_x, hip_y, steer=0.0, *, offset_x=-8.0, offset_y=-11.0)
     return wcx, wcy, rx, ry, grips
 
 
-def _rear_rest_arms(ch, hip_y, st):
+def _rear_rest_arms(ch, hip_y, st, width=1.0):
     """Projected arms at the rear silhouette, independent of front IK targets."""
     pose = st.get("pose", "stand")
     moving = pose in ("walk", "run")
@@ -1704,8 +1704,8 @@ def _rear_rest_arms(ch, hip_y, st):
     shoulder = min(14.5, max(12.5, 13.5 * float(ch.get("width", 1.0))))
     reach = 19.0 if pose == "sit" else 26.0
     sy = hip_y - 28.0
-    return [(side * shoulder, sy + 7.0, side * (23.0 + 0.20 * side * swing), sy + reach * 0.52,
-             side * (25.0 + 0.24 * side * swing), sy + reach + side * swing)
+    return [(width * side * shoulder, sy + 7.0, width * side * (23.0 + 0.20 * side * swing), sy + reach * 0.52,
+             width * side * (25.0 + 0.24 * side * swing), sy + reach + side * swing)
             for side in (1, -1)]
 
 
@@ -1832,7 +1832,10 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
 
     # Relaxed rear arms sit behind the shirt so it occludes their roots.
     # The driver, grab, props and authored gestures keep their existing layers.
-    resting_arms = _rear_rest_arms(ch, hip_y, st) if _rear_use_rest_arms(st) else ()
+    relaxed = _rear_use_rest_arms(st)
+    # Only the relaxed rear silhouette is slimmer; keep Udin visibly broader.
+    rear_width = (0.95 if cid == "udin" else 0.90) if relaxed else 1.0
+    resting_arms = _rear_rest_arms(ch, hip_y, st, rear_width) if relaxed else ()
     for sx, sy, ex, ey, wx, wy in resting_arms:
         upper = arm_seg_sprite(cid, kk, "upper", round(math.hypot(ex - sx, ey - sy), 1))
         fore = arm_seg_sprite(cid, kk, "fore", round(math.hypot(wx - ex, wy - ey), 1))
@@ -1844,8 +1847,9 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
     # shoulders / back of the shirt
     top = ch["top_c"]
     sh = Cv(-30, -8, 30, 28, kk)
-    sh.poly([(-18, 2), (-22, 16), (-10, 22), (10, 22), (22, 16), (18, 2), (8, -2), (-8, -2)], top, INK, 0.55)
-    sh.rrect(-8, -2, 8, 4, 2, shade(top, 0.8), INK, 0.35)  # collar from behind
+    outline = [(-18, 2), (-22, 16), (-10, 22), (10, 22), (22, 16), (18, 2), (8, -2), (-8, -2)]
+    sh.poly([(x * rear_width, y) for x, y in outline], top, INK, 0.55)
+    sh.rrect(-8 * rear_width, -2, 8 * rear_width, 4, 2, shade(top, 0.8), INK, 0.35)  # collar from behind
     shim, spv = sh.finish(outline=0.8, pivot=(0, 0))
     _paste_rot(frame, shim, spv, lean, S(hip_x, hip_y - 28))
     if face_mode:
