@@ -96,21 +96,21 @@
     "cid": "iqbal"
   },
   "line_4bdeba5d7008520d.wav": {
-    "sha": "0ad127c3125ed035",
+    "sha": "671ee1b53bf43973",
     "ok": true,
     "score": 0.86,
     "cid": "hantu_dokter"
   },
   "line_98de0a6858167c16.wav": {
-    "sha": "53f4fdc30b44b1ed",
+    "sha": "e417d263d21d77fd",
     "ok": true,
     "score": 1.0,
     "cid": "hantu_dokter"
   },
   "line_4cf102bf5f86a272.wav": {
-    "sha": "96d052ad9ce3f7db",
+    "sha": "cd3c00d07b2e0114",
     "ok": true,
-    "score": 1.0,
+    "score": 0.84,
     "cid": "hantu_dokter"
   },
   "line_828443e0c37f14ec.wav": {
@@ -330,9 +330,9 @@
     "cid": "bayu"
   },
   "line_e19f99d510272949.wav": {
-    "sha": "04b35abfb4e3c77e",
+    "sha": "c2550e1327735e93",
     "ok": true,
-    "score": 0.93,
+    "score": 1.0,
     "cid": "bayu"
   },
   "line_5a7be8aa72007cb2.wav": {

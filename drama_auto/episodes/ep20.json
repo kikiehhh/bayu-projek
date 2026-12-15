@@ -1122,7 +1122,7 @@
     }
   ],
   "id": "ep20",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "arc": {
     "id": "arc_rs",
@@ -1136,7 +1136,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "sc8 action_mismatch: Direction states 'Tidak ada Udin di shot ini', but Udin appears on screen in the final frame."
+    "sc2 teleport: Udin suddenly appears standing alone next to the ghost doctor at 156.4s without any transition, while Bayu and Iqbal from the previous frame (150.5s) vanish entirely."
   ],
   "story_revision": "rescue-bridge-v1-bayu-20",
   "thumb_layout": 1
