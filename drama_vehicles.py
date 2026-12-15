@@ -18,7 +18,7 @@ import math
 import re
 from functools import lru_cache
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import drama_vehicles_art as A
 
@@ -418,6 +418,29 @@ def road_bg(size, t, speed_cm_s, ppc, night=False, horizon=0.60, kind="jalan"):
     return im
 
 
+def _nicol_headlamp(road, ox, ground_y, ppc):
+    """Low, soft headlight from the actual front lens of Nicol's scooter."""
+    lens_x = ox + (A.MOTOR_GEOM["ojol"]["wb"] - 4.0) * ppc
+    lens_y = ground_y - 96 * ppc
+    left = max(0, math.floor(lens_x - 22 * ppc))
+    top = max(0, math.floor(lens_y - 27 * ppc))
+    right = min(road.width, math.ceil(lens_x + 258 * ppc))
+    bottom = min(road.height, math.ceil(ground_y + 29 * ppc))
+    if right <= left or bottom <= top:
+        return
+    mask = Image.new("L", (right-left, bottom-top))
+    d = ImageDraw.Draw(mask)
+    def pt(x, y):
+        return (lens_x + x*ppc-left, lens_y + y*ppc-top)
+    # Narrow throw angles gently down, not into the sky or Nicol's face.
+    d.polygon([pt(0, -2), pt(178, 33), pt(233, 99), pt(0, 5)], fill=26)
+    d.polygon([pt(0, -2), pt(102, 19), pt(138, 48), pt(0, 5)], fill=39)
+    d.ellipse([pt(113, 80), pt(232, 105)], fill=49)
+    d.ellipse([pt(-6, -7), pt(12, 8)], fill=72)
+    road.paste((255, 234, 172), (left, top, right, bottom),
+               mask.filter(ImageFilter.GaussianBlur(max(1.0, 4.3*ppc))))
+
+
 def ride_frame(vid, riders, t, speed_cm_s=520.0, size=(1920, 1080), ppc=3.0, night=False, x_px=None, ground=0.72, flip=False):
     """One frame of a vehicle riding along: wheels roll with the road, background scrolls, pedals turn."""
     W_, H_ = size
@@ -428,6 +451,9 @@ def ride_frame(vid, riders, t, speed_cm_s=520.0, size=(1920, 1080), ppc=3.0, nig
     back, front, org = _draw_c(vid, round(ang / 2.0) * 2.0, ppc, night)
     bw, bh = back.size
     ox = x_px if x_px is not None else int((W_ - bw) / 2 + org[0])
+    driver = (riders or {}).get("pengemudi")
+    if night and _fam(vid) == "ojol" and driver in {"nicol", "nicol_ojol"}:
+        _nicol_headlamp(bgr, ox, gyf, ppc)
     # little suspension bob (wheels stay on the ground, body + riders move together in-sprite is skipped: contact stays exact)
     img, info = compose(vid, riders, ang, ppc, bg=bgr, night=night, origin=(ox, gyf))
     # compose() cropped from bgr around origin and returns just the sprite window -> paste into the full frame
