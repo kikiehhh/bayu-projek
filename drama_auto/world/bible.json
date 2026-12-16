@@ -343,14 +343,14 @@
  "characters": {
   "bayu": {
    "memory": [
-    "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
     "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
     "Punya partner konten baru, Udin, yang selalu ketiduran.",
     "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua.",
     "Minta hantu menunggu karena live-nya mati, dan hantunya mau.",
     "Hantu gedung tua jadi subscriber ke sembilan belas.",
     "Pura-pura berani demi penonton, lalu kabur paling depan.",
-    "Terakhir melihat Udin dekat laci baja sebelum lampu meredup."
+    "Terakhir melihat Udin dekat laci baja sebelum lampu meredup.",
+    "Meminta bantuan Nicol dan Suzuki setelah Udin hilang, berhenti merekam."
    ],
    "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
    "fears": "Bu Darmi dan sapu ijuknya",
@@ -475,7 +475,8 @@
    "memory": [
     "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti.",
     "Menjemput Bayu dan Udin dari gedung tua; jadi sopir langganan.",
-    "Kelewatan menjemput lalu mundur; menurunkan Nicol di polres."
+    "Kelewatan menjemput lalu mundur; menurunkan Nicol di polres.",
+    "Janjian jemput malam itu; setelah mendengar kabar Udin, ikut mencari."
    ],
    "wants": "jadi DJ jalanan paling terkenal se-Konoha",
    "fears": "angkotnya mogok di tengah lagu",
@@ -570,7 +571,8 @@
   "nicol": {
    "memory": [
     "Kenalan dengan Bayu dan Iqbal di pos; lupa pas foto latar merah untuk SKCK.",
-    "Berpesan pada Bayu, Udin dan Iqbal untuk hati-hati di rumah sakit."
+    "Berpesan pada Bayu, Udin dan Iqbal untuk hati-hati di rumah sakit.",
+    "Parkir dan membatalkan order sebelum pickup untuk membantu mencari Udin."
    ],
    "wants": "",
    "fears": "",
@@ -634,7 +636,8 @@
     "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen.",
     "Merekam lagu funkot Mas Suzuki di HP.",
     "Dikejar suster ngesot; aplikasinya bunyi makin cepat.",
-    "Mendengar bunyi besi saat menatap pintu; Udin tidak menjawab setelahnya."
+    "Mendengar bunyi besi saat menatap pintu; Udin tidak menjawab setelahnya.",
+    "Takut cerita neneknya tentang kelompok ganjil; Suzuki bersedia ikut."
    ],
    "wants": "mencoba semua hal baru dan naik rank",
    "fears": "hantu, gelap, rumah sakit malam",
@@ -675,7 +678,7 @@
   "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
   "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
   "bayu|udin": "Partner konten resmi.",
-  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang.",
+  "bayu|suzuki": "Suzuki memenuhi janji jemput, lalu mendampingi pencarian.",
   "ucil|harjo": "Ucil anak Pak Harjo; Pak Harjo sering ditagih ulah Ucil sambil ngutang kopi",
   "ucil|ningsih": "Ucil anak Bu Ningsih; kena omel tiap kali jebakannya kena pembeli warung",
   "ucil|tole": "Beda gaya: Tole nendang bola sembarangan, Ucil ngerjain pakai skema. Kadang kolaborasi, sering saling sabotase",
@@ -691,7 +694,7 @@
   "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber",
   "bayu|iqbal": "Mereka sepakat tetap berdekatan sambil mencari Udin.",
   "iqbal|udin": "Sama-sama penakut; Iqbal suka menghitung, Udin suka tidur.",
-  "bayu|nicol": "Baru kenal; Bayu takut tapi pengin bikin konten, Nicol menolak direkam.",
+  "bayu|nicol": "Nicol ikut setelah mendengar kejadian dari awal.",
   "iqbal|nicol": "Iqbal hafal syarat SKCK dan memberi nomornya; Nicol diam-diam khawatir pada bocah-bocah itu.",
   "bayu|tari": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis.",
   "nicol|udin": "Abang-adik dari terminal; Udin langsung memeluknya.",
@@ -701,18 +704,6 @@
   "bayu|suster_ngesot": "Dikejar suster ngesot di lorong lantai dua."
  },
  "timeline": [
-  {
-   "ep": "ep03",
-   "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
-  },
-  {
-   "ep": "ep03",
-   "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
-  },
-  {
-   "ep": "ep04",
-   "event": "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin."
-  },
   {
    "ep": "ep04",
    "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
@@ -860,6 +851,18 @@
   {
    "ep": "ep20",
    "event": "Udin hilang tanpa terlihat Bayu atau Iqbal."
+  },
+  {
+   "ep": "ep21",
+   "event": "Bayu dan Iqbal keluar tanpa Udin."
+  },
+  {
+   "ep": "ep21",
+   "event": "Nicol membatalkan order setelah parkir dan setuju membantu."
+  },
+  {
+   "ep": "ep21",
+   "event": "Suzuki datang sesuai janji dan menambah tim menjadi empat."
   }
  ],
  "running_gags": [
@@ -885,14 +888,14 @@
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
   "subs": 26,
   "live_viewers": [
-   9,
-   13
+   13,
+   15
   ],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep20"
+  "last_ep": "ep21"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

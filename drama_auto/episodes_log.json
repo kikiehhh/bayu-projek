@@ -704,6 +704,47 @@
       },
       "public_episode": 18,
       "url": "https://youtu.be/uqlEfHAQTiw"
+    },
+    {
+      "id": "ep21",
+      "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "hantu_dokter",
+        "suster_ngesot",
+        "nicol",
+        "suzuki"
+      ],
+      "sets": [
+        "rs_kamar_mayat",
+        "rs_kamar_mayat",
+        "rs_lorong",
+        "rs_lobi",
+        "rs_parkir",
+        "jalan",
+        "jalan",
+        "jalan",
+        "jalan_angkot",
+        "rs_parkir",
+        "loker_rs"
+      ],
+      "summary": "Bayu dan Iqbal keluar dari rumah sakit tanpa Udin. Mereka menghentikan Nicol yang belum menjemput penumpang. Setelah parkir dan membatalkan order, Nicol mendengarkan kronologi dan setuju membantu. Iqbal menyebut cerita neneknya sebagai kekhawatiran; Bayu menelepon Suzuki yang memang sudah janjian menjemput. Suzuki tiba, mendengar penjelasan dan ikut. Keempatnya bersiap kembali dari luar pintu, tanpa menemukan Udin.",
+      "cliffhanger": "Bayu, Iqbal, Nicol dan Suzuki menunggu di luar satu pintu sebelum memasuki rumah sakit bersama. Udin masih hilang.",
+      "facts": [
+        "Bayu dan Iqbal keluar tanpa Udin.",
+        "Nicol parkir dan membatalkan order sebelum menjemput penumpang, lalu mendengarkan kronologi.",
+        "Iqbal menyebut cerita nenek sebagai kekhawatiran, bukan hukum tempat angker.",
+        "Suzuki sudah berjanji menjemput mereka malam itu; setelah diberi tahu, ia ikut mencari Udin.",
+        "Keempatnya masih di luar pada penutup; Udin belum ditemukan."
+      ],
+      "arc": {
+        "id": "arc_rs",
+        "title": "Uji Nyali Rumah Sakit Harapan Kota",
+        "index": 5,
+        "total": 5
+      }
     }
   ]
 }

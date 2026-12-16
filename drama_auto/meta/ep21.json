@@ -1,0 +1,32 @@
+{
+  "episode_id": "ep21",
+  "duration_s": 382.256,
+  "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali | Bayu Vlog Eps. 19",
+  "description": "Bayu dan Iqbal keluar tanpa Udin. Nicol berhenti sebelum menjemput penumpang dan Mas Suzuki datang sesuai janji; mereka bersiap masuk kembali.\n\nBerani balik masuk demi temanmu? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
+  "tags": [
+    "Bayu Vlog",
+    "Kos Bu Darmi",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "Pararel Story",
+    "bayu vlog",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "nicol",
+    "ojol motor",
+    "tamat"
+  ],
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "ef699bb2dc400a96d744f61a455a1235f3d55d0e58097955ec2b56599dc0d657",
+  "voice_identity_lines": 53,
+  "story_revision": "rescue-bridge-v1-bayu-21",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "b505bdd566d46653592f2b746f6731c055c6550d9c6b6eeb1f5a59d062d163d9"
+}

@@ -1,0 +1,38 @@
+{
+  "episode_id": "short_ep21",
+  "source_episode": "ep21",
+  "kind": "short",
+  "title": "Bang Nicol, Udin Belum Keluar! | Bayu Vlog Eps. 19 #Shorts",
+  "description": "Bayu dan Iqbal keluar tanpa Udin. Nicol berhenti sebelum menjemput penumpang dan Mas Suzuki datang sesuai janji; mereka bersiap masuk kembali.\n\nEpisode lengkap: {FULL_URL}\n\nBayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n#Shorts #BayuVlog #KosBuDarmi #kartunlucu",
+  "tags": [
+    "Shorts",
+    "Bayu Vlog",
+    "kartun lucu",
+    "komedi indonesia",
+    "bayu vlog",
+    "animasi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "nicol",
+    "ojol motor",
+    "tamat"
+  ],
+  "playlist": "Bayu Vlog Shorts",
+  "window": {
+    "start": 158.78,
+    "end": 219.29,
+    "duration": 60.5,
+    "hook": "BANG NICOL, UDIN BELUM KELUAR!"
+  },
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "ef699bb2dc400a96d744f61a455a1235f3d55d0e58097955ec2b56599dc0d657",
+  "voice_identity_lines": 53,
+  "story_revision": "rescue-bridge-v1-bayu-21",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "f396273b9536c6d9071e6f5b74b746ed9065ce04d0473a66c3af3e4295c258bd"
+}

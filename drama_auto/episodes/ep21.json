@@ -1050,7 +1050,7 @@
     }
   ],
   "id": "ep21",
-  "status": "voiced",
+  "status": "ready",
   "final": true,
   "arc": {
     "id": "arc_rs",
@@ -1065,8 +1065,5 @@
   "story_revision": "rescue-bridge-v1-bayu-21",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0,
-  "held_reasons": [
-    "sc5 teleport: At 199.7s, characters (Iqbal and a third unidentified character) suddenly appear next to Bayu without any running or entering action shown across the frames."
-  ]
+  "thumb_layout": 0
 }
