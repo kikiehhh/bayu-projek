@@ -708,7 +708,7 @@
     {
       "id": "ep21",
       "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "iqbal",
@@ -744,7 +744,9 @@
         "title": "Uji Nyali Rumah Sakit Harapan Kota",
         "index": 5,
         "total": 5
-      }
+      },
+      "public_episode": 19,
+      "url": "https://youtu.be/9wsiTNAwse0"
     },
     {
       "id": "ep22",
@@ -779,7 +781,8 @@
         "title": "Kembali Mencari Udin",
         "total": 5,
         "index": 1
-      }
+      },
+      "public_episode": 20
     }
   ]
 }
