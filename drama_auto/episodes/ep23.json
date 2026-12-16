@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -943,6 +943,7 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc7 teleport: Characters Bayu and Suzuki completely vanish in frame 317.9s and reappear differently in 322.2s, violating continuity and action flow."
+    "sc5 teleport: Iqbal (red shirt) and Nicol (black shirt) suddenly appear in the final frame at 278.0s without walking into the scene, contradicting continuity and character presence",
+    "sc7 teleport: Characters suddenly teleport back into the hallway standing still after being told to run to the left staircase."
   ]
 }
