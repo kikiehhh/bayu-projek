@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "script",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -187,7 +187,8 @@
       "time": "night",
       "mood": "horror",
       "horror_audio": true,
-      "review_wide_camera": true
+      "review_wide_camera": true,
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -204,14 +205,14 @@
           "who": "bayu",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "suzuki",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "caption",
@@ -234,7 +235,8 @@
       "pos": {
         "suzuki": 650,
         "bayu": 1240
-      }
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -387,7 +389,8 @@
           "dur": 1.1,
           "wait": true
         }
-      ]
+      ],
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -404,14 +407,14 @@
           "who": "iqbal",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "caption",
@@ -434,7 +437,8 @@
       "pos": {
         "bayu": 600,
         "iqbal": 1250
-      }
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -619,7 +623,8 @@
       "time": "night",
       "mood": "horror",
       "horror_audio": true,
-      "review_wide_camera": true
+      "review_wide_camera": true,
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -636,14 +641,14 @@
           "who": "suzuki",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "caption",
@@ -666,7 +671,8 @@
       "pos": {
         "bayu": 620,
         "suzuki": 1260
-      }
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -784,7 +790,8 @@
         "iqbal": 760,
         "nicol": 1170
       },
-      "action": "Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri."
+      "action": "Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
+      "face_rest": "scared"
     },
     {
       "set": "rs_lorong",
@@ -827,7 +834,8 @@
         "bayu": 650,
         "suzuki": 1100
       },
-      "action": "Bayu dan Suzuki berlari ke kiri menuju tangga darurat. Satu Pocong Merah mengejar mereka dari belakang. Tetap pada pasangan kiri sampai keduanya keluar dari bingkai."
+      "action": "Bayu dan Suzuki berlari ke kiri menuju tangga darurat. Satu Pocong Merah mengejar mereka dari belakang. Tetap pada pasangan kiri sampai keduanya keluar dari bingkai.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -889,7 +897,8 @@
         "iqbal": 800,
         "nicol": 1200
       },
-      "action": "Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini."
+      "action": "Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini.",
+      "face_rest": "worried"
     },
     {
       "kind": "silent",
@@ -919,8 +928,11 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "action": "Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua."
+      "action": "Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua.",
+      "face_rest": "worried"
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-2"
+  "story_revision": "rescue-crossover-v1-bayu-2",
+  "voice_missing": 0,
+  "voice_low_asr": []
 }
