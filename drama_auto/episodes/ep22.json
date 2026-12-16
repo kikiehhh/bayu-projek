@@ -1,6 +1,6 @@
 {
   "id": "ep22",
-  "status": "script",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "BEREMPAT BALIK BUAT UDIN",
@@ -188,7 +188,8 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "rescue_quartet": true,
-      "action": "Wide di luar pintu darurat: Bayu, Iqbal, Nicol dan Suzuki tetap terlihat bersama di empat posisi. Mereka belum melewati ambang. Suzuki dan Nicol masuk dulu pada potongan pintu berikutnya; Bayu dan Iqbal menyusul."
+      "action": "Wide di luar pintu darurat: Bayu, Iqbal, Nicol dan Suzuki tetap terlihat bersama di empat posisi. Mereka belum melewati ambang. Suzuki dan Nicol masuk dulu pada potongan pintu berikutnya; Bayu dan Iqbal menyusul.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -205,14 +206,14 @@
           "who": "suzuki",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "nicol",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "caption",
@@ -236,7 +237,8 @@
         "nicol": 640,
         "suzuki": 1220
       },
-      "action": "Ambang yang sama setelah mereka berada di luar: Suzuki menyeberang ke sisi kanan lobi, Nicol masuk dari jalur yang sama setelah Suzuki. Bayu dan Iqbal masih menunggu giliran di luar frame."
+      "action": "Ambang yang sama setelah mereka berada di luar: Suzuki menyeberang ke sisi kanan lobi, Nicol masuk dari jalur yang sama setelah Suzuki. Bayu dan Iqbal masih menunggu giliran di luar frame.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -253,14 +255,14 @@
           "who": "iqbal",
           "to": "right",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "walk",
           "who": "bayu",
           "to": "left",
           "dur": 2.5,
-          "emo": "normal"
+          "emo": "worried"
         },
         {
           "do": "caption",
@@ -284,7 +286,8 @@
         "bayu": 640,
         "iqbal": 1220
       },
-      "action": "Potong tetap pada ambang pintu yang sama. Bayu dan Iqbal menyusul masuk ke lobi. Suzuki dan Nicol sudah berada di sisi dalam, di luar sudut kamera."
+      "action": "Potong tetap pada ambang pintu yang sama. Bayu dan Iqbal menyusul masuk ke lobi. Suzuki dan Nicol sudah berada di sisi dalam, di luar sudut kamera.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_lobi",
@@ -458,7 +461,8 @@
         }
       ],
       "rescue_quartet": true,
-      "action": "Keempat orang kini berada di lobi: Bayu dan Iqbal di kiri, Nicol dan Suzuki di kanan. Satu wide mempertahankan keempat wajah selama percakapan. Bayu dan Iqbal akan melihat lorong lebih dulu; Nicol dan Suzuki mengikuti dengan jarak."
+      "action": "Keempat orang kini berada di lobi: Bayu dan Iqbal di kiri, Nicol dan Suzuki di kanan. Satu wide mempertahankan keempat wajah selama percakapan. Bayu dan Iqbal akan melihat lorong lebih dulu; Nicol dan Suzuki mengikuti dengan jarak.",
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -580,7 +584,7 @@
         "bayu": 620,
         "iqbal": 1015
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "flashlight_only": [
         {
           "after": 2,
@@ -821,7 +825,7 @@
         "bayu": "phone",
         "iqbal": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "iqbal_wide_torch": true
     },
     {
@@ -996,5 +1000,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-1"
+  "story_revision": "rescue-crossover-v1-bayu-1",
+  "voice_missing": 0,
+  "voice_low_asr": []
 }
