@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -943,6 +943,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc5 teleport: Iqbal and Nicol suddenly appear in frame at 277.8s without walking in or entering the scene."
+    "sc5 teleport: Suzuki appears out of nowhere next to Bayu between 258.0s and 264.7s without walking into frame."
   ]
 }
