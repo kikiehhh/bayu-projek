@@ -199,6 +199,7 @@ def plan(epc):
     events = []
     scrape = door = steps = reveal = relief = rise = False
     prev_tension = False
+    quiet_horror = (epc.get('meta') or {}).get('horror_mix') == 'ruang-senyap-v1'
     score_rotation = ScoreRotation(epc, "diamond" if nicol else "pararel")
     legacy = [float(t) for t, name in epc.get("sfx", []) if name == "ghost_reveal"]
     staged_reveal = any(horror_scene(sc) and any(f["kind"] == "ghost_glitch" for f in supernatural_fx(sc))
@@ -226,19 +227,25 @@ def plan(epc):
             ignition = min((f["t0"] for f in sc.get("fx", []) if f["kind"] == "flashlight_on"
                             and start <= f["t0"] < end), default=end)
             # Leave the blackout to voices and practical Foley. The cue builds only with light.
-            add("napas-dinding-loop", ignition, end, .16, "bed")
-            add("padam-lorong-besi", ignition + .16, end, .48, "underscore")
-            prev_tension = True
-            continue
+            if not quiet_horror:
+                add("napas-dinding-loop", ignition, end, .16, "bed")
+                add("padam-lorong-besi", ignition + .16, end, .48, "underscore")
+                prev_tension = True
+                continue
+            start = ignition
+            gl = [t for t in gl if start <= t < end]
+        if tension and quiet_horror:
+            add("padam-lorong-besi", start, end, .48 if running else .36, "underscore")
         if tension:
             if nicol:
                 bed = "napas-dinding-loop"
             else:
                 bed = "kejaran-loop" if running else "lorong-senyap-loop"
-            add(bed, start, end, .31 if nicol else .38, "bed")
+            if not quiet_horror:
+                add(bed, start, end, .31 if nicol else .38, "bed")
             # Extra harmonic underscore is a separate bus, never a replacement for spot SFX.
             fear = bool(supernatural_fx(sc) or mood in HORROR_LABELS or REAL_THREAT.search(body))
-            if end - start >= 4.0 and mood not in RELIEF_MOODS:
+            if not quiet_horror and end - start >= 4.0 and mood not in RELIEF_MOODS:
                 cue_class = "fear" if gl else ("chase" if running and fear else ("fear" if fear else "suspense"))
                 # Leave contrast leading up to the first staged reveal; use the
                 # approved theme there rather than spending it on the preceding cue.
@@ -258,7 +265,7 @@ def plan(epc):
                 if gap is not None:
                     add("pintu-besi", gap, min(end, gap + 1.8), .29, "foley", .34)
                     door = True
-            if nicol and not rise and not gl and prev_tension:
+            if not quiet_horror and nicol and not rise and not gl and prev_tension:
                 t = _first_gap(start + .6, min(end, start + 7), speech, need=1.05)
                 if t is not None:
                     add("tegang-naik", t, min(end, t + 2.25), .24, "foley", -.16)
@@ -277,7 +284,7 @@ def plan(epc):
                 # Build-up may cross only a continuous border between two eligible
                 # horror scenes, never into an ordinary scene or a neutral card.
                 opening = start
-                for previous in reversed(epc["scenes"][:scene_idx]):
+                for previous in ([] if quiet_horror else reversed(epc["scenes"][:scene_idx])):
                     if not horror_scene(previous) or abs(previous["t1"] - opening) > .001:
                         break
                     opening = previous["t0"]
@@ -287,7 +294,7 @@ def plan(epc):
                         add("seretan-jauh", gap, min(t - .43, gap + 2.8), .40, "foley", -.34)
                         scrape = True
                 if t >= .45:
-                    add("", max(opening, t - .7), t, .17, "dip")
+                    add("", max(opening, t - .7), t, .035 if quiet_horror else .17, "dip")
                 add("sosok-muncul", t, min(end, t + 1.7), .39 if nicol else .55, "reveal")
                 reveal = True
         elif prev_tension and mood in RELIEF_MOODS and not relief:
@@ -319,6 +326,7 @@ def render_layers(epc, count, sr, synth, log=print):
         return None, None, set()
     stereo = np.zeros((count, 2), np.float32)
     score = np.ones(count, np.float32)
+    quiet_horror = (epc.get('meta') or {}).get('horror_mix') == 'ruang-senyap-v1'
     under_speech = np.ones(count, np.float32)
     for line in epc["speech"]:
         a = max(0, round((line["t0"] - .08) * sr))
@@ -366,7 +374,7 @@ def render_layers(epc, count, sr, synth, log=print):
         speech_gain = under_speech[a:b]
         if role == "underscore":
             # Dampen harmonics more than Foley during words, including whispered dialogue.
-            speech_gain = speech_gain ** 1.25
+            speech_gain = speech_gain ** (1.65 if quiet_horror else 1.25)
             # Keep the old room texture audible but get its rhythmic material out of the way.
             stereo[a:b] *= (1 - .43 * env)[:, None]
             np.minimum(score[a:b], 1 - .63 * env, out=score[a:b])

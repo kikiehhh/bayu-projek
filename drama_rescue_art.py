@@ -39,7 +39,7 @@ def tear(cv,ex,ey,expr):
             (133,198,218),(69,119,151),.36)
     cv.line([(ex-.91,ey+5.25),(ex-.9,ey+6.35)],(222,251,252),.35)
 
-def spirit(frame,variant,sx,sy,scale,t,alpha):
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -93,6 +93,11 @@ def spirit(frame,variant,sx,sy,scale,t,alpha):
         d.line((143,127,154,126),fill=(226,198,168),width=4)
         d.line((187,130,197,131),fill=(226,198,168),width=4)
         bob=bob*8
+    if authored_size is not None and variant in ('pocong', 'pocong_merah'):
+        old_k = k
+        camera_scale = max(.2, float(scale)) / max(.2, float(authored_size))
+        k = camera_scale * min(1.15, max(.82, float(authored_size))) * 1.65
+        sy -= (418 - 460 * .47) * (k - old_k)
     im=im.resize((max(1,round(340*k)),max(1,round(460*k))),Image.Resampling.LANCZOS)
     im.putalpha(im.getchannel("A").point(lambda a: round(a*max(0,min(1,alpha)))))
     frame.paste(im,(round(sx-im.width/2),round(sy-im.height*.47+bob*k)),im)

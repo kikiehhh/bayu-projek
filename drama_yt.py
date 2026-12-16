@@ -1308,7 +1308,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             al = .89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5)
             from drama_rescue_art import spirit
             size = pp.get("size",1.0)*z*pz*.9
-            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al):
+            adult = pp.get("size",1.0) if EPMETA.get("horror_mix") == "ruang-senyap-v1" else None
+            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=adult):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
             d = ImageDraw.Draw(frame, "RGBA")
@@ -2226,6 +2227,7 @@ def main():
     EPMETA.update(title=getattr(EP1, "TITLE", ""), part=getattr(EP1, "PART", 1), series=getattr(EP1, "SERIES", ""),
                   logo=getattr(EP1, "LOGO", "GANG KENARI"), cont=getattr(EP1, "CONT", None), next=getattr(EP1, "NEXT", None), cast=getattr(EP1, "TITLE_CAST", None) or
                   ["ujang", "ningsih", "harjo", "bayu", "dewi"], end=getattr(EP1, "END", None),
+                  horror_mix=getattr(EP1, "HORROR_MIX", None),
                   epid=os.environ.get("DRAMA_AMBIENT_EPID") or getattr(EP1, "EPID", None) or f"{getattr(EP1, 'SERIES', 'ep')}-{getattr(EP1, 'PART', 0)}")
     epc = compile_episode(EP1.EPISODE)
     if MISSING_LINES:
