@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -943,7 +943,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc5 teleport: Suzuki appears instantly in the hallway next to Bayu without any walking or entry transition shown.",
-    "sc9 action_mismatch: Action/prop direction states 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua.', but frame 355.2s shows multiple characters gathered toge"
+    "sc5 teleport: Iqbal and Nicol suddenly appear in frame at 277.8s without walking in or entering the scene."
   ]
 }
