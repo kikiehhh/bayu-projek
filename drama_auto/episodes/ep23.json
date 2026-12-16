@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -943,7 +943,7 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc5 teleport: Iqbal (red shirt) and Nicol (black shirt) suddenly appear in the final frame at 278.0s without walking into the scene, contradicting continuity and character presence",
-    "sc7 teleport: Characters suddenly teleport back into the hallway standing still after being told to run to the left staircase."
+    "sc5 teleport: Two characters (Nicol and Iqbal) suddenly appear in frame at 278.0s without walking in or being established in the earlier frames of this scene.",
+    "sc9 action_mismatch: Action direction says 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua', but the final frame shows four characters gathered together, vio"
   ]
 }
