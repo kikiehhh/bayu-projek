@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from PIL import ImageFont
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -54,23 +55,45 @@ def pick_window(ep: dict, marks: dict, max_s: float = 63.0, min_s: float = 57.0)
     return min(choices)[1:]
 
 
+def _wrap_hook(hook: str) -> tuple[int, list[str]]:
+    """Fit up to three centered rows with room for borders and safe margins."""
+    words = hook.split()
+    if not words:
+        raise ValueError("Empty Short hook")
+    for size in range(76, 39, -4):
+        font = ImageFont.truetype(str(FONT), size)
+        rows = []
+        for word in words:
+            if rows and font.getlength(rows[-1] + " " + word) <= 864:
+                rows[-1] += " " + word
+            else:
+                rows.append(word)
+        if len(rows) <= 3 and all(font.getlength(row) <= 864 for row in rows):
+            return size, rows
+    raise ValueError("Short hook exceeds the safe three-row frame")
+
+
 def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log=print) -> dict:
     marks = json.loads(Path(marks_path).read_text(encoding="utf-8"))
     t0, t1 = pick_window(ep, marks)
     hook = ((ep.get("short") or {}).get("hook") or ep.get("thumb_text") or ep["title"]).upper()
-    words = hook.split()
-    half = max(1, len(words) // 2) if len(hook) > 20 else len(words)
-    hook_txt = " ".join(words[:half]) + ("\n" + " ".join(words[half:]) if half < len(words) else "")
     tdir = out.parent
-    (tdir / "short_hook.txt").write_text(hook_txt, encoding="utf-8")
-    (tdir / "short_cta.txt").write_text(f"{__import__('drama_series').info()['logo']} EPS. {epnum}\nEpisode lengkap di channel!", encoding="utf-8")
-    f = str(FONT)
+    tdir.mkdir(parents=True, exist_ok=True)
+    overlays = []
+    styles = [(_wrap_hook(hook), 310, 94, "0xFFD646", 8),
+              ((52, [f"{__import__('drama_series').info()['logo']} EPS. {epnum}",
+                     "Episode lengkap di channel!"]), 1430, 72, "white", 6)]
+    for (size, rows), y, step, color, border in styles:
+        for row in rows:
+            line = tdir / f"short_overlay_{len(overlays)}.txt"
+            line.write_text(row, encoding="utf-8")
+            overlays.append(f"drawtext=fontfile={FONT}:textfile={line}:expansion=none:"
+                            f"fontsize={size}:fontcolor={color}:borderw={border}:"
+                            f"bordercolor=0x261C1E:x=(w-text_w)/2:y={y}")
+            y += step
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:3,eq=brightness=-0.12[bg];"
           "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2+40,"
-          f"drawtext=fontfile={f}:textfile={tdir / 'short_hook.txt'}:fontsize=76:fontcolor=0xFFD646:borderw=8:bordercolor=0x261C1E:"
-          "line_spacing=14:x=(w-text_w)/2:y=330,"
-          f"drawtext=fontfile={f}:textfile={tdir / 'short_cta.txt'}:fontsize=52:fontcolor=white:borderw=6:bordercolor=0x261C1E:"
-          "line_spacing=12:x=(w-text_w)/2:y=1440[base]")
+          + ",".join(overlays) + "[base]")
     extras = []
     if WM.exists():
         vf += ";[base][1:v]overlay=W-w-36:40[v]"
@@ -86,4 +109,4 @@ def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log
     if r.returncode or not out.exists():
         raise RuntimeError("short cut failed: " + r.stderr[-300:])
     log(f"  short {out.name}: {t0:.1f}-{t1:.1f}s ({dur:.1f}s) hook={hook!r}")
-    return dict(start=round(t0, 2), end=round(t1, 2), duration=round(dur, 1), hook=hook)
+    return dict(start=round(t0, 2), end=round(t1, 2), duration=round(dur, 1), hook=hook, layout="safe-rows-v1")

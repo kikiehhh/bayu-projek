@@ -383,7 +383,9 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     meta["description"] = meta["description"].replace("{FULL_URL}", urls[meta["source_episode"]])
     short_video = w / f"{sid}.mp4"
     gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
-    if not production_meta_current(meta, short_video) or not 56.9 <= media_seconds(short_video) <= 63.2:
+    if ((meta.get('window') or {}).get('layout') != 'safe-rows-v1'
+            or not production_meta_current(meta, short_video)
+            or not 56.9 <= media_seconds(short_video) <= 63.2):
         # Recut only from the verified, current full, never from a piano-bearing master.
         from drama_auto_short import make_short
         source = meta["source_episode"]
