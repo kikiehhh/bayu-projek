@@ -745,6 +745,41 @@
         "index": 5,
         "total": 5
       }
+    },
+    {
+      "id": "ep22",
+      "title": "Bayu dan Suzuki Masuk Lagi Cari Udin",
+      "status": "ready",
+      "cast": [
+        "nicol",
+        "suzuki",
+        "bayu",
+        "iqbal"
+      ],
+      "sets": [
+        "rs_parkir",
+        "rs_lobi",
+        "rs_lobi",
+        "rs_lobi",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_kamar_mayat",
+        "rs_kamar_mayat"
+      ],
+      "summary": "Keempatnya memasuki rumah sakit lewat pintu darurat yang sama. Bayu dan Iqbal menelusuri jalur yang mereka ingat, dibantu Nicol dan Suzuki. Di ambang kamar mayat mereka mendengar bunyi kecil dan dua hentakan berat; Udin belum terlihat.",
+      "cliffhanger": "Dua hentakan berat tidak disusul jawaban Udin.",
+      "facts": [
+        "Empat orang masuk bersama; tidak ada yang kembali sendirian.",
+        "Pintu darurat tetap menjadi jalur kembali.",
+        "Udin belum terlihat."
+      ],
+      "arc": {
+        "id": "arc_cari_udin_rs",
+        "title": "Kembali Mencari Udin",
+        "total": 5,
+        "index": 1
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep22",
+  "duration_s": 378.006,
+  "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
+  "description": "Bayu, Iqbal, Nicol, dan Suzuki kembali ke rumah sakit untuk mencari Udin. Di dekat kamar mayat mereka mendengar dua bunyi berbeda.\n\nKamu bakal tetap balik? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
+  "tags": [
+    "Bayu Vlog",
+    "Kos Bu Darmi",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "Pararel Story",
+    "bayu vlog",
+    "komedi horor",
+    "pararel story"
+  ],
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "62ce1490f489c26e23ec0135d35c1083e2f4feb37c3a7f3b20d7b6db41a10973",
+  "voice_identity_lines": 61,
+  "story_revision": "rescue-crossover-v1-bayu-1",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "824ba6b3c16e9655c8f1d4bf8a1709b41d88e8c0c104bfa4f650326ab3e30c05"
+}

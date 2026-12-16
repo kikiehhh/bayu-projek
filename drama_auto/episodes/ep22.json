@@ -1,6 +1,6 @@
 {
   "id": "ep22",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "cold_open": true,
   "title": "BEREMPAT BALIK BUAT UDIN",
@@ -158,7 +158,7 @@
           "emo": "worried",
           "gesture": "explain",
           "dir": "Suara berat natural, tenang dan sigap.",
-          "sfx": "",
+          "sfx": "creak",
           "enter": false,
           "exit": false
         },
@@ -203,30 +203,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "suzuki",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "nicol",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "nicol",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "PINTU DARURAT YANG SAMA",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "PINTU DARURAT YANG SAMA"
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "nicol",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.3
+          "gesture": "point_r"
         }
       ],
       "time": "night",
@@ -252,30 +253,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "iqbal",
-          "to": "right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "iqbal",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "EMPAT ORANG SUDAH DI SISI DALAM",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "EMPAT ORANG SUDAH DI SISI DALAM"
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "bayu",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.3
+          "gesture": "point_r"
         }
       ],
       "time": "night",
@@ -476,36 +478,38 @@
       "steps": [
         {
           "do": "react",
+          "dur": 0.7,
           "who": "iqbal",
-          "gesture": "idle",
           "emo": "worried",
-          "dur": 0.7
+          "gesture": "idle",
+          "sfx": "whoosh"
         },
         {
           "do": "walk",
-          "who": "iqbal",
-          "to": "right",
           "dur": 2.8,
-          "emo": "worried"
+          "who": "iqbal",
+          "emo": "worried",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.4,
+          "emo": "normal",
+          "kind": "flicker",
           "wait": true
         },
         {
           "do": "caption",
-          "text": "NICOL DAN SUZUKI MENYUSUL",
-          "dur": 2,
-          "emo": "normal"
+          "dur": 2.0,
+          "emo": "normal",
+          "text": "NICOL DAN SUZUKI MENYUSUL"
         }
       ],
       "time": "night",
@@ -693,7 +697,7 @@
           "text": "Jangan dekat-dekat kacanya. Belum tentu bunyinya dari situ.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Logat Madura bawaan Suzuki, mantap, kata jelas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura bawaan Suzuki, mantap, kata jelas.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -786,30 +790,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "iqbal",
-          "to": "right",
           "dur": 2.5,
-          "emo": "scared"
+          "who": "iqbal",
+          "emo": "scared",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 2.5,
-          "emo": "scared"
+          "who": "bayu",
+          "emo": "scared",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "BERHENTI DI AMBANG",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "BERHENTI DI AMBANG"
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "iqbal",
           "emo": "scared",
-          "gesture": "point_r",
-          "dur": 2.3
+          "gesture": "point_r"
         }
       ],
       "time": "night",
@@ -1002,5 +1007,6 @@
   ],
   "story_revision": "rescue-crossover-v1-bayu-1",
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "thumb_layout": 1
 }

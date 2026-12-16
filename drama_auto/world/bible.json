@@ -705,14 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep04",
-   "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
-  },
-  {
-   "ep": "ep05",
-   "event": "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan."
-  },
-  {
    "ep": "ep05",
    "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
   },
@@ -863,6 +855,14 @@
   {
    "ep": "ep21",
    "event": "Suzuki datang sesuai janji dan menambah tim menjadi empat."
+  },
+  {
+   "ep": "ep22",
+   "event": "Empat orang melewati ambang yang sama."
+  },
+  {
+   "ep": "ep22",
+   "event": "Tim berhenti di ambang kamar mayat mendengar dua bunyi."
   }
  ],
  "running_gags": [
@@ -886,16 +886,13 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 26,
-  "live_viewers": [
-   13,
-   15
-  ],
+  "subs": 28,
+  "live_viewers": [],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep21"
+  "last_ep": "ep22"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",
