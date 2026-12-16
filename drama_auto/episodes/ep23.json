@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -943,7 +943,8 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc5 teleport: Two characters (Nicol and Iqbal) suddenly appear in frame at 278.0s without walking in or being established in the earlier frames of this scene.",
-    "sc9 action_mismatch: Action direction says 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua', but the final frame shows four characters gathered together, vio"
+    "sc5 teleport: Two characters (Nicol and Iqbal, or similar cast changes) suddenly appear at 278.0s without entering or transitioning from the previous frames, breaking continuity.",
+    "sc7 teleport: Bayu and Suzuki suddenly reappear standing in the middle of the hallway at 321.6s without any continuity showing how they arrived there from running.",
+    "sc9 action_mismatch: Action/prop direction states 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua', but the final frame at 355.6s shows multiple characters g"
   ]
 }
