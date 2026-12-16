@@ -10,9 +10,20 @@ from scipy.signal import butter, sosfilt
 from drama_music_rs import track_sirene
 from drama_music_synth import SR
 
-def headset_reveal(seconds: float, release_s: float):
+def check_headset_dialogue(release_s: float, spoken_windows):
+    """Fail preflight if authored speech competes with the reaction or first hit."""
+    quiet_start, quiet_end = release_s - 1.0, release_s + .65
+    for start, end in spoken_windows:
+        if end < start:
+            raise ValueError("invalid speech interval")
+        if start < quiet_end and end > quiet_start:
+            raise ValueError("dialogue overlaps the Suzuki reaction or first bass hit")
+    return quiet_start, quiet_end
+
+def headset_reveal(seconds: float, release_s: float, *, spoken_windows=()):
     if not (0.15 < release_s < seconds <= 20):
         raise ValueError('release must be strictly inside the visual cue')
+    check_headset_dialogue(release_s, spoken_windows)
     count = round(seconds * SR)
     edge = round(release_s * SR)
     master = np.asarray(track_sirene(dur=max(16, seconds+4)), dtype=np.float64)
