@@ -150,9 +150,9 @@
     "cid": "iqbal"
   },
   "line_9c482a06d2d4aa14.wav": {
-    "sha": "fabe414b2821b9fd",
+    "sha": "5b62862023a47f91",
     "ok": true,
-    "score": 0.96,
+    "score": 1.0,
     "cid": "iqbal"
   },
   "line_e3d34ca3b87644b5.wav": {
@@ -288,7 +288,7 @@
     "cid": "nicol"
   },
   "line_825c9351a96b85dd.wav": {
-    "sha": "43d5b62dcfec26e0",
+    "sha": "39872cff14358493",
     "ok": true,
     "score": 0.89,
     "cid": "nicol"

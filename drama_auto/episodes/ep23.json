@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -168,7 +168,7 @@
           "text": "Setuju. Yang kecil belum tentu bahaya, tapi jangan dikejar.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Suara berat natural, tenang dan sigap.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara berat natural, tenang dan sigap.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -202,30 +202,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "MENUNGGU NICOL DAN IQBAL",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "MENUNGGU NICOL DAN IQBAL"
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "bayu",
           "emo": "worried",
-          "gesture": "clasp",
-          "dur": 2.3
+          "gesture": "clasp"
         }
       ],
       "time": "night",
@@ -404,30 +405,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "iqbal",
-          "to": "right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "iqbal",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "DI BAWAH LAMPU YANG MASIH MENYALA",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "DI BAWAH LAMPU YANG MASIH MENYALA"
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "iqbal",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.3
+          "gesture": "point_r"
         }
       ],
       "time": "night",
@@ -454,7 +456,7 @@
           "text": "Kita punya waktu sebentar. Bilang yang kita tahu, nggak usah nambahin dari rasa takut.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Suara berat natural, tenang dan sigap.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara berat natural, tenang dan sigap.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -638,30 +640,31 @@
       "steps": [
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "suzuki",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
         },
         {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "caption",
-          "text": "KIRI: TANGGA DARURAT. KANAN: LORONG SERVIS.",
           "dur": 3.5,
-          "emo": "normal"
+          "emo": "normal",
+          "text": "KIRI: TANGGA DARURAT. KANAN: LORONG..."
         },
         {
           "do": "react",
+          "dur": 2.3,
           "who": "bayu",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 2.3
+          "gesture": "point_r"
         }
       ],
       "time": "night",
@@ -797,33 +800,32 @@
       "set": "rs_lorong",
       "card": "KE KIRI, PAPAN TANGGA DARURAT",
       "cast": [
-        "bayu",
-        "suzuki"
+        "bayu"
       ],
       "lines": [],
       "kind": "silent",
       "steps": [
         {
           "do": "run",
-          "who": "bayu",
-          "direction": "left",
-          "distance": 1450,
           "dur": 2.7,
+          "who": "bayu",
           "emo": "scared",
-          "with": [
-            "suzuki"
-          ],
-          "pursuit": "pocong_merah"
+          "sfx": "whoosh",
+          "direction": "left",
+          "distance": 1920,
+          "pursuit": "pocong_merah",
+          "with": []
         },
         {
           "do": "caption",
-          "text": "BAYU DAN SUZUKI KE TANGGA DARURAT",
-          "dur": 3,
-          "emo": "normal"
+          "dur": 3.0,
+          "emo": "normal",
+          "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
         {
           "do": "wait",
-          "dur": 1.6
+          "dur": 1.6,
+          "emo": "normal"
         }
       ],
       "time": "night",
@@ -869,7 +871,7 @@
               "do": "run",
               "who": "nicol",
               "direction": "right",
-              "distance": 1450,
+              "distance": 2400.0,
               "dur": 2.7,
               "emo": "scared",
               "with": [
@@ -910,19 +912,23 @@
       "steps": [
         {
           "do": "fx",
-          "kind": "flicker",
           "dur": 1.7,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "kind": "flicker",
           "wait": true
         },
         {
           "do": "caption",
-          "text": "KIRI: TANGGA. KANAN: LORONG SERVIS.",
-          "dur": 3.2
+          "dur": 3.2,
+          "emo": "normal",
+          "text": "KIRI: TANGGA. KANAN: LORONG SERVIS."
         },
         {
           "do": "caption",
-          "text": "MEREKA TIDAK SALING MELIHAT",
-          "dur": 3.1
+          "dur": 3.1,
+          "emo": "normal",
+          "text": "MEREKA TIDAK SALING MELIHAT"
         }
       ],
       "mood": "horror",
@@ -934,5 +940,9 @@
   ],
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "thumb_layout": 2,
+  "held_reasons": [
+    "sc7 teleport: Characters Bayu and Suzuki completely vanish in frame 317.9s and reappear differently in 322.2s, violating continuity and action flow."
+  ]
 }
