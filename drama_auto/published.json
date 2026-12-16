@@ -355,9 +355,7 @@
       "title": "Bang Nicol, Udin Belum Keluar! | Bayu Vlog Eps. 19 #Shorts",
       "published_wita": "2026-12-16 16:34",
       "playlist": "PLcUqHwY5fync"
-    }
-  ],
-  "scheduled": [
+    },
     {
       "episode_id": "ep22",
       "video_id": "BaFCrleuDVY",
@@ -365,9 +363,16 @@
       "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
       "published_wita": "2026-12-17 06:00",
       "thumbnail": "ok",
-      "playlist": "PLPFSZajMMVic",
-      "publish_at": "2026-12-17T06:00:00+08:00",
-      "target_playlist": "PLPFSZajMMVic"
+      "playlist": "PLPFSZajMMVic"
+    },
+    {
+      "episode_id": "short_ep22",
+      "video_id": "58LFEyC0fEk",
+      "url": "https://youtu.be/58LFEyC0fEk",
+      "title": "Dua Hentakan Dari Kamar Mayat?! | Bayu Vlog Eps. 20 #Shorts",
+      "published_wita": "2026-12-17 07:06",
+      "playlist": "PLcUqHwY5fync"
     }
-  ]
+  ],
+  "scheduled": []
 }

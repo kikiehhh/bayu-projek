@@ -751,7 +751,7 @@
     {
       "id": "ep22",
       "title": "Bayu dan Suzuki Masuk Lagi Cari Udin",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "nicol",
         "suzuki",
@@ -782,7 +782,8 @@
         "total": 5,
         "index": 1
       },
-      "public_episode": 20
+      "public_episode": 20,
+      "url": "https://youtu.be/BaFCrleuDVY"
     }
   ]
 }
