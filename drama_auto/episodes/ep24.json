@@ -44,8 +44,8 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, berhenti dulu. Gue denger Iqbal dari kanan, tapi tadi kita kebawa lari ke kiri.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "text": "Mas, bentar. Gue denger Iqbal dari kanan. Kita tadi lari ke kiri.",
+          "dir": "Bayu Jakarta; gugup ditahan, pelan. Berhenti di titik pertama, ujung 'kiri' tetap utuh dan jangan naik seperti bertanya.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
@@ -60,8 +60,8 @@
         },
         {
           "who": "suzuki",
-          "text": "Cooong, kalau tadi ada sein di lorong, engkok juga sudah nyalain. Sekarang pintunya mana?",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "text": "Cong, kalau lorong ada sein, udah engkok nyalain dari tadi. Pintunya mana?",
+          "dir": "Madura ringan Suzuki, celetuk datar. Beri ruang setelah 'tadi', lalu tanya sungguhan; jangan ketawa sendiri.",
           "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
@@ -71,7 +71,7 @@
         {
           "who": "bayu",
           "text": "Gue tutup pintunya pelan. Jangan sampai orang di sebelah kira kita sudah keluar.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "Jakarta tetap. Pelan dan tegas, seperti bicara dekat telinga; selesaikan 'keluar' sebelum tarik napas.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
@@ -191,7 +191,7 @@
         {
           "who": "suzuki",
           "text": "Yang kecil juga bisa ganggu. Penumpang paling kecil malah sering paling jago mindahin receh.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Suzuki Madura ringan, nada kering seperti komentar biasa, tidak dibuat-buat. Berhenti setelah celetukan; jangan sambung ketawa.",
           "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
@@ -332,8 +332,8 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Itu dia. Kecil banget. Mas, jangan ngejar. Dia sudah megang kuncinya kayak piala.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "text": "Mas. Jangan dikejar. Kuncinya masih di tangan dia.",
+          "dir": "Bayu takut tertahan; tiga potongan utuh, bukan patah di tengah kata. Jaga logat Jakarta hingga 'dia'.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
@@ -623,8 +623,8 @@
         },
         {
           "who": "suzuki",
-          "text": "Gue bisa nyalain lampu kecil di kunci. Tapi semua lampu besar matiin dulu.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "text": "Engkok bisa nyalain lampu kecil di kunci. Senter yang lain matiin dulu.",
+          "dir": "Suzuki serius, suara direndahkan, bukan meneriaki. Madura ringan tetap sama sampai kata 'dulu'.",
           "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
@@ -727,8 +727,8 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Ada ketuk. Dua rapat, satu telat. Yang satunya lagi lompatan berat.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "text": "Dengar. Dua ketuk rapat. Satu telat.",
+          "dir": "Bayu pelan dan fokus ke bunyi; beri jeda pendek setelah 'Dengar'. Logat tetap, 'telat' tutup utuh.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
