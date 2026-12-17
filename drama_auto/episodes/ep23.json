@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -973,8 +973,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc3 teleport: Suzuki muncul di lobi pada frame 173.5s, padahal instruksi aksi/prop dengan jelas menyatakan 'Suzuki tetap di lorong menjaga papan; ia tidak muncul di shot ini'.",
-    "sc5 action_mismatch: Cast requirement says 'bayu' and 'suzuki', but frame at 255.3s shows three characters (Bayu, Iqbal/ghost, and Suzuki) instead of Suzuki waiting and Bayu walkin",
-    "sc9 action_mismatch: Action direction states 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua.', but frame at 355.0s unexpectedly shows all characters reunite"
+    "(g) scene 9 steps: caption 'LORONG KOSONG, KEDUA PASANGAN SUDA' has no on-screen action next to it"
   ]
 }
