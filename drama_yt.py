@@ -1314,7 +1314,7 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             al = .89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5)
             from drama_rescue_art import spirit
             size = pp.get("size",1.0)*z*pz*.9
-            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al):
+            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0)):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
             d = ImageDraw.Draw(frame, "RGBA")

@@ -329,6 +329,16 @@
       "rescue_shoe_outside": false,
       "steps": [
         {
+          "do": "wait",
+          "dur": 0.8
+        },
+        {
+          "do": "fx",
+          "kind": "shake",
+          "dur": 0.6,
+          "wait": false
+        },
+        {
           "do": "ghost",
           "variant": "sundel_bolong_merah",
           "at": "right",
@@ -337,7 +347,7 @@
         },
         {
           "do": "wait",
-          "dur": 2.4
+          "dur": 1.6
         },
         {
           "do": "wait",

@@ -39,7 +39,15 @@ def tear(cv,ex,ey,expr):
             (133,198,218),(69,119,151),.36)
     cv.line([(ex-.91,ey+5.25),(ex-.9,ey+6.35)],(222,251,252),.35)
 
-def spirit(frame,variant,sx,sy,scale,t,alpha):
+# Adult spirits use the same silhouette height as adult cast at the same camera depth.
+# Preserve floor anchors. Tuyul is a little shorter than the Ara rig, not a miniature.
+_ADULT_BOUNDS = {"pocong": (30, 418), "pocong_merah": (30, 418),
+                 "kuntilanak": (54, 429), "sundel_bolong_merah": (63, 425)}
+_ADULT_WORLD_HEIGHT = 620.0
+_TUYUL_BOUNDS = (74, 347)
+_TUYUL_WORLD_HEIGHT = 445.0
+
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -93,6 +101,21 @@ def spirit(frame,variant,sx,sy,scale,t,alpha):
         d.line((143,127,154,126),fill=(226,198,168),width=4)
         d.line((187,130,197,131),fill=(226,198,168),width=4)
         bob=bob*8
+    if authored_size is not None:
+        top, bottom = _TUYUL_BOUNDS if variant == "tuyul" else _ADULT_BOUNDS[variant]
+        world_height = _TUYUL_WORLD_HEIGHT if variant == "tuyul" else _ADULT_WORLD_HEIGHT
+        authored = max(.2, float(authored_size))
+        # scale entered as authored * camera * .9; preserve depth without miniature adults.
+        camera = float(scale) / (.9 * authored)
+        depth = min(1.12, max(.82, authored))
+        adult_k = camera * depth * world_height / (bottom - top)
+        planted = sy + (bottom - 460 * .47) * k
+        # A wide shot that already showed the head should not lose it merely from resizing.
+        # An intentionally cropped/occluded original keeps the framing.
+        if planted - (bottom - top - bob) * k >= 8:
+            adult_k = min(adult_k, (planted - 8) / (bottom - top - bob))
+        sy -= (bottom - 460 * .47) * (adult_k - k)
+        k = adult_k
     im=im.resize((max(1,round(340*k)),max(1,round(460*k))),Image.Resampling.LANCZOS)
     im.putalpha(im.getchannel("A").point(lambda a: round(a*max(0,min(1,alpha)))))
     frame.paste(im,(round(sx-im.width/2),round(sy-im.height*.47+bob*k)),im)

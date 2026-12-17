@@ -1344,9 +1344,9 @@ def leg_sprite(cid, ppu, seated=False, sock=False):
     s = ch["shoe"]
     if sock and cid == "udin":
         # Fitted light sock, no sole and no lace/trim; unmistakable beside the stock right shoe.
-        cv.rrect(-3.1,L-5.5,3.5,L-.6,1.8,(219,224,227),INK,.45)
-        cv.ell(.8,L-1.45,4.3,1.85,(228,232,234),INK,.45)
-        cv.line([(-2.4,L-4.8),(2.8,L-4.8)],(143,164,177),.6)
+        cv.rrect(-3.8,L-7.0,3.8,L-.6,2.0,(231,234,237),INK,.5)
+        cv.ell(1.15,L-1.2,4.8,2.5,(240,243,245),INK,.5)
+        cv.line([(-2.7,L-6.2),(2.9,L-6.2)],(132,162,177),.65)
     elif low == "pants":
         cv.ell(0.8, L - 1.8, 5.2, 2.8, s)
         if ch.get("shoe2"):
@@ -1629,7 +1629,7 @@ def sit_legs_sprite(cid, ppu, face=1, which="both", missing_left=False):
         fx_, fy_ = kx + face * 2.4, 26.5 + oy * 0.4
         if missing_left:
             # A stagger makes the sock and the remaining shoe simultaneously legible.
-            fx_ += (-4.6 if is_left else 4.6) * face
+            fx_ += (-5.5 if is_left else 5.5) * face
             fy_ += 2.2 if is_left else -.5
         # thigh
         cv.poly([(hx - 3, hy - 3.6), (hx + 3, hy - 2.2), (kx + 3.6, ky - 2.4), (kx + 3.6, ky + 4.2),
@@ -1640,8 +1640,9 @@ def sit_legs_sprite(cid, ppu, face=1, which="both", missing_left=False):
         cv.poly([(kx - 3.2, ky - 1.0), (kx + 3.4, ky - 1.0), (fx_ + 3.0, fy_ - 1.2), (fx_ - 3.0, fy_ + 1.4)],
                 shade(col, 0.94), INK, 0.4)
         if missing_left and is_left:
-            cv.ell(fx_+face*1.7,fy_+.3,4.0,1.75,(228,232,234),INK,.45)
-            cv.line([(fx_-2,fy_+.4),(fx_+1,fy_+.4)],(143,164,177),.55)
+            cv.rrect(fx_-2.5,fy_-4.8,fx_+2.5,fy_+1.8,1.65,(231,234,237),INK,.48)
+            cv.ell(fx_+face*1.7,fy_+.3,4.6,2.25,(240,243,245),INK,.5)
+            cv.line([(fx_-2,fy_-3.7),(fx_+2,fy_-3.7)],(132,162,177),.55)
             continue
         # shoe, pointing in the facing direction
         cv.ell(fx_ + face * 2.2, fy_ + 0.4, 5.6, 2.6, s, INK, 0.4)
@@ -2006,6 +2007,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     lower = ch["lower"]
     hip_dx = 5.6 * W
     missing_left = cid == "udin" and st.get("missing_left_shoe") is True
+    if missing_left:
+        hip_dx += 1.35
     order = (-1, 1)
     if walk:  # the planted (stance) leg is drawn first, the swinging leg on top
         order = (1, -1) if math.sin(w2) > 0 else (-1, 1)
