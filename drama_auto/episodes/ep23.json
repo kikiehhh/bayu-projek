@@ -707,11 +707,15 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "bayu": 700,
-        "suzuki": 1260
+        "bayu": 1000,
+        "suzuki": 1370
       },
       "face_rest": "worried",
-      "action": "Suzuki sudah menunggu di sisi kanan papan sejak bingkai awal. Bayu berjalan masuk dari kiri dan berhenti di sampingnya. Iqbal dan Nicol tidak muncul di shot ini."
+      "action": "Suzuki sudah menunggu di sisi kanan papan sejak bingkai awal. Bayu berjalan masuk dari kiri dan berhenti di sampingnya. Iqbal dan Nicol tidak muncul di shot ini.",
+      "rail_camera": {
+        "follow": "bayu",
+        "zoom": 1.2
+      }
     },
     {
       "set": "rs_lorong",

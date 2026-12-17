@@ -3,6 +3,7 @@
 Cabang review ini untuk membaca dan memeriksa revisi. Bukan sumber rilis aktif. Tidak mengubah jadwal, kunci suara, izin, atau video yang sudah tayang.
 
 ## Visual
+- Kamera samping bergeser seperti di rel hanya untuk shot berjalan yang nyambung: Bayu Eps. 21, Bayu menyusul Suzuki di simpang; Nicol Eps. 6, mengikuti Iqbal di lorong. Jangan pakai rel buat dialog diam, gelap total, kejaran, atau sewaktu POV berlabel.
 - Label video kiri atas per seri: **Bayu Vlog** / **Nicol Story**. Judul dan watermark kanan atas tidak diubah.
 - Karakter utama tetap 2D. Sisipan POV lorong singkat memakai label sudut pandang, lalu kembali ke 2D. Gerakan berjalan tampak sampai keluar shot; tindakan membuka pintu, melihat, dan mundur harus tampil, bukan sekadar disebut.
 - Pocong Merah seukuran manusia dewasa pada bidang kamera yang sama; kain berikat di kepala, pinggang, dan kaki. Mata merah dan gigi tajam; tidak tersenyum.
