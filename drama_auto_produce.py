@@ -417,10 +417,17 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         elif not boarded and not travel and not ep["scenes"][si + 1].get("run_continuation"):
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
+        if sc.get("group_entry"):
+            if not (silent and sc.get("arc_blackout") and sc["set"]=="rs_lobi"
+                    and set(actors)=={"bayu","iqbal","nicol","suzuki"}):
+                raise ValueError("Group entry requires the four hospital arrivals")
+            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,1.9,False) for c in cast]+[("wait",1.9),("wait",1.15)]
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
+        if sc.get("arc_blackout") and len(actors)==4 and not sc.get("run_continuation"):
+            beats=[(b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else ("cam","wide") if b[0]=="cam" else b for b in beats]
         if quartet or sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)

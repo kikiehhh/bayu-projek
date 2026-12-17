@@ -1505,6 +1505,14 @@ def apply_grade(fr, S, cam, states, anchors):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def _arc_torch_left(S,cid):
+    actor=S.get("actors",{}).get(cid,{})
+    steps=S.get("walks",{}).get(cid,())
+    if steps:
+        first=steps[0]
+        if abs(first[3]-first[2])>60: return first[3]<first[2]
+    return actor.get("x0",0)>1230
+
 def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
     """Black outside the physical lights; no ambient lamp, logo or post overlay."""
     active = [(cue, anchors[cue["target"]]["hand_r"])
@@ -1519,13 +1527,11 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
     for cue, (hx, hy) in active:
         torch = cue["p"]["device"] == "torch"
         age = t - cue["t0"]
-        long_torch = torch and cue["target"] == "iqbal"
+        long_torch = torch and (cue["target"] == "iqbal" or (S.get("arc_blackout") and cue["target"] == "suzuki"))
         pitch = .09 if long_torch else (.17 if torch else .26)
-        theta = pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
-        if S.get("arc_blackout"):
-            cid=cue["target"]
-            left=actor_x(S,cid,min(t+.10,S["t1"]))<actor_x(S,cid,max(t-.10,S["t0"]))-6 if cid in S["actors"] else False
-            if left or (cid in S["actors"] and actor_x(S,cid,t)>1230): theta=math.pi-theta
+        theta = pitch if S.get("arc_blackout") else pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
+        if S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
+            theta=math.pi-theta
 
         hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom
         hy -= (1 if torch else 11) * zoom
@@ -1533,7 +1539,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         along = dx * math.cos(theta) + dy * math.sin(theta)
         across = abs(-dx * math.sin(theta) + dy * math.cos(theta))
         dist = np.hypot(dx, dy)
-        spread = (.25 * (2 if S.get("iqbal_wide_torch") else 1)) if long_torch else (.31 if torch else .51)
+        spread = (.25 * (2 if S.get("iqbal_wide_torch") or S.get("arc_blackout") else 1)) if long_torch else (.31 if torch else .51)
         reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
@@ -1702,9 +1708,23 @@ def render_scene(t, S, info=None):
             st["hands"] = (R.GESTURES[g][0], st["hands"][1])
             st["arm_free"] = (False, st["arm_free"][1])
             st["prop"] = "senter" if device == "torch" else "phone"
+            if S.get("arc_blackout") and ident=="bayu" and device=="phone":
+                # Keep the phone on the existing hand. Aim the forearm forward,
+                # guide both elbows down, and relax the free arm beside the torso.
+                breath=.55*math.sin(t*3.1)
+                st["hands"]=((22.+breath,-44.5+breath),R.GESTURES["idle"][1])
+                st["arm_front"]=(True,False)
+                st["arm_free"]=(False,True)
+                st["elbow_w"]=(1.0,None)
+                st["hand_kind"]=("fist","fist")
+                st["phone_grip"]=True
             if S.get("arc_blackout") and device=="torch":
-                moveleft=actor_x(S,ident,min(t+.10,S["t1"]))<actor_x(S,ident,max(t-.10,S["t0"]))-6
-                if moveleft or actor_x(S,ident,t)>1230:
+                st["senter_reference_scale"] = PPU*z*R.CAST["iqbal"]["height"]
+                if st.get("pose") not in ("walk","run"):
+                    st["lean"]=0.0
+                    st["bob"]=0.0
+                    st["sway"]=0.0
+                if _arc_torch_left(S,ident):
                     st["prop"]="senter_left"
                     st["hands"]=((-15.,-52.),st["hands"][1])
                     st["arm_front"]=(True,False)
@@ -1742,7 +1762,7 @@ def render_scene(t, S, info=None):
         if ghost_fx:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
-        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.02,ghost_layer=ghost_layer)
+        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer)
         # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
         if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
         draw_fx_overlay(fr,dict(S,fx=[f for f in S["fx"] if f["kind"]=="text"]),t,anchors,cam)
