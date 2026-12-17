@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -696,7 +696,7 @@
         "nicol": 1170
       },
       "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
-      "face_rest": "worried",
+      "face_rest": "scared",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
