@@ -658,7 +658,7 @@ def check_compiled(epc, Y, fps=4.0):
 
 
 # ------------------------------------------------------------------ (e) every SFX is acted out (BT-40, t705u)
-SFX_EXEMPT = {"whoosh", "step", "crickets", "wind", "rain", "birds", "ambience", "traffic"}
+SFX_EXEMPT = {"quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "whoosh", "step", "crickets", "wind", "rain", "birds", "ambience", "traffic"}
 SFX_CLASS = {
     "impact": {"thump", "crash", "hit", "bonk", "slap", "fall", "bump", "punch", "glass", "boom"},
     "vehicle": {"horn", "engine", "brake", "motor", "bike", "skid"},

@@ -210,13 +210,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         grade = "night" if night else None
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
-            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
+            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         if sc.get("card") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
-                               sfx="crickets" if night else None, music=music))
+                               sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
         quartet = SP.rescue_quartet(sc)
-        cast = list(sc["cast"])[:4 if quartet else MAX_ON_SCREEN]
+        cast = list(sc["cast"])[:4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
@@ -429,11 +429,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["hard_cut"] = True
         if "outage_lights" in sc:
             lights = sc["outage_lights"]
-            if (sc["set"] not in ("rs_lorong", "rs_kamar_mayat") or flashes or sc.get("ride")
-                    or not isinstance(lights, dict) or not lights or not set(lights) <= set(actors)
+            if (sc["set"] not in (("rs_lorong", "rs_kamar_mayat", "rs_lobi", "rs_bangsal", "loker_rs", "loker_rs_open") if sc.get("arc_blackout") else ("rs_lorong", "rs_kamar_mayat")) or flashes or sc.get("ride")
+                    or not isinstance(lights, dict) or (not lights and not sc.get("arc_blackout")) or not set(lights) <= set(actors)
                     or any(device not in ("torch", "phone") for device in lights.values())):
                 raise ValueError("Invalid portable lights for an unpowered hospital scene")
             scn["outage_lights"] = dict(lights)
+            if sc.get("arc_blackout"): scn["arc_blackout"] = True
             scn["hard_cut"] = True
         if "iqbal_wide_torch" in sc:
             if sc["iqbal_wide_torch"] is not True or not (flashes or scn.get("outage_lights")):

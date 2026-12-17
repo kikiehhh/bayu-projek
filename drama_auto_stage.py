@@ -3,7 +3,7 @@ These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -
 from __future__ import annotations
 from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 
-SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
+SFX_OK = {"quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")

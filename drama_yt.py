@@ -260,6 +260,7 @@ def compile_episode(ep):
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
                  face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
                  rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
+        if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
             S["flashlight_only"] = True
         if sc.get("outage_lights"):
@@ -1521,7 +1522,12 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         long_torch = torch and cue["target"] == "iqbal"
         pitch = .09 if long_torch else (.17 if torch else .26)
         theta = pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
-        hx += (15 if torch else 6) * zoom
+        if S.get("arc_blackout"):
+            cid=cue["target"]
+            left=actor_x(S,cid,min(t+.10,S["t1"]))<actor_x(S,cid,max(t-.10,S["t0"]))-6 if cid in S["actors"] else False
+            if left or (cid in S["actors"] and actor_x(S,cid,t)>1230): theta=math.pi-theta
+
+        hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom
         hy -= (1 if torch else 11) * zoom
         dx, dy = xx - hx, yy - hy
         along = dx * math.cos(theta) + dy * math.sin(theta)
@@ -1535,6 +1541,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
         rgb_light += m[..., None] * tint
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
+    if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
     scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
     if ghost_layer is not None:
         ghost = np.asarray(ghost_layer, dtype=np.float32)
@@ -1679,7 +1686,7 @@ def render_scene(t, S, info=None):
         fr = fr.convert("RGB")
     anchors = {}
     states = {}
-    powerless = S.get("flashlight_only") or S.get("outage_lights")
+    powerless = S.get("flashlight_only") or S.get("outage_lights") or S.get("arc_blackout")
     ghost_layer = None
     for y, typ, ident, st, x in items:
         if typ == "p":
@@ -1695,6 +1702,13 @@ def render_scene(t, S, info=None):
             st["hands"] = (R.GESTURES[g][0], st["hands"][1])
             st["arm_free"] = (False, st["arm_free"][1])
             st["prop"] = "senter" if device == "torch" else "phone"
+            if S.get("arc_blackout") and device=="torch":
+                moveleft=actor_x(S,ident,min(t+.10,S["t1"]))<actor_x(S,ident,max(t-.10,S["t0"]))-6
+                if moveleft or actor_x(S,ident,t)>1230:
+                    st["prop"]="senter_left"
+                    st["hands"]=((-15.,-52.),st["hands"][1])
+                    st["arm_front"]=(True,False)
+
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ghost_layer is None:
                 ghost_layer = Image.new("RGBA", fr.size)
@@ -1723,6 +1737,19 @@ def render_scene(t, S, info=None):
         dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer)
         draw_blackout_captions(dark, S, t)
         return dark
+    if S.get("arc_blackout"):
+        ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"]]
+        if ghost_fx:
+            if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
+            draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
+        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.02,ghost_layer=ghost_layer)
+        # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
+        if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
+        draw_fx_overlay(fr,dict(S,fx=[f for f in S["fx"] if f["kind"]=="text"]),t,anchors,cam)
+        draw_logo(fr)
+        draw_subs(fr,S,t)
+        if info is not None: info["fast"]=False
+        return fr
     if S.get("outage_lights"):
         fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer)
     elif S.get("grade"):
@@ -1772,7 +1799,12 @@ def scene_at(t):
 def render_frame(i):
     t = i / FPS
     S = scene_at(t)
-    if S["kind"] == "title":
+    if S.get("arc_blackout") and S["kind"] in ("title","card","end"):
+        fr=Image.new("RGB",(W,H))
+        title=S.get("text") or EPMETA.get("title") or ""
+        if title:
+            ImageDraw.Draw(fr).text((W//2,H//2),title,anchor="mm",font=_font(FONT_B,48),fill=(223,222,216))
+    elif S["kind"] == "title":
         fr = render_title(t, S)
     elif S["kind"] == "end":
         fr = render_end(t, S)
@@ -1806,7 +1838,7 @@ def render_frame(i):
             x = -W * 0.3 + u * (W * 1.6)
             d.polygon([(x - 700, 0), (x + 300, 0), (x + 700, H), (x - 300, H)], fill=(255, 214, 70), outline=(20, 16, 18), width=10)
             _outlined_text(d, (x, H / 2), (_EP.get("meta") or {}).get("logo", "GANG KENARI"), _font(FONT_T, 90), (220, 50, 50), 6)
-    if not S.get("flashlight_only"):
+    if not (S.get("flashlight_only") or S.get("arc_blackout")):
         draw_channel_wm(fr)
     return fr.tobytes()
 
@@ -1851,6 +1883,23 @@ def _bp_noise(dur, lo, hi, seed=0):
 
 
 def make_sfx(name):
+    if name in ("quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks"):
+        plan={"quiet_pipe_drips":[(.02,1170,.15,.20),(.63,1500,.09,.16),(1.23,1250,.12,.20)],
+              "quiet_phone_taps":[(.03,920,.03,.035),(.18,1030,.025,.04)],
+              "quiet_dial_ring":[(.33,440,.10,.28),(1.13,440,.10,.27)],
+              "quiet_knocks":[(.03,155,.17,.12),(.25,176,.13,.11),(.91,167,.15,.13)]}[name]
+        out=np.zeros(round(SR*1.65),np.float32)
+        for start,hz,amp,duration in plan:
+            tt=np.arange(round(SR*duration),dtype=np.float32)/SR
+            if name=="quiet_pipe_drips":
+                sig=(np.sin(2*np.pi*(hz*tt-620*tt*tt))+.26*np.sin(2*np.pi*2.02*hz*tt))*np.exp(-29*tt)
+            elif name=="quiet_dial_ring":
+                sig=(.68*np.sin(2*np.pi*440*tt)+.32*np.sin(2*np.pi*480*tt))*np.minimum(1,(duration-tt)*105)
+            else:
+                sig=(np.sin(2*np.pi*hz*tt)+.23*np.sin(2*np.pi*3.12*hz*tt))*np.exp(-35*tt)
+            idx=round(start*SR)
+            out[idx:idx+len(tt)]+=sig*amp*(1-np.exp(-410*tt))
+        return out
     rng = np.random.default_rng(abs(hash(name)) % 1000)
     if name == "pop":
         n = int(SR * 0.12)

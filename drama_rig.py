@@ -2186,9 +2186,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             elif prop == "eslilin":
                 p = prop_sprite("eslilin", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.3, hy - 1.0))
-            elif prop == "senter":
+            elif prop in ("senter","senter_left"):
                 p = prop_sprite("senter", kk)
-                _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 0.8))
+                _paste_rot(frame, p[0], p[1], 180 if prop=="senter_left" else 0, S(hx, hy - 0.8))
             elif prop == "boneka_ara":
                 p = prop_sprite("boneka_ara",kk)
                 _paste_rot(frame,p[0],p[1],-8,S(hx,hy-4.1))
