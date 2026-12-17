@@ -262,10 +262,28 @@
           "exit": false,
           "after": [
             {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "point_l",
+              "dur": 0.7,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "point_r",
+              "dur": 0.7,
+              "emo": "worried"
+            },
+            {
               "do": "fx",
               "kind": "rescue_locker",
               "dur": 1.4,
               "sfx": "creak"
+            },
+            {
+              "do": "wait",
+              "dur": 0.8
             }
           ]
         }
@@ -358,7 +376,16 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "think_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "udin",
@@ -477,7 +504,30 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "ara_hantu",
+              "to": "off_right",
+              "dur": 1.7,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "udin",
+              "to": "off_right",
+              "dur": 2.0,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "nicol",
+              "to": "off_right",
+              "dur": 2.3,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "action": "Nicol, Udin dan Ara bergerak dari loker ke ambang bangsal. Iqbal menjaga sisi lorong di luar bingkai. Bayu dan Suzuki masih menunggu dekat pintu keluar.",
@@ -569,7 +619,30 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "iqbal",
+              "to": "off_right",
+              "dur": 1.7,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "udin",
+              "to": "off_right",
+              "dur": 2.0,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "nicol",
+              "to": "off_right",
+              "dur": 2.3,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "intro": [],
@@ -652,7 +725,16 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "action": "Dari luar ambang yang sama: Suzuki menahan pintu. Bayu sudah menunggu di sebelahnya dan menyambut Rara saat ia melewati ambang, setelah Nicol, Udin, dan Iqbal keluar. Ini titik kedua tim benar-benar bertemu kembali."

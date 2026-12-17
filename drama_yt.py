@@ -1214,11 +1214,17 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         st = FXX.drift_state(S, t)
         FXX.draw_back(frame, {"kind": "angkot_ride", "p": st}, t, 0.0, cam, S["bg"])
         d = ImageDraw.Draw(frame, "RGBA")
+    if layer == "back":
+        for door in (f for f in S["fx"] if f["kind"] == "inspection_door"):
+            from drama_inspection_door import draw_inspection_door
+            draw_inspection_door(frame, door, min(max(t, door["t0"]), door["t1"] - 1e-6), cam)
     for f in S["fx"]:
         if not (f["t0"] <= t < f["t1"]):
             continue
         u = (t - f["t0"]) / (f["t1"] - f["t0"])
         k = f["kind"]
+        if k == "inspection_door":
+            continue
         if k == "angkot_door" and layer == "front":
             FXX._parked_blit(frame, cam, S["bg"], doors=FXX._doors_from_fx(f, t), layer="doors")
             continue
@@ -1622,6 +1628,15 @@ def _render_ride_scene(t, S, info=None):
 
 
 def render_scene(t, S, info=None):
+    for f in S["fx"]:
+        if f["kind"] == "corridor_pov" and f["t0"] <= t < f["t1"]:
+            from drama_corridor_pov import render as corridor_view
+            fr = corridor_view((W, H), t - f["t0"], f["p"], _font(FONT_M, 37))
+            draw_logo(fr)
+            draw_subs(fr, S, t)
+            if info is not None:
+                info["fast"] = True
+            return fr
     if S.get("kind") == "scene" and isinstance(S.get("ride"), dict) and S["ride"].get("vehicle"):
         try:
             return _render_ride_scene(t, S, info)
@@ -2274,3 +2289,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

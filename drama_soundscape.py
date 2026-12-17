@@ -227,7 +227,7 @@ def plan(epc):
                             and start <= f["t0"] < end), default=end)
             # Leave the blackout to voices and practical Foley. The cue builds only with light.
             add("napas-dinding-loop", ignition, end, .16, "bed")
-            add("padam-lorong-besi", ignition + .16, end, .48, "underscore")
+            add("padam-lorong-besi", ignition + .16, end, .67, "underscore")
             prev_tension = True
             continue
         if tension:
@@ -247,7 +247,11 @@ def plan(epc):
                 if name:
                     gain = ({"fear": .60, "chase": .55, "suspense": .34} if not nicol else
                             {"fear": .49, "chase": .43, "suspense": .27})[cue_class]
-                    add(name, start, end, gain, "underscore")
+                    # Use the original dissonant hospital cue for the quiet lead-in.
+                    # Retain the approved reveal theme and chase palette.
+                    if bg in HOSPITAL and cue_class == "suspense":
+                        name = "padam-lorong-besi"
+                    add(name, start, end, min(.82, gain * 1.42), "underscore")
             if not nicol and not staged_reveal and not scrape and bg in HOSPITAL and SCRAPE.search(body):
                 gap = _first_gap(start + .5, min(end - .1, start + 22), speech)
                 if gap is not None:
@@ -366,7 +370,9 @@ def render_layers(epc, count, sr, synth, log=print):
         speech_gain = under_speech[a:b]
         if role == "underscore":
             # Dampen harmonics more than Foley during words, including whispered dialogue.
-            speech_gain = speech_gain ** 1.25
+            # ~15 dB dialogue duck; the old double duck was ~19 dB.
+            # Keep a bounded, audible floor without changing the voice bus.
+            speech_gain = speech_gain ** 1.02
             # Keep the old room texture audible but get its rhythmic material out of the way.
             stereo[a:b] *= (1 - .43 * env)[:, None]
             np.minimum(score[a:b], 1 - .63 * env, out=score[a:b])

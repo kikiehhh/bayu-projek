@@ -7,7 +7,7 @@ SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "g
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
-FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
+FX_OK = {"inspection_door", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker", "rescue_locker"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")

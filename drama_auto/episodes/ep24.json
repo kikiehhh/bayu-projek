@@ -206,7 +206,23 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "center",
+              "dur": 1.4,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -669,7 +685,23 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "center",
+              "dur": 1.4,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -709,7 +741,23 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "off_right",
+              "dur": 1.8,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "bayu",
+              "to": "off_right",
+              "dur": 2.2,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "action": "Di balik pintu servis terlihat panah bekas perekat menuju bangsal anak. Bayu akhirnya memasukkan ponsel dan mengikuti panah fisik itu."

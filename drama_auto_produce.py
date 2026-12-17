@@ -449,6 +449,20 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if not any(b[0] == "walk" and b[1] == rail["follow"] for b in beats):
                 raise ValueError("Flat corridor camera requires a real walking lead")
             scn["rail_camera"] = dict(rail)
+        if "pov_insert" in sc:
+            import drama_corridor_pov as POV
+            spec = POV.validate(sc["pov_insert"], actors, corridor=sc["set"] == "rs_lorong",
+                                silent=silent, practical_lights=bool(flashes or scn.get("outage_lights")),
+                                incompatible=bool(sc.get("ride") or sc.get("rail_camera") or
+                                                  sc.get("run_continuation") or travel or
+                                                  si + 1 == len(ep["scenes"]) or
+                                                  any(b[0] == "run" for b in beats)))
+            # After the acted 2D beats; return briefly to the same angle before cutting.
+            # Carry the native score/room tone straight through without creating new speech.
+            if beats[-2:] == [("sfx", "whoosh"), ("wait", 0.25)]:
+                beats = beats[:-2]
+            scn["beats"] = beats + [("fx", "corridor_pov", spec["actor"], spec["seconds"], spec),
+                                     ("wait", spec["seconds"] + .70), ("sfx", "whoosh"), ("wait", .25)]
         if flashes or scn.get("outage_lights"):
             # Back the characters into the corridor, leaving foreground room for the moving beams.
             for actor in actors.values():
@@ -1368,3 +1382,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

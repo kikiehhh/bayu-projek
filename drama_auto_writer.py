@@ -265,6 +265,7 @@ KETENTUAN:
 - ANTI-SPOILER: kalau ada hantu, judul/yt_title/thumb_text/recap/hook JANGAN menyebut hantu/kunti/setan atau apa yang terjadi (contoh terlarang: 'Dikejar Hantu'). Buat misterius tapi samar ("SIAPA ITU??", "Penontonnya Nambah Satu??"). Scene 0 (pembuka) dan momen short TIDAK BOLEH memperlihatkan hantu; di pembuka cukup bayangannya: {{"do":"fx","kind":"ghost_shadow","dur":4,"x0":1700,"x1":200,"sfx":"ghost_reveal"}}. Hantu baru muncul utuh di tengah episode.
 - {opener_rule}
 - EKSPRESI SESUAI LOGIKA ADEGAN (dicek bot produser, wajah senyum di adegan seram = DITOLAK): lari -> emo "strain" (ngos-ngosan) atau "scared"; ada hantu / adegan seram / tegang -> "scared", "shock" atau "worried", JANGAN "happy"/"smug"/"normal"/"talk". Senyum hanya di momen lucu/senang; kalau di adegan seram ada momen lucu yang memang boleh senyum, tulis "beat": "joke" di baris itu.
+- AKSI HARUS TERLIHAT, bukan cuma disebut. Kalau tokoh mengecek ruangan: perlihatkan mendekati pintu, daun pintu membuka, tokoh melihat isi/reaksinya, lalu keluar atau kembali ke posisi awal. Pakai properti/set yang mendukung aksi; jangan menulis suara pintu dari luar layar sebagai pengganti aksi. Jika tokoh bilang pergi, tunjukkan pergerakan sampai keluar dari shot, lalu sambung arah dan posisi di latar tujuan; jangan teleport. Dialog pendek mengikuti tindakan, bukan menjelaskan apa yang sudah terlihat. Pertahankan karakter 2D dan jangan tutup aksi penting dengan kamera POV.
 - LARI = PINDAH TEMPAT SUNGGUHAN: pakai langkah run (direction + distance >= 900) di shot wide, lalu scene berikutnya di LATAR LAIN dengan "run_continuation": true dan langkah run ke arah yang sama. Dilarang lari di tempat.
 - SUARA HATI / LAMUNAN (gaya Tekotok): baris yang hanya dipikirkan tokoh tulis "inner": true (mulut tertutup, subtitle "(dalam hati)"); pakai 1-2 kali per episode untuk lamunan lucu.
 - PENAKUT: Udin dan Iqbal sama-sama penakut (gemetar, sembunyi di belakang orang, teriak duluan); Bayu sok berani tapi ikut kabur.
@@ -535,3 +536,4 @@ if __name__ == "__main__":
     import sys
     ep = write_episode(int(sys.argv[1]) if len(sys.argv) > 1 else 3, None)
     print(json.dumps(ep, indent=2, ensure_ascii=False))
+

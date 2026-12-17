@@ -401,7 +401,23 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "center",
+              "dur": 1.4,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -421,7 +437,16 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "point_r",
+              "dur": 1.25,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "suzuki",
@@ -471,7 +496,23 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "off_right",
+              "dur": 1.8,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "bayu",
+              "to": "off_right",
+              "dur": 2.2,
+              "emo": "worried"
+            }
+          ]
         }
       ],
       "action": "Suzuki melihat pantulan merah jauh di gagang pintu, berbeda dari kain putih yang baru lewat. Mereka berhenti, menahan pintu agar tidak menyentak."
