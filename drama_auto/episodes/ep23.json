@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -408,29 +408,30 @@
       "kind": "silent",
       "steps": [
         {
-          "do": "walk",
-          "who": "iqbal",
-          "to": "right",
-          "dur": 3,
-          "emo": "worried"
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "DARI LORONG KE SISI LOBI"
         },
         {
           "do": "walk",
+          "dur": 3.0,
+          "who": "iqbal",
+          "emo": "worried",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 3.0,
           "who": "bayu",
-          "to": "left",
-          "dur": 3,
-          "emo": "worried"
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2
-        },
-        {
-          "do": "react",
-          "who": "iqbal",
-          "dur": 2.3,
-          "emo": "worried",
-          "gesture": "point_r"
+          "dur": 2.0,
+          "emo": "normal"
         }
       ],
       "time": "night",
@@ -673,25 +674,32 @@
       "kind": "silent",
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "BAYU MENYUSUL SUZUKI KE SIMPANG"
+        },
+        {
           "do": "walk",
-          "who": "bayu",
-          "to": "left",
           "dur": 3.2,
-          "emo": "worried"
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
         },
         {
           "do": "react",
+          "dur": 2.0,
           "who": "suzuki",
-          "dur": 2,
           "emo": "worried",
           "gesture": "point_r"
         },
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "off_right",
           "dur": 2.5,
-          "emo": "worried"
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "off_right"
         }
       ],
       "time": "night",
@@ -836,8 +844,8 @@
       "steps": [
         {
           "do": "react",
-          "who": "suzuki",
           "dur": 0.6,
+          "who": "suzuki",
           "emo": "scared",
           "gesture": "shock"
         },
@@ -862,10 +870,10 @@
         },
         {
           "do": "walk",
-          "who": "suzuki",
-          "to": "off_left",
           "dur": 1.6,
-          "emo": "worried"
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "off_left"
         }
       ],
       "time": "night",
@@ -914,7 +922,7 @@
                 "iqbal"
               ],
               "direction": "right",
-              "distance": 1920,
+              "distance": 2400.0,
               "dur": 2.5,
               "emo": "scared"
             }
@@ -941,8 +949,16 @@
       "lines": [],
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "LORONG KOSONG, KEDUA PASANGAN SUDA"
+        },
+        {
           "do": "wait",
-          "dur": 7.5
+          "dur": 7.0,
+          "emo": "normal"
         }
       ],
       "mood": "horror",
@@ -957,6 +973,8 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc5 teleport: Suzuki appears out of nowhere next to Bayu between 258.0s and 264.7s without walking into frame."
+    "sc3 teleport: Suzuki muncul di lobi pada frame 173.5s, padahal instruksi aksi/prop dengan jelas menyatakan 'Suzuki tetap di lorong menjaga papan; ia tidak muncul di shot ini'.",
+    "sc5 action_mismatch: Cast requirement says 'bayu' and 'suzuki', but frame at 255.3s shows three characters (Bayu, Iqbal/ghost, and Suzuki) instead of Suzuki waiting and Bayu walkin",
+    "sc9 action_mismatch: Action direction states 'Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua.', but frame at 355.0s unexpectedly shows all characters reunite"
   ]
 }
