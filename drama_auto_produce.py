@@ -210,13 +210,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         grade = "night" if night else None
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
-            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
+            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         if sc.get("card") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
-                               sfx="crickets" if night else None, music=music))
+                               sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
         quartet = SP.rescue_quartet(sc)
-        cast = list(sc["cast"])[:4 if quartet else MAX_ON_SCREEN]
+        cast = list(sc["cast"])[:4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
@@ -417,10 +417,17 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         elif not boarded and not travel and not ep["scenes"][si + 1].get("run_continuation"):
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
+        if sc.get("group_entry"):
+            if not (silent and sc.get("arc_blackout") and sc["set"]=="rs_lobi"
+                    and set(actors)=={"bayu","iqbal","nicol","suzuki"}):
+                raise ValueError("Group entry requires the four hospital arrivals")
+            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,1.9,False) for c in cast]+[("wait",1.9),("wait",1.15)]
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
+        if sc.get("arc_blackout") and len(actors)==4 and not sc.get("run_continuation"):
+            beats=[(b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else ("cam","wide") if b[0]=="cam" else b for b in beats]
         if quartet or sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
@@ -429,11 +436,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["hard_cut"] = True
         if "outage_lights" in sc:
             lights = sc["outage_lights"]
-            if (sc["set"] not in ("rs_lorong", "rs_kamar_mayat") or flashes or sc.get("ride")
-                    or not isinstance(lights, dict) or not lights or not set(lights) <= set(actors)
+            if (sc["set"] not in (("rs_lorong", "rs_kamar_mayat", "rs_lobi", "rs_bangsal", "loker_rs", "loker_rs_open") if sc.get("arc_blackout") else ("rs_lorong", "rs_kamar_mayat")) or flashes or sc.get("ride")
+                    or not isinstance(lights, dict) or (not lights and not sc.get("arc_blackout")) or not set(lights) <= set(actors)
                     or any(device not in ("torch", "phone") for device in lights.values())):
                 raise ValueError("Invalid portable lights for an unpowered hospital scene")
             scn["outage_lights"] = dict(lights)
+            if sc.get("arc_blackout"): scn["arc_blackout"] = True
             scn["hard_cut"] = True
         if "iqbal_wide_torch" in sc:
             if sc["iqbal_wide_torch"] is not True or not (flashes or scn.get("outage_lights")):

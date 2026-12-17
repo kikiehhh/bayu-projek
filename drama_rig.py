@@ -2123,6 +2123,14 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         l1, l2 = round(L1 * f * 4) / 4, round(L2 * f * 4) / 4
         ew = st.get("elbow_w")
         (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, l1, l2, s, None if ew is None else ew[idx])
+        if cid=="bayu" and st.get("bayu_straight_arm") and idx==1:
+            # A nearly vertical, collinear forearm and upper arm prevents the
+            # reversed elbow/wrist silhouette at the phone and the free side.
+            dx=-.05 + (.06*math.sin(w2) if walk else 0.)
+            dy=math.sqrt(1-dx*dx)
+            ex,ey=sx+l1*dx,sy+l1*dy
+            hx,hy=ex+l2*dx,ey+l2*dy
+
         # Approved in the fixed screen-side preview. Do not mirror this onto the other arm.
         strength = float(st.get("classic_walk_screen_right", 0.0)) if s == 1 and walk and not running else 0.0
         if strength > 0.0:
@@ -2179,16 +2187,16 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         if prop and i == 0:
             if prop.startswith("phone"):
                 p = prop_sprite("phone", kk, 1 if prop == "phone_rec" else 0)
-                _paste_rot(frame, p[0], p[1], 0, S(hx - 1.0, hy - 4.0))
+                _paste_rot(frame, p[0], p[1], 8 if st.get("phone_grip") else 0, S(hx - 1.0, hy - 4.0))
             elif prop == "cup":
                 p = prop_sprite("cup", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 1.5))
             elif prop == "eslilin":
                 p = prop_sprite("eslilin", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.3, hy - 1.0))
-            elif prop == "senter":
-                p = prop_sprite("senter", kk)
-                _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 0.8))
+            elif prop in ("senter","senter_left"):
+                p = prop_sprite("senter", round(st.get("senter_reference_scale", kk),2))
+                _paste_rot(frame, p[0], p[1], 180 if prop=="senter_left" else 0, S(hx, hy - 0.8))
             elif prop == "boneka_ara":
                 p = prop_sprite("boneka_ara",kk)
                 _paste_rot(frame,p[0],p[1],-8,S(hx,hy-4.1))
