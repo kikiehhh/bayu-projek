@@ -1959,6 +1959,12 @@ def make_sfx(name):
         f = 260 - 150 * (tt / d)
         x = _tone(f, d) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 2
         return 0.5 * _lp_fast(x, 900)
+    if name == "kunti_laugh":
+        # Approved CC0 cut, unmodified after review.
+        with wave.open(str(ASSETS / "sfx" / "kunti-laugh-mvvoiceacting.wav"), "rb") as source:
+            if (source.getframerate(), source.getnchannels(), source.getsampwidth()) != (SR, 1, 2):
+                raise ValueError("Invalid locked Kunti audio format")
+            return np.frombuffer(source.readframes(source.getnframes()), dtype="<i2").astype(np.float32) / 32768
     if name == "giggle":
         out = np.zeros(int(SR * 0.9))
         for i in range(5):

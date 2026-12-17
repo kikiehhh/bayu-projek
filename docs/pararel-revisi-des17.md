@@ -11,6 +11,6 @@ Cabang review ini untuk membaca dan memeriksa revisi. Bukan sumber rilis aktif. 
 
 ## Audio dan naskah
 - Terkunci: Dokter Jaga (Charon), berat, datar dan dingin; Suster Ngesot (Gacrux), serak dan berbisik dengan jeda. Pertahankan take rilis sebagai patokan, jangan mengganti model suara/gaya saat produksi berikutnya. Persetujuan ini tidak berlaku untuk tawa Kunti.
-- Tawa Kunti belum disetujui; sampel ambarasugama tidak dipakai. Referensi gaya terbaru: [YouTube Shorts](https://www.youtube.com/shorts/yHl2Ltha6C4), bukan izin mengambil audio. Setelah aset pengganti disetujui, tawanya dipakai sekali dan sinkron dengan sosok yang terlihat, di adegan tanpa dialog. Sisakan jeda sebelum kejutan; musik horor jangan menutup ucapan.
+- Tawa Kunti pilihan final: satu tawa perempuan utuh, 1,78 detik; mulai saat sosok terlihat. Sampel lama tidak dipakai. File `drama_assets/sfx/kunti-laugh-mvvoiceacting.wav` (SHA-256 `4b66a3d97dd3b943410e9f3b9266ede7151af618184c90c0a037d53e38eb7cfe`); [Insane girl laughter, mvVoiceActing](https://freesound.org/people/mvVoiceActing/sounds/368385/), CC0, dipotong dan nada dinaikkan sedikit. Jangan ubah file atau pakai audio YouTube. Pakai satu kali, tanpa dialog bersamaan.
 - Bank dialog: pertahankan take jika karakter, teks, dan bukti suara cocok. Buat ulang hanya baris kosong/berubah. Arsip audio dan daftar dialog yang belum ada tetap di Drive privat, bukan di GitHub.
 - Naskah komedi setelah arc rumah sakit masih draf untuk review penulis. Naskah lengkap, master video dan data akses tidak ada di cabang publik ini.
