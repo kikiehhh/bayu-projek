@@ -1959,16 +1959,6 @@ def make_sfx(name):
         f = 260 - 150 * (tt / d)
         x = _tone(f, d) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 2
         return 0.5 * _lp_fast(x, 900)
-    if name == "kunti_laugh":
-        # ambarasugama, "Sms_Suara Hantu.wav", CC BY 3.0; see docs/pararel-revisi-des17.md.
-        with wave.open(str(ASSETS / "sfx" / "kunti-laugh-ambarasugama.wav"), "rb") as source:
-            if source.getnchannels() != 1 or source.getsampwidth() != 2:
-                raise ValueError("Kunti cue must be mono PCM16")
-            hz = source.getframerate()
-            src = np.frombuffer(source.readframes(source.getnframes()), dtype="<i2").astype(np.float32) / 32768
-        n = round(len(src) * SR / hz)
-        arr = np.interp(np.arange(n) * hz / SR, np.arange(len(src)), src).astype(np.float32)
-        return arr * min(1., .24 / max(.001, float(np.max(np.abs(arr)))))
     if name == "giggle":
         out = np.zeros(int(SR * 0.9))
         for i in range(5):

@@ -10,7 +10,6 @@ Cabang review ini untuk membaca dan memeriksa revisi. Bukan sumber rilis aktif. 
 - Bayu Eps. 23 (internal ep25) dan Nicol Eps. 8 menggambarkan kejutan yang sama dari sisi berbeda: satu kemunculan Sundel dan satu guncangan singkat. Jangan menambah kejutan kedua pada momen itu.
 
 ## Audio dan naskah
-- Tawa Kunti dipakai sekali dan sinkron dengan sosok yang terlihat, di adegan tanpa dialog. Sisakan jeda sebelum kejutan; musik horor jangan menutup ucapan.
-- Sumber cue tawa: [Sms_Suara Hantu.wav](https://freesound.org/people/ambarasugama/sounds/128471/) oleh **ambarasugama**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Perubahan: dipotong dari preview resmi, disaring frekuensi rendah, masuk/keluar halus, diubah ke mono PCM; diringankan tingkat puncaknya saat render. Cantumkan judul, pencipta, tautan, lisensi, dan perubahan di kredit/deskripsi jika dipakai pada rilis.
+- Tawa Kunti belum disetujui; sampel ambarasugama tidak dipakai. Referensi gaya terbaru: [YouTube Shorts](https://www.youtube.com/shorts/yHl2Ltha6C4), bukan izin mengambil audio. Setelah aset pengganti disetujui, tawanya dipakai sekali dan sinkron dengan sosok yang terlihat, di adegan tanpa dialog. Sisakan jeda sebelum kejutan; musik horor jangan menutup ucapan.
 - Bank dialog: pertahankan take jika karakter, teks, dan bukti suara cocok. Buat ulang hanya baris kosong/berubah. Arsip audio dan daftar dialog yang belum ada tetap di Drive privat, bukan di GitHub.
 - Naskah komedi setelah arc rumah sakit masih draf untuk review penulis. Naskah lengkap, master video dan data akses tidak ada di cabang publik ini.

@@ -174,13 +174,12 @@
           "do": "ghost",
           "variant": "kuntilanak",
           "at": "left",
-          "dur": 1.25,
-          "reactors": [],
-          "sfx": "kunti_laugh"
+          "dur": 1.1,
+          "reactors": []
         },
         {
           "do": "wait",
-          "dur": 2.25
+          "dur": 2.4
         },
         {
           "do": "wait",
