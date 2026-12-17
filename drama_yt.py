@@ -1178,10 +1178,19 @@ def draw_blackout_captions(frame, S, t):
                        _font(FONT_M, 42), (244, 244, 244), 5)
 
 
+def series_badge(meta):
+    series = " ".join(str(meta.get("series") or "").strip().lower().split())
+    if series in {"bayu", "bayu vlog"}:
+        return "Bayu Vlog"
+    if series in {"nicol", "kisah nicol", "nicol story", "nicolas"}:
+        return "Nicol Story"
+    return meta.get("logo") or "GANG KENARI"
+
+
 def draw_logo(frame):
     d = ImageDraw.Draw(frame)
     f = _font(FONT_T, 34)
-    txt = ((_EP or {}).get("meta") or {}).get("logo", "GANG KENARI")
+    txt = series_badge((_EP or {}).get("meta") or EPMETA)
     w = d.textlength(txt, font=f) + 50
     d.rounded_rectangle([28, 24, 28 + w, 76], radius=24, fill=(255, 214, 70), outline=(20, 16, 18), width=4)
     d.text((28 + w / 2, 52), txt, font=f, fill=(220, 50, 50), anchor="mm", stroke_width=2, stroke_fill=(20, 16, 18))
@@ -2019,7 +2028,9 @@ def build_audio(epc, dest):
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
     import drama_soundscape as H
     scene_score_guard = (epc.get("ambient_channel") or "pararel") in H.SHARED_SCORE_CHANNELS
-    stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
+    stereo, score_gain, replaced = H.render_layers(
+        epc, N, SR, H.palette, log=log,
+        dialogue_reference=voice if scene_score_guard else None)
     fx = np.zeros(N, np.float32)
     cache = {}
     for (t, name) in epc["sfx"]:

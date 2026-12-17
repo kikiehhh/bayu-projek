@@ -316,7 +316,54 @@ def _faded(n, ramp):
     return v
 
 
-def render_layers(epc, count, sr, synth, log=print):
+SCORE_DIALOGUE_RATIO = .80
+
+def _fit_underscore_to_dialogue(layer, env, voice, sr):
+    """Set the score/voice RMS ratio only over actual voiced frames of this cue.
+    Room tone, foreground FX, on-screen music, and voice itself are not modified.
+    """
+    hop = max(1, round(sr * .035))
+    n = len(voice) // hop
+    if n < 3:
+        return None
+    frame_voice = voice[:n * hop].reshape(n, hop)
+    levels = np.sqrt(np.mean(frame_voice.astype(np.float64) ** 2, axis=1))
+    speech = (levels > max(.014, float(np.max(levels)) * .19)) & (
+        env[:n * hop].reshape(n, hop).mean(axis=1) > .35)
+    if int(speech.sum()) < 3:
+        return None
+    # Keep the 1–4 kHz consonant band clear without removing bass from the score.
+    t = np.arange(-48, 49, dtype=np.float64)
+    contour = ((2 * 4300 / sr) * np.sinc((2 * 4300 / sr) * t)
+               - (2 * 1000 / sr) * np.sinc((2 * 1000 / sr) * t)) * np.hanning(len(t))
+    shaped = layer - .70 * np.stack([np.convolve(layer[:, ch], contour, mode="same") for ch in (0, 1)], axis=1)
+    shaped = (shaped * env[:, None]).astype(np.float32)
+    monitor = shaped[:n * hop].mean(axis=1).reshape(n, hop)[speech]
+    bg_rms = np.sqrt(np.mean(monitor.astype(np.float64) ** 2))
+    if bg_rms < 1e-5:
+        return None
+    voice_rms = np.sqrt(np.mean(levels[speech] ** 2))
+    target = SCORE_DIALOGUE_RATIO * voice_rms
+    gain = target / bg_rms
+    peak = float(np.max(np.abs(shaped)))
+    if peak * gain <= .48:
+        return shaped * gain
+    # A brief transient should not hold down the whole cue. Soft-limit the
+    # music only, and calibrate against its real mono fold-down after limiting.
+    ceiling = .58
+    m = shaped[:n * hop].reshape(n, hop, 2)[speech]
+    probe = m.reshape(-1, 2)[::4]
+    lo, hi = 0., gain * 6.
+    for _ in range(11):
+        mid = (lo + hi) * .5
+        folded = (ceiling * np.tanh(probe * (mid / ceiling))).mean(axis=1)
+        if np.sqrt(np.mean(folded.astype(np.float64) ** 2)) < target:
+            lo = mid
+        else:
+            hi = mid
+    return (ceiling * np.tanh(shaped * (((lo + hi) * .5) / ceiling))).astype(np.float32)
+
+def render_layers(epc, count, sr, synth, log=print, *, dialogue_reference=None):
     """Quiet ambience and bounded stereo events; never replace score on missing audio."""
     events, legacy_reveals = plan(epc)
     if not events:
@@ -376,7 +423,13 @@ def render_layers(epc, count, sr, synth, log=print):
             # Keep the old room texture audible but get its rhythmic material out of the way.
             stereo[a:b] *= (1 - .43 * env)[:, None]
             np.minimum(score[a:b], 1 - .63 * env, out=score[a:b])
-        y = y * (row["gain"] * env * speech_gain)[:, None]
+        fitted = (_fit_underscore_to_dialogue(y, env, dialogue_reference[a:b], sr)
+                  if role == "underscore" and dialogue_reference is not None
+                  and epc.get("ambient_channel") in SHARED_SCORE_CHANNELS and sr >= 16000 else None)
+        if fitted is None:
+            y = y * (row["gain"] * env * speech_gain)[:, None]
+        else:
+            y = fitted
         if row["pan"]:
             pan = row["pan"]
             y = y * np.asarray([1 - max(0, pan), 1 + min(0, pan)], np.float32)

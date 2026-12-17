@@ -3,6 +3,7 @@
 Cabang review ini untuk membaca dan memeriksa revisi. Bukan sumber rilis aktif. Tidak mengubah jadwal, kunci suara, izin, atau video yang sudah tayang.
 
 ## Visual
+- Label video kiri atas per seri: **Bayu Vlog** / **Nicol Story**. Judul dan watermark kanan atas tidak diubah.
 - Karakter utama tetap 2D. Sisipan POV lorong singkat memakai label sudut pandang, lalu kembali ke 2D. Gerakan berjalan tampak sampai keluar shot; tindakan membuka pintu, melihat, dan mundur harus tampil, bukan sekadar disebut.
 - Pocong Merah seukuran manusia dewasa pada bidang kamera yang sama; kain berikat di kepala, pinggang, dan kaki. Mata merah dan gigi tajam; tidak tersenyum.
 - Kunti dan Sundel berukuran dewasa. Mata melotot, mulut menganga siap menerkam, bukan senyum. Kunti memakai kain putih dengan bercak merah tersebar; Sundel punya rongga gelap pada perut dengan noda merah turun di kain. Tuyul putih pucat, sedikit lebih pendek daripada Ara, tanpa darah. Dokter, Suster dan Ara tidak didesain ulang.
@@ -10,6 +11,7 @@ Cabang review ini untuk membaca dan memeriksa revisi. Bukan sumber rilis aktif. 
 - Bayu Eps. 23 (internal ep25) dan Nicol Eps. 8 menggambarkan kejutan yang sama dari sisi berbeda: satu kemunculan Sundel dan satu guncangan singkat. Jangan menambah kejutan kedua pada momen itu.
 
 ## Audio dan naskah
+- Target Bayu/Nicol: saat ada dialog, musik latar (bukan efek atau musik dari properti) sekitar 80% dari level dialog terukur; kurangi frekuensi yang mengganggu kejelasan ucapan. Adegan hening, musik Suzuki/Honde dari properti, dan batas puncak tetap dipertahankan.
 - Terkunci: Dokter Jaga (Charon), berat, datar dan dingin; Suster Ngesot (Gacrux), serak dan berbisik dengan jeda. Pertahankan take rilis sebagai patokan, jangan mengganti model suara/gaya saat produksi berikutnya. Persetujuan ini tidak berlaku untuk tawa Kunti.
 - Tawa Kunti pilihan final: satu tawa perempuan utuh, 1,78 detik; mulai saat sosok terlihat. Sampel lama tidak dipakai. File `drama_assets/sfx/kunti-laugh-mvvoiceacting.wav` (SHA-256 `4b66a3d97dd3b943410e9f3b9266ede7151af618184c90c0a037d53e38eb7cfe`); [Insane girl laughter, mvVoiceActing](https://freesound.org/people/mvVoiceActing/sounds/368385/), CC0, dipotong dan nada dinaikkan sedikit. Jangan ubah file atau pakai audio YouTube. Pakai satu kali, tanpa dialog bersamaan.
 - Bank dialog: pertahankan take jika karakter, teks, dan bukti suara cocok. Buat ulang hanya baris kosong/berubah. Arsip audio dan daftar dialog yang belum ada tetap di Drive privat, bukan di GitHub.
