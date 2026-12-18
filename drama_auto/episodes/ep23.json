@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -830,7 +830,7 @@
           "emo": "scared",
           "sfx": "whoosh",
           "direction": "left",
-          "distance": 1920,
+          "distance": 2400.0,
           "pursuit": "pocong_merah",
           "with": [
             "suzuki"
@@ -938,6 +938,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc1 teleport: Suzuki appears in the hallway at 38.7s without walking in from offscreen or being established in the previous frames (25.4s, 32.1s), violating continuity."
+    "(d) scene 6: 4 characters on screen (max 3): ['bayu', 'iqbal', 'nicol', 'suzuki']"
   ]
 }
