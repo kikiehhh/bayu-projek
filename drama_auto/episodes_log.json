@@ -784,6 +784,43 @@
       },
       "public_episode": 20,
       "url": "https://youtu.be/BaFCrleuDVY"
+    },
+    {
+      "id": "ep23",
+      "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol",
+        "suzuki"
+      ],
+      "sets": [
+        "rs_kamar_mayat",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_lobi",
+        "rs_lobi",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_lorong"
+      ],
+      "summary": "Empat pencari mengikuti jalur yang masih dikenal. Dua bunyi berbeda membuat mereka mundur sampai lobi, lalu Pocong Merah mengejar mereka di simpang. Bayu dan Suzuki berbelok ke tangga darurat; Iqbal dan Nicol mengambil lorong servis. Mereka belum bertemu lagi.",
+      "cliffhanger": "Dua pasangan terpisah oleh simpang yang gelap.",
+      "facts": [
+        "Pocong Merah adalah pengejar, bukan penyekap Udin.",
+        "Bayu dan Suzuki mengambil arah tangga darurat.",
+        "Iqbal dan Nicol mengambil arah lorong servis.",
+        "Udin belum terlihat; tidak ada pesan balasan yang bisa dipastikan."
+      ],
+      "arc": {
+        "id": "arc_cari_udin_rs",
+        "title": "Kembali Mencari Udin",
+        "total": 5,
+        "index": 2
+      }
     }
   ]
 }

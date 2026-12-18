@@ -705,18 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep05",
-   "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
-  },
-  {
-   "ep": "ep05",
-   "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
-  },
-  {
-   "ep": "ep06",
-   "event": "Bayu menyetujui kontrak sponsor konten uji nyali satu malam di Gedung Bioskop Lama."
-  },
-  {
    "ep": "ep07",
    "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
   },
@@ -863,6 +851,18 @@
   {
    "ep": "ep22",
    "event": "Tim berhenti di ambang kamar mayat mendengar dua bunyi."
+  },
+  {
+   "ep": "ep23",
+   "event": "Empat orang dengar dua bunyi berbeda."
+  },
+  {
+   "ep": "ep23",
+   "event": "Pocong Merah mengejar di simpang."
+  },
+  {
+   "ep": "ep23",
+   "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
   }
  ],
  "running_gags": [
@@ -886,13 +886,13 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 28,
+  "subs": 31,
   "live_viewers": [],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep22"
+  "last_ep": "ep23"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

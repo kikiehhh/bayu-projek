@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -154,17 +154,17 @@
       "steps": [
         {
           "do": "react",
+          "dur": 1.2,
           "who": "suzuki",
           "emo": "worried",
-          "gesture": "point_r",
-          "dur": 1.2
+          "gesture": "point_r"
         },
         {
           "do": "react",
+          "dur": 1.1,
           "who": "bayu",
           "emo": "worried",
-          "gesture": "clasp",
-          "dur": 1.1
+          "gesture": "clasp"
         },
         {
           "do": "walk",
@@ -183,7 +183,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -345,21 +345,21 @@
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2,
+          "dur": 2.0,
           "emo": "normal"
         }
       ],
@@ -571,7 +571,7 @@
         },
         {
           "do": "react",
-          "dur": 2,
+          "dur": 2.0,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -1133,7 +1133,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
