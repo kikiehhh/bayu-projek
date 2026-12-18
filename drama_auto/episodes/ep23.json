@@ -822,33 +822,6 @@
         "iqbal": "torch"
       },
       "iqbal_wide_torch": true
-    },
-    {
-      "kind": "silent",
-      "set": "rs_lorong",
-      "time": "night",
-      "card": "SIMPANG KOSONG",
-      "cast": [],
-      "lines": [],
-      "steps": [
-        {
-          "do": "wait",
-          "dur": 2.4,
-          "emo": "normal"
-        },
-        {
-          "do": "wait",
-          "dur": 7,
-          "emo": "normal"
-        }
-      ],
-      "mood": "horror",
-      "horror_audio": true,
-      "review_wide_camera": true,
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Simpang sekarang kosong. Jangan tampilkan penyatuan atau pocong kedua.",
-      "face_rest": "worried",
-      "arc_blackout": true,
-      "outage_lights": {}
     }
   ],
   "story_revision": "rescue-crossover-v1-bayu-2",
