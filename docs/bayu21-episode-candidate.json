@@ -1,0 +1,1089 @@
+{
+  "id": "ep23",
+  "status": "draft",
+  "final": false,
+  "cold_open": true,
+  "title": "POCONG MERAH DI SIMPANG",
+  "yt_title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua",
+  "thumb_text": "LARI! SALAH BELOK!",
+  "description": "Pocong Merah muncul dari belakang. Tim terbelah di persimpangan: Bayu dan Suzuki ke kiri, Iqbal dan Nicol ke kanan.",
+  "summary": "Empat pencari mengikuti jalur yang masih dikenal. Dua bunyi berbeda membuat mereka mundur sampai lobi, lalu Pocong Merah mengejar mereka di simpang. Bayu dan Suzuki berbelok ke tangga darurat; Iqbal dan Nicol mengambil lorong servis. Mereka belum bertemu lagi.",
+  "cliffhanger": "Dua pasangan terpisah oleh simpang yang gelap.",
+  "recap": "EMPAT ORANG MASUK. SUARA UDIN BELUM ADA.",
+  "end_question": "KAMU BAKAL TETAP BALIK?",
+  "live_viewers": [],
+  "facts": [
+    "Pocong Merah adalah pengejar, bukan penyekap Udin.",
+    "Bayu dan Suzuki mengambil arah tangga darurat.",
+    "Iqbal dan Nicol mengambil arah lorong servis.",
+    "Udin belum terlihat; tidak ada pesan balasan yang bisa dipastikan."
+  ],
+  "memory": [],
+  "relations": [],
+  "events": [
+    "Empat orang dengar dua bunyi berbeda.",
+    "Pocong Merah mengejar di simpang.",
+    "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
+  ],
+  "short": {
+    "scene": 6,
+    "from_line": 0,
+    "to_line": 6,
+    "hook": "POCONG MERAH! KIRI ATAU KANAN?!"
+  },
+  "arc": {
+    "id": "arc_cari_udin_rs",
+    "title": "Kembali Mencari Udin",
+    "total": 5,
+    "index": 2
+  },
+  "tags": [
+    "bayu vlog",
+    "komedi horor",
+    "pararel story"
+  ],
+  "author": "Original rescue arc draft",
+  "scenes": [
+    {
+      "set": "rs_kamar_mayat",
+      "card": "MASIH DI AMBANG KAMAR MAYAT",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Din? Udin!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.2
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Sst. Ada yang gerak dekat lantai.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Satu hal yang pasti, kita belum dengar suara Udin.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Balik ke lorong. Mas Suzuki nunggu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku inget. Dinding laci baja dekat pintu ini, bukan di ujung lorong satunya.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Jangan jawab suara yang cuma menyebut nama. Cek dulu dengan lihat orangnya.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ayo pelan. Aku ngikut kamu, Bal. Mas Suzuki, kami ke ujung lorong dulu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true
+    },
+    {
+      "set": "rs_lorong",
+      "card": "MUNDUR DARI AMBANG KE LORONG",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "walk",
+          "dur": 2.5,
+          "who": "bayu",
+          "emo": "worried",
+          "sfx": "whoosh",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 2.5,
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "left"
+        },
+        {
+          "do": "caption",
+          "dur": 3,
+          "emo": "normal",
+          "text": "MENUNGGU NICOL DAN IQBAL"
+        },
+        {
+          "do": "react",
+          "dur": 2.3,
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "clasp"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "suzuki": 650,
+        "bayu": 1240
+      },
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      }
+    },
+    {
+      "set": "rs_lorong",
+      "card": "LORONG LAMA, DUA BUNYI",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Itu lagi. Dari kanan.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Yang berat dari belakang.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tadi kena senternya. Kayak kain.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Jangan nebak dulu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sst. Dengerin dulu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "dur": 2.5,
+              "emo": "worried",
+              "gesture": "think_r",
+              "sfx": "quiet_pipe_drips"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, aku tunggu di sisi papan. Iqbal, Bang Nicol masih lihat kita?",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Masih. Dia di depan belokan, belum masuk ke ruang lain.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Ayo ke lobi, Cong.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Logat Madura bawaan Suzuki, mantap, kata jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "intro": [],
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+    },
+    {
+      "set": "rs_lobi",
+      "card": "DARI LORONG KE SISI LOBI",
+      "cast": [
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "DARI LORONG KE SISI LOBI"
+        },
+        {
+          "do": "walk",
+          "dur": 3,
+          "who": "iqbal",
+          "emo": "worried",
+          "to": "right"
+        },
+        {
+          "do": "walk",
+          "dur": 3,
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
+        },
+        {
+          "do": "wait",
+          "dur": 2,
+          "emo": "normal"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "iqbal": 600,
+        "bayu": 1250
+      },
+      "face_rest": "worried",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Bayu berjalan masuk satu per satu dari sisi kiri. Suzuki tetap di lorong menjaga papan; ia tidak muncul di shot ini.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true
+    },
+    {
+      "set": "rs_lobi",
+      "card": "BERHENTI SEBENTAR, JANGAN TERPISAH",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Rapat. Jangan ada yang jalan dulu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Udin belum terlihat. Jalan kembali masih di belakang dan ada dua bunyi beda arah.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Pesan ke Udin belum masuk.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "dur": 1.4,
+              "emo": "worried",
+              "gesture": "phone_r"
+            }
+          ]
+        },
+        {
+          "who": "nicol",
+          "text": "Pesan singkat aja kalau sinyal masuk. Nggak usah kirim penjelasan panjang.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Coba kirim sekali lagi, Bal.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "dur": 2.2,
+              "emo": "worried",
+              "gesture": "phone_low",
+              "sfx": "quiet_phone_taps"
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Masih muter, Bay.",
+          "emo": "worried",
+          "gesture": "phone_low",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku juga dengar beratnya makin dekat walau kita udah mundur.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mas Suzuki nunggu dekat simpang.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Betul. Jalan sekarang, pelan sampai papan berikutnya.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Bal, sorot ubin depan papan.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Suara berat tenang, artikulasi jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "iqbal",
+              "to": "off_right",
+              "dur": 2,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "bayu",
+              "to": "off_right",
+              "dur": 2,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "nicol",
+              "to": "off_right",
+              "dur": 2,
+              "emo": "worried"
+            }
+          ]
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+    },
+    {
+      "set": "rs_lorong",
+      "card": "BAYU MENYUSUL SUZUKI KE SIMPANG",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "BAYU MENYUSUL SUZUKI KE SIMPANG"
+        },
+        {
+          "do": "walk",
+          "dur": 3.2,
+          "who": "bayu",
+          "emo": "worried",
+          "to": "left"
+        },
+        {
+          "do": "react",
+          "dur": 2,
+          "who": "suzuki",
+          "emo": "worried",
+          "gesture": "point_r"
+        },
+        {
+          "do": "walk",
+          "dur": 2.5,
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "off_right"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 1000,
+        "suzuki": 1370
+      },
+      "face_rest": "worried",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Suzuki sudah menunggu di sisi kanan papan sejak bingkai awal. Bayu berjalan masuk dari kiri dan berhenti di sampingnya. Iqbal dan Nicol tidak muncul di shot ini.",
+      "rail_camera": {
+        "follow": "bayu",
+        "zoom": 1.2
+      },
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      }
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
+      "card": "PINTU RUANG JAGA",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1185
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1290,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "creak",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol membuka, menengok, dan menutup pintu; Iqbal mengarahkan senter."
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
+      "card": "PINTU PERSEDIAAN",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1250
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1355,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "quiet_pipe_drips",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol membuka, menengok, dan menutup pintu; Iqbal mengarahkan senter."
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
+      "card": "PINTU MENUJU LOKER",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1315
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1420,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "creak",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol membuka, menengok, dan menutup pintu; Iqbal mengarahkan senter."
+    },
+    {
+      "kind": "silent",
+      "set": "loker_rs",
+      "card": "LOKER KOSONG",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 220,
+        "suzuki": 550,
+        "iqbal": 880,
+        "nicol": 1210
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.1
+        },
+        {
+          "do": "fx",
+          "kind": "rescue_locker",
+          "who": "nicol",
+          "dur": 3,
+          "sfx": "creak",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1.6
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol memeriksa satu loker yang kosong. Tidak ada Udin maupun sepatu petunjuk di loker ini."
+    },
+    {
+      "set": "rs_lorong",
+      "card": "PERSIMPANGAN LORONG",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Sorot papannya, Bal.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tunggu. Dengar langkahnya?",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.25
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Kain merah. Di belakang!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Jangan balik. Ambil simpang!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kiri tangga, kanan lorong servis!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mas Suzuki, ikut aku!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Bal, ke kanan sama gue!",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "intro": [
+        {
+          "do": "ghost",
+          "variant": "pocong_merah",
+          "x": 1000,
+          "y": 568,
+          "dur": 2.5,
+          "wait": true,
+          "at": "right"
+        }
+      ],
+      "pos": {
+        "bayu": 350,
+        "iqbal": 760,
+        "nicol": 1170
+      },
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
+      "face_rest": "scared",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+    },
+    {
+      "set": "rs_lorong",
+      "card": "KE KIRI, PAPAN TANGGA DARURAT",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "react",
+          "dur": 0.6,
+          "who": "suzuki",
+          "emo": "scared",
+          "gesture": "shock"
+        },
+        {
+          "do": "run",
+          "dur": 2.7,
+          "who": "bayu",
+          "emo": "scared",
+          "sfx": "whoosh",
+          "direction": "left",
+          "distance": 1920,
+          "pursuit": "pocong_merah",
+          "with": [
+            "suzuki"
+          ]
+        },
+        {
+          "do": "caption",
+          "dur": 3,
+          "emo": "normal",
+          "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
+        },
+        {
+          "do": "walk",
+          "dur": 1.6,
+          "who": "suzuki",
+          "emo": "worried",
+          "to": "off_left"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 650,
+        "suzuki": 1100
+      },
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki berlari ke kiri menuju tangga darurat. Satu Pocong Merah mengejar mereka dari belakang. Tetap pada pasangan kiri sampai keduanya keluar dari bingkai.",
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      }
+    },
+    {
+      "set": "rs_lorong",
+      "card": "KE KANAN, PAPAN LORONG SERVIS",
+      "cast": [
+        "iqbal",
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Bal, di kanan. Gue di depan, kamu tetap dekat.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Suara berat tenang, artikulasi jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku di belakangmu. Bayu sama Mas Suzuki udah belok ke kiri.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "Cemas, satu frasa utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "run",
+              "who": "nicol",
+              "with": [
+                "iqbal"
+              ],
+              "direction": "right",
+              "distance": 2400,
+              "dur": 2.5,
+              "emo": "scared"
+            },
+            {
+              "do": "run",
+              "who": "iqbal",
+              "direction": "right",
+              "distance": 2400,
+              "dur": 0.95,
+              "emo": "scared"
+            }
+          ]
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "pos": {
+        "iqbal": 800,
+        "nicol": 1200
+      },
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Nicol keluar lebih dulu; kamera tetap di simpang sampai Iqbal ikut keluar dari sisi kanan. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini.",
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true
+    }
+  ],
+  "story_revision": "bayu21-private-doors-locker-port-prototype",
+  "voice_missing": 0,
+  "voice_low_asr": [],
+  "thumb_layout": 2,
+  "held_reasons": [
+    "sc1 teleport: Cast list for this scene specifies only bayu and suzuki, but characters nicol and iqbal suddenly appear in the frame at 45.3s without being part of the scene's cast o",
+    "sc5 action_mismatch: Action/prop direction states Suzuki is waiting on the right side of the board from the first frame, but Suzuki is not visible at all in frame 116.3s."
+  ]
+}
