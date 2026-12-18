@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source_member": "Bayu21-Urutan-Adegan-dan-Dialog-Baru.json",
+  "source_sha256": "e75d6cf7c6c20e6e43156f1714ccf3e10f65ba52ac2c4e08d7b72ba91fffd2d7",
+  "manifest_sha256": "ca98efae0161d0f8a8521c13373bb32f55123f03d2f35027661fa8efcb2b48c5",
+  "cast": {
+    "bayu": {
+      "count": 2,
+      "voice": "Fenrir"
+    },
+    "iqbal": {
+      "count": 2,
+      "voice": "Achird"
+    },
+    "nicol": {
+      "count": 1,
+      "voice": "Algieba"
+    },
+    "suzuki": {
+      "count": 1,
+      "voice": "Sadachbia"
+    }
+  },
+  "withheld": {
+    "pocong_merah": 1
+  },
+  "voice_policy": "bayu-nicol-voice-lock-v1",
+  "voice_model": "gemini-2.5-flash-preview-tts",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049"
+}
