@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "ready",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -144,7 +144,7 @@
     },
     {
       "set": "rs_lorong",
-      "card": "MUNDUR DARI AMBANG KE LORONG",
+      "card": "DI LUAR KAMAR JENAZAH",
       "cast": [
         "bayu",
         "suzuki"
@@ -157,7 +157,7 @@
           "dur": 1.2,
           "who": "suzuki",
           "emo": "worried",
-          "gesture": "point_r"
+          "gesture": "point_l"
         },
         {
           "do": "react",
@@ -167,23 +167,21 @@
           "gesture": "clasp"
         },
         {
-          "do": "walk",
+          "do": "react",
           "dur": 1.8,
           "who": "bayu",
           "emo": "worried",
-          "sfx": "whoosh",
-          "to": "right"
+          "gesture": "think_r",
+          "sfx": "quiet_pipe_drips"
         },
         {
-          "do": "walk",
+          "do": "wait",
           "dur": 1.8,
-          "who": "suzuki",
-          "emo": "worried",
-          "to": "left"
+          "emo": "worried"
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -200,8 +198,8 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "suzuki": 650,
-        "bayu": 1240
+        "bayu": 960,
+        "suzuki": 1540
       },
       "face_rest": "worried",
       "arc_blackout": true,
@@ -209,7 +207,7 @@
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "action": "Awali shot lebar dengan Suzuki sudah tampak di kiri dan Bayu di kanan. Suzuki memberi isyarat mundur dengan senter; Bayu menanggapi, lalu keduanya menepi beberapa langkah tanpa keluar bingkai. Lampu gedung tetap mati. Suzuki tidak masuk dari luar layar dan tetap tampak sampai perpindahan."
+      "action": "Di lorong tepat di luar kamar jenazah, Bayu sudah di tengah dan Suzuki di kanan, di samping papan KAMAR JENAZAH. Bayu menoleh ke pintu. Suzuki memberi tanda untuk diam, lalu keduanya mendengar tetesan dan menunggu. Mereka tetap di posisi ini saat Iqbal menyusul dari kiri pada shot berikutnya. Lampu gedung tetap mati."
     },
     {
       "set": "rs_lorong",
@@ -345,21 +343,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -571,7 +569,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -1133,7 +1131,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
