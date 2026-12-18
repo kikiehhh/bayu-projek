@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2,
+          "dur": 2.0,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2,
+          "dur": 2.0,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -875,7 +875,7 @@
           "emo": "scared",
           "sfx": "whoosh",
           "direction": "left",
-          "distance": 2400,
+          "distance": 1920,
           "pursuit": "pocong_merah",
           "with": [
             "suzuki"
@@ -883,7 +883,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -983,6 +983,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "(d) scene 6: 4 characters on screen (max 3): ['bayu', 'iqbal', 'nicol', 'suzuki']"
+    "Episode 224.4s kurang dari 300s. Tambah bagian cerita sebelum rilis."
   ]
 }
