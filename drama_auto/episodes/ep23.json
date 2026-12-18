@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -607,7 +607,27 @@
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "bayu",
+              "x0": 520,
+              "y": 840,
+              "scale": 0.83,
+              "dur": 3,
+              "sfx": "creak",
+              "wait": false
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "point_r",
+              "emo": "worried",
+              "dur": 1.4
+            }
+          ]
         },
         {
           "who": "iqbal",
@@ -627,7 +647,27 @@
           "dir": "Logat Madura lama Mas Suzuki, ramah dan cemas.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "iqbal",
+              "x0": 885,
+              "y": 840,
+              "scale": 0.83,
+              "dur": 3,
+              "sfx": "creak",
+              "wait": false
+            },
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "point_r",
+              "emo": "worried",
+              "dur": 1.4
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -647,7 +687,27 @@
           "dir": "Suara berat natural, tenang dan sigap.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "nicol",
+              "x0": 1260,
+              "y": 840,
+              "scale": 0.83,
+              "dur": 3,
+              "sfx": "creak",
+              "wait": false
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "point_r",
+              "emo": "worried",
+              "dur": 1.4
+            }
+          ]
         },
         {
           "who": "iqbal",
@@ -664,23 +724,7 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "intro": [
-        {
-          "do": "ghost",
-          "variant": "pocong_merah",
-          "x": 1000,
-          "y": 568,
-          "dur": 2.5,
-          "wait": true,
-          "at": "right"
-        }
-      ],
-      "pos": {
-        "bayu": 350,
-        "iqbal": 760,
-        "nicol": 1170
-      },
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
+      "action": "Lampu mati; empat teman tetap satu frame lebar di lorong. Perlihatkan tiga pintu yang benar-benar membuka, disorot dan diperiksa bergantian; rak di ambang terakhir kosong. Mereka melihat brankar yang sama dan sadar sedang berputar. Pocong belum tampak di sini; penampakan pertama tetap di persimpangan setelah adegan ini.",
       "face_rest": "scared",
       "arc_blackout": true,
       "outage_lights": {
@@ -688,7 +732,8 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "rescue_quartet": true
     },
     {
       "set": "rs_lorong",
@@ -830,7 +875,7 @@
           "emo": "scared",
           "sfx": "whoosh",
           "direction": "left",
-          "distance": 2400.0,
+          "distance": 2400,
           "pursuit": "pocong_merah",
           "with": [
             "suzuki"
@@ -838,7 +883,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -909,7 +954,7 @@
               "do": "run",
               "who": "iqbal",
               "direction": "right",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 0.95,
               "emo": "scared"
             }
