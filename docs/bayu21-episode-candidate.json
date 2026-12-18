@@ -600,8 +600,8 @@
         "nicol"
       ],
       "pos": {
-        "bayu": 195,
-        "suzuki": 525,
+        "bayu": 525,
+        "suzuki": 195,
         "iqbal": 855,
         "nicol": 1185
       },
@@ -664,8 +664,8 @@
         "nicol"
       ],
       "pos": {
-        "bayu": 195,
-        "suzuki": 525,
+        "bayu": 525,
+        "suzuki": 195,
         "iqbal": 855,
         "nicol": 1250
       },
@@ -728,8 +728,8 @@
         "nicol"
       ],
       "pos": {
-        "bayu": 195,
-        "suzuki": 525,
+        "bayu": 525,
+        "suzuki": 195,
         "iqbal": 855,
         "nicol": 1315
       },
@@ -792,8 +792,8 @@
         "nicol"
       ],
       "pos": {
-        "bayu": 220,
-        "suzuki": 550,
+        "bayu": 550,
+        "suzuki": 220,
         "iqbal": 880,
         "nicol": 1210
       },
@@ -819,6 +819,20 @@
           "gesture": "idle",
           "emo": "worried",
           "dur": 1.6
+        },
+        {
+          "do": "react",
+          "who": "suzuki",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1
+        },
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "to": "off_left",
+          "emo": "worried",
+          "dur": 2.4
         }
       ],
       "time": "night",
@@ -833,7 +847,7 @@
       },
       "iqbal_wide_torch": true,
       "face_rest": "worried",
-      "action": "Nicol memeriksa satu loker yang kosong. Tidak ada Udin maupun sepatu petunjuk di loker ini."
+      "action": "Nicol memeriksa satu loker yang kosong. Tidak ada Udin maupun sepatu petunjuk di loker ini. Suzuki memberi isyarat lalu bergerak ke kiri untuk berjaga."
     },
     {
       "set": "rs_lorong",
