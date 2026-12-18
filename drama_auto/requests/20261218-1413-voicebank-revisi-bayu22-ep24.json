@@ -1,0 +1,6 @@
+{
+  "task": "produce",
+  "mode": "full",
+  "episode": "ep24",
+  "note": "Bos 18 Des 2026 14.13 WITA: upload tugas Loki v0, kita fokus suara. Scenario revisi Bayu22-24 (ep24 42 baris/10 take baru, ep25 42/8, ep26 61/2) masuk main, produce ep24 dulu lalu rantai lanjut ep25-ep26 tanpa jeda. Suara manusia Gemini kunci tetap, kuota habis tunda jangan robot. Voice QA dulu, render review saja, jangan upload/rilis video."
+}

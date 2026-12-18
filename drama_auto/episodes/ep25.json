@@ -44,7 +44,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, denger dua bunyi itu lagi? Kok dekat, tapi orangnya nggak nongol?",
+          "text": "Mas, denger? Dekat banget.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -60,13 +60,22 @@
         },
         {
           "who": "suzuki",
-          "text": "Ada dinding tipis satu lagi. Suara memantul. Bâ’na berdiri di situ, engkok pindah sedikit.",
+          "text": "Coba mundur sedikit, Cong. Engkok sorot celahnya.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "dur": 1.45,
+              "emo": "worried",
+              "gesture": "point_r"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -79,60 +88,10 @@
           "exit": false
         },
         {
-          "who": "suzuki",
-          "text": "Bagus. Engkok udah cek lantainya. Nggak ada barang yang bisa keinjak.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "bayu",
           "text": "Bentar, Mas. Lutut gue masih gemeter.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Gue baru nyadar kita belum pernah rencana soal kalau kepisah.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Betul. Kita cuma rencana berempat. Yang tua-tua juga bisa lupa nanya kalau rencananya berantakan.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Yang tua-tua?",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Yang tua pengalamannya, Cong. Yang masih muda mukanya boleh bapak-bapak.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
@@ -158,14 +117,20 @@
           "enter": false,
           "exit": false
         }
-      ]
+      ],
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried"
     },
     {
       "kind": "silent",
       "time": "night",
       "cast": [],
       "set": "rs_lorong",
-      "card": "DARI SISI SEBERANG",
+      "card": "DARI SISI LAIN",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
@@ -185,7 +150,10 @@
           "do": "wait",
           "dur": 1.8
         }
-      ]
+      ],
+      "arc_blackout": true,
+      "outage_lights": {},
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -200,7 +168,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Di atas. Mas, kain yang tadi. Sekarang ada rambutnya.",
+          "text": "Mas, sorot atas. Ada rambut.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -217,43 +185,19 @@
         },
         {
           "who": "suzuki",
-          "text": "Lihat garis ubin. Kalau dia udah lepas dari atas ambang, kasih gue tanda pakai siku.",
+          "text": "Tahan. Kalau dia lewat, kasih tanda.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Yang itu lewat bukan karena kita lebih cepat. Kita tunggu sampai dia pilih arah lain.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Kalau lagi bikin konten, gue biasa mikir semua harus disamperin.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Enggak semua yang menarik harus disamperin, Cong. Termasuk promo kredit jok angkot.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.15
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -304,40 +248,27 @@
           "sfx": "",
           "enter": false,
           "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Liat tuh. Senter masih nyala dan kamu masih bisa ketawa. Pelan-pelan, Cong.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
         }
       ],
-      "action": "Kuntilanak turun dari atas ambang. Bayu sempat mengangkat senter, lalu Suzuki menurunkannya. Hantu melintas ke arah berlawanan; tidak memakai bunyi Pocong."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Kuntilanak turun dari atas ambang. Bayu sempat mengangkat senter, lalu Suzuki menurunkannya. Hantu melintas ke arah berlawanan; tidak memakai bunyi Pocong.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "kind": "silent",
       "time": "night",
       "cast": [],
       "set": "rs_lorong",
-      "card": "DARI SISI SEBERANG",
+      "card": "DARI SISI LAIN",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
-        {
-          "do": "wait",
-          "dur": 0.8
-        },
-        {
-          "do": "fx",
-          "kind": "shake",
-          "dur": 0.6,
-          "wait": false
-        },
         {
           "do": "ghost",
           "variant": "sundel_bolong_merah",
@@ -347,13 +278,16 @@
         },
         {
           "do": "wait",
-          "dur": 1.6
+          "dur": 2.4
         },
         {
           "do": "wait",
           "dur": 1.8
         }
-      ]
+      ],
+      "arc_blackout": true,
+      "outage_lights": {},
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -384,18 +318,8 @@
           ]
         },
         {
-          "who": "suzuki",
-          "text": "Yang di sana rambutnya panjang. Ini orang lain. Jangan jalan cuma karena bunyinya lebih kecil.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "bayu",
-          "text": "Arah loker tadi bisa kelihatan dari celah kaca pintu.",
+          "text": "Mas, sorot celah kacanya dikit.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -431,13 +355,19 @@
         },
         {
           "who": "bayu",
-          "text": "Oke. Ini gue kasih waktu sampai tiga napas, bukan tiga detik.",
+          "text": "Tunggu. Jangan buka dulu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.55
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -461,26 +391,6 @@
         {
           "who": "suzuki",
           "text": "Kalau itu Udin, jangan panggil dulu. Kita nggak tahu dia juga bisa dengar dari belakang situ.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Pengen gue lari sekarang. Tapi kaki gue tadi ninggalin Iqbal karena gue asal lari.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Makanya kali ini kita lari pas perlu, bukan pas takut.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
@@ -525,7 +435,14 @@
           ]
         }
       ],
-      "action": "Suzuki melihat pantulan merah jauh di gagang pintu, berbeda dari kain putih yang baru lewat. Mereka berhenti, menahan pintu agar tidak menyentak."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Suzuki melihat pantulan merah jauh di gagang pintu, berbeda dari kain putih yang baru lewat. Mereka berhenti, menahan pintu agar tidak menyentak.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_bangsal",
@@ -576,33 +493,23 @@
         },
         {
           "who": "bayu",
-          "text": "Pengen gue jawab santai, tapi lutut gue nggak nyampe setinggi itu juga.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Bagus, hemat tenaga. Nanti dipakai buat lari beneran kalau sudah ada rencana.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
           "text": "Dua ketuk cepat. Satu telat. Biar dia nggak ngira ini cuma gagang kebentur.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "dur": 2.2,
+              "emo": "worried",
+              "gesture": "point_r",
+              "sfx": "quiet_knocks"
+            }
+          ]
         },
         {
           "who": "suzuki",
@@ -625,16 +532,6 @@
           "exit": false
         },
         {
-          "who": "suzuki",
-          "text": "Engkok juga baru pertama kali nggak iri sama orang yang bunyi klaksonnya lebih jago.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "bayu",
           "text": "Bal? Lo di sisi seberang lemari?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
@@ -645,7 +542,14 @@
           "exit": false
         }
       ],
-      "action": "Bayu dan Suzuki menunduk di belakang lemari, tetap punya sudut pandang ke pintu berpita bintang. Suara dua ketuk cepat dan satu terlambat kini jelas."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki menunduk di belakang lemari, tetap punya sudut pandang ke pintu berpita bintang. Suara dua ketuk cepat dan satu terlambat kini jelas.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_lorong",
@@ -697,19 +601,9 @@
         },
         {
           "who": "ara_hantu",
-          "text": "Ara tunggu dekat bintang. Kalau gelap lagi, kita masih tahu arahnya.",
+          "text": "Ara tunggu di bintang. Jangan arahin senter ke sini.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "iqbal",
-          "text": "Sebentar. Bayu sama Suzuki belum lihat yang ada di lantai. Kita kasih lihat dari samping.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
@@ -723,11 +617,17 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.0
+            }
+          ]
         },
         {
           "who": "iqbal",
-          "text": "Itu sepatu kiri Udin. Yang kanan masih sama dia, kalau dia belum nyeker dua-duanya.",
+          "text": "Itu sepatu kirinya Udin!",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "normal",
@@ -756,14 +656,21 @@
           "exit": false
         }
       ],
-      "action": "Reverse cut menunjukkan Iqbal, Nicol dan Ara di sisi lorong servis, di dekat stiker bintang biru pudar. Bayu dan Suzuki menjawab dari sisi barat di luar bingkai; penyatuan belum terlihat di sini."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Reverse cut menunjukkan Iqbal, Nicol dan Ara di sisi lorong servis, di dekat stiker bintang biru pudar. Bayu dan Suzuki menjawab dari sisi barat di luar bingkai; penyatuan belum terlihat di sini.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "kind": "silent",
       "time": "night",
       "cast": [],
       "set": "loker_rs",
-      "card": "DARI SISI SEBERANG",
+      "card": "DARI SISI LAIN",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": true,
@@ -785,8 +692,11 @@
           "emo": "normal"
         }
       ],
-      "action": "Cutaway pada loker besi tertutup: Sundel Bolong Merah terlihat menjaga loker. Tepat satu sepatu kiri di lantai di dekatnya dari set loker; tidak ada Udin atau sepatu kanan lepas.",
-      "review_wide_camera": true
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Cutaway pada loker besi tertutup: Sundel Bolong Merah terlihat menjaga loker. Tepat satu sepatu kiri di lantai di dekatnya dari set loker; tidak ada Udin atau sepatu kanan lepas.",
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {},
+      "face_rest": "worried"
     },
     {
       "set": "loker_rs",
@@ -828,38 +738,8 @@
           "exit": false
         },
         {
-          "who": "bayu",
-          "text": "Gue lihat solnya. Emang sepatu Udin. Pojok kiri ada garis spidol putih.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Kita tidak ambil sebelum orangnya aman. Jangan sampai yang jagain loker tahu duluan.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "iqbal",
           "text": "Kalau lorong kiri ketutup, balik lewat bangsal, bukan bawa dia ke arah kita.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "iqbal",
-          "text": "Kalau dia lihat kalian, jangan balik ke loker. Ambil jalur kiri sampai lobi.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "normal",
@@ -896,26 +776,24 @@
           "sfx": "",
           "enter": false,
           "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Siap. Kali ini kita pisah karena rencana, bukan karena panik.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
         }
       ],
       "rescue_shoe_outside": true,
-      "action": "Titik temu pertama setelah berpisah: di balik lemari tua, Bayu dan Suzuki bertemu Iqbal. Nicol ada di sisi lorong yang sama, tepat di luar frame. Tepat satu sepatu kiri ada di lantai; Udin belum terlihat. Mereka menyepakati kembali berpisah dan bertemu di luar."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Titik temu pertama setelah berpisah: di balik lemari tua, Bayu dan Suzuki bertemu Iqbal. Nicol ada di sisi lorong yang sama, tepat di luar frame. Tepat satu sepatu kiri ada di lantai; Udin belum terlihat. Mereka menyepakati kembali berpisah dan bertemu di luar.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried"
     }
   ],
   "short": {
     "scene": 8,
     "from_line": 0,
-    "to_line": 9,
+    "to_line": 5,
     "hook": "KENAPA CUMA ADA SATU SEPATU?"
   }
 }

@@ -36,7 +36,7 @@
       "time": "night",
       "cast": [],
       "set": "rs_lorong",
-      "card": "DARI SISI SEBERANG",
+      "card": "DARI SISI LAIN",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
@@ -56,7 +56,10 @@
           "do": "wait",
           "dur": 1.8
         }
-      ]
+      ],
+      "arc_blackout": true,
+      "outage_lights": {},
+      "face_rest": "worried"
     },
     {
       "set": "rs_lorong",
@@ -97,16 +100,6 @@
           "exit": false
         },
         {
-          "who": "bayu",
-          "text": "Gue belum pernah ngajak hantu ngeliat gue tanpa kamera nyala.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "suzuki",
           "text": "Ya sekarang bakatmu dipakai buat orang lain. Engkok hitung dalam hati. Habis itu kita jalan.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
@@ -114,7 +107,13 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.2
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -150,7 +149,13 @@
           ]
         }
       ],
-      "action": "Bayu dan Suzuki keluar dari balik lemari di sisi seberang. Sundel Bolong Merah berpaling ketika gantungan kunci Suzuki berdenting; mereka berlari di depannya menuju lobi, tidak kembali ke loker."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki keluar dari balik lemari di sisi seberang. Sundel Bolong Merah berpaling ketika gantungan kunci Suzuki berdenting; mereka berlari di depannya menuju lobi, tidak kembali ke loker.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried"
     },
     {
       "kind": "silent",
@@ -164,7 +169,7 @@
       "horror_audio": true,
       "mood": "tense",
       "run_continuation": true,
-      "action": "Bayu dan Suzuki tetap di jalur kiri yang dijanjikan. Dalam sudut kamera ini mereka masuk ke lobi dari kanan layar, menepi dan menunggu dekat pintu keluar; mereka tidak kembali ke lemari atau loker.",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki tetap di jalur kiri yang dijanjikan. Dalam sudut kamera ini mereka masuk ke lobi dari kanan layar, menepi dan menunggu dekat pintu keluar; mereka tidak kembali ke lemari atau loker.",
       "steps": [
         {
           "do": "react",
@@ -181,7 +186,13 @@
           "do": "wait",
           "dur": 2.8
         }
-      ]
+      ],
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "loker_rs",
@@ -216,26 +227,6 @@
           "text": "Bal, sekarang. Ara, tunggu di sisi bintang. Gue tetap kelihatan dari situ.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "ara_hantu",
-          "text": "Yang di loker itu temannya Ara juga. Dia takut kalau nggak bisa denger suara orang.",
-          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
-          "gesture": "clasp",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "iqbal",
-          "text": "Sepatu kirinya jangan kita cari dulu. Yang paling penting orangnya keluar.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
@@ -288,7 +279,14 @@
           ]
         }
       ],
-      "rescue_shoe_outside": true
+      "rescue_shoe_outside": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "loker_rs_open",
@@ -359,16 +357,6 @@
           "exit": false
         },
         {
-          "who": "nicol",
-          "text": "Abis ini gantungan bajunya nggak perlu ditawarin tumpangan. Lo saja.",
-          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "iqbal",
           "text": "Kaki aman? Gue cek, bukan biar lo disuruh lari.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
@@ -384,6 +372,13 @@
               "gesture": "think_r",
               "dur": 1.25,
               "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "dur": 1.5,
+              "emo": "worried",
+              "gesture": "point_r"
             }
           ]
         },
@@ -406,7 +401,14 @@
           "dur": 1.3
         }
       ],
-      "action": "Nicol menahan daun loker dari luar; Iqbal mengangkat ganjal. Pada cut ke loker terbuka, Udin duduk tepat di luar: kaki kiri tidak bersepatu, sepatu kanan tetap terpakai. Bayu dan Suzuki tidak berada di lokasi penyelamatan."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol menahan daun loker dari luar; Iqbal mengangkat ganjal. Pada cut ke loker terbuka, Udin duduk tepat di luar: kaki kiri tidak bersepatu, sepatu kanan tetap terpakai. Bayu dan Suzuki tidak berada di lokasi penyelamatan.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_bangsal",
@@ -415,7 +417,8 @@
       "cast": [
         "nicol",
         "udin",
-        "ara_hantu"
+        "ara_hantu",
+        "iqbal"
       ],
       "horror_audio": false,
       "mood": "calm",
@@ -530,8 +533,15 @@
           ]
         }
       ],
-      "action": "Nicol, Udin dan Ara bergerak dari loker ke ambang bangsal. Iqbal menjaga sisi lorong di luar bingkai. Bayu dan Suzuki masih menunggu dekat pintu keluar.",
-      "udin_missing_left_shoe": true
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol, Udin dan Ara bergerak dari loker ke ambang bangsal. Iqbal menjaga sisi lorong di luar bingkai. Bayu dan Suzuki masih menunggu dekat pintu keluar.",
+      "udin_missing_left_shoe": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_lobi",
@@ -547,7 +557,7 @@
       "lines": [
         {
           "who": "nicol",
-          "text": "Pelan, Din. Tuh, lampu luar. Pintu keluarnya tinggal di depan.",
+          "text": "Din, pintunya di depan. Pelan.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "normal",
@@ -593,26 +603,6 @@
         },
         {
           "who": "udin",
-          "text": "Bang, gue nggak tidur di motor nanti. Serius. Kalau merem, itu lagi mikir.",
-          "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
-          "gesture": "scratch_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "iqbal",
-          "text": "Kalau mikirnya sampai ngorok, gue minta lo kirim hasil pikirannya besok.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "udin",
           "text": "Boleh. Gue tulis satu kata: pulang.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
@@ -646,8 +636,15 @@
         }
       ],
       "intro": [],
-      "action": "Nicol menuntun Udin dan Iqbal di lobi menuju pintu keluar. Ara mengikuti tepat dari belakang. Dari sisi luar Suzuki menahan pintu; Bayu menunggu di sebelah Suzuki, tidak ikut kembali ke bangsal.",
-      "udin_missing_left_shoe": true
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol menuntun Udin dan Iqbal di lobi menuju pintu keluar. Ara mengikuti tepat dari belakang. Dari sisi luar Suzuki menahan pintu; Bayu menunggu di sebelah Suzuki, tidak ikut kembali ke bangsal.",
+      "udin_missing_left_shoe": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_lobi",
@@ -661,22 +658,6 @@
       "horror_audio": false,
       "mood": "calm",
       "lines": [
-        {
-          "who": "suzuki",
-          "text": "Cepat dikit boleh, Cong. Tapi jangan lari pas trotoarnya udah kelihatan.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "wait",
-              "dur": 1.8
-            }
-          ]
-        },
         {
           "who": "bayu",
           "text": "Udinnya sudah keluar duluan?",
@@ -719,7 +700,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Engkok tahan pintunya. Lampu angkotnya kelihatan dari sini, tinggal lurus.",
+          "text": "Engkok tahan pintunya. Lurus aja ke angkot.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
@@ -737,7 +718,13 @@
           ]
         }
       ],
-      "action": "Dari luar ambang yang sama: Suzuki menahan pintu. Bayu sudah menunggu di sebelahnya dan menyambut Rara saat ia melewati ambang, setelah Nicol, Udin, dan Iqbal keluar. Ini titik kedua tim benar-benar bertemu kembali."
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Dari luar ambang yang sama: Suzuki menahan pintu. Bayu sudah menunggu di sebelahnya dan menyambut Rara saat ia melewati ambang, setelah Nicol, Udin, dan Iqbal keluar. Ini titik kedua tim benar-benar bertemu kembali.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_parkir",
@@ -778,16 +765,6 @@
           "exit": false
         },
         {
-          "who": "iqbal",
-          "text": "Skor satu buat Ara. Sekarang tebak, yang kupingnya lebar ini apa?",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "both_out",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
           "who": "ara_hantu",
           "text": "Kucingnya Ibu. Kalau lihat makanan, duduknya dekat kaki Ibu terus.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
@@ -812,16 +789,6 @@
           "text": "Bisa. Kalau Ara nangis, Ibu bilang pegang satu ujung boneka. Ibu pegang ujung satunya.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "iqbal",
-          "text": "Pantes bonekanya kamu jaga terus. Giliran Ara bikin bayangan terakhir, ya.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
           "emo": "normal",
           "sfx": "",
           "enter": false,
@@ -917,17 +884,13 @@
           "emo": "normal",
           "sfx": "",
           "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Aku bilang persis. Bukan aku pendekin, bukan aku jadikan video.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.6
+            }
+          ]
         },
         {
           "who": "ara_hantu",
@@ -970,16 +933,6 @@
               "dur": 1.8
             }
           ]
-        },
-        {
-          "who": "iqbal",
-          "text": "Aku juga makasih. Stiker yang kamu pasang itu bikin semua petunjuk jelas.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
-          "gesture": "think_r",
-          "emo": "normal",
-          "sfx": "",
-          "enter": false,
-          "exit": false
         },
         {
           "who": "ara_hantu",
@@ -1145,7 +1098,7 @@
   "short": {
     "scene": 4,
     "from_line": 0,
-    "to_line": 7,
+    "to_line": 6,
     "hook": "UDIN AKHIRNYA KETEMU!"
   }
 }
