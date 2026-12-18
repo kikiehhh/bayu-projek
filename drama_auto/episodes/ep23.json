@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -181,7 +181,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -343,21 +343,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -510,21 +510,21 @@
               "do": "walk",
               "who": "iqbal",
               "to": "off_right",
-              "dur": 2,
+              "dur": 1,
               "emo": "worried"
             },
             {
               "do": "walk",
               "who": "bayu",
               "to": "off_right",
-              "dur": 2,
+              "dur": 1,
               "emo": "worried"
             },
             {
               "do": "walk",
               "who": "nicol",
               "to": "off_right",
-              "dur": 2,
+              "dur": 1,
               "emo": "worried"
             }
           ]
@@ -569,17 +569,15 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
         },
         {
-          "do": "walk",
-          "dur": 2.5,
-          "who": "suzuki",
-          "emo": "worried",
-          "to": "off_right"
+          "do": "wait",
+          "dur": 4.3,
+          "emo": "worried"
         }
       ],
       "time": "night",
@@ -591,7 +589,7 @@
         "suzuki": 1370
       },
       "face_rest": "worried",
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Suzuki sudah menunggu di sisi kanan papan sejak bingkai awal. Bayu berjalan masuk dari kiri dan berhenti di sampingnya. Iqbal dan Nicol tidak muncul di shot ini.",
+      "action": "Setelah kartu, shot lebar lorong gelap. Suzuki berdiri di kanan dekat papan kamar jenazah. Bayu masuk dari kiri, melangkah ke tengah dan berhenti. Saat Bayu mendekat, senter HP-nya mengenai Suzuki. Mereka berhenti berdampingan beberapa detik sebelum bergabung lagi dengan Iqbal dan Nicol. Lampu gedung tetap mati.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -617,7 +615,7 @@
           "sfx": "",
           "enter": false,
           "exit": false,
-          "before": [
+          "after": [
             {
               "do": "fx",
               "who": "bayu",
@@ -633,30 +631,14 @@
               "do": "react",
               "who": "bayu",
               "gesture": "point_r",
-              "dur": 3,
+              "dur": 1.5,
               "emo": "worried"
-            }
-          ],
-          "after": [
+            },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "clasp",
-              "dur": 3,
-              "emo": "worried"
-            },
-            {
-              "do": "react",
-              "who": "nicol",
-              "gesture": "point_r",
-              "dur": 3.1,
-              "emo": "worried"
-            },
-            {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "clasp",
-              "dur": 2.8,
+              "dur": 2.4,
               "emo": "worried"
             }
           ]
@@ -945,37 +927,9 @@
       "rescue_quartet": true,
       "intro": [
         {
-          "do": "react",
-          "who": "iqbal",
-          "gesture": "point_r",
-          "dur": 3,
-          "emo": "worried"
-        },
-        {
           "do": "wait",
-          "dur": 2.3,
+          "dur": 1.4,
           "sfx": "quiet_pipe_drips"
-        },
-        {
-          "do": "react",
-          "who": "nicol",
-          "gesture": "clasp",
-          "dur": 3.2,
-          "emo": "worried"
-        },
-        {
-          "do": "react",
-          "who": "suzuki",
-          "gesture": "point_r",
-          "dur": 3,
-          "emo": "worried"
-        },
-        {
-          "do": "react",
-          "who": "bayu",
-          "gesture": "clasp",
-          "dur": 3.1,
-          "emo": "worried"
         }
       ]
     },
@@ -1133,7 +1087,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -1231,8 +1185,5 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2,
-  "held_reasons": [
-    "sc5 action_mismatch: Action/prop direction states that Suzuki is already waiting on the right side of the board from the initial frame and Bayu walks in from the left, but Suzuki d"
-  ]
+  "thumb_layout": 2
 }
