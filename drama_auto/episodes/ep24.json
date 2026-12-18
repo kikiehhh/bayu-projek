@@ -1,6 +1,6 @@
 {
   "id": "ep24",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "ANGKOT NGGAK BISA BELOK DI SINI",
   "yt_title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
@@ -279,19 +279,31 @@
       "rescue_shoe_outside": false,
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "DARI SISI LAIN"
+        },
+        {
           "do": "ghost",
+          "dur": 1.1,
+          "emo": "normal",
           "variant": "tuyul",
           "at": "right",
-          "dur": 1.1,
+          "mood": "spooky",
+          "size": 1.3,
           "reactors": []
         },
         {
           "do": "wait",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 1.8
+          "dur": 1.8,
+          "emo": "normal"
         }
       ],
       "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Cutaway satu Tuyul di sisi ranjang dekat gantungan kunci, bukan Pocong Merah. Bayu dan Suzuki tetap berada di jalur laundry, di luar bingkai cutaway.",
@@ -319,14 +331,22 @@
           "sfx": "",
           "enter": false,
           "exit": false,
-          "before": []
+          "before": [],
+          "after": [
+            {
+              "do": "fx",
+              "kind": "chase",
+              "dur": 1.6,
+              "sfx": "run_steps"
+            }
+          ]
         },
         {
           "who": "suzuki",
           "text": "Dek, kunci itu buat pulang, bukan buat jajan. Kembalikan, nanti engkok kasih gantungan luarnya.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -334,9 +354,9 @@
         {
           "who": "suzuki",
           "text": "Jangan rebut, Cong. Kayaknya dia cuma tertarik sama bunyi kuncinya.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -344,9 +364,9 @@
         {
           "who": "bayu",
           "text": "Mas, ngomongnya pelan. Dia kayak lagi ngeliat siapa di antara kita yang bisa dipercaya.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -354,9 +374,9 @@
         {
           "who": "bayu",
           "text": "Nih, gantungannya gue taruh.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -373,9 +393,9 @@
         {
           "who": "suzuki",
           "text": "Tuh, kuncinya didorong keluar. Bâ’na ambil, engkok tunggu di sini.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -383,9 +403,9 @@
         {
           "who": "bayu",
           "text": "Nah, makasih. Ini nggak bakal masuk konten. Paling kusimpan buat cerita pas udah di rumah.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -393,9 +413,9 @@
         {
           "who": "bayu",
           "text": "Udah. Gue simpan di kantong yang nggak sobek.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "worried",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -407,7 +427,7 @@
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "face_rest": "worried",
+      "face_rest": "scared",
       "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
@@ -752,5 +772,9 @@
     "hook": "SIAPA YANG BAWA KUNCI ANGKOT?"
   },
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "thumb_layout": 0,
+  "held_reasons": [
+    "Episode 252.2s kurang dari 300s. Tambah bagian cerita sebelum rilis."
+  ]
 }
