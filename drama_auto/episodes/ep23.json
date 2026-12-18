@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -737,7 +737,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -800,7 +800,7 @@
                 "iqbal"
               ],
               "direction": "right",
-              "distance": 2400.0,
+              "distance": 2400,
               "dur": 2.5,
               "emo": "scared"
             }
@@ -827,20 +827,18 @@
       "kind": "silent",
       "set": "rs_lorong",
       "time": "night",
-      "card": "LORONG KOSONG, KEDUA PASANGAN SUDAH TERPISAH",
+      "card": "SIMPANG KOSONG",
       "cast": [],
       "lines": [],
       "steps": [
         {
-          "do": "caption",
+          "do": "wait",
           "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "LORONG KOSONG, KEDUA PASANGAN SUDA"
+          "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 7.0,
+          "dur": 7,
           "emo": "normal"
         }
       ],
