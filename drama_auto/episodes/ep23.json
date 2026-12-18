@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "ready",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -1235,8 +1235,5 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2,
-  "held_reasons": [
-    "sc5 action_mismatch: Cast direction states Suzuki is already waiting on the right side of the board from the initial frame, but Suzuki is completely missing from the scene across a"
-  ]
+  "thumb_layout": 2
 }

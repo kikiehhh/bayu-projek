@@ -705,18 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep10",
-   "event": "Bayu resmi memulai tantangan 24 jam menjadi ibu kos pengganti di Kos Darmi."
-  },
-  {
-   "ep": "ep10",
-   "event": "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
-  },
-  {
-   "ep": "ep11",
-   "event": "Kekacauan administrasi perdana Bayu saat bertindak sebagai pengurus Kos Darmi."
-  },
-  {
    "ep": "ep11",
    "event": "Pak Gondo memulai manuver sabotase promo diskon sewa di Gang Kenari."
   },
@@ -863,6 +851,18 @@
   {
    "ep": "ep23",
    "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
+  },
+  {
+   "ep": "ep23",
+   "event": "Empat orang dengar dua bunyi berbeda."
+  },
+  {
+   "ep": "ep23",
+   "event": "Pocong Merah mengejar di simpang."
+  },
+  {
+   "ep": "ep23",
+   "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
   }
  ],
  "running_gags": [
@@ -886,7 +886,7 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 37,
+  "subs": 40,
   "live_viewers": [],
   "per_episode": [
    2,
