@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -725,7 +725,7 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "action": "Lampu mati; empat teman tetap satu frame lebar di lorong. Perlihatkan tiga pintu yang benar-benar membuka, disorot dan diperiksa bergantian; rak di ambang terakhir kosong. Mereka melihat brankar yang sama dan sadar sedang berputar. Pocong belum tampak di sini; penampakan pertama tetap di persimpangan setelah adegan ini.",
-      "face_rest": "scared",
+      "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
