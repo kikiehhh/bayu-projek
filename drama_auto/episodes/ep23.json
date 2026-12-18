@@ -212,7 +212,7 @@
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
-          "enter": false,
+          "enter": true,
           "exit": false
         },
         {
@@ -381,7 +381,7 @@
           "gesture": "explain",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara berat natural, tenang dan sigap.",
           "sfx": "",
-          "enter": false,
+          "enter": true,
           "exit": false
         },
         {
@@ -495,13 +495,6 @@
           "after": [
             {
               "do": "walk",
-              "who": "nicol",
-              "to": "off_right",
-              "dur": 2,
-              "emo": "worried"
-            },
-            {
-              "do": "walk",
               "who": "iqbal",
               "to": "off_right",
               "dur": 2,
@@ -510,6 +503,13 @@
             {
               "do": "walk",
               "who": "bayu",
+              "to": "off_right",
+              "dur": 2,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "nicol",
               "to": "off_right",
               "dur": 2,
               "emo": "worried"
