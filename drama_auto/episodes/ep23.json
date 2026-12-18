@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "ready",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -181,7 +181,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -343,21 +343,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -569,7 +569,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -592,10 +592,6 @@
       },
       "face_rest": "worried",
       "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Suzuki sudah menunggu di sisi kanan papan sejak bingkai awal. Bayu berjalan masuk dari kiri dan berhenti di sampingnya. Iqbal dan Nicol tidak muncul di shot ini.",
-      "rail_camera": {
-        "follow": "bayu",
-        "zoom": 1.2
-      },
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -1137,7 +1133,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
