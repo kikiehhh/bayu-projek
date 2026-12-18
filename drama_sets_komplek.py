@@ -239,11 +239,10 @@ def set_gang(p):
     p.text(960, 500, "TANGGA", 20, (80, 70, 60), font=FONT_BOLD)
     # alley pavement
     _pavement(p, 860)
-    # motor, cat, pot
+    # parked motor; do not add static animals to the traffic lane
     p.ell(620, 900, 40, 40, (26, 24, 26), INK, 3)
     p.ell(760, 900, 40, 40, (26, 24, 26), INK, 3)
     p.rect(650, 820, 740, 880, (200, 40, 40), INK, 3)
-    p.ell(300, 930, 22, 14, (40, 40, 42), INK, 2)
     _lamp(p, 960, 860, _night(p))
     p.rect(860, 40, 1060, 80, (250, 206, 40), INK, 3, 8)
     p.text(960, 60, "GANG KENARI", 24, INK, font=FONT_BOLD)
@@ -408,10 +407,9 @@ def set_rumah_bu_yati(p):
     _sky(p, 620); _wires(p); _tree(p, 160, 860, 1.0, 8)
     _house(p, 420, 860, 1100, 460, (236, 170, 190), (180, 70, 100), (140, 50, 80),
            "RUMAH BU YATI", _night(p), extras="cat")
-    # birdcage, more cats
+    # birdcage and one porch cat; pavement stays empty
     p.rect(200, 680, 300, 820, (80, 80, 70), INK, 3)
     p.ell(250, 700, 40, 50, None, INK, 3)
-    p.ell(1600, 910, 20, 12, (220, 200, 180), INK, 2)
     _pavement(p); _lamp(p, 1700, 860, _night(p))
 
 
