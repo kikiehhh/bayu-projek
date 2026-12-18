@@ -213,8 +213,8 @@ def set_alun_alun(p):
         p.ell(1280 + k * 90, 760, 30, 30, (255, 220, 60), INK, 3)
     p.text(1380, 840, "ODONG2", 20, (255, 255, 255), font=FONT_BOLD)
     p.rect(120, 800, 300, 880, (240, 160, 70), INK, 4); p.text(210, 830, "CILOK", 20, (255, 255, 255), font=FONT_BOLD)
-    _grass(p, 860)
-    p.rect(0, 960, 1920, 1080, (186, 176, 160) if not _night(p) else (90, 86, 80), None)
+    # Hard-surfaced plaza/vehicle path; keep grass on soil in the nature sets.
+    _ground(p, 860, (186, 176, 160) if not _night(p) else (90, 86, 80))
     if _night(p):
         for x in range(60, 1920, 160):
             p.ell(x, 60, 8, 8, (255, 220, 120), None)
