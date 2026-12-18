@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.0,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2,
+          "dur": 2.0,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2,
+          "dur": 2.0,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -1118,7 +1118,7 @@
         },
         {
           "do": "caption",
-          "dur": 3,
+          "dur": 3.0,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -1216,5 +1216,8 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2
+  "thumb_layout": 2,
+  "held_reasons": [
+    "sc1 vanish: Suzuki appears in the hallway at 38.7s and 45.3s, but was not present in the earlier frames (25.4s, 32.1s) despite being listed in the cast."
+  ]
 }
