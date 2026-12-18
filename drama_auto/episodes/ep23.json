@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -153,8 +153,22 @@
       "kind": "silent",
       "steps": [
         {
+          "do": "react",
+          "who": "suzuki",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dur": 1.1
+        },
+        {
           "do": "walk",
-          "dur": 2.5,
+          "dur": 1.8,
           "who": "bayu",
           "emo": "worried",
           "sfx": "whoosh",
@@ -162,14 +176,14 @@
         },
         {
           "do": "walk",
-          "dur": 2.5,
+          "dur": 1.8,
           "who": "suzuki",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -194,7 +208,8 @@
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
-      }
+      },
+      "action": "Awali shot lebar dengan Suzuki sudah tampak di kiri dan Bayu di kanan. Suzuki memberi isyarat mundur dengan senter; Bayu menanggapi, lalu keduanya menepi beberapa langkah tanpa keluar bingkai. Lampu gedung tetap mati. Suzuki tidak masuk dari luar layar dan tetap tampak sampai perpindahan."
     },
     {
       "set": "rs_lorong",
@@ -330,21 +345,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -556,7 +571,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -1118,7 +1133,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -1216,8 +1231,5 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2,
-  "held_reasons": [
-    "sc1 vanish: Suzuki appears in the hallway at 38.7s and 45.3s, but was not present in the earlier frames (25.4s, 32.1s) despite being listed in the cast."
-  ]
+  "thumb_layout": 2
 }
