@@ -15,17 +15,17 @@
   ],
   "playlist": "Bayu Vlog Shorts",
   "window": {
-    "start": 226.97,
-    "end": 286.55,
+    "start": 227.19,
+    "end": 286.77,
     "duration": 59.6,
     "hook": "POCONG MERAH! KIRI ATAU KANAN?!",
     "layout": "safe-rows-v1"
   },
   "voice_identity_policy": "bayu-nicol-voice-lock-v1",
   "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
-  "voice_takes_sha256": "8735a7a222b9011a5bb79c15394d0fd191392b364697970dae1074936ead7015",
+  "voice_takes_sha256": "2989abe3877e1ffd0eb385fd4d5cee248c7945883905c1d3221a7720cdd4b3be",
   "voice_identity_lines": 40,
   "story_revision": "rescue-crossover-v1-bayu-2",
   "score_policy": "lorong-nada-gesek-horror-only-v3",
-  "score_media_sha256": "7c0829b25dc15f6935289cd647fb21a827d2120be3bf3ffefa3248e3e6bdbb8a"
+  "score_media_sha256": "069be3f1fbd2e096a71dabc1dc0e260d95eab7f99111069d84d355bbbcf4981b"
 }

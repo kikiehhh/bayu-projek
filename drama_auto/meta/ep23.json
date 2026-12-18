@@ -1,6 +1,6 @@
 {
   "episode_id": "ep23",
-  "duration_s": 336.798,
+  "duration_s": 337.017,
   "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua | Bayu Vlog Eps. 21",
   "description": "Pocong Merah muncul dari belakang. Tim terbelah di persimpangan: Bayu dan Suzuki ke kiri, Iqbal dan Nicol ke kanan.\n\nKamu bakal tetap balik? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
   "tags": [
@@ -17,9 +17,9 @@
   "playlist": "Bayu Vlog",
   "voice_identity_policy": "bayu-nicol-voice-lock-v1",
   "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
-  "voice_takes_sha256": "8735a7a222b9011a5bb79c15394d0fd191392b364697970dae1074936ead7015",
+  "voice_takes_sha256": "2989abe3877e1ffd0eb385fd4d5cee248c7945883905c1d3221a7720cdd4b3be",
   "voice_identity_lines": 40,
   "story_revision": "rescue-crossover-v1-bayu-2",
   "score_policy": "lorong-nada-gesek-horror-only-v3",
-  "score_media_sha256": "b97bb9fb55d49473b5be88d4eda148c7b7c495d9c1f45b26df44cdf3c082d239"
+  "score_media_sha256": "359ff13fc3573e55879520d6ce3b5e935303aa8b284a3aff0d2cb3913f8a9789"
 }
