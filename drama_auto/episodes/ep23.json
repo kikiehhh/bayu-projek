@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "held",
+  "status": "voiced",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -611,21 +611,44 @@
           "before": [
             {
               "do": "fx",
-              "kind": "inspection_door",
               "who": "bayu",
+              "kind": "inspection_door",
+              "dur": 5.6,
+              "wait": true,
               "x0": 520,
               "y": 840,
               "scale": 0.83,
-              "dur": 3,
-              "sfx": "creak",
-              "wait": false
+              "sfx": "creak"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "point_r",
-              "emo": "worried",
-              "dur": 1.4
+              "dur": 3,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "clasp",
+              "dur": 3,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "clasp",
+              "dur": 2.8,
+              "emo": "worried"
             }
           ]
         },
@@ -637,7 +660,51 @@
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "point_r",
+              "dur": 2.6,
+              "emo": "worried"
+            },
+            {
+              "do": "wait",
+              "dur": 2.1,
+              "sfx": "quiet_phone_taps"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "clasp",
+              "dur": 3.7,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "clasp",
+              "dur": 2.6,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 3.2,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "clasp",
+              "dur": 3,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "suzuki",
@@ -651,21 +718,44 @@
           "before": [
             {
               "do": "fx",
-              "kind": "inspection_door",
               "who": "iqbal",
+              "kind": "inspection_door",
+              "dur": 5.7,
+              "wait": true,
               "x0": 885,
               "y": 840,
               "scale": 0.83,
-              "dur": 3,
-              "sfx": "creak",
-              "wait": false
+              "sfx": "creak"
             },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "point_r",
-              "emo": "worried",
-              "dur": 1.4
+              "dur": 3.3,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "shock",
+              "dur": 2.8,
+              "emo": "shock"
+            },
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "clasp",
+              "dur": 2.8,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "clasp",
+              "dur": 3.1,
+              "emo": "worried"
             }
           ]
         },
@@ -677,7 +767,51 @@
           "dir": "Santai khas Bayu, kaget habis kepeleset, artikulasi jelas.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "point_r",
+              "dur": 3,
+              "emo": "worried"
+            },
+            {
+              "do": "wait",
+              "dur": 2.1,
+              "sfx": "quiet_knocks"
+            },
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "clasp",
+              "dur": 3.5,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.8,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "clasp",
+              "dur": 2.9,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "nicol",
@@ -691,21 +825,44 @@
           "before": [
             {
               "do": "fx",
-              "kind": "inspection_door",
               "who": "nicol",
+              "kind": "inspection_door",
+              "dur": 5.8,
+              "wait": true,
               "x0": 1260,
               "y": 840,
               "scale": 0.83,
-              "dur": 3,
-              "sfx": "creak",
-              "wait": false
+              "sfx": "creak"
             },
             {
               "do": "react",
               "who": "nicol",
               "gesture": "point_r",
-              "emo": "worried",
-              "dur": 1.4
+              "dur": 3.3,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 3,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "clasp",
+              "dur": 2.7,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried"
             }
           ]
         },
@@ -717,14 +874,57 @@
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "point_r",
+              "dur": 3.4,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "clasp",
+              "dur": 2.5,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "clasp",
+              "dur": 2.8,
+              "emo": "worried"
+            }
+          ],
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.6,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "gesture": "point_r",
+              "dur": 2.5,
+              "emo": "worried"
+            },
+            {
+              "do": "wait",
+              "dur": 1
+            }
+          ]
         }
       ],
       "time": "night",
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "action": "Lampu mati; empat teman tetap satu frame lebar di lorong. Perlihatkan tiga pintu yang benar-benar membuka, disorot dan diperiksa bergantian; rak di ambang terakhir kosong. Mereka melihat brankar yang sama dan sadar sedang berputar. Pocong belum tampak di sini; penampakan pertama tetap di persimpangan setelah adegan ini.",
+      "action": "Lampu mati; empat teman tetap satu frame lebar di lorong. Mereka berhenti dan dengarkan tetesan, cek pesan Udin dan periksa tiga pintu bergantian. Bayu terkejut saat nyaris terpeleset, tim berhenti dan mendengar ketukan, lalu Nicol membuka pintu terakhir. Rak kosong. Saat melihat arah brankar yang sama, mereka sadar berputar dan saling memberi tanda menuju simpang. Pocong pertama tampak di adegan setelah ini.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -733,7 +933,42 @@
       },
       "iqbal_wide_torch": true,
       "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
-      "rescue_quartet": true
+      "rescue_quartet": true,
+      "intro": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "dur": 3,
+          "emo": "worried"
+        },
+        {
+          "do": "wait",
+          "dur": 2.3,
+          "sfx": "quiet_pipe_drips"
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "clasp",
+          "dur": 3.2,
+          "emo": "worried"
+        },
+        {
+          "do": "react",
+          "who": "suzuki",
+          "gesture": "point_r",
+          "dur": 3,
+          "emo": "worried"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "gesture": "clasp",
+          "dur": 3.1,
+          "emo": "worried"
+        }
+      ]
     },
     {
       "set": "rs_lorong",
@@ -883,7 +1118,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -981,8 +1216,5 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2,
-  "held_reasons": [
-    "Episode 224.4s kurang dari 300s. Tambah bagian cerita sebelum rilis."
-  ]
+  "thumb_layout": 2
 }
