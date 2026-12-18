@@ -436,5 +436,41 @@
     "ok": true,
     "score": 0.72,
     "cid": "suzuki"
+  },
+  "line_a3bab05a064393a5.wav": {
+    "sha": "dc9e33a052bac224",
+    "ok": true,
+    "score": 0.88,
+    "cid": "bayu"
+  },
+  "line_2051674e28e8c21e.wav": {
+    "sha": "b743002690fc75c8",
+    "ok": true,
+    "score": 0.89,
+    "cid": "bayu"
+  },
+  "line_33c229a18a2e9c91.wav": {
+    "sha": "7085f78f40847d95",
+    "ok": true,
+    "score": 1.0,
+    "cid": "iqbal"
+  },
+  "line_a315a803e2fbd57a.wav": {
+    "sha": "e96697b2959139d3",
+    "ok": true,
+    "score": 0.82,
+    "cid": "iqbal"
+  },
+  "line_60ae00d0ef04f03e.wav": {
+    "sha": "8ee3275e1f595a41",
+    "ok": true,
+    "score": 0.8,
+    "cid": "nicol"
+  },
+  "line_8c5f54f3e66434cd.wav": {
+    "sha": "426943098cfc8b46",
+    "ok": true,
+    "score": 0.72,
+    "cid": "suzuki"
   }
 }
