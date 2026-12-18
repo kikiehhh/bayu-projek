@@ -14,10 +14,10 @@
         "nicol"
       ],
       "position": {
-        "bayu": 275,
-        "suzuki": 520,
-        "iqbal": 785,
-        "nicol": 1085
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1185
       },
       "steps": [
         {
@@ -38,7 +38,7 @@
           "do": "fx",
           "kind": "inspection_door",
           "who": "nicol",
-          "x0": 1175,
+          "x0": 1290,
           "y": 892,
           "scale": 0.88,
           "dur": 7,
@@ -65,10 +65,10 @@
         "nicol"
       ],
       "position": {
-        "bayu": 275,
-        "suzuki": 520,
-        "iqbal": 785,
-        "nicol": 1150
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1250
       },
       "steps": [
         {
@@ -89,7 +89,7 @@
           "do": "fx",
           "kind": "inspection_door",
           "who": "nicol",
-          "x0": 1240,
+          "x0": 1355,
           "y": 892,
           "scale": 0.88,
           "dur": 7,
@@ -116,10 +116,10 @@
         "nicol"
       ],
       "position": {
-        "bayu": 275,
-        "suzuki": 520,
-        "iqbal": 785,
-        "nicol": 1210
+        "bayu": 195,
+        "suzuki": 525,
+        "iqbal": 855,
+        "nicol": 1315
       },
       "steps": [
         {
@@ -140,7 +140,7 @@
           "do": "fx",
           "kind": "inspection_door",
           "who": "nicol",
-          "x0": 1300,
+          "x0": 1420,
           "y": 892,
           "scale": 0.88,
           "dur": 7,
