@@ -186,7 +186,7 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
     opener_rule = _opener_rule(ep_num) if lead == "bayu" else "Buka dengan situasi Nicol yang spesifik dan baru."
     allowed = set(cfg["main_cast"]) | set(cfg.get("backup_cast_enabled", []))
     cast_txt = "\n".join(
-        f"- id={c['id']} | {c['name']} ({c['age']} th) | {c['role']} | {c['bio']} | ciri ucapan: " + " / ".join(c["catchphrases"])
+        f"- id={c['id']} | {c['name']} ({str(c['age']) + ' th' if c.get('age') is not None else 'usia tidak disebut'}) | {c['role']} | {c['bio']} | ciri ucapan: " + " / ".join(c["catchphrases"])
         for c in roster if c["id"] in allowed)
     places = _places(cfg)
     sets_txt = "\n".join(f"- {s}: {d}" for s, d in places.items())
@@ -226,6 +226,13 @@ def build_prompt(ep_num: int, premise: str | None, arc_ctx: dict | None = None):
         "Balas HANYA dengan JSON valid sesuai skema.")
     user = f"""SERIAL: {cfg['series']} (channel {cfg.get('channel_name', '')}). Episode publik ke-{public_num}.
 ATURAN SERIAL: {cfg.get('notes_for_writer', '')}
+
+ATURAN TETAP CERITA PARALEL BAYU/NICOL:
+- Ini dua POV dari satu garis waktu, bukan dua versi kejadian. Kalau keduanya hadir pada suatu peristiwa, kunci urutan aksi, tempat/waktu, arah gerak, jumlah dan posisi tokoh, siapa yang melihat/mendengar apa, dialog yang sama-sama terdengar, serta kondisi properti. Salin beat dan dialog bersama sesuai sumber canon (brief, fakta dunia, recap, atau adegan yang sudah disahkan). Boleh ganti framing atau menambah reaksi batin tanpa mengubah faktanya. Peristiwa boleh berbeda hanya pada pembuka pribadi, bagian saat kelompok benar-benar terpisah, atau bagian yang hanya dialami tokoh POV. Cocokkan lagi momen berpisah dan bersatu. Bila versi pasangan belum tersedia, jangan mengarang ulang beat bersama yang belum bisa dicocokkan; isi bagian eksklusif POV, atau batasi bagian bersama pada fakta canon yang sudah ada.
+- Dialog harus pendek, Indonesia santai sesuai karakter dan lawan bicara. Saat sendirian, jangan bicara seolah menjelaskan adegan ke penonton: pakai gumaman spontan atau pikiran singkat (inner: true) jika perlu. Ringkas recap ke yang dibutuhkan lawan bicara, jangan ulangi detail yang baru terlihat. Pakai titik/koma dan langkah before/after untuk jeda yang dibutuhkan aksi; elipsis tidak menggantikan aksi di layar.
+- Urutan suara dan gerak harus masuk akal. Pesanan ojol: beri sekitar lima detik aktivitas pembuka yang terlihat (misalnya cek motor/helm), bunyikan notifikasi HP yang terdengar (sfx ding) sambil tampilkan HP, baru Nicol bereaksi. Saat Bayu dan Iqbal menghentikan Nicol, keduanya panggil dalam dua suara/baris terpisah sebelum Nicol melambat, menepi dan menanggapi; jangan berhentikan motor sebelum panggilan. Saat telepon: tampilkan ambil HP dan tekan panggil, tunggu nada panggil atau putus dan jeda yang wajar, baru jawab atau bilang tidak tersambung. Saat menunggu tanpa sengaja mengetik, pegang HP stabil (phone_low), jangan gunakan loop main_hp.
+- Di adegan takut jangan bicara terus. Beri ruang untuk napas, langkah, bunyi sumber nyata, reaksi dan tatapan. Tampilkan tindakan lengkap (misalnya mendekat, membuka pintu, lihat ke dalam, lalu mundur/keluar), selaraskan bunyi tepat ketika kejadian, baru ucapan yang menanggapinya. Pilih konflik dan aksi yang mengubah keputusan untuk mengejar 5 menit, bukan basa-basi atau hening kosong.
+
 {_owner_brief(cfg, ep_num)}
 
 {world}
