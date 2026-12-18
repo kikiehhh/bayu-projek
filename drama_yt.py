@@ -913,18 +913,10 @@ def actor_state(S, cid, t):
         amp = 3.2 if gname in ("idle", "explain", "cup_explain", "both_out") else 1.4
         (rx, ry), (lx, ly) = hands
         hands = ((rx + 0.6 * hb, ry - amp * hb), (lx - 0.3 * hb, ly - amp * 0.45 * hb))
-    # hands never freeze: slow drift (both hands together when they carry the box)
-    (rx, ry), (lx, ly) = hands
-    if gname in ("hold_box", "box_offer"):
-        hb = 0.0
-        if not isw:
-            for tp in S["peaks"].get(cid, []):
-                hb = max(hb, _nod(t - tp + 0.06, 0.4))
-        dx, dy = 0.5 * noise1(t * 0.7, seed + 5), 0.5 * noise1(t * 0.8, seed + 6) - 1.6 * hb
-        hands = ((rx + dx, ry + dy), (lx + dx, ly + dy))
-    else:
-        hands = ((rx + 0.6 * noise1(t * 0.7, seed + 5), ry + 0.6 * noise1(t * 0.8, seed + 6)),
-                 (lx + 0.6 * noise1(t * 0.75, seed + 7), ly + 0.6 * noise1(t * 0.65, seed + 8)))
+    # No procedural hand drift in ordinary shots. Keep the authored gesture and walking swing.
+    if gname in ("hold_box", "box_offer") and not isw:
+        hb = max((_nod(t - tp + 0.06, 0.4) for tp in S["peaks"].get(cid, [])), default=0.0)
+        hands = tuple((hx, hy - 1.6 * hb) for hx, hy in hands)
     if gname in ("wave_r", "phone_wave"):
         w = 4.0 * math.sin(2 * math.pi * 2.2 * t)
         (rx, ry), (lx, ly) = hands
@@ -1106,6 +1098,14 @@ def actor_state(S, cid, t):
                 st["board"] = (u - 0.29) / 0.32
             else:
                 st["board"] = 1.0
+    # A visible apparition can make frightened hands shake, not fear or dialogue alone.
+    if not isw and st["pose"] != "drive" and st.get("expr") in ("scared", "shock") and st["board"] == 0:
+        ghost_visible = any(f.get("kind") in ("ghost", "ghost_glitch") and f["t0"] <= t < f["t1"]
+                            for f in S.get("fx", ()))
+        if ghost_visible:
+            dx = .55 * math.sin(math.tau * 6.0 * t + seed)
+            dy = .35 * math.sin(math.tau * 7.0 * t + seed)
+            st["hands"] = tuple((hx + dx, hy + dy) for hx, hy in st["hands"])
     return st, x
 
 

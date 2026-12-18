@@ -174,8 +174,8 @@ def apply(st: dict, act: str, t_in: float, t: float, seed: float, cid: str, side
         st["hand_kind"] = ("fist", "fist")
         st["arm_front"] = (e > 0.3, False)
     elif act == "main_hp":
-        r = (7.0 + n(3.1, 1), -50.0 + 0.6 * math.sin(2 * math.pi * 5.0 * t))
-        l = (-3.5 + n(2.7, 2), -49.0 + 0.6 * math.sin(2 * math.pi * 4.3 * t + 1))
+        # A held phone is still; explicit gestures can move it.
+        r, l = (7.0, -50.0), (-3.5, -49.0)
         st["hands"] = (r, l)
         st["prop"] = "phone"
         st["hand_kind"] = ("fist", "fist")
