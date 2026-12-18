@@ -169,7 +169,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -330,21 +330,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -737,7 +737,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },
@@ -803,6 +803,14 @@
               "distance": 2400,
               "dur": 2.5,
               "emo": "scared"
+            },
+            {
+              "do": "run",
+              "who": "iqbal",
+              "direction": "right",
+              "distance": 400,
+              "dur": 0.95,
+              "emo": "scared"
             }
           ]
         }
@@ -815,7 +823,7 @@
         "iqbal": 800,
         "nicol": 1200
       },
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini.",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Nicol keluar lebih dulu; kamera tetap di simpang sampai Iqbal ikut keluar dari sisi kanan. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
