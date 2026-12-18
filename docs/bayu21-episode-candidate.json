@@ -817,14 +817,11 @@
           "scale": 0.88,
           "dur": 7,
           "sfx": "creak",
-          "wait": true
+          "wait": false
         },
         {
-          "do": "react",
-          "who": "nicol",
-          "gesture": "idle",
-          "emo": "worried",
-          "dur": 1
+          "do": "wait",
+          "dur": 3.2
         }
       ],
       "time": "night",
@@ -839,7 +836,127 @@
       },
       "iqbal_wide_torch": true,
       "face_rest": "worried",
-      "action": "Nicol membuka, menengok, dan menutup pintu; Iqbal mengarahkan senter."
+      "action": "Nicol mendorong pintu sampai terbuka. Iqbal menahan arah senter pada ambang. Potong ke balik ambang ketika pintu masih terbuka."
+    },
+    {
+      "kind": "silent",
+      "set": "loker_rs",
+      "card": "MELEWATI AMBANG RUANG LOKER",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 550,
+        "suzuki": 220,
+        "iqbal": 880,
+        "nicol": 1210
+      },
+      "steps": [
+        {
+          "do": "walk",
+          "who": "nicol",
+          "to": "right",
+          "dur": 3.2,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "iqbal",
+          "to": "right",
+          "dur": 2.8,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "right",
+          "dur": 2.5,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "to": "right",
+          "dur": 2.1,
+          "emo": "worried"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol masuk dari sisi pintu, diikuti sorot senter Iqbal. Bayu kemudian masuk dan Suzuki menutup barisan. Mereka berhenti dengan loker di depan."
+    },
+    {
+      "kind": "silent",
+      "set": "loker_rs",
+      "card": "MEMERIKSA CELAH RUANG LOKER",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 550,
+        "suzuki": 220,
+        "iqbal": 880,
+        "nicol": 1210
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 2.5
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "think",
+          "emo": "worried",
+          "dur": 2.3
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Iqbal menyapu senter di depan loker. Bayu menunjuk sela di sampingnya, Nicol mengamati bawah loker, lalu memberi isyarat untuk mencoba pintunya. Suzuki tetap memperhatikan ambang."
     },
     {
       "kind": "silent",
