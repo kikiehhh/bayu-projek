@@ -1,1 +1,26 @@
-{"episode": "ep23", "scenes": [{"si": 5, "issues": [{"kind": "action_mismatch", "severity": "block", "fix": "none"}]}, {"si": 8, "issues": [{"kind": "action_mismatch", "severity": "warn", "fix": "auto_fix"}]}]}
+{
+  "episode": "ep23",
+  "scenes": [
+    {
+      "si": 5,
+      "issues": [
+        {
+          "kind": "action_mismatch",
+          "severity": "block",
+          "fix": "none"
+        }
+      ]
+    },
+    {
+      "si": 8,
+      "issues": [
+        {
+          "kind": "action_mismatch",
+          "severity": "warn",
+          "fix": "auto_fix"
+        }
+      ]
+    }
+  ],
+  "applied": true
+}
