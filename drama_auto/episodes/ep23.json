@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "held",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -837,7 +837,6 @@
   "voice_low_asr": [],
   "thumb_layout": 2,
   "held_reasons": [
-    "sc1 teleport: Cast list for this scene specifies only bayu and suzuki, but characters nicol and iqbal suddenly appear in the frame at 45.3s without being part of the scene's cast o",
-    "sc5 action_mismatch: Action/prop direction states Suzuki is waiting on the right side of the board from the first frame, but Suzuki is not visible at all in frame 116.3s."
+    "sc1 teleport: Suzuki appears in the hallway at 38.7s without walking in from offscreen or being established in the previous frames (25.4s, 32.1s), violating continuity."
   ]
 }
