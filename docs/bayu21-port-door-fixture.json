@@ -1,0 +1,170 @@
+{
+  "status": "draft_fixture_no_render_no_dispatch",
+  "base": "main ep23; keep all 34 exact original line entries, ordering and voice keys",
+  "anchor_before": "PERSIMPANGAN LORONG",
+  "sequence": [
+    {
+      "label": "Pintu jaga",
+      "clue": "ventilasi dan cahaya senter",
+      "set": "rs_lorong",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "position": {
+        "bayu": 275,
+        "suzuki": 520,
+        "iqbal": 785,
+        "nicol": 1085
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1175,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "creak",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ]
+    },
+    {
+      "label": "Pintu persediaan",
+      "clue": "gesekan di lantai dan tetes pipa",
+      "set": "rs_lorong",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "position": {
+        "bayu": 275,
+        "suzuki": 520,
+        "iqbal": 785,
+        "nicol": 1150
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1240,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "quiet_pipe_drips",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ]
+    },
+    {
+      "label": "Pintu menuju deret loker",
+      "clue": "rak kosong, jalur pencarian lanjut",
+      "set": "rs_lorong",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "position": {
+        "bayu": 275,
+        "suzuki": 520,
+        "iqbal": 785,
+        "nicol": 1210
+      },
+      "steps": [
+        {
+          "do": "react",
+          "who": "iqbal",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.2
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "point_r",
+          "emo": "worried",
+          "dur": 1.5
+        },
+        {
+          "do": "fx",
+          "kind": "inspection_door",
+          "who": "nicol",
+          "x0": 1300,
+          "y": 892,
+          "scale": 0.88,
+          "dur": 7,
+          "sfx": "creak",
+          "wait": true
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "idle",
+          "emo": "worried",
+          "dur": 1
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Apply only on isolated branch. Insert between Bayu finding Suzuki and the group split; stage Iqbal/Nicol visibly rejoining all four, not a silent cut into already-present characters.",
+    "Step fixtures above intentionally cover real supported door hinge effects, not the complete locker or slip sequence. Integrate locker geometry with stock locker renderer before adding active authoring JSON. Existing Pocong cue must stay out of sight until characters detect it, remain grounded, and chase only left pair.",
+    "Do not extend duration with idle waits. Cover remaining time using visible advances and distinct motivated searches; integrate exact queued dialogue as verified audio becomes available."
+  ],
+  "acceptance": [
+    "Compile through drama_auto_produce.build_module on branch. Confirm effects inspection_door actually emit with x0/y/scale and run 7 seconds each.",
+    "Sample start, opening, peak, closing and successor; confirm practical flashlight, actor arm/handle, full visible opening, closed continuity and quartet without overlap. Reject if FX failed or only captions show.",
+    "Compare all 34 baseline text/speaker/voice hashes, then reconcile seven new exact queued takes. Run SATPAM visual, timing, ASR, minimum 300s, full video decode. No dispatch from this fixture."
+  ]
+}
