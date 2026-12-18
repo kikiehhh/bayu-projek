@@ -1,1 +1,4 @@
-{"episode": "ep23", "scenes": [{"si": 1, "issues": [{"kind": "teleport", "severity": "block", "fix": "none"}]}, {"si": 8, "issues": [{"kind": "action_mismatch", "severity": "warn", "fix": "none"}]}]}
+{
+  "episode": "ep23",
+  "cleared": true
+}

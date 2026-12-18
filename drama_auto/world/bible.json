@@ -705,18 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep07",
-   "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
-  },
-  {
-   "ep": "ep07",
-   "event": "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
-  },
-  {
-   "ep": "ep08",
-   "event": "Hantu Kenari ikut pulang dari Gedung Bioskop Lama dan menyusup ke lingkungan Kos Darmi."
-  },
-  {
    "ep": "ep08",
    "event": "Pak Karto panik di gudang karena melihat sosok putih di samping freezer es lilin."
   },
@@ -863,6 +851,18 @@
   {
    "ep": "ep23",
    "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
+  },
+  {
+   "ep": "ep23",
+   "event": "Empat orang dengar dua bunyi berbeda."
+  },
+  {
+   "ep": "ep23",
+   "event": "Pocong Merah mengejar di simpang."
+  },
+  {
+   "ep": "ep23",
+   "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
   }
  ],
  "running_gags": [
@@ -886,7 +886,7 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 31,
+  "subs": 34,
   "live_viewers": [],
   "per_episode": [
    2,
