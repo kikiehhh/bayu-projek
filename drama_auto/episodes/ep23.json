@@ -1026,7 +1026,23 @@
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "ghost",
+              "variant": "pocong_merah",
+              "at": "right",
+              "dur": 5.5,
+              "size": 1.2,
+              "mood": "spooky",
+              "sfx": "ghost_reveal",
+              "reactors": [
+                "bayu",
+                "iqbal",
+                "nicol"
+              ]
+            }
+          ]
         },
         {
           "who": "nicol",
@@ -1073,23 +1089,13 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "intro": [
-        {
-          "do": "ghost",
-          "variant": "pocong_merah",
-          "x": 1000,
-          "y": 568,
-          "dur": 2.5,
-          "wait": true,
-          "at": "right"
-        }
-      ],
+      "intro": [],
       "pos": {
         "bayu": 350,
         "iqbal": 760,
         "nicol": 1170
       },
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
+      "action": "Lampu gedung tetap mati. Sesudah Iqbal mendengar langkah, senter menangkap satu Pocong Merah di ujung lorong belakang tepat sebelum Bayu berkata 'Kain merah. Di belakang!'. Setelah terlihat, teman-teman bereaksi dan ambil simpang. Suzuki menunggu di kiri papan, di luar bingkai. Cut berikutnya mengikuti Bayu dan Suzuki ke kiri.",
       "face_rest": "scared",
       "arc_blackout": true,
       "outage_lights": {
