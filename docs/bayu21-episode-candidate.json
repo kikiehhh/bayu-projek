@@ -592,6 +592,66 @@
     {
       "kind": "silent",
       "set": "rs_lorong",
+      "card": "BERKUMPUL DI DEPAN RUANG JAGA",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "iqbal",
+        "nicol"
+      ],
+      "pos": {
+        "bayu": 525,
+        "suzuki": 195,
+        "iqbal": 855,
+        "nicol": 1185
+      },
+      "steps": [
+        {
+          "do": "walk",
+          "who": "nicol",
+          "to": "right",
+          "dur": 3.2,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "iqbal",
+          "to": "right",
+          "dur": 2.8,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "bayu",
+          "to": "right",
+          "dur": 2.5,
+          "emo": "worried"
+        },
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "to": "right",
+          "dur": 2.1,
+          "emo": "worried"
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "face_rest": "worried",
+      "action": "Nicol muncul lebih dulu dari kiri, disusul Iqbal dengan senter. Bayu menyusul, lalu Suzuki berhenti paling kiri sambil menjaga arah masuk. Keempatnya kini siap memeriksa pintu."
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
       "card": "PINTU RUANG JAGA",
       "cast": [
         "bayu",
