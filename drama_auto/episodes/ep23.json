@@ -26,7 +26,7 @@
     "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
   ],
   "short": {
-    "scene": 6,
+    "scene": 7,
     "from_line": 0,
     "to_line": 6,
     "hook": "POCONG MERAH! KIRI ATAU KANAN?!"
@@ -588,6 +588,107 @@
         "suzuki": "torch",
         "bayu": "phone"
       }
+    },
+    {
+      "set": "rs_lorong",
+      "card": "TIGA PINTU, LOKER, MULAI MUTER",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol",
+        "suzuki"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Bal, kalau ketemu Udin, jangan langsung dimarahin, ya.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku nggak mau marah. Aku mau tahu kenapa pesanku masih muter.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Pelan, Bal. Ubin sini licin.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Logat Madura lama Mas Suzuki, ramah dan cemas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Hampir aja. Licin bener.",
+          "emo": "scared",
+          "gesture": "explain",
+          "dir": "Santai khas Bayu, kaget habis kepeleset, artikulasi jelas.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Isinya cuma rak. Udin nggak di sini.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Suara berat natural, tenang dan sigap.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Balik dulu. Tadi kita udah lewat brankar yang itu.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "intro": [
+        {
+          "do": "ghost",
+          "variant": "pocong_merah",
+          "x": 1000,
+          "y": 568,
+          "dur": 2.5,
+          "wait": true,
+          "at": "right"
+        }
+      ],
+      "pos": {
+        "bayu": 350,
+        "iqbal": 760,
+        "nicol": 1170
+      },
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Tim masih satu kelompok di persimpangan. Suzuki menunggu di kiri papan tepat di luar bingkai. Satu Pocong Merah muncul dari lorong belakang; di shot berikutnya ia mengejar pasangan yang berbelok ke kiri.",
+      "face_rest": "scared",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
     },
     {
       "set": "rs_lorong",
