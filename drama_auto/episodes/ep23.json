@@ -983,6 +983,7 @@
       "card": "PERSIMPANGAN LORONG",
       "cast": [
         "bayu",
+        "suzuki",
         "iqbal",
         "nicol"
       ],
@@ -1034,47 +1035,48 @@
               "reactors": [
                 "bayu",
                 "iqbal",
-                "nicol"
+                "nicol",
+                "suzuki"
               ]
             }
           ]
         },
         {
           "who": "nicol",
-          "text": "Jangan balik. Ambil simpang!",
+          "text": "Awas! Dia udah deket!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Suara berat natural, tenang dan sigap.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "iqbal",
-          "text": "Kiri tangga, kanan lorong servis!",
+          "text": "Astaga! Itu di belakang kita!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Iqbal memberi petunjuk panik tapi terang. Tekankan Kiri dan kanan, pakai jeda pendek di tengah. Ucapkan servis lengkap.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "bayu",
-          "text": "Mas Suzuki, ikut aku!",
+          "text": "Mas Suzuki?!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Bayu memanggil Mas Suzuki dengan nada naik, jeda pendek, lalu ikut aku dengan tegas. Selesaikan suku kata ku.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "nicol",
-          "text": "Bal, ke kanan sama gue!",
+          "text": "Bal! Bayu!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Suara berat natural, tenang dan sigap.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1087,10 +1089,11 @@
       "intro": [],
       "pos": {
         "bayu": 350,
-        "iqbal": 760,
-        "nicol": 1170
+        "suzuki": 740,
+        "iqbal": 1130,
+        "nicol": 1520
       },
-      "action": "Lampu gedung tetap mati. Sesudah Iqbal mendengar langkah, senter menangkap satu Pocong Merah di ujung lorong belakang tepat sebelum Bayu berkata 'Kain merah. Di belakang!'. Setelah terlihat, teman-teman bereaksi dan ambil simpang. Suzuki menunggu di kiri papan, di luar bingkai. Cut berikutnya mengikuti Bayu dan Suzuki ke kiri.",
+      "action": "Di simpang yang gelap, keempatnya masih berkumpul. Iqbal dengar langkah. Sorotan mengenai satu Pocong Merah di belakang mereka. Panik, mereka tersentak dan langsung kabur tanpa membagi arah. Potongan berikut menunjukkan Bayu dan Suzuki kebetulan lari ke kiri, sedangkan Nicol dan Iqbal kebetulan ke kanan.",
       "face_rest": "scared",
       "arc_blackout": true,
       "outage_lights": {
@@ -1152,7 +1155,7 @@
         "bayu": 650,
         "suzuki": 1100
       },
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki berlari ke kiri menuju tangga darurat. Satu Pocong Merah mengejar mereka dari belakang. Tetap pada pasangan kiri sampai keduanya keluar dari bingkai.",
+      "action": "Saat semua kabur panik, Bayu dan Suzuki kebetulan lari ke kiri menuju tangga darurat. Tidak ada aba-aba arah. Satu Pocong Merah mengejar dari belakang. Pertahankan jalur kiri sampai mereka keluar bingkai.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -1170,20 +1173,20 @@
       "lines": [
         {
           "who": "nicol",
-          "text": "Bal, di kanan. Gue di depan, kamu tetap dekat.",
+          "text": "Bal! Bayu mana?",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Suara berat tenang, artikulasi jelas.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "iqbal",
-          "text": "Aku di belakangmu. Bayu sama Mas Suzuki udah belok ke kiri.",
+          "text": "Aku nggak lihat dia, Bang!",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Cemas, satu frasa utuh tanpa terburu.",
+          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -1218,7 +1221,7 @@
         "iqbal": 800,
         "nicol": 1200
       },
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Nicol berada di sisi kanan simpang dan berlari ke kanan menuju lorong servis. Nicol keluar lebih dulu; kamera tetap di simpang sampai Iqbal ikut keluar dari sisi kanan. Tidak ada Pocong pada jalur kanan; satu pengejar terlihat hanya di jalur kiri sebelum potongan ini.",
+      "action": "Pada momen panik yang sama, Nicol dan Iqbal kebetulan berlari ke kanan menuju lorong servis, tanpa aba-aba atau saling memilih pasangan. Nicol lebih dekat ke sisi kanan sehingga lewat lebih dulu. Tidak ada Pocong di jalur kanan. Keduanya baru menyadari Bayu tidak terlihat dan spontan memanggilnya; mereka terus bergerak.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -1227,7 +1230,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-2",
+  "story_revision": "rescue-crossover-v1-bayu-panic-split",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2
