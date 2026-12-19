@@ -318,7 +318,7 @@
     "cid": "suzuki"
   },
   "line_a90a884aecfa5e3a.wav": {
-    "sha": "fa63bf1faf45e681",
+    "sha": "e0f40b228335d61b",
     "ok": true,
     "score": 1.0,
     "cid": "bayu"
@@ -472,5 +472,17 @@
     "ok": true,
     "score": 0.81,
     "cid": "suzuki"
+  },
+  "line_a6aae7aa488059ad.wav": {
+    "sha": "94efefb9d3b6868e",
+    "ok": true,
+    "score": 0.83,
+    "cid": "bayu"
+  },
+  "line_ea618afb6a30873b.wav": {
+    "sha": "98995419996df9c5",
+    "ok": true,
+    "score": 0.79,
+    "cid": "iqbal"
   }
 }
