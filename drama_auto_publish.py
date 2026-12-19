@@ -581,6 +581,11 @@ def main() -> int:
     if repl:
         asset = os.environ.get("REPLACE_ASSET", "").strip() or f"{repl}_fixed.mp4"
         return replace_live(cfg, pub, repl, asset, ev)
+    want_fixed = os.environ.get("EPISODE", "").strip()
+    if want_fixed.endswith("_fixed"):
+        base_ep = want_fixed[:-len("_fixed")]
+        if any(v.get("episode_id") == base_ep for v in pub["videos"]):
+            return replace_live(cfg, pub, base_ep, f"{base_ep}_fixed.mp4", ev)
     import drama_publish
     count_before = len(pub["videos"])
     pub = drama_publish.reconcile_scheduled(pub)
@@ -670,3 +675,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
