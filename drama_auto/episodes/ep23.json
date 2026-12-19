@@ -181,7 +181,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "MENUNGGU NICOL DAN IQBAL"
         },
@@ -343,21 +343,21 @@
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "iqbal",
           "emo": "worried",
           "to": "right"
         },
         {
           "do": "walk",
-          "dur": 3.0,
+          "dur": 3,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
           "do": "wait",
-          "dur": 2.0,
+          "dur": 2,
           "emo": "normal"
         }
       ],
@@ -569,7 +569,7 @@
         },
         {
           "do": "react",
-          "dur": 2.0,
+          "dur": 2,
           "who": "suzuki",
           "emo": "worried",
           "gesture": "point_r"
@@ -598,7 +598,43 @@
     },
     {
       "set": "rs_lorong",
-      "card": "TIGA PINTU, LOKER, MULAI MUTER",
+      "card": "EMPAT TEMAN MENYISIR LORONG",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol",
+        "suzuki"
+      ],
+      "lines": [],
+      "kind": "silent",
+      "steps": [],
+      "time": "night",
+      "mood": "horror",
+      "horror_audio": true,
+      "review_wide_camera": true,
+      "rail_camera": {
+        "follow": "iqbal",
+        "zoom": 1.1
+      },
+      "pos": {
+        "bayu": 285,
+        "iqbal": 665,
+        "nicol": 1045,
+        "suzuki": 1425
+      },
+      "face_rest": "worried",
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone"
+      },
+      "iqbal_wide_torch": true,
+      "group_entry": true,
+      "action": "Keempat tokoh berjalan bersama ke kanan dalam satu shot kamera geser 2D, lalu berhenti di sisi lorong. Lampu mati, hanya senter dan HP."
+    },
+    {
+      "set": "rs_lorong",
+      "card": "PERIKSA PINTU DI SISI LORONG",
       "cast": [
         "bayu",
         "iqbal",
@@ -617,15 +653,17 @@
           "exit": false,
           "after": [
             {
-              "do": "fx",
+              "do": "react",
               "who": "bayu",
-              "kind": "inspection_door",
-              "dur": 5.6,
-              "wait": true,
-              "x0": 520,
-              "y": 840,
-              "scale": 0.83,
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried",
               "sfx": "creak"
+            },
+            {
+              "do": "wait",
+              "dur": 1.8,
+              "sfx": "quiet_pipe_drips"
             },
             {
               "do": "react",
@@ -662,14 +700,14 @@
             },
             {
               "do": "wait",
-              "dur": 2.1,
+              "dur": 1.6,
               "sfx": "quiet_phone_taps"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "clasp",
-              "dur": 3.7,
+              "dur": 2.6,
               "emo": "worried"
             }
           ],
@@ -685,14 +723,14 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 3.2,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "nicol",
               "gesture": "clasp",
-              "dur": 3,
+              "dur": 2.6,
               "emo": "worried"
             }
           ]
@@ -708,21 +746,23 @@
           "exit": false,
           "before": [
             {
-              "do": "fx",
+              "do": "react",
               "who": "iqbal",
-              "kind": "inspection_door",
-              "dur": 5.7,
-              "wait": true,
-              "x0": 885,
-              "y": 840,
-              "scale": 0.83,
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried",
               "sfx": "creak"
+            },
+            {
+              "do": "wait",
+              "dur": 1.8,
+              "sfx": "quiet_pipe_drips"
             },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "point_r",
-              "dur": 3.3,
+              "dur": 2.6,
               "emo": "worried"
             }
           ],
@@ -731,21 +771,21 @@
               "do": "react",
               "who": "bayu",
               "gesture": "shock",
-              "dur": 2.8,
+              "dur": 2.6,
               "emo": "shock"
             },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "clasp",
-              "dur": 2.8,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "suzuki",
               "gesture": "clasp",
-              "dur": 3.1,
+              "dur": 2.6,
               "emo": "worried"
             }
           ]
@@ -764,19 +804,19 @@
               "do": "react",
               "who": "nicol",
               "gesture": "point_r",
-              "dur": 3,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "wait",
-              "dur": 2.1,
+              "dur": 1.6,
               "sfx": "quiet_knocks"
             },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "clasp",
-              "dur": 3.5,
+              "dur": 2.6,
               "emo": "worried"
             }
           ],
@@ -785,21 +825,21 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.8,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "nicol",
               "gesture": "clasp",
-              "dur": 2.9,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "point_r",
-              "dur": 3.1,
+              "dur": 2.6,
               "emo": "worried"
             }
           ]
@@ -815,21 +855,23 @@
           "exit": false,
           "before": [
             {
-              "do": "fx",
+              "do": "react",
               "who": "nicol",
-              "kind": "inspection_door",
-              "dur": 5.8,
-              "wait": true,
-              "x0": 1260,
-              "y": 840,
-              "scale": 0.83,
+              "gesture": "point_r",
+              "dur": 3.1,
+              "emo": "worried",
               "sfx": "creak"
+            },
+            {
+              "do": "wait",
+              "dur": 1.8,
+              "sfx": "quiet_pipe_drips"
             },
             {
               "do": "react",
               "who": "nicol",
               "gesture": "point_r",
-              "dur": 3.3,
+              "dur": 2.6,
               "emo": "worried"
             }
           ],
@@ -838,21 +880,21 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 3,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "iqbal",
               "gesture": "clasp",
-              "dur": 2.7,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "point_r",
-              "dur": 3.1,
+              "dur": 2.6,
               "emo": "worried"
             }
           ]
@@ -871,7 +913,7 @@
               "do": "react",
               "who": "iqbal",
               "gesture": "point_r",
-              "dur": 3.4,
+              "dur": 2.6,
               "emo": "worried"
             },
             {
@@ -885,7 +927,7 @@
               "do": "react",
               "who": "bayu",
               "gesture": "clasp",
-              "dur": 2.8,
+              "dur": 2.6,
               "emo": "worried"
             }
           ],
@@ -915,7 +957,7 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "action": "Lampu mati; empat teman tetap satu frame lebar di lorong. Mereka berhenti dan dengarkan tetesan, cek pesan Udin dan periksa tiga pintu bergantian. Bayu terkejut saat nyaris terpeleset, tim berhenti dan mendengar ketukan, lalu Nicol membuka pintu terakhir. Rak kosong. Saat melihat arah brankar yang sama, mereka sadar berputar dan saling memberi tanda menuju simpang. Pocong pertama tampak di adegan setelah ini.",
+      "action": "Bayu, Iqbal, Nicol dan Suzuki menyusuri dinding dan mengarahkan senter ke gagang pintu yang menyatu dengan dinding. Ada ketukan dan bunyi engsel saat mereka memeriksa. Mereka berhati-hati saat ubin licin, lalu sadar telah melewati brankar yang sama. Pocong baru tampak di shot berikutnya.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -923,15 +965,15 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "review_note": "Tetap 4 tokoh. Pintu hanya di dinding set; tidak ada pintu berdiri di tengah lorong.",
       "rescue_quartet": true,
-      "intro": [
-        {
-          "do": "wait",
-          "dur": 1.4,
-          "sfx": "quiet_pipe_drips"
-        }
-      ]
+      "intro": [],
+      "pos": {
+        "bayu": 390,
+        "iqbal": 770,
+        "nicol": 1150,
+        "suzuki": 1530
+      }
     },
     {
       "set": "rs_lorong",
@@ -1087,7 +1129,7 @@
         },
         {
           "do": "caption",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
         },

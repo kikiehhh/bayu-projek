@@ -418,7 +418,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
         if sc.get("group_entry"):
-            if not (silent and sc.get("arc_blackout") and sc["set"]=="rs_lobi"
+            if not (silent and sc.get("arc_blackout") and (sc["set"]=="rs_lobi" or (sc["set"]=="rs_lorong" and sc.get("rail_camera")))
                     and set(actors)=={"bayu","iqbal","nicol","suzuki"}):
                 raise ValueError("Group entry requires the four hospital arrivals")
             beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,1.9,False) for c in cast]+[("wait",1.9),("wait",1.15)]
