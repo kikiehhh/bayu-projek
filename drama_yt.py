@@ -572,7 +572,8 @@ def actor_y(S, cid, t):
     """Foot y; on the komplek stairs this plants on a tread (with a hop when stepping), never a slope-slide."""
     y0 = S["actors"][cid]["y"]
     if (S.get("rail_camera") or {}).get("walk_into_depth"):
-        depth = {"bayu": 104.0, "iqbal": 118.0, "nicol": 128.0, "suzuki": 106.0}[cid]
+        # Keep the depth walk on the painted floor (rs_lorong starts at y=820).
+        depth = {"bayu": 104.0, "iqbal": 101.0, "nicol": 105.0, "suzuki": 106.0}[cid]
         return y0 - depth * corridor_depth(S, cid, t)
     try:
         import drama_sets_komplek as SK
