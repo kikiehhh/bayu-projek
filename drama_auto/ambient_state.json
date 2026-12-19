@@ -397,6 +397,10 @@
       {
         "epid": "ep24",
         "used": []
+      },
+      {
+        "epid": "ep23_fixed",
+        "used": []
       }
     ]
   },
