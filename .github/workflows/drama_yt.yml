@@ -201,7 +201,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     concurrency:
-      group: bayu-render
+      # Published episode repairs use a separate output ID and leave the live video alone.
+      group: ${{ needs.plan.outputs.mode == 'rerender' && endsWith(needs.plan.outputs.episode, '_fixed') && 'bayu-render-repair' || 'bayu-render' }}
       cancel-in-progress: false
     outputs:
       status: ${{ steps.r.outputs.status }}
