@@ -91,10 +91,10 @@
         },
         {
           "who": "nicol",
-          "text": "Balik ke lorong. Mas Suzuki nunggu.",
+          "text": "Ayo balik ke lorong, Mas Suzuki masih nunggu kita.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Suara berat natural, tenang dan sigap.",
+          "dir": "Pelan, agak buru-buru, satu tarikan; ucapkan kata kita sampai tuntas.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -514,10 +514,10 @@
         },
         {
           "who": "nicol",
-          "text": "Bal, sorot ubin depan papan.",
+          "text": "Iqbal, coba sorot lantai dekat tanda itu.",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Suara berat tenang, artikulasi jelas.",
+          "dir": "Cemas, lirih; sedikit tekan kata lantai. Kalimat utuh.",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -1095,10 +1095,10 @@
         },
         {
           "who": "nicol",
-          "text": "Bal! Bayu!",
+          "text": "Iqbal! Bayu!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
+          "dir": "Kaget sesaat; panggil keduanya spontan, nama Iqbal utuh, tanpa memberi arah.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1139,14 +1139,21 @@
       "steps": [
         {
           "do": "react",
-          "dur": 0.6,
+          "dur": 0.9,
           "who": "suzuki",
           "emo": "scared",
           "gesture": "shock"
         },
         {
+          "do": "react",
+          "dur": 1.15,
+          "who": "bayu",
+          "emo": "scared",
+          "gesture": "shock"
+        },
+        {
           "do": "run",
-          "dur": 2.7,
+          "dur": 3,
           "who": "bayu",
           "emo": "scared",
           "sfx": "whoosh",
@@ -1158,17 +1165,13 @@
           ]
         },
         {
-          "do": "caption",
+          "do": "run",
           "dur": 3,
-          "emo": "normal",
-          "text": "BAYU DAN SUZUKI KE TANGGA DARURAT"
-        },
-        {
-          "do": "walk",
-          "dur": 1.6,
           "who": "suzuki",
-          "emo": "worried",
-          "to": "off_left"
+          "emo": "scared",
+          "direction": "left",
+          "distance": 450,
+          "pursuit": "pocong_merah"
         }
       ],
       "time": "night",
@@ -1179,7 +1182,7 @@
         "bayu": 650,
         "suzuki": 1100
       },
-      "action": "Saat semua kabur panik, Bayu dan Suzuki kebetulan lari ke kiri menuju tangga darurat. Tidak ada aba-aba arah. Satu Pocong Merah mengejar dari belakang. Pertahankan jalur kiri sampai mereka keluar bingkai.",
+      "action": "Bayu dan Suzuki refleks lari ke kiri saat Pocong Merah mengejar. Bayu keluar bingkai lebih dulu, Suzuki menyusul lari ke tepi kiri. Tidak ada aba-aba arah.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -1197,10 +1200,10 @@
       "lines": [
         {
           "who": "nicol",
-          "text": "Bal! Bayu mana?",
+          "text": "Iqbal! Lo lihat Bayu nggak?",
           "emo": "worried",
           "gesture": "clasp",
-          "dir": "Napas putus-putus, kaget dan spontan. Ucapkan singkat, tanpa kesan memberi aba-aba.",
+          "dir": "Masih terengah habis lari. Panggilan tajam, lanjutkan pertanyaan dengan nada naik.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1254,7 +1257,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-clear-gait",
+  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-door-flight-retakes",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2

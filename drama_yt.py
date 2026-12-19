@@ -2375,7 +2375,13 @@ def main():
         scene_marks = [
             dict(si=S["source_scene"], t0=round(S["t0"], 3), t1=round(S["t1"], 3),
                  inspection=[round(f["t0"] + (f["t1"] - f["t0"]) * .58, 3)
-                             for f in S["fx"] if f["kind"] == "inspection_door"])
+                             for f in S["fx"] if f["kind"] == "inspection_door"],
+                 inspection_phases=[
+                     [round(max(S["t0"] + .01, f["t0"] - .65), 3),
+                      round(f["t0"] + (f["t1"] - f["t0"]) * .07, 3),
+                      round(f["t0"] + (f["t1"] - f["t0"]) * .22, 3)]
+                     for f in S["fx"] if f["kind"] == "inspection_door"
+                 ])
             for S in epc["scenes"] if "source_scene" in S
         ]
         Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks, scenes=scene_marks),

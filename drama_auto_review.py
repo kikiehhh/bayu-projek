@@ -497,6 +497,11 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 action_samples[si] = [float(t) for t in row["inspection"] if t0 < float(t) < min(t1, duration)]
             if len(action_samples.get(7, [])) != 1:
                 raise ValueError("missing door action marker")
+            door = bounds[7]
+            phases, = door["inspection_phases"]
+            if len(phases) != 3 or not (float(door["t0"]) < phases[0] < phases[1] < phases[2] < action_samples[7][0]):
+                raise ValueError("missing ordered door action phases")
+            action_samples[7].extend(phases)
             windows = exact
         except (ValueError, TypeError, KeyError):
             report["status"] = "deferred"
