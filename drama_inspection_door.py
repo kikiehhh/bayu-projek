@@ -57,21 +57,24 @@ def draw_inspection_door(frame, fx, t, cam):
     d.ellipse((mx-rr,my-rr,mx+rr,my+rr),fill="#ac9a75")
 
 def draw_wall_hall_door(frame, fx, t, cam):
-    """Open the middle right door of set_rs_lorong without moving its jamb."""
+    """Open an existing right-wall door of set_rs_lorong without moving its jamb."""
     p = fx.get("p") or {}
     start, end = fx["t0"], fx["t1"]
-    if p.get("label") != "rs-right-middle" or not start <= t < end:
+    label = p.get("label")
+    positions = {"rs-right-middle": (.40, .52), "rs-right-near": (.08, .24)}
+    if label not in positions or not start <= t < end:
         return
     u = (t-start)/(end-start)
     a = max(0.0, min(1.0, (u-.04)/.27, (.995-u)/.15))
     amount = a*a*(3-2*a)
     if amount <= 0.001:
         return
-    # Match set_rs_lorong's right-wall middle-door polygon exactly.
+    # Match set_rs_lorong's right-wall door polygon exactly.
     def edge(k):
         return (1920-790*k, 340-198*(1-k), 560+460.6*(1-k))
-    hx, ht, hb = edge(.40)
-    ex, et, eb = edge(.52)
+    hinge, edge_open = positions[label]
+    hx, ht, hb = edge(hinge)
+    ex, et, eb = edge(edge_open)
     cx, cy, z = cam
     d = ImageDraw.Draw(frame)
     def pt(x, y):

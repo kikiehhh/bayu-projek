@@ -864,7 +864,7 @@
               "do": "fx",
               "who": "suzuki",
               "kind": "inspection_door",
-              "label": "rs-right-middle",
+              "label": "rs-right-near",
               "dur": 8.6,
               "wait": false,
               "sfx": "hall_door_open_recorded"
