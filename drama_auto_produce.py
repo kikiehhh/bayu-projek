@@ -440,8 +440,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if not (silent and sc.get("arc_blackout") and (sc["set"]=="rs_lobi" or (sc["set"]=="rs_lorong" and sc.get("rail_camera")))
                     and set(actors)=={"bayu","iqbal","nicol","suzuki"}):
                 raise ValueError("Group entry requires the four hospital arrivals")
-            walk_dur = 2.65 if tracked_group and isinstance(sc["rail_camera"], dict) and sc["rail_camera"].get("pan_left") is True else 1.9
-            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,walk_dur,False) for c in cast]+[("wait",walk_dur),("wait",1.15)]
+            pan_depth = tracked_group and isinstance(sc["rail_camera"], dict) and sc["rail_camera"].get("pan_left") is True
+            walk_dur, travel_x = (8.05, -95.0) if pan_depth else (1.9, 105.0)
+            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+travel_x,walk_dur,False) for c in cast]+[("wait",walk_dur),("wait",0.4 if pan_depth else 1.15)]
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)

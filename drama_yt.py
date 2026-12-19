@@ -565,7 +565,7 @@ def corridor_depth(S, cid, t):
 def actor_scale(S, cid, t):
     a = S["actors"][cid]
     base = 1.0 if a.get("view") else float(a.get("scale") or 1.0)
-    return base * (1.0 - 0.19 * corridor_depth(S, cid, t))
+    return base * (1.0 - 0.24 * corridor_depth(S, cid, t))
 
 
 def actor_y(S, cid, t):
@@ -682,8 +682,8 @@ def camera(S, t):
         if rail.get("pan_left"):
             # Keep the walking quartet wide while fixed corridor landmarks slide right.
             # Deliberate leftward camera travel, independent of the actors' short stride.
-            u = max(0.0, min(1.0, (t - S["t0"] - 0.3) / 2.65))
-            x = 1040.0 - 160.0 * ease_io_cubic(u)
+            depth = corridor_depth(S, lead, t)
+            x = 1025.0 - 170.0 * depth
         else:
             x = actor_x(S, lead, t)
         return clamp_cam(x, 600.0, rail["zoom"]), (1.0, 0.0, 0.0, 0.0), True
@@ -1020,12 +1020,15 @@ def actor_state(S, cid, t):
         st["phase"] = dist / (STRIDE * PPU * ch["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0)))
         if running:
             st["phase"] /= RUN_STRIDE_SCALE
+        elif (S.get("rail_camera") or {}).get("walk_into_depth"):
+            # Real footfalls follow the forward/depth component, not just the short lateral path.
+            st["phase"] = 4.0 * corridor_depth(S, cid, t)
         st["sway"] = 0.0
         st["tail"] += -dirn * 6.0
         # ease the walk energy in/out
         en = ease(min(w_in, w_left) / 0.25)
         # Classic corridor pose is visual-only: never alter gestures, props, running or rear views.
-        if (S.get("rail_camera") and S.get("bg") == "rs_lorong" and not running
+        if (S.get("rail_camera") and not S["rail_camera"].get("walk_into_depth") and S.get("bg") == "rs_lorong" and not running
                 and gname == "idle" and not A.get("view") and not st.get("prop") and not st.get("box")):
             st["classic_walk_screen_right"] = en
         st["bob"] *= 1.0
