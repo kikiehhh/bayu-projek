@@ -520,6 +520,9 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             if n >= max_scenes:
                 break
             times = pick_times(t0, t1, n_frames, core_end=core, spoken=(marks or {}).get("lines"))
+            if epid == "ep23_fixed" and si == 6:
+                # Keep the original checks, adding staggered frames so a walk cycle is not aliased.
+                times += [round(t0 + (t1 - t0) * f, 3) for f in (.23, .38, .58, .77)]
             times = sorted(set(times + action_samples.get(si, [])))
             sheet = work / f"scene_{si:02d}.jpg"
             if not contact_sheet(mp4, times, sheet):

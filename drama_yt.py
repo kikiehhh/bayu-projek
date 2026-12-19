@@ -683,7 +683,7 @@ def camera(S, t):
             # Keep the walking quartet wide while fixed corridor landmarks slide right.
             # Deliberate leftward camera travel, independent of the actors' short stride.
             depth = corridor_depth(S, lead, t)
-            x = 1025.0 - 170.0 * depth
+            x = 1051.0 - 196.0 * depth
         else:
             x = actor_x(S, lead, t)
         return clamp_cam(x, 600.0, rail["zoom"]), (1.0, 0.0, 0.0, 0.0), True
@@ -1022,7 +1022,9 @@ def actor_state(S, cid, t):
             st["phase"] /= RUN_STRIDE_SCALE
         elif (S.get("rail_camera") or {}).get("walk_into_depth"):
             # Real footfalls follow the forward/depth component, not just the short lateral path.
-            st["phase"] = 4.0 * corridor_depth(S, cid, t)
+            st["phase"] = (5.0 * corridor_depth(S, cid, t) +
+                           {"bayu": 0.00, "iqbal": .18, "nicol": .36, "suzuki": .09}[cid])
+            st["depth_walk_strength"] = ease(min(w_in, w_left) / .30)
         st["sway"] = 0.0
         st["tail"] += -dirn * 6.0
         # ease the walk energy in/out
@@ -1564,6 +1566,9 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         age = t - cue["t0"]
         long_torch = torch and (cue["target"] == "iqbal" or (S.get("arc_blackout") and cue["target"] == "suzuki"))
         pitch = .09 if long_torch else (.17 if torch else .26)
+        if (S.get("rail_camera") or {}).get("walk_into_depth"):
+            # Searching a dark floor: show the staggered footfalls in the existing beams.
+            pitch = .21 if torch else .25
         theta = pitch if S.get("arc_blackout") else pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
         if S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
             theta=math.pi-theta

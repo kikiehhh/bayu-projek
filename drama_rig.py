@@ -1998,9 +1998,10 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     hip_y = (-25.0 if seated else -34.0) + bob
     hip_x = 0.0 if seated else sway
     w2 = 2 * math.pi * phase
+    depth_step = max(0., min(1., float(st.get("depth_walk_strength", 0.))))
     if walk:
         # body rises while a foot swings, settles on each contact; lean into travel
-        hip_y -= (3.2 if running else 1.4) * abs(math.sin(w2))
+        hip_y -= (3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
         lean += -dirn * (8.0 if running else 2.5) + 1.3 * math.sin(w2)
 
     kk = round(k, 2)
@@ -2030,8 +2031,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         lift = fx_off = 0.0
         if walk:
             th = w2 + (0 if s == 1 else math.pi)
-            lift = (8.2 if running else 4.4) * max(0.0, math.sin(th)) ** 1.2      # foot lifts on its swing (knee bend)
-            fx_off = -dirn * (5.0 if running else 2.6) * math.cos(th)            # forward on swing, back on stance (no skating)
+            lift = (8.2 if running else 4.4 + 2.6 * depth_step) * max(0.0, math.sin(th)) ** 1.2      # foot lifts on its swing (knee bend)
+            fx_off = -dirn * (5.0 if running else 2.6 + 1.65 * depth_step) * math.cos(th)            # forward on swing, back on stance (no skating)
         if lower == "pants":
             lx = hip_x * 0.6 + s * hip_dx
             _paste_rot(frame, sprite, piv, fx_off * 1.7, S(lx, hip_y - lift))
