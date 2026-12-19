@@ -228,7 +228,7 @@
     "cid": "suzuki"
   },
   "line_43cd041bfc0c3806.wav": {
-    "sha": "5b135393bf2293ed",
+    "sha": "8739dd41595cc4f9",
     "ok": true,
     "score": 1.0,
     "cid": "suzuki"
@@ -240,15 +240,15 @@
     "cid": "suzuki"
   },
   "line_a9c2da2a6527bd0c.wav": {
-    "sha": "8d6a4f77b404be16",
+    "sha": "e9b90577444469f1",
     "ok": true,
-    "score": 1.0,
+    "score": 0.9,
     "cid": "suzuki"
   },
   "line_4d7d762695033054.wav": {
-    "sha": "7c778b3dfdd12c53",
+    "sha": "2847746455467846",
     "ok": true,
-    "score": 0.85,
+    "score": 0.81,
     "cid": "suzuki"
   }
 }
