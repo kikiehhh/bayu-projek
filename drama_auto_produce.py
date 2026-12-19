@@ -1195,7 +1195,25 @@ def main():
     rerender = (a.rerender or "").strip()
     if rerender and not a.plan_only:
         out_id = (a.output_id or "").strip() or f"{rerender}_fixed"
-        rec = repair_episode(rerender, out_id, roster, cfg, a.offline, budget)
+        try:
+            rec = repair_episode(rerender, out_id, roster, cfg, a.offline, budget)
+        except Exception as e:  # QA hold must be recorded, not crash silently
+            reasons = getattr(e, "reasons", None) or [f"{type(e).__name__}: {e}"]
+            rec = dict(episode=out_id, status="held",
+                       reasons=[str(r)[:500] for r in list(reasons)[:12]])
+            jsave(A / "meta" / f"{out_id}_qa_hold.json",
+                  dict(rec, rerender=rerender,
+                       checked_wita=datetime.now(WITA).strftime("%Y-%m-%d %H:%M")))
+            log(f"{out_id}: HELD by QA (not queued, never uploaded): {rec['reasons'][:6]}")
+            if cfg.get("alert_on_failure", True) and not a.offline:
+                try:
+                    import drama_auto_alert
+                    drama_auto_alert.alert(
+                        f"QA rerender menahan {out_id}",
+                        "Rerender tidak di-upload karena gagal QA:\n- "
+                        + "\n- ".join(rec["reasons"][:12]))
+                except Exception:  # noqa
+                    pass
         summary.append(rec)
         if rec.get("status") == "ready":
             assets.add(f"{out_id}.mp4")
@@ -1414,4 +1432,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
