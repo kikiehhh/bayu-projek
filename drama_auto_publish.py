@@ -419,6 +419,13 @@ def replace_live(cfg, pub, epid, asset_name, ev) -> int:
         raise SystemExit(f"replace: {epid} is not in published.json")
     rec = recs[-1]
     old_id = rec.get("video_id") or ""
+    # The owner removed this specific video. Never delete anything on this route.
+    bayu21 = epid == "ep23"
+    if bayu21:
+        if old_id != "NTg7xzqUY2o" or len(recs) != 1 or asset_name != "ep23_fixed.mp4":
+            raise SystemExit("Bayu 21 replacement: unexpected original or candidate; no upload")
+        if any(v.get("episode_id") == epid for v in pub.get("scheduled", [])):
+            raise SystemExit("Bayu 21 replacement: a publication is already pending")
     w = ROOT / "drama_out" / "publish"
     w.mkdir(parents=True, exist_ok=True)
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
@@ -441,7 +448,25 @@ def replace_live(cfg, pub, epid, asset_name, ev) -> int:
     tok = drama_publish.access_token()
     ch = drama_publish.channel_guard(tok, cfg["channel_id"])
     print("Channel guard OK:", ch.get("id"), ch.get("snippet", {}).get("title"))
-    if old_id:
+    if bayu21:
+        if drama_publish.video_exists(tok, old_id):
+            raise SystemExit("Bayu 21 replacement: original still exists; nothing was deleted")
+        if cfg.get("privacy", "public") != "public" or not cfg.get("review_enabled", True):
+            raise SystemExit("Bayu 21 replacement: public destination and independent QA required")
+        if media_seconds(video) < max(300, float(cfg.get("episode_min_seconds", 0))):
+            raise SystemExit("Bayu 21 replacement: duration below minimum")
+        marks_name = "ep23_fixed_marks.json"
+        if marks_name not in assets:
+            raise SystemExit("Bayu 21 replacement: missing checked timeline")
+        gh("release", "download", QUEUE_TAG, "-p", marks_name, "-D", str(w), "--clobber")
+        marks = json.loads((w / marks_name).read_text())
+        if not marks:
+            raise SystemExit("Bayu 21 replacement: empty timeline")
+        episode = json.loads((A / "episodes" / "ep23.json").read_text())
+        import drama_auto_review as RV
+        if RV.gate_upload("ep23_fixed", video, cfg, ep=episode, marks=marks, log=print) != "ok":
+            raise SystemExit("Bayu 21 replacement: independent visual QA did not pass")
+    elif old_id:
         if drama_publish.video_exists(tok, old_id):
             print(f"Deleting live {epid} {old_id} ...")
             drama_publish.delete_video(tok, old_id)
@@ -454,6 +479,15 @@ def replace_live(cfg, pub, epid, asset_name, ev) -> int:
     new_id = drama_publish.upload(tok, video, json.loads(meta_path.read_text()), privacy)
     url = f"https://youtu.be/{new_id}"
     print(f"UPLOADED {url}")
+    if bayu21:
+        # Keep the prior ledger until YouTube verifies the distinct public ID.
+        st, payload, _ = drama_publish.http(
+            "GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id={new_id}", tok)
+        items = (payload or {}).get("items", []) if st == 200 else []
+        if (new_id == old_id or len(items) != 1 or items[0].get("id") != new_id
+                or items[0].get("snippet", {}).get("channelId") != cfg["channel_id"]
+                or items[0].get("status", {}).get("privacyStatus") != "public"):
+            raise SystemExit(f"Bayu 21 upload returned {new_id}; verify it before any further upload")
     now = datetime.now(WITA).strftime("%Y-%m-%d %H:%M")
     rec["video_id"] = new_id
     rec["url"] = url
