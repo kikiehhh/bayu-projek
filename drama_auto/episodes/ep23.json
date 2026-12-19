@@ -630,7 +630,8 @@
       },
       "iqbal_wide_torch": true,
       "group_entry": true,
-      "action": "Keempat tokoh berjalan bersama ke kanan dalam satu shot kamera geser 2D, lalu berhenti di sisi lorong. Lampu mati, hanya senter dan HP."
+      "action": "Keempat tokoh berjalan bersama ke kanan dalam satu shot kamera geser 2D, lalu berhenti di sisi lorong. Lampu mati, hanya senter dan HP.",
+      "rescue_quartet": true
     },
     {
       "set": "rs_lorong",
@@ -968,13 +969,7 @@
       "iqbal_wide_torch": true,
       "review_note": "Tetap 4 tokoh. Pintu hanya di dinding set; tidak ada pintu berdiri di tengah lorong.",
       "rescue_quartet": true,
-      "intro": [],
-      "pos": {
-        "bayu": 390,
-        "iqbal": 770,
-        "nicol": 1150,
-        "suzuki": 1530
-      }
+      "intro": []
     },
     {
       "set": "rs_lorong",

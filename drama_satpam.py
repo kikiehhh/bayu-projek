@@ -231,6 +231,20 @@ def rescue_quartet(sc):
         return False
     cast = sc.get("cast") or []
     lines = sc.get("lines") or []
+    if sc.get("group_entry") and sc.get("rail_camera"):
+        positions = sc.get("pos")
+        ordered = [285, 665, 1045, 1425]
+        if (sc["rescue_quartet"] is not True or sc.get("set") != "rs_lorong"
+                or sc.get("kind") != "silent" or not sc.get("arc_blackout")
+                or len(cast) != 4 or frozenset(cast) != RESCUE_QUARTET
+                or sc.get("ride") or lines or sc.get("intro") or sc.get("steps")
+                or sc.get("rail_camera") != {"follow": "iqbal", "zoom": 1.1}
+                or not isinstance(positions, dict) or set(positions) != set(cast)
+                or [positions[c] for c in cast] != ordered):
+            raise ValueError("Tracked quartet needs the original four, fixed spaced slots and a blackout corridor")
+        # Renderer walks every member +105 together, preserving 380px spacing.
+        # SATPAM's actual frame crop/overlap and vision checks still run.
+        return True
     stage = list(sc.get("intro") or []) + list(sc.get("steps") or [])
     for line in lines:
         stage.extend(line.get("before") or [])
