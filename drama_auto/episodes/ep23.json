@@ -230,10 +230,10 @@
         },
         {
           "who": "bayu",
-          "text": "Yang berat dari belakang.",
+          "text": "Bunyi beratnya dari belakang kita.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "dir": "Bisik tegang, tahan sebentar setelah bunyi beratnya dan selesaikan kata kita utuh.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1012,10 +1012,10 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Sorot papannya, Bal.",
+          "text": "Iqbal, sorot papan di depan.",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
+          "dir": "Panggil Iqbal singkat dan lirih, lalu instruksi jelas agak buru-buru. Bukan nada santai.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1095,10 +1095,10 @@
         },
         {
           "who": "nicol",
-          "text": "Iqbal! Bayu!",
+          "text": "Iqbal! Bayu! Awas!",
           "emo": "worried",
           "gesture": "explain",
-          "dir": "Kaget sesaat; panggil keduanya spontan, nama Iqbal utuh, tanpa memberi arah.",
+          "dir": "Satu seruan spontan waktu kaget; tiap nama diucapkan jelas. Tekankan Awas, tidak menyebut arah.",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1257,7 +1257,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-readable-steps",
+  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-audio-three",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2
