@@ -1,0 +1,9 @@
+{
+  "episode": "ep23_fixed",
+  "status": "held",
+  "reasons": [
+    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ],
+  "rerender": "ep23",
+  "checked_wita": "2026-12-20 01:07"
+}
