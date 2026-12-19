@@ -657,8 +657,7 @@
               "who": "bayu",
               "gesture": "point_r",
               "dur": 3.1,
-              "emo": "worried",
-              "sfx": "creak"
+              "emo": "worried"
             },
             {
               "do": "wait",
@@ -750,8 +749,7 @@
               "who": "iqbal",
               "gesture": "point_r",
               "dur": 3.1,
-              "emo": "worried",
-              "sfx": "creak"
+              "emo": "worried"
             },
             {
               "do": "wait",
@@ -856,22 +854,25 @@
           "before": [
             {
               "do": "react",
-              "who": "nicol",
+              "who": "suzuki",
               "gesture": "point_r",
-              "dur": 3.1,
-              "emo": "worried",
-              "sfx": "creak"
+              "dur": 1,
+              "emo": "worried"
             },
             {
-              "do": "wait",
-              "dur": 1.8,
-              "sfx": "quiet_pipe_drips"
+              "do": "fx",
+              "who": "suzuki",
+              "kind": "inspection_door",
+              "label": "rs-right-middle",
+              "dur": 4.3,
+              "wait": true,
+              "sfx": "creak"
             },
             {
               "do": "react",
               "who": "nicol",
               "gesture": "point_r",
-              "dur": 2.6,
+              "dur": 1.4,
               "emo": "worried"
             }
           ],
@@ -957,7 +958,7 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "action": "Bayu, Iqbal, Nicol dan Suzuki menyusuri dinding dan mengarahkan senter ke gagang pintu yang menyatu dengan dinding. Ada ketukan dan bunyi engsel saat mereka memeriksa. Mereka berhati-hati saat ubin licin, lalu sadar telah melewati brankar yang sama. Pocong baru tampak di shot berikutnya.",
+      "action": "Keempat tokoh memeriksa lorong rumah sakit. Mas Suzuki menunjuk gagang lalu membuka satu pintu di dinding kanan. Daun pintu berputar dari kusen tetap saat terdengar bunyi engsel; Nicol melongok sebelum pintu menutup lagi. Ubin licin membuat mereka menahan langkah. Semua tetap di set lorong yang sama.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {

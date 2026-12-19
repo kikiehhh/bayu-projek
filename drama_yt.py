@@ -1217,8 +1217,12 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         d = ImageDraw.Draw(frame, "RGBA")
     if layer == "back":
         for door in (f for f in S["fx"] if f["kind"] == "inspection_door"):
-            from drama_inspection_door import draw_inspection_door
-            draw_inspection_door(frame, door, min(max(t, door["t0"]), door["t1"] - 1e-6), cam)
+            if S.get("bg") == "rs_lorong" and (door.get("p") or {}).get("label") == "rs-right-middle":
+                from drama_inspection_door import draw_wall_hall_door
+                draw_wall_hall_door(frame, door, t, cam)
+            else:
+                from drama_inspection_door import draw_inspection_door
+                draw_inspection_door(frame, door, min(max(t, door["t0"]), door["t1"] - 1e-6), cam)
     for f in S["fx"]:
         if not (f["t0"] <= t < f["t1"]):
             continue

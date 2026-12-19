@@ -55,3 +55,35 @@ def draw_inspection_door(frame, fx, t, cam):
     mx,my=pt(*panel(.83,.58))
     rr=max(2,5*z)
     d.ellipse((mx-rr,my-rr,mx+rr,my+rr),fill="#ac9a75")
+
+def draw_wall_hall_door(frame, fx, t, cam):
+    """Open the middle right door of set_rs_lorong without moving its jamb."""
+    p = fx.get("p") or {}
+    start, end = fx["t0"], fx["t1"]
+    if p.get("label") != "rs-right-middle" or not start <= t < end:
+        return
+    amount = door_open_fraction((t-start)/(end-start))
+    if amount <= 0.001:
+        return
+    # Match set_rs_lorong's right-wall middle-door polygon exactly.
+    def edge(k):
+        return (1920-790*k, 340-198*(1-k), 560+460.6*(1-k))
+    hx, ht, hb = edge(.40)
+    ex, et, eb = edge(.52)
+    cx, cy, z = cam
+    d = ImageDraw.Draw(frame)
+    def pt(x, y):
+        return ((x-cx)*z+frame.width/2, (y-cy)*z+frame.height/2)
+    def poly(points, color):
+        d.polygon([pt(*v) for v in points], fill=color)
+    poly([(hx,ht),(ex,et),(ex,eb),(hx,hb)], "#111718")
+    # Rotate around the fixed vertical jamb; don't slide/scale the jamb or crop the actor.
+    k = cos(amount*pi*.46)
+    tx = hx+(ex-hx)*k
+    tt = ht+(et-ht)*k+14*amount
+    tb = hb+(eb-hb)*k-11*amount
+    poly([(hx,ht),(tx,tt),(tx,tb),(hx,hb)], "#515b63")
+    d.line([pt(hx,ht),pt(hx,hb)], fill="#242a2e", width=max(1,round(2*z)))
+    knobx, knoby = pt(hx+.86*(tx-hx), tt+.57*(tb-tt))
+    radius = max(1.5,2.6*z)
+    d.ellipse((knobx-radius,knoby-radius,knobx+radius,knoby+radius), fill="#897d68")
