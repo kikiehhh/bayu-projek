@@ -788,7 +788,7 @@
     {
       "id": "ep23",
       "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua",
-      "status": "ready",
+      "status": "published",
       "cast": [
         "bayu",
         "iqbal",
@@ -820,7 +820,9 @@
         "title": "Kembali Mencari Udin",
         "total": 5,
         "index": 2
-      }
+      },
+      "public_episode": 21,
+      "url": "https://youtu.be/NTg7xzqUY2o"
     }
   ]
 }
