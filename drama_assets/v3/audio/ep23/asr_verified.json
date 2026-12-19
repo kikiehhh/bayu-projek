@@ -484,5 +484,41 @@
     "ok": true,
     "score": 0.79,
     "cid": "iqbal"
+  },
+  "line_a677b9def21c5dd1.wav": {
+    "sha": "8063705987bc4111",
+    "ok": true,
+    "score": 0.56,
+    "cid": "bayu"
+  },
+  "line_d57d1723af8d8954.wav": {
+    "sha": "0db5d028ac55039c",
+    "ok": true,
+    "score": 1.0,
+    "cid": "iqbal"
+  },
+  "line_cc4e9205f28e3ea8.wav": {
+    "sha": "c35c3387b2985b36",
+    "ok": true,
+    "score": 1.0,
+    "cid": "iqbal"
+  },
+  "line_c23587e26e758a93.wav": {
+    "sha": "350360b963f60f39",
+    "ok": true,
+    "score": 0.75,
+    "cid": "nicol"
+  },
+  "line_1248dd0833aa6b6f.wav": {
+    "sha": "7f52e2b5299614b8",
+    "ok": true,
+    "score": 0.77,
+    "cid": "nicol"
+  },
+  "line_a360dba18e33b145.wav": {
+    "sha": "09deae1f41637780",
+    "ok": true,
+    "score": 0.86,
+    "cid": "nicol"
   }
 }
