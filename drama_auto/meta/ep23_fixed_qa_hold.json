@@ -2,8 +2,8 @@
   "episode": "ep23_fixed",
   "status": "held",
   "reasons": [
-    "(produser) 4 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "sc6 action_mismatch: The action direction states that the four characters walk further down the hallway with visible steps and shrinking bodies according to perspective, and the ca"
   ],
   "rerender": "ep23",
-  "checked_wita": "2026-12-20 01:07"
+  "checked_wita": "2026-12-20 02:28"
 }
