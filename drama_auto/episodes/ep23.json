@@ -326,7 +326,7 @@
     },
     {
       "set": "rs_lobi",
-      "card": "DARI LORONG KE SISI LOBI",
+      "card": "",
       "cast": [
         "bayu",
         "iqbal"
@@ -335,30 +335,45 @@
       "kind": "silent",
       "steps": [
         {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "DARI LORONG KE SISI LOBI"
-        },
-        {
           "do": "walk",
-          "dur": 3,
+          "dur": 3.15,
           "who": "iqbal",
           "emo": "worried",
-          "to": "right"
+          "to": "center"
+        },
+        {
+          "do": "react",
+          "dur": 1.2,
+          "who": "iqbal",
+          "emo": "worried",
+          "gesture": "point_r"
         },
         {
           "do": "walk",
-          "dur": 3,
+          "dur": 2.9,
           "who": "bayu",
           "emo": "worried",
           "to": "left"
         },
         {
+          "do": "react",
+          "dur": 1.1,
+          "who": "bayu",
+          "emo": "worried",
+          "gesture": "think_r"
+        },
+        {
+          "do": "react",
+          "dur": 1.25,
+          "who": "iqbal",
+          "emo": "worried",
+          "gesture": "clasp",
+          "sfx": "quiet_pipe_drips"
+        },
+        {
           "do": "wait",
-          "dur": 2,
-          "emo": "normal"
+          "dur": 1,
+          "emo": "worried"
         }
       ],
       "time": "night",
@@ -366,21 +381,22 @@
       "horror_audio": true,
       "review_wide_camera": true,
       "pos": {
-        "iqbal": 600,
-        "bayu": 1250
+        "iqbal": 960,
+        "bayu": 380
       },
       "face_rest": "worried",
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Iqbal dan Bayu berjalan masuk satu per satu dari sisi kiri. Suzuki tetap di lorong menjaga papan; ia tidak muncul di shot ini.",
+      "action": "Sambung dari lorong lewat bukaan sebelah kiri ke satu shot lebar lobi rumah sakit. Iqbal masuk dulu dengan senter turun ke lantai lalu menyapu kursi tunggu dan meja pendaftaran di kanan. Bayu menyusul dari bukaan yang sama, berhenti di samping kursi sambil menoleh. Lampu plafon tetap mati. Jangan gunakan kartu layar penuh; penonton mengenali lobi dari benda dan gerak. Suzuki tetap menjaga lorong.",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
         "bayu": "phone"
       },
-      "iqbal_wide_torch": true
+      "iqbal_wide_torch": true,
+      "review_note": "Kursi tunggu dan muka meja pendaftaran terbaca saat tersorot. Kaki tidak menginjak meja, kursi, atau menembus dinding. Ekspresi ragu dan waspada, bukan panik sebelum ada pemicu."
     },
     {
       "set": "rs_lobi",
-      "card": "BERHENTI SEBENTAR, JANGAN TERPISAH",
+      "card": "",
       "cast": [
         "bayu",
         "iqbal",
@@ -541,7 +557,13 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "pos": {
+        "bayu": 380,
+        "iqbal": 960,
+        "nicol": 1540
+      },
+      "action": "Lanjut di lobi yang sama dari shot sebelumnya. Bayu dan Iqbal tetap pada posisi berhenti, kursi tunggu dan meja pendaftaran masih jadi penanda saat Nicol dari sisi depan lobi mendekat. Iqbal menatap HP yang belum mengirim pesan, Bayu menoleh ke bunyi dari lorong, Nicol tenang dan sigap. Lampu gedung mati; hanya senter dan HP."
     },
     {
       "set": "rs_lorong",
@@ -1101,7 +1123,9 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "rescue_quartet": true,
+      "panic_split_quartet": true
     },
     {
       "set": "rs_lorong",
@@ -1230,7 +1254,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-panic-split",
+  "story_revision": "rescue-crossover-v1-bayu-lobby-panic",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2

@@ -238,7 +238,10 @@ def rescue_quartet(sc):
                 or sc.get("kind") != "silent" or not sc.get("arc_blackout")
                 or len(cast) != 4 or frozenset(cast) != RESCUE_QUARTET
                 or sc.get("ride") or lines or sc.get("intro") or sc.get("steps")
-                or sc.get("rail_camera") != {"follow": "iqbal", "zoom": 1.1}
+                or sc.get("rail_camera") not in (
+                    {"follow": "iqbal", "zoom": 1.1},
+                    {"follow": "iqbal", "zoom": 1.12, "pan_left": True, "walk_into_depth": True},
+                )
                 or not isinstance(positions, dict) or set(positions) != set(cast)
                 or [positions[c] for c in cast] != ordered):
             raise ValueError("Tracked quartet needs the original four, fixed spaced slots and a blackout corridor")
@@ -249,6 +252,21 @@ def rescue_quartet(sc):
     for line in lines:
         stage.extend(line.get("before") or [])
         stage.extend(line.get("after") or [])
+    if sc.get("panic_split_quartet") is True:
+        poses = sc.get("pos")
+        ghosts = [x for x in stage if isinstance(x, dict) and x.get("do") == "ghost"]
+        if (sc["rescue_quartet"] is not True or sc.get("set") != "rs_lorong"
+                or not sc.get("arc_blackout") or sc.get("review_wide_camera") is not True
+                or sc.get("ride") or sc.get("rail_camera")
+                or cast != ["bayu", "suzuki", "iqbal", "nicol"]
+                or not isinstance(poses, dict)
+                or poses != {"bayu": 350, "suzuki": 740, "iqbal": 1130, "nicol": 1520}
+                or any(l.get("enter") or l.get("exit") or l.get("who") not in RESCUE_QUARTET for l in lines)
+                or any(x.get("do") in ("walk", "run", "board") for x in stage if isinstance(x, dict))
+                or len(ghosts) != 1 or ghosts[0].get("variant") != "pocong_merah"):
+            raise ValueError("Panic quartet requires the four fixed wide slots and one Pocong Merah reveal")
+        # Actual geometry, line identity and final visual review are still mandatory.
+        return True
     if (sc["rescue_quartet"] is not True or sc.get("set") not in QUARTET_SETS
             or len(cast) != 4 or frozenset(cast) != RESCUE_QUARTET
             or sc.get("ride") or sc.get("rail_camera") or sc.get("pos")
