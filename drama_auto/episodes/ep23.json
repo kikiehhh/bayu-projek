@@ -1,6 +1,6 @@
 {
   "id": "ep23",
-  "status": "voiced",
+  "status": "ready",
   "final": false,
   "cold_open": true,
   "title": "POCONG MERAH DI SIMPANG",
@@ -1185,8 +1185,5 @@
   "story_revision": "rescue-crossover-v1-bayu-2",
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 2,
-  "held_reasons": [
-    "(produser) 5 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ]
+  "thumb_layout": 2
 }
