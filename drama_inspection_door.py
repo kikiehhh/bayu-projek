@@ -63,7 +63,7 @@ def draw_wall_hall_door(frame, fx, t, cam):
     if p.get("label") != "rs-right-middle" or not start <= t < end:
         return
     u = (t-start)/(end-start)
-    a = max(0.0, min(1.0, (u-.05)/.52, (.99-u)/.22))
+    a = max(0.0, min(1.0, (u-.04)/.27, (.995-u)/.15))
     amount = a*a*(3-2*a)
     if amount <= 0.001:
         return
@@ -78,7 +78,20 @@ def draw_wall_hall_door(frame, fx, t, cam):
         return ((x-cx)*z+frame.width/2, (y-cy)*z+frame.height/2)
     def poly(points, color):
         d.polygon([pt(*v) for v in points], fill=color)
-    poly([(hx,ht),(ex,et),(ex,eb),(hx,hb)], "#111718")
+    # Local flashlight spill and shelves belong inside the existing opening.
+    # Draw them behind the leaf so they never cross the moving door/jamb.
+    def room(u, v):
+        x = hx + (ex-hx)*u
+        top = ht + (et-ht)*u
+        bot = hb + (eb-hb)*u
+        return (x, top + (bot-top)*v)
+    poly([(hx,ht),(ex,et),(ex,eb),(hx,hb)], "#374349")
+    poly([room(.30,.56),room(.97,.48),room(.97,.97),room(.40,.94)], "#677075")
+    poly([room(.48,.30),room(.93,.30),room(.93,.84),room(.48,.84)], "#4e585c")
+    for y in (.36, .51, .66, .81):
+        poly([room(.50,y),room(.92,y),room(.92,y+.038),room(.50,y+.038)], "#adb2a9")
+    for x in (.52, .9):
+        poly([room(x,.34),room(x+.04,.34),room(x+.04,.86),room(x,.86)], "#969c95")
     # Rotate around the fixed vertical jamb; don't slide/scale the jamb or crop the actor.
     k = cos(amount*pi*.46)
     tx = hx+(ex-hx)*k

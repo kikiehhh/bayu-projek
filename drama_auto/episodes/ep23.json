@@ -865,9 +865,13 @@
               "who": "suzuki",
               "kind": "inspection_door",
               "label": "rs-right-middle",
-              "dur": 4.3,
-              "wait": true,
+              "dur": 8.6,
+              "wait": false,
               "sfx": "hall_door_open_recorded"
+            },
+            {
+              "do": "wait",
+              "dur": 4.3
             },
             {
               "do": "react",

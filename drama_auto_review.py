@@ -476,6 +476,32 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
     duration = _dur(mp4)
     report["duration_s"] = round(duration, 2)
     windows = scene_windows(ep, marks, duration)
+    action_samples = {}
+    if epid == "ep23_fixed":
+        # Exact compiled scene boundaries prevent the adjacent dialogue card
+        # from bleeding into this episode's silent corridor tracking shot.
+        try:
+            rows = marks["scenes"]
+            bounds = {row["si"]: row for row in rows}
+            if len(bounds) != len(rows) or set(bounds) != {row[0] for row in windows}:
+                raise ValueError("incomplete scene timeline")
+            exact = []
+            previous = 0.0
+            for si, _, _, sc, _ in windows:
+                row = bounds[si]
+                t0, t1 = float(row["t0"]), float(row["t1"])
+                if not (0 <= previous <= t0 < t1 <= duration + .2):
+                    raise ValueError("invalid scene bounds")
+                previous = t1
+                exact.append((si, t0, min(t1, duration), sc, None))
+                action_samples[si] = [float(t) for t in row["inspection"] if t0 < float(t) < min(t1, duration)]
+            if len(action_samples.get(7, [])) != 1:
+                raise ValueError("missing door action marker")
+            windows = exact
+        except (ValueError, TypeError, KeyError):
+            report["status"] = "deferred"
+            report["detail"] = "exact replacement requires valid compiled timeline and visible door sample"
+            return report
     n_frames = int(cfg.get("review_frames_per_scene") or 4)
     max_scenes = int(cfg.get("review_max_scenes_per_run") or 16)
     vtok = _video_token(mp4)
@@ -489,6 +515,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             if n >= max_scenes:
                 break
             times = pick_times(t0, t1, n_frames, core_end=core, spoken=(marks or {}).get("lines"))
+            times = sorted(set(times + action_samples.get(si, [])))
             sheet = work / f"scene_{si:02d}.jpg"
             if not contact_sheet(mp4, times, sheet):
                 report["issues"].append(dict(si=si, severity="warn", kind="other",

@@ -271,6 +271,8 @@ def compile_episode(ep):
             S["iqbal_wide_torch"] = True
         if sc.get("rail_camera"):
             S["rail_camera"] = sc["rail_camera"]
+        if type(sc.get("source_scene")) is int:
+            S["source_scene"] = sc["source_scene"]
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -2342,7 +2344,14 @@ def main():
             raise SystemExit(3)
     if args.marks:
         marks = [dict(t0=round(a, 2), t1=round(b, 2), cid=c, text=tx) for S in epc["scenes"] for (a, b, c, tx, off) in S["subs"]]
-        Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks), ensure_ascii=False), encoding="utf-8")
+        scene_marks = [
+            dict(si=S["source_scene"], t0=round(S["t0"], 3), t1=round(S["t1"], 3),
+                 inspection=[round(f["t0"] + (f["t1"] - f["t0"]) * .58, 3)
+                             for f in S["fx"] if f["kind"] == "inspection_door"])
+            for S in epc["scenes"] if "source_scene" in S
+        ]
+        Path(args.marks).write_text(json.dumps(dict(total=round(epc["total"], 2), lines=marks, scenes=scene_marks),
+                                               ensure_ascii=False), encoding="utf-8")
     for S in epc["scenes"]:
         log(f"  scene {S['idx']} {S['kind']:6s} {S['bg']:11s} {S['t0']:6.1f}-{S['t1']:6.1f}")
         for (t0, t1, cid, text, off) in S["subs"]:

@@ -500,6 +500,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["beats"] = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if boarded and not travel:
             scn["hard_cut"] = True
+        scn["source_scene"] = si
         scenes.append(scn)
         for tr in travel:
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
