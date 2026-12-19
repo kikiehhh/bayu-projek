@@ -203,7 +203,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                         or who not in sc["cast"] or lines[i]["who"] != who or device not in ("torch", "phone")):
                     raise ValueError("Invalid flashlight cue timing or holder")
                 flashes[i] = (who, device)
-        if silent:
+        # This exact group walk has its own timed beats; do not inject idle fallback steps.
+        tracked_group = sc.get("rescue_quartet") and sc.get("group_entry") and sc.get("rail_camera")
+        if silent and not tracked_group:
             import drama_rig as R
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
