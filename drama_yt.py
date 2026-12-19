@@ -552,9 +552,28 @@ def gesture_pose(track, t, j=None):
     return out, name
 
 
+def corridor_depth(S, cid, t):
+    """Progress into the same flat-painted hallway; no depth change in other scenes."""
+    if not (S.get("rail_camera") or {}).get("walk_into_depth"):
+        return 0.0
+    for t0, t1, x0, x1 in S["walks"].get(cid, []):
+        if t >= t0:
+            return walk_profile(min(1.0, (t - t0) / (t1 - t0)), t1 - t0)
+    return 0.0
+
+
+def actor_scale(S, cid, t):
+    a = S["actors"][cid]
+    base = 1.0 if a.get("view") else float(a.get("scale") or 1.0)
+    return base * (1.0 - 0.19 * corridor_depth(S, cid, t))
+
+
 def actor_y(S, cid, t):
     """Foot y; on the komplek stairs this plants on a tread (with a hop when stepping), never a slope-slide."""
     y0 = S["actors"][cid]["y"]
+    if (S.get("rail_camera") or {}).get("walk_into_depth"):
+        depth = {"bayu": 104.0, "iqbal": 118.0, "nicol": 128.0, "suzuki": 106.0}[cid]
+        return y0 - depth * corridor_depth(S, cid, t)
     try:
         import drama_sets_komplek as SK
         if S.get("bg") not in SK.STAIRS:
@@ -568,7 +587,7 @@ def actor_y(S, cid, t):
 
 def actor_head_world(S, cid, t):
     A = S["actors"][cid]
-    k = PPU * R.CAST[cid]["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0))
+    k = PPU * R.CAST[cid]["height"] * actor_scale(S, cid, t)
     sit = A["pose"].at(t) in ("sit", "drive")
     if R.CAST[cid].get("ngesot"):   # t859u: the suster ngesot drags herself on the floor (head ~50 units up)
         return actor_x(S, cid, t), actor_y(S, cid, t) - 50.5 * k
@@ -659,7 +678,13 @@ def camera(S, t):
         # One flat camera mount: physical walk motion supplies X continuously;
         # no speaker-cut, zoom, shake, roll, or vertical move onto another floor.
         lead = rail["follow"]
-        x = actor_x(S, lead, t)
+        if rail.get("pan_left"):
+            # Keep the walking quartet wide while fixed corridor landmarks slide right.
+            # Deliberate leftward camera travel, independent of the actors' short stride.
+            u = max(0.0, min(1.0, (t - S["t0"] - 0.3) / 2.65))
+            x = 1040.0 - 160.0 * ease_io_cubic(u)
+        else:
+            x = actor_x(S, lead, t)
         return clamp_cam(x, 600.0, rail["zoom"]), (1.0, 0.0, 0.0, 0.0), True
     allc = S["cams"]
     idx = [i for i, c in enumerate(allc) if c[0] <= t + 1e-6]
@@ -1746,8 +1771,7 @@ def render_scene(t, S, info=None):
         if gl is not None:
             an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
         else:
-            _as = S["actors"][ident]
-            _k = 1.0 if _as.get("view") else float(_as.get("scale") or 1.0)
+            _k = actor_scale(S, ident, t)
             bu = float(st.get("board") or 0)
             if bu > 0.02:
                 an = _draw_boarding(fr, ident, round(PPU * z * _k * (1 - 0.18 * bu), 2), sx, sy, st, cam, bu)

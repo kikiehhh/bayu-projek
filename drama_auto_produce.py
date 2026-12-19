@@ -364,7 +364,24 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 occ[c] = tx
                 beats += [("cam", "wide"), ("walk", c, tx, 1.5)]
             if l.get("before"):
-                beats += ST.steps_to_beats(l["before"], pos, rest_of, _prop_for, occ, max_total=10.0)
+                prior = l["before"]
+                for k, step in enumerate(prior):
+                    if "approach" not in step:
+                        continue
+                    if (step["approach"] is not True or not quartet or sc["set"] != "rs_lorong"
+                            or step.get("do") != "fx" or step.get("kind") != "inspection_door"
+                            or step.get("label") != "rs-right-near" or step.get("who") != "suzuki"
+                            or k != 1 or prior[0].get("who") != "suzuki"):
+                        raise ValueError("Door approach is only for the practical right corridor doorway")
+                    # Walk along the existing floor before reaching for the handle.
+                    d = 1.10
+                    x = float(occ["suzuki"]) + 62.0
+                    if not 1500.0 <= x <= 1650.0:
+                        raise ValueError("Door approach must finish clear of the opening")
+                    beats += [("walk", "suzuki", x, d, False), ("wait", d)]
+                    occ["suzuki"] = x
+                clean_prior = [{k: v for k, v in step.items() if k != "approach"} for step in prior]
+                beats += ST.steps_to_beats(clean_prior, pos, rest_of, _prop_for, occ, max_total=10.0)
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
@@ -423,7 +440,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if not (silent and sc.get("arc_blackout") and (sc["set"]=="rs_lobi" or (sc["set"]=="rs_lorong" and sc.get("rail_camera")))
                     and set(actors)=={"bayu","iqbal","nicol","suzuki"}):
                 raise ValueError("Group entry requires the four hospital arrivals")
-            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,1.9,False) for c in cast]+[("wait",1.9),("wait",1.15)]
+            walk_dur = 2.65 if tracked_group and isinstance(sc["rail_camera"], dict) and sc["rail_camera"].get("pan_left") is True else 1.9
+            beats=[("cam","wide"),("wait",.3)]+[("walk",c, float(actors[c]["x"])+105.,walk_dur,False) for c in cast]+[("wait",walk_dur),("wait",1.15)]
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
         beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
@@ -452,7 +470,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if "rail_camera" in sc:
             rail = sc["rail_camera"]
             if (sc["set"] != "rs_lorong" or not silent or sc.get("ride")
-                    or not isinstance(rail, dict) or set(rail) != {"follow", "zoom"}
+                    or not isinstance(rail, dict) or set(rail) not in ({"follow", "zoom"}, {"follow", "zoom", "pan_left", "walk_into_depth"})
+                    or ("pan_left" in rail and (rail["pan_left"] is not True or rail.get("walk_into_depth") is not True or not tracked_group
+                           or rail.get("zoom") != 1.12 or [a["x"] for a in actors.values()] != [285, 665, 1045, 1425]))
                     or not isinstance(rail["follow"], str) or rail["follow"] not in actors
                     or type(rail["zoom"]) not in (int, float) or not 1.10 <= rail["zoom"] <= 1.25):
                 raise ValueError("Invalid opt-in flat corridor camera")

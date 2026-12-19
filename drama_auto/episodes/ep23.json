@@ -614,7 +614,9 @@
       "review_wide_camera": true,
       "rail_camera": {
         "follow": "iqbal",
-        "zoom": 1.1
+        "zoom": 1.12,
+        "pan_left": true,
+        "walk_into_depth": true
       },
       "pos": {
         "bayu": 285,
@@ -630,7 +632,7 @@
       },
       "iqbal_wide_torch": true,
       "group_entry": true,
-      "action": "Keempat tokoh berjalan bersama ke kanan dalam satu shot kamera geser 2D, lalu berhenti di sisi lorong. Lampu mati, hanya senter dan HP.",
+      "action": "Keempat tokoh berjalan makin jauh di lantai lorong yang sama, dengan langkah terlihat dan badan mengecil sesuai perspektif. Kamera 2D geser jelas ke kiri. Dinding, kusen dan lantai tetap menyatu. Lampu mati, hanya senter dan HP.",
       "rescue_quartet": true
     },
     {
@@ -645,7 +647,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Bal, kalau ketemu Udin, jangan langsung dimarahin, ya.",
+          "text": "Bal, coba cek pintu sebelah kanan.",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Santai khas Bayu, artikulasi jelas dan jeda natural.",
@@ -683,7 +685,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Aku nggak mau marah. Aku mau tahu kenapa pesanku masih muter.",
+          "text": "Yang dekat brankar itu, Yu?",
           "emo": "worried",
           "gesture": "explain",
           "dir": "Cermat dan cemas, kalimat utuh tanpa terburu.",
@@ -865,6 +867,7 @@
               "who": "suzuki",
               "kind": "inspection_door",
               "label": "rs-right-near",
+              "approach": true,
               "dur": 8.6,
               "wait": false,
               "sfx": "hall_door_open_recorded"
@@ -963,7 +966,7 @@
       "mood": "horror",
       "horror_audio": true,
       "review_wide_camera": true,
-      "action": "Keempat tokoh memeriksa lorong rumah sakit. Mas Suzuki menunjuk gagang lalu membuka satu pintu di dinding kanan. Daun pintu berputar dari kusen tetap saat terdengar bunyi engsel; Nicol melongok sebelum pintu menutup lagi. Ubin licin membuat mereka menahan langkah. Semua tetap di set lorong yang sama.",
+      "action": "Keempat tokoh memeriksa lorong rumah sakit. Mas Suzuki berjalan mendekati pintu di sisi kanan, lalu menunjuk gagang dan membuka pintu yang menyatu dengan kusen. Daun pintu berputar dari kusen tetap saat terdengar bunyi engsel; Nicol melongok sebelum pintu menutup lagi. Ubin licin membuat mereka menahan langkah. Semua tetap di set lorong yang sama.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
