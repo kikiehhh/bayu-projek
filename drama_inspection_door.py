@@ -62,7 +62,9 @@ def draw_wall_hall_door(frame, fx, t, cam):
     start, end = fx["t0"], fx["t1"]
     if p.get("label") != "rs-right-middle" or not start <= t < end:
         return
-    amount = door_open_fraction((t-start)/(end-start))
+    u = (t-start)/(end-start)
+    a = max(0.0, min(1.0, (u-.05)/.52, (.99-u)/.22))
+    amount = a*a*(3-2*a)
     if amount <= 0.001:
         return
     # Match set_rs_lorong's right-wall middle-door polygon exactly.

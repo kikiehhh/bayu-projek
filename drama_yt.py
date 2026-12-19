@@ -10,7 +10,7 @@ upload code yet: the channel is undecided. Output is a local MP4.
 Visual rig: drama_rig.py (characters), drama_sets.py (backgrounds).
 Voices: free edge-tts (id-ID / jv-ID / su-ID neural voices, distinct pitch and
 rate per character, no cloning). Music: CC0 FreePD tracks in drama_assets/music.
-SFX: synthesised in numpy here (no third-party samples).
+SFX: synthesised unless an explicitly attributed field recording is used.
 """
 from __future__ import annotations
 
@@ -2019,6 +2019,16 @@ def make_sfx(name):
         x = sum(_tone(f0 * k, d) / k for k in (1, 2, 3, 5))
         am = 0.35 + 0.65 * (0.5 - 0.5 * np.cos(2 * np.pi * tt / 1.2)) ** 1.5
         return 0.35 * _lp_fast(x, 700) * am * _env(len(x), 0.15, 0.4)
+    if name == "hall_door_open_recorded":
+        # CC0 field recording with audible latch followed by the actual hinge.
+        source = ASSETS / "sfx" / "hall_door_open.mp3"
+        pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(source),
+                                      "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"])
+        x = np.frombuffer(pcm, dtype="<f4").copy()
+        peak = float(np.max(np.abs(x))) if len(x) else 0.0
+        if not len(x) or peak <= 1e-6:
+            raise ValueError("The recorded corridor door track is empty")
+        return x * (0.42 / peak)
     if name == "creak":  # old door creak
         d = 1.1
         tt = np.arange(int(SR * d)) / SR
