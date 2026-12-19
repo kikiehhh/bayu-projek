@@ -260,11 +260,12 @@ def rescue_quartet(sc):
                 or sc.get("ride") or sc.get("rail_camera")
                 or cast != ["bayu", "suzuki", "iqbal", "nicol"]
                 or not isinstance(poses, dict)
-                or poses != {"bayu": 350, "suzuki": 740, "iqbal": 1130, "nicol": 1520}
+                or poses != {"bayu": 220, "suzuki": 550, "iqbal": 880, "nicol": 1210}
                 or any(l.get("enter") or l.get("exit") or l.get("who") not in RESCUE_QUARTET for l in lines)
                 or any(x.get("do") in ("walk", "run", "board") for x in stage if isinstance(x, dict))
                 or len(ghosts) != 1 or ghosts[0].get("variant") != "pocong_merah"):
             raise ValueError("Panic quartet requires the four fixed wide slots and one Pocong Merah reveal")
+        # Fixed slots leave a separate right-side lane for the existing 410px ghost guard.
         # Actual geometry, line identity and final visual review are still mandatory.
         return True
     if (sc["rescue_quartet"] is not True or sc.get("set") not in QUARTET_SETS

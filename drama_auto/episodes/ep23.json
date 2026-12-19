@@ -1110,10 +1110,10 @@
       "review_wide_camera": true,
       "intro": [],
       "pos": {
-        "bayu": 350,
-        "suzuki": 740,
-        "iqbal": 1130,
-        "nicol": 1520
+        "bayu": 220,
+        "suzuki": 550,
+        "iqbal": 880,
+        "nicol": 1210
       },
       "action": "Di simpang yang gelap, keempatnya masih berkumpul. Iqbal dengar langkah. Sorotan mengenai satu Pocong Merah di belakang mereka. Panik, mereka tersentak dan langsung kabur tanpa membagi arah. Potongan berikut menunjukkan Bayu dan Suzuki kebetulan lari ke kiri, sedangkan Nicol dan Iqbal kebetulan ke kanan.",
       "face_rest": "scared",
@@ -1254,7 +1254,7 @@
       "iqbal_wide_torch": true
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-lobby-panic",
+  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-ghost-space",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2
