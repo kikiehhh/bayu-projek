@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-22-reserve-voice-qa",
+  "story_revision": "rescue-crossover-v1-bayu-22-reserve-laundry-clues",
   "events": [],
   "memory": [],
   "facts": [],
@@ -66,7 +66,24 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.55,
+              "emo": "worried",
+              "sfx": "quiet_pipe_drips"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.75,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -169,8 +186,18 @@
           "exit": false,
           "after": [
             {
-              "do": "wait",
-              "dur": 1.8
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.85,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 2.25,
+              "emo": "worried"
             }
           ]
         },
@@ -257,7 +284,24 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.5,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.8,
+              "emo": "worried",
+              "sfx": "rattle"
+            }
+          ]
         }
       ],
       "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Pintu menuju cabang gelap punya bekas tapak kecil di bawahnya. Senter Bayu tetap menghadap lantai.",
@@ -266,7 +310,8 @@
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "review_note": "undefined Perlihatkan Bayu membungkuk sedikit menyusuri tapak dengan sorot HP; rattle dari bawah ranjang sebelum pindah, bukan efek kaget."
     },
     {
       "kind": "silent",
@@ -354,7 +399,7 @@
         {
           "who": "suzuki",
           "text": "Jangan rebut, Cong. Kayaknya dia cuma tertarik sama bunyi kuncinya.",
-          "dir": "Bisik spontan ke teman yang hendak merebut benda; aksen Madura ringan seperti biasa. Ucap 'rebut' jelas dan biarkan akhir kalimat tetap utuh.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
           "sfx": "",
@@ -374,7 +419,7 @@
         {
           "who": "bayu",
           "text": "Nih, gantungannya gue taruh.",
-          "dir": "Pelan dan tegang saat menaruh benda; 'Nih' pendek, setelah koma sambung alami, bukan membaca.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -387,6 +432,13 @@
               "dur": 1.6,
               "emo": "worried",
               "gesture": "point_r"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "clasp",
+              "dur": 2.5,
+              "emo": "worried"
             }
           ]
         },
@@ -398,7 +450,23 @@
           "emo": "scared",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.65,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 2.45,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -413,7 +481,7 @@
         {
           "who": "bayu",
           "text": "Udah. Gue simpan di kantong yang nggak sobek.",
-          "dir": "Nada lega tipis lalu langsung waspada lagi. Satu aliran napas setelah 'Udah'; selesaikan kata terakhir.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -428,7 +496,7 @@
         "bayu": "phone"
       },
       "face_rest": "scared",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Bayu melihat kunci sudah kembali di tepi ranjang; Suzuki tidak berebut, tetap dengarkan bunyi kunci dari posisi awal."
     },
     {
       "set": "rs_lorong",
@@ -460,7 +528,7 @@
         {
           "who": "suzuki",
           "text": "Dengar dulu. Yang merah tadi berat. Yang ini diam aja. Jangan dikira semua hantu bunyinya sama.",
-          "dir": "Berbisik cepat dan sungguh-sungguh, tiga pengamatan pendek. Jangan panjangkan jeda tiap kata; akhir kalimat tetap lengkap.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
           "sfx": "",
@@ -470,12 +538,28 @@
         {
           "who": "bayu",
           "text": "Sorot gagang pintu yang kuning, Mas.",
-          "dir": "Minta bantuan dengan nada tegang, bukan membaca. Artikulasi 'kuning' lengkap dan akhiri 'Mas' tanpa putus.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.8,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.35,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -553,12 +637,28 @@
         {
           "who": "suzuki",
           "text": "Engkok sorot stikernya. Senter HP-mu turunkan.",
-          "dir": "Bisik praktis dengan logat Madura ringan yang sama. Ucapan kedua tetap lancar sampai kata 'turunkan', jangan putus.",
+          "dir": "Suzuki serius, suara direndahkan, bukan meneriaki. Madura ringan tetap sama sampai kata 'dulu'.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.75,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.3,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -568,12 +668,28 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "phone_low",
+              "dur": 2.6,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 2.5,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "suzuki",
           "text": "Berhenti dulu. Kita intip dari samping lemari.",
-          "dir": "Refleks menahan teman dengan bisik pendek; lembutkan kalimat kedua, jangan beri tekanan rata tiap kata.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -647,7 +763,7 @@
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Tahan sudut lebar saat sorot bergeser dari tepi kusen ke bawah lemari; stiker bintang adalah petunjuk baru. Tidak ada shot ulang buka-pintu Bayu 21."
     },
     {
       "set": "rs_bangsal",
@@ -687,12 +803,29 @@
         {
           "who": "suzuki",
           "text": "Yang berat biarkan lewat. Ketukannya kita ikutin dari balik dinding.",
-          "dir": "Logat Madura yang biasa, bisik langsung dan beri tekanan hanya pada 'ketukannya'; jangan membaca atau memanjangkan jeda.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "think_r",
+              "dur": 2.6,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "bayu",
+              "gesture": "clasp",
+              "dur": 2.5,
+              "emo": "worried",
+              "sfx": "quiet_knocks"
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -727,17 +860,33 @@
         {
           "who": "suzuki",
           "text": "Kalau jebakan, kita mundur ke stiker, Cong. Jangan maju dulu.",
-          "dir": "Intonasi manusia yang waspada; sambungkan 'mundur ke stiker, Cong' tanpa jeda patah, lalu tutup dengan bisik pendek.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "bayu",
+              "to": "center",
+              "dur": 2.45,
+              "emo": "worried"
+            },
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 2.35,
+              "emo": "worried"
+            }
+          ]
         },
         {
           "who": "bayu",
           "text": "Iqbal, kalau itu lo, gue nggak akan bilang aplikasi lo bohong lagi.",
-          "dir": "Awali lirih dengan rasa khawatir; humor kecil keluar dari ucapan, bukan nada datar. Baca sebagai satu kalimat utuh.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -762,7 +911,7 @@
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Reaksi atas ketukan berbeda dari lompatan: keduanya berhenti dan melacak arah; Bayu baru bergerak menjauh dari sumber bunyi berat, tidak ada jumpscare atau tokoh tambahan."
     }
   ],
   "short": {
