@@ -30,3 +30,9 @@ Acuan koreksi: lorong sekitar menit 03:00 Bayu 21. Berlaku untuk produksi beriku
 ### Shot pertama untuk uji produksi
 
 **Bayu 22 / ep24 — pintu servis dan stiker bintang.** 0–4 dtk: Bayu dan Suzuki mendekat, tracking samping memperlihatkan jarak dan dinding yang tersambung. 4–8 dtk: kamera berhenti, Suzuki menyorot kusen; stiker dan panah kebaca sebelum dialog menjelaskannya. 8–12 dtk: Bayu mengikuti petunjuk dengan mata atau tubuh, bukan diam menunggu giliran bicara. Tes tanpa suara: jelas siapa membawa senter dan benda apa yang ditemukan. Jangan tambah tokoh, petunjuk, atau arah baru.
+
+## Denah bersama, petak latar kecil
+
+Satu denah resmi untuk dua seri: `hospital-routes.json`. Jangan ganti lantai, arah, lokasi pintu atau urutan rute cerita. Buat latar per petak yang menyambung, bukan satu gambar satu lantai; batas petak tidak boleh terlihat ketika kamera bergerak.
+
+Tes pertama 10–15 detik: satu lorong pendek, satu belokan, satu pintu servis. Tandai titik masuk, titik belok dan ambang pada denah; pakai patokan visual yang sama (ubin, kusen, dan satu properti tetap) di kedua seri. Saat melintas, kamera 2D menyamping atau mengikuti belokan dengan menyisakan patokan yang sama di layar. Saat membuka pintu, tahan kamera. Jika rute dilalui lagi dari arah terbalik, balik arah kamera/posisi masuk, bukan memindahkan pintu atau properti. Lanjut petak sebelah hanya setelah tes gerak dan sambungan lolos; jangan mengubah video tayang.
