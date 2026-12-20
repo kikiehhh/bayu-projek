@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": true,
-  "story_revision": "rescue-crossover-v1-bayu-5",
+  "story_revision": "rescue-crossover-v1-bayu-5-matched-exit",
   "events": [],
   "memory": [],
   "facts": [],
@@ -520,7 +520,7 @@
               "do": "walk",
               "who": "udin",
               "to": "off_right",
-              "dur": 2.0,
+              "dur": 2,
               "emo": "worried"
             },
             {
@@ -622,7 +622,7 @@
               "do": "walk",
               "who": "udin",
               "to": "off_right",
-              "dur": 2.0,
+              "dur": 2,
               "emo": "worried"
             },
             {
@@ -636,7 +636,7 @@
         }
       ],
       "intro": [],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol menuntun Udin dan Iqbal di lobi menuju pintu keluar. Ara mengikuti tepat dari belakang. Dari sisi luar Suzuki menahan pintu; Bayu menunggu di sebelah Suzuki, tidak ikut kembali ke bangsal.",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol menuntun Udin dan Iqbal di lobi menuju pintu keluar. Ara mengikuti tepat dari belakang. Dari sisi luar Suzuki menahan pintu; Bayu menunggu di sebelah Suzuki, tidak ikut kembali ke bangsal. Ini shot dalam gedung sampai mereka terlihat melewati ambang; tidak ada lampu plafon. Bayu dan Suzuki menunggu di luar, bukan mendadak ikut keluar dari belakang Udin.",
       "udin_missing_left_shoe": true,
       "arc_blackout": true,
       "outage_lights": {
@@ -644,11 +644,12 @@
       },
       "iqbal_wide_torch": true,
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "crossover_beat_id": "rs-exit-shared-01"
     },
     {
-      "set": "rs_lobi",
-      "card": "",
+      "set": "rs_parkir",
+      "card": "DI LUAR PINTU DARURAT",
       "time": "night",
       "cast": [
         "bayu",
@@ -658,6 +659,22 @@
       "horror_audio": false,
       "mood": "calm",
       "lines": [
+        {
+          "who": "suzuki",
+          "text": "Cepat dikit boleh, Cong. Tapi jangan lari pas trotoarnya udah kelihatan.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
         {
           "who": "bayu",
           "text": "Udinnya sudah keluar duluan?",
@@ -700,7 +717,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Engkok tahan pintunya. Lurus aja ke angkot.",
+          "text": "Engkok tahan pintunya. Lampu angkotnya kelihatan dari sini, tinggal lurus.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
@@ -718,13 +735,10 @@
           ]
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Dari luar ambang yang sama: Suzuki menahan pintu. Bayu sudah menunggu di sebelahnya dan menyambut Rara saat ia melewati ambang, setelah Nicol, Udin, dan Iqbal keluar. Ini titik kedua tim benar-benar bertemu kembali.",
-      "arc_blackout": true,
-      "outage_lights": {
-        "suzuki": "torch",
-        "bayu": "phone"
-      },
-      "face_rest": "worried"
+      "action": "Dari luar pintu darurat yang sama. Nicol menuntun Udin lewat dulu, Iqbal menyusul, Ara melewati ambang paling akhir. Suzuki menahan pintu dari luar dan Bayu sudah berada di sisinya. Baru di sisi luar cahaya parkiran terlihat. Udin hanya bersepatu kanan. Jangan memindah posisi angkot atau membalik sisi pintu.",
+      "arc_blackout": false,
+      "review_note": "Gunakan urutan dan posisi persis yang sama saat dipotong dari tim Nicol ke Bayu; kamera luar boleh pilih fokus berbeda, tidak boleh membalik geografi.",
+      "crossover_beat_id": "rs-exit-shared-02"
     },
     {
       "set": "rs_parkir",
@@ -765,6 +779,16 @@
           "exit": false
         },
         {
+          "who": "iqbal",
+          "text": "Skor satu buat Ara. Sekarang tebak, yang kupingnya lebar ini apa?",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "both_out",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "ara_hantu",
           "text": "Kucingnya Ibu. Kalau lihat makanan, duduknya dekat kaki Ibu terus.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
@@ -795,6 +819,16 @@
           "exit": false
         },
         {
+          "who": "iqbal",
+          "text": "Pantes bonekanya kamu jaga terus. Giliran Ara bikin bayangan terakhir, ya.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "ara_hantu",
           "text": "Ini burung. Katanya kalau burung pergi, dia masih bisa balik kalau ingat jalannya.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
@@ -806,7 +840,9 @@
         }
       ],
       "action": "Setelah tim bertemu di luar, Bayu menyorot senter ke dinding parkir di samping pintu darurat. Bayu, Iqbal dan Ara main tebak bayangan tangan. Ara tetap bersama bonekanya; yang lain sudah berada di luar bingkai. Tidak ada musik horor.",
-      "review_wide_camera": true
+      "review_wide_camera": true,
+      "arc_blackout": false,
+      "crossover_beat_id": "rs-exit-shared-03"
     },
     {
       "set": "rs_parkir",
@@ -904,7 +940,9 @@
         }
       ],
       "action": "Di parkiran setelah permainan bayangan: Bayu, Ara dan Udin terlihat; Nicol dan Iqbal sudah di luar pada sisi pintu, Suzuki dekat angkot. Udin hanya memakai sepatu kanan. Ara menyampaikan salam untuk Tari yang masih hidup.",
-      "udin_missing_left_shoe": true
+      "udin_missing_left_shoe": true,
+      "arc_blackout": false,
+      "crossover_beat_id": "rs-exit-shared-04"
     },
     {
       "set": "rs_parkir",
@@ -933,6 +971,16 @@
               "dur": 1.8
             }
           ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku juga makasih. Stiker yang kamu pasang itu bikin semua petunjuk jelas.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "ara_hantu",
@@ -974,7 +1022,9 @@
           "enter": false,
           "exit": false
         }
-      ]
+      ],
+      "arc_blackout": false,
+      "crossover_beat_id": "rs-exit-shared-05"
     },
     {
       "set": "warung_kopi",
@@ -1100,5 +1150,16 @@
     "from_line": 0,
     "to_line": 6,
     "hook": "UDIN AKHIRNYA KETEMU!"
+  },
+  "crossover_master": {
+    "file": "drama_auto/world/rs-exit-shared-v1.json",
+    "camera": "bayu",
+    "scenes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
   }
 }
