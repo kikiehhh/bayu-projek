@@ -354,6 +354,14 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     if want.startswith("short_"):
         cands = [c for c in cands if c == want]
     cands = [c for c in cands if json.loads((A / "meta" / f"{c}.json").read_text()).get("source_episode") in urls]
+    kept = []
+    for c in cands:
+        hold = bayu_followup_release_hold(cfg, pub, c)
+        if hold:
+            print(hold)
+        else:
+            kept.append(c)
+    cands = kept
     if _slot_gated(ev) and not (want == "short" or want.startswith("short_")):
         pub_day = {v["episode_id"]: str(v.get("published_wita", ""))[:10] for v in pub["videos"]}
         held = []
@@ -598,6 +606,48 @@ def crossover_release_hold(cfg, episode, fetch=None, now=None):
     return f"Crossover held: waiting for public Bayu {counterpart}"
 
 
+def bayu_followup_release_hold(cfg, pub, episode, fetch=None, now=None):
+    """Keep Bayu 22 and its Short behind the verified Bayu 21 replacement."""
+    if (cfg.get("repo") != "kikiehhh/bayu-projek"
+            or EN.base_episode_id(episode.removeprefix("short_")) != "ep24"):
+        return ""
+    hold = "Bayu 22 held: waiting for the verified public Bayu 21 replacement"
+    old_id = "NTg7xzqUY2o"
+    try:
+        rows = [row for row in pub.get("videos", []) if row.get("episode_id") == "ep23"]
+        if len(rows) != 1:
+            return hold
+        row = rows[0]
+        vid = str(row.get("video_id", ""))
+        if (vid == old_id or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
+                or row.get("replaced_from") != old_id or row.get("asset") != "ep23_fixed.mp4"
+                or row.get("privacy", "public") != "public"
+                or row.get("privacy_status", "public") != "public"):
+            return hold
+        when = datetime.fromisoformat(row["published_wita"])
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=WITA)
+        if when > (now or datetime.now(WITA)):
+            return hold
+        if fetch is None:
+            def fetch(video_id):
+                import drama_publish
+                tok = drama_publish.access_token()
+                st, payload, _ = drama_publish.http(
+                    "GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id={video_id}", tok)
+                return (payload or {}).get("items", []) if st == 200 else []
+        items = fetch(vid)
+        if len(items) == 1 and items[0].get("id") == vid:
+            status = items[0].get("status", {})
+            if (items[0].get("snippet", {}).get("channelId") == cfg["channel_id"]
+                    and status.get("privacyStatus") == "public"
+                    and status.get("uploadStatus") == "processed"):
+                return ""
+    except (Exception, SystemExit):
+        return hold
+    return hold
+
+
 def main() -> int:
     cfg = json.loads((A / "config.json").read_text())
     pub = json.loads((A / "published.json").read_text()) if (A / "published.json").exists() else {"videos": []}
@@ -699,7 +749,7 @@ def main() -> int:
             except Exception as e:  # noqa
                 print("alert failed:", type(e).__name__)
         return 0
-    hold = crossover_release_hold(cfg, priority)
+    hold = bayu_followup_release_hold(cfg, pub, priority) or crossover_release_hold(cfg, priority)
     if hold:
         print(hold)
         return 0
