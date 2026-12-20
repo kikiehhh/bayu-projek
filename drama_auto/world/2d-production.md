@@ -36,3 +36,11 @@ Acuan koreksi: lorong sekitar menit 03:00 Bayu 21. Berlaku untuk produksi beriku
 Satu denah resmi untuk dua seri: `hospital-routes.json`. Jangan ganti lantai, arah, lokasi pintu atau urutan rute cerita. Buat latar per petak yang menyambung, bukan satu gambar satu lantai; batas petak tidak boleh terlihat ketika kamera bergerak.
 
 Tes pertama 10–15 detik: satu lorong pendek, satu belokan, satu pintu servis. Tandai titik masuk, titik belok dan ambang pada denah; pakai patokan visual yang sama (ubin, kusen, dan satu properti tetap) di kedua seri. Saat melintas, kamera 2D menyamping atau mengikuti belokan dengan menyisakan patokan yang sama di layar. Saat membuka pintu, tahan kamera. Jika rute dilalui lagi dari arah terbalik, balik arah kamera/posisi masuk, bukan memindahkan pintu atau properti. Lanjut petak sebelah hanya setelah tes gerak dan sambungan lolos; jangan mengubah video tayang.
+
+## Koreksi Bos — latar bergeser, kamera diam
+
+Untuk tes petak kecil, instruksi ini menggantikan semua keterangan tracking/pan sebelumnya dalam panduan ini. Kamera 2D tetap dari samping (tanpa pan, zoom, putar, atau POV). Yang bergeser horizontal adalah latar memanjang beserta lantai dan benda yang menempel ke dunia. Tokoh tetap melangkah; samakan laju pijakan dengan lantai agar tidak meluncur. Hentikan geseran saat mereka berhenti, mencapai pintu, melihat petunjuk, atau bereaksi. Saat rute dibalik, pertahankan lokasi set/pintu/properti.
+
+Untuk dialog lorong, pendekkan hanya jeda kosong antarucapan. Jangan ubah, buang, atau rekam ulang kalimat; pertahankan napas, jeda reaksi dan jeda yang dibutuhkan oleh bunyi cerita. Panduan ini untuk episode berikutnya dan tes shot, bukan mengganti video tayang atau membatalkan render Nicol 6.
+
+[Bank set rumah sakit](hospital-background-bank.json) mencatat ID aset yang sudah ada dan potongan rute resmi. Mode uji saja: belum mengganti renderer aktif; baru sambungkan setelah pratinjau gerak, jejak kaki, pintu, dan sambungan latar lolos.

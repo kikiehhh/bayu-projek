@@ -1,0 +1,84 @@
+{
+  "schema": "hospital-background-bank-v1",
+  "world_ref": "hospital-routes.json",
+  "world_id": "rs_arc_2",
+  "activation": "pilot_only",
+  "camera": {
+    "mode": "fixed_side_view",
+    "pan": false,
+    "zoom": false,
+    "scroll": "background_and_ground",
+    "scroll_while": "walk",
+    "stop_for": [
+      "door_open",
+      "reveal",
+      "reaction"
+    ],
+    "anchored": [
+      "door_frame",
+      "door_leaf_hinge",
+      "signage",
+      "props"
+    ],
+    "foot_contact": "match_ground_speed"
+  },
+  "audio": {
+    "edit": "between_dialogue_only",
+    "preserve": [
+      "dialogue_text",
+      "locked_voice",
+      "take",
+      "reaction_pause",
+      "story_sound_pause"
+    ]
+  },
+  "segments": [
+    {
+      "id": "rs_timur_servis",
+      "route": "tim_nicol_iqbal_kanan",
+      "via": [
+        "simpang",
+        "servis",
+        "ara"
+      ],
+      "set_ids": [
+        "rs_lorong",
+        "rs_bangsal"
+      ],
+      "pilot": {
+        "framing": "one_short_corridor_one_bend_one_door",
+        "duration_seconds": [
+          10,
+          15
+        ],
+        "anchor": "pintu ambang bangsal",
+        "prop": "lemari servis tetap"
+      }
+    },
+    {
+      "id": "rs_barat_laundry",
+      "route": "tim_bayu_suzuki_kiri",
+      "via": [
+        "simpang",
+        "barat",
+        "laundry"
+      ],
+      "set_ids": [
+        "rs_lorong",
+        "rs_bangsal"
+      ]
+    }
+  ],
+  "production_gate": {
+    "auto_render_enabled": false,
+    "require_preview": true,
+    "checks": [
+      "background_seam",
+      "feet_no_sliding",
+      "door_affixed",
+      "stable_props_reversed_route",
+      "no_empty_dialogue_gap"
+    ],
+    "fallback": "keep_existing_renderer"
+  }
+}
