@@ -8,12 +8,13 @@ name: Bayu Vlog - Kos Bu Darmi (Pararel Story)
 # menghidupkan lagi rantai yang mati/macet. Semua jalan di GitHub tanpa box/Loki.
 on:
   schedule:
+    - cron: "45 9 * * *"  # 17:45 WITA, cadangan penjadwalan 19.00
     # t871u jadwal Pararel Story: 06:00 WITA episode Bayu, 06:30 WITA Short-nya. (19:00/19:30 = Nicol, repo lain.)
-    - cron: "0 17 * * *"    # 01:00 WITA  unggah privat + publishAt 06:00 (tahan sampai slot)
-    - cron: "0 22 * * *"    # 06:00 WITA  slot episode Bayu (verifikasi/terbitkan)
-    - cron: "30 22 * * *"   # 06:30 WITA  slot Short Bayu (dipotong dari episode hari ini, link ke episode penuh)
-    - cron: "50 22 * * *"   # 06:50 WITA  catch-up slot pagi
-    - cron: "20 0 * * *"    # 08:20 WITA  catch-up (jendela Short sampai 12:00)
+    - cron: "10 6 * * *"  # Slot Pararel WITA
+    - cron: "0 11 * * *"  # Slot Pararel WITA
+    - cron: "30 11 * * *"  # Slot Pararel WITA
+    - cron: "50 11 * * *"  # Slot Pararel WITA
+    - cron: "30 13 * * *"  # Slot Pararel WITA
     - cron: "0 13 * * *"    # 21:00 WITA: mulai produksi 9 jam sebelum episode tayang
     - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
     - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan
@@ -353,7 +354,7 @@ jobs:
           AFTER_PRODUCTION: ${{ needs.plan.outputs.task == 'both' }}
           GATED: ${{ github.event_name == 'schedule' && 'true' || inputs.gated }}
           REPLACE: ${{ inputs.replace }}
-        run: python drama_auto_publish.py
+        run: python tools/pararel_slot_guard.py bayu
       - name: Deteksi video baru yang sudah publik
         id: new_public
         continue-on-error: true

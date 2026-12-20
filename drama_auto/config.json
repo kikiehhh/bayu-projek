@@ -7,13 +7,13 @@
   "channel_name": "Pararel Story",
   "privacy": "public",
   "playlist": "Bayu Vlog",
-  "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
+  "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar.\n\nEpisode baru Pararel Story pukul 19.00 WITA. Bayu dan Nicol tayang bergantian, satu episode per hari. Jadwal bisa bergeser kalau episode belum siap.",
   "episodes_per_day": 1,
   "drive_archive_from_internal": null,
   "drive_archive_folder_id": "1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz",
   "_drive_archive_help": "Set an episode number to require a verified Drive review archive from that internal episode onward. Null leaves publication subject to the normal quality checks.",
   "publish_slots_wita": [
-    "06:00"
+    "19:00"
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
@@ -151,7 +151,7 @@
   "ready_buffer_target": 3,
   "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
   "shorts_per_day": 1,
-  "short_slot_wita": "06:30",
+  "short_slot_wita": "19:30",
   "arc_length": [
     3,
     4
@@ -200,9 +200,9 @@
   "_max_backlog_help": "Revisi Loki v0 sudah masuk main 18 Des 2026 (Bos: Gas jalanin): produce revisi jalan lagi, backlog maks 10.",
   "repo": "kikiehhh/bayu-projek",
   "enabled_cutover_note": "enabled=false sampai cutover dari fb-auto-poster selesai (anti dobel posting).",
-  "short_window_end_wita": "12:00",
+  "short_window_end_wita": "23:30",
   "short_same_day": true,
-  "_schedule_help": "t871u: Pararel Story harian: 06:00 WITA episode Bayu baru, 06:30 Short-nya (dipotong dari episode itu, link ke episode penuh). 19:00/19:30 WITA = Nicol (nicolas-projek). Slot 18:00 dihapus.",
+  "_schedule_help": "19.00 WITA, satu episode penuh Pararel Story per hari total, bergiliran Nicol dan Bayu sejak 21 Desember 2026. Produksi tetap paralel; rilis menunggu kualitas dan urutan.",
   "_premise_queue_note": "2026-12-09: premis ojol Nicol dipindah ke seri Kisah Nicol (nicolas-projek, Eps 5-7) supaya tidak ada cerita dobel; premis 'Iqbal vlogger papan atas' diganti sesuai bible (Iqbal = gamer 18 tahun Komplek Diamond).",
   "max_short_backlog": 0,
   "episode_min_seconds": 300
