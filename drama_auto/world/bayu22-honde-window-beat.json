@@ -1,7 +1,7 @@
 {
   "episode": "ep24",
   "display_episode": "Bayu 22",
-  "status": "implemented_not_rendered",
+  "status": "deferred_not_in_bayu_22",
   "insert": {
     "scene_index": 3,
     "after_line_index": 7,
@@ -46,5 +46,7 @@
     "belum ada perkenalan Honde",
     "bukan jumpscare",
     "tinjau MP4 penuh sebelum rilis"
-  ]
+  ],
+  "do_not_render_in_episode": "ep24",
+  "hold_reason": "Bos memilih adegan lorong panjang Bayu–Suzuki agar penyambungan alurnya tidak putus. Jangan aktifkan selipan Honde pada episode ini."
 }

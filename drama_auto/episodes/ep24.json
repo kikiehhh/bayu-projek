@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-22-reserve-window-honde",
+  "story_revision": "rescue-crossover-v1-bayu-22-reserve-connected-long-hallway",
   "events": [],
   "memory": [],
   "facts": [],
@@ -486,44 +486,10 @@
           "emo": "scared",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "fx",
-              "kind": "angkot_window",
-              "label": "honde-glass",
-              "dur": 4.75,
-              "sfx": "honde_bass_window",
-              "wait": false
-            },
-            {
-              "do": "react",
-              "dur": 1.95,
-              "who": "bayu",
-              "emo": "scared",
-              "gesture": "clasp"
-            }
-          ]
-        },
-        {
-          "who": "suzuki",
-          "text": "Wah, Cong… bass-nya nyampe duluan.",
-          "dir": "Pakai suara terkunci Suzuki, logat Madura natural. Guyonannya datar, pelan, tidak berteriak atau menghilangkan kata terakhir.",
-          "emo": "normal",
-          "gesture": "point_r",
-          "cam": "wide",
-          "after": [
-            {
-              "do": "react",
-              "who": "bayu",
-              "emo": "normal",
-              "gesture": "clasp",
-              "dur": 0.72
-            }
-          ]
+          "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Potong semula ke Bayu dan Suzuki dekat ranjang. Suzuki merunduk untuk melihat sumber bunyi; Bayu menyorot ke bawah. Gunakan shot Tuyul sebelum ini sebagai sumber gerakan; jangan munculkan Pocong atau pasangan kanan. Menjelang mereka melanjutkan jalan, bass dari bawah terdengar teredam dulu; kaca jendela bangsal bergetar sedikit. Bayu berhenti sebentar dan mengira ada hantu. Hanya angkot Honde melintas dalam empat bidang kaca, tanpa tatap muka. Suzuki nyeletuk singkat, bass menjauh dan mereka lanjut. Gedung tetap padam.",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Potong semula ke Bayu dan Suzuki dekat ranjang. Suzuki merunduk untuk melihat sumber bunyi; Bayu menyorot ke bawah. Gunakan shot Tuyul sebelum ini sebagai sumber gerakan; jangan munculkan Pocong atau pasangan kanan.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -640,7 +606,8 @@
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Untuk transisi kembali ke laundry, gunakan adegan lorong panjang Bayu dan Suzuki yang disetujui Bos: kamera tetap dari samping, lantai dan latar bergeser sesuai langkah, satu denah dan bentuk bangunan yang sama; berhenti saat petunjuk terlihat. Bukan sisipan angkot/Honde dan jangan menyalin footage episode lama.",
+      "approved_reference": "lorong-panjang-bayu-suzuki"
     },
     {
       "set": "rs_lorong",
