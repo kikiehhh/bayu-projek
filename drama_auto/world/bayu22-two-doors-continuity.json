@@ -1,0 +1,13 @@
+{
+  "episode": "ep24",
+  "visible_episode": 22,
+  "style": "2D side-fixed sliding; same hospital floor and persistent assets, cut to wide oblique only for the door while preserving walls/frames",
+  "walk_route": [
+    "rs_barat_laundry",
+    "pintu-kuning-kosong",
+    "pintu-servis-panah",
+    "kusen-ketukan"
+  ],
+  "rule": "physical approach, hand contacts handle, hinge rotates inward, visible response, move onward. First empty then real clue; no Honde, no reused Bayu21 footage, no repeat fright. 42 dialogue entries with nine clarity retakes only. Preview before promoting as reserve.",
+  "floor_light": "building remains dark until visible outside exit, ~90%; handheld sources only"
+}

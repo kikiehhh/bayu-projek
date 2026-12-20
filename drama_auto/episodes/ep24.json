@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-22-reserve-connected-long-hallway",
+  "story_revision": "rescue-crossover-v1-bayu-22-two-doors-coherent",
   "events": [],
   "memory": [],
   "facts": [],
@@ -87,7 +87,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue tutup pelan, Mas.",
+          "text": "Ini pintu tangganya. Gue tutup pelan, Mas.",
           "dir": "Jakarta tetap. Pelan dan tegas, seperti bicara dekat telinga; selesaikan 'keluar' sebelum tarik napas.",
           "gesture": "explain",
           "emo": "worried",
@@ -156,7 +156,7 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Sesudah belokan kiri, Bayu dan Suzuki terlihat sudah berhenti bersama di cabang tangga darurat. Bunyi dua lompatan menjauh di luar bingkai. Iqbal dan Nicol tetap di jalur kanan, tidak terlihat di sini.",
+      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Sesudah belokan kiri, Bayu dan Suzuki terlihat sudah berhenti bersama di cabang tangga darurat. Bunyi dua lompatan menjauh di luar bingkai. Iqbal dan Nicol tetap di jalur kanan, tidak terlihat di sini. Setelah dua lompatan menjauh, Bayu menyorot pintu tangga, menunjuknya sebelum bicara, menahan dengan ujung sepatu dan menutup pelan setelah Suzuki memegang gagang. Tidak ada lompatan lokasi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -177,7 +177,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Ada tapak kecil. Kering. Yang panjang-panjang tadi nggak pernah nyentuh lantai begini.",
+          "text": "Ada jejak kaki kecil di bawah pintu. Jejaknya masuk ke bangsal.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -203,7 +203,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Mas, sorot gagangnya.",
+          "text": "Cong, sorot gagangnya. Engkok yang buka.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -311,25 +311,18 @@
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "undefined Perlihatkan Bayu membungkuk sedikit menyusuri tapak dengan sorot HP; rattle dari bawah ranjang sebelum pindah, bukan efek kaget."
+      "review_note": "Senter HP menyapu tapak kecil di lantai sampai ke ambang yang terlihat. Suzuki membuka pintu saat Bayu mengarahkan cahaya; tunjukkan gagang bergerak dan pintu berengsel, bukan berpindah sendiri."
     },
     {
       "kind": "silent",
       "time": "night",
       "cast": [],
       "set": "rs_bangsal",
-      "card": "DARI SISI LAIN",
+      "card": "",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
-        {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "DARI SISI LAIN"
-        },
         {
           "do": "ghost",
           "dur": 1.1,
@@ -342,12 +335,12 @@
         },
         {
           "do": "wait",
-          "dur": 2.4,
+          "dur": 0.85,
           "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 1.8,
+          "dur": 0.7,
           "emo": "normal"
         }
       ],
@@ -369,7 +362,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas. Jangan dikejar. Kuncinya masih di tangan dia.",
+          "text": "Mas, jangan dikejar. Itu kunci angkot di tangannya.",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Bayu takut tertahan; tiga potongan utuh, bukan patah di tengah kata. Jaga logat Jakarta hingga 'dia'.",
           "gesture": "explain",
           "emo": "scared",
@@ -564,7 +557,7 @@
         },
         {
           "who": "bayu",
-          "text": "Oke. Balik lewat pintu kuning.",
+          "text": "Yang kuning kosong. Kita cek pintu sebelahnya, Mas.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -590,7 +583,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Sekarang jangan dipotong. Kita butuh nunggu beneran.",
+          "text": "Kainnya cuma kena angin dari ventilasi. Ayo, Cong.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -599,14 +592,14 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Mereka menempel pada dinding berbeda dan membiarkan kain dari atas melambai sampai jalur aman.",
+      "action": "Lampu gedung mati. Dalam satu lorong laundry, Bayu dan Suzuki jalan berdampingan dengan jarak. Kamera samping tetap, lantai dan latar bergeser selaras langkah. Kain kecil bergerak karena angin dari kisi ventilasi, bukan hantu baru. Setelah melirik kain, mereka berhenti di pintu bergagang kuning. Suzuki meraih gagang; pintu membuka masuk ke ruang kosong sebentar lalu ditutup dengan tangan. Mereka lanjut satu arah ke pintu sebelah.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Untuk transisi kembali ke laundry, gunakan adegan lorong panjang Bayu dan Suzuki yang disetujui Bos: kamera tetap dari samping, lantai dan latar bergeser sesuai langkah, satu denah dan bentuk bangunan yang sama; berhenti saat petunjuk terlihat. Bukan sisipan angkot/Honde dan jangan menyalin footage episode lama.",
+      "review_note": "Tunjukkan rute fisiknya sebelum cut: jalan, berhenti tepat di gagang, buka pada engsel, ruang kosong kebaca, tutup, jalan. Pakai bentuk lorong yang sama dari shot samping dan sudut serong; tidak pakai footage Bayu 21 atau Honde. Jeda kosong maksimum satu ketukan; jangan sembunyikan gerak tangan.",
       "approved_reference": "lorong-panjang-bayu-suzuki"
     },
     {
@@ -664,7 +657,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue belum denger Iqbal. Tapi kabel yang tadi di lantai masuk ke balik lemari sana.",
+          "text": "Gue belum dengar Iqbal. Panah ini nunjuk ke balik lemari.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -758,14 +751,14 @@
           ]
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Di balik pintu servis terlihat panah bekas perekat menuju bangsal anak. Bayu akhirnya memasukkan ponsel dan mengikuti panah fisik itu.",
+      "action": "Tetap di bentang lorong laundry yang sama, tepat di pintu berikutnya. Bayu tetap di sisi dekat kamera dengan HP menyorot; Suzuki membuka pintu servis ke arah dalam. Cahaya menyapu stiker bintang di kusen dan bekas panah yang mengarah ke belakang lemari. Mereka tidak masuk mendadak, tidak bertemu tim Nicol.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar. Tahan sudut lebar saat sorot bergeser dari tepi kusen ke bawah lemari; stiker bintang adalah petunjuk baru. Tidak ada shot ulang buka-pintu Bayu 21."
+      "review_note": "Capai pintu servis dari pintu kuning di arah yang sama. Buat pintu servis berbeda tapi tetap menempel pada dinding, rak bukan fokus cerita. Cue stiker dan panah baru diucapkan setelah terlihat. Saat masuk shot serong, jangan ubah dinding, posisi pintu, lantai atau belokan."
     },
     {
       "set": "rs_bangsal",
@@ -804,7 +797,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Yang berat biarkan lewat. Ketukannya kita ikutin dari balik dinding.",
+          "text": "Biarin bunyi berat itu lewat. Ketukannya datang dari balik dinding sini.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -897,7 +890,7 @@
         },
         {
           "who": "bayu",
-          "text": "Boleh. Yang penting gue bisa bilang langsung ke orangnya.",
+          "text": "Ayo, Mas. Jawabnya pakai ketukan aja. Jangan buka pintu dulu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -906,7 +899,7 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki masih di jalur kiri, berhenti di depan pintu. Dua ketuk cepat lalu satu terlambat terdengar dari seberang dinding; lompatan berat dari arah yang berbeda. Belum ada penyatuan.",
+      "action": "Bayu dan Suzuki tetap di jalur kiri; di dalam masih gelap dan hanya senter yang menyala. Mereka berhenti dekat dinding dan dengar dua ketukan cepat, satu terlambat. Lompatan berat datang dari arah lain. Bayu membalas satu ketuk di kusen tanpa membuka pintu. Iqbal dan Nicol belum kelihatan; jangan putus alur ke lokasi lain.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
