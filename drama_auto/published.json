@@ -388,12 +388,14 @@
     },
     {
       "episode_id": "ep23",
-      "video_id": "NTg7xzqUY2o",
-      "url": "https://youtu.be/NTg7xzqUY2o",
+      "video_id": "NX8SPX-6hZo",
+      "url": "https://youtu.be/NX8SPX-6hZo",
       "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua | Bayu Vlog Eps. 21",
-      "published_wita": "2026-12-19 08:54",
+      "published_wita": "2026-12-20 19:14",
       "thumbnail": "ok",
-      "playlist": "PLPFSZajMMVic"
+      "playlist": "PLPFSZajMMVic",
+      "replaced_from": "NTg7xzqUY2o",
+      "asset": "ep23_fixed.mp4"
     },
     {
       "episode_id": "short_ep23",
