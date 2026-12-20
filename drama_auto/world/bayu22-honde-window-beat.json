@@ -1,7 +1,7 @@
 {
   "episode": "ep24",
   "display_episode": "Bayu 22",
-  "status": "planned_not_rendered",
+  "status": "implemented_not_rendered",
   "insert": {
     "scene_index": 3,
     "after_line_index": 7,
@@ -16,7 +16,7 @@
       1160,
       420
     ],
-    "continuity": "Bukaan jendela tetap sama. Angkot Honde di jalan bawah, animasinya hanya terlihat di dalam kaca, tanpa menunjukkan wajah; Bayu dan Suzuki tidak berbicara atau keluar, dan belum bertemu Honde.",
+    "continuity": "Honde cuma tampak lewat di kaca dalam jalur Bayu–Suzuki setelah mereka terpisah dari tim Nicol. Tidak bertemu langsung.",
     "beats": [
       {
         "t": 0,
@@ -36,7 +36,7 @@
       }
     ],
     "audio": "Buat petikan guzheng orisinal dan bass, tidak memakai lagu komersial. Bass terasa penuh saat angkot tepat di depan jendela, tetapi suara tetap terdengar dari luar dan tidak pecah.",
-    "new_dialogue": false,
+    "new_dialogue": "Wah, Cong… bass-nya nyampe duluan.",
     "no_new_assets_from_bayu_21": true
   },
   "qa": [

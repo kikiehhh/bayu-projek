@@ -190,6 +190,42 @@ def draw_back(frame, f, t, u, cam, bg):
             hx, hy = scr(x, gy - 150 * 1.15)
             for sd in (-1, 1):
                 d.ellipse([hx + sd * 12 * z - 3 * z, hy - 3 * z, hx + sd * 12 * z + 3 * z, hy + 3 * z], fill=(255, 30, 30, 200))
+    elif k == "angkot_window" and p.get("label") == "honde-glass":
+        if bg != "rs_bangsal":
+            return
+        # Existing panes, never paint the jamb, mullions, or hospital walls.
+        panes = [(768, 127, 953, 264), (967, 127, 1152, 264),
+                 (768, 277, 953, 413), (967, 277, 1152, 413)]
+        layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d2 = ImageDraw.Draw(layer, "RGBA")
+        width_on_screen = max(1, int(z * 2))
+        glass_shake = math.sin(u * 56) * min(u * 18, 1) * max(1-u, 0)
+        for x0,y0,x1,y1 in panes:
+            d2.line([scr(x0 + 3, y0 + 9), scr(x1 - 9, y0 + 11 + 1.7 * glass_shake)],
+                    fill=(111, 134, 144, 75), width=width_on_screen)
+        # Honde's own muted blue/pink vehicle, not Suzuki's green angkot.
+        if .19 < u < .84:
+            f0 = (u - .19) / .65
+            x = 679 + 553 * f0
+            def shape(vertices, fill):
+                ys = [scr(x+dx, dy) for dx, dy in vertices]
+                d2.polygon(ys, fill=fill)
+            shape([(-73,385),(-69,364),(-46,358),(-31,342),(20,342),(44,360),(66,363),(72,385)],
+                  (87,53,87,242))
+            shape([(-67,378),(66,376),(61,391),(-64,391)],(55,92,119,245))
+            shape([(-37,356),(-26,345),(-6,345),(-6,356)],(51,73,91,255))
+            shape([(0,345),(19,345),(36,357),(0,357)],(43,59,84,255))
+            for ww in [-43,44]:
+                sx,sy=scr(x+ww,390); rad=max(2,int(9*z))
+                d2.ellipse((sx-rad,sy-rad,sx+rad,sy+rad),fill=(20,24,31,255))
+            p0,p1=scr(x+61,370),scr(x+69,376)
+            d2.rectangle([p0,p1],fill=(215,207,149,200))
+        m=Image.new("L", frame.size, 0)
+        md=ImageDraw.Draw(m)
+        for x0,y0,x1,y1 in panes:
+            md.rectangle([scr(x0,y0),scr(x1,y1)],fill=255)
+        gate=Image.fromarray(np.minimum(np.asarray(m),np.asarray(layer.split()[3])))
+        frame.paste(layer,(0,0),gate)
     elif k == "angkot_window":
         wins = WINDOWS.get(bg) or [(220, 160, 440, 520), (1480, 160, 1700, 520)]
         sc = float(p.get("scale", 0.32))
@@ -411,6 +447,25 @@ def make_sfx(name, SR=44100):
     def tone(f, d, kind="sine"):
         ph = 2 * np.pi * np.cumsum(np.broadcast_to(np.asarray(f, float), (int(SR * d),))) / SR
         return (2 * ((ph / (2 * np.pi)) % 1) - 1) if kind == "saw" else (np.sign(np.sin(ph)) if kind == "square" else np.sin(ph))
+    if name == "honde_bass_window":
+        # Original short pentatonic plucked motif with a window-muffled bass pass.
+        d=4.75
+        a=tt(d); out=np.zeros(len(a))
+        motif=(293.66,349.23,392.0,440.0,392.0,349.23,261.63,293.66)
+        for i,start in enumerate(np.arange(.03,4.6,.29)):
+            at=int(start*SR); n=min(len(out)-at,int(.36*SR))
+            t1=np.arange(n)/SR
+            end=np.minimum(t1/.022,1)
+            bass=(np.sin(2*np.pi*(52*t1+18*(1-np.exp(-t1*13))/13))
+                  +.18*np.sin(2*np.pi*104*t1))*np.exp(-t1*12)
+            sig=motif[i%len(motif)]
+            pl=(np.sin(2*np.pi*sig*t1)+.41*np.sin(2*np.pi*sig*2*t1)
+                +.14*np.sin(2*np.pi*sig*3.02*t1))*np.exp(-t1*17)
+            out[at:at+n]+=end*(.39*bass+.15*pl)
+        fade=np.clip(a/.22,0,1)*np.clip((d-a)/.30,0,1)
+        env=.18+.82*np.exp(-((a-1.90)/1.02)**2)
+        duck=1-.58*np.exp(-((a-2.83)/.65)**2)
+        return np.tanh(out*1.10)*fade*env*duck
     if name == "ghost_reveal":   # creepy reveal: reversed breathy swell + low drone + detuned high screech
         d = 2.4
         x = tt(d)
