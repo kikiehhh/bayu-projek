@@ -205,7 +205,15 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 flashes[i] = (who, device)
         # This exact group walk has its own timed beats; do not inject idle fallback steps.
         tracked_group = sc.get("rescue_quartet") and sc.get("group_entry") and sc.get("rail_camera")
-        if silent and not tracked_group:
+        panic_hard_cut = (_epid in ("ep23", "ep23_fixed")
+                          and ep.get("story_revision") == "rescue-crossover-v1-bayu-lobby-panic-hard-cut"
+                          and si == 9 and silent and sc["set"] == "rs_lorong"
+                          and sc.get("arc_blackout") and sc.get("cast") == ["bayu", "suzuki"]
+                          and not sc.get("card") and len(sc.get("steps") or []) == 2
+                          and all(st.get("do") == "run" and st.get("direction") == "left"
+                                  and st.get("pursuit") == "pocong_merah" for st in sc["steps"]))
+        # Continuous same-lorong cut: no generated 'Malam Itu' card interrupting the pursuit.
+        if silent and not tracked_group and not panic_hard_cut:
             import drama_rig as R
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
@@ -333,7 +341,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide")]
-        if not sc.get("run_continuation"):
+        if not sc.get("run_continuation") and not panic_hard_cut:
             beats.append(("wait", 0.4))
         _fl = {"gedung_lantai1": "LANTAI 1", "gedung_lantai2": "LANTAI 2"}.get(sc["set"])
         if _fl:       # BT-40 t749u: every floor announces itself (lift plate) so the viewer knows where we are
