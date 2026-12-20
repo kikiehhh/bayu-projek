@@ -705,10 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep14",
-   "event": "Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."
-  },
-  {
    "ep": "ep15",
    "event": "Live Bayu mati di tengah kejaran hantu; hantu menunggu."
   },
@@ -863,6 +859,10 @@
   {
    "ep": "ep24",
    "event": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah."
+  },
+  {
+   "ep": "ep24",
+   "event": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah."
   }
  ],
  "running_gags": [
@@ -886,7 +886,7 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 45,
+  "subs": 47,
   "live_viewers": [],
   "per_episode": [
    2,

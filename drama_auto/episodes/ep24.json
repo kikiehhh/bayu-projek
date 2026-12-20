@@ -1,6 +1,6 @@
 {
   "id": "ep24",
-  "status": "voiced",
+  "status": "ready",
   "author": "Naskah produksi",
   "title": "ANGKOT NGGAK BISA BELOK DI SINI",
   "yt_title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
@@ -927,8 +927,5 @@
   },
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0,
-  "held_reasons": [
-    "sc4 action_mismatch: Action direction specifies Suzuki reaching for the yellow door handle, opening it briefly, closing it, and then walking to the next door. None of these door-op"
-  ]
+  "thumb_layout": 0
 }

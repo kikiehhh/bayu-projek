@@ -1,0 +1,33 @@
+{
+  "episode_id": "short_ep24",
+  "source_episode": "ep24",
+  "kind": "short",
+  "title": "Siapa Yang Bawa Kunci Angkot? | Bayu Vlog Eps. 22 #Shorts",
+  "description": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah.\n\nEpisode lengkap: {FULL_URL}\n\nBayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n#Shorts #BayuVlog #KosBuDarmi #kartunlucu",
+  "tags": [
+    "Shorts",
+    "Bayu Vlog",
+    "kartun lucu",
+    "komedi indonesia",
+    "pararel story",
+    "kartun indonesia",
+    "rumah sakit harapan kota",
+    "pencarian udin",
+    "bayu vlog"
+  ],
+  "playlist": "Bayu Vlog Shorts",
+  "window": {
+    "start": 91.22,
+    "end": 151.25,
+    "duration": 60.0,
+    "hook": "SIAPA YANG BAWA KUNCI ANGKOT?",
+    "layout": "safe-rows-v1"
+  },
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "dd537d4271ca7f95a0bf103bb491d290f2800dcb5e1625539095ccb583f2524d",
+  "voice_identity_lines": 42,
+  "story_revision": "rescue-crossover-v1-bayu-22-two-doors-coherent",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "b839017c616fe8040a4b43a244fe9bf4003acb9ad0bfc21a617a2f1b4fdb9dba"
+}
