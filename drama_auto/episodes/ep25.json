@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "script",
+  "status": "voiced",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -47,7 +47,7 @@
           "text": "Mas, denger? Dekat banget.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -63,7 +63,7 @@
           "text": "Coba mundur sedikit, Cong. Engkok sorot celahnya.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -82,7 +82,7 @@
           "text": "Gue taruh satu jari di kusen. Kalau gue mundur, gue tahu batas pintunya.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -92,7 +92,7 @@
           "text": "Bentar, Mas. Lutut gue masih gemeter.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -102,7 +102,7 @@
           "text": "Gue nyatet itu buat nanti. Sekarang ada arah lain ke stikernya nggak?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -112,7 +112,7 @@
           "text": "Ada celah di samping ranjang. Bisa lewat satu-satu. Kita tengok dulu bagian atasnya.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -153,7 +153,7 @@
       ],
       "arc_blackout": true,
       "outage_lights": {},
-      "face_rest": "worried"
+      "face_rest": "scared"
     },
     {
       "set": "rs_lorong",
@@ -171,7 +171,7 @@
           "text": "Mas, sorot atas. Ada rambut.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -188,7 +188,7 @@
           "text": "Tahan. Kalau dia lewat, kasih tanda.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -202,9 +202,9 @@
         {
           "who": "bayu",
           "text": "Gue takut siku gue keburu geter. Nanti dikira tanda berkali-kali.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -214,7 +214,7 @@
           "text": "Kalau gitu pakai satu jari. Besar kecil tanda, yang penting cuma sekali.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -224,7 +224,7 @@
           "text": "Sekarang, Mas. Dia bergerak ke arah lobi, bukan ke kita.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -234,7 +234,7 @@
           "text": "Silakan duluan, Mbak. Maaf, engkok tidak buka trayek ke plafon.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -244,7 +244,7 @@
           "text": "Mas… nanti aja gue ketawanya.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -287,7 +287,7 @@
       ],
       "arc_blackout": true,
       "outage_lights": {},
-      "face_rest": "worried"
+      "face_rest": "scared"
     },
     {
       "set": "rs_lorong",
@@ -305,7 +305,7 @@
           "text": "Merah lagi. Mas, yang ini tinggi dan geraknya pelan. Yang tadi loncat berat.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -322,7 +322,7 @@
           "text": "Mas, sorot celah kacanya dikit.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -332,7 +332,7 @@
           "text": "Jangan langsung maju untuk ngecek. Kita lihat dulu bayangannya pindah atau tidak.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -358,7 +358,7 @@
           "text": "Tunggu. Jangan buka dulu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -374,7 +374,7 @@
           "text": "Dia berdiri pas di depan loker. Kayak lagi jagain sesuatu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -393,7 +393,7 @@
           "text": "Kalau itu Udin, jangan panggil dulu. Kita nggak tahu dia juga bisa dengar dari belakang situ.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -403,7 +403,7 @@
           "text": "Mas ikut gue sampai balik lemari itu, ya?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -413,7 +413,7 @@
           "text": "Engkok sudah datang buat jemput. Kalau pulang, bukan cuma setengah penumpang.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -460,7 +460,7 @@
           "text": "Gue denger tanda tadi lagi. Kalau orangnya di samping, kita bisa jawab pelan.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -476,7 +476,7 @@
           "text": "Pakai ujung kunci, Cong. Jangan pukul pintu. Suara dari bawah aja.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -486,7 +486,7 @@
           "text": "Celah lemari ini pas buat ngeliat bawah pintu. Lo jangan naik ke atas rak.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -496,7 +496,7 @@
           "text": "Dua ketuk cepat. Satu telat. Biar dia nggak ngira ini cuma gagang kebentur.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -516,7 +516,7 @@
           "text": "Tunggu. Ada orang yang merespons dengan cara sama.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -526,7 +526,7 @@
           "text": "Sumpah, ini baru pertama kali gue kangen Iqbal ngitung.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -536,7 +536,7 @@
           "text": "Bal? Lo di sisi seberang lemari?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -568,7 +568,7 @@
           "text": "Iya, gue di sini. Bang Nicol ikut gue. Ada Ara juga. Dia yang nunjukin tanda birunya.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -584,7 +584,7 @@
           "text": "Lewat sisi kosong, Bay. Jangan berdiri di tengah lorong.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -594,7 +594,7 @@
           "text": "Ara, di situ aja, ya. Biar aku yang intip.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -604,7 +604,7 @@
           "text": "Ara tunggu di bintang. Jangan arahin senter ke sini.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -614,7 +614,7 @@
           "text": "Kak, yang merah belum pergi. Ara lihat lengannya masih di pintu loker.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -630,7 +630,7 @@
           "text": "Itu sepatu kirinya Udin!",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -640,7 +640,7 @@
           "text": "Jangan ambil. Kalau geser, dia bisa lihat kita.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -650,7 +650,7 @@
           "text": "Ara tadi dengar Udin napas. Dia nggak sanggup teriak lama.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -696,7 +696,7 @@
       "review_wide_camera": true,
       "arc_blackout": true,
       "outage_lights": {},
-      "face_rest": "worried"
+      "face_rest": "scared"
     },
     {
       "set": "loker_rs",
@@ -778,7 +778,7 @@
           "text": "Bagi dua lagi. Bayu sama Mas Suzuki lari di depan hantunya. Aku sama Bang Nicol buka lokernya. Ketemu di luar.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -803,7 +803,6 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "face_rest": "worried",
       "review_wide_camera": true,
       "reunion_match": {
         "landmark": "bintang",
@@ -819,5 +818,7 @@
     "from_line": 0,
     "to_line": 5,
     "hook": "KENAPA CUMA ADA SATU SEPATU?"
-  }
+  },
+  "voice_missing": 0,
+  "voice_low_asr": []
 }
