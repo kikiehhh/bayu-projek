@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-3",
+  "story_revision": "rescue-crossover-v1-bayu-22-reserve-voice-qa",
   "events": [],
   "memory": [],
   "facts": [],
@@ -354,7 +354,7 @@
         {
           "who": "suzuki",
           "text": "Jangan rebut, Cong. Kayaknya dia cuma tertarik sama bunyi kuncinya.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Bisik spontan ke teman yang hendak merebut benda; aksen Madura ringan seperti biasa. Ucap 'rebut' jelas dan biarkan akhir kalimat tetap utuh.",
           "gesture": "point_r",
           "emo": "scared",
           "sfx": "",
@@ -374,7 +374,7 @@
         {
           "who": "bayu",
           "text": "Nih, gantungannya gue taruh.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "Pelan dan tegang saat menaruh benda; 'Nih' pendek, setelah koma sambung alami, bukan membaca.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -413,7 +413,7 @@
         {
           "who": "bayu",
           "text": "Udah. Gue simpan di kantong yang nggak sobek.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "Nada lega tipis lalu langsung waspada lagi. Satu aliran napas setelah 'Udah'; selesaikan kata terakhir.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -460,7 +460,7 @@
         {
           "who": "suzuki",
           "text": "Dengar dulu. Yang merah tadi berat. Yang ini diam aja. Jangan dikira semua hantu bunyinya sama.",
-          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Berbisik cepat dan sungguh-sungguh, tiga pengamatan pendek. Jangan panjangkan jeda tiap kata; akhir kalimat tetap lengkap.",
           "gesture": "point_r",
           "emo": "scared",
           "sfx": "",
@@ -470,7 +470,7 @@
         {
           "who": "bayu",
           "text": "Sorot gagang pintu yang kuning, Mas.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "Minta bantuan dengan nada tegang, bukan membaca. Artikulasi 'kuning' lengkap dan akhiri 'Mas' tanpa putus.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -546,14 +546,14 @@
           "after": [
             {
               "do": "wait",
-              "dur": 1.8
+              "dur": 0.65
             }
           ]
         },
         {
           "who": "suzuki",
           "text": "Engkok sorot stikernya. Senter HP-mu turunkan.",
-          "dir": "Suzuki serius, suara direndahkan, bukan meneriaki. Madura ringan tetap sama sampai kata 'dulu'.",
+          "dir": "Bisik praktis dengan logat Madura ringan yang sama. Ucapan kedua tetap lancar sampai kata 'turunkan', jangan putus.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -573,7 +573,7 @@
         {
           "who": "suzuki",
           "text": "Berhenti dulu. Kita intip dari samping lemari.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Refleks menahan teman dengan bisik pendek; lembutkan kalimat kedua, jangan beri tekanan rata tiap kata.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -687,7 +687,7 @@
         {
           "who": "suzuki",
           "text": "Yang berat biarkan lewat. Ketukannya kita ikutin dari balik dinding.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Logat Madura yang biasa, bisik langsung dan beri tekanan hanya pada 'ketukannya'; jangan membaca atau memanjangkan jeda.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -727,7 +727,7 @@
         {
           "who": "suzuki",
           "text": "Kalau jebakan, kita mundur ke stiker, Cong. Jangan maju dulu.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "Intonasi manusia yang waspada; sambungkan 'mundur ke stiker, Cong' tanpa jeda patah, lalu tutup dengan bisik pendek.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -737,7 +737,7 @@
         {
           "who": "bayu",
           "text": "Iqbal, kalau itu lo, gue nggak akan bilang aplikasi lo bohong lagi.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "Awali lirih dengan rasa khawatir; humor kecil keluar dari ucapan, bukan nada datar. Baca sebagai satu kalimat utuh.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
