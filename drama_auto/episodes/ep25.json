@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-4",
+  "story_revision": "rescue-crossover-v1-bayu-4-matched-blue-star",
   "events": [],
   "memory": [],
   "facts": [],
@@ -621,7 +621,7 @@
           "after": [
             {
               "do": "wait",
-              "dur": 1.0
+              "dur": 1
             }
           ]
         },
@@ -705,7 +705,8 @@
       "cast": [
         "bayu",
         "suzuki",
-        "iqbal"
+        "iqbal",
+        "nicol"
       ],
       "horror_audio": true,
       "mood": "tense",
@@ -719,7 +720,22 @@
           "sfx": "",
           "enter": false,
           "exit": false,
-          "before": [],
+          "before": [
+            {
+              "do": "react",
+              "who": "bayu",
+              "dur": 1.15,
+              "emo": "normal",
+              "gesture": "point_r"
+            },
+            {
+              "do": "react",
+              "who": "nicol",
+              "dur": 1.15,
+              "emo": "normal",
+              "gesture": "chest"
+            }
+          ],
           "after": [
             {
               "do": "wait",
@@ -779,7 +795,7 @@
         }
       ],
       "rescue_shoe_outside": true,
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Titik temu pertama setelah berpisah: di balik lemari tua, Bayu dan Suzuki bertemu Iqbal. Nicol ada di sisi lorong yang sama, tepat di luar frame. Tepat satu sepatu kiri ada di lantai; Udin belum terlihat. Mereka menyepakati kembali berpisah dan bertemu di luar.",
+      "action": "Satu lemari tua dan satu stiker bintang biru pudar, menghadap celah lorong. Bayu dan Suzuki datang dari sisi barat; Bayu melihat stiker lebih dulu. Nicol tampak dari sisi servis seberang bersama Iqbal. Mereka bertukar satu reaksi lega singkat, tidak mengulang gerak. Ara tetap di tanda di luar shot ini. Pintu loker dan satu sepatu kiri Udin tetap di tempatnya; Udin belum terlihat. Dalam adegan sesudahnya mereka bagi tugas untuk mengambil Udin dan bertemu lagi di luar.",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
@@ -787,7 +803,15 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "review_wide_camera": true,
+      "reunion_match": {
+        "landmark": "bintang",
+        "floor": 2,
+        "continuity": "Satu lemari tua dan satu stiker bintang biru pudar, menghadap celah lorong. Bayu dan Suzuki datang dari sisi barat; Bayu melihat stiker lebih dulu. Nicol tampak dari sisi servis seberang bersama Iqbal. Mereka bertukar satu reaksi lega singkat, tidak mengulang gerak. Ara tetap di tanda di luar shot ini. Pintu loker dan satu sepatu kiri Udin tetap di tempatnya; Udin belum terlihat.",
+        "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
+      },
+      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
     }
   ],
   "short": {
