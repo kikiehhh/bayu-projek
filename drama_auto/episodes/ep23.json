@@ -1044,24 +1044,7 @@
           "dir": "Bayu kaget dan menunjuk ke belakang. Dua seruan terpisah dengan tarikan napas singkat. Akhiri belakang dengan jelas, jangan potong kata.",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "before": [
-            {
-              "do": "ghost",
-              "variant": "pocong_merah",
-              "at": "right",
-              "dur": 5.5,
-              "size": 1.2,
-              "mood": "spooky",
-              "sfx": "ghost_reveal",
-              "reactors": [
-                "bayu",
-                "iqbal",
-                "nicol",
-                "suzuki"
-              ]
-            }
-          ]
+          "exit": false
         },
         {
           "who": "nicol",
@@ -1101,7 +1084,24 @@
           "dir": "Satu seruan spontan waktu kaget; tiap nama diucapkan jelas. Tekankan Awas, tidak menyebut arah.",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "before": [
+            {
+              "do": "ghost",
+              "variant": "pocong_merah",
+              "at": "right",
+              "dur": 1,
+              "size": 1.2,
+              "mood": "spooky",
+              "sfx": "ghost_reveal",
+              "reactors": [
+                "bayu",
+                "iqbal",
+                "nicol",
+                "suzuki"
+              ]
+            }
+          ]
         }
       ],
       "time": "night",
@@ -1115,7 +1115,7 @@
         "iqbal": 880,
         "nicol": 1210
       },
-      "action": "Di simpang yang gelap, keempatnya masih berkumpul. Iqbal dengar langkah. Sorotan mengenai satu Pocong Merah di belakang mereka. Panik, mereka tersentak dan langsung kabur tanpa membagi arah. Potongan berikut menunjukkan Bayu dan Suzuki kebetulan lari ke kiri, sedangkan Nicol dan Iqbal kebetulan ke kanan.",
+      "action": "Keempatnya merapat di simpang gelap. Mereka mendengar langkah dan sempat melihat ujung kain merah di balik sudut. Baru saat sorot senter memperlihatkan Pocong Merah utuh, Nicol spontan meneriakkan nama mereka, lalu potong langsung ke kaki yang lari tanpa aba-aba.",
       "face_rest": "scared",
       "arc_blackout": true,
       "outage_lights": {
@@ -1123,13 +1123,13 @@
         "bayu": "phone"
       },
       "iqbal_wide_torch": true,
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "review_note": "Ketegangan di simpang naik dari langkah dan sekilas kain. Reveal Pocong utuh hanya sesaat sebelum teriakan Nicol terakhir. Gerak pelarian dimulai langsung pada potongan berikut.",
       "rescue_quartet": true,
       "panic_split_quartet": true
     },
     {
       "set": "rs_lorong",
-      "card": "KE KIRI, PAPAN TANGGA DARURAT",
+      "card": "",
       "cast": [
         "bayu",
         "suzuki"
@@ -1137,20 +1137,6 @@
       "lines": [],
       "kind": "silent",
       "steps": [
-        {
-          "do": "react",
-          "dur": 0.9,
-          "who": "suzuki",
-          "emo": "scared",
-          "gesture": "shock"
-        },
-        {
-          "do": "react",
-          "dur": 1.15,
-          "who": "bayu",
-          "emo": "scared",
-          "gesture": "shock"
-        },
         {
           "do": "run",
           "dur": 3,
@@ -1192,7 +1178,7 @@
     },
     {
       "set": "rs_lorong",
-      "card": "KE KANAN, PAPAN LORONG SERVIS",
+      "card": "",
       "cast": [
         "iqbal",
         "nicol"
@@ -1254,10 +1240,24 @@
       "outage_lights": {
         "iqbal": "torch"
       },
-      "iqbal_wide_torch": true
+      "iqbal_wide_torch": true,
+      "intro": [
+        {
+          "do": "run",
+          "who": "nicol",
+          "with": [
+            "iqbal"
+          ],
+          "direction": "right",
+          "distance": 380,
+          "dur": 1.05,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ]
     }
   ],
-  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-audio-three",
+  "story_revision": "rescue-crossover-v1-bayu-lobby-panic-immediate-flight",
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 2
