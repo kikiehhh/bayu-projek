@@ -544,5 +544,23 @@
     "ok": true,
     "score": 0.69,
     "cid": "nicol"
+  },
+  "line_f3aa537e06ffa3a1.wav": {
+    "sha": "5dc48c68e56fa8e0",
+    "ok": true,
+    "score": 0.82,
+    "cid": "bayu"
+  },
+  "line_a19074c20d9a7bbc.wav": {
+    "sha": "1da8947c74305796",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_d7ce796919275a0a.wav": {
+    "sha": "33b2bc6dd7a5e633",
+    "ok": true,
+    "score": 1.0,
+    "cid": "nicol"
   }
 }
