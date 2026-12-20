@@ -705,10 +705,6 @@
  },
  "timeline": [
   {
-   "ep": "ep13",
-   "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
-  },
-  {
    "ep": "ep14",
    "event": "Hantu perempuan Gedung Tua muncul dan mengejar Bayu dan Udin."
   },
@@ -863,6 +859,10 @@
   {
    "ep": "ep23",
    "event": "Bayu/Suzuki kiri, Iqbal/Nicol kanan; tidak regroup."
+  },
+  {
+   "ep": "ep24",
+   "event": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah."
   }
  ],
  "running_gags": [
@@ -886,13 +886,13 @@
  ],
  "bayu_channel": {
   "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-  "subs": 43,
+  "subs": 45,
   "live_viewers": [],
   "per_episode": [
    2,
    3
   ],
-  "last_ep": "ep23"
+  "last_ep": "ep24"
  },
  "komplek": {
   "name": "Komplek Gang Kenari",

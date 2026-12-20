@@ -1,6 +1,6 @@
 {
   "id": "ep24",
-  "status": "voiced",
+  "status": "ready",
   "author": "Naskah produksi",
   "title": "ANGKOT NGGAK BISA BELOK DI SINI",
   "yt_title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
@@ -922,8 +922,5 @@
   },
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0,
-  "held_reasons": [
-    "Episode 264.3s kurang dari 300s. Tambah bagian cerita sebelum rilis."
-  ]
+  "thumb_layout": 0
 }

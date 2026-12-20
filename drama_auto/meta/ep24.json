@@ -1,0 +1,27 @@
+{
+  "episode_id": "ep24",
+  "duration_s": 310.673,
+  "title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22 | Bayu Vlog Eps. 22",
+  "description": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah.\n\nKalau kamu di posisi mereka, berani balik untuk temanmu? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
+  "tags": [
+    "Bayu Vlog",
+    "Kos Bu Darmi",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "Pararel Story",
+    "pararel story",
+    "kartun indonesia",
+    "rumah sakit harapan kota",
+    "pencarian udin",
+    "bayu vlog"
+  ],
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "8659db1af66853ccb5cef2e156d6ddf081ebe4a3d940cf775eb3a7c500e2eb30",
+  "voice_identity_lines": 42,
+  "story_revision": "rescue-crossover-v1-bayu-22-reserve-laundry-clues",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "4b0138b9fc6cde6395fa145adca7226acfdbcb957f830fa4974617adb4b869b2"
+}

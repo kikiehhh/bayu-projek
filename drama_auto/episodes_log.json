@@ -823,6 +823,33 @@
       },
       "public_episode": 21,
       "url": "https://youtu.be/NX8SPX-6hZo"
+    },
+    {
+      "id": "ep24",
+      "title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
+      "status": "ready",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "sets": [
+        "rs_lorong",
+        "rs_bangsal",
+        "rs_bangsal",
+        "rs_bangsal",
+        "rs_lorong",
+        "rs_lorong",
+        "rs_bangsal"
+      ],
+      "summary": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah.",
+      "cliffhanger": "",
+      "facts": [],
+      "arc": {
+        "id": "arc_selamatkan_udin",
+        "title": "Pencarian Udin di Rumah Sakit Harapan Kota",
+        "index": 3,
+        "total": 5
+      }
     }
   ]
 }
