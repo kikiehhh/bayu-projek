@@ -1,6 +1,6 @@
 {
   "id": "ep24",
-  "status": "script",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "ANGKOT NGGAK BISA BELOK DI SINI",
   "yt_title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
@@ -318,11 +318,18 @@
       "time": "night",
       "cast": [],
       "set": "rs_bangsal",
-      "card": "",
+      "card": "MALAM ITU...",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
+        {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "MALAM ITU..."
+        },
         {
           "do": "ghost",
           "dur": 1.1,
@@ -758,7 +765,10 @@
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Capai pintu servis dari pintu kuning di arah yang sama. Buat pintu servis berbeda tapi tetap menempel pada dinding, rak bukan fokus cerita. Cue stiker dan panah baru diucapkan setelah terlihat. Saat masuk shot serong, jangan ubah dinding, posisi pintu, lantai atau belokan."
+      "review_note": "Capai pintu servis dari pintu kuning di arah yang sama. Buat pintu servis berbeda tapi tetap menempel pada dinding, rak bukan fokus cerita. Cue stiker dan panah baru diucapkan setelah terlihat. Saat masuk shot serong, jangan ubah dinding, posisi pintu, lantai atau belokan.",
+      "acts": {
+        "bayu": "nyapu"
+      }
     },
     {
       "set": "rs_bangsal",
@@ -917,5 +927,8 @@
   },
   "voice_missing": 0,
   "voice_low_asr": [],
-  "thumb_layout": 0
+  "thumb_layout": 0,
+  "held_reasons": [
+    "sc4 action_mismatch: Action direction states Suzuki reaches for the yellow door handle and opens/closes it, but across the frames Suzuki only stands holding a flashlight without in"
+  ]
 }
