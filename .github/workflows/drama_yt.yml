@@ -168,6 +168,10 @@ jobs:
           MODE: ${{ needs.plan.outputs.mode }}
         run: |
           set -euo pipefail
+          if (( $(date -u +%s) < $(date -u -d '2026-12-21 01:00:00 UTC' +%s) )); then
+            unset GEMINI_API_KEY_10 GEMINI_API_KEY_11
+            echo 'Dua slot Gemini cadangan tidak dipakai sampai 09.00 WITA.'
+          fi
           case "$MODE" in
             plan) python drama_auto_produce.py --plan-only ;;
             selftest) python drama_auto_produce.py --selftest ;;
@@ -251,6 +255,10 @@ jobs:
           EPISODE: ${{ needs.plan.outputs.episode }}
         run: |
           set -euo pipefail
+          if (( $(date -u +%s) < $(date -u -d '2026-12-21 01:00:00 UTC' +%s) )); then
+            unset GEMINI_API_KEY_10 GEMINI_API_KEY_11
+            echo 'Dua slot Gemini cadangan tidak dipakai sampai 09.00 WITA.'
+          fi
           if [ "$MODE" = "rerender" ]; then
             BASE_EPISODE="$EPISODE"
             if [[ "$EPISODE" =~ ^ep[0-9]+_fixed$ ]]; then BASE_EPISODE="${EPISODE%_fixed}"; fi
