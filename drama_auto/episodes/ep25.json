@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -136,19 +136,31 @@
       "rescue_shoe_outside": false,
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "DARI SISI LAIN"
+        },
+        {
           "do": "ghost",
+          "dur": 1.1,
+          "emo": "normal",
           "variant": "kuntilanak",
           "at": "left",
-          "dur": 1.1,
+          "mood": "spooky",
+          "size": 1.3,
           "reactors": []
         },
         {
           "do": "wait",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 1.8
+          "dur": 1.8,
+          "emo": "normal"
         }
       ],
       "arc_blackout": true,
@@ -270,19 +282,31 @@
       "rescue_shoe_outside": false,
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "sfx": "whoosh",
+          "text": "DARI SISI LAIN"
+        },
+        {
           "do": "ghost",
+          "dur": 1.1,
+          "emo": "normal",
           "variant": "sundel_bolong_merah",
           "at": "right",
-          "dur": 1.1,
+          "mood": "spooky",
+          "size": 1.3,
           "reactors": []
         },
         {
           "do": "wait",
-          "dur": 2.4
+          "dur": 2.4,
+          "emo": "normal"
         },
         {
           "do": "wait",
-          "dur": 1.8
+          "dur": 1.8,
+          "emo": "normal"
         }
       ],
       "arc_blackout": true,
@@ -677,19 +701,20 @@
       "steps": [
         {
           "do": "ghost",
+          "dur": 5.8,
+          "emo": "normal",
+          "sfx": "whoosh",
           "variant": "sundel_bolong_merah",
           "at": "center",
-          "dur": 5.8,
           "mood": "spooky",
           "size": 1.11,
-          "emo": "normal",
           "reactors": []
         },
         {
           "do": "caption",
-          "text": "LOKER BESI, SATU SEPATU KIRI",
           "dur": 2.2,
-          "emo": "normal"
+          "emo": "normal",
+          "text": "LOKER BESI, SATU SEPATU KIRI"
         }
       ],
       "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Cutaway pada loker besi tertutup: Sundel Bolong Merah terlihat menjaga loker. Tepat satu sepatu kiri di lantai di dekatnya dari set loker; tidak ada Udin atau sepatu kanan lepas.",
@@ -705,8 +730,7 @@
       "cast": [
         "bayu",
         "suzuki",
-        "iqbal",
-        "nicol"
+        "iqbal"
       ],
       "horror_audio": true,
       "mood": "tense",
@@ -776,7 +800,7 @@
         {
           "who": "iqbal",
           "text": "Bagi dua lagi. Bayu sama Mas Suzuki lari di depan hantunya. Aku sama Bang Nicol buka lokernya. Ketemu di luar.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -820,5 +844,8 @@
     "hook": "KENAPA CUMA ADA SATU SEPATU?"
   },
   "voice_missing": 0,
-  "voice_low_asr": []
+  "voice_low_asr": [],
+  "held_reasons": [
+    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }
