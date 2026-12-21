@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -846,7 +846,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "Episode 265.0s kurang dari 300s. Tambah bagian cerita sebelum rilis."
+    "Episode 265.9s kurang dari 300s. Tambah bagian cerita sebelum rilis."
   ],
   "thumb_layout": 2
 }
