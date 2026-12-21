@@ -210,9 +210,9 @@
     "cid": "iqbal"
   },
   "line_bcc12e292d7df9e6.wav": {
-    "sha": "cc9514739fb5010b",
+    "sha": "cbd90b878cbcfabe",
     "ok": true,
-    "score": 0.95,
+    "score": 0.82,
     "cid": "iqbal"
   },
   "line_c9f4700ad575d1b7.wav": {
@@ -246,7 +246,7 @@
     "cid": "ara_hantu"
   },
   "line_fb23313ab79d0bf8.wav": {
-    "sha": "ca627ac54a217d5c",
+    "sha": "a7b60b8c596bb97f",
     "ok": true,
     "score": 0.81,
     "cid": "ara_hantu"
