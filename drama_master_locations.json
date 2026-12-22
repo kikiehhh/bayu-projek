@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "source": "Existing Gang Kenari bible and approved Bayu long side corridor; hospital loop extension requested 22 Dec 2026",
+  "version": 4,
+  "source": "23 Dec 2026 approved parallel rightward branches, two doors at Pocong junction",
   "maps": {
     "kenari": {
       "name": "Komplek Gang Kenari",
@@ -371,56 +371,59 @@
         "west": {
           "set": "rs_lorong",
           "strip": "west",
-          "width": 5600,
+          "width": 11000,
           "doors": [
             {
               "x": 90,
-              "label": "GUDANG",
-              "to": "morgue_store"
+              "label": "PINTU CABANG KIRI",
+              "to": "lobby"
             },
             {
-              "x": 730,
+              "x": 9150,
               "label": "BANGSAL ANAK",
               "to": "ward"
             },
             {
-              "x": 4350,
-              "label": "TANGGA DARURAT",
-              "to": "lobby"
+              "x": 10590,
+              "label": "GUDANG JENAZAH",
+              "to": "morgue_store"
             }
           ],
           "lockers": [
             {
-              "x": 2660,
+              "x": 2620,
               "label": "LOKER 1",
-              "id": "ordinary_1"
+              "id": "ordinary_1",
+              "height": "wardrobe"
             },
             {
-              "x": 1950,
+              "x": 3350,
               "label": "LOKER 2",
-              "id": "ordinary_2"
+              "id": "ordinary_2",
+              "height": "wardrobe"
             },
             {
-              "x": 4130,
+              "x": 5530,
               "label": "LOKER 3",
-              "id": "ordinary_3"
+              "id": "ordinary_3",
+              "height": "wardrobe"
             }
           ],
           "windows": [
             {
-              "x": 4580,
-              "right": 5030,
+              "x": 5980,
+              "right": 6430,
               "top": 330,
               "bottom": 574,
               "id": "honde_window"
             }
           ],
           "key_tray": {
-            "x": 5185,
+            "x": 6585,
             "y": 710
           },
-          "wall_corner": 5500,
-          "note": "V9: three ordinary lockers are not room doors. Warehouse/bangsal/lobby exits remain fixed; Honde passes outside the window only. Same exact west artwork as Bayu22."
+          "wall_corner": 6900,
+          "note": "V11: all rescue groups travel rightward from branching entrance; tall corridor wardrobe lockers, fixed Honde window, fixed bump column and tray; continue rightward to ward and morgue."
         },
         "east": {
           "set": "rs_lorong",
@@ -652,11 +655,19 @@
         "lobby"
       ],
       "orientation": {
-        "west": "walk left from lobby; x decreases toward Gudang Jenazah",
-        "east": "walk right from lobby; x increases toward Gudang Jenazah",
+        "west": "Left entrance at the Pocong corridor fork; both teams approach and travel screen-right, increasing x on their parallel branches, then reunite at the same morgue.",
+        "east": "Right entrance at the same fork; Nicol/Iqbal continue screen-right, increasing x toward the same morgue.",
         "stock": "walk right from lobby; x increases from IGD to Gudang Medis; return left to lobby"
       },
-      "blackout": true
+      "blackout": true,
+      "fork": {
+        "set": "rs_lorong",
+        "approach": "right",
+        "left_door": "west",
+        "right_door": "east",
+        "after_entry": "right",
+        "reunion": "morgue_store"
+      }
     },
     "kota": {
       "name": "Lokasi kota terdaftar (aset lama, belum satu denah fisik)",
