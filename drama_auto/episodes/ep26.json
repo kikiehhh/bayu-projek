@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": true,
-  "story_revision": "rescue-crossover-v5-finale-shared-master-return-and-shoe",
+  "story_revision": "rescue-crossover-v6-finale-parallel-rightward-return-left-shoe",
   "events": [],
   "memory": [],
   "facts": [],
@@ -170,20 +170,20 @@
             "bayu"
           ],
           "to": "master_group_lobby_west",
-          "dur": 2.3,
+          "dur": 5.0,
           "emo": "worried"
         }
       ],
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0,
-        "end_offset": 1000,
+        "offset": 8900,
+        "end_offset": 6200,
         "follow": "suzuki"
       },
       "pos": {
-        "bayu": 250,
-        "suzuki": 740
+        "bayu": 1190,
+        "suzuki": 1680
       },
       "cast": [
         "bayu",
@@ -197,7 +197,7 @@
         "bayu": "phone"
       },
       "card": "JALUR BARAT MENUJU LOBI",
-      "action": "Keduanya keluar dari gudang ke sayap barat, bergerak ke kanan menuju lobi. Latar master bergeser ke kanan 1000px, langkah serempak sejauh 350px di layar."
+      "action": "Keduanya kembali ke kiri lewat lorong Bayu yang sama menuju pintu cabang di lobi; posisi dunia menyambung dan latar panjang bergeser."
     },
     {
       "set": "rs_lorong",
@@ -214,20 +214,20 @@
             "bayu"
           ],
           "to": "master_group_lobby_west",
-          "dur": 2.3,
+          "dur": 5.0,
           "emo": "worried"
         }
       ],
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 700,
-        "end_offset": 1700,
+        "offset": 6000,
+        "end_offset": 3000,
         "follow": "suzuki"
       },
       "pos": {
-        "bayu": 900,
-        "suzuki": 1390
+        "bayu": 1040,
+        "suzuki": 1530
       },
       "cast": [
         "bayu",
@@ -241,7 +241,7 @@
         "bayu": "phone"
       },
       "card": "",
-      "action": "Meneruskan koordinat yang sama; kamera di-reframe agar jalur ke lobi terlihat. Pasangan tetap bergerak ke kanan."
+      "action": "Keduanya kembali ke kiri lewat lorong Bayu yang sama menuju pintu cabang di lobi; posisi dunia menyambung dan latar panjang bergeser."
     },
     {
       "set": "rs_lorong",
@@ -257,9 +257,9 @@
           "with": [
             "bayu"
           ],
-          "direction": "right",
-          "distance": 950,
-          "dur": 2.2,
+          "direction": "left",
+          "distance": 1450,
+          "dur": 2.8,
           "emo": "scared",
           "sfx": "run_steps"
         }
@@ -267,11 +267,13 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 2000
+        "offset": 2800,
+        "end_offset": 0,
+        "follow": "suzuki"
       },
       "pos": {
-        "bayu": 950,
-        "suzuki": 1440
+        "bayu": 890,
+        "suzuki": 1380
       },
       "cast": [
         "bayu",
@@ -285,7 +287,7 @@
         "bayu": "phone"
       },
       "card": "",
-      "action": "Berangkat dari posisi akhir langkah sebelumnya menuju pintu darurat/lobi di x4350. Mereka benar-benar berlari keluar sisi kanan frame dan masuk lobi dari kiri. Tidak bolak-balik ke gudang."
+      "action": "Berlari ke kiri menuju pintu cabang kiri di dekat awal lorong lalu masuk lobi; semua keluar frame, tidak teleport."
     },
     {
       "kind": "silent",
@@ -299,7 +301,7 @@
       "horror_audio": true,
       "mood": "tense",
       "run_continuation": true,
-      "action": "Dari jalur barat yang sama, pasangan masuk lobi dari kiri dan berhenti dekat jalur keluar kanan. Mereka menunggu; tidak kembali ke loker.",
+      "action": "Masuk lobi dari kanan setelah kembali melalui cabang kiri; mereka menunggu di jalur keluar, tidak kembali ke gudang.",
       "steps": [
         {
           "do": "react",
