@@ -1,12 +1,12 @@
 {
   "id": "ep24",
-  "status": "ready",
+  "status": "script",
   "author": "Naskah produksi",
-  "title": "ANGKOT NGGAK BISA BELOK DI SINI",
-  "yt_title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
+  "title": "KUNCI ANGKOT HILANG DI LORONG GELAP",
+  "yt_title": "Kunci Angkot Hilang di Lorong Gelap",
   "thumb_text": "ANGKOT NGGAK BISA BELOK DI SINI",
-  "description": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah.",
-  "summary": "Bayu dan Suzuki ambil jalur laundry setelah dikejar Pocong Merah.",
+  "description": "Bayu dan Suzuki mencari jalan menyusul Iqbal dan Nicol di jalur laundry, menemukan Tuyul dekat kunci yang hilang, memeriksa dua pintu dan membalas ketukan dari balik dinding.",
+  "summary": "Bayu dan Suzuki mencari jalan menyusul Iqbal dan Nicol di jalur laundry, menemukan Tuyul dekat kunci yang hilang, memeriksa dua pintu dan membalas ketukan dari balik dinding.",
   "recap": "MENCARI UDIN DI RUMAH SAKIT HARAPAN KOTA",
   "cold_open": true,
   "tags": [
@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-22-two-doors-coherent",
+  "story_revision": "rescue-crossover-v2-bayu22-dialog-pacing-lit-tuyul-two-wall-doors",
   "events": [],
   "memory": [],
   "facts": [],
@@ -44,7 +44,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, bentar. Gue denger Iqbal dari kanan. Kita tadi lari ke kiri.",
+          "text": "Mas, bentar. Tadi gue sempat denger Iqbal dari kanan. Kita larinya ke kiri.",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Bayu Jakarta; gugup ditahan, pelan. Berhenti di titik pertama, ujung 'kiri' tetap utuh dan jangan naik sep",
           "gesture": "explain",
           "emo": "scared",
@@ -72,7 +72,7 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.55,
+              "dur": 1.3,
               "emo": "worried",
               "sfx": "quiet_pipe_drips"
             },
@@ -80,7 +80,7 @@
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.75,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
@@ -117,7 +117,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Iya. Makanya jangan jalan dulu. Bâ’na lihat bawah, engkok lihat atas.",
+          "text": "Jangan jalan dulu, Cong. Bâ’na lihat bawah, engkok lihat atas.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -136,8 +136,18 @@
           "exit": false
         },
         {
+          "who": "bayu",
+          "text": "Kalau gue teriak, nanti yang nyamperin belum tentu Iqbal. Kita cari tanda jalannya aja.",
+          "dir": "Natural, percakapan Jakarta, takut tertahan, jelas; tidak membaca datar.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
           "who": "suzuki",
-          "text": "Kalau kau balik sekarang, Pocong Merah bisa ikut. Kita cari sambungan, bukan asal lawan arus.",
+          "text": "Kalau bâ’na balik sekarang, Pocong Merah bisa ikut. Kita cari jalur lain, jangan asal nekat.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -189,14 +199,14 @@
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.85,
+              "dur": 1.3,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "suzuki",
               "gesture": "think_r",
-              "dur": 2.25,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
@@ -240,7 +250,7 @@
             {
               "do": "react",
               "who": "suzuki",
-              "dur": 1.85,
+              "dur": 1.3,
               "emo": "worried",
               "gesture": "think_r"
             }
@@ -258,7 +268,7 @@
         },
         {
           "who": "bayu",
-          "text": "Jangan bilang kunci cadangannya ada di dalam angkot.",
+          "text": "Mas, jangan bilang kunci cadangannya malah ada di dalam angkot.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -268,9 +278,19 @@
         },
         {
           "who": "suzuki",
-          "text": "Aku nggak akan bilang. Bâ’na sudah nebak dengan tepat.",
+          "text": "Cadangannya di angkot, Cong. Yang tadi di kantong engkok malah nggak bunyi lagi.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Cong, kalau di depan ada bunyi kunci, jangan langsung maju. Senter dulu ke bawah ranjang, baru lihat dari sini.",
+          "dir": "Natural, logat Suzuki sesuai suara terkunci, tenang tetapi waspada.",
+          "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
@@ -290,14 +310,14 @@
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.5,
+              "dur": 1.3,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.8,
+              "dur": 1.3,
               "emo": "worried",
               "sfx": "rattle"
             }
@@ -316,45 +336,44 @@
     {
       "kind": "silent",
       "time": "night",
-      "cast": [],
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
       "set": "rs_bangsal",
-      "card": "MALAM ITU...",
+      "card": "",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
         {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "MALAM ITU..."
-        },
-        {
           "do": "ghost",
-          "dur": 1.1,
+          "dur": 2.7,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
           "mood": "spooky",
-          "size": 1.3,
+          "size": 1,
           "reactors": []
         },
         {
           "do": "wait",
-          "dur": 0.85,
-          "emo": "normal"
-        },
-        {
-          "do": "wait",
-          "dur": 0.7,
+          "dur": 0.65,
           "emo": "normal"
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Cutaway satu Tuyul di sisi ranjang dekat gantungan kunci, bukan Pocong Merah. Bayu dan Suzuki tetap berada di jalur laundry, di luar bingkai cutaway.",
+      "action": "Wide menyambung bangsal: Bayu di kiri, Suzuki di tengah memegang senter ke kanan. Tuyul terlihat di area yang disorot, dekat kaki ranjang. Tidak ada lampu gedung, Pocong Merah, atau tim lain. Kunci yang terdengar tadi berada dekat Tuyul. Jangan buat Tuyul menghilang sebelum Bayu melihatnya.",
       "arc_blackout": true,
-      "outage_lights": {},
-      "face_rest": "scared"
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "scared",
+      "pos": {
+        "bayu": 510,
+        "suzuki": 950
+      },
+      "review_wide_camera": true
     },
     {
       "set": "rs_bangsal",
@@ -369,7 +388,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, jangan dikejar. Itu kunci angkot di tangannya.",
+          "text": "Mas, jangan dikejar. Tuh, ada kunci angkot dekat kakinya.",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Bayu takut tertahan; tiga potongan utuh, bukan patah di tengah kata. Jaga logat Jakarta hingga 'dia'.",
           "gesture": "explain",
           "emo": "scared",
@@ -388,7 +407,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Dek, kunci itu buat pulang, bukan buat jajan. Kembalikan, nanti engkok kasih gantungan luarnya.",
+          "text": "Dek, itu kunci engkok. Boleh engkok ambil? Gantungan yang bunyi itu buat kamu aja.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
@@ -408,7 +427,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas, ngomongnya pelan. Dia kayak lagi ngeliat siapa di antara kita yang bisa dipercaya.",
+          "text": "Mas, pelan. Dia ngeliatin kita terus. Gue taruh gantungannya di lantai, ya.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "scared",
@@ -437,14 +456,14 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "clasp",
-              "dur": 2.5,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
         },
         {
           "who": "suzuki",
-          "text": "Tuh, kuncinya didorong keluar. Bâ’na ambil, engkok tunggu di sini.",
+          "text": "Tuh, dia mundur dari kuncinya. Bâ’na ambil, engkok tunggu di sini.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
@@ -456,24 +475,34 @@
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.65,
+              "dur": 1.3,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "suzuki",
               "gesture": "think_r",
-              "dur": 2.45,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
         },
         {
           "who": "bayu",
-          "text": "Nah, makasih. Ini nggak bakal masuk konten. Paling kusimpan buat cerita pas udah di rumah.",
+          "text": "Makasih, Dek. Mas, udah, nggak usah kita ganggu dia lagi.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Engkok cek lagi kantongnya. Kunci ini penting buat pulang nanti. Tapi Udin tetap harus kita cari.",
+          "dir": "Natural, logat Suzuki sesuai suara terkunci, tenang tetapi waspada.",
+          "gesture": "explain",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -489,7 +518,7 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Potong semula ke Bayu dan Suzuki dekat ranjang. Suzuki merunduk untuk melihat sumber bunyi; Bayu menyorot ke bawah. Gunakan shot Tuyul sebelum ini sebagai sumber gerakan; jangan munculkan Pocong atau pasangan kanan.",
+      "action": "Kembali ke dua karakter di bangsal yang sama dekat ranjang. Suzuki dan Bayu melihat ke sisi Tuyul yang sudah mundur. Bayu mengembalikan kunci ke kantong, Suzuki berjaga dengan senter. Jangan munculkan Pocong atau pasangan kanan.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -528,7 +557,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Dengar dulu. Yang merah tadi berat. Yang ini diam aja. Jangan dikira semua hantu bunyinya sama.",
+          "text": "Bentar, Cong. Dengar dulu. Tadi Pocong Merah lompatnya berat. Yang ini nggak ada bunyi langkah.",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
@@ -550,15 +579,16 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.8,
+              "dur": 1.1,
               "emo": "worried"
             },
             {
-              "do": "react",
-              "who": "bayu",
-              "gesture": "phone_low",
-              "dur": 2.35,
-              "emo": "worried"
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "suzuki",
+              "label": "rs-right-middle",
+              "dur": 2.5,
+              "sfx": "hall_door_open_recorded"
             }
           ]
         },
@@ -574,7 +604,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Di jalan juga begitu. Ada yang klakson dulu, ada yang langsung nyelonong. Kita tunggu yang ini lewat.",
+          "text": "Jangan buru-buru. Cek dulu kainnya nyangkut di mana. Kalau aman, kita terus.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -587,6 +617,16 @@
               "dur": 2.15
             }
           ]
+        },
+        {
+          "who": "bayu",
+          "text": "Gue perhatiin dari tadi ada angin dari atas, Mas. Pintunya diam, tapi kainnya goyang-goyang sendiri.",
+          "dir": "Natural, percakapan Jakarta, takut tertahan, jelas; tidak membaca datar.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "suzuki",
@@ -607,7 +647,12 @@
       },
       "face_rest": "worried",
       "review_note": "Tunjukkan rute fisiknya sebelum cut: jalan, berhenti tepat di gagang, buka pada engsel, ruang kosong kebaca, tutup, jalan. Pakai bentuk lorong yang sama dari shot samping dan sudut serong; tidak pakai footage Bayu 21 atau Honde. Jeda kosong maksimum satu ketukan; jangan sembunyikan gerak tangan.",
-      "approved_reference": "lorong-panjang-bayu-suzuki"
+      "approved_reference": "lorong-panjang-bayu-suzuki",
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 600,
+        "suzuki": 1150
+      }
     },
     {
       "set": "rs_lorong",
@@ -634,6 +679,23 @@
               "do": "wait",
               "dur": 0.65
             }
+          ],
+          "before": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "point_r",
+              "dur": 1,
+              "emo": "worried"
+            },
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "suzuki",
+              "label": "rs-right-near",
+              "dur": 2.5,
+              "sfx": "hall_door_open_recorded"
+            }
           ]
         },
         {
@@ -650,14 +712,14 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.75,
+              "dur": 1.3,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.3,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
@@ -676,14 +738,7 @@
               "do": "react",
               "who": "bayu",
               "gesture": "phone_low",
-              "dur": 2.6,
-              "emo": "worried"
-            },
-            {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "think_r",
-              "dur": 2.5,
+              "dur": 1.1,
               "emo": "worried"
             }
           ]
@@ -699,27 +754,23 @@
           "exit": false,
           "after": [
             {
-              "do": "walk",
-              "who": "suzuki",
-              "to": "center",
-              "dur": 1.4,
-              "emo": "worried"
-            },
-            {
               "do": "react",
               "who": "suzuki",
               "gesture": "think_r",
-              "dur": 1.25,
+              "dur": 1.2,
               "emo": "worried"
-            },
-            {
-              "do": "react",
-              "who": "suzuki",
-              "dur": 1.55,
-              "emo": "worried",
-              "gesture": "think_r"
             }
           ]
+        },
+        {
+          "who": "bayu",
+          "text": "Kalau Iqbal lewat sini juga, mungkin dia lihat stiker yang sama. Jangan kita geser lemari dulu; nanti malah nutup jalur.",
+          "dir": "Natural, percakapan Jakarta, takut tertahan, jelas; tidak membaca datar.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "bayu",
@@ -733,7 +784,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Funkot engkok kencang kalau penumpangnya naik. Kalau penumpangnya hantu, ya turun gratis.",
+          "text": "Lha, kalau engkok nyetel funkot sekarang, satu rumah sakit ikut nyamperin. Pelan-pelan aja, Cong.",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "scared",
@@ -768,6 +819,11 @@
       "review_note": "Capai pintu servis dari pintu kuning di arah yang sama. Buat pintu servis berbeda tapi tetap menempel pada dinding, rak bukan fokus cerita. Cue stiker dan panah baru diucapkan setelah terlihat. Saat masuk shot serong, jangan ubah dinding, posisi pintu, lantai atau belokan.",
       "acts": {
         "bayu": "nyapu"
+      },
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 800,
+        "suzuki": 1210
       }
     },
     {
@@ -819,14 +875,14 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "think_r",
-              "dur": 2.6,
+              "dur": 1.3,
               "emo": "worried"
             },
             {
               "do": "react",
               "who": "bayu",
               "gesture": "clasp",
-              "dur": 2.5,
+              "dur": 1.3,
               "emo": "worried",
               "sfx": "quiet_knocks"
             }
@@ -855,12 +911,22 @@
             {
               "do": "react",
               "who": "bayu",
-              "dur": 2.2,
+              "dur": 1.3,
               "emo": "worried",
               "gesture": "point_r",
               "sfx": "quiet_knocks"
             }
           ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Engkok di samping kusen, Cong. Bâ’na jangan berdiri di depan pintunya. Kalau ada yang nyaut, kita bisa mundur bareng.",
+          "dir": "Natural, logat Suzuki sesuai suara terkunci, tenang tetapi waspada.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
         },
         {
           "who": "suzuki",
@@ -883,7 +949,7 @@
               "do": "react",
               "who": "suzuki",
               "gesture": "point_r",
-              "dur": 2.35,
+              "dur": 1.3,
               "emo": "worried"
             }
           ]
@@ -900,7 +966,7 @@
         },
         {
           "who": "bayu",
-          "text": "Ayo, Mas. Jawabnya pakai ketukan aja. Jangan buka pintu dulu.",
+          "text": "Mas, kita tunggu satu jawaban lagi. Jangan buka pintunya dulu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -922,10 +988,8 @@
   "short": {
     "scene": 3,
     "from_line": 0,
-    "to_line": 7,
+    "to_line": 8,
     "hook": "SIAPA YANG BAWA KUNCI ANGKOT?"
   },
-  "voice_missing": 0,
-  "voice_low_asr": [],
   "thumb_layout": 0
 }
