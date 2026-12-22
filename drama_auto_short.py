@@ -16,43 +16,75 @@ def _global_index(ep: dict, scene: int, line: int) -> int:
     return sum(len(s.get("lines") or []) for s in ep["scenes"][:scene]) + line
 
 
-def pick_window(ep: dict, marks: dict, max_s: float = 63.0, min_s: float = 57.0):
-    """Prefer a complete exchange around the chosen hook, leaving the payoff out."""
-    lines = marks["lines"]
-    if not lines:
-        raise ValueError("No dialogue timestamps for Short")
-    sh = ep.get("short") or {}
-    scenes = ep["scenes"]
-    dialogue = [i for i, scene in enumerate(scenes) if scene.get("lines")]
-    stop = len(lines)
-    if len(dialogue) > 1 and dialogue[-1] == len(scenes) - 1:
-        cutoff = _global_index(ep, dialogue[-1], 0)
-        if 0 < cutoff < stop and lines[cutoff-1]["t1"] >= min_s:
-            stop = cutoff
-    si = sh.get("scene", -1)
-    if not isinstance(si, int) or not 0 <= si < len(scenes):
-        si = max(dialogue[:-1] or dialogue, key=lambda i: len(scenes[i]["lines"])) if dialogue else 0
-    anchor = _global_index(ep, si, int(sh.get("from_line", 0)))
-    if not 0 <= anchor < stop:
-        anchor = stop // 2
-    end = min(stop-1, max(anchor, _global_index(ep, si, int(sh.get("to_line", 0)))))
-    target = (min_s + max_s) / 2
-    choices = []
-    for i in range(stop):
-        start = max(0., lines[i]["t0"] - .45, lines[i-1]["t1"] if i else 0.)
-        for j in range(i, stop):
-            finish = min(marks["total"], lines[j]["t1"] + .65,
-                         lines[j+1]["t0"] if j+1 < len(lines) else marks["total"])
-            dur = finish - start
-            if dur > max_s:
-                break
-            if dur >= min_s:
-                gap = max(i-end, anchor-j, 0)
-                score = (gap, not i <= anchor <= j, abs(dur-target), abs(j-end))
-                choices.append((score,start,finish))
-    if not choices:
-        raise ValueError(f"No complete dialogue fits the {min_s:g}–{max_s:g}s Short")
-    return min(choices)[1:]
+def _climax_score(scene):
+    """A candidate must have a specific event, not idle corridor dialogue."""
+    steps=list(scene.get("steps") or [])
+    for line in scene.get("lines") or []:
+        steps+=list(line.get("before") or [])+list(line.get("after") or [])
+    score=sum(6 if x.get("do")=="ghost" else 3 if x.get("do")=="run" else 2 if x.get("emo") in ("shock","happy","scared") else 0
+              for x in steps if isinstance(x,dict))
+    action=" ".join(str(scene.get(k,"")) for k in ("action","card","review_note")).lower()
+    speech=" ".join(str(l.get("text","")) for l in scene.get("lines",[])).lower()
+    for term in ("jumpscare","tuyul","pocong","kuntilanak","menjerit","kejar","kabur","jatuh","ngesot","tertawa","lawak","komedi","punchline","hentakan","reaksi panik","celetuk"):
+        if term in action:score+=3
+        if term in speech:score+=1
+    return score
+
+
+def pick_window(ep: dict, marks: dict, max_s: float = 59.0, min_s: float = 8.0):
+    """Retain trigger + climax + reaction. Never pad to a minute with idle filler."""
+    lines=marks.get("lines",[])
+    scenes=ep.get("scenes",[])
+    if not lines or not scenes:raise ValueError("No dialogue/scene timestamps")
+    actual=marks.get("scenes") or []
+    bounds={}
+    for x in actual:
+        if isinstance(x,dict) and isinstance(x.get("si"),int):
+            t0,t1=float(x["t0"]),float(x["t1"])
+            if not 0<=t0<t1<=float(marks["total"])+.2:raise ValueError("Invalid scene timestamps")
+            bounds[x["si"]]=(t0,t1)
+    if len(bounds)!=len(scenes):
+        raise ValueError("Exact compiled scene marks required to include full visual payoff")
+    sh=ep.get("short") or {}
+    si=sh.get("scene")
+    authored=isinstance(si,int) and 0<=si<len(scenes)
+    if authored:
+        ei=sh.get("payoff_scene",si)
+        if not isinstance(ei,int) or not si<=ei<len(scenes):raise ValueError("Invalid payoff scene")
+        if "payoff_scene" not in sh:
+            # If a silent visual climax is directly adjacent to the selected exchange,
+            # include it and at least the first reaction rather than using dialogue alone.
+            if si>0 and not scenes[si-1].get("lines") and _climax_score(scenes[si-1])>=6:
+                si-=1
+            elif ei+1<len(scenes) and not scenes[ei+1].get("lines") and _climax_score(scenes[ei+1])>=6:
+                ei+=1
+                if ei+1<len(scenes) and scenes[ei+1].get("lines"):ei+=1
+        if max(_climax_score(scenes[j]) for j in range(si,ei+1))<3:
+            authored=False
+    if not authored:
+        scores=[_climax_score(sc) for sc in scenes]
+        si=max(range(len(scores)),key=lambda i:scores[i])
+        if scores[si]<3:raise ValueError("No clearly marked scary/funny climax; hold Short")
+        ei=si
+        if not scenes[si].get("lines") and si>0:si-=1
+        if ei+1<len(scenes) and scenes[ei+1].get("lines"):ei+=1
+    start=bounds[si][0]
+    finish=bounds[ei][1]
+    # Honour explicitly nominated lines only when that scene is not the silent climax.
+    if authored and si==sh.get("scene") and scenes[si].get("lines"):
+        n=int(sh.get("from_line",0))
+        if not 0<=n<len(scenes[si]["lines"]):raise ValueError("Invalid Short start line")
+        start=max(start,lines[_global_index(ep,si,n)]["t0"]-.35)
+    if scenes[ei].get("lines"):
+        endline=int(sh.get("payoff_line",sh.get("to_line",0))) if authored and (ei==sh.get("payoff_scene") or ei==sh.get("scene")) else 0
+        if not 0<=endline<len(scenes[ei]["lines"]):raise ValueError("Invalid payoff line")
+        j=_global_index(ep,ei,endline)
+        stop=lines[j]["t1"]
+        # Keep the complete reaction and any silent action after it, until the following line or scene end.
+        finish=min(bounds[ei][1],lines[j+1]["t0"] if j+1<len(lines) else bounds[ei][1],stop+1.1)
+        if sh.get("include_scene_end") is True and authored:finish=bounds[ei][1]
+    if not min_s<=finish-start<=max_s:raise ValueError(f"Complete trigger/climax/reaction does not fit {min_s:g}–{max_s:g}s; hold Short")
+    return start,finish
 
 
 def _wrap_hook(hook: str) -> tuple[int, list[str]]:
@@ -109,4 +141,5 @@ def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log
     if r.returncode or not out.exists():
         raise RuntimeError("short cut failed: " + r.stderr[-300:])
     log(f"  short {out.name}: {t0:.1f}-{t1:.1f}s ({dur:.1f}s) hook={hook!r}")
-    return dict(start=round(t0, 2), end=round(t1, 2), duration=round(dur, 1), hook=hook, layout="safe-rows-v1")
+    return dict(start=round(t0, 2), end=round(t1, 2), duration=round(dur, 1), hook=hook, layout="safe-rows-v1",selection="complete-climax-reaction-v2")
+
