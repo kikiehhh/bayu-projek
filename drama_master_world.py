@@ -109,7 +109,7 @@ def camera_offset(w,S,t,actor_x):
 @lru_cache(maxsize=3)
 def hospital_strip(wing):
     # Same wall, ceiling, tile, door geometry as the accepted side-on Bayu asset.
-    if wing not in ("west","east","stock"):raise ValueError("Unknown hospital wing")
+    if wing not in ("west","east","stock","fork"):raise ValueError("Unknown hospital wing")
     loc=location("hospital",wing)
     if wing=="west":
         from drama_side_hall import plate,tray,TRAY_WORLD_X
@@ -136,6 +136,17 @@ def hospital_strip(wing):
         d.text((x+102,266),label,fill="#242c29",anchor="mm",font=ImageFont.load_default(size=15))
         if entry["to"]=="morgue_store" or (wing=="west" and x==730):
             d.polygon([(x-28,400),(x-23,412),(x-10,412),(x-20,420),(x-16,433),(x-28,425),(x-40,433),(x-36,420),(x-46,412),(x-33,412)],fill="#639ac5",outline="#326084")
+    if wing=="east":
+        d.rectangle((1000,215,1270,254),fill="#aeb9b0",outline="#293d36",width=3)
+        d.text((1135,234),"LORONG SERVIS",font=ImageFont.load_default(size=21),fill="#263b31",anchor="mm")
+    if wing=="fork":
+        # Open portals into the two right-running branches. Door labels stay readable.
+        for entry in loc["doors"]:
+            x=entry["x"]
+            d.rectangle((x,294,x+300,758),fill="#202f31",outline="#25282a",width=5)
+            d.polygon([(x,294),(x+58,310),(x+58,742),(x,758)],fill="#66747a",outline="#25282a",width=4)
+            d.rectangle((x+270,310,x+291,741),fill="#36494b")
+        return im
     from drama_master_props import dress
     dress(im,wing,W,loc["doors"])
     return im
@@ -160,6 +171,8 @@ def view(w,offset,size=(1920,1080),time=None):
         tx=TRAY_WORLD_X-x
         if -125<tx<VIEW+125:tray(crop,tx)
         return crop.resize(size,Image.Resampling.BILINEAR)
+    if loc["strip"]=="fork":
+        return hospital_strip("fork").crop((x,0,x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
     if loc["strip"]=="stock":
         from drama_master_props import animate_drip
         crop=hospital_strip("stock").crop((x,0,x+VIEW,1080))
