@@ -191,6 +191,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         scenes.append(dict(kind="card", bg=first["set"], grade="night" if first.get("time") == "night" else None, dur=3.6,
                            text=ep["recap"].upper()[:60], music=first_track or None))
     for si, sc in enumerate(ep["scenes"]):
+        ST.CUR_MASTER[0]=sc.get("world")
         silent = sc.get("kind") == "silent"
         flashes = {}
         if "flashlight_only" in sc:
@@ -217,7 +218,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                           and all(st.get("do") == "run" and st.get("direction") == "left"
                                   and st.get("pursuit") == "pocong_merah" for st in sc["steps"]))
         # Continuous same-lorong cut: no generated 'Malam Itu' card interrupting the pursuit.
-        if silent and not tracked_group and not panic_hard_cut and not sc.get("side_hall"):
+        master_cont=bool(sc.get("world") and sc.get("run_continuation") and isinstance(sc.get("pos"),dict))
+        if silent and not master_cont and not tracked_group and not panic_hard_cut and not sc.get("side_hall"):
             import drama_rig as R
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
@@ -247,7 +249,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 w = st.get("who")
                 if w in pos and w not in seen:
                     seen.add(w)
-                    if st.get("do") == "walk":
+                    if st.get("do") == "walk" and not (master_cont and str(st.get("to","")).startswith("master_group_")):
                         entering.add(w)
                         if st.get("to") not in ("off_left", "off_right"):
                             sil_tgt[w] = ST.resolve_x(st.get("to"), pos)
@@ -465,6 +467,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if quartet or sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
             beats = [("cam", "wide") if b[0] == "cam" else
                      (b[0], b[1], b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in beats]
+        if sc.get("world") and sc.get("review_wide_camera"):
+            beats=[("cam","wide") if b[0]=="cam" else (b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
         if sc.get("side_hall"):
             hall=sc["side_hall"]
@@ -529,6 +533,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             actors["udin"].update(x=1071.0,y=906.0,pose="sit",gesture="idle",prop=None)
             scn["beats"]=[("cam","wide") if b[0]=="cam" else (b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in scn["beats"]]
             scn["rescue_recovery"]=True
+        if "ara_hantu" in actors and (ep.get("arc") or {}).get("id")=="arc_selamatkan_udin":
+            actor=actors["ara_hantu"]
+            actor["scale"]=float(actor.get("scale") or 1.0)*.45
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:
