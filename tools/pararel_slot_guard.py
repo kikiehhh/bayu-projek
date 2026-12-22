@@ -9,8 +9,8 @@ import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 WITA=timezone(timedelta(hours=8))
-ANCHOR=date(2026,12,21)
-TEXT="Episode baru Pararel Story pukul 19.00 WITA. Bayu dan Nicol tayang bergantian, satu episode per hari. Jadwal bisa bergeser kalau episode belum siap."
+ANCHOR=date(2026,12,22)
+TEXT="Episode baru Pararel Story pukul 06.00 WITA. Bayu dan Nicol tayang bergantian, satu episode per hari. Jadwal bisa bergeser kalau episode belum siap."
 
 def owner_slot(day):
     elapsed=(day-ANCHOR).days
@@ -20,9 +20,9 @@ def lane(series,now,episode):
     if owner_slot(now.date()) != series:
         return "skip"
     clock=now.time()
-    if not episode.startswith("short") and time(14,0) <= clock < time(18,45):
+    if not episode.startswith("short") and time(1,0) <= clock < time(5,45):
         return "full"
-    if time(19,0)<=clock<time(23,31):
+    if time(6,0)<=clock<time(10,1):
         return "reconcile"
     return "skip"
 
@@ -40,9 +40,9 @@ def main():
         return 0
     os.environ["GATED"]="true"
     if what=="reconcile":
-        os.environ["EPISODE"]=requested if requested.startswith("short") and now.time()>=time(19,30) else ""
-        # Force the normal short-only path. No new full upload after 19:00.
-        if now.time()<time(19,30):
+        os.environ["EPISODE"]=requested if requested.startswith("short") and now.time()>=time(6,30) else ""
+        # Force the normal short-only path. No new full upload after 06:00.
+        if now.time()<time(6,30):
             pub_path=Path("drama_auto/published.json")
             pub=json.loads(pub_path.read_text())
             verified=drama_publish.reconcile_scheduled(pub)
