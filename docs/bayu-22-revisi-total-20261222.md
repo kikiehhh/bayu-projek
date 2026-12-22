@@ -3,6 +3,7 @@
 42 dialog. Draf produksi, belum lolos review render. Kunci utama Suzuki diambil Tuyul dan dibawa lari; kunci kembali sebelum episode berikutnya.
 
 ## 1. CABANG KIRI DARI TANGGA DARURAT
+Pembuka: Bayu dan Suzuki masih berlari bersama dari kanan ke kiri, kaki bergerak dan posisi bergeser selama 2,2 detik. Lanjutkan arah dari akhir Bayu 21. Mereka berhenti di depan pintu tangga darurat, tarik napas sebentar, baru mulai dialog. Bukan ulang footage atau langsung berdiri.
 Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki berdiri di dekat pintu, tangannya terlihat meraih gagang, menutup daun pintu dari posisi yang sama, lalu melepaskan gagang; Bayu menyapu ubin dengan HP. Tidak ada gerak pintu sendiri atau potongan sebelum aksi selesai. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.
 
 - Bayu: Mas, tunggu. Gue nggak lihat Bang Nicol sama Iqbal. Tadi mereka lari ke mana?
