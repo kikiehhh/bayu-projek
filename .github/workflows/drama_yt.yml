@@ -8,6 +8,12 @@ name: Bayu Vlog - Kos Bu Darmi (Pararel Story)
 # menghidupkan lagi rantai yang mati/macet. Semua jalan di GitHub tanpa box/Loki.
 on:
   schedule:
+    - cron: "10 17 * * *"  # 01:10 WITA: prepare 06:00 full release
+    - cron: "45 20 * * *"  # 04:45 WITA: pre-schedule retry
+    - cron: "30 21 * * *"  # 05:30 WITA: last pre-schedule retry
+    - cron: "0 22 * * *"   # 06:00 WITA: reconcile full release
+    - cron: "35 22 * * *"  # 06:35 WITA: short slot
+    - cron: "15 23 * * *"  # 07:15 WITA: reconcile / short retry
     - cron: "45 9 * * *"  # 17:45 WITA, cadangan penjadwalan 19.00
     # t871u jadwal Pararel Story: 06:00 WITA episode Bayu, 06:30 WITA Short-nya. (19:00/19:30 = Nicol, repo lain.)
     - cron: "10 6 * * *"  # Slot Pararel WITA
