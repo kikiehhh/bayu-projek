@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v5-bayu22-locked-side-hall-key-chase",
+  "story_revision": "rescue-crossover-v7-bayu22-two-separate-chases",
   "events": [],
   "memory": [],
   "facts": [],
@@ -163,7 +163,7 @@
               "kind": "inspection_door",
               "who": "suzuki",
               "label": "rs-right-middle",
-              "dur": 3.5,
+              "dur": 5,
               "sfx": "hall_door_open_recorded"
             }
           ],
@@ -284,7 +284,7 @@
               "kind": "inspection_door",
               "who": "suzuki",
               "label": "rs-right-near",
-              "dur": 3.5,
+              "dur": 5,
               "sfx": "hall_door_open_recorded"
             }
           ],
@@ -424,7 +424,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 6.5,
+          "dur": 7.0,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
@@ -433,10 +433,12 @@
           "reactors": [],
           "key_run": true,
           "key_chase": true,
-          "sfx": "rattle"
+          "sfx": "rattle",
+          "tease_then_run": true,
+          "chase_phase": "escape"
         }
       ],
-      "action": "Tuyul terlihat di kanan, membawa kunci. Kakinya menapak lantai. Dia lari kanan, berbalik kiri, lalu menjauh ke kanan saat Bayu dan Suzuki ikut mengejar. Saat lolos ia melempar kunci ke baki logam rendah di lorong. Kunci tetap terlihat. Tidak melayang.",
+      "action": "Tuyul mungil setinggi Ara mengangkat kunci, menoleh usil dan berbunyi cit cit cit. Ia berlari ke kanan dengan kaki menapak; Bayu dan Suzuki mengejar jauh, kamera menyamping mengikuti mereka dan dinding/lantai bergerak kontinu. Tuyul terus memegang kunci sampai lari melewati tepi kanan layar. Kedua orang berhenti karena capek; kunci belum jatuh dan Tuyul belum ditemukan kembali.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -452,6 +454,132 @@
       "side_hall": {
         "offset": 1530,
         "follow": "bayu",
+        "key_shelf": false,
+        "end_offset": 2230
+      },
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried",
+      "review_wide_camera": true,
+      "pos": {
+        "bayu": 950,
+        "suzuki": 1440
+      },
+      "side_hall": {
+        "offset": 2230,
+        "follow": "bayu",
+        "end_offset": 2650,
+        "tired_search": true
+      },
+      "action": "Masih di tempat mereka berhenti. Suzuki terengah-engah lalu menoleh kanan-kiri mencari Tuyul; Bayu mengajak menyusuri jalur kanannya dengan pelan. Mereka berjalan bersama, menyorot lorong depan. Tuyul masih di luar bingkai dengan kunci, bukan menghilang di depan mereka.",
+      "lines": [
+        {
+          "who": "suzuki",
+          "text": "Aduh, Cong... engkok capek. Tuyulnya ke mana, ya?",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "gesture": "akimbo",
+              "dur": 1.1,
+              "emo": "worried"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Tadi lari ke kanan, Mas. Coba kita cari pelan-pelan.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "emo": "worried",
+          "gesture": "explain",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "walk_pair",
+              "who": "bayu",
+              "direction": "right",
+              "distance": 350,
+              "dur": 2.8,
+              "emo": "worried",
+              "with": [
+                "suzuki"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "set": "rs_lorong",
+      "card": "",
+      "horror_audio": true,
+      "mood": "tense",
+      "rescue_shoe_outside": false,
+      "steps": [
+        {
+          "do": "ghost",
+          "dur": 6.4,
+          "emo": "normal",
+          "variant": "tuyul",
+          "at": "right",
+          "mood": "spooky",
+          "size": 1,
+          "reactors": [],
+          "key_run": true,
+          "key_chase": true,
+          "sfx": "rattle",
+          "tease_then_run": true,
+          "chase_phase": "drop"
+        }
+      ],
+      "action": "Kamera melihat lanjutan ujung kanan lorong yang sama; Tuyul muncul kembali dari arah yang tadi menghilang, masih memegang kunci yang sama. Suzuki dan Bayu mengejar lagi. Tuyul berlari menapak ke kanan, melempar kunci ke baki baja tetap sebelum keluar bingkai. Kunci lepas dari tangan lalu mendarat di baki dan diam. Bayu dan Suzuki berhenti di dekat baki; tidak ada kunci ganda.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "scared",
+      "pos": {
+        "bayu": 950,
+        "suzuki": 1440
+      },
+      "review_wide_camera": true,
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 3000,
+        "follow": "bayu",
+        "end_offset": 3680,
         "key_shelf": true
       },
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
@@ -493,7 +621,7 @@
               "do": "fx",
               "kind": "key_pickup",
               "who": "suzuki",
-              "dur": 2.5,
+              "dur": 3.3,
               "sfx": "rattle"
             }
           ]
@@ -535,7 +663,7 @@
               "do": "fx",
               "kind": "key_store",
               "who": "suzuki",
-              "dur": 1.5,
+              "dur": 2,
               "sfx": "rattle"
             }
           ]
@@ -552,7 +680,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Masih di lorong dan posisi akhir kejaran sama. Kunci terlihat di baki logam yang rendah. Suzuki berdiri meraih baki dengan tangan bebas, menunjukkan kunci di genggaman, kemudian menyimpannya. Bayu meminta jangan mengejar lagi.",
+      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Kunci yang dilempar terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kini kembali ke cabang kiri.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -562,11 +690,11 @@
       "review_wide_camera": true,
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "pos": {
-        "bayu": 950,
-        "suzuki": 1440
+        "bayu": 1170,
+        "suzuki": 1660
       },
       "side_hall": {
-        "offset": 1530,
+        "offset": 3680,
         "follow": "bayu",
         "key_shelf": true,
         "key_rest": true
@@ -605,7 +733,52 @@
           "enter": false,
           "exit": false,
           "cam": "wide"
-        },
+        }
+      ],
+      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati pintu kuning yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul.",
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "worried",
+      "review_wide_camera": true,
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 3680,
+        "follow": "bayu",
+        "end_offset": 2030
+      },
+      "pos": {
+        "bayu": 1170,
+        "suzuki": 1660
+      },
+      "intro": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 350,
+          "dur": 5,
+          "emo": "worried",
+          "with": [
+            "suzuki"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "lines": [
         {
           "who": "bayu",
           "text": "Tuh, ada papan bangsal anak. Lihat di dekat pintunya.",
@@ -651,7 +824,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Mereka berjalan ke kiri melewati pintu yang sudah diperiksa, melihat papan bangsal anak dan tanda bintang biru. Tidak ada kain atau angin yang diceritakan jika tak terlihat.",
+      "action": "Lanjut kiri di lantai dan dinding yang sama menuju pintu bangsal anak. Papan bangsal anak dan bintang biru benar-benar terlihat setelah berjalan; senter mengarah ke tanda. Tidak ada pintu baru.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -662,13 +835,14 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 1840,
+        "offset": 1610,
         "follow": "bayu",
-        "end_offset": 1200
+        "end_offset": 600,
+        "inspect_star": true
       },
       "pos": {
-        "bayu": 640,
-        "suzuki": 1130
+        "bayu": 1240,
+        "suzuki": 1730
       },
       "intro": [
         {
@@ -676,7 +850,7 @@
           "who": "bayu",
           "direction": "left",
           "distance": 350,
-          "dur": 2.6,
+          "dur": 4.2,
           "emo": "worried",
           "with": [
             "suzuki"
@@ -782,20 +956,21 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 780,
+        "offset": 600,
         "follow": "bayu",
-        "end_offset": 450
+        "end_offset": 450,
+        "inspect_star": true
       },
       "pos": {
-        "bayu": 710,
-        "suzuki": 1200
+        "bayu": 890,
+        "suzuki": 1380
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
           "direction": "left",
-          "distance": 350,
+          "distance": 530,
           "dur": 2.4,
           "emo": "worried",
           "with": [
@@ -894,7 +1069,8 @@
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
         "offset": 450,
-        "follow": "bayu"
+        "follow": "bayu",
+        "inspect_star": true
       },
       "pos": {
         "bayu": 360,
@@ -903,9 +1079,9 @@
     }
   ],
   "short": {
-    "scene": 2,
-    "from_line": 3,
-    "payoff_scene": 4,
+    "scene": 4,
+    "from_line": 1,
+    "payoff_scene": 6,
     "payoff_line": 2,
     "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
   },
