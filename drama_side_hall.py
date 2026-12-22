@@ -1,19 +1,19 @@
-"""Approved side-on hallway: 5600px long, fixed-size actors and physical doors."""
+"""Approved side-on hallway: 11000px long, fixed-size actors and physical doors."""
 from functools import lru_cache
 from math import cos, pi
 from PIL import Image, ImageDraw, ImageFont
 
-WIDTH,HEIGHT=5600,1080
-DOORS=[(90,"GUDANG"),(730,"BANGSAL ANAK"),(4350,"TANGGA DARURAT")]
-LOCKERS=[(2660,"LOKER 1"),(1950,"LOKER 2"),(4130,"LOKER 3")]
-LOCK_TOP,LOCK_BOTTOM,LOCK_HANDLE_Y=635,922,690
-LOCKER_IDS={"rs-right-middle":2660,"rs-right-near":1950,"rs-locker-third":4130}
+WIDTH,HEIGHT=11000,1080
+DOORS=[(90,"PINTU CABANG KIRI"),(9150,"BANGSAL ANAK"),(10590,"GUDANG JENAZAH")]
+LOCKERS=[(2620,"LOKER 1"),(3350,"LOKER 2"),(5530,"LOKER 3")]
+LOCK_TOP,LOCK_BOTTOM,LOCK_HANDLE_Y=310,922,650
+LOCKER_IDS={"rs-right-middle":2620,"rs-right-near":3350,"rs-locker-third":5530}
 DW,TOP,BOTTOM=204,294,758
 HANDLE_Y=534
 TRAY_X,TRAY_Y=1285,710
-TRAY_WORLD_X=5185
-HONDE_WINDOW=(4580,330,5030,574)
-HALL_END=5500
+TRAY_WORLD_X=6585
+HONDE_WINDOW=(5980,330,6430,574)
+HALL_END=6900
 PICK_CONTACT=.90
 KEY_SCALE=1.25
 def panel_color(x):return "#858f88" if x in LOCKER_IDS.values() else "#66747a"
@@ -35,13 +35,13 @@ def plate():
     for x,y in ((442,220),(1430,480),(3220,385),(4060,205),(5310,302)):
         d.polygon([(x,y),(x+44,y-8),(x+80,y+4),(x+63,y+20),(x+15,y+32)],fill="#5a7166")
         d.line((x+17,y+6,x+52,y+15),fill="#586b61",width=4)
-    for x in (1500,3770):
+    for x in (1500,5170,7570,9570):
         d.line((x,126,x,498,x+28,520,x+28,704),fill="#374b44",width=20,joint="curve")
         d.line((x-4,126,x-4,495,x+24,522,x+24,702),fill="#819089",width=5,joint="curve")
         for yy in (185,390,630):d.rectangle((x-14+(28 if yy>520 else 0),yy,x+14+(28 if yy>520 else 0),yy+8),fill="#48564d")
         d.ellipse((x-46,812,x+108,852),fill="#566f68",outline="#718580",width=3)
         d.line((x-12,830,x+80,830),fill="#99a59a",width=2)
-    for x in (1120,3320):
+    for x in (1120,4720,7420,9700):
         # Parked hospital stretcher, parallel to wall, well behind actor ground line.
         d.rounded_rectangle((x,735,x+274,780),8,fill="#8f9990",outline="#303e38",width=4)
         d.rectangle((x+8,770,x+260,788),fill="#677b75",outline="#394a44",width=3)
@@ -57,7 +57,7 @@ def plate():
         d.rectangle((x+5,246,x+199,282),fill="#b1b4ac",outline="#292d2b",width=3)
         d.text((x+102,264),label,fill="#242c29",anchor="mm",font=ImageFont.load_default(size=19))
     for x,label in LOCKERS:
-        # Low physical metal cabinet, planted on tile. No room behind it.
+        # Tall metal wardrobe, planted on tile. No room behind it.
         d.rounded_rectangle((x-6,LOCK_TOP-6,x+DW+6,LOCK_BOTTOM+3),5,fill="#43524d",outline="#25302c",width=5)
         d.rectangle((x,LOCK_TOP,x+DW,LOCK_BOTTOM),fill=panel_color(x),outline="#28332e",width=4)
         for yy in (LOCK_TOP+40,LOCK_TOP+56,LOCK_TOP+72):
@@ -69,11 +69,11 @@ def plate():
     window(im,HONDE_WINDOW[0])
     # Fixed corner column with recessed right-turn passage: the small ghost can
     # bump the left edge, recoil, then disappear by passing BEHIND the column.
-    d.rectangle((HALL_END,126,WIDTH,762),fill="#23332f")
+    d.rectangle((HALL_END,126,HALL_END+96,762),fill="#23332f")
     d.rectangle((HALL_END,126,HALL_END+46,762),fill="#586a61",outline="#253932",width=4)
     d.line((HALL_END+8,130,HALL_END+8,760),fill="#82948a",width=5)
-    x=730
-    d.polygon([(x-28,400),(x-23,412),(x-10,412),(x-20,420),(x-16,433),(x-28,425),(x-40,433),(x-36,420),(x-46,412),(x-33,412)],fill="#639ac5",outline="#326084")
+    for x in (9150,10590):
+        d.polygon([(x-28,400),(x-23,412),(x-10,412),(x-20,420),(x-16,433),(x-28,425),(x-40,433),(x-36,420),(x-46,412),(x-33,412)],fill="#639ac5",outline="#326084")
     return im
 
 def view(offset,w=1920,h=1080,time=None):
@@ -81,7 +81,7 @@ def view(offset,w=1920,h=1080,time=None):
     fr=plate().crop((x,0,x+1920,1080))
     if time is not None:
         d=ImageDraw.Draw(fr)
-        for px,phase in ((1528,0.),(3798,.8)):
+        for px,phase in ((1528,0.),(5198,.8),(7598,.3),(9598,1.1)):
             u=(float(time)+phase)%1.65
             if u<.8 and 0<px-x<1920:
                 yy=706+120*(u/.8)**2
@@ -98,7 +98,7 @@ def handle(door_x,u,offset):
     return door_x+184*cos(a*pi*.325)-offset,LOCK_HANDLE_Y if door_x in LOCKER_IDS.values() else HANDLE_Y
 
 def door(frame,door_x,u,offset):
-    """Open a LOW locker panel around a fixed hinge; not a doorway to a room."""
+    """Open a tall wardrobe locker panel around a fixed hinge; not a doorway to a room."""
     if door_x not in LOCKER_IDS.values():raise ValueError("Only fixed physical locker IDs can be opened")
     a=opening(u)
     if a<=.001:return
@@ -109,6 +109,11 @@ def door(frame,door_x,u,offset):
     d.rectangle((x,top,x+DW,bottom),fill="#333e3c",outline="#24322e",width=4)
     d.rectangle((x+8,top+9,x+DW-8,bottom-8),fill="#495750")
     d.line((x+12,top+17,x+DW-12,top+17),fill="#9da9a0",width=5)
+    # Actual clothing rail, two small empty hangers, and shelf at the base.
+    d.line((x+14,top+95,x+DW-14,top+95),fill="#a9b4ae",width=7)
+    for xx in (x+63,x+144):
+        d.arc((xx-8,top+85,xx+8,top+105),0,290,fill="#a9b4ae",width=3)
+        d.line((xx,top+100,xx,top+111,xx-27,top+130,xx+27,top+130,xx,top+111),fill="#9ba6a0",width=3)
     d.rectangle((x+9,bottom-22,x+DW-9,bottom-8),fill="#85928a",outline="#303f39",width=3)
     d.line((x+15,top+18,x+15,bottom-24),fill="#697b71",width=5)
     right=x+DW*cos(a*pi*.325)
@@ -191,13 +196,13 @@ def honde_pass(frame,offset,u):
 
 def door_tuyul_position(u,offset):
     """Physical reveal inside cavity then along tiled floor to the next scene.
-    World x2755 at exit is EXACT first-chase start; no arbitrary spawn.
+    World x4155 at exit is EXACT first-chase start; no arbitrary spawn.
     """
     u=max(0.,min(1.,u))
-    x0=1950+170
+    x0=3350+170
     if u<.48:return x0-offset,905.,0.
     q=min(1.,(u-.48)/.44)
-    x=x0+(2755-x0)*q
+    x=x0+(4155-x0)*q
     floor=905.+39.*min(1.,q/.35)
     return x-offset,floor,x-x0
 
@@ -217,7 +222,7 @@ def draw_door_tuyul(frame,u,offset):
         key_ring(ImageDraw.Draw(layer,"RGBA"),k["x"],k["y"],KEY_SCALE)
     if inside:
         # Panel has already opened; only its true exposed aperture may reveal body.
-        x=1950-offset
+        x=3350-offset
         right=x+DW*cos(opening(u)*pi*.325)
         m=Image.new("L",frame.size)
         ImageDraw.Draw(m).rectangle((right+3,LOCK_TOP+4,x+DW-3,LOCK_BOTTOM-4),fill=255)
