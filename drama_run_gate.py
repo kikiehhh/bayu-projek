@@ -96,12 +96,21 @@ def _key_chase_stop(sc, scene, nxt):
     chase=[b for b in beats if b[0]=="fx" and b[1]=="ghost" and b[4].get("key_chase")]
     if len(chase)!=1 or chase[0][3]<6 or chase[0][4].get("ground_y")!=934:return False
     runs=[b for b in beats if b[0]=="run"]
-    if len(runs)!=6:return False
+    one_way=bool(key_steps[0].get("tease_then_run"))
+    if one_way!=bool(chase[0][4].get("tease_then_run")):return False
+    if len(runs)!=(2 if one_way else 6):return False
+    phase=key_steps[0].get("chase_phase")
+    if phase!=chase[0][4].get("chase_phase"):return False
+    if phase in ("escape","drop"):
+        if scene["side_hall"].get("end_offset",0)<=scene["side_hall"]["offset"]:return False
+        if phase=="escape" and nxt.get("side_hall",{}).get("key_rest"):return False
+        if phase=="drop" and not nxt.get("side_hall",{}).get("key_rest"):return False
     for c in runners:
         start=scene["actors"][c]["x"]
         a=[b for b in runs if b[1]==c]
-        ds=[a[0][2]-start,a[1][2]-a[0][2],a[2][2]-a[1][2]]
-        if ds!=[350,-350,700] or any(not 1<=b[3]<=3 for b in a):return False
+        ds=[a[0][2]-start] if one_way else [a[0][2]-start,a[1][2]-a[0][2],a[2][2]-a[1][2]]
+        expected=[220] if phase=="drop" else [700] if one_way else [350,-350,700]
+        if ds!=expected or any(not 1<=b[3]<=(5 if phase else 4 if one_way else 3) for b in a):return False
         if not all(100<=b[2]<=1810 for b in a):return False
         if nxt["actors"][c]["x"]!=a[-1][2]:return False
     return True
