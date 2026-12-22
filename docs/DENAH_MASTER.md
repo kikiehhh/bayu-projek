@@ -1,3 +1,13 @@
+# Master V4 (23 Des 2026) — arahan aktif Bos
+
+- Semua berlari ke kanan dari kejaran Pocong, lalu masuk dua pintu cabang: Bayu–Suzuki pintu kiri, Nicol–Iqbal pintu kanan. Kedua lorong paralel bergerak ke kanan menuju satu gudang jenazah.
+- Bayu branch (legacy ID west) 11000px, tall wardrobe lockers 2620/3350/5530, Honde window 5980–6430, tray 6585, corner 6900, ward 9150, morgue 10590. Nico branch (legacy ID east) tetap 5600px. Nama ID historis bukan arah lari di layar.
+- Bayu22 V11: 10 detik musik Honde dengan vokal Mandarin demo yang disetujui, hanya second chase, Bayu belum kenal Honde sampai Suzuki mengenalkan. Pintu loker tinggi, IK free hand 6.1px max, 126 preflight frames pass zero Gemini. Render run 51196261669.
+- B23/24/N9 script continuity patched rightward approach and left return after rescue; 41/98/98 visual preflight passed. Nicol6 existing shared split must still be visually adapted to actual new branch entrances before release; don't publish old split. Do not modify published Bayu21 without specific request.
+- Active reference Box V4 diagram 15 and strip 16, JSON v4 and guide. Prior V3 orientation below is historical, not current.
+
+---
+
 # Denah Master Pararel Story — v1, 22 Desember 2026 (WITA)
 
 Gunakan denah yang sama untuk setiap episode dan sudut pandang. Jangan membuat ulang lokasi atau memindah pintu secara acak. Lokasi baru didaftarkan dengan ID tetap.
