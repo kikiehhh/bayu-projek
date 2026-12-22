@@ -880,5 +880,35 @@
     "ok": true,
     "score": 0.83,
     "cid": "suzuki"
+  },
+  "line_c3097c9cff242a9a.wav": {
+    "sha": "806e03bd287dc630",
+    "ok": true,
+    "score": 0.89,
+    "cid": "bayu"
+  },
+  "line_9ad164b51ab99879.wav": {
+    "sha": "0712327ea677603e",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_77e5da3787ac3e78.wav": {
+    "sha": "3f8373844abb9b56",
+    "ok": true,
+    "score": 0.76,
+    "cid": "suzuki"
+  },
+  "line_06b549cd53cfeb01.wav": {
+    "sha": "f4ad7840c46fd714",
+    "ok": true,
+    "score": 0.81,
+    "cid": "suzuki"
+  },
+  "line_95037ac6e93c202c.wav": {
+    "sha": "b10ca63e68ab0afc",
+    "ok": true,
+    "score": 0.82,
+    "cid": "suzuki"
   }
 }

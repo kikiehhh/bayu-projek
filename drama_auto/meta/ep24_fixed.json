@@ -1,6 +1,6 @@
 {
   "episode_id": "ep24_fixed",
-  "duration_s": 315.423,
+  "duration_s": 332.577,
   "title": "Jejak Kecil di Lorong Laundry | Bayu Vlog Eps. 22",
   "description": "Bayu dan Suzuki menyusuri lorong laundry gelap, memeriksa dua pintu, melihat Tuyul lari membawa kunci angkot Suzuki, lalu mengikuti petunjuk bintang biru.\n\nKalau kamu di posisi mereka, berani balik untuk temanmu? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
   "tags": [
@@ -19,11 +19,11 @@
   "playlist": "Bayu Vlog",
   "voice_identity_policy": "bayu-nicol-voice-lock-v1",
   "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
-  "voice_takes_sha256": "7d7f4f59dec4063bf9ab6506935d10ecb499099ed1415f11d63bb317116079e4",
-  "voice_identity_lines": 55,
-  "story_revision": "rescue-crossover-v10-bayu22-search-and-payoff",
+  "voice_takes_sha256": "8b59aa0f67f13e32046c545f7ebff2a2b3f3cb2f5950facab9217cb4bb144e07",
+  "voice_identity_lines": 57,
+  "story_revision": "rescue-crossover-v11-bayu22-tall-lockers-honde-vocal",
   "score_policy": "lorong-nada-gesek-horror-only-v3",
-  "score_media_sha256": "10cfe61cf8f8531b46fe70da189c7a079ce1d624b2a1f98e4c030ccd2a3777ae",
+  "score_media_sha256": "9839f4f7c26536f40ba6ca71d294322c1e1bfdf632f1eacf03f0f37439c0c3c2",
   "source_episode": "ep24",
   "kind": "fixed"
 }
