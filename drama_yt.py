@@ -1302,10 +1302,13 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 draw(frame,S,door,t,actor_x)
                 continue
             if S.get("side_hall"):
-                from drama_side_hall import door as side_door
+                from drama_side_hall import door as side_door,door_world,LOCKER_IDS
                 label=(door.get("p") or {}).get("label")
-                if door["t0"]<=t<door["t1"] and label in ("rs-right-middle","rs-right-near"):
-                    side_door(frame,2660 if label=="rs-right-middle" else 1950,(t-door["t0"])/(door["t1"]-door["t0"]),side_hall_offset(S,t))
+                if door["t0"]<=t<door["t1"] and label in LOCKER_IDS:
+                    side_door(frame,door_world(label),(t-door["t0"])/(door["t1"]-door["t0"]),side_hall_offset(S,t))
+                if door.get("p",{}).get("reveal_tuyul") and t>=door["t0"]:
+                    from drama_side_hall import draw_door_tuyul
+                    draw_door_tuyul(frame,min(1.,(t-door["t0"])/(door["t1"]-door["t0"])),side_hall_offset(S,t))
             elif S.get("bg") == "rs_lorong" and (door.get("p") or {}).get("label") in {"rs-right-middle", "rs-right-near"}:
                 from drama_inspection_door import draw_wall_hall_door
                 draw_wall_hall_door(frame, door, t, cam)
@@ -1318,6 +1321,11 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         u = (t - f["t0"]) / (f["t1"] - f["t0"])
         k = f["kind"]
         if k == "inspection_door":
+            continue
+        if k=="angkot_window" and (f.get("p") or {}).get("label")=="honde-west-glass":
+            if layer=="back" and S.get("side_hall"):
+                from drama_side_hall import honde_pass
+                honde_pass(frame,side_hall_offset(S,t),u)
             continue
         if k == "angkot_door" and layer == "front":
             FXX._parked_blit(frame, cam, S["bg"], doors=FXX._doors_from_fx(f, t), layer="doors")
@@ -1407,6 +1415,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             if pp.get("tease_then_run"):
                 elapsed=t-f["t0"]
                 def ghost_world(at):
+                    if phase=="drop" and pp.get("honde_cameo"):
+                        return float(np.interp(at,[0,1.65,1.9,4.6,4.9,5.05,5.4,6.2,6.9,7.4],[4780,4780,4850,5370,5438,5438,5365,5480,5600,5600]))
                     if phase=="escape":
                         return float(np.interp(at,[0,.9,1.2,3.7,5.8,7.],[2755,2755,2840,3550,4480,4780]))
                     if phase=="drop":
@@ -1429,19 +1439,36 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 # With no movement out of the frame, never fade a solid running figure.
                 al=.88
             key_anchor={}
-            tease=bool(pp.get("tease_then_run") and elapsed<(.65 if phase=="drop" else .9))
-            release=1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
-            landed=.77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
+            startled=bool(pp.get("honde_cameo") and (1.12<=elapsed<1.65 or 4.86<=elapsed<5.15))
+            tease=bool(pp.get("tease_then_run") and elapsed<(1.12 if pp.get("honde_cameo") else .65 if phase=="drop" else .9))
+            release=(4.9/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else 1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
+            landed=(5.8/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else .77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
             face=-1 if tease or (not pp.get("tease_then_run") and pp.get("key_chase") and 2.5/6.5<u<4./6.5) else 1
             if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
                           key_direction=face,run_distance=max(0.,ghost_world(elapsed)-ghost_world(0.)) if pp.get("tease_then_run") else None,
-                          taunt=tease,inline_key=not pp.get("tease_then_run")):
+                          taunt=tease,startled=startled,inline_key=not pp.get("tease_then_run")):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
+            if pp.get("honde_cameo"):
+                # Same end-turn column visibly occludes Tuyul only AFTER bump and recoil.
+                from drama_side_hall import HALL_END
+                edge=round(HALL_END-side_hall_offset(S,t))
+                if elapsed>=5.6 and frame.mode=="RGBA" and edge<frame.width:
+                    a=frame.getchannel("A")
+                    ImageDraw.Draw(a).rectangle((max(0,edge),0,frame.width,frame.height),fill=0)
+                    frame.putalpha(a)
+                # Brief painted impact star at the real wall contact, not full-frame shake.
+                if 4.86<=elapsed<=5.13:
+                    d0=ImageDraw.Draw(frame,"RGBA")
+                    q=12+12*math.sin(math.pi*(elapsed-4.86)/.27)
+                    px=edge-12;py=773
+                    d0.line((px-q,py,px+q,py),fill=(239,207,96,255),width=5)
+                    d0.line((px,py-q,px,py+q),fill=(239,207,96,255),width=5)
+                    d0.line((px-q*.7,py-q*.7,px+q*.7,py+q*.7),fill=(239,207,96,255),width=4)
             if pp.get("tease_then_run") and u<release and key_anchor:
                 key_ring(ImageDraw.Draw(frame,"RGBA"),key_anchor["x"],key_anchor["y"],1.25)
-            if key_run and u>=release and (not pp.get("key_chase") or u<landed):
+            if key_run and u>=release and (t<f["t0"]+5.8 if pp.get("honde_cameo") else not pp.get("key_chase") or u<landed):
                 # One real key follows a ballistic arc from the release point to the fixed tray.
                 drop=min(1.0,(u-release)/(landed-release))
                 rest_x=pp["key_rest_x"]-(side_hall_offset(S,t) if phase else 0.)
@@ -1682,8 +1709,18 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
             aim=None
             if door_active:
                 fx=next(f for f in S["fx"] if f["kind"]=="inspection_door" and f["t0"]<=t<f["t1"])
-                door_x=2660 if fx["p"].get("label")=="rs-right-middle" else 1950
-                aim=(door_x-side_hall_offset(S,t)+154,590)
+                from drama_side_hall import door_world,LOCK_HANDLE_Y
+                door_x=door_world(fx["p"].get("label"))
+                aim=(door_x-side_hall_offset(S,t)+154,LOCK_HANDLE_Y)
+                if fx.get("p",{}).get("reveal_tuyul") and who=="bayu":
+                    u=(t-fx["t0"])/(fx["t1"]-fx["t0"])
+                    if u>=.48:
+                        from drama_side_hall import door_tuyul_position
+                        tx,ty,_=door_tuyul_position(u,side_hall_offset(S,t))
+                        aim=(tx,ty-95)
+            elif any(f["kind"]=="inspection_door" and f.get("p",{}).get("reveal_tuyul") and t>=f["t1"] for f in S["fx"]):
+                from drama_side_hall import door_tuyul_position
+                tx,ty,_=door_tuyul_position(1.,side_hall_offset(S,t));aim=(tx,ty-95)
             elif pickup:
                 from drama_side_hall import TRAY_WORLD_X,TRAY_Y,PICK_CONTACT
                 fx=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
@@ -1691,6 +1728,9 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
                     aim=(TRAY_WORLD_X-side_hall_offset(S,t),TRAY_Y)
                 else:
                     aim=(actor_x(S,"suzuki",t)-80,actor_y(S,"suzuki",t)-245)
+            elif who=="bayu" and any(f["kind"]=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass" and f["t0"]<=t<f["t1"] and not active_move for f in S["fx"]):
+                from drama_side_hall import HONDE_WINDOW
+                aim=((HONDE_WINDOW[0]+HONDE_WINDOW[2])/2-side_hall_offset(S,t),460)
             elif S["side_hall"].get("inspect_star") and not active_move:
                 aim=(730-side_hall_offset(S,t)+75,340)
             if aim is not None:
@@ -1698,6 +1738,9 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         elif S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
             theta=math.pi-theta
 
+        from drama_finale_torch import directive
+        master_torch=directive(S,cue["target"],t,actor_x,current_speaker) if torch else None
+        if master_torch:theta=master_torch[0]
         hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom
         hy -= (1 if torch else 11) * zoom
         dx, dy = xx - hx, yy - hy
@@ -1706,6 +1749,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         dist = np.hypot(dx, dy)
         spread = (.25 * (2 if S.get("iqbal_wide_torch") or S.get("arc_blackout") else 1)) if long_torch else (.31 if torch else .51)
         if S.get("side_hall"): spread=max(spread,.60 if torch else .45)
+        if master_torch:spread=master_torch[1]
         reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
@@ -1720,6 +1764,22 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
                 m+=bounce*np.exp(-(((xx-aim[0])/145)**2+((yy-aim[1])/210)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
         rgb_light += m[..., None] * tint
+    # Passing Honde has its own exterior running lights behind glass. Local
+    # illumination is bounded to the fixed panes; no light across the dark ward.
+    if S.get("side_hall"):
+        cameo=next((f for f in S["fx"] if f["kind"]=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass" and f["t0"]<=t<f["t1"]),None)
+        if cameo:
+            u=(t-cameo["t0"])/(cameo["t1"]-cameo["t0"])
+            if .19<u<.84:
+                from drama_side_hall import HONDE_WINDOW
+                wx0,wy0,wx1,wy1=HONDE_WINDOW
+                off=side_hall_offset(S,t);x0,x1=wx0-off,wx1-off
+                mid=(x0+x1)/2;my=(wy0+wy1)/2
+                panes=((x0+8,wy0+8,mid-7,my-7),(mid+7,wy0+8,x1-8,my-7),
+                       (x0+8,my+7,mid-7,wy1-8),(mid+7,my+7,x1-8,wy1-8))
+                glass=np.zeros_like(xx+yy,dtype=bool)
+                for a,b,c,d in panes:glass|=(xx>=a)&(xx<=c)&(yy>=b)&(yy<=d)
+                rgb_light+=glass[...,None]*.75*np.asarray((.83,.92,1.),np.float32)
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
     if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
     scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
@@ -1846,7 +1906,7 @@ def render_scene(t, S, info=None):
     if S.get("side_hall"):
         from drama_side_hall import view as hall_view
         from drama_rescue_art import key_ring
-        fr=hall_view(side_hall_offset(S,t))
+        fr=hall_view(side_hall_offset(S,t),time=t)
 
     elif S.get("world") and __import__("drama_master_world").is_strip(S["world"]):
         import drama_master_world as MW
@@ -1880,7 +1940,7 @@ def render_scene(t, S, info=None):
             pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
             chase=next((f for f in S["fx"] if f["kind"]=="ghost" and f.get("p",{}).get("key_chase")),None)
             phase=chase.get("p",{}).get("chase_phase") if chase else None
-            landed=chase and phase!="escape" and t>=chase["t0"]+(.77 if phase=="drop" else .82 if chase.get("p",{}).get("tease_then_run") else .89)*(chase["t1"]-chase["t0"])
+            landed=chase and phase!="escape" and t>=chase["t0"]+(5.8 if chase.get("p",{}).get("honde_cameo") else (.77 if phase=="drop" else .82 if chase.get("p",{}).get("tease_then_run") else .89)*(chase["t1"]-chase["t0"]))
             if (landed or S["side_hall"].get("key_rest")) and (not pickup or t<pickup["t0"]+PICK_CONTACT):
                 resting_key(fr,tray_x)
     if S.get("kind") == "scene" and S.get("bg") in _CABIN_SETS:   # BT-49: MPV cabin - street scrolls past the windows
@@ -1946,16 +2006,18 @@ def render_scene(t, S, info=None):
             st["phone_grip"]=device=="phone"
             # Fixed-hinge knob contact: free hand follows the actual moving knob, not a prop on clothes.
             if ident=="suzuki" and door_fx:
-                from drama_side_hall import handle
+                from drama_side_hall import handle,door_world
                 u=(t-door_fx["t0"])/(door_fx["t1"]-door_fx["t0"])
-                door_x=2660 if door_fx["p"].get("label")=="rs-right-middle" else 1950
+                door_x=door_world(door_fx["p"].get("label"))
                 hx,hy=handle(door_x,u,side_hall_offset(S,t))
                 k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
                 reach=min(1.,max(0.,u/.12,(0.0)) ,max(0.,(1-u)/.12))
                 rx,ry=(hx-sx)/k,(hy-sy)/k
                 idle=R.GESTURES["idle"][1]
                 st["hands"]=(hands[0],(idle[0]*(1-reach)+rx*reach,idle[1]*(1-reach)+ry*reach))
-                st.update(arm_front=(True,True),arm_free=(False,False))
+                # Lean the shoulder into the low handle instead of stretching the arm.
+                st.update(arm_front=(True,True),arm_free=(False,False),
+                          lean=(9.0 if door_x!=4130 else 3.0)*reach,bob=0.,sway=0.)
             check=next((f for f in S["fx"] if f["kind"] in ("key_check","key_store") and f["t0"]<=t<f["t1"]),None)
             if ident=="suzuki" and check:
                 u=(t-check["t0"])/(check["t1"]-check["t0"])
@@ -1992,6 +2054,17 @@ def render_scene(t, S, info=None):
                             hx=hx*(1-r)+(sx+idle[0]*k)*r;hy=hy*(1-r)+(sy+idle[1]*k)*r
                     st["hands"]=(hands[0],(idle[0]*(1-u)+(hx-sx)/k*u,idle[1]*(1-u)+(hy-sy)/k*u))
                     st.update(arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
+        if (S.get("outage_lights") or {}).get(ident)=="torch":
+            from drama_finale_torch import directive
+            master_torch=directive(S,ident,t,actor_x,current_speaker)
+            if master_torch:
+                angle=master_torch[0]
+                left=math.cos(angle)<0
+                st["prop"]="senter_left" if left else "senter"
+                st["hands"]=((-15.,-52.) if left else R.GESTURES["point_r"][0],st["hands"][1])
+                st["arm_front"]=(True,False)
+                st["arm_free"]=(False,st["arm_free"][1])
+                st["senter_angle_deg"]=-math.degrees(angle)
         for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):
             from drama_master_door import bound,pose
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:
@@ -2638,6 +2711,8 @@ def main():
                 kind=f["kind"];a,b=f["t0"],f["t1"]
                 if kind=="inspection_door":
                     add(kind,[a-.12,a+.18,a+(b-a)*.39,a+(b-a)*.62,a+(b-a)*.93])
+                    if f.get("p",{}).get("reveal_tuyul"):
+                        add("tuyul_service_reveal",[a+(b-a)*q for q in (.25,.36,.44,.55,.73,.90,.97)])
                 elif kind=="key_pickup":
                     from drama_side_hall import PICK_CONTACT
                     add(kind,[a-.2,a+.38,a+PICK_CONTACT,a+PICK_CONTACT+1.,b-.16])
@@ -2647,6 +2722,11 @@ def main():
                     add(kind,[a+(b-a)*.24,a+(b-a)*.65])
                 elif kind=="ghost" and f.get("p",{}).get("key_chase"):
                     add("key_chase",[a+(b-a)*u for u in (.08,.22,.40,.57,.70,.84,.94)])
+                    if f["p"].get("honde_cameo"):
+                        add("honde_startle",[a+1.13,a+1.44,a+1.8])
+                        add("wall_bump",[a+4.7,a+4.91,a+5.18,a+5.8,a+6.5])
+                elif kind=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass":
+                    add("honde_window",[a+.14,a+.95,a+1.5,a+2.0,a+2.7,a+3.6])
             if not any(x["kind"]=="key_chase" for x in samples):
                 walks=sorted(set((a,b) for rows in S["walks"].values() for a,b,_,_ in rows))
                 if walks:
