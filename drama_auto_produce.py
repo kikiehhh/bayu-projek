@@ -162,6 +162,8 @@ def apply_acts_scene(sc):
 def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=None, commit_bgm=None):
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
     import drama_auto_stage as ST
+    import drama_master_world as MW
+    MW.validate_episode(ep)
     import drama_bgm as BGM
     import drama_expr as EX
     EX.infer_episode(ep)   # t861u: faces follow the scene logic (run / ghost / scary / sentiment) for every film
@@ -535,6 +537,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["beats"] = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if boarded and not travel:
             scn["hard_cut"] = True
+        if sc.get("world"):
+            scn["world"]=MW.validate_scene(sc)
         scn["source_scene"] = si
         scenes.append(scn)
         for tr in travel:
