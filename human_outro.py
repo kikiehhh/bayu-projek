@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fit and append the owner's real handheld outro to long-form YouTube videos.
 
-The source clip is used AS-IS: no TTS, no rewritten captions, no voice replacement.
+Original footage and recorded audio stay intact; only optional side-gutter CTA graphics.
+No TTS, no rewritten captions, no voice replacement.
 Do not call this for Shorts, Facebook, TikTok, or Instagram.
 """
 from __future__ import annotations
@@ -83,6 +84,39 @@ def _run(cmd: list[str], timeout: int = 180) -> None:
         raise RuntimeError(f"ffmpeg failed ({proc.returncode}): {err}")
 
 
+def _cta_filters(width: int, height: int, src_ar: float, dur: float) -> str:
+    """Subtle trailing CTAs in the spare side gutters, never across the cat."""
+    gutter = max(0.0, (width - height * src_ar) / 2)
+    if dur < 2.5 or gutter < width * 0.18:
+        return ""  # no safe place / time for three additional labels
+    fontsize = max(12, round(min(height * 0.045, gutter * 0.095)))
+    pad = max(5, round(fontsize * 0.42))
+    shift = int(min(gutter * 0.13, height * 0.065))
+    start = max(0.1, dur - 4.3)
+    stop = dur - 0.20
+    step = min(0.40, (stop - start) / 5)
+    font_path = ROOT / "drama_assets" / "fonts" / "Poppins-Bold.ttf"
+    fontopt = f"fontfile='{font_path}'" if font_path.is_file() else "font=Sans"
+    parts = []
+    for i, (label, center, y, color, direction) in enumerate((
+        ("LIKE", gutter / 2, 0.45, "0x1D4ED8", -1),
+        ("KOMENTAR", gutter / 2, 0.58, "0x334155", -1),
+        ("SUBSCRIBE", width - gutter / 2, 0.515, "0xC82035", 1),
+    )):
+        a = start + i * step
+        # Animate each button toward its own gutter center with a short ease.
+        # The actual input image, sound and existing caption remain untouched.
+        x = f"{center:.2f}-tw/2+({direction * shift})*max(0\\,1-(t-{a:.3f})/0.30)"
+        alpha = f"max(0\\,min(1\\,min((t-{a:.3f})/0.18\\,({stop:.3f}-t)/0.18)))"
+        parts.append(
+            f"drawtext={fontopt}:text={label}:fontsize={fontsize}:fontcolor=white:"
+            f"box=1:boxcolor={color}@0.92:boxborderw={pad}:"
+            f"x='{x}':y='h*{y}-th/2':alpha='{alpha}':"
+            f"enable='between(t\\,{a:.3f}\\,{stop:.3f})'"
+        )
+    return ",".join(parts)
+
+
 def render_fitted(
     outro: Path,
     dest: Path,
@@ -110,12 +144,15 @@ def render_fitted(
     dst_ar = width / max(height, 1)
     fps_s = f"{fps:.4f}".rstrip("0").rstrip(".")
     if dst_ar > src_ar * 1.04:
+        cta = _cta_filters(width, height, src_ar, dur)
+        if cta:
+            cta += ","
         vf = (
             f"split=2[orig][blur];"
             f"[blur]scale={width}:{height}:force_original_aspect_ratio=increase,"
             f"crop={width}:{height},gblur=sigma=28,eq=brightness=-0.28:saturation=0.8[bg];"
             f"[orig]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={fps_s},format=yuv420p,"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={fps_s},format=yuv420p,{cta}"
             f"fade=t=in:st=0:d={fade:.3f},fade=t=out:st={fade_out_st:.3f}:d={fade:.3f}[v]"
         )
     else:
