@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -972,7 +972,8 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "sc1 unclear: Frame at 26.7s shows an episode title card and suddenly includes extra characters (two characters on the right) who are not part of the cast (bayu, suzuki) nor request",
+    "sc4 action_mismatch: Action/prop direction specifies 'berjalan berpasangan ke kiri dari world810/1300 ke world250/740, berhenti di depan pintu gudang jenazah x90', but across all f"
   ],
   "thumb_layout": 2
 }
