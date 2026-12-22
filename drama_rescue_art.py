@@ -56,7 +56,7 @@ def key_ring(draw, x, y, scale=1.0):
     draw.line([pt(-5,11),pt(-14,45),pt(-5,45),pt(-5,38)], fill=brass, width=max(2,round(6*s)))
     draw.line([pt(7,12),pt(19,38),pt(12,43),pt(10,36)], fill=gleam, width=max(2,round(6*s)))
 
-def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1,run_distance=None,taunt=False,inline_key=True):
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1,run_distance=None,taunt=False,startled=False,inline_key=True):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -82,22 +82,22 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
             # Each full stride comes from actual world travel, not wall-clock time.
             # One foot is always planted; reverse only when explicitly facing during the tease.
             phase=(float(run_distance)/105.0*math.tau if run_distance is not None else t*15)
-            if taunt:phase=0.
+            if taunt or startled:phase=0.
             for sign,hip in ((-1,153),(1,183)):
                 leg_phase=phase+(math.pi if sign<0 else 0.)
                 swing=math.sin(leg_phase)
-                lift=0. if taunt else 30*max(0.,swing)
-                step_x=(sign*19 if taunt else 41*math.cos(leg_phase))
+                lift=0. if taunt or startled else 30*max(0.,swing)
+                step_x=(sign*19 if taunt or startled else 41*math.cos(leg_phase))
                 knee=(int(hip+step_x*.62+(12 if lift else 0)),315-int(lift*.38))
                 foot=(int(hip+step_x),358-int(lift))
                 d.line([(hip,278),knee,foot],fill=ink,width=25)
                 d.line([(hip,278),knee,foot],fill=(143,150,137) if sign<0 else (172,177,161),width=16)
                 d.ellipse((foot[0]-10,foot[1]-8,foot[0]+19,foot[1]+8),fill=(169,174,158),outline=ink,width=4)
-            swing=0. if taunt else math.sin(phase)*24
+            swing=0. if taunt or startled else math.sin(phase)*24
             d.line([(109,221),(92,245),(int(82-swing),230)],fill=ink,width=22)
             d.line([(109,221),(92,245),(int(82-swing),230)],fill=(177,183,169),width=13)
-            key_y=167 if taunt else 221
-            elbow_y=188 if taunt else 239
+            key_y=167 if taunt else 186 if startled else 221
+            elbow_y=188 if taunt else 203 if startled else 239
             d.line([(222,215),(242,elbow_y),(258,key_y)],fill=ink,width=25)
             d.line([(222,215),(242,elbow_y),(258,key_y)],fill=(177,183,169),width=15)
             ellipse((246,key_y-12,270,key_y+12),fill=(177,183,169),outline=ink,width=4)
@@ -108,7 +108,14 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
         for x in (112,197):
             ellipse((x,145,x+30,177),fill=(225,229,214) if key_run else (208,225,172),outline=ink,width=5)
             ellipse((x+11,150,x+24,171),fill=(100,19,24) if key_run else ink)
-        if key_run and taunt:
+        if key_run and startled:
+            # Wide eyes, brows raised, startled open mouth. Feet remain planted.
+            for x in (112,197):
+                ellipse((x-3,141,x+33,182),fill=(232,235,219),outline=ink,width=4)
+                ellipse((x+17,151,x+29,172),fill=(100,19,24))
+                d.line([(x-1,132),(x+30,127)],fill=ink,width=5)
+            ellipse((149,184,193,219),fill=ink,outline=ink,width=4)
+        elif key_run and taunt:
             # Raised eyebrows and grin make the stolen-key joke visible without dialogue.
             d.line([(111,143),(139,137)],fill=ink,width=5)
             d.line([(198,137),(227,143)],fill=ink,width=5)
@@ -171,7 +178,7 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
         if bounds:
             top = round(ground_y - bounds[3])
     if key_run and key_anchor_out is not None:
-        key_anchor_out.update(x=left+(340-263 if key_direction<0 else 263)*k,y=top+(177 if taunt else 231)*k,scale=k*.8)
+        key_anchor_out.update(x=left+(340-263 if key_direction<0 else 263)*k,y=top+(177 if taunt else 196 if startled else 231)*k,scale=k*.8)
     frame.paste(im,(left,top),im)
     return True
 
