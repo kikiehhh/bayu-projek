@@ -271,6 +271,8 @@ def compile_episode(ep):
             S["iqbal_wide_torch"] = True
         if sc.get("rail_camera"):
             S["rail_camera"] = sc["rail_camera"]
+        if sc.get("side_hall"):
+            S["side_hall"]=sc["side_hall"]
         if type(sc.get("source_scene")) is int:
             S["source_scene"] = sc["source_scene"]
         room = ROOM.get(sc["bg"], "indoor")
@@ -674,6 +676,8 @@ def camera(S, t):
     """(base_cam, post): base_cam is constant during a hold (sprite caches hit);
     post=(zoom, ox, oy) is applied to the composited frame. Eased moves when a
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
+    if S.get("side_hall"):
+        return (960.,540.,1.), (1.,0.,0.,0.), True
     rail = S.get("rail_camera")
     if rail:
         # One flat camera mount: physical walk motion supplies X continuously;
@@ -764,6 +768,14 @@ def get_plate(name, scale):
         _PLATES[key] = SETS.plate(name, scale)
     return _PLATES[key]
 
+
+def side_hall_offset(S,t):
+    cfg=S["side_hall"]; a=float(cfg["offset"])
+    if "end_offset" not in cfg: return a
+    c=cfg["follow"]; walks=S["walks"].get(c,[])
+    if not walks:return a
+    first=walks[0]; progress=(actor_x(S,c,t)-first[2])/(first[3]-first[2])
+    return a+(float(cfg["end_offset"])-a)*min(1.,max(0.,progress))
 
 def bg_view(name, cx, cy, z):
     vw, vh = W / z, H / z
@@ -1250,7 +1262,12 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         d = ImageDraw.Draw(frame, "RGBA")
     if layer == "back":
         for door in (f for f in S["fx"] if f["kind"] == "inspection_door"):
-            if S.get("bg") == "rs_lorong" and (door.get("p") or {}).get("label") in {"rs-right-middle", "rs-right-near"}:
+            if S.get("side_hall"):
+                from drama_side_hall import door as side_door
+                label=(door.get("p") or {}).get("label")
+                if door["t0"]<=t<door["t1"] and label in ("rs-right-middle","rs-right-near"):
+                    side_door(frame,2660 if label=="rs-right-middle" else 1950,(t-door["t0"])/(door["t1"]-door["t0"]),side_hall_offset(S,t))
+            elif S.get("bg") == "rs_lorong" and (door.get("p") or {}).get("label") in {"rs-right-middle", "rs-right-near"}:
                 from drama_inspection_door import draw_wall_hall_door
                 draw_wall_hall_door(frame, door, t, cam)
             else:
@@ -1347,16 +1364,23 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             pz = S.get("_post", (1.0, 0, 0))[0]
             travel = min(1.0, max(0.0, (u-.16)/.76)) if pp.get("key_run") else u
             gx = pp.get("x", 960) + (pp.get("x1", pp.get("x", 960)) - pp.get("x", 960)) * travel
+            if pp.get("key_chase"):
+                gx=float(np.interp(u,[0,.5/6.5,2.5/6.5,4./6.5,6.0/6.5,1.],
+                                      [1225,1225,1650,1440,2110,2200]))
             gy = pp.get("y", 560) + (pp.get("y1", pp.get("y", 560)) - pp.get("y", 560)) * u
             sx = ((gx - cx) * z) * pz + W / 2
             sy = ((gy - cy) * z) * pz + H / 2
-            al = .89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5)
+            al = .95 if pp.get("key_chase") else (.89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5))
             from drama_rescue_art import spirit, key_ring
             size = pp.get("size",1.0)*z*pz*.9
             key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
+            if pp.get("key_chase"):
+                # With no movement out of the frame, never fade a solid running figure.
+                al=.88
             key_anchor={}
             if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<.74,key_anchor_out=key_anchor,
-                          ground_y=((pp.get("ground_y",934)-cy)*z)*pz+H/2 if key_run else None):
+                          ground_y=((pp.get("ground_y",934)-cy)*z)*pz+H/2 if key_run else None,
+                          key_direction=-1 if pp.get("key_chase") and 2.5/6.5<u<4./6.5 else 1):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
             if key_run and u>=.74:
@@ -1581,7 +1605,19 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
             # Searching a dark floor: show the staggered footfalls in the existing beams.
             pitch = .21 if torch else .25
         theta = pitch if S.get("arc_blackout") else pitch + (0.07 if torch else 0.045) * math.sin(age * 1.48)
-        if S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
+        if S.get("side_hall"):
+            who=cue["target"]
+            active_move,_,direction,_,_=walking(S,who,t)
+            key_chase=any(f["kind"]=="ghost" and (f.get("p") or {}).get("key_chase") for f in S["fx"])
+            pickup=S["side_hall"].get("key_rest")
+            door_active=any(f["kind"]=="inspection_door" and f["t0"]<=t<f["t1"] for f in S["fx"])
+            left=((pickup or door_active) and who=="suzuki" or (active_move and direction<0)) and not key_chase
+            # Aim Bayu's phone toward Suzuki and the jamb when stationary, and keep
+            # the ghost's entire planted body within the wider torch cone.
+            if key_chase: pitch=.21 if torch else .18
+            else: pitch=.05 if door_active or pickup else .13
+            theta=math.pi-pitch if left else pitch
+        elif S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
             theta=math.pi-theta
 
         hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom
@@ -1591,10 +1627,15 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         across = abs(-dx * math.sin(theta) + dy * math.cos(theta))
         dist = np.hypot(dx, dy)
         spread = (.25 * (2 if S.get("iqbal_wide_torch") or S.get("arc_blackout") else 1)) if long_torch else (.31 if torch else .51)
+        if S.get("side_hall"): spread=max(spread,.60 if torch else .45)
         reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
         m = (along > 0) * cone * radial * (1.40 if long_torch else (1.19 if torch else .91))
+        if S.get("side_hall"):
+            # Soft reflected spill from the actual hand-held lamp; show the owner and
+            # nearby handles without illuminating the whole room.
+            m=m+(.38 if torch else .31)*np.exp(-((dx/205)**2+(dy/275)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
         rgb_light += m[..., None] * tint
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
@@ -1712,7 +1753,19 @@ def render_scene(t, S, info=None):
     for f in S["fx"]:
         if f["kind"] in ("hop", "spit") and f["t0"] <= t < f["t1"]:
             fast = True
-    fr = bg_view(S["bg"], cx, cy, z)
+    if S.get("side_hall"):
+        from drama_side_hall import view as hall_view
+        from drama_rescue_art import key_ring
+        fr=hall_view(side_hall_offset(S,t))
+        if S["side_hall"].get("key_shelf"):
+            d=ImageDraw.Draw(fr)
+            d.rectangle((1305,701,1435,717),fill="#65706c",outline="#35413d",width=3)
+            d.line((1325,717,1325,760,1415,760,1415,717),fill="#57635e",width=6)
+            pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
+            if S["side_hall"].get("key_rest") and (not pickup or t<pickup["t0"]+.7):
+                key_ring(d,1370,682,1.0)
+    else:
+        fr = bg_view(S["bg"], cx, cy, z)
     if S["bg"] in ("loker_rs", "loker_rs_open"):
         from drama_rescue_art import locker
         locker(fr,S,t,cam)
@@ -1769,7 +1822,7 @@ def render_scene(t, S, info=None):
                 st["elbow_w"]=(1.0,None)
                 st["hand_kind"]=("fist","fist")
                 st["phone_grip"]=True
-            if S.get("arc_blackout") and device=="torch":
+            if S.get("arc_blackout") and device=="torch" and not S.get("side_hall"):
                 st["senter_reference_scale"] = PPU*z*R.CAST["iqbal"]["height"]
                 if st.get("pose") not in ("walk","run"):
                     st["lean"]=0.0
@@ -1780,6 +1833,54 @@ def render_scene(t, S, info=None):
                     st["hands"]=((-15.,-52.),st["hands"][1])
                     st["arm_front"]=(True,False)
 
+        if S.get("side_hall") and device:
+            st=dict(st)
+            moving,_,direction,_,_=walking(S,ident,t)
+            chase=any(f["kind"]=="ghost" and (f.get("p") or {}).get("key_chase") for f in S["fx"])
+            door_fx=next((f for f in S["fx"] if f["kind"]=="inspection_door" and f["t0"]<=t<f["t1"]),None)
+            left=((S["side_hall"].get("key_rest") or door_fx) and ident=="suzuki" or (moving and direction<0)) and not chase
+            # Keep the light hand on its own side and flex only the forearm.
+            # The lens turns with movement; the whole arm no longer crosses the shirt.
+            hands=((12.,-45.5),st["hands"][1])
+            st.update(hands=hands,arm_front=(True,False),arm_free=(False,True),hand_kind=("fist","fist"),prop=("senter_left" if left else "senter") if device=="torch" else "phone")
+            st.pop("senter_reference_scale",None)
+            st["phone_grip"]=device=="phone"
+            # Fixed-hinge knob contact: free hand follows the actual moving knob, not a prop on clothes.
+            if ident=="suzuki" and door_fx:
+                from drama_side_hall import handle
+                u=(t-door_fx["t0"])/(door_fx["t1"]-door_fx["t0"])
+                door_x=2660 if door_fx["p"].get("label")=="rs-right-middle" else 1950
+                hx,hy=handle(door_x,u,side_hall_offset(S,t))
+                k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
+                reach=min(1.,max(0.,u/.12,(0.0)) ,max(0.,(1-u)/.12))
+                rx,ry=(hx-sx)/k,(hy-sy)/k
+                idle=R.GESTURES["idle"][1]
+                st["hands"]=(hands[0],(idle[0]*(1-reach)+rx*reach,idle[1]*(1-reach)+ry*reach))
+                st.update(arm_front=(True,True),arm_free=(False,False))
+            check=next((f for f in S["fx"] if f["kind"] in ("key_check","key_store") and f["t0"]<=t<f["t1"]),None)
+            if ident=="suzuki" and check:
+                u=(t-check["t0"])/(check["t1"]-check["t0"])
+                reach=min(1.,u/.25,(1-u)/.25)
+                idle=R.GESTURES["idle"][1]
+                st["hands"]=(hands[0],(idle[0]*(1-reach)-7*reach,idle[1]*(1-reach)-29*reach))
+                st.update(arm_front=(True,True),arm_free=(False,False))
+            knock=next((f for f in S["fx"] if f["kind"]=="side_knock" and f["t0"]<=t<f["t1"]),None)
+            if ident=="bayu" and knock:
+                u=(t-knock["t0"])/(knock["t1"]-knock["t0"])
+                k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
+                hx=770-side_hall_offset(S,t);hy=550
+                reach=max(0.,min(1.,u/.25,(1-u)/.25))
+                idle=R.GESTURES["idle"][1]
+                st["hands"]=(hands[0],(idle[0]*(1-reach)+(hx-sx)/k*reach,idle[1]*(1-reach)+(hy-sy)/k*reach))
+                st.update(arm_front=(True,True),arm_free=(False,False))
+            pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup" and f["t0"]<=t<f["t1"]),None)
+            if ident=="suzuki" and pickup:
+                et=t-pickup["t0"]; k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
+                u=min(1.,et/.7); v=min(1.,max(0.,(et-.7)/.8))
+                hx=1370*(1-v)+(sx-85)*v; hy=682*(1-v)+(sy-255)*v
+                idle=R.GESTURES["idle"][1]
+                st["hands"]=(hands[0],(idle[0]*(1-u)+(hx-sx)/k*u,idle[1]*(1-u)+(hy-sy)/k*u))
+                st.update(arm_front=(True,True),arm_free=(False,False))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ghost_layer is None:
                 ghost_layer = Image.new("RGBA", fr.size)
@@ -1801,6 +1902,14 @@ def render_scene(t, S, info=None):
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
             fast = True
+    if S.get("side_hall") and S["side_hall"].get("key_rest"):
+        pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
+        store=next((f for f in S["fx"] if f["kind"]=="key_store"),None)
+        put_away=store["t0"]+.66*(store["t1"]-store["t0"]) if store else S["t1"]
+        if pickup and pickup["t0"]+.7<=t<put_away and "hand_l" in anchors.get("suzuki",{}):
+            from drama_rescue_art import key_ring
+            hx,hy=anchors["suzuki"]["hand_l"]
+            key_ring(ImageDraw.Draw(fr),hx,hy+8,1.0)
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
