@@ -60,9 +60,33 @@ def validate_episode(ep, require_master=False):
                     raise ValueError(f"Scene {i+1}: disconnected route {route}")
         last=w
 
-def writer_rule():
-    return """MASTER LOKASI: Jangan buat lokasi acak. Untuk adegan RS setelah lampu mati, wajib isi world={\"map\":\"hospital\",\"location\":\"west|east|lobby|ward|morgue_store|morgue|exterior\",...}. Lorong west (Bayu-Suzuki bergerak kiri, asal lobi di ujung kanan) atau east (Nicol-Iqbal bergerak kanan, asal lobi di ujung kiri) wajib isi offset 0..3680 dan end_offset/follow bila kamera mengikuti jalan; set rs_lorong. Jaga set dan posisi pintu; kedua lorong berujung pada gudang kamar mayat yang sama (morgue_store, set loker_rs atau loker_rs_open), loker Udin dan tanda bintang tetap. Di dalam gelap, hanya senter. Jika pindah ruang yang tidak berdampingan, tulis world.via berupa jalur lokasi yang dilalui dan tampilkan perjalanannya; jangan teleport. Komplek Gang Kenari: world map kenari, location sama seperti ID set rumah/jalan/gang; pakai foto/plate lama. Tidak boleh mengubah denah otomatis. Untuk lokasi kota gunakan map kota, location ID set lama; titik yang belum memiliki sambungan fisik wajib transition=travel dan perjalanan terlihat. Potongan ke kelompok lain pada kejadian simultan boleh transition=crosscut, bukan teleport karakter yang sama. Perjalanan antar-map ditandai transition=travel dan terlihat. Untuk aksi gagang pintu atau objek, gunakan staging fisik yang didukung, jangan animasi palsu."""
-    
+def bind_episode(ep, cfg=None, num=None):
+    """Resolve only already-known static plates; never guess a hospital corridor.
+    Older episodes remain unchanged unless they already explicitly use the master.
+    """
+    cfg=cfg or {}
+    begin=cfg.get("world_master_from_ep")
+    if begin is None or num is None or int(num)<int(begin):
+        validate_episode(ep)
+        return
+    for i,sc in enumerate(ep.get("scenes",[])):
+        if sc.get("world"):continue
+        actual=sc.get("set")
+        if actual=="rs_lorong":
+            raise ValueError(f"Scene {i+1}: select west/east master and exact camera offset; no random corridor")
+        candidates=[(m,l) for m,world in MAPS.items() for l,v in world["locations"].items()
+                    if actual in [v["set"],*v.get("alternate_sets",[])]]
+        if actual=="rs_kamar_mayat":
+            candidates=[("hospital","morgue_store")] # same rescue room requested by owner
+        if len(candidates)!=1:
+            raise ValueError(f"Scene {i+1}: register exact master location for {actual}")
+        m,l=candidates[0]
+        sc["world"]={"map":m,"location":l}
+        # Existing travel card is explicit authored evidence, not an invented shortcut.
+        if sc.get("card"):
+            sc["world"]["transition"]="travel"
+    validate_episode(ep,require_master=True)
+
 def is_strip(w):
     return bool(w and location(w["map"],w["location"]).get("strip"))
 
