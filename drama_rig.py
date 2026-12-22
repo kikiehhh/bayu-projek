@@ -2206,4 +2206,5 @@ def draw_character(frame, cid, ppu, fx, fy, st):
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 2.0))
         h = hand_sprite(cid, kk, kind)
         _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
-    return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6 + head_dy)}
+    return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "hand_l": S(*arm_draws[1][4:6]), "mouth": S(nx, ny - 6 + head_dy)}
+
