@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT))
 
 def run(ep,roster,cfg,out):
     import drama_auto_produce as P, drama_yt as Y, drama_rig as R, drama_run_gate as G
-    from drama_side_hall import handle, TRAY_WORLD_X,TRAY_Y,PICK_CONTACT
+    from drama_side_hall import handle,door_world, TRAY_WORLD_X,TRAY_Y,PICK_CONTACT
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         path=pathlib.Path(tmp)/"module.py"
@@ -31,6 +31,8 @@ def run(ep,roster,cfg,out):
         R.draw_character=capture
         compiled=Y.compile_episode(built)
         preceding=None
+        master_previous=None
+        from drama_master_world import is_strip,camera_offset
         for S in compiled["scenes"]:
             if S["kind"]!="scene":continue
             t0,t1=S["t0"],S["t1"]; idx=S.get("source_scene",S["idx"])
@@ -40,12 +42,31 @@ def run(ep,roster,cfg,out):
                     raise RuntimeError(f"scene {idx} side hall world-position discontinuity {starts} != {preceding}")
                 preceding={c:Y.actor_x(S,c,t1-.001)+Y.side_hall_offset(S,t1-.001) for c in S["actors"]}
             else:preceding=None
+            world=S.get("world")
+            if is_strip(world):
+                key=(world["map"],world["location"])
+                start={c:Y.actor_x(S,c,t0)+camera_offset(world,S,t0,Y.actor_x) for c in S["actors"]}
+                finish={c:Y.actor_x(S,c,t1-.001)+camera_offset(world,S,t1-.001,Y.actor_x) for c in S["actors"]}
+                if master_previous and master_previous[0]==key and start:
+                    for c in set(start)&set(master_previous[1]):
+                        if abs(start[c]-master_previous[1][c])>2:
+                            raise RuntimeError(f"scene {idx}: master world continuity {c} jumped from {master_previous[1][c]:.1f} to {start[c]:.1f}")
+                if start:master_previous=(key,finish)
+                elif master_previous and master_previous[0]!=key:master_previous=None
+            else:master_previous=None
             times=[t0+.1,min(t1-.2,t0+1.),max(t0+.1,t1-.7)]
             for fx in S["fx"]:
+                if fx["kind"]=="angkot_window" and fx.get("p",{}).get("label")=="honde-west-glass":
+                    times.extend(fx["t0"]+u for u in (.12,.95,1.5,2.0,2.7,3.6))
+                if fx["kind"]=="ghost" and fx.get("p",{}).get("honde_cameo"):
+                    times.extend(fx["t0"]+u for u in (1.13,1.44,1.8,4.7,4.91,5.18,5.8,6.5))
                 if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock","rescue_locker","rescue_wake","rescue_shoe_wear"):
                     times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*u for u in (.29,.4,.65,.82))
                     if fx["kind"]=="key_pickup":times.extend([fx["t0"]+.15,fx["t0"]+PICK_CONTACT,fx["t0"]+PICK_CONTACT+1.0])
-                    if fx["kind"]=="inspection_door":times.extend([fx["t0"]+.05,fx["t0"]+(fx["t1"]-fx["t0"])*.50,fx["t0"]+(fx["t1"]-fx["t0"])*.94])
+                    if fx["kind"]=="inspection_door":
+                        times.extend([fx["t0"]+.05,fx["t0"]+(fx["t1"]-fx["t0"])*.50,fx["t0"]+(fx["t1"]-fx["t0"])*.94])
+                        if fx.get("p",{}).get("reveal_tuyul"):
+                            times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*q for q in (.25,.36,.44,.55,.73,.90,.97))
             for c in S["walks"]:
                 for a,b,_,_ in S["walks"][c]:times.extend([a+.1,(a+b)/2,b-.1])
             for t in sorted(set(round(v,3) for v in times if t0<=v<t1)):
@@ -57,7 +78,7 @@ def run(ep,roster,cfg,out):
                         if fx["kind"]=="inspection_door" and fx["t0"]<=t<fx["t1"]:
                             u=(t-fx["t0"])/(fx["t1"]-fx["t0"])
                             if .27<=u<=.84:
-                                x=2660 if fx["p"].get("label")=="rs-right-middle" else 1950
+                                x=door_world(fx["p"].get("label"))
                                 target=handle(x,u,Y.side_hall_offset(S,t))
                                 dist=math.dist(seen["suzuki"]["hand_l"],target)
                                 if dist>40:raise RuntimeError(f"scene {idx}: free hand misses knob {dist:.1f}px")
