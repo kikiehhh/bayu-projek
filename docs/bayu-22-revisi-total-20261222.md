@@ -71,3 +71,8 @@ Bayu mengetuk sekali di kusen, menurunkan tangan. Bunyi dua ketukan cepat dan sa
 - Suzuki: Mundur sedikit, Cong. Kita kasih jarak ke pintu. Ingat tanda bintang sebagai patokan.
 - Bayu: Oke. Kalau nggak bisa lewat sini, kita cari celah di samping ranjang. Jangan pisah lagi, Mas.
 - Suzuki: Siap. Engkok di samping Bâ’na. Ssst... dengar, bunyinya datang lagi.
+
+## Gerak hantu dan lari — arahan Bos, 22 Desember
+Ketika hantu muncul atau berlari, siluet tubuhnya harus terlihat utuh selama gerak yang penting, pada ukuran wajar dan arah yang terbaca. Senter menyapu hantu dan jalur secara lokal; jangan menaikkan cahaya gedung atau membuat hantu setitik kecil. Tunjukkan penyebab reaksi, arah gerak hantu, lalu langkah/reaksi tokoh dalam satu rangkaian samping. Kamera tetap; latar panjang bergeser saat tokoh jalan atau lari. Pertahankan posisi kaki dalam lantai, tanpa teleportasi atau tubuh tembus benda. Jangan potong tepat saat gerak penting dimulai.
+- Bayu 22: Tuyul putih terlihat dari senter dekat kaki ranjang, menoleh ke bunyi kunci Suzuki dan benar-benar terlihat bergerak di sisi ranjang sebelum hilang dari pandangan. Jangan tambahkan adegan kejar-kejaran baru atau Pocong kedua.
+- Bayu 23: Kuntilanak yang lewat menuju lobi harus benar-benar terlihat bergerak di layar; Sundel Bolong Merah tetap terlihat menjaga loker seperti alur. Jika ada lari atau kejar-kejaran, tampilkan hantu dan tokoh serta arah mereka dengan jelas; jangan mengubah peristiwa bersama Nicol. QA dari video test, bukan hanya arahan teks.
