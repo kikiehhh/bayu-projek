@@ -252,8 +252,8 @@ def compile_episode(ep):
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc and type(sc[key]) is not bool:
                 raise ValueError("Rescue shoe continuity flags must be boolean")
-        if sc.get("rescue_shoe_outside") and sc["bg"] != "loker_rs":
-            raise ValueError("Loose left shoe is only allowed beside the closed locker")
+        if sc.get("rescue_shoe_outside") and sc["bg"] not in ("loker_rs","loker_rs_open"):
+            raise ValueError("Loose left shoe is only allowed beside the rescue locker")
         udin_missing_left_shoe |= sc.get("udin_missing_left_shoe",False)
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
@@ -263,6 +263,7 @@ def compile_episode(ep):
         if sc.get("world"):
             from drama_master_world import validate_scene
             S["world"]=validate_scene(sc)
+        if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
             S["flashlight_only"] = True
@@ -419,6 +420,13 @@ def compile_episode(ep):
                     lst.append(bt + 0.28)  # double blink
                 bt += rnd.uniform(2.2, 4.8)
             S["blinks"][cid] = lst
+        if sc.get("rescue_recovery"):
+            from drama_rescue_sequence import effect, WAKE, WEAR
+            wake,wear=effect(S,WAKE),effect(S,WEAR)
+            if not (wake and wear and wake["t1"]<=wear["t0"]<wear["t1"]<=S["t1"]):
+                raise ValueError("Recovery effects missing or invalid order in compiled scene")
+            # The next scene starts with both shoes; same-scene state is frame-timed.
+            udin_missing_left_shoe=False
         t = S["t1"]
         scenes.append(S)
     for a, b in zip(scenes, scenes[1:]):
@@ -1158,6 +1166,10 @@ def actor_state(S, cid, t):
             dx = .55 * math.sin(math.tau * 6.0 * t + seed)
             dy = .35 * math.sin(math.tau * 7.0 * t + seed)
             st["hands"] = tuple((hx + dx, hy + dy) for hx, hy in st["hands"])
+    from drama_rescue_sequence import actor_pose as rescue_actor_pose
+    rescue_actor_pose(S,cid,t,st)
+    from drama_rescue_sequence import opening_hand
+    opening_hand(S,cid,t,st,x,actor_y(S,cid,t),PPU*R.CAST[cid]["height"]*actor_scale(S,cid,t))
     return st, x
 
 
@@ -1740,6 +1752,14 @@ def _render_ride_scene(t, S, info=None):
 
 
 def render_scene(t, S, info=None):
+    from drama_rescue_sequence import effect, WEAR, closeup_frame
+    wear=effect(S,WEAR)
+    if wear and wear["t0"]<=t<wear["t1"]:
+        fr=closeup_frame((W,H),wear,t,R.CAST["udin"])
+        draw_logo(fr)
+        draw_subs(fr,S,t)
+        if info is not None: info["fast"]=False
+        return fr
     for f in S["fx"]:
         if f["kind"] == "corridor_pov" and f["t0"] <= t < f["t1"]:
             from drama_corridor_pov import render as corridor_view
