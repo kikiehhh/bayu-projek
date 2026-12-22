@@ -229,6 +229,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
+        ST.CUR_MASTER[0] = sc.get("world")
         quartet = SP.rescue_quartet(sc)
         cast = list(sc["cast"])[:4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
         xs = SLOTS[len(cast)]
@@ -475,7 +476,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["hard_cut"] = True
         if "outage_lights" in sc:
             lights = sc["outage_lights"]
-            if (sc["set"] not in (("rs_lorong", "rs_kamar_mayat", "rs_lobi", "rs_bangsal", "loker_rs", "loker_rs_open") if sc.get("arc_blackout") else ("rs_lorong", "rs_kamar_mayat")) or flashes or sc.get("ride")
+            if (sc["set"] not in ((("rs_lorong", "rs_kamar_mayat", "rs_lobi", "rs_bangsal", "loker_rs", "loker_rs_open") + __import__("drama_sets_rs_stock").STOCK_IDS) if sc.get("arc_blackout") else ("rs_lorong", "rs_kamar_mayat")) or flashes or sc.get("ride")
                     or not isinstance(lights, dict) or (not lights and not sc.get("arc_blackout")) or not set(lights) <= set(actors)
                     or any(device not in ("torch", "phone") for device in lights.values())):
                 raise ValueError("Invalid portable lights for an unpowered hospital scene")
