@@ -90,12 +90,16 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["beat"] = str(st["beat"])[:12]
         if do in ("walk", "board"):
             name=st.get("to")
-            if name=="master_group_east":
-                if not CUR_MASTER[0] or CUR_MASTER[0].get("location")!="east":raise ValueError("East walk needs east master")
+            if name in ("master_group_east","master_group_lobby_west","master_group_lobby_east"):
+                loc,sign={"master_group_east":("east",1),"master_group_lobby_west":("west",1),"master_group_lobby_east":("east",-1)}[name]
+                if not CUR_MASTER[0] or CUR_MASTER[0].get("location")!=loc or CUR_MASTER[0].get("map")!="hospital":
+                    raise ValueError("Group walk needs its fixed hospital master")
+                d["group_shift"]=350*sign
                 members=st.get("with") or []
                 if not isinstance(members,list) or any(c not in valid_ids or c==who for c in members):
                     raise ValueError("Invalid east walk group")
                 d["group_east"]=list(dict.fromkeys(members))
+                d["with"]=d["group_east"]
                 d["to"]=name
             elif isinstance(name,str) and name.startswith("master_door_"):
                 from drama_master_door import walk_target
@@ -127,6 +131,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                     d["key_chase"] = True
                     if st.get("tease_then_run") is True:d["tease_then_run"]=True
                     if st.get("chase_phase") in ("escape","drop"):d["chase_phase"]=st["chase_phase"]
+                    if st.get("honde_cameo") is True:
+                        if st.get("chase_phase")!="drop":raise ValueError("Honde only triggers second chase")
+                        d["honde_cameo"]=True
+                        d["dur"]=clamp(st.get("dur",7.4),7.2,7.6,7.4)
         if do == "caption":
             t = " ".join(str(st.get("text", "")).split())
             if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
@@ -139,6 +147,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             if st.get("kind") not in FX_OK:
                 continue
             d["kind"] = st["kind"]
+            if st.get("reveal_tuyul"):
+                if st["kind"]!="inspection_door" or st.get("label")!="rs-right-near":
+                    raise ValueError("Tuyul reveal is only the physical second/service door")
+                d["reveal_tuyul"]=True
             long_fx = st["kind"] in ("angkot_ride", "live_hud", "chase")
             d["dur"] = clamp(st.get("dur", 2.0), 0.4, 120.0 if long_fx else 9.0, 2.0)
             for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease", "mode", "side", "sfx", "ghost"):
@@ -217,14 +229,15 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             current=occ if occ is not None else dict(pos)
             group=[who]+st["group_east"]
             if any(c not in current for c in group):raise ValueError("Off-screen actor in east walk")
-            if any(current[c]+350>1770 for c in group):raise ValueError("East walk outside frame")
+            shift=st.get("group_shift",350)
+            if any(not 150<=current[c]+shift<=1770 for c in group):raise ValueError("Master group walk outside frame")
             if any(abs(current[c]-current[a])<MIN_GAP for j,c in enumerate(group) for a in group[j+1:]):
                 raise ValueError("East group overlaps")
             beats.append(("cam","wide"))
             for c in group:
-                beats.extend([("set",c,dict(expr=emo)),("walk",c,current[c]+350,dur,False)])
+                beats.extend([("set",c,dict(expr=emo)),("walk",c,current[c]+shift,dur,False)])
             beats.append(("wait",dur))
-            for c in group:current[c]+=350
+            for c in group:current[c]+=shift
             i+=1
             continue
         if do == "walk" and who in pos:
@@ -275,7 +288,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             i += 1
             continue
         elif do == "fx":
-            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side", "ghost") if k in st}
+            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side", "ghost", "reveal_tuyul") if k in st}
             if who:
                 p["who"] = who
             beats.append(("fx", st["kind"], who, dur, p))
@@ -359,9 +372,19 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                     ghost_params.update(tease_then_run=True,x1=2250)
                 if phase in ("escape","drop"):
                     ghost_params.update(chase_phase=phase,key_rest_x=5185,key_rest_y=710)
+                if st.get("honde_cameo"):
+                    ghost_params["honde_cameo"]=True
                 beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params)]
                 current=occ if occ is not None else dict(pos)
-                if phase=="escape":
+                if phase=="drop" and st.get("honde_cameo"):
+                    beats += [("wait",.28),
+                              ("fx","angkot_window",None,4.75,{"label":"honde-west-glass"}),
+                              ("sfx","honde_bass_window"),("wait",.85)]
+                    for c in ("bayu","suzuki"):
+                        beats.append(("set",c,dict(expr="shock",look="right")))
+                    beats += [("wait",.62)]
+                    plan=((420,3.5),)
+                elif phase=="escape":
                     beats += [("sfx","tuyul_cit"),("wait",.9)]
                     plan=((700,4.4),)
                 elif phase=="drop":
@@ -378,8 +401,11 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                         current[c]+=shift
                         beats.append(("set",c,dict(expr="scared")))
                         beats.append(("run",c,current[c],span,False))
-                    beats.extend([("sfx","run_steps"),("wait",span)])
-                elapsed=5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
+                    if phase=="drop" and st.get("honde_cameo"):
+                        beats.extend([("sfx","run_steps"),("wait",3.15),("sfx","boing"),("wait",span-3.15)])
+                    else:
+                        beats.extend([("sfx","run_steps"),("wait",span)])
+                elapsed=5.25 if phase=="drop" and st.get("honde_cameo") else 5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
                 beats.append(("wait",max(.1,dur-elapsed)))
                 i+=1
                 continue
