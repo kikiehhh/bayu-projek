@@ -1281,6 +1281,10 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         d = ImageDraw.Draw(frame, "RGBA")
     if layer == "back":
         for door in (f for f in S["fx"] if f["kind"] == "inspection_door"):
+            from drama_master_door import bound,draw
+            if bound(door):
+                draw(frame,S,door,t,actor_x)
+                continue
             if S.get("side_hall"):
                 from drama_side_hall import door as side_door
                 label=(door.get("p") or {}).get("label")
@@ -1793,7 +1797,7 @@ def render_scene(t, S, info=None):
                 key_ring(d,1400,705,1.0)
     elif S.get("world") and __import__("drama_master_world").is_strip(S["world"]):
         import drama_master_world as MW
-        fr=MW.view(S["world"],MW.camera_offset(S["world"],S,t,actor_x),(W,H))
+        fr=MW.view(S["world"],MW.camera_offset(S["world"],S,t,actor_x),(W,H),time=t)
     else:
         fr = bg_view(S["bg"], cx, cy, z)
     if S["bg"] in ("loker_rs", "loker_rs_open"):
@@ -1911,6 +1915,11 @@ def render_scene(t, S, info=None):
                 idle=R.GESTURES["idle"][1]
                 st["hands"]=(hands[0],(idle[0]*(1-u)+(hx-sx)/k*u,idle[1]*(1-u)+(hy-sy)/k*u))
                 st.update(arm_front=(True,True),arm_free=(False,False))
+        for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):
+            from drama_master_door import bound,pose
+            if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:
+                k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
+                st=pose(st,S,ident,_door,t,actor_x,sx,sy,k)
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ghost_layer is None:
                 ghost_layer = Image.new("RGBA", fr.size)
