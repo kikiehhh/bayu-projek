@@ -1,0 +1,9 @@
+{
+  "episode": "ep24_fixed",
+  "status": "held",
+  "reasons": [
+    "sc1 action_mismatch: Dialogue mentions 'Sorot gagang pintunya. Biar engkok buka', but Suzuki is holding the flashlight instead of Bayu directing the light onto the door handle for "
+  ],
+  "rerender": "ep24",
+  "checked_wita": "2026-12-22 19:50"
+}

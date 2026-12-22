@@ -304,5 +304,257 @@
     "ok": true,
     "score": 1.0,
     "cid": "suzuki"
+  },
+  "line_f914a32c805a7326.wav": {
+    "sha": "c5f7599422cea451",
+    "ok": true,
+    "score": 0.7,
+    "cid": "bayu"
+  },
+  "line_a34a65e789c6a32f.wav": {
+    "sha": "1b559b74baca2444",
+    "ok": true,
+    "score": 0.67,
+    "cid": "bayu"
+  },
+  "line_a96503c016d02b2d.wav": {
+    "sha": "2a41cd5c4bf12a1b",
+    "ok": true,
+    "score": 0.93,
+    "cid": "bayu"
+  },
+  "line_773e24b518642371.wav": {
+    "sha": "770046e13bfb7f3b",
+    "ok": true,
+    "score": 0.88,
+    "cid": "bayu"
+  },
+  "line_a7cfdf981e3007cf.wav": {
+    "sha": "10aa2b3c3494969c",
+    "ok": true,
+    "score": 0.89,
+    "cid": "bayu"
+  },
+  "line_9c85209213c87d87.wav": {
+    "sha": "50f1d45865dba676",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_e3c6e929d10fdf80.wav": {
+    "sha": "c9e53f993881444f",
+    "ok": true,
+    "score": 0.91,
+    "cid": "bayu"
+  },
+  "line_0b12e20d340e07ec.wav": {
+    "sha": "5e821765088a8660",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_78e0469163e53f1d.wav": {
+    "sha": "545fb4ac18ef06b6",
+    "ok": true,
+    "score": 0.86,
+    "cid": "bayu"
+  },
+  "line_130c5ce8a4b28c39.wav": {
+    "sha": "9368001ca8075347",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_28f1374f4627fc69.wav": {
+    "sha": "ccd9a79a644a9cab",
+    "ok": true,
+    "score": 0.88,
+    "cid": "bayu"
+  },
+  "line_323e7cc6fc482ba6.wav": {
+    "sha": "1bf753ff08e01fba",
+    "ok": true,
+    "score": 0.87,
+    "cid": "bayu"
+  },
+  "line_05c7ed67deefbd3e.wav": {
+    "sha": "c8354a3ba4e6edef",
+    "ok": true,
+    "score": 0.94,
+    "cid": "bayu"
+  },
+  "line_590f1b76c3f0f56b.wav": {
+    "sha": "be99f6a1fd7ce714",
+    "ok": true,
+    "score": 0.92,
+    "cid": "bayu"
+  },
+  "line_caa8796917f066af.wav": {
+    "sha": "90fe3595a7a1b815",
+    "ok": true,
+    "score": 0.93,
+    "cid": "bayu"
+  },
+  "line_4c19e09d7e11dc89.wav": {
+    "sha": "1760731c54e7799f",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_068ef322e35e0dfa.wav": {
+    "sha": "6dd0a8188c0389c2",
+    "ok": true,
+    "score": 0.83,
+    "cid": "bayu"
+  },
+  "line_b36636be08831d5a.wav": {
+    "sha": "b3d5ebc49e91e671",
+    "ok": true,
+    "score": 0.83,
+    "cid": "bayu"
+  },
+  "line_8db876e4b29044b8.wav": {
+    "sha": "ce2cd4c35ed41c64",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_257ed5fb1f032e7e.wav": {
+    "sha": "a6815bf1ce439f53",
+    "ok": true,
+    "score": 0.83,
+    "cid": "bayu"
+  },
+  "line_246d61b8748b310e.wav": {
+    "sha": "8fd1c7534c4d37ce",
+    "ok": true,
+    "score": 0.91,
+    "cid": "bayu"
+  },
+  "line_58e4425eb7b9fe5e.wav": {
+    "sha": "62ad411a4cdc142c",
+    "ok": true,
+    "score": 0.79,
+    "cid": "suzuki"
+  },
+  "line_ffe75e7b904f92a4.wav": {
+    "sha": "768ddb9f199370da",
+    "ok": true,
+    "score": 0.77,
+    "cid": "suzuki"
+  },
+  "line_851f9fe147e816f7.wav": {
+    "sha": "d180b876ce79ebf5",
+    "ok": true,
+    "score": 0.9,
+    "cid": "suzuki"
+  },
+  "line_49052a7bbcbc6852.wav": {
+    "sha": "9050943b10fc8e57",
+    "ok": true,
+    "score": 0.86,
+    "cid": "suzuki"
+  },
+  "line_d461efcb582adb78.wav": {
+    "sha": "44ad704b1d30754a",
+    "ok": true,
+    "score": 0.77,
+    "cid": "suzuki"
+  },
+  "line_f6447f4ce710e3b8.wav": {
+    "sha": "1e97eda911fa06f9",
+    "ok": true,
+    "score": 0.89,
+    "cid": "suzuki"
+  },
+  "line_935764907fa22319.wav": {
+    "sha": "f1ca7a0351f78610",
+    "ok": true,
+    "score": 0.86,
+    "cid": "suzuki"
+  },
+  "line_bc8a573d8fd5de0c.wav": {
+    "sha": "06e7af195aea5d34",
+    "ok": true,
+    "score": 0.83,
+    "cid": "suzuki"
+  },
+  "line_a9bfcc821ff10c19.wav": {
+    "sha": "abd7e8efe3a8358a",
+    "ok": true,
+    "score": 0.77,
+    "cid": "suzuki"
+  },
+  "line_181e5beb06dd8bf3.wav": {
+    "sha": "54609bd0e4cab8f6",
+    "ok": true,
+    "score": 0.83,
+    "cid": "suzuki"
+  },
+  "line_cc1df2892fc5e9ee.wav": {
+    "sha": "c393f342373facd2",
+    "ok": true,
+    "score": 0.79,
+    "cid": "suzuki"
+  },
+  "line_33ca61cbd6f32cb8.wav": {
+    "sha": "f56f1b5d65bfa188",
+    "ok": true,
+    "score": 0.81,
+    "cid": "suzuki"
+  },
+  "line_ee510aad658000e4.wav": {
+    "sha": "b2bb9c1d8728cedd",
+    "ok": true,
+    "score": 0.92,
+    "cid": "suzuki"
+  },
+  "line_ccd65e273f7a7a6d.wav": {
+    "sha": "c3de9f4158523c51",
+    "ok": true,
+    "score": 0.81,
+    "cid": "suzuki"
+  },
+  "line_a613d0c4e07e3dfc.wav": {
+    "sha": "65231535790fc600",
+    "ok": true,
+    "score": 1.0,
+    "cid": "suzuki"
+  },
+  "line_a46a753f7082c8f5.wav": {
+    "sha": "fcc6bd790ea5c18a",
+    "ok": true,
+    "score": 0.85,
+    "cid": "suzuki"
+  },
+  "line_647339a217b795b9.wav": {
+    "sha": "e18735822be3a6f2",
+    "ok": true,
+    "score": 0.87,
+    "cid": "suzuki"
+  },
+  "line_b0b1577919aae926.wav": {
+    "sha": "cee0b1a974a4a055",
+    "ok": true,
+    "score": 0.87,
+    "cid": "suzuki"
+  },
+  "line_c9760df7cdc947d5.wav": {
+    "sha": "384ce2869cce3443",
+    "ok": true,
+    "score": 0.82,
+    "cid": "suzuki"
+  },
+  "line_f0c5e6ac00c54d4d.wav": {
+    "sha": "ff949e3a8395d79d",
+    "ok": true,
+    "score": 0.85,
+    "cid": "suzuki"
+  },
+  "line_a7225069fa208490.wav": {
+    "sha": "84c99e395bb4ab5c",
+    "ok": true,
+    "score": 0.79,
+    "cid": "suzuki"
   }
 }
