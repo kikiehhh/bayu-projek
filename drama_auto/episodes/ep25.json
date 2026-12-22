@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -809,7 +809,7 @@
         {
           "who": "iqbal",
           "text": "Bagi dua lagi. Bayu sama Mas Suzuki lari di depan hantunya. Aku sama Bang Nicol buka lokernya. Ketemu di luar.",
-          "dir": "Panik tertahan dan berbisik jelas, seperti Iqbal bicara langsung kepada temannya; cukup satu tarikan napas sebelum kalimat, bukan suara robot, jangan berteriak.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Panik tertahan dan berbisik jelas, seperti Iqbal bicara langsung kepada temannya; cukup satu tarikan nap",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -839,7 +839,7 @@
         {
           "who": "bayu",
           "text": "Iya, Bang. Gue hafal lemari sama kusennya. Tapi pas lari nanti jangan sampai senter Iqbal malah mengarah ke muka kita.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -849,7 +849,7 @@
         {
           "who": "iqbal",
           "text": "Gue sorot bawah aja. Kalau kalian kasih tanda, gue langsung lihat ke arah loker. Selama belum ada tanda, gue nggak akan buka.",
-          "dir": "Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -889,7 +889,7 @@
         {
           "who": "iqbal",
           "text": "Oke. Bang Nicol, aku di sampingmu. Begitu lorong aman, kita buka loker pelan. Jangan sampai sepatunya malah ketendang.",
-          "dir": "Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -935,7 +935,8 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "Episode 265.3s kurang dari 300s. Tambah bagian cerita sebelum rilis."
+    "(d) scene 8: 4 characters on screen (max 3): ['bayu', 'suzuki', 'iqbal', 'nicol']",
+    "(frasa) (formal) ep25 s8 l10 nicol uses ['sudah']: Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan"
   ],
   "thumb_layout": 2
 }
