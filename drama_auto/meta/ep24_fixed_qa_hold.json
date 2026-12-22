@@ -2,8 +2,9 @@
   "episode": "ep24_fixed",
   "status": "held",
   "reasons": [
-    "sc1 action_mismatch: Dialogue mentions 'Sorot gagang pintunya. Biar engkok buka', but Suzuki is holding the flashlight instead of Bayu directing the light onto the door handle for "
+    "sc2 action_mismatch: Action direction requires 'Buka pintu servis dan cek dari ambang, tutup kembali' (Open the service door, check from the threshold, and close it again), but acr",
+    "sc4 action_mismatch: The action/prop direction states that Suzuki picks up the key from a low metal tray and shows it in his hand, but no metal tray or key is visible on the floor,"
   ],
   "rerender": "ep24",
-  "checked_wita": "2026-12-22 19:50"
+  "checked_wita": "2026-12-22 21:21"
 }
