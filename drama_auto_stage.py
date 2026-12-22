@@ -9,6 +9,8 @@ SFX_OK = {"honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "q
 DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"inspection_door", "key_pickup", "key_check", "key_store", "side_knock", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker", "rescue_locker"}
+from drama_rescue_sequence import FX as RESCUE_SEQUENCE_FX
+FX_OK.update(RESCUE_SEQUENCE_FX)
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
