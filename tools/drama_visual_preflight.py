@@ -1,0 +1,86 @@
+"""Zero-Gemini visual preflight of the actual production renderer.
+Run before voice generation. Synthetic silence is only used to time local visual
+checks and never becomes publishable audio. A failed check ends before TTS.
+"""
+from __future__ import annotations
+import argparse, json, math, pathlib, runpy, sys, tempfile
+import numpy as np
+from PIL import Image, ImageDraw
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+
+def run(ep,roster,cfg,out):
+    import drama_auto_produce as P, drama_yt as Y, drama_rig as R, drama_run_gate as G
+    from drama_side_hall import handle
+    out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        path=pathlib.Path(tmp)/"module.py"
+        P.build_module(ep,int(ep["id"][2:]),roster,path,cfg=cfg,commit_bgm=False)
+        built=runpy.run_path(str(path))["EPISODE"]
+    problems=G.check_scenes(built,ep)
+    if problems:raise RuntimeError("visual preflight: "+"; ".join(problems))
+    old=(Y.tts,Y.draw_logo,Y.draw_subs,R.draw_character)
+    seen={};contact=[];frames=[]
+    def capture(*a,**kw):
+        anchors=old[3](*a,**kw)
+        seen[a[1]]=anchors
+        return anchors
+    try:
+        Y.tts=lambda *a,**kw: np.zeros(Y.SR*2,dtype=np.float32)
+        Y.draw_logo=lambda fr:None;Y.draw_subs=lambda fr,S,t:None
+        R.draw_character=capture
+        compiled=Y.compile_episode(built)
+        preceding=None
+        for S in compiled["scenes"]:
+            if S["kind"]!="scene":continue
+            t0,t1=S["t0"],S["t1"]; idx=S.get("source_scene",S["idx"])
+            if S.get("side_hall"):
+                starts={c:Y.actor_x(S,c,t0)+Y.side_hall_offset(S,t0) for c in S["actors"]}
+                if preceding and any(abs(starts[c]-preceding[c])>2 for c in starts):
+                    raise RuntimeError(f"scene {idx} side hall world-position discontinuity {starts} != {preceding}")
+                preceding={c:Y.actor_x(S,c,t1-.001)+Y.side_hall_offset(S,t1-.001) for c in S["actors"]}
+            else:preceding=None
+            times=[t0+.1,min(t1-.2,t0+1.),max(t0+.1,t1-.7)]
+            for fx in S["fx"]:
+                if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock"):
+                    times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*u for u in (.29,.4,.65,.82))
+            for c in S["walks"]:
+                for a,b,_,_ in S["walks"][c]:times.extend([a+.1,(a+b)/2,b-.1])
+            for t in sorted(set(round(v,3) for v in times if t0<=v<t1)):
+                seen.clear();frame=Y.render_scene(t,S)
+                if frame is None:continue # intentional bersambung
+                if frame.size!=(Y.W,Y.H):raise RuntimeError(f"scene {idx}: bad frame size")
+                if S.get("side_hall"):
+                    for fx in S["fx"]:
+                        if fx["kind"]=="inspection_door" and fx["t0"]<=t<fx["t1"]:
+                            u=(t-fx["t0"])/(fx["t1"]-fx["t0"])
+                            if .27<=u<=.84:
+                                x=2660 if fx["p"].get("label")=="rs-right-middle" else 1950
+                                target=handle(x,u,Y.side_hall_offset(S,t))
+                                dist=math.dist(seen["suzuki"]["hand_l"],target)
+                                if dist>40:raise RuntimeError(f"scene {idx}: free hand misses knob {dist:.1f}px")
+                                contact.append(round(dist,1))
+                        if fx["kind"]=="key_pickup" and fx["t0"]+.67<=t<=fx["t0"]+.76:
+                            dist=math.dist(seen["suzuki"]["hand_l"],(1400,705))
+                            if dist>42:raise RuntimeError(f"scene {idx}: key pickup misses tray {dist:.1f}px")
+                            contact.append(round(dist,1))
+                frames.append((idx,t-t0,frame.resize((320,180))))
+        if not frames:raise RuntimeError("no preview frames")
+        montage=Image.new("RGB",(1280,200*((len(frames)+3)//4)))
+        draw=ImageDraw.Draw(montage)
+        for i,(idx,t,f) in enumerate(frames):
+            x=(i%4)*320;y=(i//4)*200;montage.paste(f,(x,y));draw.text((x+4,y+180),f"scene {idx}: {t:.2f}s",fill="white")
+        montage.save(out/"visual_preflight.jpg",quality=90)
+        result={"status":"pass","sampled_frames":len(frames),"max_contact_error_px":max(contact,default=0),"gemini_requests":0,"scope":"silent visual only; full audio/continuity review still required"}
+        (out/"visual_preflight.json").write_text(json.dumps(result,indent=2))
+        print(json.dumps(result))
+        return result
+    finally:
+        Y.tts,Y.draw_logo,Y.draw_subs,R.draw_character=old
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--episode",required=True);ap.add_argument("--out",required=True);args=ap.parse_args()
+    ep=json.loads(pathlib.Path(args.episode).read_text())
+    roster={c["id"]:c for c in json.loads((ROOT/"drama_auto/roster.json").read_text())["cast"]}
+    cfg=json.loads((ROOT/"drama_auto/config.json").read_text())
+    run(ep,roster,cfg,args.out)
