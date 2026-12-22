@@ -306,7 +306,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 if set(pos)!={"bayu","suzuki"} or dur<6:
                     raise ValueError("Key chase needs the two runners and a complete route")
                 ghost_params.update(x=1225,x1=2110,ground_y=934,key_chase=True,
-                                    key_rest_x=1370,key_rest_y=700)
+                                    key_rest_x=1400,key_rest_y=705)
                 beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params),("wait",.5)]
                 current=occ if occ is not None else dict(pos)
                 for shift, span in ((350,2.0),(-350,1.5),(700,2.0)):
