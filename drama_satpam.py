@@ -304,6 +304,9 @@ def check_script(ep, names=None):
             limit = MAX_ON_SCREEN
         if len(cast) > limit:
             probs.append(f"(d) scene {si}: {len(cast)} characters on screen (max {limit}): {cast}")
+        # Blackout ghost FX are composited through practical lights only.
+        if sc.get("arc_blackout") and not sc.get("outage_lights") and any(x.get("do") == "ghost" for x in _steps(sc)):
+            probs.append(f"(a) scene {si}: hantu ditulis muncul saat blackout tanpa senter/HP aktif; wujud tidak dapat terlihat")
         nxt = scenes[si + 1] if si + 1 < len(scenes) else None
         for kind, li, who, text in _texts(sc):
             for name, rx, req in ACTIONS:
