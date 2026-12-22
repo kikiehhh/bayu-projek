@@ -28,7 +28,7 @@ from drama_auto_writer import _post, extract_json
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
 CACHE = Path(os.environ.get("DRAMA_REVIEW_CACHE") or (ROOT / "drama_cache" / "review"))
-PROMPT_VERSION = "t790u-v5-prop-contact"
+PROMPT_VERSION = "t790u-v6-exact-action-windows"
 # Cheaper/faster first; fall back if a model 404s. Text writer uses the same key pool.
 MODELS = (
     "gemini-3.5-flash-lite",
@@ -187,7 +187,7 @@ def contact_sheet(mp4: Path, times, out: Path, label=True, width=960) -> Path | 
             p = Path(raw) / f"{i}.png"
             if _grab(mp4, t, p):
                 imgs.append((t, Image.open(p).convert("RGB")))
-        if not imgs:
+        if not imgs or (width>=1536 and len(imgs)!=len(times)):
             return None
         cols = 3 if len(imgs) > 4 else (2 if len(imgs) > 2 else len(imgs))
         rows = (len(imgs) + cols - 1) // cols
@@ -477,7 +477,36 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
     report["duration_s"] = round(duration, 2)
     windows = scene_windows(ep, marks, duration)
     action_samples = {}
-    if epid == "ep23_fixed":
+    precise_sidehall=any(sc.get("side_hall") for sc in ep.get("scenes") or [])
+    if precise_sidehall:
+        try:
+            rows=marks["scenes"]
+            by_id={row["si"]:row for row in rows}
+            if len(rows)!=len(by_id) or set(by_id)!={row[0] for row in windows}:
+                raise ValueError("incomplete exact scene timeline")
+            exact=[]; previous=0.
+            for si,_,_,sc,_ in windows:
+                row=by_id[si];a,b=float(row["t0"]),float(row["t1"])
+                if not 0<=previous<=a<b<=duration+.2:raise ValueError("invalid exact scene bounds")
+                previous=b
+                exact.append((si,a,min(b,duration),sc,None))
+                if not sc.get("side_hall"):continue
+                events=row["review_actions"]
+                authored=list(sc.get("steps") or [])+list(sc.get("intro") or [])
+                for l in sc.get("lines") or []:authored+=list(l.get("before") or [])+list(l.get("after") or [])
+                required={x.get("kind") for x in authored if x.get("kind") in {"inspection_door","key_pickup","key_store","key_check","side_knock"}}
+                if any(x.get("key_chase") is True for x in authored):required.add("key_chase")
+                elif any(x.get("do") in ("walk","walk_pair","run") for x in authored):required.add("walk")
+                observed={x["kind"] for x in events if len(x["times"])>=2}
+                if not required<=observed:raise ValueError(f"missing required action windows: {required-observed}")
+                times=[float(t) for x in events for t in x["times"]]
+                if not all(a<t<min(b,duration) for t in times):raise ValueError("action outside compiled scene")
+                action_samples[si]=times
+            windows=exact
+        except (ValueError,TypeError,KeyError) as exc:
+            report.update(status="deferred",ok=False,detail=f"exact side corridor review requires real compiled action marks: {exc}")
+            return report
+    elif epid == "ep23_fixed":
         # Exact compiled scene boundaries prevent the adjacent dialogue card
         # from bleeding into this episode's silent corridor tracking shot.
         try:
@@ -525,7 +554,10 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 times += [round(t0 + (t1 - t0) * f, 3) for f in (.23, .38, .58, .77)]
             times = sorted(set(times + action_samples.get(si, [])))
             sheet = work / f"scene_{si:02d}.jpg"
-            if not contact_sheet(mp4, times, sheet):
+            if not contact_sheet(mp4, times, sheet, width=1536 if precise_sidehall else 960):
+                if precise_sidehall:
+                    report.update(status="deferred",ok=False,detail=f"could not sample exact action frames for scene {si}")
+                    return report
                 report["issues"].append(dict(si=si, severity="warn", kind="other",
                                              detail=f"could not sample frames {t0:.1f}-{t1:.1f}s"))
                 continue
@@ -551,7 +583,10 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 it["si"] = si
                 it.setdefault("severity", "warn")
                 issues.append(it)
-            issues = soften_staged_false_positives(sc, issues)
+            # Exact action samples are present; never downgrade a real mismatch merely
+            # because the source staged the action, particularly doors and props.
+            if not precise_sidehall:
+                issues = soften_staged_false_positives(sc, issues)
             for it in issues:
                 report["issues"].append(it)
             blocked = [it for it in issues if str(it.get("severity")) in SEVERE]
@@ -675,3 +710,4 @@ if __name__ == "__main__":
         for it in rep["issues"]:
             print(f"  [{it.get('severity')}] sc{it.get('si')} {it.get('kind')}: {it.get('detail', '')}")
     raise SystemExit(0 if rep.get("status") in ("ok", "skipped") else (2 if rep.get("status") == "block" else 3))
+
