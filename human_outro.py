@@ -192,8 +192,9 @@ def append_outro(
 ) -> Path:
     """Append the real outro after the existing ending of a long-form video.
 
-    Re-encodes only a short tail of the body so the join can fade without
-    rewriting the whole episode.
+    Uses the normal split/join where both streams have a tail. If the muxed
+    duration exceeds the last picture (AAC padding), fade the full body in
+    the final concat instead of feeding an audio-only tail to the filter.
     """
     video = Path(video)
     dest = Path(dest) if dest else video
@@ -212,7 +213,14 @@ def append_outro(
         # filter graph that also decodes the outro, and stays frame-accurate.
         # If the body is short (< 8s), just fade the whole thing.
         tail = work / "tail.mp4"
-        if body_dur > 8.0:
+        stream_info = _ffprobe(video)["streams"]
+        vd = float(next(s for s in stream_info if s["codec_type"] == "video").get("duration") or body_dur)
+        ad = float(next(s for s in stream_info if s["codec_type"] == "audio").get("duration") or body_dur)
+        # Container duration can be longer than the video by several frames.
+        # Seek beyond the final picture and ffmpeg creates an audio-only tail.
+        can_split = body_dur > 8.0 and head_dur < min(vd - 1.0/fps, ad - 1024.0/ar)
+        direct_fade = not can_split
+        if can_split:
             _run(
                 [
                     "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -237,34 +245,29 @@ def append_outro(
                 ],
                 timeout=120,
             )
+            tail_types = {s["codec_type"] for s in _ffprobe(tail)["streams"]}
+            direct_fade = not {"video", "audio"} <= tail_types
             inputs = [head, tail, fitted]
+        if direct_fade:
+            # Full body remains intact; use per-stream fade start, not the
+            # longer container duration, then concatenate without a tail seek.
+            inputs = [video, fitted]
+            v_start = max(0.0, vd - fade)
+            a_start = max(0.0, ad - fade)
+            fc = (f"[0:v]fade=t=out:st={v_start:.3f}:d={fade:.3f}[bv];"
+                  f"[0:a]afade=t=out:st={a_start:.3f}:d={fade:.3f}[ba];"
+                  "[bv][ba][1:v][1:a]concat=n=2:v=1:a=1[v][a]")
         else:
-            faded = work / "body_fade.mp4"
-            fo = max(0.0, body_dur - fade)
-            _run(
-                [
-                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                    "-i", str(video),
-                    "-vf", f"fade=t=out:st={fo:.3f}:d={fade:.3f}",
-                    "-af", f"afade=t=out:st={fo:.3f}:d={fade:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    "-c:a", "aac", "-b:a", "160k", "-ar", str(ar), "-ac", "2",
-                    "-pix_fmt", "yuv420p",
-                    str(faded),
-                ],
-                timeout=180,
-            )
-            inputs = [faded, fitted]
-
-        n = len(inputs)
-        fc_in = "".join(f"[{i}:v][{i}:a]" for i in range(n))
+            fc_in = "".join(f"[{i}:v][{i}:a]" for i in range(len(inputs)))
+            fc = f"{fc_in}concat=n={len(inputs)}:v=1:a=1[v][a]"
+        # The source is only replaced after a complete joined file is verified.
         out_tmp = work / "joined.mp4"
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
         for src in inputs:
             cmd.extend(["-i", str(src)])
         cmd.extend(
             [
-                "-filter_complex", f"{fc_in}concat=n={n}:v=1:a=1[v][a]",
+                "-filter_complex", fc,
                 "-map", "[v]", "-map", "[a]",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                 "-c:a", "aac", "-b:a", "160k", "-ar", str(ar), "-ac", "2",
@@ -273,6 +276,11 @@ def append_outro(
             ]
         )
         _run(cmd, timeout=360)
+        info = _ffprobe(out_tmp)
+        if not {"video", "audio"} <= {s["codec_type"] for s in info["streams"]}:
+            raise RuntimeError("joined outro missing video or audio")
+        if float(info["format"]["duration"]) < body_dur + duration(fitted) - 0.35:
+            raise RuntimeError("joined outro truncated body or recording")
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.resolve() == video.resolve():
             staged = work / "replace.mp4"
