@@ -750,7 +750,7 @@ def check_compiled(epc, Y, fps=4.0):
 SFX_EXEMPT = {"quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "whoosh", "step", "crickets", "wind", "rain", "birds", "ambience", "traffic"}
 SFX_CLASS = {
     "impact": {"thump", "crash", "hit", "bonk", "slap", "fall", "bump", "punch", "glass", "boom"},
-    "vehicle": {"horn", "engine", "brake", "motor", "bike", "skid"},
+    "vehicle": {"honde_bass_vocal", "honde_bass_window", "horn", "engine", "brake", "motor", "bike", "skid"},
     "phone": {"phone_off", "phone_on", "ring", "notif"},
     "snore": {"snore"},
     "ghost": {"scream_f", "ghost", "laugh_f", "ghost_reveal"},
