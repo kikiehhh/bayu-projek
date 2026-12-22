@@ -447,6 +447,18 @@ def make_sfx(name, SR=44100):
     def tone(f, d, kind="sine"):
         ph = 2 * np.pi * np.cumsum(np.broadcast_to(np.asarray(f, float), (int(SR * d),))) / SR
         return (2 * ((ph / (2 * np.pi)) % 1) - 1) if kind == "saw" else (np.sign(np.sin(ph)) if kind == "square" else np.sin(ph))
+    if name == "honde_bass_vocal":
+        # Approved original Mandarin-vocal demo, offline asset; no external API requests.
+        import base64, subprocess
+        from pathlib import Path
+        src=Path(__file__).resolve().parent/"drama_assets/audio/honde_10s_vokal.mp3.b64"
+        wav=subprocess.check_output(["ffmpeg","-v","error","-f","mp3","-i","pipe:0","-ac","1","-ar",str(SR),"-f","f32le","pipe:1"],input=base64.b64decode(src.read_bytes()))
+        out=np.frombuffer(wav,dtype="<f4")[:int(SR*10)].copy()
+        if len(out)<int(SR*9.95):raise ValueError("Honde vocal clip incomplete")
+        a=np.arange(len(out))/SR
+        edge=np.clip(a/.25,0,1)*np.clip((10-a)/.3,0,1)
+        env=.42+.58*np.exp(-((a-5.1)/3.0)**2)
+        return np.tanh(out*.92)*edge*env
     if name == "honde_bass_window":
         # Original short pentatonic plucked motif with a window-muffled bass pass.
         d=4.75
@@ -600,3 +612,4 @@ def ghost_silhouette(img, cid, ppu, x, y, alpha=0.85, blur=8, eyes=True, marks=T
             d.text((hx, bb[1] + (bb[3] - bb[1]) * 0.42), "??", font=f, fill=(255, 255, 255, 240), anchor="mb", stroke_width=int(ppu * 0.9),
                    stroke_fill=(20, 10, 20))
     return img
+
