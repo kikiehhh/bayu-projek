@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-4-matched-blue-star-lit-shoe-reunion-complete",
+  "story_revision": "rescue-crossover-v5-bayu23-master-west-to-shared-morgue",
   "events": [],
   "memory": [],
   "facts": [],
@@ -32,8 +32,8 @@
   "live_viewers": 0,
   "scenes": [
     {
-      "set": "rs_bangsal",
-      "card": "PINTU SEBELUM BINTANG BIRU",
+      "set": "rs_lorong",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -60,7 +60,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Coba mundur sedikit, Cong. Engkok sorot celahnya.",
+          "text": "Tahan dulu, Cong. Engkok sorot celahnya.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -79,7 +79,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue taruh satu jari di kusen. Kalau gue mundur, gue tahu batas pintunya.",
+          "text": "Gue masih di samping kusen pintu. Kita cari asal suaranya pelan-pelan.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -109,7 +109,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Ada celah di samping ranjang. Bisa lewat satu-satu. Kita tengok dulu bagian atasnya.",
+          "text": "Ada pintu di ujung kiri. Kita tengok pelan-pelan dari sini.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -123,53 +123,74 @@
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 450
+      },
+      "pos": {
+        "bayu": 360,
+        "suzuki": 850
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "action": "Melanjutkan Bayu 22 tanpa ulang lari: Bayu di x810 dan Suzuki di x1300 pada lorong barat, kamera offset450 persis dari akhir. Pintu bangsal anak x730 di belakang mereka, pintu gudang jenazah x90 ke kiri. Mereka tetap di luar bangsal sambil mendengarkan tanda dari sisi gudang."
     },
     {
       "kind": "silent",
       "time": "night",
-      "cast": [],
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
       "set": "rs_lorong",
-      "card": "DARI SISI LAIN",
+      "card": "",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
         {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "DARI SISI LAIN"
-        },
-        {
           "do": "ghost",
-          "dur": 1.1,
+          "dur": 3.0,
           "emo": "normal",
           "variant": "kuntilanak",
           "at": "left",
           "mood": "spooky",
           "size": 1.3,
-          "reactors": []
+          "reactors": [
+            "bayu",
+            "suzuki"
+          ],
+          "sfx": "ghost_reveal"
         },
         {
           "do": "wait",
-          "dur": 2.4,
-          "emo": "normal"
-        },
-        {
-          "do": "wait",
-          "dur": 1.8,
-          "emo": "normal"
+          "dur": 1.1
         }
       ],
       "arc_blackout": true,
-      "outage_lights": {},
-      "face_rest": "scared"
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "scared",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0
+      },
+      "pos": {
+        "bayu": 810,
+        "suzuki": 1300
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "action": "Kamera sama-sama di sayap barat, recrop terukur ke ujung kiri agar pintu gudang terlihat; Bayu dan Suzuki tetap pada koordinat sebelumnya. Kuntilanak satu kali terlihat di kiri, senter Suzuki menyorot. Jangan ulang lobi."
     },
     {
       "set": "rs_lorong",
-      "card": "JALUR KEDUA, DEKAT VENTILASI",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -180,7 +201,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, sorot atas. Ada rambut.",
+          "text": "Mas, tadi kelihatan rambutnya di atas.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -233,7 +254,7 @@
         },
         {
           "who": "bayu",
-          "text": "Sekarang, Mas. Dia bergerak ke arah lobi, bukan ke kita.",
+          "text": "Sekarang, Mas. Udah menjauh ke arah lobi, bukan ke kita.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -262,56 +283,76 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Kuntilanak turun dari atas ambang. Bayu sempat mengangkat senter, lalu Suzuki menurunkannya. Hantu melintas ke arah berlawanan; tidak memakai bunyi Pocong.",
+      "action": "Mereka berhenti pada koordinat yang sama setelah Kuntilanak melintas. Senter nyata ke arah kiri. Tidak ada hantu baru.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0
+      },
+      "pos": {
+        "bayu": 810,
+        "suzuki": 1300
+      },
+      "review_wide_camera": true,
+      "run_continuation": true
     },
     {
       "kind": "silent",
       "time": "night",
-      "cast": [],
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
       "set": "rs_lorong",
-      "card": "DARI SISI LAIN",
+      "card": "",
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": false,
       "steps": [
         {
-          "do": "caption",
-          "dur": 2.4,
-          "emo": "normal",
-          "sfx": "whoosh",
-          "text": "DARI SISI LAIN"
-        },
-        {
           "do": "ghost",
-          "dur": 1.1,
+          "dur": 3.0,
           "emo": "normal",
           "variant": "sundel_bolong_merah",
-          "at": "right",
+          "at": "left",
           "mood": "spooky",
           "size": 1.3,
-          "reactors": []
+          "reactors": [
+            "bayu",
+            "suzuki"
+          ],
+          "sfx": "ghost_reveal"
         },
         {
           "do": "wait",
-          "dur": 2.4,
-          "emo": "normal"
-        },
-        {
-          "do": "wait",
-          "dur": 1.8,
-          "emo": "normal"
+          "dur": 1
         }
       ],
       "arc_blackout": true,
-      "outage_lights": {},
-      "face_rest": "scared"
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "face_rest": "scared",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0
+      },
+      "pos": {
+        "bayu": 810,
+        "suzuki": 1300
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "action": "Masih posisi sama, Sundel Bolong Merah terlihat di sisi gudang sebelah kiri, berbeda dari Kuntilanak. Tidak disisipkan pemandangan dari sayap timur."
     },
     {
       "set": "rs_lorong",
@@ -332,14 +373,7 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "before": [],
-          "after": [
-            {
-              "do": "wait",
-              "dur": 1.8
-            }
-          ]
+          "exit": false
         },
         {
           "who": "bayu",
@@ -359,23 +393,7 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "walk",
-              "who": "suzuki",
-              "to": "center",
-              "dur": 1.4,
-              "emo": "worried"
-            },
-            {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "think_r",
-              "dur": 1.25,
-              "emo": "worried"
-            }
-          ]
+          "exit": false
         },
         {
           "who": "bayu",
@@ -385,32 +403,17 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "wait",
-              "dur": 2.55
-            }
-          ]
+          "exit": false
         },
         {
           "who": "bayu",
-          "text": "Dia berdiri pas di depan loker. Kayak lagi jagain sesuatu.",
+          "text": "Dia tadi dekat pintu gudang. Kayak lagi jagain sesuatu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "react",
-              "who": "bayu",
-              "gesture": "point_r",
-              "dur": 1.25,
-              "emo": "worried"
-            }
-          ]
+          "exit": false
         },
         {
           "who": "suzuki",
@@ -424,7 +427,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas ikut gue sampai balik lemari itu, ya?",
+          "text": "Mas ikut gue sampai dekat tanda bintang itu, ya?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -443,34 +446,42 @@
           "exit": false,
           "after": [
             {
-              "do": "walk",
-              "who": "suzuki",
-              "to": "off_right",
-              "dur": 1.8,
-              "emo": "worried"
-            },
-            {
-              "do": "walk",
+              "do": "walk_pair",
               "who": "bayu",
-              "to": "off_right",
-              "dur": 2.2,
+              "with": [
+                "suzuki"
+              ],
+              "direction": "left",
+              "distance": 560,
+              "dur": 3.0,
               "emo": "worried"
             }
           ]
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Suzuki melihat pantulan merah jauh di gagang pintu, berbeda dari kain putih yang baru lewat. Mereka berhenti, menahan pintu agar tidak menyentak.",
+      "action": "Setelah bayangan merah menjauh, Bayu dan Suzuki berjalan berpasangan ke kiri dari world810/1300 ke world250/740, berhenti di depan pintu gudang jenazah x90. Kamera sudah mencapai ujung strip offset0; lantai dan pintu tidak berganti.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0
+      },
+      "pos": {
+        "bayu": 810,
+        "suzuki": 1300
+      },
+      "review_wide_camera": true,
+      "run_continuation": true
     },
     {
-      "set": "rs_bangsal",
-      "card": "BELAKANG LEMARI TUA, JALUR BARAT",
+      "set": "rs_lorong",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -497,7 +508,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Pakai ujung kunci, Cong. Jangan pukul pintu. Suara dari bawah aja.",
+          "text": "Pakai tanda pelan aja, Cong. Jangan sampai kedengeran jauh.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -507,7 +518,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Celah lemari ini pas buat ngeliat bawah pintu. Lo jangan naik ke atas rak.",
+          "text": "Pintu gudang ini yang bertanda bintang. Lo jangan masuk dulu.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -557,7 +568,7 @@
         },
         {
           "who": "bayu",
-          "text": "Bal? Lo di sisi seberang lemari?",
+          "text": "Bal? Lo di sisi seberang gudang?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -566,22 +577,33 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki menunduk di belakang lemari, tetap punya sudut pandang ke pintu berpita bintang. Suara dua ketuk cepat dan satu terlambat kini jelas.",
+      "action": "Mereka tetap di ujung barat depan pintu gudang x90, Bayu paling dekat stiker bintang. Ketuk pelan dari arah pintu; tidak kembali ke bangsal atau lobi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0
+      },
+      "pos": {
+        "bayu": 250,
+        "suzuki": 740
+      },
+      "review_wide_camera": true,
+      "run_continuation": true
     },
     {
       "set": "rs_lorong",
-      "card": "LEMARI TUA DEKAT STIKER BINTANG",
+      "card": "",
       "time": "night",
       "cast": [
-        "iqbal",
         "nicol",
+        "iqbal",
         "ara_hantu"
       ],
       "horror_audio": false,
@@ -616,6 +638,16 @@
         {
           "who": "nicol",
           "text": "Ara, di situ aja, ya. Biar aku yang intip.",
+          "dir": "Nicol pelan dan menenangkan Ara, logat tetap, ajakan pendek sampai kata terakhir.",
+          "gesture": "clasp",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Gue panggil nanti dari dekat. Sekarang geser yang bisa geser tanpa bunyi.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -625,7 +657,7 @@
         },
         {
           "who": "ara_hantu",
-          "text": "Ara tunggu di bintang. Jangan arahin senter ke sini.",
+          "text": "Kak, yang merah belum pergi. Ara tadi lihat dia ke arah loker.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
           "emo": "worried",
@@ -634,24 +666,8 @@
           "exit": false
         },
         {
-          "who": "ara_hantu",
-          "text": "Kak, yang merah belum pergi. Ara lihat lengannya masih di pintu loker.",
-          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
-          "gesture": "clasp",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "wait",
-              "dur": 1
-            }
-          ]
-        },
-        {
           "who": "iqbal",
-          "text": "Itu sepatu kirinya Udin!",
+          "text": "Sorot dari sela pintu dulu. Mungkin ada tanda Udin di dalam.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "worried",
@@ -661,7 +677,7 @@
         },
         {
           "who": "nicol",
-          "text": "Jangan ambil. Kalau geser, dia bisa lihat kita.",
+          "text": "Jangan masuk dulu. Kalau geser, dia bisa lihat kita.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -680,14 +696,27 @@
           "exit": false
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Reverse cut menunjukkan Iqbal, Nicol dan Ara di sisi lorong servis, di dekat stiker bintang biru pudar. Bayu dan Suzuki menjawab dari sisi barat di luar bingkai; penyatuan belum terlihat di sini.",
+      "action": "Ketiganya tetap berhenti di depan pintu gudang jenazah pada master x5270, tanda bintang biru pudar terlihat. Iqbal dan Nicol menyahut Bayu dan Suzuki dari sisi lain. Baru setelah ini potong ke gudang/loker yang sama; sepatu pertama kali nyata terlihat pada shot berikutnya.",
+      "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch"
       },
-      "iqbal_wide_torch": true,
-      "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": " Semua lampu gedung mati; pencahayaan hanya alat yang dipegang atau siluet gelap saat gambar sisipan tanpa tokoh. Benda dan wajah terlihat hanya di arah sorot. Lanjut satu bentang lorong servis kanan yang sama dari Nicol 7, posisi pintu, loker, pipa, lemari, stiker serta arah perjalanan tetap. Kamera samping lebar tetap; lantai dan latar geser mengikuti langkah tanpa reset denah atau teleportasi. Gedung gelap; senter Iqbal hanya menyapu area tujuan.",
+      "review_wide_camera": true,
+      "approved_reference": "lorong-panjang-samping-tetap",
+      "world": {
+        "map": "hospital",
+        "location": "east",
+        "offset": 3540,
+        "transition": "crosscut"
+      },
+      "pos": {
+        "nicol": 1640,
+        "iqbal": 1240,
+        "ara_hantu": 840
+      },
+      "run_continuation": true
     },
     {
       "kind": "silent",
@@ -729,7 +758,11 @@
       "pos": {
         "iqbal": 440
       },
-      "iqbal_wide_torch": true
+      "iqbal_wide_torch": true,
+      "world": {
+        "map": "hospital",
+        "location": "morgue_store"
+      }
     },
     {
       "set": "loker_rs",
@@ -923,7 +956,11 @@
         "continuity": "Satu lemari tua dan satu stiker bintang biru pudar, menghadap celah lorong. Bayu dan Suzuki datang dari sisi barat; Bayu melihat stiker lebih dulu. Nicol tampak dari sisi servis seberang bersama Iqbal. Mereka bertukar satu reaksi lega singkat, tidak mengulang gerak. Ara tetap di tanda di luar shot ini. Pintu loker dan satu sepatu kiri Udin tetap di tempatnya; Udin belum terlihat.",
         "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
       },
-      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
+      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_store"
+      }
     }
   ],
   "short": {
