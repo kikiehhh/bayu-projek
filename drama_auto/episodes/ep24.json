@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v10-bayu22-search-and-payoff",
+  "story_revision": "rescue-crossover-v11-bayu22-tall-lockers-honde-vocal",
   "events": [],
   "memory": [],
   "facts": [],
@@ -87,7 +87,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Pembuka langsung Bayu dan Suzuki masih berlari ke kiri di sayap laundry, lorong baru setelah lobi. Kamera samping tetap, latar dan lantai panjang bergeser. Mereka melambat, berhenti, lihat loker di depan, tanpa pengulangan lobi.",
+      "action": "Pembuka Bayu dan Suzuki masih berlari ke kanan setelah masuk pintu cabang kiri di akhir lorong Pocong. Nicol dan Iqbal mengambil pintu cabang kanan. Kamera menyamping, dinding dan lantai panjang bergerak. Mereka berhenti untuk mencari Udin.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -98,8 +98,8 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "pos": {
-        "bayu": 960,
-        "suzuki": 1450
+        "bayu": 600,
+        "suzuki": 1090
       },
       "intro": [
         {
@@ -108,7 +108,7 @@
           "with": [
             "suzuki"
           ],
-          "direction": "left",
+          "direction": "right",
           "distance": 480,
           "dur": 2.2,
           "emo": "scared",
@@ -121,9 +121,9 @@
       ],
       "run_continuation": true,
       "side_hall": {
-        "offset": 3400,
+        "offset": 0,
         "follow": "bayu",
-        "end_offset": 2920
+        "end_offset": 480
       }
     },
     {
@@ -229,15 +229,15 @@
       },
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 2800,
+        "offset": 960,
         "follow": "bayu",
-        "end_offset": 2250
+        "end_offset": 1510
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
-          "direction": "left",
+          "direction": "right",
           "distance": 350,
           "dur": 2.5,
           "emo": "worried",
@@ -387,20 +387,20 @@
       "review_wide_camera": true,
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "pos": {
-        "bayu": 600,
-        "suzuki": 1090
+        "bayu": 350,
+        "suzuki": 840
       },
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 1900,
+        "offset": 2110,
         "follow": "bayu",
-        "end_offset": 1530
+        "end_offset": 2480
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
-          "direction": "left",
+          "direction": "right",
           "distance": 350,
           "dur": 2.4,
           "emo": "worried",
@@ -453,10 +453,10 @@
       "review_wide_camera": true,
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 1530,
+        "offset": 2930,
         "follow": "bayu",
         "key_shelf": false,
-        "end_offset": 2230
+        "end_offset": 3630
       },
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
     },
@@ -482,9 +482,9 @@
         "suzuki": 1440
       },
       "side_hall": {
-        "offset": 2230,
+        "offset": 3630,
         "follow": "bayu",
-        "end_offset": 2650,
+        "end_offset": 4050,
         "tired_search": true
       },
       "action": "Sesudah kejar pertama, Suzuki terengah-engah lalu menoleh mencari Tuyul. Bayu mengajak mencari pelan-pelan. Mereka berjalan di lorong yang sama sampai loker ketiga. Bayu menyorot gagangnya, Suzuki membuka daun loker ketiga, bagian dalam kosong; tutup kembali dan lanjut melihat ke ujung kanan. Tuyul belum terlihat, masih membawa satu kunci itu. Mereka memperhatikan lantai basah di dekat brankar; bunyi kunci di ujung lorong memicu pengejaran kedua.",
@@ -633,7 +633,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 7.4,
+          "dur": 12.65,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
@@ -645,10 +645,11 @@
           "sfx": "rattle",
           "tease_then_run": true,
           "chase_phase": "drop",
-          "honde_cameo": true
+          "honde_cameo": true,
+          "honde_vocal": true
         }
       ],
-      "action": "Tuyul muncul lagi di ujung kanan, tetap membawa kunci yang sama. Bass pentatonik dari luar terdengar dulu, kaca jendela tetap sedikit bergetar. Angkot biru-pink Honde lewat hanya di balik kaca; Bayu dan Suzuki menoleh kaget ke jendela. Tuyul terlihat kaget oleh bass, lalu berlari menapak ke kanan dan menabrak sisi dinding ujung lorong secara komedik. Terlihat benturan, kunci lepas dari tangannya dan melayang singkat ke belakang, lalu mendarat di baki baja tetap. Tuyul mundur sedikit, lalu kabur di balik sudut dinding kanan, bukan menghilang di tengah udara. Kedua orang berhenti dekat baki. Tidak ada Honde masuk lorong atau bertemu langsung.",
+      "action": "Tuyul muncul lagi di ujung kanan, tetap membawa kunci yang sama. Musik DJ Mandarin dengan vokal lucu selama sepuluh detik terdengar dari luar, kaca jendela tetap sedikit bergetar. Angkot biru-pink Honde lewat hanya di balik kaca; Bayu dan Suzuki menoleh kaget ke jendela. Tuyul terlihat kaget oleh bass, lalu berlari menapak ke kanan dan menabrak sisi dinding ujung lorong secara komedik. Terlihat benturan, kunci lepas dari tangannya dan melayang singkat ke belakang, lalu mendarat di baki baja tetap. Tuyul mundur sedikit, lalu kabur di balik sudut dinding kanan, bukan menghilang di tengah udara. Kedua orang berhenti dekat baki. Tidak ada Honde masuk lorong atau bertemu langsung.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -662,12 +663,13 @@
       "review_wide_camera": true,
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 3200,
+        "offset": 4600,
         "follow": "bayu",
-        "end_offset": 3680,
+        "end_offset": 5080,
         "key_shelf": true
       },
-      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "long": true
     },
     {
       "set": "rs_lorong",
@@ -682,7 +684,29 @@
       "lines": [
         {
           "who": "suzuki",
-          "text": "Wah, Cong... bass-nya nyampe duluan. Itu angkot Honde!",
+          "text": "Lho, Cong! Angkot itu... engkok kenal betul suara bass-nya.",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, itu angkot siapa? Kok Tuyulnya sampai kaget begitu?",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Itu angkot Honde, Cong. Rival engkok yang aneh. Ke mana-mana musiknya keras begitu.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -823,7 +847,7 @@
         "suzuki": 1660
       },
       "side_hall": {
-        "offset": 3680,
+        "offset": 5080,
         "follow": "bayu",
         "key_shelf": true,
         "key_rest": true
@@ -843,7 +867,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, di ujung sini mentok. Kita balik melewati loker yang tadi, terus ambil cabang kiri.",
+          "text": "Mas, kita lanjut ke kanan lewat celah di samping kolom itu. Kayaknya ada lorong lagi.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -854,7 +878,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Iya, Cong. Lewati saja loker yang sudah diperiksa; nggak perlu dibuka lagi.",
+          "text": "Iya, Cong. Kita cari jalan ke gudang jenazah. Jangan sampai misah lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -864,7 +888,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati loker yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul. Mereka sadar ujung kanan buntu, kembali melewati loker yang sama menuju cabang kiri tanpa memeriksanya ulang.",
+      "action": "Keduanya lanjut ke kanan melewati ujung lorong pertama melalui celah di samping kolom, tanpa kembali ke loker. Kamera lateral mengikuti, menuju bangsal anak.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -875,19 +899,19 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 3680,
+        "offset": 5700,
         "follow": "bayu",
-        "end_offset": 2030
+        "end_offset": 6500
       },
       "pos": {
-        "bayu": 1170,
-        "suzuki": 1660
+        "bayu": 550,
+        "suzuki": 1040
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
-          "direction": "left",
+          "direction": "right",
           "distance": 350,
           "dur": 5.0,
           "emo": "worried",
@@ -953,7 +977,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Lanjut kiri di lantai dan dinding yang sama menuju pintu bangsal anak. Papan bangsal anak dan bintang biru benar-benar terlihat setelah berjalan; senter mengarah ke tanda. Tidak ada pintu baru.",
+      "action": "Lanjut ke kanan di lorong yang sama menuju pintu bangsal anak dan tanda bintang biru.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -964,20 +988,20 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 1610,
+        "offset": 6800,
         "follow": "bayu",
-        "end_offset": 600,
+        "end_offset": 7400,
         "inspect_star": true
       },
       "pos": {
-        "bayu": 1240,
-        "suzuki": 1730
+        "bayu": 600,
+        "suzuki": 1090
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
-          "direction": "left",
+          "direction": "right",
           "distance": 350,
           "dur": 5.0,
           "emo": "worried",
@@ -1074,7 +1098,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Mereka lanjut menyusuri lantai dan berhenti sebelum pintu dekat tanda bintang. Suzuki mengarahkan senter ke celah di bawah; Bayu tetap di samping. Dua ketukan cepat lalu satu tertunda terdengar dari balik pintu, berbeda dengan lompatan Pocong. Tidak ada ketukan sebelum penonton melihat pintu yang menjadi sumber bunyi.",
+      "action": "Mereka berjalan ke kanan sampai dekat pintu bangsal anak. Bayu mendengar ketukan, keduanya berhenti dan Bayu mengetuk kusen pelan.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -1085,20 +1109,20 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 600,
+        "offset": 7750,
         "follow": "bayu",
-        "end_offset": 450,
+        "end_offset": 8100,
         "inspect_star": true
       },
       "pos": {
-        "bayu": 890,
-        "suzuki": 1380
+        "bayu": 600,
+        "suzuki": 1090
       },
       "intro": [
         {
           "do": "walk_pair",
           "who": "bayu",
-          "direction": "left",
+          "direction": "right",
           "distance": 530,
           "dur": 2.4,
           "emo": "worried",
@@ -1197,13 +1221,13 @@
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 450,
+        "offset": 8100,
         "follow": "bayu",
         "inspect_star": true
       },
       "pos": {
-        "bayu": 360,
-        "suzuki": 850
+        "bayu": 1130,
+        "suzuki": 1620
       }
     }
   ],
@@ -1211,7 +1235,7 @@
     "scene": 4,
     "from_line": 4,
     "payoff_scene": 6,
-    "payoff_line": 3,
+    "payoff_line": 5,
     "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
   },
   "thumb_layout": 0
