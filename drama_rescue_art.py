@@ -47,7 +47,16 @@ _ADULT_WORLD_HEIGHT = 620.0
 _TUYUL_BOUNDS = (74, 347)
 _TUYUL_WORLD_HEIGHT = 445.0
 
-def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None):
+def key_ring(draw, x, y, scale=1.0):
+    """Readable metal ring and two teeth on a small keychain, anchored to its holder."""
+    s=max(.2,float(scale)); ink=(50,38,25); brass=(235,192,82); gleam=(249,238,181)
+    def pt(dx,dy): return (round(x+dx*s),round(y+dy*s))
+    draw.ellipse([pt(-12,-10),pt(12,14)], outline=ink, width=max(1,round(5*s)))
+    draw.ellipse([pt(-9,-7),pt(9,11)], outline=gleam, width=max(1,round(3*s)))
+    draw.line([pt(-5,11),pt(-14,45),pt(-5,45),pt(-5,38)], fill=brass, width=max(2,round(6*s)))
+    draw.line([pt(7,12),pt(19,38),pt(12,43),pt(10,36)], fill=gleam, width=max(2,round(6*s)))
+
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -69,14 +78,33 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None):
             poly([(107,y),(232,y+13),(239,y+29),(103,y+20)],fill=ash,outline=ink,width=3)
         bob=abs(bob)*-30
     elif variant=="tuyul":
-        ellipse((102,198,235,338),fill=(114,131,94),outline=ink,width=7)
-        ellipse((79,74,261,234),fill=(167,178,127),outline=ink,width=8)
+        if key_run:
+            stride=math.sin(t*15)*24
+            # Draw two separate legs: alternating strides, all feet stay at body height.
+            d.line([(132,295),(int(122+stride),329),(int(117+stride),346)],fill=ink,width=24)
+            d.line([(199,295),(int(210-stride),329),(int(215-stride),346)],fill=ink,width=24)
+            d.line([(132,295),(int(122+stride),329),(int(117+stride),346)],fill=(169,174,158),width=15)
+            d.line([(199,295),(int(210-stride),329),(int(215-stride),346)],fill=(169,174,158),width=15)
+            d.line([(109,221),(86,245),(int(66-stride*.4),226)],fill=ink,width=22)
+            d.line([(109,221),(86,245),(int(66-stride*.4),226)],fill=(177,183,169),width=13)
+            d.line([(222,215),(244,239),(258,226)],fill=ink,width=25)
+            d.line([(222,215),(244,239),(258,226)],fill=(177,183,169),width=15)
+            ellipse((246,214,270,237),fill=(177,183,169),outline=ink,width=4)
+            if carry_keys:
+                key_ring(d, 263, 236, .80)
+        ellipse((102,198,235,315 if key_run else 338),fill=(174,180,162) if key_run else (114,131,94),outline=ink,width=7)
+        ellipse((79,74,261,234),fill=(186,193,181) if key_run else (167,178,127),outline=ink,width=8)
         for x in (112,197):
-            ellipse((x,145,x+30,177),fill=(208,225,172),outline=ink,width=5)
-            ellipse((x+11,150,x+24,171),fill=ink)
-        d.arc((130,174,212,211),9,168,fill=ink,width=5)
-        poly([(106,294),(233,297),(217,347),(123,347)],fill=(65,72,76),outline=ink,width=5)
-        bob=bob*7+24
+            ellipse((x,145,x+30,177),fill=(225,229,214) if key_run else (208,225,172),outline=ink,width=5)
+            ellipse((x+11,150,x+24,171),fill=(100,19,24) if key_run else ink)
+        if key_run:
+            d.line([(112,141),(142,149)],fill=ink,width=5)
+            d.line([(197,149),(227,141)],fill=ink,width=5)
+            d.arc((139,199,205,223),190,345,fill=ink,width=5)
+        else:
+            d.arc((130,174,212,211),9,168,fill=ink,width=5)
+        poly([(106,294),(233,297),(217,314 if key_run else 347),(123,314 if key_run else 347)],fill=(65,72,76),outline=ink,width=5)
+        bob=bob*4 if key_run else bob*7+24
     elif variant=="kuntilanak":
         poly([(172,78),(102,109),(102,244),(86,394),(118,429),(250,416),(225,336),
               (235,137),(197,88)],fill=(224,229,234),outline=ink,width=8)
@@ -118,7 +146,10 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None):
         k = adult_k
     im=im.resize((max(1,round(340*k)),max(1,round(460*k))),Image.Resampling.LANCZOS)
     im.putalpha(im.getchannel("A").point(lambda a: round(a*max(0,min(1,alpha)))))
-    frame.paste(im,(round(sx-im.width/2),round(sy-im.height*.47+bob*k)),im)
+    left, top = round(sx-im.width/2),round(sy-im.height*.47+bob*k)
+    if key_run and key_anchor_out is not None:
+        key_anchor_out.update(x=left+263*k,y=top+236*k,scale=k*.8)
+    frame.paste(im,(left,top),im)
     return True
 
 def locker(frame,scene,t,cam):

@@ -1345,16 +1345,26 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             import drama_ghost
             pp = f["p"]
             pz = S.get("_post", (1.0, 0, 0))[0]
-            gx = pp.get("x", 960) + (pp.get("x1", pp.get("x", 960)) - pp.get("x", 960)) * u
+            travel = min(1.0, max(0.0, (u-.16)/.76)) if pp.get("key_run") else u
+            gx = pp.get("x", 960) + (pp.get("x1", pp.get("x", 960)) - pp.get("x", 960)) * travel
             gy = pp.get("y", 560) + (pp.get("y1", pp.get("y", 560)) - pp.get("y", 560)) * u
             sx = ((gx - cx) * z) * pz + W / 2
             sy = ((gy - cy) * z) * pz + H / 2
             al = .89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5)
-            from drama_rescue_art import spirit
+            from drama_rescue_art import spirit, key_ring
             size = pp.get("size",1.0)*z*pz*.9
-            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0)):
+            key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
+            key_anchor={}
+            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<.74,key_anchor_out=key_anchor):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
+            if key_run and u>=.74:
+                # Key separates from the fleeing sprite and remains on the same mattress.
+                drop=min(1.0,(u-.74)/.15)
+                ex=((pp["key_rest_x"]-cx)*z)*pz+W/2; ey=((pp["key_rest_y"]-cy)*z)*pz+H/2
+                kx=key_anchor.get('x',sx)*(1-drop)+ex*drop
+                ky=key_anchor.get('y',sy)*(1-drop)+ey*drop-65*z*pz*math.sin(math.pi*drop)
+                key_ring(ImageDraw.Draw(frame,"RGBA"),kx,ky,key_anchor.get('scale',max(.45,z*pz)))
             d = ImageDraw.Draw(frame, "RGBA")
         elif k == "text":
             txt_, fs_ = f["p"]["text"], 54

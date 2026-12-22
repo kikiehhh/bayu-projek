@@ -103,6 +103,8 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["mood"] = st.get("mood") if st.get("mood") in GHOST_MOODS else "spooky"
             d["size"] = clamp(st.get("size", 1.3), 0.6, 2.2, 1.3)
             d["reactors"] = [r for r in (st.get("reactors") or []) if r in valid_ids][:3]
+            if variant == "tuyul" and st.get("key_run") is True:
+                d["key_run"] = True
         if do == "caption":
             t = " ".join(str(st.get("text", "")).split())
             if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
@@ -289,9 +291,17 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 if not possible:
                     raise ValueError("Rescue apparition needs a free wide-shot position")
                 x = min(possible,key=lambda v:abs(v-target))
+            ghost_params = dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
+                                flip=x > 960, look=-1.0 if x > 960 else 1.0, variant=st.get("variant"))
+            if st.get("key_run"):
+                # Keep an uninterrupted, rightward route separated from the humans.
+                right = [p for p in possible if p > max(occupied, default=0)]
+                if not right or max(right) - min(right) < 300:
+                    raise ValueError("Tuyul carrying keys needs a clear visible run lane")
+                ghost_params.update(x=min(right), x1=max(right), y=560, y1=560,
+                                    flip=False, look=1.0, key_run=True, key_rest_x=1140, key_rest_y=700)
             beats += [("cam", "wide"), ("sfx", st.get("sfx", "ghost_reveal" if st.get("variant") else "creak")),
-                      ("fx", "ghost", None, dur, dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
-                                                      flip=x > 960, look=-1.0 if x > 960 else 1.0, variant=st.get("variant")))]
+                      ("fx", "ghost", None, dur, ghost_params)]
             for r in st.get("reactors", []):
                 if r in pos:
                     beats.append(("set", r, dict(expr="shock", gesture="shock", prop=prop_for(r, "shock"))))

@@ -5,8 +5,8 @@
   "title": "JEJAK KECIL DI LORONG LAUNDRY",
   "yt_title": "Jejak Kecil di Lorong Laundry",
   "thumb_text": "TUYUL DI SAMPING RANJANG",
-  "description": "Bayu dan Suzuki menyusuri satu lorong laundry gelap, memeriksa dua pintu, melihat Tuyul dalam sorot senter dan menemukan petunjuk bintang biru.",
-  "summary": "Bayu dan Suzuki menyusuri satu lorong laundry gelap, memeriksa dua pintu, melihat Tuyul dalam sorot senter dan menemukan petunjuk bintang biru.",
+  "description": "Bayu dan Suzuki menyusuri lorong laundry gelap, memeriksa dua pintu, melihat Tuyul lari membawa kunci angkot Suzuki, lalu mengikuti petunjuk bintang biru.",
+  "summary": "Bayu dan Suzuki menyusuri lorong laundry gelap, memeriksa dua pintu, melihat Tuyul lari membawa kunci angkot Suzuki, lalu mengikuti petunjuk bintang biru.",
   "recap": "MENCARI UDIN DI RUMAH SAKIT HARAPAN KOTA",
   "cold_open": true,
   "tags": [
@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v3-bayu22-approved-draft-standing-tuyul-door-contact",
+  "story_revision": "rescue-crossover-v4-bayu22-tuyul-carries-returned-key-continuous-dark-corridor",
   "events": [],
   "memory": [],
   "facts": [],
@@ -288,7 +288,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue di belakang Mas. Kok jejaknya kecil banget, ya?",
+          "text": "Mas, tadi waktu lari gue sempat dengar bunyi kunci jatuh. Coba cek kantong Mas.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -298,7 +298,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Bisa jadi anak kecil. Tapi jangan disimpulkan dulu sebelum kita lihat sendiri.",
+          "text": "Lah, kunci angkot engkok nggak ada, Cong. Kita cari sambil cek bangsal ini.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -337,21 +337,18 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 2.7,
+          "dur": 4.5,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
           "mood": "spooky",
           "size": 1,
-          "reactors": []
-        },
-        {
-          "do": "wait",
-          "dur": 0.65,
-          "emo": "normal"
+          "reactors": [],
+          "key_run": true,
+          "sfx": "rattle"
         }
       ],
-      "action": "Di dalam bangsal gelap, Bayu dan Suzuki tetap berdiri dekat ambang. Senter Suzuki mengenai Tuyul putih berdiri di samping kaki ranjang. Siluetnya seukuran anak kecil dan terlihat jelas sesaat, tidak memakai jongkok atau mengambil benda. Keduanya tetap pada posisi yang bisa dicocokkan dengan dialog berikutnya. Tuyul menoleh lalu bergerak ke sisi ranjang; jangan kecilkan sampai menjadi titik.",
+      "action": "Di bangsal gelap, Bayu dan Suzuki berdiri dengan senter mengarah ke sisi ranjang. Tuyul putih terlihat memegang gantungan kunci angkot Suzuki, tangan dan kunci jelas satu objek yang bergerak bersama. Tahan sejenak, lalu Tuyul lari menyamping membawa kunci, kaki bergerak dan posisinya bergeser. Sebelum menghilang dari pandangan, ia melempar kunci ke atas ranjang dekat sisi Suzuki. Kunci terlihat lepas dan tetap di tempat; jangan potong sebelum gerak dan benda terbaca.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -359,11 +356,11 @@
       },
       "face_rest": "scared",
       "pos": {
-        "bayu": 510,
-        "suzuki": 950
+        "bayu": 360,
+        "suzuki": 800
       },
       "review_wide_camera": true,
-      "review_note": "Tuyul terlihat dalam sorot senter, tidak ada jump cut yang menyembunyikan kemunculan. Pergerakan dan arah ditinjau dari hasil render."
+      "review_note": "Wajib lihat kunci berada di tangan Tuyul, ia berlari ke kanan dengan perubahan posisi yang nyata, dan kunci jatuh ke atas ranjang. Jangan terima sekadar bunyi rattle atau sosok menghilang. Gunakan senter lokal saja."
     },
     {
       "set": "rs_bangsal",
@@ -378,7 +375,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, jangan gerak dulu. Lihat di samping ranjang. Ada anak kecil berdiri di situ!",
+          "text": "Mas! Itu tadi Tuyul bawa gantungan kunci Mas!",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -388,7 +385,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Eh... Cong. Kok dia lihat ke engkok? Engkok nggak bawa apa-apa, lho.",
+          "text": "Iya, Cong! Untung dia lempar balik ke ranjang. Nih, kunci engkok.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -398,27 +395,17 @@
         },
         {
           "who": "bayu",
-          "text": "Kunci angkot Mas bunyi dari kantong. Pantes dia nengok.",
+          "text": "Tadi kelihatan jelas dia lari. Jangan dikejar, Mas.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false,
-          "after": [
-            {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "think_r",
-              "dur": 0.7,
-              "emo": "worried",
-              "sfx": "rattle"
-            }
-          ]
+          "exit": false
         },
         {
           "who": "suzuki",
-          "text": "Waduh, engkok bawa kunci, bukan dagangan mainan. Bentar, engkok pegang biar nggak berisik.",
+          "text": "Engkok simpan di kantong yang ada resletingnya. Kita nggak mau kehilangan lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -428,7 +415,7 @@
         },
         {
           "who": "bayu",
-          "text": "Tuh, dia lari ke belakang ranjang! Kita nggak usah kejar. Udin belum ada di sini.",
+          "text": "Udin belum ada di sini. Kita balik ke lorong lewat pintu tadi.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -438,7 +425,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Setuju. Kita keluar lewat pintu tadi. Nanti malah kehilangan jalan kalau ngikutin dia.",
+          "text": "Ayo, Cong. Senter ke pintu. Kita lanjut cari Udin.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -447,7 +434,7 @@
           "exit": false
         }
       ],
-      "action": "Posisi mereka tetap dekat pintu. Keduanya tetap berdiri. Suzuki menyorot sisi ranjang dari posisi yang sama; Bayu melihat Tuyul putih sejenak, dengan ukuran anak kecil yang wajar, berdiri di samping kaki ranjang, tidak ada tulisan layar penuh atau hentakan keras. Saat Suzuki meraba saku, kunci angkot berbunyi; Tuyul menoleh ke bunyi lalu lari keluar dari sisi jauh ranjang. Kunci tidak hilang, tidak ada perubahan lokasi mendadak.",
+      "action": "Di bangsal yang sama, Suzuki dan Bayu tetap berdiri. Setelah Tuyul lari dan meninggalkan kunci di atas ranjang, Suzuki mengambilnya dari ketinggian ranjang saat tangan terlihat meraih, kemudian memperlihatkan kunci kembali dalam genggaman. Tidak jongkok dan tidak mengambil benda di luar bingkai. Mereka keluar melalui pintu yang sama.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -455,7 +442,7 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "review_note": "Bayu dan Suzuki tetap berdiri. Sinkronkan bunyi kunci Suzuki dan pergerakan Tuyul; jangan pakai jongkok, tangan kecil, memungut kunci atau gantungan, dan jangan memotong sebelum Tuyul terlihat bergerak."
+      "review_note": "Kunci tetap sama: ambil dari atas ranjang tanpa jongkok; tampilkan kontak tangan dengan kunci dan hasilnya. Tidak boleh pindah posisi tiba-tiba. Jika gerak mengambil belum terlihat, wajib revisi shot, bukan rilis."
     },
     {
       "set": "rs_lorong",
@@ -711,7 +698,7 @@
     "scene": 4,
     "from_line": 0,
     "to_line": 5,
-    "hook": "TUYUL NENGOK GARA-GARA KUNCI ANGKOT?"
+    "hook": "TUYUL LARI BAWA KUNCI ANGKOT!"
   },
   "thumb_layout": 0
 }
