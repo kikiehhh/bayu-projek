@@ -51,6 +51,41 @@ def autofix(ep: dict) -> list[str]:
     return fixes
 
 
+def _opening_stop(sc, scene):
+    """Validate a genuine short parallel opening run that stops before speech."""
+    intro = sc.get("intro") or []
+    if not sc.get("run_continuation") or not intro or _script_runs(sc):
+        return None
+    step = intro[0]
+    if not isinstance(step, dict) or step.get("do") != "run":
+        return None
+    # Only an explicit two-person opening continuation; never exempt a normal chase.
+    try:
+        pair = [step["who"], *step.get("with", [])]
+        dist, dur = float(step["distance"]), float(step["dur"])
+        if (len(pair) != 2 or len(set(pair)) != 2 or set(pair) != set(sc.get("cast") or [])
+                or not set(pair) <= {line.get("who") for line in sc.get("lines") or []}
+                or step.get("pursuit") or step.get("direction") not in ("left", "right")
+                or not 350 <= dist <= 800 or not 1 <= dur <= 3
+                or any(not isinstance(st, dict) or st.get("do") != "wait" for st in intro[1:])):
+            return False
+        beats = scene.get("beats") or []
+        speech = next((k for k, b in enumerate(beats) if b and b[0] == "say"), len(beats))
+        running = [(k, b) for k, b in enumerate(beats) if b and b[0] == "run"]
+        if speech == len(beats) or len(running) != 2 or {b[1] for _, b in running} != set(pair):
+            return False
+        starts = {c: float(scene["actors"][c]["x"]) for c in pair}
+        delta = dist * (-1 if step["direction"] == "left" else 1)
+        if abs(starts[pair[0]] - starts[pair[1]]) < 330:
+            return False
+        if not all(k < speech and 150 <= starts[b[1]] <= 1770 and 150 <= b[2] <= 1770
+                   and abs(b[2]-starts[b[1]]-delta) <= 1 and abs(b[3]-dur) <= .05 for k,b in running):
+            return False
+        return any(b and b[0] == "wait" and b[1] >= dur for b in beats[running[-1][0]+1:speech])
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+
+
 def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
     acted = [s for s in module_scenes if s.get("kind") not in ("title", "card", "end") and s.get("beats") is not None]
     ep_scenes = (ep or {}).get("scenes") or []
@@ -58,6 +93,12 @@ def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
     issues = []
     for i, s in enumerate(acted):
         runs = [b for b in s.get("beats") or [] if isinstance(b, (list, tuple)) and b and b[0] == "run"]
+        if s.get("source_scene", i if aligned else None) == 0 and ep_scenes:
+            opening = _opening_stop(ep_scenes[0], s)
+            if opening is not None:
+                if not opening:
+                    issues.append(f"scene {i} ({s.get('bg')}): pembuka lari belum utuh, searah, terlihat atau berhenti sebelum dialog")
+                continue
         if aligned and _script_runs(ep_scenes[i]) and not runs:
             issues.append(f"scene {i} ({s.get('bg')}): naskah bilang lari tapi tokoh diam di tempat (lari dibuang)")
             continue
