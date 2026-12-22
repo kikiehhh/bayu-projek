@@ -24,6 +24,7 @@ SET_X = {
     "gedung_lantai2": {"tangga": 160},
 }
 CUR_SET = [None]
+CUR_MASTER = [None]
 POS_NAMES = set(POS_NAMES) | {n for d in SET_X.values() for n in d}
 EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared", "strain"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
@@ -44,6 +45,9 @@ def resolve_x(to, pos, who=None, occ=None):
     character: if the named spot is taken, the walker goes to its own slot, else to the free spot
     farthest from everybody (BT-40: silent 'walk' steps used to stack characters at x=960)."""
     xs = sorted(pos.values()) or [960]
+    from drama_master_door import walk_target
+    named=walk_target(CUR_MASTER[0],to)
+    if named is not None:return named
     sx_ = SET_X.get(CUR_SET[0], {})
     if to in sx_:
         return float(sx_[to])
@@ -85,7 +89,19 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
         if st.get("beat"):   # t861u: explicit funny/happy beat (may smile even in a scary scene)
             d["beat"] = str(st["beat"])[:12]
         if do in ("walk", "board"):
-            d["to"] = st.get("to") if st.get("to") in POS_NAMES else "center"
+            name=st.get("to")
+            if name=="master_group_east":
+                if not CUR_MASTER[0] or CUR_MASTER[0].get("location")!="east":raise ValueError("East walk needs east master")
+                members=st.get("with") or []
+                if not isinstance(members,list) or any(c not in valid_ids or c==who for c in members):
+                    raise ValueError("Invalid east walk group")
+                d["group_east"]=list(dict.fromkeys(members))
+                d["to"]=name
+            elif isinstance(name,str) and name.startswith("master_door_"):
+                from drama_master_door import walk_target
+                walk_target(CUR_MASTER[0],name)
+                d["to"]=name
+            else:d["to"] = name if name in POS_NAMES else "center"
             d["dur"] = clamp(st.get("dur", 2.0), 1.0, 5.0, 2.0)
         if do in ("run","walk_pair"):
             if st.get("direction") not in ("left", "right"):
@@ -195,6 +211,20 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             beats.append(("travel_card", st.get("text") or "Naik angkot menuju lokasi...", dur))
             i += 1
             continue
+        if do == "walk" and who in pos and "group_east" in st:
+            current=occ if occ is not None else dict(pos)
+            group=[who]+st["group_east"]
+            if any(c not in current for c in group):raise ValueError("Off-screen actor in east walk")
+            if any(current[c]+350>1770 for c in group):raise ValueError("East walk outside frame")
+            if any(abs(current[c]-current[a])<MIN_GAP for j,c in enumerate(group) for a in group[j+1:]):
+                raise ValueError("East group overlaps")
+            beats.append(("cam","wide"))
+            for c in group:
+                beats.extend([("set",c,dict(expr=emo)),("walk",c,current[c]+350,dur,False)])
+            beats.append(("wait",dur))
+            for c in group:current[c]+=350
+            i+=1
+            continue
         if do == "walk" and who in pos:
             x = resolve_x(st["to"], pos, who, occ)
             if occ is not None:
@@ -247,6 +277,13 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if who:
                 p["who"] = who
             beats.append(("fx", st["kind"], who, dur, p))
+            if st["kind"]=="inspection_door" and str(p.get("label","")).startswith("master:"):
+                if st.get("wait") is False:raise ValueError("Master door action cannot skip wait")
+                if st.get("sfx"):
+                    beats.extend([("wait",dur*.22),("sfx",st["sfx"]),("wait",dur*.78)])
+                else:beats.append(("wait",dur))
+                i+=1
+                continue
             if st.get("sfx"):
                 beats.append(("sfx", st["sfx"]))
             if st.get("wait", True):
