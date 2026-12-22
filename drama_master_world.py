@@ -111,6 +111,12 @@ def hospital_strip(wing):
     # Same wall, ceiling, tile, door geometry as the accepted side-on Bayu asset.
     if wing not in ("west","east","stock"):raise ValueError("Unknown hospital wing")
     loc=location("hospital",wing)
+    if wing=="west":
+        from drama_side_hall import plate,tray,TRAY_WORLD_X
+        im=plate().copy()
+        if im.size!=(loc["width"],1080):raise ValueError("West master size mismatch")
+        tray(im,TRAY_WORLD_X)
+        return im
     im=Image.new("RGB",(loc["width"],1080),"#63786f")
     d=ImageDraw.Draw(im); W=loc["width"]
     d.rectangle((0,0,W,126),fill="#777b79")
@@ -148,6 +154,12 @@ def view(w,offset,size=(1920,1080),time=None):
     loc=location(w["map"],w["location"])
     x=int(round(offset))
     if not loc.get("strip") or not 0<=x<=loc["width"]-VIEW:raise ValueError("Invalid side master camera")
+    if loc["strip"]=="west":
+        from drama_side_hall import view as west_view,tray,TRAY_WORLD_X
+        crop=west_view(x,1920,1080,time=time)
+        tx=TRAY_WORLD_X-x
+        if -125<tx<VIEW+125:tray(crop,tx)
+        return crop.resize(size,Image.Resampling.BILINEAR)
     if loc["strip"]=="stock":
         from drama_master_props import animate_drip
         crop=hospital_strip("stock").crop((x,0,x+VIEW,1080))
