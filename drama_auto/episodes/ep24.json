@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v4-bayu22-tuyul-carries-returned-key-continuous-dark-corridor-opening-run",
+  "story_revision": "rescue-crossover-v5-bayu22-locked-side-hall-key-chase",
   "events": [],
   "memory": [],
   "facts": [],
@@ -33,7 +33,7 @@
   "scenes": [
     {
       "set": "rs_lorong",
-      "card": "CABANG KIRI DARI TANGGA DARURAT",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -50,60 +50,44 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Entah, Cong. Engkok cuma lihat Bâ’na di depan. Jangan balik sebelum bunyi lompatannya jauh.",
+          "text": "Entah, Cong. Engkok cuma lihat Bâ’na di depan. Jangan balik dulu.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Ini pintu tangga darurat. Kalau kita tutup, apa dia nggak bisa nyusul?",
+          "text": "Suara lompatannya udah nggak kedengaran. Kita cari jalan lain buat nyusul mereka, Mas.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Tahan pintunya pakai sepatu sebentar. Engkok pegang gagangnya biar nggak dibanting.",
+          "text": "Lihat, Cong. Ada pintu kuning di depan. Kita cek dulu.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
-        },
-        {
-          "who": "bayu",
-          "text": "Udah, Mas. Bunyi lompatannya makin jauh. Gimana kalau kita cari jalan lain buat nyusul mereka?",
-          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Nah, ada papan laundry di sebelah kiri. Kita coba lewat situ. Jangan jauh dari engkok.",
-          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Pembuka langsung mulai dengan Bayu dan Suzuki MASIH LARI dari sisi kanan ke kiri di lorong panjang, meneruskan arah kabur Bayu 21. Bayu di depan, Suzuki mengikuti. Kamera samping tetap; kaki dan perpindahan posisi terlihat utuh, bunyi langkah selama lari. Mereka melambat dan benar-benar berhenti di depan pintu tangga sebelum Bayu mengucapkan kalimat pertama. Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki berdiri di dekat pintu, tangannya terlihat meraih gagang, menutup daun pintu dari posisi yang sama, lalu melepaskan gagang; Bayu menyapu ubin dengan HP. Tidak ada gerak pintu sendiri atau potongan sebelum aksi selesai. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.",
+      "action": "Pembuka langsung Bayu dan Suzuki masih berlari ke kiri di sayap laundry, lorong baru setelah lobi. Kamera samping tetap, latar dan lantai panjang bergeser. Mereka melambat, berhenti, lihat papan laundry, tanpa pengulangan lobi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -111,8 +95,8 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi. Pembukaan wajib terlihat masih lari, bergerak searah minimal beberapa langkah, berhenti utuh sebelum dialog pertama; jangan terpotong atau teleport. Tidak ada pengulangan footage episode sebelumnya.",
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "pos": {
         "bayu": 960,
         "suzuki": 1450
@@ -135,11 +119,16 @@
           "dur": 0.6
         }
       ],
-      "run_continuation": true
+      "run_continuation": true,
+      "side_hall": {
+        "offset": 3400,
+        "follow": "bayu",
+        "end_offset": 2920
+      }
     },
     {
       "set": "rs_lorong",
-      "card": "LORONG LAUNDRY, PINTU PERTAMA",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -150,17 +139,18 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Tulisan di atasnya laundry, Mas. Ada pintu kuning di depan kita. Kita cek dari sini dulu.",
+          "text": "Mas, ini pintu kuning yang tadi. Coba kita cek, siapa tahu Udin di dalam.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Sorot gagang pintunya. Biar engkok buka. Kalau ada apa-apa, kita bisa langsung mundur.",
+          "text": "Sorot gagangnya, Cong. Biar engkok buka pelan-pelan.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -168,65 +158,63 @@
           "enter": false,
           "exit": false,
           "after": [
-            {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "point_r",
-              "dur": 1.1,
-              "emo": "worried"
-            },
             {
               "do": "fx",
               "kind": "inspection_door",
               "who": "suzuki",
               "label": "rs-right-middle",
-              "dur": 2.5,
+              "dur": 3.5,
               "sfx": "hall_door_open_recorded"
             }
-          ]
+          ],
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Gue lihat rak sama ember kosong doang. Din? Udin!",
+          "text": "Rak sama ember doang. Din? Udin!",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Sst, Cong. Nggak ada orang. Engkok tutup lagi pelan-pelan.",
+          "text": "Nggak ada orang, Cong. Engkok tutup lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Oke, pintu pertama kosong. Di lantai ada jejak kaki kecil, arahnya ke pintu sebelah.",
+          "text": "Oke. Ada pintu servis di sebelah sana. Kita cek itu juga.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Kita ikuti jejaknya. Jangan sampai menginjak lantai basah itu.",
+          "text": "Ayo, tetap dekat engkok.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Satu set lorong samping, latar dan lantai bergerak mengikuti langkah ke kiri. Keduanya melihat papan laundry; Suzuki berhenti pada pintu bergagang kuning. Bayu menyorot gagang; tangan Suzuki terlihat benar-benar mencapai gagang lalu daun pintu bergerak pada engsel saat ia membukanya. Ruang penyimpanan terlihat kosong dari ambang; Suzuki menutup daun pintu sebelum lanjut.",
+      "action": "Lanjut di sisi lorong yang sama, jalan hingga pintu kuning. Bayu menyorot gagang, Suzuki memegang gagang dengan tangan bebas dan membuka. Ruang kosong. Tutup, terus jalan ke pintu servis.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -234,16 +222,34 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "pos": {
         "bayu": 600,
-        "suzuki": 1150
+        "suzuki": 1090
       },
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 2800,
+        "follow": "bayu",
+        "end_offset": 2250
+      },
+      "intro": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 350,
+          "dur": 2.5,
+          "emo": "worried",
+          "with": [
+            "suzuki"
+          ]
+        }
+      ]
     },
     {
       "set": "rs_lorong",
-      "card": "PINTU KEDUA, BANGSAL",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -254,17 +260,18 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Jejaknya berhenti tepat di sini. Mas, pintu yang ini agak kebuka.",
+          "text": "Ini pintu servisnya, Mas. Coba cek di dalam.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Jangan langsung dorong. Sorot celahnya dulu, Cong.",
+          "text": "Sorot celahnya, Cong.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -273,64 +280,103 @@
           "exit": false,
           "after": [
             {
-              "do": "react",
-              "who": "suzuki",
-              "gesture": "point_r",
-              "dur": 1,
-              "emo": "worried"
-            },
-            {
               "do": "fx",
               "kind": "inspection_door",
               "who": "suzuki",
               "label": "rs-right-near",
-              "dur": 2.5,
+              "dur": 3.5,
               "sfx": "hall_door_open_recorded"
+            }
+          ],
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Gue nggak lihat Udin. Mas Suzuki, kok kayak ada bunyi kunci, ya?",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "rattle",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Hah, bunyi kunci? Tunggu, Cong... ini kok kunciku ilang, Cong?",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "fx",
+              "kind": "key_check",
+              "who": "suzuki",
+              "dur": 1.3
             }
           ]
         },
         {
           "who": "bayu",
-          "text": "Ada ranjang sama lemari kecil. Gue nggak lihat Udin dari sini.",
+          "text": "Hah, ilang di mana, Mas? Apa jatuh dari tadi?",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Ayo masuk pelan. Engkok buka lebih lebar supaya kita nggak kesandung kusen.",
+          "text": "Perasaan sebelum lari-lari tadi kuncinya masih ada, tergantung di celanaku ini, Cong.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Mas, tadi waktu lari gue sempat dengar bunyi kunci jatuh. Coba cek kantong Mas.",
+          "text": "Yang bener, Mas? Apa kececer pas kita lari tadi?",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Lah, kunci angkot engkok nggak ada, Cong. Kita cari sambil cek bangsal ini.",
+          "text": "Bisa jadi. Eh, Cong, bunyinya dari sana!",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Coba sorot, Mas.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Masih lorong yang sama. Kamera tetap; mereka lanjut ke pintu kedua mengikuti tapak kecil. Suzuki berdiri di depan pintu di dinding, tangan terlihat menyentuh gagang, lalu membuka daun pintu dari sisi lorong. Beri satu jeda melihat ranjang, lalu keduanya melewati ambang. Potong ke dalam bangsal hanya setelah mereka masuk; pencahayaan tetap gelap.",
+      "action": "Buka pintu servis dan cek dari ambang, tutup kembali. Terdengar gemerincing kunci dari lorong. Suzuki melihat gantungan celana yang kosong; Bayu dan Suzuki memusatkan senter ke arah bunyi. Tetap di lorong, belum masuk bangsal.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -338,12 +384,30 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
       "pos": {
-        "bayu": 800,
-        "suzuki": 1210
+        "bayu": 600,
+        "suzuki": 1090
       },
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 1900,
+        "follow": "bayu",
+        "end_offset": 1530
+      },
+      "intro": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 350,
+          "dur": 2.4,
+          "emo": "worried",
+          "with": [
+            "suzuki"
+          ]
+        }
+      ]
     },
     {
       "kind": "silent",
@@ -352,7 +416,7 @@
         "bayu",
         "suzuki"
       ],
-      "set": "rs_bangsal",
+      "set": "rs_lorong",
       "card": "",
       "horror_audio": true,
       "mood": "tense",
@@ -360,7 +424,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 4.5,
+          "dur": 6.5,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
@@ -368,10 +432,11 @@
           "size": 1,
           "reactors": [],
           "key_run": true,
+          "key_chase": true,
           "sfx": "rattle"
         }
       ],
-      "action": "Di bangsal gelap, Bayu dan Suzuki berdiri dengan senter mengarah ke sisi ranjang. Tuyul putih terlihat memegang gantungan kunci angkot Suzuki, tangan dan kunci jelas satu objek yang bergerak bersama. Tahan sejenak, lalu Tuyul lari menyamping membawa kunci, kaki bergerak dan posisinya bergeser. Sebelum menghilang dari pandangan, ia melempar kunci ke atas ranjang dekat sisi Suzuki. Kunci terlihat lepas dan tetap di tempat; jangan potong sebelum gerak dan benda terbaca.",
+      "action": "Tuyul terlihat di kanan, membawa kunci. Kakinya menapak lantai. Dia lari kanan, berbalik kiri, lalu menjauh ke kanan saat Bayu dan Suzuki ikut mengejar. Saat lolos ia melempar kunci ke baki logam rendah di lorong. Kunci tetap terlihat. Tidak melayang.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -379,15 +444,21 @@
       },
       "face_rest": "scared",
       "pos": {
-        "bayu": 360,
-        "suzuki": 800
+        "bayu": 250,
+        "suzuki": 740
       },
       "review_wide_camera": true,
-      "review_note": "Wajib lihat kunci berada di tangan Tuyul, ia berlari ke kanan dengan perubahan posisi yang nyata, dan kunci jatuh ke atas ranjang. Jangan terima sekadar bunyi rattle atau sosok menghilang. Gunakan senter lokal saja."
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 1530,
+        "follow": "bayu",
+        "key_shelf": true
+      },
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
     },
     {
-      "set": "rs_bangsal",
-      "card": "DI DALAM BANGSAL",
+      "set": "rs_lorong",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -397,67 +468,91 @@
       "mood": "tense",
       "lines": [
         {
-          "who": "bayu",
-          "text": "Mas! Itu tadi Tuyul bawa gantungan kunci Mas!",
-          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
-          "gesture": "explain",
-          "emo": "worried",
+          "who": "suzuki",
+          "text": "Tadi itu beneran kunci engkok, Cong!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Iya, Mas. Tuh, kuncinya dilempar ke baki itu.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "key_pickup",
+              "who": "suzuki",
+              "dur": 2.5,
+              "sfx": "rattle"
+            }
+          ]
         },
         {
           "who": "suzuki",
-          "text": "Iya, Cong! Untung dia lempar balik ke ranjang. Nih, kunci engkok.",
+          "text": "Nah, ketemu juga, Cong!",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Tadi kelihatan jelas dia lari. Jangan dikejar, Mas.",
+          "text": "Udah, Mas, nggak usah dikejar lagi. Yang penting kuncinya balik. Kita masih harus cari Udin.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Engkok simpan di kantong yang ada resletingnya. Kita nggak mau kehilangan lagi.",
+          "text": "Iya, iya. Kali ini engkok simpan di kantong resleting.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "key_store",
+              "who": "suzuki",
+              "dur": 1.5,
+              "sfx": "rattle"
+            }
+          ]
         },
         {
           "who": "bayu",
-          "text": "Udin belum ada di sini. Kita balik ke lorong lewat pintu tadi.",
+          "text": "Ayo, Mas. Tetap deket.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
-        },
-        {
-          "who": "suzuki",
-          "text": "Ayo, Cong. Senter ke pintu. Kita lanjut cari Udin.",
-          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
-          "gesture": "point_r",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Di bangsal yang sama, Suzuki dan Bayu tetap berdiri. Setelah Tuyul lari dan meninggalkan kunci di atas ranjang, Suzuki mengambilnya dari ketinggian ranjang saat tangan terlihat meraih, kemudian memperlihatkan kunci kembali dalam genggaman. Tidak jongkok dan tidak mengambil benda di luar bingkai. Mereka keluar melalui pintu yang sama.",
+      "action": "Masih di lorong dan posisi akhir kejaran sama. Kunci terlihat di baki logam yang rendah. Suzuki berdiri meraih baki dengan tangan bebas, menunjukkan kunci di genggaman, kemudian menyimpannya. Bayu meminta jangan mengejar lagi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -465,11 +560,22 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "review_note": "Kunci tetap sama: ambil dari atas ranjang tanpa jongkok; tampilkan kontak tangan dengan kunci dan hasilnya. Tidak boleh pindah posisi tiba-tiba. Jika gerak mengambil belum terlihat, wajib revisi shot, bukan rilis."
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "pos": {
+        "bayu": 950,
+        "suzuki": 1440
+      },
+      "side_hall": {
+        "offset": 1530,
+        "follow": "bayu",
+        "key_shelf": true,
+        "key_rest": true
+      },
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
     },
     {
       "set": "rs_lorong",
-      "card": "KEMBALI KE LORONG LAUNDRY",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -480,43 +586,47 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Nah, kita balik di lorong laundry. Pintu bangsal di belakang kita. Mas, lihat kain yang goyang itu.",
+          "text": "Mas, pintu kuning itu sudah kita cek. Kita lanjut ke sebelah sini.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Sorot atas sedikit. Itu kisi ventilasi, Cong. Anginnya yang bikin kain bergerak.",
+          "text": "Iya, Cong. Jangan ulang jalan yang sudah kita lewati.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Oh, kirain ada yang sembunyi. Tunggu, di dinding sebelahnya ada garis panah.",
+          "text": "Tuh, ada papan bangsal anak. Lihat di dekat pintunya.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Arahnya menuju bangsal anak. Ada stiker bintang biru juga di kusen itu.",
+          "text": "Ada tanda bintang biru juga, Cong.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
@@ -526,20 +636,22 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Betul. Tapi jangan buru-buru masuk. Kita lihat jalurnya dulu, siapa tahu ada ruang buat mundur.",
+          "text": "Betul. Ayo kita dekati pintunya dulu.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Tunjukkan mereka keluar lewat pintu bangsal yang baru digunakan dan menutupnya. Lanjut ke kiri pada background yang sama. Suzuki menyapu dinding lalu Bayu melihat kain bergerak karena ventilasi. Mereka konfirmasi sumber anginnya, lalu menemukan panah dan stiker bintang biru pudar dekat kusen menuju bangsal anak.",
+      "action": "Mereka berjalan ke kiri melewati pintu yang sudah diperiksa, melihat papan bangsal anak dan tanda bintang biru. Tidak ada kain atau angin yang diceritakan jika tak terlihat.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -547,12 +659,34 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 1840,
+        "follow": "bayu",
+        "end_offset": 1200
+      },
+      "pos": {
+        "bayu": 640,
+        "suzuki": 1130
+      },
+      "intro": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 350,
+          "dur": 2.6,
+          "emo": "worried",
+          "with": [
+            "suzuki"
+          ]
+        }
+      ]
     },
     {
       "set": "rs_lorong",
-      "card": "DEKAT KUSEN BINTANG",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -563,13 +697,14 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, berhenti. Itu bukan suara kain. Dari balik pintu yang ada tanda bintang, gue dengar ketukan.",
+          "text": "Mas, berhenti. Dari balik pintu yang ada tanda bintang, gue dengar ketukan.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
-          "sfx": "",
+          "sfx": "quiet_knocks",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
@@ -579,7 +714,8 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
@@ -589,7 +725,8 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
@@ -599,7 +736,8 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
@@ -609,7 +747,17 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "side_knock",
+              "who": "bayu",
+              "dur": 1.1,
+              "sfx": "quiet_knocks"
+            }
+          ]
         },
         {
           "who": "suzuki",
@@ -619,7 +767,8 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
       "action": "Mereka lanjut menyusuri lantai dan berhenti sebelum pintu dekat tanda bintang. Suzuki mengarahkan senter ke celah di bawah; Bayu tetap di samping. Dua ketukan cepat lalu satu tertunda terdengar dari balik pintu, berbeda dengan lompatan Pocong. Tidak ada ketukan sebelum penonton melihat pintu yang menjadi sumber bunyi.",
@@ -630,12 +779,34 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 780,
+        "follow": "bayu",
+        "end_offset": 450
+      },
+      "pos": {
+        "bayu": 710,
+        "suzuki": 1200
+      },
+      "intro": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 350,
+          "dur": 2.4,
+          "emo": "worried",
+          "with": [
+            "suzuki"
+          ]
+        }
+      ]
     },
     {
       "set": "rs_lorong",
-      "card": "SATU PINTU SEBELUM BINTANG BIRU",
+      "card": "",
       "time": "night",
       "cast": [
         "bayu",
@@ -650,9 +821,10 @@
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
-          "sfx": "",
+          "sfx": "quiet_knocks",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
@@ -662,7 +834,8 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
@@ -672,27 +845,30 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
-          "text": "Mundur sedikit, Cong. Kita kasih jarak ke pintu. Ingat tanda bintang sebagai patokan.",
+          "text": "Jaga jarak, Cong. Kita tunggu dulu. Ingat tanda bintang sebagai patokan.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Oke. Kalau nggak bisa lewat sini, kita cari celah di samping ranjang. Jangan pisah lagi, Mas.",
+          "text": "Oke. Kalau nggak bisa lewat sini, kita cari jalan lain. Jangan pisah lagi, Mas.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         },
         {
           "who": "suzuki",
@@ -702,10 +878,11 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "cam": "wide"
         }
       ],
-      "action": "Bayu mengetuk sekali di kusen, menurunkan tangan. Bunyi dua ketukan cepat dan satu terlambat menjawab dari sisi yang sama. Mereka saling pandang, mundur setengah langkah tanpa kehilangan pintu. Tahan di depan pintu; gelap tetap sama. Belum melihat Nicol, Iqbal atau Ara; lanjut tepat ke pembuka Bayu 23.",
+      "action": "Setelah Bayu mengetuk kusen, terdengar balasan dari balik pintu. Bayu dan Suzuki berhenti dan mendengarkan, tetap di posisi sama. Belum bertemu pasangan lain. Lanjut Bayu 23.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -713,8 +890,16 @@
       },
       "face_rest": "worried",
       "review_wide_camera": true,
-      "approved_reference": "lorong-panjang-bayu-suzuki",
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
+      "side_hall": {
+        "offset": 450,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 360,
+        "suzuki": 850
+      }
     }
   ],
   "short": {
