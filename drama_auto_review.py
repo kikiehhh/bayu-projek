@@ -496,6 +496,10 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 for l in sc.get("lines") or []:authored+=list(l.get("before") or [])+list(l.get("after") or [])
                 required={x.get("kind") for x in authored if x.get("kind") in {"inspection_door","key_pickup","key_store","key_check","side_knock"}}
                 if any(x.get("key_chase") is True for x in authored):required.add("key_chase")
+                if any(x.get("honde_cameo") is True for x in authored):
+                    required.update(("honde_window","honde_startle","wall_bump"))
+                if any(x.get("reveal_tuyul") is True for x in authored):
+                    required.add("tuyul_service_reveal")
                 elif any(x.get("do") in ("walk","walk_pair","run") for x in authored):required.add("walk")
                 observed={x["kind"] for x in events if len(x["times"])>=2}
                 if not required<=observed:raise ValueError(f"missing required action windows: {required-observed}")
