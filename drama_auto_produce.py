@@ -213,7 +213,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                           and all(st.get("do") == "run" and st.get("direction") == "left"
                                   and st.get("pursuit") == "pocong_merah" for st in sc["steps"]))
         # Continuous same-lorong cut: no generated 'Malam Itu' card interrupting the pursuit.
-        if silent and not tracked_group and not panic_hard_cut:
+        if silent and not tracked_group and not panic_hard_cut and not sc.get("side_hall"):
             import drama_rig as R
             ST.prepare_silent_scene(sc, ST.EMOS, set(R.GESTURES), max_total=30.0 if sc.get("long") else None)
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
@@ -221,7 +221,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
-        if sc.get("card") and not sc.get("run_continuation") and not (cold and si == 0):
+        if sc.get("card") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
@@ -458,8 +458,14 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc.get("arc_blackout") and len(actors)==4 and not sc.get("run_continuation"):
             beats=[(b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else ("cam","wide") if b[0]=="cam" else b for b in beats]
         if quartet or sc["set"] in SK_SCALED or sc.get("review_wide_camera"):  # keep the cast visible for a flagged scene
-            beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
+            beats = [("cam", "wide") if b[0] == "cam" else
+                     (b[0], b[1], b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if sc.get("side_hall"):
+            hall=sc["side_hall"]
+            if sc["set"]!="rs_lorong" or not sc.get("arc_blackout") or set(actors)!={"bayu","suzuki"}:
+                raise ValueError("Side hall requires the two Bayu rescuers in a dark corridor")
+            scn["side_hall"]=dict(hall)
         if flashes:
             scn["flashlight_only"] = True
             scn["hard_cut"] = True
@@ -533,7 +539,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         scenes.append(scn)
         for tr in travel:
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
-        if si == 0 and cold:
+        if si == 0 and cold and not sc.get("side_hall"):
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
     try:   # t874u: chase runs travel - exit this set, enter the next one running (never run in place)
         import drama_run_gate as RG
@@ -543,7 +549,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         print(f"  run-gate staging skipped: {type(_e).__name__}: {_e}")
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys([_SER.info(cfg)["host"]] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
-    scenes.append(dict(kind="end", bg=last["set"], dur=5.0,
+    scenes.append(dict(kind="end", bg=last["set"], dur=5.0, arc_blackout=bool(last.get("side_hall")),
                        music=(last.get("music") or first_track) if legacy_score else None))
     voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
     # Keep the missing-person reveal intact through the CTA in this hospital episode.
@@ -1440,5 +1446,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 
