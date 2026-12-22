@@ -1,0 +1,113 @@
+"""Fixed shooting map, shared by Bayu and Nicol. No random location fallback."""
+from __future__ import annotations
+from functools import lru_cache
+from pathlib import Path
+import json, math
+from PIL import Image, ImageDraw, ImageFont
+ROOT=Path(__file__).with_name("drama_master_locations.json")
+MASTER=json.loads(ROOT.read_text(encoding="utf-8"))
+MAPS=MASTER["maps"]
+VIEW=1920
+
+def location(map_id, loc_id):
+    try: return MAPS[map_id]["locations"][loc_id]
+    except KeyError as exc: raise ValueError(f"Unknown master location: {map_id}/{loc_id}") from exc
+
+def linked(map_id, a, b):
+    return a==b or any({a,b}==set(edge) for edge in MAPS[map_id]["links"])
+
+def validate_scene(sc):
+    w=sc.get("world")
+    if w is None:return None
+    if not isinstance(w,dict) or set(w)-{"map","location","offset","end_offset","follow","via","transition"}:
+        raise ValueError("Invalid world scene fields")
+    m,l=w.get("map"),w.get("location")
+    loc=location(m,l)
+    bg=sc.get("set",sc.get("bg"))
+    if bg not in [loc["set"],*loc.get("alternate_sets",[])]:
+        raise ValueError(f"Master location {m}/{l} cannot use {bg}")
+    if m=="hospital" and l!="exterior" and not sc.get("arc_blackout"):
+        raise ValueError("Hospital interior master requires blackout")
+    if loc.get("strip"):
+        if sc.get("rail_camera") or sc.get("ride"):raise ValueError("Master side corridor cannot use another moving camera")
+        if type(w.get("offset")) not in (int,float):raise ValueError("Master corridor requires explicit camera offset")
+        for k in ("offset","end_offset"):
+            if k in w and (type(w[k]) not in (int,float) or not math.isfinite(w[k]) or not 0<=w[k]<=loc["width"]-VIEW):
+                raise ValueError(f"Master camera {k} outside corridor")
+        if "end_offset" in w and w.get("follow") not in sc.get("cast",sc.get("actors",{})):
+            raise ValueError("Master camera follow must be an on-screen actor")
+    elif any(k in w for k in ("offset","end_offset","follow")):
+        raise ValueError("Camera travel is only supported on master side strips")
+    if "via" in w and (not isinstance(w["via"],list) or not all(isinstance(x,str) for x in w["via"])):
+        raise ValueError("Master route via must be a list of location IDs")
+    return dict(w)
+
+def validate_episode(ep, require_master=False):
+    last=None
+    for i,sc in enumerate(ep.get("scenes",[])):
+        w=validate_scene(sc)
+        if not w:
+            if require_master and any(sc.get("set") in [v["set"],*v.get("alternate_sets",[])] for m in MAPS.values() for v in m["locations"].values()):
+                raise ValueError(f"Scene {i+1}: missing master location")
+            last=None
+            continue
+        if last:
+            if last["map"]!=w["map"] and w.get("transition")!="travel":
+                raise ValueError(f"Scene {i+1}: new map needs visible travel transition")
+            if last["map"]==w["map"]:
+                route=[last["location"],*w.get("via",[]),w["location"]]
+                if w.get("transition") not in ("travel","crosscut") and not all(linked(w["map"],a,b) for a,b in zip(route,route[1:])):
+                    raise ValueError(f"Scene {i+1}: disconnected route {route}")
+        last=w
+
+def writer_rule():
+    return """MASTER LOKASI: Jangan buat lokasi acak. Untuk adegan RS setelah lampu mati, wajib isi world={\"map\":\"hospital\",\"location\":\"west|east|lobby|ward|morgue_store|morgue|exterior\",...}. Lorong west (Bayu-Suzuki bergerak kiri, asal lobi di ujung kanan) atau east (Nicol-Iqbal bergerak kanan, asal lobi di ujung kiri) wajib isi offset 0..3680 dan end_offset/follow bila kamera mengikuti jalan; set rs_lorong. Jaga set dan posisi pintu; kedua lorong berujung pada gudang kamar mayat yang sama (morgue_store, set loker_rs atau loker_rs_open), loker Udin dan tanda bintang tetap. Di dalam gelap, hanya senter. Jika pindah ruang yang tidak berdampingan, tulis world.via berupa jalur lokasi yang dilalui dan tampilkan perjalanannya; jangan teleport. Komplek Gang Kenari: world map kenari, location sama seperti ID set rumah/jalan/gang; pakai foto/plate lama. Tidak boleh mengubah denah otomatis. Untuk lokasi kota gunakan map kota, location ID set lama; titik yang belum memiliki sambungan fisik wajib transition=travel dan perjalanan terlihat. Potongan ke kelompok lain pada kejadian simultan boleh transition=crosscut, bukan teleport karakter yang sama. Perjalanan antar-map ditandai transition=travel dan terlihat. Untuk aksi gagang pintu atau objek, gunakan staging fisik yang didukung, jangan animasi palsu."""
+    
+def is_strip(w):
+    return bool(w and location(w["map"],w["location"]).get("strip"))
+
+def camera_offset(w,S,t,actor_x):
+    a=float(w["offset"])
+    if "end_offset" not in w:return a
+    walks=S.get("walks",{}).get(w["follow"],[])
+    if not walks:return a
+    # Progress along actual distance travelled, including reversals.
+    total=sum(abs(x1-x0) for _,_,x0,x1 in walks)
+    if total<=0:return a
+    gone=0.
+    for t0,t1,x0,x1 in walks:
+        if t>=t1:gone+=abs(x1-x0)
+        elif t>t0:gone+=abs(actor_x(S,w["follow"],t)-x0)
+    return a+(float(w["end_offset"])-a)*max(0.,min(1.,gone/total))
+
+@lru_cache(maxsize=2)
+def hospital_strip(wing):
+    # Same wall, ceiling, tile, door geometry as the accepted side-on Bayu asset.
+    if wing not in ("west","east"):raise ValueError("Unknown hospital wing")
+    loc=location("hospital",wing)
+    im=Image.new("RGB",(loc["width"],1080),"#63786f")
+    d=ImageDraw.Draw(im); W=loc["width"]
+    d.rectangle((0,0,W,126),fill="#777b79")
+    d.rectangle((0,126,W,594),fill="#687d73")
+    d.rectangle((0,594,W,760),fill="#52645c")
+    d.line((0,594,W,594),fill="#7b8a81",width=3)
+    d.rectangle((0,762,W,1080),fill="#858f8b")
+    for x in range(0,W,118):d.line((x,762,x,1080),fill="#66726c",width=3)
+    for y in range(762,1080,60):d.line((0,y,W,y),fill="#68736e",width=3)
+    for x in range(80,W,520):d.rounded_rectangle((x,94,x+176,116),3,fill="#707570",outline="#252928",width=3)
+    for entry in loc["doors"]:
+        x,label=entry["x"],entry["label"]
+        d.rectangle((x,294,x+204,758),fill="#66747a",outline="#25282a",width=4)
+        d.rectangle((x+60,334,x+142,413),fill="#26383e",outline="#25282a",width=3)
+        d.rectangle((x+174,529,x+192,539),fill="#ad8741",outline="#312c20",width=3)
+        d.rectangle((x+5,247,x+199,282),fill="#b1b4ac",outline="#292d2b",width=3)
+        d.text((x+102,266),label,fill="#242c29",anchor="mm",font=ImageFont.load_default(size=15))
+        if entry["to"]=="morgue_store" or (wing=="west" and x==730):
+            d.polygon([(x-28,400),(x-23,412),(x-10,412),(x-20,420),(x-16,433),(x-28,425),(x-40,433),(x-36,420),(x-46,412),(x-33,412)],fill="#639ac5",outline="#326084")
+    return im
+
+def view(w,offset,size=(1920,1080)):
+    loc=location(w["map"],w["location"])
+    x=int(round(offset))
+    if not loc.get("strip") or not 0<=x<=loc["width"]-VIEW:raise ValueError("Invalid side master camera")
+    return hospital_strip(loc["strip"]).crop((x,0,x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
