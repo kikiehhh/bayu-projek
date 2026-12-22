@@ -277,6 +277,19 @@ def rescue_quartet(sc):
     return True
 
 
+def _action_mentioned(name, rx, text):
+    """A prohibition is not an executed door action. Check every mention so
+    a positive action elsewhere in the same line still requires staging."""
+    if name != "door":
+        return bool(rx.search(text))
+    negation = re.compile(
+        r"\b(?:jangan|(?:nggak|enggak|gak|tidak|tak)\s+(?:mau|usah|perlu|akan))\s*$",
+        re.I,
+    )
+    return any(not negation.search(text[:match.start()].rstrip())
+               for match in rx.finditer(text))
+
+
 def check_script(ep, names=None):
     """Script-level checks (a) + (d). Returns list of problem strings."""
     names = names or {}
@@ -296,7 +309,7 @@ def check_script(ep, names=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if rx.search(text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
+                if _action_mentioned(name, rx, text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
                     where = f"line {li}" if kind == "line" else "caption"
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
         if si > 0:
@@ -340,7 +353,7 @@ def auto_fix(ep, names=None, places=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if not rx.search(text) or _staged(req, sc, nxt):
+                if not _action_mentioned(name, rx, text) or _staged(req, sc, nxt):
                     continue
                 target = _named(text, sc.get("cast") or [], names) or l.get("who")
                 step = None
