@@ -318,3 +318,12 @@ LAMPS.update(getattr(_komplek, 'LAMPS', {}))
 import drama_sets_places2 as _places2  # noqa: E402,F401
 ROOMS.update(getattr(_komplek, 'ROOMS', {}))
 LAMPS.update(getattr(_komplek, 'LAMPS', {}))
+
+
+# Stock hospital rooms are only selected explicitly for new episodes.
+import drama_sets_rs_stock as _rs_stock
+_rs_stock.register_extra(ROOMS,LAMPS)
+
+# Optional long Kenari strips; all old static plates remain.
+import drama_sets_kenari_master as _kenari_master
+_kenari_master.register_extra(ROOMS,LAMPS)
