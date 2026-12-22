@@ -46,7 +46,7 @@ def withdrawn_ids(cfg=None, pub=None) -> set[str]:
     """Internal episode ids that must never be uploaded again (ep10, ep11, ...)."""
     cfg = cfg if cfg is not None else _cfg()
     pub = pub if pub is not None else _pub()
-    out = {base_episode_id(x) for x in (cfg.get("withdrawn_episodes") or DEFAULT_WITHDRAWN)}
+    out = {base_episode_id(x) for x in (cfg.get("withdrawn_episodes", DEFAULT_WITHDRAWN) or [])}
     for v in pub.get("videos") or []:
         if v.get("withdrawn") or v.get("never_reupload"):
             out.add(base_episode_id(v.get("episode_id") or ""))
