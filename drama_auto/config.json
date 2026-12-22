@@ -205,5 +205,6 @@
   "_schedule_help": "19.00 WITA, satu episode penuh Pararel Story per hari total, bergiliran Nicol dan Bayu sejak 21 Desember 2026. Produksi tetap paralel; rilis menunggu kualitas dan urutan.",
   "_premise_queue_note": "2026-12-09: premis ojol Nicol dipindah ke seri Kisah Nicol (nicolas-projek, Eps 5-7) supaya tidak ada cerita dobel; premis 'Iqbal vlogger papan atas' diganti sesuai bible (Iqbal = gamer 18 tahun Komplek Diamond).",
   "max_short_backlog": 0,
-  "episode_min_seconds": 300
+  "episode_min_seconds": 300,
+  "world_master_from_ep": 25
 }
