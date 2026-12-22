@@ -185,13 +185,18 @@ def locker(frame,scene,t,cam):
     d.rounded_rectangle([pt(l,top),pt(r,bot)], radius=max(1,round(12*z)),fill=(104,126,129),outline=ink,width=max(1,round(7*z)))
     d.rectangle([pt(l+14,top+22),pt(r-13,bot-14)],fill=(24,34,42),outline=ink,width=max(1,round(4*z)))
     d.line([pt(l+20,bot-155),pt(r-17,bot-155)],fill=(68,83,89),width=max(1,round(5*z)))
-    # Hinge stays at right jamb. After the swing is open, interior remains visibly EMPTY.
+    # Udin is physically inside this one authored reveal, behind the moving door.
+    if scene.get("rescue_reveal_udin"):
+        from drama_rescue_sequence import draw_udin_inside
+        draw_udin_inside(frame,cam,(l+14,top+22,r-13,bot-14))
+    # Hinge stays at right jamb. The locker is empty only after the recovery cut.
     end=l+14+(r-l-28)*u*1.37
     d.polygon([pt(r-14,top+24),pt(end,top+25-u*35),pt(end,bot-15+u*22),pt(r-14,bot-15)],
             fill=(92,113,122),outline=ink,width=max(1,round(5*z)))
     handle=end+(r-14-end)*.15
     d.line([pt(handle,top+273),pt(handle,top+321)],fill=(199,210,206),width=max(1,round(7*z)))
-    if scene.get("rescue_shoe_outside") and opened < .05:
+    from drama_rescue_sequence import loose_visible
+    if loose_visible(scene,t):
         # One loose stock-style LEFT shoe, toe angled out into the floor; no second prop.
         from drama_rig import CAST, shade
         style=CAST["udin"]
