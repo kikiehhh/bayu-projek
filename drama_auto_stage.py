@@ -6,8 +6,8 @@ from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 SFX_OK = {"honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
-DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
-FX_OK = {"inspection_door", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
+DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
+FX_OK = {"inspection_door", "key_pickup", "key_check", "key_store", "side_knock", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker", "rescue_locker"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
@@ -68,7 +68,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             continue
         do = st["do"]
         who = st.get("who")
-        if do in ("react", "walk", "run", "sit", "stand", "board") and who not in valid_ids:
+        if do in ("react", "walk", "walk_pair", "run", "sit", "stand", "board") and who not in valid_ids:
             continue
         d = dict(do=do, dur=clamp(st.get("dur", 1.5), 0.6, 7.0, 1.5))
         if who in valid_ids:
@@ -85,12 +85,12 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
         if do in ("walk", "board"):
             d["to"] = st.get("to") if st.get("to") in POS_NAMES else "center"
             d["dur"] = clamp(st.get("dur", 2.0), 1.0, 5.0, 2.0)
-        if do == "run":
+        if do in ("run","walk_pair"):
             if st.get("direction") not in ("left", "right"):
                 continue
             d["direction"] = st["direction"]
             d["distance"] = clamp(st.get("distance"), 350, 1920, 1050)
-            d["dur"] = clamp(st.get("dur"), 1, 3, 1.8)
+            d["dur"] = clamp(st.get("dur"), 1, 5 if do=="walk_pair" else 3, 1.8)
             if st.get("pursuit") == "pocong_merah":
                 d["pursuit"] = "pocong_merah"
             partners = st.get("with")
@@ -105,6 +105,8 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["reactors"] = [r for r in (st.get("reactors") or []) if r in valid_ids][:3]
             if variant == "tuyul" and st.get("key_run") is True:
                 d["key_run"] = True
+                if st.get("key_chase") is True:
+                    d["key_chase"] = True
         if do == "caption":
             t = " ".join(str(st.get("text", "")).split())
             if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
@@ -198,7 +200,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if emo not in ("normal", "talk"):   # t861u: the walker's face follows the step (worried in a scary scene)
                 beats.append(("set", who, dict(expr=emo)))
             beats += [("cam", "wide"), ("walk", who, x, dur)]
-        elif do == "run" and who in pos:
+        elif do in ("run","walk_pair") and who in pos:
             current = occ if occ is not None else dict(pos)
             runners = [who] + [c for c in st["with"] if c in current]
             shift = st["distance"] * (-1 if st["direction"] == "left" else 1)
@@ -218,7 +220,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if abs(shift) >= 350 and all(abs(current[a] - current[b]) >= MIN_GAP
                                          for i, a in enumerate(runners) for b in runners[i + 1:]):
                 beats.append(("cam", "wide"))
-                face = emo if emo in ("scared", "strain") else "strain"   # t861u: running = effort/panic, never a smile
+                face = (emo if emo in ("scared", "strain") else "strain") if do=="run" else "worried"   # t861u: running = effort/panic, never a smile
                 for c in runners:
                     beats.append(("set", c, dict(expr=face)))
                 if st.get("pursuit") == "pocong_merah":
@@ -232,7 +234,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                         x=gx,x1=gx+shift,y=568,y1=568,size=1.0,variant="pocong_merah",pursuit=True)))
                 for c in runners:
                     current[c] += shift
-                    beats.append(("run", c, current[c], dur, False))
+                    beats.append(("run" if do=="run" else "walk", c, current[c], dur, False))
                 beats.append(("wait", dur))
             elif st.get("pursuit") == "pocong_merah":
                 raise ValueError("Red Pocong pursuit requires a clear moving route for the runners")
@@ -300,6 +302,22 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                     raise ValueError("Tuyul carrying keys needs a clear visible run lane")
                 ghost_params.update(x=min(right), x1=max(right), y=560, y1=560,
                                     flip=False, look=1.0, key_run=True, key_rest_x=1140, key_rest_y=700)
+            if st.get("key_chase"):
+                if set(pos)!={"bayu","suzuki"} or dur<6:
+                    raise ValueError("Key chase needs the two runners and a complete route")
+                ghost_params.update(x=1225,x1=2110,ground_y=934,key_chase=True,
+                                    key_rest_x=1370,key_rest_y=700)
+                beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params),("wait",.5)]
+                current=occ if occ is not None else dict(pos)
+                for shift, span in ((350,2.0),(-350,1.5),(700,2.0)):
+                    for c in ("bayu","suzuki"):
+                        current[c]+=shift
+                        beats.append(("set",c,dict(expr="scared")))
+                        beats.append(("run",c,current[c],span,False))
+                    beats.extend([("sfx","run_steps"),("wait",span)])
+                beats.append(("wait", max(.1,dur-6.0)))
+                i+=1
+                continue
             beats += [("cam", "wide"), ("sfx", st.get("sfx", "ghost_reveal" if st.get("variant") else "creak")),
                       ("fx", "ghost", None, dur, ghost_params)]
             for r in st.get("reactors", []):
@@ -414,3 +432,4 @@ def stage_sfx(beats, cast, bg=""):
                 add = [("fx", "exclaim", who, 1.0, {})]
         out += add
     return out
+
