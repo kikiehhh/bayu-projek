@@ -162,8 +162,10 @@ def apply_acts_scene(sc):
 def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=None, commit_bgm=None):
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
     import drama_auto_stage as ST
+    from drama_rescue_sequence import validate_episode as validate_rescue_episode
+    validate_rescue_episode(ep)
     import drama_master_world as MW
-    MW.validate_episode(ep)
+    MW.bind_episode(ep,cfg,num)
     import drama_bgm as BGM
     import drama_expr as EX
     EX.infer_episode(ep)   # t861u: faces follow the scene logic (run / ghost / scary / sentiment) for every film
@@ -515,12 +517,23 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             for actor in actors.values():
                 actor["y"] = 934
                 actor["scale"] = float(actor.get("scale") or 1.0) * .84
+        if sc.get("rescue_reveal_udin"):
+            if sc.get("set")!="loker_rs" or not sc.get("rescue_shoe_outside"):
+                raise ValueError("Udin reveal requires the closed rescue locker")
+            scn["rescue_reveal_udin"]=True
+        if sc.get("rescue_recovery"):
+            # Correct placement on the existing stool, facing camera. Persist flags.
+            if "udin" not in actors or sc.get("set")!="loker_rs_open":
+                raise ValueError("Invalid recovery staging")
+            actors["udin"].update(x=1071.0,y=906.0,pose="sit",gesture="idle",prop=None)
+            scn["beats"]=[("cam","wide") if b[0]=="cam" else (b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in scn["beats"]]
+            scn["rescue_recovery"]=True
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:
                     raise ValueError("Rescue shoe continuity flags must be boolean")
-                if key=="rescue_shoe_outside" and sc[key] and sc["set"]!="loker_rs":
-                    raise ValueError("Loose left shoe is only allowed beside the closed locker")
+                if key=="rescue_shoe_outside" and sc[key] and sc["set"] not in ("loker_rs","loker_rs_open"):
+                    raise ValueError("Loose left shoe is only allowed beside the rescue locker")
                 scn[key]=sc[key]
         if (cfg or {}).get("soundscape_v1", True):
             text = [sc.get(key) or "" for key in ("card", "action", "desc")]
