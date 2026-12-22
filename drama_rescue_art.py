@@ -56,7 +56,7 @@ def key_ring(draw, x, y, scale=1.0):
     draw.line([pt(-5,11),pt(-14,45),pt(-5,45),pt(-5,38)], fill=brass, width=max(2,round(6*s)))
     draw.line([pt(7,12),pt(19,38),pt(12,43),pt(10,36)], fill=gleam, width=max(2,round(6*s)))
 
-def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None):
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -147,6 +147,11 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
     im=im.resize((max(1,round(340*k)),max(1,round(460*k))),Image.Resampling.LANCZOS)
     im.putalpha(im.getchannel("A").point(lambda a: round(a*max(0,min(1,alpha)))))
     left, top = round(sx-im.width/2),round(sy-im.height*.47+bob*k)
+    if key_run and ground_y is not None:
+        # The actual opaque foot pixels determine the floor contact, including outline.
+        bounds = im.getchannel("A").getbbox()
+        if bounds:
+            top = round(ground_y - bounds[3])
     if key_run and key_anchor_out is not None:
         key_anchor_out.update(x=left+263*k,y=top+236*k,scale=k*.8)
     frame.paste(im,(left,top),im)
@@ -192,4 +197,5 @@ def locker(frame,scene,t,cam):
             d.line([pt(1316,917),pt(1345,939)],fill=style["shoe2"],width=max(1,round(5*z)))
     for y in (top+75,top+92,top+109):
         d.line([pt(end+(r-14-end)*.34,y),pt(end+(r-14-end)*.67,y)],fill=(54,70,75),width=max(1,round(4*z)))
+
 
