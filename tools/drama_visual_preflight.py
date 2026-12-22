@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT))
 
 def run(ep,roster,cfg,out):
     import drama_auto_produce as P, drama_yt as Y, drama_rig as R, drama_run_gate as G
-    from drama_side_hall import handle
+    from drama_side_hall import handle, TRAY_WORLD_X,TRAY_Y,PICK_CONTACT
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         path=pathlib.Path(tmp)/"module.py"
@@ -44,6 +44,8 @@ def run(ep,roster,cfg,out):
             for fx in S["fx"]:
                 if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock","rescue_locker","rescue_wake","rescue_shoe_wear"):
                     times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*u for u in (.29,.4,.65,.82))
+                    if fx["kind"]=="key_pickup":times.extend([fx["t0"]+.15,fx["t0"]+PICK_CONTACT,fx["t0"]+PICK_CONTACT+1.0])
+                    if fx["kind"]=="inspection_door":times.extend([fx["t0"]+.05,fx["t0"]+(fx["t1"]-fx["t0"])*.50,fx["t0"]+(fx["t1"]-fx["t0"])*.94])
             for c in S["walks"]:
                 for a,b,_,_ in S["walks"][c]:times.extend([a+.1,(a+b)/2,b-.1])
             for t in sorted(set(round(v,3) for v in times if t0<=v<t1)):
@@ -60,8 +62,8 @@ def run(ep,roster,cfg,out):
                                 dist=math.dist(seen["suzuki"]["hand_l"],target)
                                 if dist>40:raise RuntimeError(f"scene {idx}: free hand misses knob {dist:.1f}px")
                                 contact.append(round(dist,1))
-                        if fx["kind"]=="key_pickup" and fx["t0"]+.67<=t<=fx["t0"]+.76:
-                            dist=math.dist(seen["suzuki"]["hand_l"],(1400,705))
+                        if fx["kind"]=="key_pickup" and fx["t0"]+PICK_CONTACT-.04<=t<=fx["t0"]+PICK_CONTACT+.04:
+                            dist=math.dist(seen["suzuki"]["hand_l"],(TRAY_WORLD_X-Y.side_hall_offset(S,t),TRAY_Y))
                             if dist>42:raise RuntimeError(f"scene {idx}: key pickup misses tray {dist:.1f}px")
                             contact.append(round(dist,1))
                 from drama_master_door import bound,geometry
