@@ -130,8 +130,19 @@ def hospital_strip(wing):
             d.polygon([(x-28,400),(x-23,412),(x-10,412),(x-20,420),(x-16,433),(x-28,425),(x-40,433),(x-36,420),(x-46,412),(x-33,412)],fill="#639ac5",outline="#326084")
     return im
 
+@lru_cache(maxsize=1)
+def hospital_master_plate():
+    """One unrolled strip: west -> lobby junction -> east.
+    Both outer endpoints link back to the same mortuary-store room.
+    """
+    west,east=hospital_strip("west"),hospital_strip("east")
+    im=Image.new("RGB",(west.width+east.width,1080))
+    im.paste(west,(0,0));im.paste(east,(west.width,0))
+    return im
+
 def view(w,offset,size=(1920,1080)):
     loc=location(w["map"],w["location"])
     x=int(round(offset))
     if not loc.get("strip") or not 0<=x<=loc["width"]-VIEW:raise ValueError("Invalid side master camera")
-    return hospital_strip(loc["strip"]).crop((x,0,x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
+    base=0 if loc["strip"]=="west" else location("hospital","west")["width"]
+    return hospital_master_plate().crop((base+x,0,base+x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
