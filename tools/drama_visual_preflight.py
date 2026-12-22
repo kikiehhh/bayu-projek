@@ -42,7 +42,7 @@ def run(ep,roster,cfg,out):
             else:preceding=None
             times=[t0+.1,min(t1-.2,t0+1.),max(t0+.1,t1-.7)]
             for fx in S["fx"]:
-                if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock"):
+                if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock","rescue_locker","rescue_wake","rescue_shoe_wear"):
                     times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*u for u in (.29,.4,.65,.82))
             for c in S["walks"]:
                 for a,b,_,_ in S["walks"][c]:times.extend([a+.1,(a+b)/2,b-.1])
