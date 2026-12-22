@@ -1355,7 +1355,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             size = pp.get("size",1.0)*z*pz*.9
             key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
             key_anchor={}
-            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<.74,key_anchor_out=key_anchor):
+            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<.74,key_anchor_out=key_anchor,
+                          ground_y=((pp.get("ground_y",934)-cy)*z)*pz+H/2 if key_run else None):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
             if key_run and u>=.74:
@@ -2430,4 +2431,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
