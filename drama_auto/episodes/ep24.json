@@ -903,10 +903,11 @@
     }
   ],
   "short": {
-    "scene": 4,
-    "from_line": 0,
-    "to_line": 5,
-    "hook": "TUYUL LARI BAWA KUNCI ANGKOT!"
+    "scene": 2,
+    "from_line": 3,
+    "payoff_scene": 4,
+    "payoff_line": 2,
+    "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
   },
   "thumb_layout": 0
 }
