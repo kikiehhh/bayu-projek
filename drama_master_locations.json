@@ -432,7 +432,7 @@
           "doors": [
             {
               "x": 730,
-              "label": "TANGGA DARURAT",
+              "label": "PINTU CABANG KANAN",
               "to": "lobby"
             },
             {
@@ -450,6 +450,9 @@
               "label": "GUDANG JENAZAH",
               "to": "morgue_store"
             }
+          ],
+          "alternate_sets": [
+            "rs_lorong_cadangan"
           ]
         },
         "ward": {
@@ -567,6 +570,23 @@
         "gudang_medis": {
           "set": "rs_gudang_medis",
           "note": "Stok GUDANG MEDIS. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "fork": {
+          "set": "rs_lorong",
+          "strip": "fork",
+          "width": 4200,
+          "doors": [
+            {
+              "x": 3150,
+              "label": "PINTU KIRI - BAYU",
+              "to": "west"
+            },
+            {
+              "x": 3650,
+              "label": "PINTU KANAN - NICOL",
+              "to": "east"
+            }
+          ]
         }
       },
       "links": [
@@ -645,6 +665,18 @@
         [
           "stock",
           "gudang_medis"
+        ],
+        [
+          "lobby",
+          "fork"
+        ],
+        [
+          "fork",
+          "west"
+        ],
+        [
+          "fork",
+          "east"
         ]
       ],
       "loop": [
