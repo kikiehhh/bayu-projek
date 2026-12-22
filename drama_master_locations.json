@@ -472,6 +472,39 @@
         },
         "mobil_depan": {
           "set": "mobil_depan"
+        },
+        "bandara_dropoff": {
+          "set": "bandara_dropoff"
+        },
+        "bengkel_mobil": {
+          "set": "bengkel_mobil"
+        },
+        "depan_gedung_tua": {
+          "set": "depan_gedung_tua"
+        },
+        "jalan_tol": {
+          "set": "jalan_tol"
+        },
+        "kua": {
+          "set": "kua"
+        },
+        "mobil_belakang": {
+          "set": "mobil_belakang"
+        },
+        "mobil_dashboard": {
+          "set": "mobil_dashboard"
+        },
+        "pangkalan_ojol": {
+          "set": "pangkalan_ojol"
+        },
+        "rental_ps": {
+          "set": "rental_ps"
+        },
+        "sungai_mancing": {
+          "set": "sungai_mancing"
+        },
+        "waduk": {
+          "set": "waduk"
         }
       },
       "links": []
