@@ -9,7 +9,7 @@ def patch(s,a,b):
     if s.count(a)!=1:raise RuntimeError("Master integration anchor mismatch: "+a[:100])
     return s.replace(a,b,1)
 def producer(s):
-    s=patch(s,'    import drama_auto_stage as ST\n','    import drama_auto_stage as ST\n    import drama_master_world as MW\n    MW.validate_episode(ep)\n')
+    s=patch(s,'    import drama_auto_stage as ST\n','    import drama_auto_stage as ST\n    import drama_master_world as MW\n    MW.bind_episode(ep,cfg,num)\n')
     s=patch(s,'        scn["source_scene"] = si\n','        if sc.get("world"):\n            scn["world"]=MW.validate_scene(sc)\n        scn["source_scene"] = si\n')
     return s
 def renderer(s):
@@ -31,10 +31,4 @@ def renderer(s):
     end=body.index('\ndef ',5) if '\ndef ' in body[5:] else len(body)
     segment,rest=body[:end],body[end:]
     return pre+patch(segment,a,b)+rest
-def writer(s):
-    s=patch(s,'    return system, user\n','    from drama_master_world import writer_rule\n    return system, user+"\\n"+writer_rule()\n')
-    # Scope check to new authoring only; old published scripts still compile.
-    start=s.index('def validate(ep:'); pre,body=s[:start],s[start:]
-    body=patch(body,'    errs = []\n','    errs = []\n    try:\n        from drama_master_world import validate_episode\n        validate_episode(ep,require_master=True)\n    except ValueError as exc:\n        errs.append(str(exc))\n')
-    return pre+body
-for name,fn in [('drama_auto_produce.py',producer),('drama_yt.py',renderer),('drama_auto_writer.py',writer)]:edit(name,fn)
+for name,fn in [('drama_auto_produce.py',producer),('drama_yt.py',renderer)]:edit(name,fn)
