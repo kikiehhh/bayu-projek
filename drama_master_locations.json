@@ -375,7 +375,7 @@
           "doors": [
             {
               "x": 90,
-              "label": "GUDANG JENAZAH",
+              "label": "GUDANG",
               "to": "morgue_store"
             },
             {
@@ -384,21 +384,43 @@
               "to": "ward"
             },
             {
-              "x": 1950,
-              "label": "PINTU SERVIS",
-              "to": "service"
-            },
-            {
-              "x": 2660,
-              "label": "PINTU KUNING",
-              "to": "laundry"
-            },
-            {
               "x": 4350,
               "label": "TANGGA DARURAT",
               "to": "lobby"
             }
-          ]
+          ],
+          "lockers": [
+            {
+              "x": 2660,
+              "label": "LOKER 1",
+              "id": "ordinary_1"
+            },
+            {
+              "x": 1950,
+              "label": "LOKER 2",
+              "id": "ordinary_2"
+            },
+            {
+              "x": 4130,
+              "label": "LOKER 3",
+              "id": "ordinary_3"
+            }
+          ],
+          "windows": [
+            {
+              "x": 4580,
+              "right": 5030,
+              "top": 330,
+              "bottom": 574,
+              "id": "honde_window"
+            }
+          ],
+          "key_tray": {
+            "x": 5185,
+            "y": 710
+          },
+          "wall_corner": 5500,
+          "note": "V9: three ordinary lockers are not room doors. Warehouse/bangsal/lobby exits remain fixed; Honde passes outside the window only. Same exact west artwork as Bayu22."
         },
         "east": {
           "set": "rs_lorong",
@@ -435,7 +457,8 @@
           "note": "Branch access in both wings; new side shot must explicitly select wing and camera, no invented third corridor."
         },
         "laundry": {
-          "set": "rs_lorong"
+          "set": "rs_lorong",
+          "note": "Stored room asset; not an active entry in west V9. Register a new real connection before using."
         },
         "morgue_store": {
           "set": "loker_rs",
@@ -559,14 +582,6 @@
         [
           "west",
           "ward"
-        ],
-        [
-          "west",
-          "service"
-        ],
-        [
-          "west",
-          "laundry"
         ],
         [
           "east",
