@@ -1414,13 +1414,15 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             phase=pp.get("chase_phase")
             if pp.get("tease_then_run"):
                 elapsed=t-f["t0"]
+                lead=float(pp.get("honde_lead",0.))
                 def ghost_world(at):
+                    at=max(0.,at-lead)
                     if phase=="drop" and pp.get("honde_cameo"):
-                        return float(np.interp(at,[0,1.65,1.9,4.6,4.9,5.05,5.4,6.2,6.9,7.4],[4780,4780,4850,5370,5438,5438,5365,5480,5600,5600]))
+                        return float(np.interp(at,[0,1.65,1.9,4.6,4.9,5.05,5.4,6.2,6.9,7.4],[6180,6180,6250,6770,6838,6838,6765,6880,7000,7000]))
                     if phase=="escape":
-                        return float(np.interp(at,[0,.9,1.2,3.7,5.8,7.],[2755,2755,2840,3550,4480,4780]))
+                        return float(np.interp(at,[0,.9,1.2,3.7,5.8,7.],[4155,4155,4240,4950,5880,6180]))
                     if phase=="drop":
-                        return float(np.interp(at,[0,.65,1.3,3.4,5.8,6.4],[4780,4780,4900,5390,5600,5600]))
+                        return float(np.interp(at,[0,.65,1.3,3.4,5.8,6.4],[6180,6180,6300,6790,7000,7000]))
                     return float(np.interp(at,[0,.9,1.2,3.7,5.8,6.5],[1225,1225,1250,1770,2250,2400]))
                 def ghost_x(at):
                     return ghost_world(at)-(side_hall_offset(S,t) if phase else 0.)
@@ -1439,10 +1441,10 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 # With no movement out of the frame, never fade a solid running figure.
                 al=.88
             key_anchor={}
-            startled=bool(pp.get("honde_cameo") and (1.12<=elapsed<1.65 or 4.86<=elapsed<5.15))
-            tease=bool(pp.get("tease_then_run") and elapsed<(1.12 if pp.get("honde_cameo") else .65 if phase=="drop" else .9))
-            release=(4.9/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else 1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
-            landed=(5.8/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else .77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
+            startled=bool(pp.get("honde_cameo") and (lead+1.12<=elapsed<lead+1.65 or lead+4.86<=elapsed<lead+5.15))
+            tease=bool(pp.get("tease_then_run") and elapsed<(lead+1.12 if pp.get("honde_cameo") else .65 if phase=="drop" else .9))
+            release=((lead+4.9)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else 1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
+            landed=((lead+5.8)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else .77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
             face=-1 if tease or (not pp.get("tease_then_run") and pp.get("key_chase") and 2.5/6.5<u<4./6.5) else 1
             if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
@@ -1454,21 +1456,21 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 # Same end-turn column visibly occludes Tuyul only AFTER bump and recoil.
                 from drama_side_hall import HALL_END
                 edge=round(HALL_END-side_hall_offset(S,t))
-                if elapsed>=5.6 and frame.mode=="RGBA" and edge<frame.width:
+                if elapsed>=lead+5.6 and frame.mode=="RGBA" and edge<frame.width:
                     a=frame.getchannel("A")
                     ImageDraw.Draw(a).rectangle((max(0,edge),0,frame.width,frame.height),fill=0)
                     frame.putalpha(a)
                 # Brief painted impact star at the real wall contact, not full-frame shake.
-                if 4.86<=elapsed<=5.13:
+                if lead+4.86<=elapsed<=lead+5.13:
                     d0=ImageDraw.Draw(frame,"RGBA")
-                    q=12+12*math.sin(math.pi*(elapsed-4.86)/.27)
+                    q=12+12*math.sin(math.pi*(elapsed-lead-4.86)/.27)
                     px=edge-12;py=773
                     d0.line((px-q,py,px+q,py),fill=(239,207,96,255),width=5)
                     d0.line((px,py-q,px,py+q),fill=(239,207,96,255),width=5)
                     d0.line((px-q*.7,py-q*.7,px+q*.7,py+q*.7),fill=(239,207,96,255),width=4)
             if pp.get("tease_then_run") and u<release and key_anchor:
                 key_ring(ImageDraw.Draw(frame,"RGBA"),key_anchor["x"],key_anchor["y"],1.25)
-            if key_run and u>=release and (t<f["t0"]+5.8 if pp.get("honde_cameo") else not pp.get("key_chase") or u<landed):
+            if key_run and u>=release and (t<f["t0"]+lead+5.8 if pp.get("honde_cameo") else not pp.get("key_chase") or u<landed):
                 # One real key follows a ballistic arc from the release point to the fixed tray.
                 drop=min(1.0,(u-release)/(landed-release))
                 rest_x=pp["key_rest_x"]-(side_hall_offset(S,t) if phase else 0.)
@@ -1732,7 +1734,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
                 from drama_side_hall import HONDE_WINDOW
                 aim=((HONDE_WINDOW[0]+HONDE_WINDOW[2])/2-side_hall_offset(S,t),460)
             elif S["side_hall"].get("inspect_star") and not active_move:
-                aim=(730-side_hall_offset(S,t)+75,340)
+                aim=(9150-side_hall_offset(S,t)+75,340)
             if aim is not None:
                 theta=math.atan2(aim[1]-hy,aim[0]-hx)
         elif S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
@@ -1940,7 +1942,7 @@ def render_scene(t, S, info=None):
             pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
             chase=next((f for f in S["fx"] if f["kind"]=="ghost" and f.get("p",{}).get("key_chase")),None)
             phase=chase.get("p",{}).get("chase_phase") if chase else None
-            landed=chase and phase!="escape" and t>=chase["t0"]+(5.8 if chase.get("p",{}).get("honde_cameo") else (.77 if phase=="drop" else .82 if chase.get("p",{}).get("tease_then_run") else .89)*(chase["t1"]-chase["t0"]))
+            landed=chase and phase!="escape" and t>=chase["t0"]+(5.8+float(chase["p"].get("honde_lead",0.)) if chase.get("p",{}).get("honde_cameo") else (.77 if phase=="drop" else .82 if chase.get("p",{}).get("tease_then_run") else .89)*(chase["t1"]-chase["t0"]))
             if (landed or S["side_hall"].get("key_rest")) and (not pickup or t<pickup["t0"]+PICK_CONTACT):
                 resting_key(fr,tray_x)
     if S.get("kind") == "scene" and S.get("bg") in _CABIN_SETS:   # BT-49: MPV cabin - street scrolls past the windows
@@ -2017,7 +2019,11 @@ def render_scene(t, S, info=None):
                 st["hands"]=(hands[0],(idle[0]*(1-reach)+rx*reach,idle[1]*(1-reach)+ry*reach))
                 # Lean the shoulder into the low handle instead of stretching the arm.
                 st.update(arm_front=(True,True),arm_free=(False,False),
-                          lean=(9.0 if door_x!=4130 else 3.0)*reach,bob=0.,sway=0.)
+                          lean=(7.0 if door_x!=5530 else 3.0)*reach,bob=0.,sway=0.)
+                # Fixed downward elbow solution on the free arm prevents a reversed
+                # wrist when the target comes from the preceding idle gesture.
+                ew=st.get("elbow_w") or (None,None)
+                st["elbow_w"]=(ew[0],-1.0 if reach>.95 else (float(ew[1] or 0.)*(1-reach)-reach))
             check=next((f for f in S["fx"] if f["kind"] in ("key_check","key_store") and f["t0"]<=t<f["t1"]),None)
             if ident=="suzuki" and check:
                 u=(t-check["t0"])/(check["t1"]-check["t0"])
@@ -2029,7 +2035,7 @@ def render_scene(t, S, info=None):
             if ident=="bayu" and knock:
                 u=(t-knock["t0"])/(knock["t1"]-knock["t0"])
                 k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
-                hx=770-side_hall_offset(S,t);hy=550
+                hx=9190-side_hall_offset(S,t);hy=550
                 reach=max(0.,min(1.,u/.25,(1-u)/.25))
                 idle=R.GESTURES["idle"][1]
                 st["hands"]=(hands[0],(idle[0]*(1-reach)+(hx-sx)/k*reach,idle[1]*(1-reach)+(hy-sy)/k*reach))
@@ -2723,10 +2729,11 @@ def main():
                 elif kind=="ghost" and f.get("p",{}).get("key_chase"):
                     add("key_chase",[a+(b-a)*u for u in (.08,.22,.40,.57,.70,.84,.94)])
                     if f["p"].get("honde_cameo"):
-                        add("honde_startle",[a+1.13,a+1.44,a+1.8])
-                        add("wall_bump",[a+4.7,a+4.91,a+5.18,a+5.8,a+6.5])
+                        lead=float(f["p"].get("honde_lead",0.))
+                        add("honde_startle",[a+lead+1.13,a+lead+1.44,a+lead+1.8])
+                        add("wall_bump",[a+lead+4.7,a+lead+4.91,a+lead+5.18,a+lead+5.8,a+lead+6.5])
                 elif kind=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass":
-                    add("honde_window",[a+.14,a+.95,a+1.5,a+2.0,a+2.7,a+3.6])
+                    add("honde_window",[a+(b-a)*q for q in (.03,.20,.35,.47,.61,.78)])
             if not any(x["kind"]=="key_chase" for x in samples):
                 walks=sorted(set((a,b) for rows in S["walks"].values() for a,b,_,_ in rows))
                 if walks:
