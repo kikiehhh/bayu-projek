@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "source": "Existing Gang Kenari bible and approved Bayu long side corridor; hospital loop extension requested 22 Dec 2026",
+  "maps": {
+    "kenari": {
+      "name": "Komplek Gang Kenari",
+      "map_asset": "komplek_map",
+      "locations": {
+        "jalan_angkot": {
+          "set": "jalan_angkot"
+        },
+        "warung": {
+          "set": "warung"
+        },
+        "pos_ronda": {
+          "set": "pos_ronda"
+        },
+        "wc_umum": {
+          "set": "wc_umum"
+        },
+        "gang": {
+          "set": "gang"
+        },
+        "tangga": {
+          "set": "tangga"
+        },
+        "rumah_bayu": {
+          "set": "rumah_bayu"
+        },
+        "rumah_udin": {
+          "set": "rumah_udin"
+        },
+        "rumah_suzuki": {
+          "set": "rumah_suzuki"
+        },
+        "rumah_darmi": {
+          "set": "rumah_darmi"
+        },
+        "rumah_pak_rt": {
+          "set": "rumah_pak_rt"
+        },
+        "rumah_bu_yati": {
+          "set": "rumah_bu_yati"
+        },
+        "gedung_lantai1": {
+          "set": "gedung_lantai1"
+        },
+        "gedung_tangga": {
+          "set": "gedung_tangga"
+        },
+        "gedung_lantai2": {
+          "set": "gedung_lantai2"
+        },
+        "musala": {
+          "set": "musala"
+        },
+        "lapangan": {
+          "set": "lapangan"
+        },
+        "kantor_rw": {
+          "set": "kantor_rw"
+        },
+        "sekolah_sd": {
+          "set": "sekolah_sd"
+        },
+        "pohon_besar": {
+          "set": "pohon_besar"
+        },
+        "sungai": {
+          "set": "sungai"
+        },
+        "kuburan": {
+          "set": "kuburan"
+        },
+        "bengkel": {
+          "set": "bengkel"
+        },
+        "rumah_angker": {
+          "set": "rumah_angker"
+        },
+        "kos_teras": {
+          "set": "kos_teras"
+        },
+        "kamar_bayu": {
+          "set": "kamar_bayu"
+        },
+        "dapur_kos": {
+          "set": "dapur_kos"
+        },
+        "gudang": {
+          "set": "gudang"
+        },
+        "jemuran": {
+          "set": "jemuran"
+        },
+        "gang_kos": {
+          "set": "gang_kos"
+        },
+        "warung_kopi": {
+          "set": "warung_kopi"
+        },
+        "ruang_tamu": {
+          "set": "ruang_tamu"
+        },
+        "jalan": {
+          "set": "jalan"
+        },
+        "komplek_map": {
+          "set": "komplek_map"
+        }
+      },
+      "links": [
+        [
+          "jalan_angkot",
+          "warung"
+        ],
+        [
+          "jalan_angkot",
+          "pos_ronda"
+        ],
+        [
+          "jalan_angkot",
+          "wc_umum"
+        ],
+        [
+          "jalan_angkot",
+          "gang"
+        ],
+        [
+          "jalan_angkot",
+          "bengkel"
+        ],
+        [
+          "gang",
+          "tangga"
+        ],
+        [
+          "tangga",
+          "rumah_bayu"
+        ],
+        [
+          "tangga",
+          "rumah_udin"
+        ],
+        [
+          "tangga",
+          "rumah_suzuki"
+        ],
+        [
+          "tangga",
+          "rumah_darmi"
+        ],
+        [
+          "tangga",
+          "rumah_pak_rt"
+        ],
+        [
+          "tangga",
+          "rumah_bu_yati"
+        ],
+        [
+          "gang",
+          "gedung_lantai1"
+        ],
+        [
+          "gedung_lantai1",
+          "gedung_tangga"
+        ],
+        [
+          "gedung_tangga",
+          "gedung_lantai2"
+        ],
+        [
+          "gang",
+          "musala"
+        ],
+        [
+          "gang",
+          "lapangan"
+        ],
+        [
+          "gang",
+          "kantor_rw"
+        ],
+        [
+          "gang",
+          "sekolah_sd"
+        ],
+        [
+          "gang",
+          "pohon_besar"
+        ],
+        [
+          "gang",
+          "rumah_angker"
+        ],
+        [
+          "gang",
+          "gang_kos"
+        ],
+        [
+          "pohon_besar",
+          "sungai"
+        ],
+        [
+          "sungai",
+          "kuburan"
+        ],
+        [
+          "gang_kos",
+          "kos_teras"
+        ],
+        [
+          "kos_teras",
+          "kamar_bayu"
+        ],
+        [
+          "kos_teras",
+          "dapur_kos"
+        ],
+        [
+          "kos_teras",
+          "gudang"
+        ],
+        [
+          "kos_teras",
+          "jemuran"
+        ],
+        [
+          "kos_teras",
+          "ruang_tamu"
+        ],
+        [
+          "jalan_angkot",
+          "jalan"
+        ],
+        [
+          "jalan_angkot",
+          "warung_kopi"
+        ]
+      ]
+    },
+    "hospital": {
+      "name": "RS Harapan Kota — gedung lama",
+      "locations": {
+        "exterior": {
+          "set": "rs_parkir"
+        },
+        "lobby": {
+          "set": "rs_lobi"
+        },
+        "west": {
+          "set": "rs_lorong",
+          "strip": "west",
+          "width": 5600,
+          "doors": [
+            {
+              "x": 90,
+              "label": "GUDANG JENAZAH",
+              "to": "morgue_store"
+            },
+            {
+              "x": 730,
+              "label": "BANGSAL ANAK",
+              "to": "ward"
+            },
+            {
+              "x": 1950,
+              "label": "PINTU SERVIS",
+              "to": "service"
+            },
+            {
+              "x": 2660,
+              "label": "PINTU KUNING",
+              "to": "laundry"
+            },
+            {
+              "x": 4350,
+              "label": "TANGGA DARURAT",
+              "to": "lobby"
+            }
+          ]
+        },
+        "east": {
+          "set": "rs_lorong",
+          "strip": "east",
+          "width": 5600,
+          "doors": [
+            {
+              "x": 730,
+              "label": "TANGGA DARURAT",
+              "to": "lobby"
+            },
+            {
+              "x": 1950,
+              "label": "BANGSAL MAWAR",
+              "to": "ward"
+            },
+            {
+              "x": 2660,
+              "label": "PINTU SERVIS",
+              "to": "service"
+            },
+            {
+              "x": 5270,
+              "label": "GUDANG JENAZAH",
+              "to": "morgue_store"
+            }
+          ]
+        },
+        "ward": {
+          "set": "rs_bangsal"
+        },
+        "service": {
+          "set": "rs_lorong",
+          "note": "Branch access in both wings; new side shot must explicitly select wing and camera, no invented third corridor."
+        },
+        "laundry": {
+          "set": "rs_lorong"
+        },
+        "morgue_store": {
+          "set": "loker_rs",
+          "alternate_sets": [
+            "loker_rs_open",
+            "rs_kamar_mayat"
+          ],
+          "note": "Same room: fixed old cabinet blue star, Udin locked in the locker; left entrance west and right entrance east. Closed/open are states of the same locker."
+        },
+        "morgue": {
+          "set": "rs_kamar_mayat"
+        }
+      },
+      "links": [
+        [
+          "exterior",
+          "lobby"
+        ],
+        [
+          "lobby",
+          "west"
+        ],
+        [
+          "lobby",
+          "east"
+        ],
+        [
+          "west",
+          "ward"
+        ],
+        [
+          "west",
+          "service"
+        ],
+        [
+          "west",
+          "laundry"
+        ],
+        [
+          "east",
+          "ward"
+        ],
+        [
+          "east",
+          "service"
+        ],
+        [
+          "west",
+          "morgue_store"
+        ],
+        [
+          "east",
+          "morgue_store"
+        ],
+        [
+          "morgue_store",
+          "morgue"
+        ]
+      ],
+      "loop": [
+        "lobby",
+        "west",
+        "morgue_store",
+        "east",
+        "lobby"
+      ],
+      "orientation": {
+        "west": "walk left from lobby; x decreases toward Gudang Jenazah",
+        "east": "walk right from lobby; x increases toward Gudang Jenazah"
+      },
+      "blackout": true
+    },
+    "kota": {
+      "name": "Lokasi kota terdaftar (aset lama, belum satu denah fisik)",
+      "locations": {
+        "pasar": {
+          "set": "pasar"
+        },
+        "kampus": {
+          "set": "kampus"
+        },
+        "kelurahan": {
+          "set": "kelurahan"
+        },
+        "taman": {
+          "set": "taman"
+        },
+        "gedung_tua": {
+          "set": "gedung_tua"
+        },
+        "angkot_dalam": {
+          "set": "angkot_dalam"
+        },
+        "puskesmas": {
+          "set": "puskesmas"
+        },
+        "rumah_sakit": {
+          "set": "rumah_sakit"
+        },
+        "mall": {
+          "set": "mall"
+        },
+        "stasiun": {
+          "set": "stasiun"
+        },
+        "pantai": {
+          "set": "pantai"
+        },
+        "alun_alun": {
+          "set": "alun_alun"
+        },
+        "kafe": {
+          "set": "kafe"
+        },
+        "minimarket": {
+          "set": "minimarket"
+        },
+        "sawah": {
+          "set": "sawah"
+        },
+        "studio_podcast": {
+          "set": "studio_podcast"
+        },
+        "sekolah_sma": {
+          "set": "sekolah_sma"
+        },
+        "pasar_malam": {
+          "set": "pasar_malam"
+        },
+        "danau_diamond": {
+          "set": "danau_diamond"
+        },
+        "pemancingan": {
+          "set": "pemancingan"
+        },
+        "pom_bensin": {
+          "set": "pom_bensin"
+        },
+        "warkop_pinggir": {
+          "set": "warkop_pinggir"
+        },
+        "cuci_mobil": {
+          "set": "cuci_mobil"
+        },
+        "peta_kota": {
+          "set": "peta_kota"
+        },
+        "pos_perbatasan": {
+          "set": "pos_perbatasan"
+        },
+        "polres_skck": {
+          "set": "polres_skck"
+        },
+        "mobil_depan": {
+          "set": "mobil_depan"
+        }
+      },
+      "links": []
+    }
+  }
+}
