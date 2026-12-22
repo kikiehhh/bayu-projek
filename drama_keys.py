@@ -40,7 +40,7 @@ def gemini_key_names(preferred=(), disabled=()) -> list[str]:
     disabled = {k.strip() for k in disabled if isinstance(k, str)}
     # Reserve accounts remain untouched by routine jobs, even through overflow.
     if os.getenv("DRAMA_GEMINI_USE_RESERVE","").strip().lower()!="true":
-        disabled.update(_preferred(os.getenv("DRAMA_GEMINI_RESERVED_KEYS","").split(",")))
+        disabled.update(_preferred(os.getenv("DRAMA_GEMINI_RESERVED_KEYS","GEMINI_API_KEY_13,GEMINI_API_KEY_14").split(",")))
 
     disabled_values = {os.environ.get(k, "").strip() for k in disabled} - {""}
     found = {k: v.strip() for k, v in os.environ.items()
