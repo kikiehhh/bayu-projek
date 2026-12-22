@@ -3,7 +3,7 @@ These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -
 from __future__ import annotations
 from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 
-SFX_OK = {"honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
+SFX_OK = {"honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "tuyul_cit", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
@@ -125,6 +125,8 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                 d["key_run"] = True
                 if st.get("key_chase") is True:
                     d["key_chase"] = True
+                    if st.get("tease_then_run") is True:d["tease_then_run"]=True
+                    if st.get("chase_phase") in ("escape","drop"):d["chase_phase"]=st["chase_phase"]
         if do == "caption":
             t = " ".join(str(st.get("text", "")).split())
             if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
@@ -337,7 +339,13 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if st.get("key_run"):
                 # Keep an uninterrupted, rightward route separated from the humans.
                 right = [p for p in possible if p > max(occupied, default=0)]
-                if not right or max(right) - min(right) < 300:
+                if st.get("chase_phase")=="drop":
+                    # Reappearance ahead of both humans, then exits the same rightward corridor.
+                    # Explicit measured world path belongs to the two-stage chase only.
+                    if max(occupied,default=0)>1450 or 1780-max(occupied,default=0)<330:
+                        raise ValueError("Second chase needs a clear reappearance lane")
+                    right=[1780,2150]
+                elif not right or max(right) - min(right) < 300:
                     raise ValueError("Tuyul carrying keys needs a clear visible run lane")
                 ghost_params.update(x=min(right), x1=max(right), y=560, y1=560,
                                     flip=False, look=1.0, key_run=True, key_rest_x=1140, key_rest_y=700)
@@ -345,16 +353,34 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 if set(pos)!={"bayu","suzuki"} or dur<6:
                     raise ValueError("Key chase needs the two runners and a complete route")
                 ghost_params.update(x=1225,x1=2110,ground_y=934,key_chase=True,
-                                    key_rest_x=1400,key_rest_y=705)
-                beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params),("wait",.5)]
+                                    key_rest_x=1285,key_rest_y=710)
+                phase=st.get("chase_phase")
+                if st.get("tease_then_run"):
+                    ghost_params.update(tease_then_run=True,x1=2250)
+                if phase in ("escape","drop"):
+                    ghost_params.update(chase_phase=phase,key_rest_x=5185,key_rest_y=710)
+                beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params)]
                 current=occ if occ is not None else dict(pos)
-                for shift, span in ((350,2.0),(-350,1.5),(700,2.0)):
+                if phase=="escape":
+                    beats += [("sfx","tuyul_cit"),("wait",.9)]
+                    plan=((700,4.4),)
+                elif phase=="drop":
+                    beats += [("wait",.65)]
+                    plan=((220,3.5),)
+                elif st.get("tease_then_run"):
+                    beats += [("sfx","tuyul_cit"),("wait",.9)]
+                    plan=((700,3.7),)
+                else:
+                    beats += [("wait",.5)]
+                    plan=((350,2.0),(-350,1.5),(700,2.0))
+                for shift, span in plan:
                     for c in ("bayu","suzuki"):
                         current[c]+=shift
                         beats.append(("set",c,dict(expr="scared")))
                         beats.append(("run",c,current[c],span,False))
                     beats.extend([("sfx","run_steps"),("wait",span)])
-                beats.append(("wait", max(.1,dur-6.0)))
+                elapsed=5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
+                beats.append(("wait",max(.1,dur-elapsed)))
                 i+=1
                 continue
             beats += [("cam", "wide"), ("sfx", st.get("sfx", "ghost_reveal" if st.get("variant") else "creak")),
