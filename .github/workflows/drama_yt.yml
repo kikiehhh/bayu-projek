@@ -14,13 +14,7 @@ on:
     - cron: "0 22 * * *"   # 06:00 WITA: reconcile full release
     - cron: "35 22 * * *"  # 06:35 WITA: short slot
     - cron: "15 23 * * *"  # 07:15 WITA: reconcile / short retry
-    - cron: "45 9 * * *"  # 17:45 WITA, cadangan penjadwalan 19.00
     # t871u jadwal Pararel Story: 06:00 WITA episode Bayu, 06:30 WITA Short-nya. (19:00/19:30 = Nicol, repo lain.)
-    - cron: "10 6 * * *"  # Slot Pararel WITA
-    - cron: "0 11 * * *"  # Slot Pararel WITA
-    - cron: "30 11 * * *"  # Slot Pararel WITA
-    - cron: "50 11 * * *"  # Slot Pararel WITA
-    - cron: "30 13 * * *"  # Slot Pararel WITA
     - cron: "0 13 * * *"    # 21:00 WITA: mulai produksi 9 jam sebelum episode tayang
     - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
     - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan
