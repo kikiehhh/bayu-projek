@@ -612,6 +612,18 @@ def asr_check(epid, by, dest, G, log=print):
     return rejected
 
 
+def visual_before_voice(epid, ep, roster, cfg):
+    # No real TTS or audio quota is used; this is a separate visual verification.
+    # Keep the authored episode immutable until the check has passed.
+    import copy
+    from tools import drama_visual_preflight as PV
+    try:
+        result=PV.run(copy.deepcopy(ep),roster,cfg,OUT/f"{epid}_visual_preflight")
+    except Exception as exc:
+        raise SatpamHold(epid,[f"PREFLIGHT VISUAL (0 Gemini): {type(exc).__name__}: {exc}"]) from exc
+    log(f"  visual preflight {epid}: {result['sampled_frames']} frames, 0 Gemini requests; continue only with verified voice cache")
+    return result
+
 def voices_stage(epid, ep, roster, cfg, budget):
     import drama_v3_tts as G
     import drama_keys
@@ -1169,6 +1181,7 @@ def repair_episode(epid, output_id, roster, cfg, offline, budget):
     ep = jload(src)
     num = int(epid[2:])
     log(f"repair {epid} -> {output_id}")
+    visual_before_voice(epid,ep,roster,cfg)
     missing, low, used = voices_stage(epid, ep, roster, cfg, budget)
     if missing:
         log(f"  repair {epid}: {missing} lines still missing after voice QA / regen")
@@ -1331,6 +1344,15 @@ def main():
         log(f"{epid}: '{ep['title']}' {len(ep['scenes'])} scenes, {nlines} lines, cast {list(by)}; ~{need} TTS requests")
         if a.plan_only:
             summary.append(dict(episode=epid, status="planned", lines=nlines, tts_requests_needed=need))
+            break
+        try:
+            visual_before_voice(epid,ep,roster,cfg)
+        except SatpamHold as exc:
+            ep["status"]="held"
+            ep["held_reasons"]=exc.reasons[:12]
+            jsave(path,ep)
+            summary.append(dict(episode=epid,status="held",reasons=exc.reasons[:12],tts_requests=0))
+            log(f"{epid}: held before any Gemini requests: {exc.reasons[:6]}")
             break
         missing, low, used = voices_stage(epid, ep, roster, cfg, budget)
         ep["voice_missing"], ep["voice_low_asr"] = missing, low
