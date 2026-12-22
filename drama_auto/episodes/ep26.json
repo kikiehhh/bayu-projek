@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": true,
-  "story_revision": "rescue-crossover-v1-bayu-5-matched-exit",
+  "story_revision": "rescue-crossover-v5-finale-shared-master-return-and-shoe",
   "events": [],
   "memory": [],
   "facts": [],
@@ -32,38 +32,8 @@
   "live_viewers": 0,
   "scenes": [
     {
-      "kind": "silent",
-      "time": "night",
-      "cast": [],
-      "set": "rs_lorong",
-      "card": "DARI SISI LAIN",
-      "horror_audio": true,
-      "mood": "tense",
-      "rescue_shoe_outside": false,
-      "steps": [
-        {
-          "do": "ghost",
-          "variant": "sundel_bolong_merah",
-          "at": "right",
-          "dur": 1.1,
-          "reactors": []
-        },
-        {
-          "do": "wait",
-          "dur": 2.4
-        },
-        {
-          "do": "wait",
-          "dur": 1.8
-        }
-      ],
-      "arc_blackout": true,
-      "outage_lights": {},
-      "face_rest": "worried"
-    },
-    {
-      "set": "rs_lorong",
-      "card": "SATU TANDA, DUA TIM",
+      "set": "loker_rs",
+      "card": "GUDANG KAMAR MAYAT",
       "time": "night",
       "cast": [
         "bayu",
@@ -74,10 +44,10 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, ini giliran kita. Ambil belokan kiri pas dia udah beneran lihat kita.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "text": "Mas, ini giliran kita. Keluar lewat pintu barat pas dia udah beneran lihat kita.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -91,20 +61,35 @@
         },
         {
           "who": "suzuki",
-          "text": "Iya, Cong. Biar kuncinya yang rame sebentar. Jangan tabrak rak besinya.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "text": "Iya, Cong. Biar suara kita yang rame. Jangan tabrak rak besinya.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "ghost",
+              "dur": 2.8,
+              "variant": "sundel_bolong_merah",
+              "at": "right",
+              "mood": "spooky",
+              "size": 1.11,
+              "reactors": [
+                "bayu",
+                "suzuki"
+              ],
+              "sfx": "ghost_reveal"
+            }
+          ]
         },
         {
           "who": "suzuki",
           "text": "Ya sekarang bakatmu dipakai buat orang lain. Engkok hitung dalam hati. Habis itu kita jalan.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -118,44 +103,189 @@
         {
           "who": "bayu",
           "text": "Eh, Mbak. Kita di sini. Jangan ke belakang, ya. Gue yang tadi berisik.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "suzuki",
-          "text": "Sekarang, Cong. Dekat dinding, terus ke kiri. Jangan berhenti sampai lobi.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "text": "Sekarang, Cong. Lewat pintu barat. Habis belok, terus ke kanan sampai lobi.",
+          "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
           "after": [
             {
-              "do": "run",
+              "do": "walk",
               "who": "bayu",
-              "with": [
-                "suzuki"
-              ],
-              "direction": "left",
-              "distance": 950,
+              "to": "off_left",
+              "dur": 1.7,
+              "emo": "worried"
+            },
+            {
+              "do": "walk",
+              "who": "suzuki",
+              "to": "off_left",
               "dur": 1.8,
-              "emo": "scared"
+              "emo": "worried"
             }
           ]
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki keluar dari balik lemari di sisi seberang. Sundel Bolong Merah berpaling ketika gantungan kunci Suzuki berdenting; mereka berlari di depannya menuju lobi, tidak kembali ke loker.",
+      "action": "Lanjut dari reuni. Bayu dan Suzuki masih di sisi barat gudang yang sama. Sepatu kiri tetap di dekat loker. Hantu dijauhkan dengan suara Bayu; keduanya keluar lewat sisi barat. Setelah belokan ke lorong barat, jalur menuju lobi berada di kanan layar.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "face_rest": "worried"
+      "face_rest": "scared",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_store"
+      },
+      "pos": {
+        "bayu": 390,
+        "suzuki": 770
+      },
+      "review_wide_camera": true,
+      "rescue_shoe_outside": true
+    },
+    {
+      "set": "rs_lorong",
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "with": [
+            "bayu"
+          ],
+          "to": "master_group_lobby_west",
+          "dur": 2.3,
+          "emo": "worried"
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 0,
+        "end_offset": 1000,
+        "follow": "suzuki"
+      },
+      "pos": {
+        "bayu": 250,
+        "suzuki": 740
+      },
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "card": "JALUR BARAT MENUJU LOBI",
+      "action": "Keduanya keluar dari gudang ke sayap barat, bergerak ke kanan menuju lobi. Latar master bergeser ke kanan 1000px, langkah serempak sejauh 350px di layar."
+    },
+    {
+      "set": "rs_lorong",
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "walk",
+          "who": "suzuki",
+          "with": [
+            "bayu"
+          ],
+          "to": "master_group_lobby_west",
+          "dur": 2.3,
+          "emo": "worried"
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 700,
+        "end_offset": 1700,
+        "follow": "suzuki"
+      },
+      "pos": {
+        "bayu": 900,
+        "suzuki": 1390
+      },
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "card": "",
+      "action": "Meneruskan koordinat yang sama; kamera di-reframe agar jalur ke lobi terlihat. Pasangan tetap bergerak ke kanan."
+    },
+    {
+      "set": "rs_lorong",
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "run",
+          "who": "suzuki",
+          "with": [
+            "bayu"
+          ],
+          "direction": "right",
+          "distance": 950,
+          "dur": 2.2,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "west",
+        "offset": 2000
+      },
+      "pos": {
+        "bayu": 950,
+        "suzuki": 1440
+      },
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "suzuki": "torch",
+        "bayu": "phone"
+      },
+      "card": "",
+      "action": "Berangkat dari posisi akhir langkah sebelumnya menuju pintu darurat/lobi di x4350. Mereka benar-benar berlari keluar sisi kanan frame dan masuk lobi dari kiri. Tidak bolak-balik ke gudang."
     },
     {
       "kind": "silent",
@@ -169,22 +299,18 @@
       "horror_audio": true,
       "mood": "tense",
       "run_continuation": true,
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Bayu dan Suzuki tetap di jalur kiri yang dijanjikan. Dalam sudut kamera ini mereka masuk ke lobi dari kanan layar, menepi dan menunggu dekat pintu keluar; mereka tidak kembali ke lemari atau loker.",
+      "action": "Dari jalur barat yang sama, pasangan masuk lobi dari kiri dan berhenti dekat jalur keluar kanan. Mereka menunggu; tidak kembali ke loker.",
       "steps": [
         {
           "do": "react",
           "who": "suzuki",
           "emo": "worried",
           "gesture": "idle",
-          "dur": 1.8
+          "dur": 1.2
         },
         {
           "do": "wait",
-          "dur": 2.3
-        },
-        {
-          "do": "wait",
-          "dur": 2.8
+          "dur": 1.5
         }
       ],
       "arc_blackout": true,
@@ -192,7 +318,12 @@
         "suzuki": "torch",
         "bayu": "phone"
       },
-      "face_rest": "worried"
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "lobby"
+      },
+      "review_wide_camera": true
     },
     {
       "set": "loker_rs",
@@ -285,7 +416,6 @@
         "iqbal": "torch"
       },
       "iqbal_wide_torch": true,
-      "face_rest": "worried",
       "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
       "action": "Gudang kamar mayat yang sama. Ara tetap di tanda bintang, Iqbal menyorot loker dari kiri; Nicol berada di dekat gagangnya. Daun loker dibuka setelah suara Bayu dan Suzuki menjauh. Ketika daun loker terayun, Udin terlihat pingsan terduduk lemas di DALAM rongga loker, kepala terkulai dan mata tertutup; kaki kanan bersepatu, kaki kiri berkaus kaki. Satu sepatu kiri masih di lantai. Tahan gambar Udin di rongga loker 1.4 detik setelah pintu terbuka. Potong ke saat Nicol dan Iqbal sudah menopang Udin di bangku tepat di samping loker, lalu membangunkannya.",
       "rescue_reveal_udin": true,
@@ -294,7 +424,12 @@
         "ara_hantu": 760,
         "nicol": 1170
       },
-      "review_wide_camera": true
+      "review_wide_camera": true,
+      "world": {
+        "map": "hospital",
+        "location": "morgue_store",
+        "transition": "crosscut"
+      }
     },
     {
       "set": "loker_rs_open",
@@ -375,9 +510,9 @@
         {
           "who": "iqbal",
           "text": "Kaki aman? Gue cek, bukan biar lo disuruh lari.",
-          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -425,7 +560,6 @@
         "iqbal": "torch"
       },
       "iqbal_wide_torch": true,
-      "face_rest": "worried",
       "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
       "rescue_recovery": true,
       "rescue_shoe_outside": true,
@@ -437,17 +571,21 @@
       "sit": [
         "udin"
       ],
-      "review_wide_camera": true
+      "review_wide_camera": true,
+      "world": {
+        "map": "hospital",
+        "location": "morgue_store"
+      }
     },
     {
-      "set": "rs_bangsal",
-      "card": "AMBANG BANGSAL SEBELAH LOKER",
+      "set": "rs_lorong",
+      "card": "JALUR TIMUR KELUAR GUDANG",
       "time": "night",
       "cast": [
         "nicol",
         "udin",
-        "ara_hantu",
-        "iqbal"
+        "iqbal",
+        "ara_hantu"
       ],
       "horror_audio": false,
       "mood": "calm",
@@ -457,7 +595,7 @@
           "text": "Din, lihat gue dulu. Pusing nggak? Jawab yang bener, jangan karena pengin cepat keluar.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -473,7 +611,7 @@
           "text": "Nggak pusing, Bang. Cuma tangan dingin. Kok Bang Nicol ikut?",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -481,9 +619,9 @@
         {
           "who": "nicol",
           "text": "Bayu sama Iqbal nyetop gue pas lagi narik. Mereka minta tolong nyari lo.",
-          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -493,7 +631,7 @@
           "text": "Kak Udin, bonekanya nggak Ara tinggalin. Tadi Kakak bilang Ara mesti jagain dia.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -503,17 +641,17 @@
           "text": "Iya. Makasih, Dek. Tadi yang di sana suaranya mirip kamu, tapi dia nggak tahu soal boneka.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
         },
         {
           "who": "nicol",
-          "text": "Oke. Kaki pelan. Kita nggak masuk jalur tempat kita datang, kita ambil sisi yang Ara tandai.",
+          "text": "Oke. Kaki pelan. Kita balik lewat jalur timur yang Ara tandai sampai lobi.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -523,7 +661,7 @@
           "text": "Tapi mainnya belum, Kak. Sebentar aja. Ara nggak mau mereka jalan terus kayak yang kemarin.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -533,36 +671,27 @@
           "text": "Main boleh. Yang nggak perlu berdiri lama, ya. Gue masih belajar punya dengkul lagi.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
           "after": [
             {
               "do": "walk",
-              "who": "ara_hantu",
-              "to": "off_right",
-              "dur": 1.7,
-              "emo": "worried"
-            },
-            {
-              "do": "walk",
-              "who": "udin",
-              "to": "off_right",
-              "dur": 2,
-              "emo": "worried"
-            },
-            {
-              "do": "walk",
               "who": "nicol",
-              "to": "off_right",
-              "dur": 2.3,
+              "with": [
+                "udin",
+                "iqbal",
+                "ara_hantu"
+              ],
+              "to": "master_group_lobby_east",
+              "dur": 2.7,
               "emo": "worried"
             }
           ]
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol, Udin dan Ara bergerak dari loker ke ambang bangsal. Iqbal menjaga sisi lorong di luar bingkai. Bayu dan Suzuki masih menunggu dekat pintu keluar. Udin sudah memakai kembali kedua sepatu.",
+      "action": "Nicol menuntun Udin, Iqbal membawa satu senter, Ara berjalan paling belakang bersama boneka. Udin memakai dua sepatu. Dari pintu gudang di x5270, empat tokoh kembali ke kiri mengikuti lorong timur, bukan kembali ke bangsal.",
       "udin_missing_left_shoe": false,
       "arc_blackout": true,
       "outage_lights": {
@@ -570,7 +699,177 @@
       },
       "iqbal_wide_torch": true,
       "face_rest": "worried",
-      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar."
+      "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
+      "world": {
+        "map": "hospital",
+        "location": "east",
+        "offset": 3500,
+        "end_offset": 2750,
+        "follow": "nicol"
+      },
+      "pos": {
+        "nicol": 700,
+        "udin": 1040,
+        "iqbal": 1380,
+        "ara_hantu": 1720
+      },
+      "review_wide_camera": true,
+      "rescue_escort": true,
+      "rescue_quartet": true,
+      "run_continuation": true
+    },
+    {
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "walk",
+          "who": "nicol",
+          "with": [
+            "udin",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "to": "master_group_lobby_east",
+          "dur": 2.7,
+          "emo": "worried"
+        }
+      ],
+      "set": "rs_lorong",
+      "world": {
+        "map": "hospital",
+        "location": "east",
+        "offset": 2400,
+        "end_offset": 1650,
+        "follow": "nicol"
+      },
+      "pos": {
+        "nicol": 700,
+        "udin": 1040,
+        "iqbal": 1380,
+        "ara_hantu": 1720
+      },
+      "cast": [
+        "nicol",
+        "udin",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "review_wide_camera": true,
+      "rescue_escort": true,
+      "rescue_quartet": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "run_continuation": true,
+      "card": "",
+      "action": "Empat tokoh tetap berurutan dan berjalan ke kiri pada master timur menuju lobi. Kamera bergeser mengikuti langkah nyata; Udin tidak dipaksa lari dan Ara tidak hilang."
+    },
+    {
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "walk",
+          "who": "nicol",
+          "with": [
+            "udin",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "to": "master_group_lobby_east",
+          "dur": 2.7,
+          "emo": "worried"
+        }
+      ],
+      "set": "rs_lorong",
+      "world": {
+        "map": "hospital",
+        "location": "east",
+        "offset": 1300,
+        "end_offset": 550,
+        "follow": "nicol"
+      },
+      "pos": {
+        "nicol": 700,
+        "udin": 1040,
+        "iqbal": 1380,
+        "ara_hantu": 1720
+      },
+      "cast": [
+        "nicol",
+        "udin",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "review_wide_camera": true,
+      "rescue_escort": true,
+      "rescue_quartet": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "run_continuation": true,
+      "card": "",
+      "action": "Empat tokoh tetap berurutan dan berjalan ke kiri pada master timur menuju lobi. Kamera bergeser mengikuti langkah nyata; Udin tidak dipaksa lari dan Ara tidak hilang."
+    },
+    {
+      "kind": "silent",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "face_rest": "worried",
+      "steps": [
+        {
+          "do": "walk",
+          "who": "nicol",
+          "with": [
+            "udin",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "to": "master_group_lobby_east",
+          "dur": 2.7,
+          "emo": "worried"
+        }
+      ],
+      "set": "rs_lorong",
+      "world": {
+        "map": "hospital",
+        "location": "east",
+        "offset": 200,
+        "end_offset": 0,
+        "follow": "nicol"
+      },
+      "pos": {
+        "nicol": 700,
+        "udin": 1040,
+        "iqbal": 1380,
+        "ara_hantu": 1720
+      },
+      "cast": [
+        "nicol",
+        "udin",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "review_wide_camera": true,
+      "rescue_escort": true,
+      "rescue_quartet": true,
+      "arc_blackout": true,
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "run_continuation": true,
+      "card": "",
+      "action": "Empat tokoh tetap berurutan dan berjalan ke kiri pada master timur menuju lobi. Kamera bergeser mengikuti langkah nyata; Udin tidak dipaksa lari dan Ara tidak hilang."
     },
     {
       "set": "rs_lobi",
@@ -589,7 +888,7 @@
           "text": "Din, pintunya di depan. Pelan.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -605,7 +904,7 @@
           "text": "Tau. Anginnya beda. Gue tadi nggak yakin bakal bisa ngomong begitu lagi.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -615,7 +914,7 @@
           "text": "Ara persis di belakang. Mas Suzuki, tahan pintunya dulu.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -625,7 +924,7 @@
           "text": "Satu-satu aja. Gue tuntun Udin sampai trotoar.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -635,7 +934,7 @@
           "text": "Boleh. Gue tulis satu kata: pulang.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -665,7 +964,7 @@
         }
       ],
       "intro": [],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Nicol menuntun Udin dan Iqbal di lobi menuju pintu keluar. Ara mengikuti tepat dari belakang. Dari sisi luar Suzuki menahan pintu; Bayu menunggu di sebelah Suzuki, tidak ikut kembali ke bangsal. Ini shot dalam gedung sampai mereka terlihat melewati ambang; tidak ada lampu plafon. Bayu dan Suzuki menunggu di luar, bukan mendadak ikut keluar dari belakang Udin. Udin sudah memakai kembali kedua sepatu.",
+      "action": "Nicol menuntun Udin dan Iqbal di lobi menuju sisi kanan keluar gedung, setelah mereka datang dari jalur timur. Ara mengikuti tepat di belakang, tampak kembali di luar. Suzuki dan Bayu di luar. Udin memakai kedua sepatu.",
       "udin_missing_left_shoe": false,
       "arc_blackout": true,
       "outage_lights": {
@@ -674,7 +973,11 @@
       "iqbal_wide_torch": true,
       "face_rest": "worried",
       "review_note": "Hidupkan gerak sesuai aksi: berhenti dan menoleh; sorot benda; pegang/gerakkan properti; baru reaksi. Jangan bergerak selama clue belum terdengar.",
-      "crossover_beat_id": "rs-exit-shared-01"
+      "crossover_beat_id": "rs-exit-shared-01",
+      "world": {
+        "map": "hospital",
+        "location": "lobby"
+      }
     },
     {
       "set": "rs_parkir",
@@ -691,9 +994,9 @@
         {
           "who": "suzuki",
           "text": "Cepat dikit boleh, Cong. Tapi jangan lari pas trotoarnya udah kelihatan.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -709,7 +1012,7 @@
           "text": "Udinnya sudah keluar duluan?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -719,7 +1022,7 @@
           "text": "Udah, Cong. Dua sepatunya lengkap. Yang penting penumpangnya nggak ada yang ketinggalan.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -729,7 +1032,7 @@
           "text": "Kak Bayu, aku masih boleh ikut sampai dekat angkot?",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -739,7 +1042,7 @@
           "text": "Boleh, Dek. Ayo bareng. Kita semua udah janji nggak ada yang ketinggalan.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -749,7 +1052,7 @@
           "text": "Engkok tahan pintunya. Lampu angkotnya kelihatan dari sini, tinggal lurus.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -767,7 +1070,12 @@
       "action": "Dari luar pintu darurat yang sama. Nicol menuntun Udin lewat dulu, Iqbal menyusul, Ara melewati ambang paling akhir. Suzuki menahan pintu dari luar dan Bayu sudah berada di sisinya. Baru di sisi luar cahaya parkiran terlihat. Udin sudah memakai kedua sepatu. Jangan memindah posisi angkot atau membalik sisi pintu.",
       "arc_blackout": false,
       "review_note": "Gunakan urutan dan posisi persis yang sama saat dipotong dari tim Nicol ke Bayu; kamera luar boleh pilih fokus berbeda, tidak boleh membalik geografi.",
-      "crossover_beat_id": "rs-exit-shared-02"
+      "crossover_beat_id": "rs-exit-shared-02",
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_parkir",
@@ -786,7 +1094,7 @@
           "text": "Nih, dua jari di atas. Menurut Ara ini kelinci atau Bayu yang rambutnya belum disisir?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "both_out",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -802,7 +1110,7 @@
           "text": "Itu kelinci. Bayu rambutnya nggak bisa rapi walau disisir.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -812,7 +1120,7 @@
           "text": "Skor satu buat Ara. Sekarang tebak, yang kupingnya lebar ini apa?",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "both_out",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -822,7 +1130,7 @@
           "text": "Kucingnya Ibu. Kalau lihat makanan, duduknya dekat kaki Ibu terus.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -832,7 +1140,7 @@
           "text": "Ibu juga bisa bikin bayangan kayak gini?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -842,7 +1150,7 @@
           "text": "Bisa. Kalau Ara nangis, Ibu bilang pegang satu ujung boneka. Ibu pegang ujung satunya.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -852,7 +1160,7 @@
           "text": "Pantes bonekanya kamu jaga terus. Giliran Ara bikin bayangan terakhir, ya.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -862,7 +1170,7 @@
           "text": "Ini burung. Katanya kalau burung pergi, dia masih bisa balik kalau ingat jalannya.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -871,7 +1179,12 @@
       "action": "Setelah tim bertemu di luar, Bayu menyorot senter ke dinding parkir di samping pintu darurat. Bayu, Iqbal dan Ara main tebak bayangan tangan. Ara tetap bersama bonekanya; yang lain sudah berada di luar bingkai. Tidak ada musik horor.",
       "review_wide_camera": true,
       "arc_blackout": false,
-      "crossover_beat_id": "rs-exit-shared-03"
+      "crossover_beat_id": "rs-exit-shared-03",
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_parkir",
@@ -890,7 +1203,7 @@
           "text": "Makasih banyak, ya, Dek. Kalau nggak ada kamu, kami nggak bakal nemu dia.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -903,10 +1216,10 @@
         },
         {
           "who": "udin",
-          "text": "Makasih, Ara. Besok kalau gue lihat boneka jatuh, gue yang ambilin.",
+          "text": "Makasih, Ara. Besok kalau gue lihat boneka di lantai, gue yang ambilin.",
           "dir": "Suara berat, pelan, polos; artikulasi tersambung.",
           "gesture": "scratch_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -914,9 +1227,9 @@
         {
           "who": "bayu",
           "text": "Tadi kamu mau minta tolong apa, Dek?",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -926,7 +1239,7 @@
           "text": "Ara mau Kakak titip salam ke Ibu Ara. Namanya Tari. Yang jaga warung.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -936,7 +1249,7 @@
           "text": "Mbak Tari? Iya. Besok pagi kami ke warungnya.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -946,7 +1259,7 @@
           "text": "Bilang jangan lupa jaga kesehatan, ya, Kak. Kalau warungnya sepi, Ibu jangan lupa makan.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -962,7 +1275,7 @@
           "text": "Makasih, Kak. Tadi Ara udah main. Udah nggak sesepi tadi.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -971,7 +1284,12 @@
       "action": "Di parkiran setelah permainan bayangan: Bayu, Ara dan Udin terlihat; Nicol dan Iqbal sudah di luar pada sisi pintu, Suzuki dekat angkot. Udin sudah memakai kedua sepatu. Ara menyampaikan salam untuk Tari yang masih hidup.",
       "udin_missing_left_shoe": false,
       "arc_blackout": false,
-      "crossover_beat_id": "rs-exit-shared-04"
+      "crossover_beat_id": "rs-exit-shared-04",
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "rs_parkir",
@@ -988,9 +1306,9 @@
         {
           "who": "nicol",
           "text": "Makasih juga dari gue, Dek. Kamu berani, tapi lain kali nggak perlu nunggu sendirian kalau takut.",
-          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -1006,7 +1324,7 @@
           "text": "Aku juga makasih. Stiker yang kamu pasang itu bikin semua petunjuk jelas.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1016,7 +1334,7 @@
           "text": "Yang dekat ranjang jangan dicabut, ya. Barangkali ada yang nyari jalan lagi.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1026,7 +1344,7 @@
           "text": "Nggak kami cabut. Kami ingat tempatnya.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1036,7 +1354,7 @@
           "text": "Kak, bilang juga Ara nggak lupa suara Ibu waktu manggil dari pintu.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
@@ -1046,14 +1364,19 @@
           "text": "Iya. Yang itu juga dititipin. Kami dengerin sampai selesai.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
-          "emo": "normal",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
         }
       ],
       "arc_blackout": false,
-      "crossover_beat_id": "rs-exit-shared-05"
+      "crossover_beat_id": "rs-exit-shared-05",
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "face_rest": "worried"
     },
     {
       "set": "warung_kopi",
@@ -1171,7 +1494,12 @@
         }
       ],
       "udin_missing_left_shoe": false,
-      "action": "Besok pagi di warkop, Tari hadir hidup dan menerima salam Ara. Bayu menaruh ponsel menghadap ke bawah; tidak ada kamera aktif. Udin sudah memakai kembali kedua sepatu."
+      "action": "Besok pagi di warkop, Tari hadir hidup dan menerima salam Ara. Bayu menaruh ponsel menghadap ke bawah; tidak ada kamera aktif. Udin sudah memakai kembali kedua sepatu.",
+      "world": {
+        "map": "kenari",
+        "location": "warung_kopi",
+        "transition": "travel"
+      }
     }
   ],
   "short": {
