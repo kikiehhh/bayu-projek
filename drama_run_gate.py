@@ -101,6 +101,15 @@ def _key_chase_stop(sc, scene, nxt):
     if len(runs)!=(2 if one_way else 6):return False
     phase=key_steps[0].get("chase_phase")
     if phase!=chase[0][4].get("chase_phase"):return False
+    if key_steps[0].get("honde_cameo"):
+        # Sound and matching clipped window pass must precede second human run.
+        cameo=[i for i,b in enumerate(beats) if b[0]=="fx" and b[1]=="angkot_window" and b[4].get("label")=="honde-west-glass"]
+        bass=[i for i,b in enumerate(beats) if b==("sfx","honde_bass_window")]
+        # Compiled beats may be lists as well as tuples.
+        bass=[i for i,b in enumerate(beats) if b[0]=="sfx" and b[1]=="honde_bass_window"]
+        first_run=next((i for i,b in enumerate(beats) if b[0]=="run"),-1)
+        if len(cameo)!=1 or len(bass)!=1 or not cameo[0]<bass[0]<first_run:return False
+        if not chase[0][4].get("honde_cameo"):return False
     if phase in ("escape","drop"):
         if scene["side_hall"].get("end_offset",0)<=scene["side_hall"]["offset"]:return False
         if phase=="escape" and nxt.get("side_hall",{}).get("key_rest"):return False
@@ -109,7 +118,7 @@ def _key_chase_stop(sc, scene, nxt):
         start=scene["actors"][c]["x"]
         a=[b for b in runs if b[1]==c]
         ds=[a[0][2]-start] if one_way else [a[0][2]-start,a[1][2]-a[0][2],a[2][2]-a[1][2]]
-        expected=[220] if phase=="drop" else [700] if one_way else [350,-350,700]
+        expected=[420] if phase=="drop" and key_steps[0].get("honde_cameo") else [220] if phase=="drop" else [700] if one_way else [350,-350,700]
         if ds!=expected or any(not 1<=b[3]<=(5 if phase else 4 if one_way else 3) for b in a):return False
         if not all(100<=b[2]<=1810 for b in a):return False
         if nxt["actors"][c]["x"]!=a[-1][2]:return False
