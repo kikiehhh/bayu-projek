@@ -260,6 +260,9 @@ def compile_episode(ep):
                  cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
                  face_scary=bool(sc.get("face_scary")), sound_context=sc.get("sound_context"),
                  rescue_shoe_outside=sc.get("rescue_shoe_outside",False))
+        if sc.get("world"):
+            from drama_master_world import validate_scene
+            S["world"]=validate_scene(sc)
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
             S["flashlight_only"] = True
@@ -678,6 +681,10 @@ def camera(S, t):
     cam beat has a duration; punch uses ease-out-back; shake is smooth noise."""
     if S.get("side_hall"):
         return (960.,540.,1.), (1.,0.,0.,0.), True
+    if S.get("world"):
+        from drama_master_world import is_strip
+        if is_strip(S["world"]):
+            return (960.,540.,1.), (1.,0.,0.,0.), True
     rail = S.get("rail_camera")
     if rail:
         # One flat camera mount: physical walk motion supplies X continuously;
@@ -1764,6 +1771,9 @@ def render_scene(t, S, info=None):
             pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
             if S["side_hall"].get("key_rest") and (not pickup or t<pickup["t0"]+.7):
                 key_ring(d,1400,705,1.0)
+    elif S.get("world") and __import__("drama_master_world").is_strip(S["world"]):
+        import drama_master_world as MW
+        fr=MW.view(S["world"],MW.camera_offset(S["world"],S,t,actor_x),(W,H))
     else:
         fr = bg_view(S["bg"], cx, cy, z)
     if S["bg"] in ("loker_rs", "loker_rs_open"):
