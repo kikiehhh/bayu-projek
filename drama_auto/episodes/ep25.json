@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -972,7 +972,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(frasa) (formal) ep25 s8 l10 nicol uses ['sudah']: Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan",
     "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ],
   "thumb_layout": 2
