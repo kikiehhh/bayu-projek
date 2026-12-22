@@ -86,6 +86,26 @@ def _opening_stop(sc, scene):
         return False
 
 
+def _key_chase_stop(sc, scene, nxt):
+    """Explicit physical chase, not an exemption for stationary loops."""
+    key_steps=[v for v in sc.get("steps",[]) if v.get("key_chase") is True]
+    if not key_steps:return None
+    if len(key_steps)!=1 or not scene.get("side_hall") or not nxt:return False
+    runners=("bayu","suzuki")
+    beats=scene["beats"]
+    chase=[b for b in beats if b[0]=="fx" and b[1]=="ghost" and b[4].get("key_chase")]
+    if len(chase)!=1 or chase[0][3]<6 or chase[0][4].get("ground_y")!=934:return False
+    runs=[b for b in beats if b[0]=="run"]
+    if len(runs)!=6:return False
+    for c in runners:
+        start=scene["actors"][c]["x"]
+        a=[b for b in runs if b[1]==c]
+        ds=[a[0][2]-start,a[1][2]-a[0][2],a[2][2]-a[1][2]]
+        if ds!=[350,-350,700] or any(not 1<=b[3]<=3 for b in a):return False
+        if not all(100<=b[2]<=1810 for b in a):return False
+        if nxt["actors"][c]["x"]!=a[-1][2]:return False
+    return True
+
 def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
     acted = [s for s in module_scenes if s.get("kind") not in ("title", "card", "end") and s.get("beats") is not None]
     ep_scenes = (ep or {}).get("scenes") or []
@@ -98,6 +118,11 @@ def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
             if opening is not None:
                 if not opening:
                     issues.append(f"scene {i} ({s.get('bg')}): pembuka lari belum utuh, searah, terlihat atau berhenti sebelum dialog")
+                continue
+        if aligned:
+            pursuit=_key_chase_stop(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
+            if pursuit is not None:
+                if not pursuit:issues.append(f"scene {i}: kejar Tuyul tidak menyambung/menapak atau posisi akhir tidak cocok")
                 continue
         if aligned and _script_runs(ep_scenes[i]) and not runs:
             issues.append(f"scene {i} ({s.get('bg')}): naskah bilang lari tapi tokoh diam di tempat (lari dibuang)")
@@ -236,5 +261,6 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
                 ns["run_entry"] = True
                 notes.append(f"{ns.get('bg')}: {entering} masuk berlari dari {'kanan' if left else 'kiri'}")
     return notes
+
 
 
