@@ -1,0 +1,19 @@
+# Denah Master Pararel Story — v1, 22 Desember 2026 (WITA)
+
+Gunakan denah yang sama untuk setiap episode dan sudut pandang. Jangan membuat ulang lokasi atau memindah pintu secara acak. Lokasi baru didaftarkan dengan ID tetap.
+
+## Rumah sakit Harapan Kota
+- **Lobi**: tempat empat tokoh mulai terpisah; pintu darurat mengarah ke parkir belakang.
+- **Lorong kiri / west**: Bayu dan Mas Suzuki menyusur sayap laundry setelah berpisah. Latar horizontal 5600 px; kamera 1920×1080. Tangga darurat dekat lobi, pintu kuning, pintu servis, bangsal anak, gudang jenazah.
+- **Lorong kanan / east**: Nicol dan Iqbal menyusur sayap servis setelah berpisah. Latar horizontal 5600 px; tangga darurat, bangsal Mawar, pintu servis, gudang jenazah.
+- Kedua lorong memiliki ujung yang terhubung ke **gudang kamar mayat yang sama**, tidak dua ruangan terpisah. Lemari/stiker bintang biru, satu sepatu kiri Udin terlempar di lantai, Udin pingsan di loker. Saat dibuka Udin terlihat di dalam, disadarkan, kemudian memakai sepatu kiri dengan tindakan visual. Sesudah itu dua sepatu lengkap; tidak hilang lagi.
+- Dalam gedung tetap 90% gelap setelah lampu mati. Cahaya senter/HP hanya di area yang disorot; baru terang ketika sudah keluar.
+- Kamera samping, ukuran karakter tetap, pengambilan gambar tidak acak. Pegang gagang pintu dan gerakan daun pintu perlu terlihat dan serempak. Adegan yang belum lulus pemeriksaan tetap ditahan.
+
+## Komplek Gang Kenari
+Gunakan peta asli `komplek_map`: jalan angkot → gang dan tangga → deret rumah; bangunan bertingkat memiliki tangga nyata. Warung, pos ronda, WC umum, rumah, sekolah, musala, bengkel, sungai, pemakaman dan rumah angker adalah lokasi tetap. Tidak ubah nama/pemilik/posisi tanpa keputusan cerita. Aset kota lain telah terdaftar; hubungan fisik antar lokasi baru tidak boleh dikarang oleh renderer.
+
+## Berkas gambar
+01 denah hubungan RS; 02 lorong kiri; 03 lorong kanan; 04 Gang Kenari; 05 ruangan RS. Preview sengaja terang agar detail pintu terlihat; bukan pencahayaan episode. Master-Lokasi-v1.json adalah struktur lokasi, pintu, dan koneksi yang sama di GitHub; saat ini perpindahan harus diarahkan naskah. Modul baru diuji tanpa Gemini; render video lengkap masih memerlukan QA dan tidak otomatis dianggap siap tayang.
+
+Repo: kikiehhh/bayu-projek & kikiehhh/nicolas-projek. Jadwal tayang tetap satu video per hari jam 06.00 WITA bergantian. Jangan ubah izin publikasi, API cadangan, atau video lama hanya karena denah diperbarui.
