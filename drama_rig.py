@@ -2197,7 +2197,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.3, hy - 1.0))
             elif prop in ("senter","senter_left"):
                 p = prop_sprite("senter", round(st.get("senter_reference_scale", kk),2))
-                _paste_rot(frame, p[0], p[1], 180 if prop=="senter_left" else 0, S(hx, hy - 0.8))
+                _paste_rot(frame, p[0], p[1], st.get("senter_angle_deg",180 if prop=="senter_left" else 0), S(hx, hy - 0.8))
             elif prop == "boneka_ara":
                 p = prop_sprite("boneka_ara",kk)
                 _paste_rot(frame,p[0],p[1],-8,S(hx,hy-4.1))
