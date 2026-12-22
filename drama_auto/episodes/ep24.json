@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v7-bayu22-two-separate-chases",
+  "story_revision": "rescue-crossover-v9-bayu22-three-lockers-second-honde",
   "events": [],
   "memory": [],
   "facts": [],
@@ -77,7 +77,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Lihat, Cong. Ada pintu kuning di depan. Kita cek dulu.",
+          "text": "Lihat, Cong. Ada loker di depan. Kita cek dulu.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -87,7 +87,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Pembuka langsung Bayu dan Suzuki masih berlari ke kiri di sayap laundry, lorong baru setelah lobi. Kamera samping tetap, latar dan lantai panjang bergeser. Mereka melambat, berhenti, lihat papan laundry, tanpa pengulangan lobi.",
+      "action": "Pembuka langsung Bayu dan Suzuki masih berlari ke kiri di sayap laundry, lorong baru setelah lobi. Kamera samping tetap, latar dan lantai panjang bergeser. Mereka melambat, berhenti, lihat loker di depan, tanpa pengulangan lobi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -139,7 +139,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, ini pintu kuning yang tadi. Coba kita cek, siapa tahu Udin di dalam.",
+          "text": "Mas, ini loker pertama. Coba cek, siapa tahu ada petunjuk Udin.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -163,15 +163,15 @@
               "kind": "inspection_door",
               "who": "suzuki",
               "label": "rs-right-middle",
-              "dur": 5,
-              "sfx": "hall_door_open_recorded"
+              "dur": 4.2,
+              "sfx": "creak"
             }
           ],
           "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Rak sama ember doang. Din? Udin!",
+          "text": "Kosong, Mas. Nggak ada petunjuk.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -182,7 +182,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Nggak ada orang, Cong. Engkok tutup lagi.",
+          "text": "Nggak ada apa-apa, Cong. Engkok tutup lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -193,7 +193,7 @@
         },
         {
           "who": "bayu",
-          "text": "Oke. Ada pintu servis di sebelah sana. Kita cek itu juga.",
+          "text": "Ada loker lain di sebelah sana. Kita cek itu juga.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -214,7 +214,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Lanjut di sisi lorong yang sama, jalan hingga pintu kuning. Bayu menyorot gagang, Suzuki memegang gagang dengan tangan bebas dan membuka. Ruang kosong. Tutup, terus jalan ke pintu servis.",
+      "action": "Mereka berjalan ke kiri menuju loker pertama di sepanjang dinding. Bayu menyorot gagang, Suzuki membuka daun loker kecil dengan tangan bebas; bagian dalam kosong, tidak ada Udin atau petunjuk. Suzuki menutupnya, lalu mereka melanjutkan ke loker kedua.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -260,7 +260,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Ini pintu servisnya, Mas. Coba cek di dalam.",
+          "text": "Ini loker kedua, Mas. Coba cek.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -278,21 +278,11 @@
           "sfx": "",
           "enter": false,
           "exit": false,
-          "after": [
-            {
-              "do": "fx",
-              "kind": "inspection_door",
-              "who": "suzuki",
-              "label": "rs-right-near",
-              "dur": 5,
-              "sfx": "hall_door_open_recorded"
-            }
-          ],
           "cam": "wide"
         },
         {
           "who": "bayu",
-          "text": "Gue nggak lihat Udin. Mas Suzuki, kok kayak ada bunyi kunci, ya?",
+          "text": "Mas Suzuki, kok kayak ada bunyi kunci dari dalam loker, ya?",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -373,10 +363,21 @@
           "sfx": "",
           "enter": false,
           "exit": false,
-          "cam": "wide"
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "suzuki",
+              "label": "rs-right-near",
+              "dur": 6.0,
+              "sfx": "creak",
+              "reveal_tuyul": true
+            }
+          ]
         }
       ],
-      "action": "Buka pintu servis dan cek dari ambang, tutup kembali. Terdengar gemerincing kunci dari lorong. Suzuki melihat gantungan celana yang kosong; Bayu dan Suzuki memusatkan senter ke arah bunyi. Tetap di lorong, belum masuk bangsal.",
+      "action": "Di depan loker kedua, Bayu dan Suzuki mendengar gemerincing dari dalam loker. Suzuki menyadari kuncinya hilang. Saat Bayu berkata 'Coba sorot, Mas', Suzuki memegang gagang dan membuka daun loker kedua. Daun bergerak dulu; dari celah terbuka yang nyata, di sorot senter Tuyul mungil pertama kali terlihat berjongkok di dalam, memegang kunci Suzuki. Ia melangkah keluar dari dasar loker ke lantai, berlari menapak melewati belakang Suzuki ke kanan dengan kunci yang sama. Loker menutup dan Tuyul berhenti sebentar di titik awal kejar pertama. Tidak ada ruangan baru atau pintu masuk rumah sakit yang dibuka.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -438,7 +439,7 @@
           "chase_phase": "escape"
         }
       ],
-      "action": "Tuyul mungil setinggi Ara mengangkat kunci, menoleh usil dan berbunyi cit cit cit. Ia berlari ke kanan dengan kaki menapak; Bayu dan Suzuki mengejar jauh, kamera menyamping mengikuti mereka dan dinding/lantai bergerak kontinu. Tuyul terus memegang kunci sampai lari melewati tepi kanan layar. Kedua orang berhenti karena capek; kunci belum jatuh dan Tuyul belum ditemukan kembali.",
+      "action": "Tuyul yang baru keluar dari loker kedua terlihat di posisi akhir adegan sebelumnya, setinggi Ara, mengangkat kunci, menoleh usil dan berbunyi cit cit cit. Ia berlari ke kanan dengan kaki menapak; Bayu dan Suzuki mengejar jauh, kamera menyamping mengikuti mereka dan dinding/lantai bergerak kontinu. Tuyul terus memegang kunci sampai lari melewati tepi kanan layar. Kedua orang berhenti karena capek; kunci belum jatuh dan Tuyul belum ditemukan kembali.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -486,7 +487,7 @@
         "end_offset": 2650,
         "tired_search": true
       },
-      "action": "Masih di tempat mereka berhenti. Suzuki terengah-engah lalu menoleh kanan-kiri mencari Tuyul; Bayu mengajak menyusuri jalur kanannya dengan pelan. Mereka berjalan bersama, menyorot lorong depan. Tuyul masih di luar bingkai dengan kunci, bukan menghilang di depan mereka.",
+      "action": "Sesudah kejar pertama, Suzuki terengah-engah lalu menoleh mencari Tuyul. Bayu mengajak mencari pelan-pelan. Mereka berjalan di lorong yang sama sampai loker ketiga. Bayu menyorot gagangnya, Suzuki membuka daun loker ketiga, bagian dalam kosong; tutup kembali dan lanjut melihat ke ujung kanan. Tuyul belum terlihat, masih membawa satu kunci itu.",
       "lines": [
         {
           "who": "suzuki",
@@ -531,6 +532,38 @@
               ]
             }
           ]
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, cek loker ketiga. Jangan-jangan dia ngumpet lagi.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "inspection_door",
+              "who": "suzuki",
+              "label": "rs-locker-third",
+              "dur": 4.2,
+              "sfx": "creak"
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Kosong juga, Cong. Coba lihat ke depan.",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
         }
       ]
     },
@@ -549,7 +582,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 6.4,
+          "dur": 7.4,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
@@ -560,10 +593,11 @@
           "key_chase": true,
           "sfx": "rattle",
           "tease_then_run": true,
-          "chase_phase": "drop"
+          "chase_phase": "drop",
+          "honde_cameo": true
         }
       ],
-      "action": "Kamera melihat lanjutan ujung kanan lorong yang sama; Tuyul muncul kembali dari arah yang tadi menghilang, masih memegang kunci yang sama. Suzuki dan Bayu mengejar lagi. Tuyul berlari menapak ke kanan, melempar kunci ke baki baja tetap sebelum keluar bingkai. Kunci lepas dari tangan lalu mendarat di baki dan diam. Bayu dan Suzuki berhenti di dekat baki; tidak ada kunci ganda.",
+      "action": "Tuyul muncul lagi di ujung kanan, tetap membawa kunci yang sama. Bass pentatonik dari luar terdengar dulu, kaca jendela tetap sedikit bergetar. Angkot biru-pink Honde lewat hanya di balik kaca; Bayu dan Suzuki menoleh kaget ke jendela. Tuyul terlihat kaget oleh bass, lalu berlari menapak ke kanan dan menabrak sisi dinding ujung lorong secara komedik. Terlihat benturan, kunci lepas dari tangannya dan melayang singkat ke belakang, lalu mendarat di baki baja tetap. Tuyul mundur sedikit, lalu kabur di balik sudut dinding kanan, bukan menghilang di tengah udara. Kedua orang berhenti dekat baki. Tidak ada Honde masuk lorong atau bertemu langsung.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -571,13 +605,13 @@
       },
       "face_rest": "scared",
       "pos": {
-        "bayu": 950,
-        "suzuki": 1440
+        "bayu": 750,
+        "suzuki": 1240
       },
       "review_wide_camera": true,
       "review_note": "Gaya klip asli uji dua pintu 20 Des: lantai dan dinding bergeser utuh, arah dan ukuran tokoh tetap, tidak ada perspektif jauh, benda melekat di tangan bukan baju. Gerak sesuai ucapan dan seluruh sebab-akibat terlihat. Tahan publikasi jika tidak jelas.",
       "side_hall": {
-        "offset": 3000,
+        "offset": 3200,
         "follow": "bayu",
         "end_offset": 3680,
         "key_shelf": true
@@ -595,6 +629,17 @@
       "horror_audio": true,
       "mood": "tense",
       "lines": [
+        {
+          "who": "suzuki",
+          "text": "Wah, Cong... bass-nya nyampe duluan. Itu angkot Honde!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
         {
           "who": "suzuki",
           "text": "Tadi itu beneran kunci engkok, Cong!",
@@ -680,7 +725,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Kunci yang dilempar terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kini kembali ke cabang kiri.",
+      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Suzuki mengenali angkot Honde yang tadi lewat di balik kaca, tanpa bertemu. Kunci yang terlepas saat Tuyul menabrak tembok terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kembali ke cabang kiri.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -714,7 +759,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, pintu kuning itu sudah kita cek. Kita lanjut ke sebelah sini.",
+          "text": "Mas, loker tadi sudah kita cek. Kita lanjut ke sebelah sini.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -735,7 +780,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati pintu kuning yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul.",
+      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati loker yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -1080,9 +1125,9 @@
   ],
   "short": {
     "scene": 4,
-    "from_line": 1,
+    "from_line": 2,
     "payoff_scene": 6,
-    "payoff_line": 2,
+    "payoff_line": 3,
     "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
   },
   "thumb_layout": 0
