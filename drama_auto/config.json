@@ -192,7 +192,7 @@
       "by": "loki"
     }
   },
-  "producer_max_fail_lines": 2,
+  "producer_max_fail_lines": 0,
   "qa_silence_hold_s": 6,
   "_qa_loosen_help": "t859u: producer_max_fail_lines = jumlah baris suara agak robot yang masih diloloskan; qa_silence_hold_s = jeda sunyi > ini baru ditahan (3s..ini cuma peringatan).",
   "_tts_keys_help": "t867u: kunci UTAMA bayu-projek (2,3,6 + 4,5 bila ditambah). Kunci lain yang ada otomatis jadi cadangan (overflow). nicolas-projek pakai 7,8,10,11; rahasiadunia pakai GEMINI_API_KEY,9,12,1.",
