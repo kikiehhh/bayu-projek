@@ -57,9 +57,9 @@ def run(ep,roster,cfg,out):
             times=[t0+.1,min(t1-.2,t0+1.),max(t0+.1,t1-.7)]
             for fx in S["fx"]:
                 if fx["kind"]=="angkot_window" and fx.get("p",{}).get("label")=="honde-west-glass":
-                    times.extend(fx["t0"]+u for u in (.12,.95,1.5,2.0,2.7,3.6))
+                    times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*q for q in (.03,.2,.35,.47,.61,.78))
                 if fx["kind"]=="ghost" and fx.get("p",{}).get("honde_cameo"):
-                    times.extend(fx["t0"]+u for u in (1.13,1.44,1.8,4.7,4.91,5.18,5.8,6.5))
+                    times.extend(fx["t0"]+float(fx["p"].get("honde_lead",0.))+u for u in (1.13,1.44,1.8,4.7,4.91,5.18,5.8,6.5))
                 if fx["kind"] in ("inspection_door","key_pickup","ghost","key_check","key_store","side_knock","rescue_locker","rescue_wake","rescue_shoe_wear"):
                     times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*u for u in (.29,.4,.65,.82))
                     if fx["kind"]=="key_pickup":times.extend([fx["t0"]+.15,fx["t0"]+PICK_CONTACT,fx["t0"]+PICK_CONTACT+1.0])
