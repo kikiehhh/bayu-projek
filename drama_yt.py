@@ -1759,11 +1759,11 @@ def render_scene(t, S, info=None):
         fr=hall_view(side_hall_offset(S,t))
         if S["side_hall"].get("key_shelf"):
             d=ImageDraw.Draw(fr)
-            d.rectangle((1305,701,1435,717),fill="#65706c",outline="#35413d",width=3)
-            d.line((1325,717,1325,760,1415,760,1415,717),fill="#57635e",width=6)
+            d.rectangle((1335,725,1465,741),fill="#65706c",outline="#35413d",width=3)
+            d.line((1355,741,1355,760,1445,760,1445,741),fill="#57635e",width=6)
             pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
             if S["side_hall"].get("key_rest") and (not pickup or t<pickup["t0"]+.7):
-                key_ring(d,1370,682,1.0)
+                key_ring(d,1400,705,1.0)
     else:
         fr = bg_view(S["bg"], cx, cy, z)
     if S["bg"] in ("loker_rs", "loker_rs_open"):
@@ -1877,7 +1877,7 @@ def render_scene(t, S, info=None):
             if ident=="suzuki" and pickup:
                 et=t-pickup["t0"]; k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
                 u=min(1.,et/.7); v=min(1.,max(0.,(et-.7)/.8))
-                hx=1370*(1-v)+(sx-85)*v; hy=682*(1-v)+(sy-255)*v
+                hx=1400*(1-v)+(sx-85)*v; hy=705*(1-v)+(sy-255)*v
                 idle=R.GESTURES["idle"][1]
                 st["hands"]=(hands[0],(idle[0]*(1-u)+(hx-sx)/k*u,idle[1]*(1-u)+(hy-sy)/k*u))
                 st.update(arm_front=(True,True),arm_free=(False,False))
