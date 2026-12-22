@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v4-bayu22-tuyul-carries-returned-key-continuous-dark-corridor",
+  "story_revision": "rescue-crossover-v4-bayu22-tuyul-carries-returned-key-continuous-dark-corridor-opening-run",
   "events": [],
   "memory": [],
   "facts": [],
@@ -103,7 +103,7 @@
           "exit": false
         }
       ],
-      "action": "Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki berdiri di dekat pintu, tangannya terlihat meraih gagang, menutup daun pintu dari posisi yang sama, lalu melepaskan gagang; Bayu menyapu ubin dengan HP. Tidak ada gerak pintu sendiri atau potongan sebelum aksi selesai. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.",
+      "action": "Pembuka langsung mulai dengan Bayu dan Suzuki MASIH LARI dari sisi kanan ke kiri di lorong panjang, meneruskan arah kabur Bayu 21. Bayu di depan, Suzuki mengikuti. Kamera samping tetap; kaki dan perpindahan posisi terlihat utuh, bunyi langkah selama lari. Mereka melambat dan benar-benar berhenti di depan pintu tangga sebelum Bayu mengucapkan kalimat pertama. Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki berdiri di dekat pintu, tangannya terlihat meraih gagang, menutup daun pintu dari posisi yang sama, lalu melepaskan gagang; Bayu menyapu ubin dengan HP. Tidak ada gerak pintu sendiri atau potongan sebelum aksi selesai. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -112,7 +112,30 @@
       "face_rest": "worried",
       "review_wide_camera": true,
       "approved_reference": "lorong-panjang-bayu-suzuki",
-      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi."
+      "review_note": "Validasi tampilan: satu lorong panjang yang sama, gerakan utuh, senter lokal, tidak mengubah posisi dinding atau pintu. Kontak tangan dan gagang harus terlihat, bukan sekadar suara pintu. Jika tak bisa ditampilkan, gagal review dan revisi aksi. Pembukaan wajib terlihat masih lari, bergerak searah minimal beberapa langkah, berhenti utuh sebelum dialog pertama; jangan terpotong atau teleport. Tidak ada pengulangan footage episode sebelumnya.",
+      "pos": {
+        "bayu": 960,
+        "suzuki": 1450
+      },
+      "intro": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "with": [
+            "suzuki"
+          ],
+          "direction": "left",
+          "distance": 480,
+          "dur": 2.2,
+          "emo": "scared",
+          "sfx": "run_steps"
+        },
+        {
+          "do": "wait",
+          "dur": 0.6
+        }
+      ],
+      "run_continuation": true
     },
     {
       "set": "rs_lorong",
