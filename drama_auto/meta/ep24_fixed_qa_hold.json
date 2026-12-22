@@ -2,9 +2,8 @@
   "episode": "ep24_fixed",
   "status": "held",
   "reasons": [
-    "sc2 action_mismatch: Action direction requires 'Buka pintu servis dan cek dari ambang, tutup kembali' (Open the service door, check from the threshold, and close it again), but acr",
-    "sc4 action_mismatch: The action/prop direction states that Suzuki picks up the key from a low metal tray and shows it in his hand, but no metal tray or key is visible on the floor,"
+    "Episode 260.2s kurang dari 300s. Tambah bagian cerita sebelum rilis."
   ],
   "rerender": "ep24",
-  "checked_wita": "2026-12-22 21:21"
+  "checked_wita": "2026-12-22 22:11"
 }

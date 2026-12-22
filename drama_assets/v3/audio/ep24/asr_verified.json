@@ -748,5 +748,17 @@
     "ok": true,
     "score": 1.0,
     "cid": "suzuki"
+  },
+  "line_5485604ffd260b3f.wav": {
+    "sha": "ad5054fa8d8c49b4",
+    "ok": true,
+    "score": 1.0,
+    "cid": "bayu"
+  },
+  "line_2e21b5e836a56ec2.wav": {
+    "sha": "0f1f2e03aa5ee8e9",
+    "ok": true,
+    "score": 0.74,
+    "cid": "suzuki"
   }
 }
