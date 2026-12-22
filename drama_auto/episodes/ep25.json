@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v1-bayu-4-matched-blue-star",
+  "story_revision": "rescue-crossover-v1-bayu-4-matched-blue-star-lit-shoe-reunion-complete",
   "events": [],
   "memory": [],
   "facts": [],
@@ -692,7 +692,9 @@
     {
       "kind": "silent",
       "time": "night",
-      "cast": [],
+      "cast": [
+        "iqbal"
+      ],
       "set": "loker_rs",
       "card": "DARI SISI LAIN",
       "horror_audio": true,
@@ -717,11 +719,17 @@
           "text": "LOKER BESI, SATU SEPATU KIRI"
         }
       ],
-      "action": "Lampu gedung mati. Hanya area yang kena senter terlihat. Cutaway pada loker besi tertutup: Sundel Bolong Merah terlihat menjaga loker. Tepat satu sepatu kiri di lantai di dekatnya dari set loker; tidak ada Udin atau sepatu kanan lepas.",
+      "action": "Cutaway lebar dari posisi Iqbal di kiri lorong servis. Ia menahan senter mengarah ke kanan, menyorot Sundel Bolong Merah yang menjaga loker tertutup dan tepat satu sepatu kiri Udin di lantai. Tanpa cahaya gedung, tanpa Udin atau sepatu kedua. Iqbal tetap diam, lalu potong kembali ke kelompok.",
       "review_wide_camera": true,
       "arc_blackout": true,
-      "outage_lights": {},
-      "face_rest": "scared"
+      "outage_lights": {
+        "iqbal": "torch"
+      },
+      "face_rest": "scared",
+      "pos": {
+        "iqbal": 440
+      },
+      "iqbal_wide_torch": true
     },
     {
       "set": "loker_rs",
@@ -730,7 +738,8 @@
       "cast": [
         "bayu",
         "suzuki",
-        "iqbal"
+        "iqbal",
+        "nicol"
       ],
       "horror_audio": true,
       "mood": "tense",
@@ -800,7 +809,7 @@
         {
           "who": "iqbal",
           "text": "Bagi dua lagi. Bayu sama Mas Suzuki lari di depan hantunya. Aku sama Bang Nicol buka lokernya. Ketemu di luar.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "dir": "Panik tertahan dan berbisik jelas, seperti Iqbal bicara langsung kepada temannya; cukup satu tarikan napas sebelum kalimat, bukan suara robot, jangan berteriak.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -813,6 +822,86 @@
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Sebelum kita bergerak, aku mau pastikan jalur baliknya. Tadi kita lewat tanda bintang itu, kan? Kalau tanda itu masih kelihatan, kita nggak perlu nebak-nebak lagi.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Iya, Bang. Gue hafal lemari sama kusennya. Tapi pas lari nanti jangan sampai senter Iqbal malah mengarah ke muka kita.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Gue sorot bawah aja. Kalau kalian kasih tanda, gue langsung lihat ke arah loker. Selama belum ada tanda, gue nggak akan buka.",
+          "dir": "Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
+          "gesture": "think_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Jangan teriak manggil Udin, Cong. Kalau dia denger suara kita, yang merah juga bisa dengar. Biar engkok sama Bayu yang bikin perhatian dia pindah.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan dipaksa. Yang penting Udin tahu kita sudah datang.",
+          "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mas Suzuki, jangan jauh dari gue. Tadi pas kepisah aja gue hampir salah arah. Kita bergerak bareng sampai pintu bangsal.",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Oke. Bang Nicol, aku di sampingmu. Begitu lorong aman, kita buka loker pelan. Jangan sampai sepatunya malah ketendang.",
+          "dir": "Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
+          "gesture": "think_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Siap. Kita tunggu dia menoleh dulu. Jangan ada yang bergerak sendiri.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false
