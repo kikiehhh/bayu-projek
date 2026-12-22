@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v5-bayu23-master-west-to-shared-morgue",
+  "story_revision": "rescue-crossover-v6-bayu23-rightward-to-shared-morgue",
   "events": [],
   "memory": [],
   "facts": [],
@@ -109,7 +109,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Ada pintu di ujung kiri. Kita tengok pelan-pelan dari sini.",
+          "text": "Ada pintu gudang di ujung kanan, Cong. Kita tengok pelan-pelan dari sini.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -127,15 +127,15 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 450
+        "offset": 8100
       },
       "pos": {
-        "bayu": 360,
-        "suzuki": 850
+        "bayu": 1130,
+        "suzuki": 1620
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Melanjutkan Bayu 22 tanpa ulang lari: Bayu di x810 dan Suzuki di x1300 pada lorong barat, kamera offset450 persis dari akhir. Pintu bangsal anak x730 di belakang mereka, pintu gudang jenazah x90 ke kiri. Mereka tetap di luar bangsal sambil mendengarkan tanda dari sisi gudang."
+      "action": "Lanjut tepat dari akhir Bayu22 V11 di bangsal anak x9150; Bayu world9230, Suzuki9720. Senter tetap menyala, mereka dengar ketukan."
     },
     {
       "kind": "silent",
@@ -155,7 +155,7 @@
           "dur": 3.0,
           "emo": "normal",
           "variant": "kuntilanak",
-          "at": "left",
+          "at": "right",
           "mood": "spooky",
           "size": 1.3,
           "reactors": [
@@ -178,15 +178,15 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0
+        "offset": 8600
       },
       "pos": {
-        "bayu": 810,
-        "suzuki": 1300
+        "bayu": 630,
+        "suzuki": 1120
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Kamera sama-sama di sayap barat, recrop terukur ke ujung kiri agar pintu gudang terlihat; Bayu dan Suzuki tetap pada koordinat sebelumnya. Kuntilanak satu kali terlihat di kiri, senter Suzuki menyorot. Jangan ulang lobi."
+      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Kuntilanak melintas dalam sorot senter."
     },
     {
       "set": "rs_lorong",
@@ -283,7 +283,7 @@
           "exit": false
         }
       ],
-      "action": "Mereka berhenti pada koordinat yang sama setelah Kuntilanak melintas. Senter nyata ke arah kiri. Tidak ada hantu baru.",
+      "action": "Tetap di posisi yang sama setelah Kuntilanak melintas; senter ke kanan, tanpa hantu baru.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -294,11 +294,11 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0
+        "offset": 8600
       },
       "pos": {
-        "bayu": 810,
-        "suzuki": 1300
+        "bayu": 630,
+        "suzuki": 1120
       },
       "review_wide_camera": true,
       "run_continuation": true
@@ -321,7 +321,7 @@
           "dur": 3.0,
           "emo": "normal",
           "variant": "sundel_bolong_merah",
-          "at": "left",
+          "at": "right",
           "mood": "spooky",
           "size": 1.3,
           "reactors": [
@@ -344,15 +344,15 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0
+        "offset": 8600
       },
       "pos": {
-        "bayu": 810,
-        "suzuki": 1300
+        "bayu": 630,
+        "suzuki": 1120
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Masih posisi sama, Sundel Bolong Merah terlihat di sisi gudang sebelah kiri, berbeda dari Kuntilanak. Tidak disisipkan pemandangan dari sayap timur."
+      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Sundel Bolong Merah terlihat dekat gudang; tidak lompat lokasi."
     },
     {
       "set": "rs_lorong",
@@ -451,7 +451,7 @@
               "with": [
                 "suzuki"
               ],
-              "direction": "left",
+              "direction": "right",
               "distance": 560,
               "dur": 3.0,
               "emo": "worried"
@@ -459,7 +459,7 @@
           ]
         }
       ],
-      "action": "Setelah bayangan merah menjauh, Bayu dan Suzuki berjalan berpasangan ke kiri dari world810/1300 ke world250/740, berhenti di depan pintu gudang jenazah x90. Kamera sudah mencapai ujung strip offset0; lantai dan pintu tidak berganti.",
+      "action": "Bayu dan Suzuki berjalan ke kanan menuju gudang jenazah; world awal9230/9720, akhir10090/10580. Tanda bintang terlihat dekat pintu x10590.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -470,11 +470,13 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0
+        "offset": 8600,
+        "end_offset": 8900,
+        "follow": "bayu"
       },
       "pos": {
-        "bayu": 810,
-        "suzuki": 1300
+        "bayu": 630,
+        "suzuki": 1120
       },
       "review_wide_camera": true,
       "run_continuation": true
@@ -577,7 +579,7 @@
           "exit": false
         }
       ],
-      "action": "Mereka tetap di ujung barat depan pintu gudang x90, Bayu paling dekat stiker bintang. Ketuk pelan dari arah pintu; tidak kembali ke bangsal atau lobi.",
+      "action": "Tetap di ujung kanan di depan pintu gudang x10590. Suzuki dekat tanda bintang, Bayu memberi ketukan.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -588,11 +590,11 @@
       "world": {
         "map": "hospital",
         "location": "west",
-        "offset": 0
+        "offset": 8900
       },
       "pos": {
-        "bayu": 250,
-        "suzuki": 740
+        "bayu": 1190,
+        "suzuki": 1680
       },
       "review_wide_camera": true,
       "run_continuation": true
@@ -901,7 +903,7 @@
         },
         {
           "who": "nicol",
-          "text": "Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan dipaksa. Yang penting Udin tahu kita udah datang.",
+          "text": "Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan dipaksa. Yang penting Udin tahu kita sudah datang.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -972,8 +974,10 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "sc1 unclear: Frame at 26.7s shows an episode title card and suddenly includes extra characters (two characters on the right) who are not part of the cast (bayu, suzuki) nor request",
-    "sc4 action_mismatch: Action/prop direction specifies 'berjalan berpasangan ke kiri dari world810/1300 ke world250/740, berhenti di depan pintu gudang jenazah x90', but across all f"
+    "(a) scene 1: hantu ditulis muncul saat blackout tanpa senter/HP aktif; wujud tidak dapat terlihat",
+    "(a) scene 3: hantu ditulis muncul saat blackout tanpa senter/HP aktif; wujud tidak dapat terlihat",
+    "(d) scene 8: 4 characters on screen (max 3): ['bayu', 'suzuki', 'iqbal', 'nicol']",
+    "(frasa) (formal) ep25 s8 l10 nicol uses ['sudah']: Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan"
   ],
   "thumb_layout": 2
 }
