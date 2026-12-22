@@ -227,6 +227,46 @@ QUARTET_SETS = frozenset(("rs_parkir", "rs_lobi", "rs_lorong"))
 
 def rescue_quartet(sc):
     """Explicit exception for one established non-moving rescue group, never a global cast bump."""
+    # The authored west/east reunion is a static four-person frame at the
+    # shared mortuary locker. Require the exact existing continuity flags,
+    # fixed default slots and all four real actors; no general cast increase.
+    match=sc.get("reunion_match")
+    if (sc.get("set")=="loker_rs" and sc.get("world")=={"map":"hospital","location":"morgue_store"}
+            and isinstance(match,dict) and match.get("landmark")=="bintang" and match.get("floor")==2):
+        cast=sc.get("cast") or []
+        lines=sc.get("lines") or []
+        steps=list(sc.get("intro") or [])+list(sc.get("steps") or [])
+        for line in lines:
+            steps.extend(line.get("before") or [])
+            steps.extend(line.get("after") or [])
+        if (cast!=["bayu","suzuki","iqbal","nicol"] or sc.get("arc_blackout") is not True
+                or sc.get("review_wide_camera") is not True or sc.get("rescue_shoe_outside") is not True
+                or sc.get("outage_lights")!={"iqbal":"torch","suzuki":"torch","bayu":"phone"}
+                or sc.get("pos") or sc.get("rail_camera") or sc.get("ride")
+                or not lines or any(l.get("who") not in RESCUE_QUARTET or l.get("enter") or l.get("exit") for l in lines)
+                or any(x.get("do") in ("walk","run","board","ghost") for x in steps if isinstance(x,dict))):
+            raise ValueError("Master locker reunion requires the four original stationary slots and one loose shoe")
+        return True
+    if sc.get("rescue_escort") is True:
+        cast=sc.get("cast") or []
+        world=sc.get("world") or {}
+        poses=sc.get("pos") or {}
+        lines=sc.get("lines") or []
+        steps=list(sc.get("intro") or [])+list(sc.get("steps") or [])
+        for line in lines:
+            steps.extend(line.get("before") or [])
+            steps.extend(line.get("after") or [])
+        if (cast!=["nicol","udin","iqbal","ara_hantu"] or world.get("map")!="hospital"
+                or world.get("location")!="east" or sc.get("set")!="rs_lorong"
+                or sc.get("arc_blackout") is not True or sc.get("review_wide_camera") is not True
+                or sc.get("outage_lights")!={"iqbal":"torch"} or sc.get("rescue_shoe_outside") or sc.get("udin_missing_left_shoe")
+                or set(poses)!=set(cast) or any(not isinstance(poses[c],(int,float)) for c in cast)
+                or not all(150<=poses[c]<=1770 for c in cast)
+                or any(poses[b]-poses[a]<330 for a,b in zip(cast,cast[1:]))
+                or any(l.get("who") not in cast or l.get("enter") or l.get("exit") for l in lines)
+                or any(x.get("do") in ("run","board","ghost") for x in steps if isinstance(x,dict))):
+            raise ValueError("Master east escort requires the exact rescued four, shoes complete, one torch and safe ordered slots")
+        return True
     if "rescue_quartet" not in sc:
         return False
     cast = sc.get("cast") or []
@@ -835,3 +875,4 @@ def check_asr(ep, audio_dir, G, by=None):
 
 def report(path, data):
     Path(path).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
