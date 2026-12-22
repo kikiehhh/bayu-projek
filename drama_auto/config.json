@@ -13,7 +13,7 @@
   "drive_archive_folder_id": "1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz",
   "_drive_archive_help": "Set an episode number to require a verified Drive review archive from that internal episode onward. Null leaves publication subject to the normal quality checks.",
   "publish_slots_wita": [
-    "19:00"
+    "06:00"
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
@@ -151,7 +151,7 @@
   "ready_buffer_target": 3,
   "_premise_queue_help": "Opsional: tulis ide cerita baru (satu kalimat) di premise_queue; dipakai sebagai arc berikutnya (3-4 episode) begitu arc yang berjalan tamat. Kalau kosong, arc diambil dari world/arc_bank.json atau dibuat Gemini.",
   "shorts_per_day": 1,
-  "short_slot_wita": "19:30",
+  "short_slot_wita": "06:30",
   "arc_length": [
     3,
     4
@@ -200,7 +200,7 @@
   "_max_backlog_help": "Revisi Loki v0 sudah masuk main 18 Des 2026 (Bos: Gas jalanin): produce revisi jalan lagi, backlog maks 10.",
   "repo": "kikiehhh/bayu-projek",
   "enabled_cutover_note": "enabled=false sampai cutover dari fb-auto-poster selesai (anti dobel posting).",
-  "short_window_end_wita": "23:30",
+  "short_window_end_wita": "10:00",
   "short_same_day": true,
   "_schedule_help": "19.00 WITA, satu episode penuh Pararel Story per hari total, bergiliran Nicol dan Bayu sejak 21 Desember 2026. Produksi tetap paralel; rilis menunggu kualitas dan urutan.",
   "_premise_queue_note": "2026-12-09: premis ojol Nicol dipindah ke seri Kisah Nicol (nicolas-projek, Eps 5-7) supaya tidak ada cerita dobel; premis 'Iqbal vlogger papan atas' diganti sesuai bible (Iqbal = gamer 18 tahun Komplek Diamond).",
