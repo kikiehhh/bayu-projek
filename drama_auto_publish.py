@@ -328,6 +328,32 @@ def gh(*args, check=True) -> str:
     return r.stdout
 
 
+def _prepare_short_from_today(cfg,pub,w,today,want,assets):
+    """Create a Short only AFTER the full has a verified current public ledger row.
+    Zero TTS, no older source, no wrong-version replacement. If evidence is missing hold.
+    """
+    from drama_auto_produce import make_episode_short
+    rows=[v for v in pub.get("videos",[]) if re.fullmatch(r"ep[0-9]+",str(v.get("episode_id","")))
+          and str(v.get("published_wita","")).startswith(today) and v.get("video_id") and v.get("url")]
+    if len(rows)!=1:return None
+    source=rows[0]["episode_id"];sid="short_"+source
+    if want.startswith("short_") and want!=sid:return None
+    if any(v.get("episode_id")==sid for v in pub.get("videos",[])):return None
+    if has_publish_hold(A/"meta",source) or bayu_followup_release_hold(cfg,pub,sid):return None
+    full=w/f"{source}.mp4";marks=w/f"{source}_marks.json";script=A/"episodes"/f"{source}.json"
+    if full.name not in assets or marks.name not in assets or not script.is_file():return None
+    parent=Score.read_meta(A/"meta"/f"{source}.json")
+    if not production_meta_current(parent):return None
+    gh("release","download",QUEUE_TAG,"-p",full.name,"-p",marks.name,"-D",str(w),"--clobber")
+    if not production_meta_current(parent,full):return None
+    proof={k:parent[k] for k in ("voice_identity_policy","voice_contract_sha256","voice_takes_sha256","voice_identity_lines") if k in parent}
+    sp=make_episode_short(source,source,json.loads(script.read_text()),EN.public_eps_number(source,cfg=cfg,pub=pub),
+                          cfg,full,marks,True,proof)
+    if not sp:return None
+    gh("release","upload",QUEUE_TAG,str(sp),"--clobber")
+    return sid
+
+
 def publish_short(cfg, pub, want, ev, today, w) -> int:
     """Upload the oldest ready Short whose source episode is already public (one per WITA day, from the short slot on)."""
     import drama_publish
@@ -336,7 +362,7 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     explicit = want == "short" or want.startswith("short_")
     if n_short >= int(cfg.get("shorts_per_day", 2)):
         return 0
-    if _slot_gated(ev) and not explicit:
+    if _slot_gated(ev):
         now = datetime.now(WITA)
         sl = tuple(int(x) for x in str(cfg.get("short_slot_wita", "18:00")).split(":"))
         # Window until short_window_end_wita (default 21:00): catch-ups after the slot still work;
@@ -362,7 +388,7 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
         else:
             kept.append(c)
     cands = kept
-    if _slot_gated(ev) and not (want == "short" or want.startswith("short_")):
+    if cfg.get("short_same_day") or (_slot_gated(ev) and not (want == "short" or want.startswith("short_"))):
         pub_day = {v["episode_id"]: str(v.get("published_wita", ""))[:10] for v in pub["videos"]}
         held = []
         kept = []
@@ -382,8 +408,11 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
                 print(f"Holding Short(s) {held} until tomorrow: source episode published today ({today}).")
             cands = kept
     if not cands:
-        print("No Short ready (or its source episode is not published yet).")
-        return 0
+        sid=_prepare_short_from_today(cfg,pub,w,today,want,assets)
+        if sid:cands=[sid]
+        else:
+            print("No Short from today's verified full with a complete climax; holding.")
+            return 0
     sid = cands[0]
     meta = json.loads((A / "meta" / f"{sid}.json").read_text())
     if not short_meta_current(sid, meta, A / "meta"):
@@ -391,9 +420,10 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     meta["description"] = meta["description"].replace("{FULL_URL}", urls[meta["source_episode"]])
     short_video = w / f"{sid}.mp4"
     gh("release", "download", QUEUE_TAG, "-p", f"{sid}.mp4", "-D", str(w), "--clobber")
-    if ((meta.get('window') or {}).get('layout') != 'safe-rows-v1'
+    if ((meta.get('window') or {}).get('selection') != 'complete-climax-reaction-v2'
+            or (meta.get('window') or {}).get('layout') != 'safe-rows-v1'
             or not production_meta_current(meta, short_video)
-            or not 56.9 <= media_seconds(short_video) <= 63.2):
+            or not 7.9 <= media_seconds(short_video) <= 59.2):
         # Recut only from the verified, current full, never from a piano-bearing master.
         from drama_auto_short import make_short
         source = meta["source_episode"]
@@ -405,8 +435,8 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
             raise SystemExit(f"{sid}: no verified current full for Short recut; not uploading.")
         meta["window"] = make_short(script, EN.public_eps_number(source, cfg=cfg, pub=pub),
                                     full, marks, short_video)
-        if not 56.9 <= media_seconds(short_video) <= 63.2:
-            raise SystemExit(f"{sid}: hasil potongan belum mendekati satu menit.")
+        if not 7.9 <= media_seconds(short_video) <= 59.2:
+            raise SystemExit(f"{sid}: potongan klimaks tidak sesuai durasi aman.")
         meta.update(Score.stamp(short_video))
     mp = w / f"{sid}.meta.json"
     mp.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
@@ -759,4 +789,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
