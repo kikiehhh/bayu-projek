@@ -38,6 +38,10 @@ def gemini_key_names(preferred=(), disabled=()) -> list[str]:
     """Use only runner-present keys, distinct by value, with priority-aware fallback."""
     primary = _preferred(preferred)
     disabled = {k.strip() for k in disabled if isinstance(k, str)}
+    # Reserve accounts remain untouched by routine jobs, even through overflow.
+    if os.getenv("DRAMA_GEMINI_USE_RESERVE","").strip().lower()!="true":
+        disabled.update(_preferred(os.getenv("DRAMA_GEMINI_RESERVED_KEYS","").split(",")))
+
     disabled_values = {os.environ.get(k, "").strip() for k in disabled} - {""}
     found = {k: v.strip() for k, v in os.environ.items()
              if _PAT.fullmatch(k) and k not in disabled and v.strip() and v.strip() not in disabled_values}
@@ -132,3 +136,4 @@ def mark_exhausted(model, keyvar, now=None, delay=None):
         COOLDOWN.write_text(_json.dumps(d, indent=1, sort_keys=True))
     except OSError:
         pass
+
