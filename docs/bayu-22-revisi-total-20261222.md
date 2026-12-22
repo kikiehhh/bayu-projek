@@ -3,7 +3,7 @@
 Draf revisi total untuk review, bukan file siap tayang. Jangan gunakan MP4 lama atau mengaktifkan rilis otomatis. 42 dialog; rekam suara karakter yang konsisten. Tes durasi, gerak, pintu, latar dan seluruh dialog sebelum render final.
 
 ## 1. CABANG KIRI DARI TANGGA DARURAT
-Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki pegang gagang dan menutup pelan; Bayu menyapu ubin dengan HP. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.
+Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju kiri, tersengal lalu berhenti di pintu tangga darurat. Dua lompatan menjauh di luar bingkai. Suzuki berdiri di dekat pintu, tangannya terlihat meraih gagang, menutup daun pintu dari posisi yang sama, lalu melepaskan gagang; Bayu menyapu ubin dengan HP. Tidak ada gerak pintu sendiri atau potongan sebelum aksi selesai. Mereka tidak melihat Nicol atau Iqbal, dan tidak kembali ke simpang yang dijaga Pocong.
 
 - Bayu: Mas, tunggu. Gue nggak lihat Bang Nicol sama Iqbal. Tadi mereka lari ke mana?
 - Suzuki: Entah, Cong. Engkok cuma lihat Bâ’na di depan. Jangan balik sebelum bunyi lompatannya jauh.
@@ -13,7 +13,7 @@ Sambung dari akhir Bayu 21. Bayu dan Suzuki masuk dari sisi kanan layar menuju k
 - Suzuki: Nah, ada papan laundry di sebelah kiri. Kita coba lewat situ. Jangan jauh dari engkok.
 
 ## 2. LORONG LAUNDRY, PINTU PERTAMA
-Satu set lorong samping, latar dan lantai bergerak mengikuti langkah ke kiri. Keduanya melihat papan laundry; Suzuki berhenti pada pintu bergagang kuning. Bayu menyorot gagang, Suzuki meraih dan membuka pintu. Ruang penyimpanan terlihat kosong dari ambang; Suzuki menutup daun pintu sebelum lanjut.
+Satu set lorong samping, latar dan lantai bergerak mengikuti langkah ke kiri. Keduanya melihat papan laundry; Suzuki berhenti pada pintu bergagang kuning. Bayu menyorot gagang; tangan Suzuki terlihat benar-benar mencapai gagang lalu daun pintu bergerak pada engsel saat ia membukanya. Ruang penyimpanan terlihat kosong dari ambang; Suzuki menutup daun pintu sebelum lanjut.
 
 - Bayu: Tulisan di atasnya laundry, Mas. Ada pintu kuning di depan kita. Kita cek dari sini dulu.
 - Suzuki: Sorot gagang pintunya. Biar engkok buka. Kalau ada apa-apa, kita bisa langsung mundur.
@@ -23,7 +23,7 @@ Satu set lorong samping, latar dan lantai bergerak mengikuti langkah ke kiri. Ke
 - Suzuki: Kita ikuti jejaknya. Jangan sampai menginjak lantai basah itu.
 
 ## 3. PINTU KEDUA, BANGSAL
-Masih lorong yang sama. Kamera tetap; mereka lanjut ke pintu kedua mengikuti tapak kecil. Suzuki buka pintu di dinding dari sisi lorong. Beri satu jeda melihat ranjang, lalu keduanya melewati ambang. Potong ke dalam bangsal hanya setelah mereka masuk; pencahayaan tetap gelap.
+Masih lorong yang sama. Kamera tetap; mereka lanjut ke pintu kedua mengikuti tapak kecil. Suzuki berdiri di depan pintu di dinding, tangan terlihat menyentuh gagang, lalu membuka daun pintu dari sisi lorong. Beri satu jeda melihat ranjang, lalu keduanya melewati ambang. Potong ke dalam bangsal hanya setelah mereka masuk; pencahayaan tetap gelap.
 
 - Bayu: Jejaknya berhenti tepat di sini. Mas, pintu yang ini agak kebuka.
 - Suzuki: Jangan langsung dorong. Sorot celahnya dulu, Cong.
@@ -33,9 +33,9 @@ Masih lorong yang sama. Kamera tetap; mereka lanjut ke pintu kedua mengikuti tap
 - Suzuki: Bisa jadi anak kecil. Tapi jangan disimpulkan dulu sebelum kita lihat sendiri.
 
 ## 4. DI DALAM BANGSAL
-Posisi mereka tetap dekat pintu. Senter Bayu menyorot bawah ranjang. Tuyul putih tampak sebentar dekat kaki ranjang, tidak ada tulisan layar penuh atau hentakan keras. Saat Suzuki meraba saku, kunci angkot berbunyi; Tuyul menoleh ke bunyi lalu lari keluar dari sisi jauh ranjang. Kunci tidak hilang, tidak ada perubahan lokasi mendadak.
+Posisi mereka tetap dekat pintu. Keduanya tetap berdiri. Suzuki menyorot sisi ranjang dari posisi yang sama; Bayu melihat Tuyul putih sejenak, dengan ukuran anak kecil yang wajar, berdiri di samping kaki ranjang, tidak ada tulisan layar penuh atau hentakan keras. Saat Suzuki meraba saku, kunci angkot berbunyi; Tuyul menoleh ke bunyi lalu lari keluar dari sisi jauh ranjang. Kunci tidak hilang, tidak ada perubahan lokasi mendadak.
 
-- Bayu: Mas, jangan gerak dulu. Lihat bawah ranjang. Itu ada kepala kecil.
+- Bayu: Mas, jangan gerak dulu. Lihat di samping ranjang. Ada anak kecil berdiri di situ!
 - Suzuki: Eh... Cong. Kok dia lihat ke engkok? Engkok nggak bawa apa-apa, lho.
 - Bayu: Kunci angkot Mas bunyi dari kantong. Pantes dia nengok.
 - Suzuki: Waduh, engkok bawa kunci, bukan dagangan mainan. Bentar, engkok pegang biar nggak berisik.
@@ -74,5 +74,8 @@ Bayu mengetuk sekali di kusen, menurunkan tangan. Bunyi dua ketukan cepat dan sa
 
 ## Gerak hantu dan lari — arahan Bos, 22 Desember
 Ketika hantu muncul atau berlari, siluet tubuhnya harus terlihat utuh selama gerak yang penting, pada ukuran wajar dan arah yang terbaca. Senter menyapu hantu dan jalur secara lokal; jangan menaikkan cahaya gedung atau membuat hantu setitik kecil. Tunjukkan penyebab reaksi, arah gerak hantu, lalu langkah/reaksi tokoh dalam satu rangkaian samping. Kamera tetap; latar panjang bergeser saat tokoh jalan atau lari. Pertahankan posisi kaki dalam lantai, tanpa teleportasi atau tubuh tembus benda. Jangan potong tepat saat gerak penting dimulai.
-- Bayu 22: Tuyul putih terlihat dari senter dekat kaki ranjang, menoleh ke bunyi kunci Suzuki dan benar-benar terlihat bergerak di sisi ranjang sebelum hilang dari pandangan. Jangan tambahkan adegan kejar-kejaran baru atau Pocong kedua.
+- Bayu 22: Tuyul putih terlihat utuh sesaat dalam sorot senter di samping ranjang, tanpa tokoh jongkok atau tangan kecil mendadak muncul. Ia menoleh ke bunyi kunci Suzuki dan benar-benar terlihat bergerak di sisi ranjang sebelum hilang dari pandangan. Jangan tambahkan adegan kejar-kejaran baru atau Pocong kedua.
 - Bayu 23: Kuntilanak yang lewat menuju lobi harus benar-benar terlihat bergerak di layar; Sundel Bolong Merah tetap terlihat menjaga loker seperti alur. Jika ada lari atau kejar-kejaran, tampilkan hantu dan tokoh serta arah mereka dengan jelas; jangan mengubah peristiwa bersama Nicol. QA dari video test, bukan hanya arahan teks.
+
+## Kontak objek dan latar kontinu — koreksi Bos, 22 Des 13.50 WITA
+Gunakan satu background laundry panjang tetap untuk seluruh adegan lorong; posisi pintu, kusen, panah, stiker dan lantai konsisten. Hanya masuk interior bangsal jika tubuh tokoh benar-benar melewati ambang. Semua pintu terlihat secara fisik: berhenti di depan, arahkan senter, tangan menyentuh gagang pada ukuran wajar, daun pintu berputar di engsel, baru respons/masuk, tutup jika di naskah. Jangan pakai potongan yang menyembunyikan kontak atau pintu bergerak sendiri. Jika pose jongkok tidak bisa dibuat dengan meyakinkan, jangan pakai: Bayu dan Suzuki berdiri sambil melihat Tuyul di samping ranjang, terkena senter sesaat, menoleh lalu lari menyamping dengan arah jelas. Sesuaikan dialog dengan aksi yang benar-benar terlihat; cek hasil render bukan hanya teks.
