@@ -66,3 +66,21 @@ edit("drama_yt.py",'                if _arc_torch_left(S,ident,t):\n            
                     if w.get("map")=="hospital" and w.get("location")=="east" and ident=="iqbal":
                         st["senter_angle_deg"]=180+math.degrees(.62)''')
 edit("drama_rig.py",'_paste_rot(frame, p[0], p[1], 180 if prop=="senter_left" else 0, S(hx, hy - 0.8))','_paste_rot(frame, p[0], p[1], st.get("senter_angle_deg",180 if prop=="senter_left" else 0), S(hx, hy - 0.8))')
+# The solitary authored Sundel apparition is viewed by the same flashlight.
+# Lift the physical lamp/beam so the face, not only the dress, is visible.
+edit("drama_yt.py",'def _arc_torch_left(S,cid,t=None):','''def _east_sundel_reveal(S,cid,t):
+    world=S.get("world") or {}
+    return (world.get("map")=="hospital" and world.get("location")=="east" and cid=="iqbal"
+            and any(f["kind"]=="ghost" and (f.get("p") or {}).get("variant")=="sundel_bolong_merah"
+                    and f["t0"]<=t<f["t1"] for f in S.get("fx",[])))
+
+
+def _arc_torch_left(S,cid,t=None):''')
+edit("drama_yt.py",'        hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom','''        sundel_reveal=torch and _east_sundel_reveal(S,cue["target"],t)
+        if sundel_reveal:theta=-.24
+        hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom''')
+edit("drama_yt.py",'        reach = (2240 if long_torch else (1570 if torch else 780)) * zoom','''        if sundel_reveal:spread=.66
+        reach = (2240 if long_torch else (1570 if torch else 780)) * zoom''')
+edit("drama_yt.py",'        for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):', '''        if (S.get("outage_lights") or {}).get(ident)=="torch" and _east_sundel_reveal(S,ident,t):
+            st["senter_angle_deg"]=math.degrees(.24)
+        for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):''')
