@@ -478,6 +478,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
     windows = scene_windows(ep, marks, duration)
     action_samples = {}
     precise_sidehall=any(sc.get("side_hall") for sc in ep.get("scenes") or [])
+    precise_ep25 = epid == "ep25"
     if precise_sidehall:
         try:
             rows=marks["scenes"]
@@ -509,6 +510,51 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             windows=exact
         except (ValueError,TypeError,KeyError) as exc:
             report.update(status="deferred",ok=False,detail=f"exact side corridor review requires real compiled action marks: {exc}")
+            return report
+    elif precise_ep25:
+        # ep25 has title/transition gaps outside compiled acted scenes.
+        # Use actual scene bounds and add phases of the final paired walk in sc4.
+        # Preserve normal samples and all blocking judgments; missing evidence defers.
+        try:
+            rows = marks["scenes"]
+            bounds = {row["si"]: row for row in rows}
+            if len(bounds) != len(rows) or set(bounds) != {row[0] for row in windows}:
+                raise ValueError("incomplete exact ep25 timeline")
+            exact = []
+            previous = 0.0
+            line_index = 0
+            spoken = marks["lines"]
+            for si, _, _, sc, _ in windows:
+                row = bounds[si]
+                a, b = float(row["t0"]), float(row["t1"])
+                if not 0 <= previous <= a < b <= duration + .2:
+                    raise ValueError("invalid exact ep25 scene bounds")
+                previous = b
+                n = len(sc.get("lines") or [])
+                speech = spoken[line_index:line_index+n]
+                if len(speech) != n or any(not a-.05 <= float(l["t0"]) < float(l["t1"]) <= b+.05 for l in speech):
+                    raise ValueError("ep25 dialogue outside scene")
+                line_index += n
+                exact.append((si, a, min(b, duration), sc, float(speech[-1]["t1"]) if speech else None))
+                # Speaker-first selection can miss the last dialogue and scene tail.
+                end = min(b, duration)
+                action_samples[si] = [round(a + (end-a)*.94, 3)]
+                if speech:
+                    action_samples[si].append(round((float(speech[-1]["t0"])+float(speech[-1]["t1"]))/2, 3))
+                if si == 4:
+                    after = sc["lines"][-1].get("after") or []
+                    if len(after) != 1 or after[0].get("do") != "walk_pair" or after[0].get("direction") != "left":
+                        raise ValueError("ep25 final paired walk not found")
+                    span = float(after[0]["dur"])
+                    start = b - span
+                    if not a < float(speech[-1]["t1"]) <= start < b or start-float(speech[-1]["t1"]) > 1:
+                        raise ValueError("ep25 walk is not bounded by dialogue and scene end")
+                    action_samples[si].extend(round(start + span*f, 3) for f in (.10,.30,.50,.70,.90))
+            if line_index != len(spoken) or 4 not in action_samples:
+                raise ValueError("missing ep25 dialogue or walk samples")
+            windows = exact
+        except (ValueError, TypeError, KeyError, IndexError, ZeroDivisionError) as exc:
+            report.update(status="deferred", ok=False, detail=f"exact ep25 action review requires valid scene marks: {exc}")
             return report
     elif epid == "ep23_fixed":
         # Exact compiled scene boundaries prevent the adjacent dialogue card
@@ -558,8 +604,8 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 times += [round(t0 + (t1 - t0) * f, 3) for f in (.23, .38, .58, .77)]
             times = sorted(set(times + action_samples.get(si, [])))
             sheet = work / f"scene_{si:02d}.jpg"
-            if not contact_sheet(mp4, times, sheet, width=1536 if precise_sidehall else 960):
-                if precise_sidehall:
+            if not contact_sheet(mp4, times, sheet, width=1536 if (precise_sidehall or precise_ep25) else 960):
+                if precise_sidehall or precise_ep25:
                     report.update(status="deferred",ok=False,detail=f"could not sample exact action frames for scene {si}")
                     return report
                 report["issues"].append(dict(si=si, severity="warn", kind="other",
@@ -589,7 +635,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 issues.append(it)
             # Exact action samples are present; never downgrade a real mismatch merely
             # because the source staged the action, particularly doors and props.
-            if not precise_sidehall:
+            if not (precise_sidehall or precise_ep25):
                 issues = soften_staged_false_positives(sc, issues)
             for it in issues:
                 report["issues"].append(it)
