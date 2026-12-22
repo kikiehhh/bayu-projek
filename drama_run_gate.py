@@ -106,7 +106,7 @@ def _key_chase_stop(sc, scene, nxt):
         cameo=[i for i,b in enumerate(beats) if b[0]=="fx" and b[1]=="angkot_window" and b[4].get("label")=="honde-west-glass"]
         bass=[i for i,b in enumerate(beats) if b==("sfx","honde_bass_window")]
         # Compiled beats may be lists as well as tuples.
-        bass=[i for i,b in enumerate(beats) if b[0]=="sfx" and b[1]=="honde_bass_window"]
+        bass=[i for i,b in enumerate(beats) if b[0]=="sfx" and b[1] in ("honde_bass_window","honde_bass_vocal")]
         first_run=next((i for i,b in enumerate(beats) if b[0]=="run"),-1)
         if len(cameo)!=1 or len(bass)!=1 or not cameo[0]<bass[0]<first_run:return False
         if not chase[0][4].get("honde_cameo"):return False
