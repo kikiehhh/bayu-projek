@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v9-bayu22-three-lockers-second-honde",
+  "story_revision": "rescue-crossover-v10-bayu22-search-and-payoff",
   "events": [],
   "memory": [],
   "facts": [],
@@ -487,7 +487,7 @@
         "end_offset": 2650,
         "tired_search": true
       },
-      "action": "Sesudah kejar pertama, Suzuki terengah-engah lalu menoleh mencari Tuyul. Bayu mengajak mencari pelan-pelan. Mereka berjalan di lorong yang sama sampai loker ketiga. Bayu menyorot gagangnya, Suzuki membuka daun loker ketiga, bagian dalam kosong; tutup kembali dan lanjut melihat ke ujung kanan. Tuyul belum terlihat, masih membawa satu kunci itu.",
+      "action": "Sesudah kejar pertama, Suzuki terengah-engah lalu menoleh mencari Tuyul. Bayu mengajak mencari pelan-pelan. Mereka berjalan di lorong yang sama sampai loker ketiga. Bayu menyorot gagangnya, Suzuki membuka daun loker ketiga, bagian dalam kosong; tutup kembali dan lanjut melihat ke ujung kanan. Tuyul belum terlihat, masih membawa satu kunci itu. Mereka memperhatikan lantai basah di dekat brankar; bunyi kunci di ujung lorong memicu pengejaran kedua.",
       "lines": [
         {
           "who": "suzuki",
@@ -511,6 +511,28 @@
         },
         {
           "who": "bayu",
+          "text": "Mas, hati-hati. Di dekat brankar ada genangan. Kita pelan-pelan dulu, jangan sampai kepleset.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "emo": "worried",
+          "gesture": "point_r",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Kecil begitu, larinya kenceng juga. Engkok sampai ngos-ngosan, Cong.",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
           "text": "Tadi lari ke kanan, Mas. Coba kita cari pelan-pelan.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "emo": "worried",
@@ -525,7 +547,7 @@
               "who": "bayu",
               "direction": "right",
               "distance": 350,
-              "dur": 2.8,
+              "dur": 4.3,
               "emo": "worried",
               "with": [
                 "suzuki"
@@ -560,6 +582,35 @@
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Ssst, Mas. Dengar? Ada bunyi kunci lagi dari ujung sana, bukan dari dalam loker.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "emo": "worried",
+          "gesture": "point_r",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "wait",
+              "dur": 1.3,
+              "sfx": "rattle"
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Itu bunyi kunci engkok, Cong. Kali ini jangan sampai dia lepas lagi. Bâ’na ikut engkok!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "emo": "scared",
+          "gesture": "point_r",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -684,6 +735,39 @@
         },
         {
           "who": "bayu",
+          "text": "Tadi kita kejar susah banget, Mas. Eh, begitu denger musik Honde, dia malah nabrak tembok.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "emo": "normal",
+          "gesture": "explain",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Hadeh, engkok kalah sama suara angkot, Cong! Untung dia jatuhin kuncinya di baki, bukan dibawa kabur lagi.",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "emo": "normal",
+          "gesture": "explain",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Sekarang simpan yang bener, Mas. Jangan digantung lagi di celana. Nanti dicolong lagi.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "emo": "worried",
+          "gesture": "explain",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
           "text": "Udah, Mas, nggak usah dikejar lagi. Yang penting kuncinya balik. Kita masih harus cari Udin.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
@@ -725,7 +809,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Suzuki mengenali angkot Honde yang tadi lewat di balik kaca, tanpa bertemu. Kunci yang terlepas saat Tuyul menabrak tembok terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kembali ke cabang kiri.",
+      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Suzuki mengenali angkot Honde yang tadi lewat di balik kaca, tanpa bertemu. Kunci yang terlepas saat Tuyul menabrak tembok terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kembali ke cabang kiri. Setelah mengambil kunci, mereka menanggapi kejadian Honde dan memperingatkan agar kunci tidak kembali digantung di celana, lalu menyimpan di resleting.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -759,7 +843,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, loker tadi sudah kita cek. Kita lanjut ke sebelah sini.",
+          "text": "Mas, di ujung sini mentok. Kita balik melewati loker yang tadi, terus ambil cabang kiri.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -770,7 +854,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Iya, Cong. Jangan ulang jalan yang sudah kita lewati.",
+          "text": "Iya, Cong. Lewati saja loker yang sudah diperiksa; nggak perlu dibuka lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -780,7 +864,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati loker yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul.",
+      "action": "Keduanya berbalik menuju kiri dari baki yang tetap di ujung kanan. Berjalan menyusuri lorong panjang melewati loker yang sudah diperiksa, kamera ikut bergeser kontinu. Tidak kembali mengejar Tuyul. Mereka sadar ujung kanan buntu, kembali melewati loker yang sama menuju cabang kiri tanpa memeriksanya ulang.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -805,7 +889,7 @@
           "who": "bayu",
           "direction": "left",
           "distance": 350,
-          "dur": 5,
+          "dur": 5.0,
           "emo": "worried",
           "with": [
             "suzuki"
@@ -895,7 +979,7 @@
           "who": "bayu",
           "direction": "left",
           "distance": 350,
-          "dur": 4.2,
+          "dur": 5.0,
           "emo": "worried",
           "with": [
             "suzuki"
@@ -1125,7 +1209,7 @@
   ],
   "short": {
     "scene": 4,
-    "from_line": 2,
+    "from_line": 4,
     "payoff_scene": 6,
     "payoff_line": 3,
     "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
