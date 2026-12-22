@@ -107,6 +107,77 @@
         },
         "komplek_map": {
           "set": "komplek_map"
+        },
+        "jalan_master": {
+          "set": "kenari_jalan_master",
+          "strip": "jalan",
+          "width": 8000,
+          "landmarks": [
+            {
+              "to": "warung",
+              "label": "WARUNG BU NINGSIH",
+              "x": 1420
+            },
+            {
+              "to": "pos_ronda",
+              "label": "POS RONDA RT 05",
+              "x": 3770
+            },
+            {
+              "to": "gang",
+              "label": "PINTU MASUK GANG",
+              "x": 4560
+            },
+            {
+              "to": "wc_umum",
+              "label": "WC UMUM",
+              "x": 6800
+            }
+          ],
+          "note": "Sisi samping berkesinambungan; landmark merujuk lokasi lama. Kamera offset eksplisit; kendaraan hanya dari layer dinamis, bukan latar."
+        },
+        "teras_master": {
+          "set": "kenari_teras_master",
+          "strip": "teras",
+          "width": 12000,
+          "landmarks": [
+            {
+              "to": "rumah_bayu",
+              "label": "RUMAH BAYU",
+              "x": 1000
+            },
+            {
+              "to": "rumah_udin",
+              "label": "RUMAH UDIN",
+              "x": 3000
+            },
+            {
+              "to": "rumah_suzuki",
+              "label": "RUMAH MAS SUZUKI",
+              "x": 5000
+            },
+            {
+              "to": "rumah_darmi",
+              "label": "KOS DARMI",
+              "x": 7000
+            },
+            {
+              "to": "rumah_pak_rt",
+              "label": "RUMAH PAK RT",
+              "x": 9000
+            },
+            {
+              "to": "rumah_bu_yati",
+              "label": "RUMAH BU YATI",
+              "x": 11000
+            },
+            {
+              "to": "tangga",
+              "label": "TANGGA KE GANG",
+              "x": 6000
+            }
+          ],
+          "note": "Sisi samping berkesinambungan; landmark merujuk lokasi lama. Kamera offset eksplisit; kendaraan hanya dari layer dinamis, bukan latar."
         }
       },
       "links": [
@@ -237,6 +308,54 @@
         [
           "jalan_angkot",
           "warung_kopi"
+        ],
+        [
+          "jalan_master",
+          "jalan_angkot"
+        ],
+        [
+          "jalan_master",
+          "warung"
+        ],
+        [
+          "jalan_master",
+          "pos_ronda"
+        ],
+        [
+          "jalan_master",
+          "gang"
+        ],
+        [
+          "jalan_master",
+          "wc_umum"
+        ],
+        [
+          "teras_master",
+          "tangga"
+        ],
+        [
+          "teras_master",
+          "rumah_bayu"
+        ],
+        [
+          "teras_master",
+          "rumah_udin"
+        ],
+        [
+          "teras_master",
+          "rumah_suzuki"
+        ],
+        [
+          "teras_master",
+          "rumah_darmi"
+        ],
+        [
+          "teras_master",
+          "rumah_pak_rt"
+        ],
+        [
+          "teras_master",
+          "rumah_bu_yati"
         ]
       ]
     },
@@ -328,6 +447,100 @@
         },
         "morgue": {
           "set": "rs_kamar_mayat"
+        },
+        "stock": {
+          "set": "rs_lorong_cadangan",
+          "strip": "stock",
+          "width": 9200,
+          "doors": [
+            {
+              "x": 90,
+              "label": "KEMBALI KE LOBI",
+              "to": "lobby"
+            },
+            {
+              "x": 920,
+              "label": "IGD",
+              "to": "igd"
+            },
+            {
+              "x": 1840,
+              "label": "RUANG SUSTER",
+              "to": "suster"
+            },
+            {
+              "x": 2760,
+              "label": "RUANG PASIEN",
+              "to": "pasien"
+            },
+            {
+              "x": 3680,
+              "label": "RUANG OPERASI",
+              "to": "operasi"
+            },
+            {
+              "x": 4600,
+              "label": "FARMASI",
+              "to": "farmasi"
+            },
+            {
+              "x": 5520,
+              "label": "LABORATORIUM",
+              "to": "laboratorium"
+            },
+            {
+              "x": 6440,
+              "label": "RADIOLOGI",
+              "to": "radiologi"
+            },
+            {
+              "x": 7360,
+              "label": "RUANG STAF",
+              "to": "staf"
+            },
+            {
+              "x": 8280,
+              "label": "GUDANG MEDIS",
+              "to": "gudang_medis"
+            }
+          ],
+          "note": "Sayap cadangan terpisah dari loop Udin. Akses dari papan IGD di lobi, tidak memindah pintu lama."
+        },
+        "igd": {
+          "set": "rs_igd",
+          "note": "Stok IGD. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "suster": {
+          "set": "rs_ruang_suster",
+          "note": "Stok RUANG SUSTER. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "pasien": {
+          "set": "rs_ruang_pasien",
+          "note": "Stok RUANG PASIEN. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "operasi": {
+          "set": "rs_ruang_operasi",
+          "note": "Stok RUANG OPERASI. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "farmasi": {
+          "set": "rs_farmasi",
+          "note": "Stok FARMASI. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "laboratorium": {
+          "set": "rs_laboratorium",
+          "note": "Stok LABORATORIUM. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "radiologi": {
+          "set": "rs_radiologi",
+          "note": "Stok RADIOLOGI. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "staf": {
+          "set": "rs_ruang_staf",
+          "note": "Stok RUANG STAF. Akses dari satu pintu tetap di sayap cadangan."
+        },
+        "gudang_medis": {
+          "set": "rs_gudang_medis",
+          "note": "Stok GUDANG MEDIS. Akses dari satu pintu tetap di sayap cadangan."
         }
       },
       "links": [
@@ -374,6 +587,46 @@
         [
           "morgue_store",
           "morgue"
+        ],
+        [
+          "lobby",
+          "stock"
+        ],
+        [
+          "stock",
+          "igd"
+        ],
+        [
+          "stock",
+          "suster"
+        ],
+        [
+          "stock",
+          "pasien"
+        ],
+        [
+          "stock",
+          "operasi"
+        ],
+        [
+          "stock",
+          "farmasi"
+        ],
+        [
+          "stock",
+          "laboratorium"
+        ],
+        [
+          "stock",
+          "radiologi"
+        ],
+        [
+          "stock",
+          "staf"
+        ],
+        [
+          "stock",
+          "gudang_medis"
         ]
       ],
       "loop": [
@@ -385,7 +638,8 @@
       ],
       "orientation": {
         "west": "walk left from lobby; x decreases toward Gudang Jenazah",
-        "east": "walk right from lobby; x increases toward Gudang Jenazah"
+        "east": "walk right from lobby; x increases toward Gudang Jenazah",
+        "stock": "walk right from lobby; x increases from IGD to Gudang Medis; return left to lobby"
       },
       "blackout": true
     },
