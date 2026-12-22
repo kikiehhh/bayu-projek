@@ -40,12 +40,12 @@ def tear(cv,ex,ey,expr):
     cv.line([(ex-.91,ey+5.25),(ex-.9,ey+6.35)],(222,251,252),.35)
 
 # Adult spirits use the same silhouette height as adult cast at the same camera depth.
-# Preserve floor anchors. Tuyul is a little shorter than the Ara rig, not a miniature.
+# Preserve floor anchors. Tuyul is substantially shorter than Ara.
 _ADULT_BOUNDS = {"pocong": (30, 418), "pocong_merah": (30, 418),
                  "kuntilanak": (54, 429), "sundel_bolong_merah": (63, 425)}
 _ADULT_WORLD_HEIGHT = 620.0
 _TUYUL_BOUNDS = (74, 347)
-_TUYUL_WORLD_HEIGHT = 445.0
+_TUYUL_WORLD_HEIGHT = 190.0
 
 def key_ring(draw, x, y, scale=1.0):
     """Readable metal ring and two teeth on a small keychain, anchored to its holder."""
@@ -56,7 +56,7 @@ def key_ring(draw, x, y, scale=1.0):
     draw.line([pt(-5,11),pt(-14,45),pt(-5,45),pt(-5,38)], fill=brass, width=max(2,round(6*s)))
     draw.line([pt(7,12),pt(19,38),pt(12,43),pt(10,36)], fill=gleam, width=max(2,round(6*s)))
 
-def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1):
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1,run_distance=None,taunt=False,inline_key=True):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -79,29 +79,41 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
         bob=abs(bob)*-30
     elif variant=="tuyul":
         if key_run:
-            stride=math.sin(t*15)*32
-            # Two full bent legs and planted feet, not tiny dangling sticks.
-            # One foot lifts while the other remains at the floor.
-            for sign,hip in ((1,132),(-1,199)):
-                lift=24*max(0., sign*math.sin(t*15))
-                knee=(int(hip+sign*stride*.65),318-int(lift*.5))
-                foot=(int(hip+sign*stride),358-int(lift))
-                d.line([(hip,278),knee,foot],fill=ink,width=28)
-                d.line([(hip,278),knee,foot],fill=(169,174,158),width=17)
-                d.ellipse((foot[0]-13,foot[1]-9,foot[0]+20,foot[1]+9),fill=(169,174,158),outline=ink,width=5)
-            d.line([(109,221),(86,245),(int(66-stride*.4),226)],fill=ink,width=22)
-            d.line([(109,221),(86,245),(int(66-stride*.4),226)],fill=(177,183,169),width=13)
-            d.line([(222,215),(244,239),(258,226)],fill=ink,width=25)
-            d.line([(222,215),(244,239),(258,226)],fill=(177,183,169),width=15)
-            ellipse((246,214,270,237),fill=(177,183,169),outline=ink,width=4)
-            if carry_keys:
-                key_ring(d, 263, 236, .80)
+            # Each full stride comes from actual world travel, not wall-clock time.
+            # One foot is always planted; reverse only when explicitly facing during the tease.
+            phase=(float(run_distance)/105.0*math.tau if run_distance is not None else t*15)
+            if taunt:phase=0.
+            for sign,hip in ((-1,153),(1,183)):
+                leg_phase=phase+(math.pi if sign<0 else 0.)
+                swing=math.sin(leg_phase)
+                lift=0. if taunt else 30*max(0.,swing)
+                step_x=(sign*19 if taunt else 41*math.cos(leg_phase))
+                knee=(int(hip+step_x*.62+(12 if lift else 0)),315-int(lift*.38))
+                foot=(int(hip+step_x),358-int(lift))
+                d.line([(hip,278),knee,foot],fill=ink,width=25)
+                d.line([(hip,278),knee,foot],fill=(143,150,137) if sign<0 else (172,177,161),width=16)
+                d.ellipse((foot[0]-10,foot[1]-8,foot[0]+19,foot[1]+8),fill=(169,174,158),outline=ink,width=4)
+            swing=0. if taunt else math.sin(phase)*24
+            d.line([(109,221),(92,245),(int(82-swing),230)],fill=ink,width=22)
+            d.line([(109,221),(92,245),(int(82-swing),230)],fill=(177,183,169),width=13)
+            key_y=167 if taunt else 221
+            elbow_y=188 if taunt else 239
+            d.line([(222,215),(242,elbow_y),(258,key_y)],fill=ink,width=25)
+            d.line([(222,215),(242,elbow_y),(258,key_y)],fill=(177,183,169),width=15)
+            ellipse((246,key_y-12,270,key_y+12),fill=(177,183,169),outline=ink,width=4)
+            if carry_keys and inline_key:
+                key_ring(d,263,key_y+10,.80)
         ellipse((102,198,235,290 if key_run else 338),fill=(174,180,162) if key_run else (114,131,94),outline=ink,width=7)
         ellipse((79,74,261,234),fill=(186,193,181) if key_run else (167,178,127),outline=ink,width=8)
         for x in (112,197):
             ellipse((x,145,x+30,177),fill=(225,229,214) if key_run else (208,225,172),outline=ink,width=5)
             ellipse((x+11,150,x+24,171),fill=(100,19,24) if key_run else ink)
-        if key_run:
+        if key_run and taunt:
+            # Raised eyebrows and grin make the stolen-key joke visible without dialogue.
+            d.line([(111,143),(139,137)],fill=ink,width=5)
+            d.line([(198,137),(227,143)],fill=ink,width=5)
+            d.arc((132,184,214,219),5,174,fill=ink,width=7)
+        elif key_run:
             d.line([(112,141),(142,149)],fill=ink,width=5)
             d.line([(197,149),(227,141)],fill=ink,width=5)
             d.arc((139,199,205,223),190,345,fill=ink,width=5)
@@ -134,7 +146,7 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
         d.line((187,130,197,131),fill=(226,198,168),width=4)
         bob=bob*8
     if authored_size is not None:
-        top, bottom = _TUYUL_BOUNDS if variant == "tuyul" else _ADULT_BOUNDS[variant]
+        top, bottom = ((74,367) if key_run else _TUYUL_BOUNDS) if variant == "tuyul" else _ADULT_BOUNDS[variant]
         world_height = _TUYUL_WORLD_HEIGHT if variant == "tuyul" else _ADULT_WORLD_HEIGHT
         authored = max(.2, float(authored_size))
         # scale entered as authored * camera * .9; preserve depth without miniature adults.
@@ -159,7 +171,7 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
         if bounds:
             top = round(ground_y - bounds[3])
     if key_run and key_anchor_out is not None:
-        key_anchor_out.update(x=left+(340-263 if key_direction<0 else 263)*k,y=top+236*k,scale=k*.8)
+        key_anchor_out.update(x=left+(340-263 if key_direction<0 else 263)*k,y=top+(177 if taunt else 231)*k,scale=k*.8)
     frame.paste(im,(left,top),im)
     return True
 
