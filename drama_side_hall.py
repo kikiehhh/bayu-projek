@@ -47,7 +47,7 @@ def opening(u):
 
 def handle(door_x,u,offset):
     a=opening(u)
-    x=door_x + 184*cos(a*pi*.44)-offset
+    x=door_x + 184*cos(a*pi*.30)-offset
     y=HANDLE_Y
     return x,y
 
@@ -63,7 +63,7 @@ def door(frame,door_x,u,offset):
         d.polygon([(x+165,463),(x+169,474),(x+181,474),(x+172,481),(x+176,493),(x+165,486),(x+154,493),(x+158,481),(x+149,474),(x+161,474)],fill="#568fbb")
     else:
         for y in (420,530,640):d.line((x+20,y,x+DW-12,y),fill="#71817b",width=4)
-    right=x+DW*cos(a*pi*.44)
+    right=x+DW*cos(a*pi*.30)
     d.polygon([(x,TOP),(right,TOP+22*a),(right,BOTTOM-12*a),(x,BOTTOM)],fill="#66747a",outline="#262a2b",width=4)
     hx,hy=handle(door_x,u,offset)
     d.rectangle((hx-8,hy-5,hx+8,hy+5),fill="#ad8741",outline="#312c20",width=2)
