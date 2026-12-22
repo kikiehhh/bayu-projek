@@ -3,7 +3,7 @@ These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -
 from __future__ import annotations
 from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 
-SFX_OK = {"honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "tuyul_cit", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
+SFX_OK = {"honde_bass_vocal", "honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "tuyul_cit", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
@@ -134,7 +134,11 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                     if st.get("honde_cameo") is True:
                         if st.get("chase_phase")!="drop":raise ValueError("Honde only triggers second chase")
                         d["honde_cameo"]=True
-                        d["dur"]=clamp(st.get("dur",7.4),7.2,7.6,7.4)
+                        if st.get("honde_vocal") is True:
+                            d["honde_vocal"]=True
+                            d["dur"]=12.65
+                        else:
+                            d["dur"]=clamp(st.get("dur",7.4),7.2,7.6,7.4)
         if do == "caption":
             t = " ".join(str(st.get("text", "")).split())
             if len(t) > CAPTION_MAX:   # cut at a word boundary, never mid-word ("belas ka")
@@ -371,15 +375,17 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 if st.get("tease_then_run"):
                     ghost_params.update(tease_then_run=True,x1=2250)
                 if phase in ("escape","drop"):
-                    ghost_params.update(chase_phase=phase,key_rest_x=5185,key_rest_y=710)
+                    ghost_params.update(chase_phase=phase,key_rest_x=6585,key_rest_y=710)
                 if st.get("honde_cameo"):
                     ghost_params["honde_cameo"]=True
+                    if st.get("honde_vocal"):ghost_params["honde_lead"]=5.25
                 beats += [("cam","wide"),("sfx","rattle"),("fx","ghost",None,dur,ghost_params)]
                 current=occ if occ is not None else dict(pos)
                 if phase=="drop" and st.get("honde_cameo"):
+                    lead=5.25 if st.get("honde_vocal") else 0.
                     beats += [("wait",.28),
-                              ("fx","angkot_window",None,4.75,{"label":"honde-west-glass"}),
-                              ("sfx","honde_bass_window"),("wait",.85)]
+                              ("fx","angkot_window",None,4.75+lead,{"label":"honde-west-glass"}),
+                              ("sfx","honde_bass_vocal" if lead else "honde_bass_window"),("wait",.85+lead)]
                     for c in ("bayu","suzuki"):
                         beats.append(("set",c,dict(expr="shock",look="right")))
                     beats += [("wait",.62)]
@@ -405,7 +411,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                         beats.extend([("sfx","run_steps"),("wait",3.15),("sfx","boing"),("wait",span-3.15)])
                     else:
                         beats.extend([("sfx","run_steps"),("wait",span)])
-                elapsed=5.25 if phase=="drop" and st.get("honde_cameo") else 5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
+                elapsed=(5.25+(5.25 if st.get("honde_vocal") else 0.)) if phase=="drop" and st.get("honde_cameo") else 5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
                 beats.append(("wait",max(.1,dur-elapsed)))
                 i+=1
                 continue
