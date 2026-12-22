@@ -64,6 +64,15 @@ def run(ep,roster,cfg,out):
                             dist=math.dist(seen["suzuki"]["hand_l"],(1400,705))
                             if dist>42:raise RuntimeError(f"scene {idx}: key pickup misses tray {dist:.1f}px")
                             contact.append(round(dist,1))
+                from drama_master_door import bound,geometry
+                for fx in S["fx"]:
+                    if fx["kind"]=="inspection_door" and bound(fx) and fx["t0"]<=t<fx["t1"]:
+                        u=(t-fx["t0"])/(fx["t1"]-fx["t0"])
+                        if .20<=u<=.82:
+                            target=geometry(S,fx,t,Y.actor_x)[3]
+                            dist=math.dist(seen[fx["target"]]["hand_r"],target)
+                            if dist>40:raise RuntimeError(f"scene {idx}: master door free hand misses knob {dist:.1f}px")
+                            contact.append(round(dist,1))
                 frames.append((idx,t-t0,frame.resize((320,180))))
         if not frames:raise RuntimeError("no preview frames")
         montage=Image.new("RGB",(1280,200*((len(frames)+3)//4)))
