@@ -114,7 +114,7 @@ def make_short(ep: dict, epnum: int, mp4: Path, marks_path: Path, out: Path, log
     overlays = []
     styles = [(_wrap_hook(hook), 310, 94, "0xFFD646", 8),
               ((52, [f"{__import__('drama_series').info()['logo']} EPS. {epnum}",
-                     "Episode lengkap di channel!"]), 1430, 72, "white", 6)]
+                     "Episode 22 segera tayang!" if (ep.get("short") or {}).get("teaser") else "Episode lengkap di channel!"]), 1430, 72, "white", 6)]
     for (size, rows), y, step, color, border in styles:
         for row in rows:
             line = tdir / f"short_overlay_{len(overlays)}.txt"

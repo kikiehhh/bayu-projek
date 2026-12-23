@@ -749,12 +749,12 @@ def check_compiled(epc, Y, fps=4.0):
 # ------------------------------------------------------------------ (e) every SFX is acted out (BT-40, t705u)
 SFX_EXEMPT = {"quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "whoosh", "step", "crickets", "wind", "rain", "birds", "ambience", "traffic"}
 SFX_CLASS = {
-    "impact": {"thump", "crash", "hit", "bonk", "slap", "fall", "bump", "punch", "glass", "boom"},
+    "impact": {"tuyul_dbuk","thump", "crash", "hit", "bonk", "slap", "fall", "bump", "punch", "glass", "boom"},
     "vehicle": {"honde_bass_vocal", "honde_bass_window", "horn", "engine", "brake", "motor", "bike", "skid"},
     "phone": {"phone_off", "phone_on", "ring", "notif"},
     "snore": {"snore"},
     "ghost": {"scream_f", "ghost", "laugh_f", "ghost_reveal"},
-    "run": {"run_steps", "running"},
+    "run": {"run_steps", "running","tuyul_comedy_run","tuyul_comedy_run_short"},
     "music": {"record_scratch"},
     "water": {"spray", "splash", "faucet", "water"},
     "door": {"door", "knock", "creak"},

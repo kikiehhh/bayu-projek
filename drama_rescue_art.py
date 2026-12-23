@@ -56,7 +56,7 @@ def key_ring(draw, x, y, scale=1.0):
     draw.line([pt(-5,11),pt(-14,45),pt(-5,45),pt(-5,38)], fill=brass, width=max(2,round(6*s)))
     draw.line([pt(7,12),pt(19,38),pt(12,43),pt(10,36)], fill=gleam, width=max(2,round(6*s)))
 
-def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1,run_distance=None,taunt=False,startled=False,inline_key=True):
+def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,carry_keys=False,key_anchor_out=None,ground_y=None,key_direction=1,run_distance=None,taunt=False,startled=False,inline_key=True,speaking=0.):
     if variant not in VARIANTS:
         return False
     # Temporary sprite render for proper alpha over RGB or RGBA frames.
@@ -126,6 +126,9 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
             d.arc((139,199,205,223),190,345,fill=ink,width=5)
         else:
             d.arc((130,174,212,211),9,168,fill=ink,width=5)
+        if key_run and speaking>.07:
+            mouth_h=int(9+24*min(1.,speaking))
+            ellipse((149,197-mouth_h//2,193,197+mouth_h//2),fill=ink,outline=ink,width=4)
         poly([(106,277 if key_run else 294),(233,277 if key_run else 297),(217,293 if key_run else 347),(123,293 if key_run else 347)],fill=(65,72,76),outline=ink,width=5)
         bob=bob*4 if key_run else bob*7+24
     elif variant=="kuntilanak":

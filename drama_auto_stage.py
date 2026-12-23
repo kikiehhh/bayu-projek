@@ -131,6 +131,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                     d["key_chase"] = True
                     if st.get("tease_then_run") is True:d["tease_then_run"]=True
                     if st.get("chase_phase") in ("escape","drop"):d["chase_phase"]=st["chase_phase"]
+                    if st.get("comedy_escape") and st.get("chase_phase")=="escape":
+                        d.update(comedy_escape=True,dur=9.8)
+                    if st.get("comedy_drop") and st.get("chase_phase")=="drop":
+                        d["comedy_drop"]=True
                     if st.get("honde_cameo") is True:
                         if st.get("chase_phase")!="drop":raise ValueError("Honde only triggers second chase")
                         d["honde_cameo"]=True
@@ -376,6 +380,8 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                     ghost_params.update(tease_then_run=True,x1=2250)
                 if phase in ("escape","drop"):
                     ghost_params.update(chase_phase=phase,key_rest_x=6585,key_rest_y=710)
+                if st.get("comedy_escape"):ghost_params["comedy_escape"]=True
+                if st.get("comedy_drop"):ghost_params["comedy_drop"]=True
                 if st.get("honde_cameo"):
                     ghost_params["honde_cameo"]=True
                     if st.get("honde_vocal"):ghost_params["honde_lead"]=5.25
@@ -384,15 +390,15 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 if phase=="drop" and st.get("honde_cameo"):
                     lead=5.25 if st.get("honde_vocal") else 0.
                     beats += [("wait",.28),
-                              ("fx","angkot_window",None,4.75+lead,{"label":"honde-west-glass"}),
+                              ("fx","angkot_window",None,4.75+lead,{"label":"honde-west-glass","natural_pass":bool(st.get("comedy_drop"))}),
                               ("sfx","honde_bass_vocal" if lead else "honde_bass_window"),("wait",.85+lead)]
                     for c in ("bayu","suzuki"):
                         beats.append(("set",c,dict(expr="shock",look="right")))
                     beats += [("wait",.62)]
                     plan=((420,3.5),)
                 elif phase=="escape":
-                    beats += [("sfx","tuyul_cit"),("wait",.9)]
-                    plan=((700,4.4),)
+                    beats += [("wait",.15)] if st.get("comedy_escape") else [("sfx","tuyul_cit"),("wait",.9)]
+                    plan=((700,6.5 if st.get("comedy_escape") else 4.4),)
                 elif phase=="drop":
                     beats += [("wait",.65)]
                     plan=((220,3.5),)
@@ -408,10 +414,10 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                         beats.append(("set",c,dict(expr="scared")))
                         beats.append(("run",c,current[c],span,False))
                     if phase=="drop" and st.get("honde_cameo"):
-                        beats.extend([("sfx","run_steps"),("wait",3.15),("sfx","boing"),("wait",span-3.15)])
+                        beats.extend([("sfx","tuyul_comedy_run_short" if st.get("comedy_drop") else "run_steps"),("wait",3.15),("sfx","tuyul_dbuk" if st.get("comedy_drop") else "boing"),("wait",span-3.15)])
                     else:
-                        beats.extend([("sfx","run_steps"),("wait",span)])
-                elapsed=(5.25+(5.25 if st.get("honde_vocal") else 0.)) if phase=="drop" and st.get("honde_cameo") else 5.3 if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
+                        beats.extend([("sfx","tuyul_comedy_run" if st.get("comedy_escape") else "run_steps"),("wait",span)])
+                elapsed=(5.25+(5.25 if st.get("honde_vocal") else 0.)) if phase=="drop" and st.get("honde_cameo") else (6.65 if st.get("comedy_escape") else 5.3) if phase=="escape" else 4.15 if phase=="drop" else 4.6 if st.get("tease_then_run") else 6.0
                 beats.append(("wait",max(.1,dur-elapsed)))
                 i+=1
                 continue

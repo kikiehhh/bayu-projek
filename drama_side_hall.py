@@ -158,7 +158,7 @@ def window(frame,x):
     d.line((x+4,my,x+w-4,my),fill="#536a67",width=12)
     d.line((x+10,y0+10,x+w-12,y0+9),fill="#708183",width=3)
 
-def honde_pass(frame,offset,u):
+def honde_pass(frame,offset,u,natural=False):
     """Reuse Honde's original blue/pink vehicle geometry, behind real panes only."""
     import math
     from PIL import ImageChops
@@ -173,8 +173,9 @@ def honde_pass(frame,offset,u):
     jitter=math.sin(u*56)*strength*2
     for a,b,c,e in panes:
         d.line((a+3,b+9,c-8,b+11+jitter),fill=(134,157,169,100),width=3)
-    if .19<u<.84:
-        f=(u-.19)/.65
+    arrive,depart=(.34,.94) if natural else (.19,.84)
+    if arrive<u<depart:
+        f=(u-arrive)/(depart-arrive)
         # Original Honde muted pink/blue shape enlarged uniformly in the distant window.
         scale=2.05;veh_x=x-155+(w+310)*f;base=y1-25
         def at(dx,dy):return veh_x+dx*scale,base+(dy-391)*scale

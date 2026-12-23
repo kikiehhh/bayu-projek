@@ -94,6 +94,7 @@ def _key_chase_stop(sc, scene, nxt):
     runners=("bayu","suzuki")
     beats=scene["beats"]
     chase=[b for b in beats if b[0]=="fx" and b[1]=="ghost" and b[4].get("key_chase")]
+    chase=[b for b in chase if not b[4].get("comedy_hold")]
     if len(chase)!=1 or chase[0][3]<6 or chase[0][4].get("ground_y")!=934:return False
     runs=[b for b in beats if b[0]=="run"]
     one_way=bool(key_steps[0].get("tease_then_run"))
@@ -119,7 +120,7 @@ def _key_chase_stop(sc, scene, nxt):
         a=[b for b in runs if b[1]==c]
         ds=[a[0][2]-start] if one_way else [a[0][2]-start,a[1][2]-a[0][2],a[2][2]-a[1][2]]
         expected=[420] if phase=="drop" and key_steps[0].get("honde_cameo") else [220] if phase=="drop" else [700] if one_way else [350,-350,700]
-        if ds!=expected or any(not 1<=b[3]<=(5 if phase else 4 if one_way else 3) for b in a):return False
+        if ds!=expected or any(not 1<=b[3]<=(6.5 if key_steps[0].get("comedy_escape") else 5 if phase else 4 if one_way else 3) for b in a):return False
         if not all(100<=b[2]<=1810 for b in a):return False
         if nxt["actors"][c]["x"]!=a[-1][2]:return False
     return True

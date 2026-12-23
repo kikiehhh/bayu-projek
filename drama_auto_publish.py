@@ -86,7 +86,9 @@ def story_revision_current(meta, episodes_dir=None):
     if not episode.is_file():
         return not meta.get("story_revision")
     try:
-        revision = json.loads(episode.read_text(encoding="utf-8")).get("story_revision")
+        source = json.loads(episode.read_text(encoding="utf-8"))
+        if source.get("owner_review_required") is True:return False
+        revision = source.get("story_revision")
     except (ValueError, OSError, AttributeError):
         return False
     return not revision or meta.get("story_revision") == revision

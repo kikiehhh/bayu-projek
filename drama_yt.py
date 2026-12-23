@@ -347,6 +347,9 @@ def compile_episode(ep):
                         S["props"][b[1]]["vis"].set(t, v)
             elif op == "fx":
                 _, kindfx, target, dur, params = b
+                if kindfx=="ghost" and not (params or {}).get("comedy_hold"):
+                    for old in S["fx"]:
+                        if old["kind"]=="ghost" and old["p"].get("comedy_hold"):old["t1"]=t
                 S["fx"].append(dict(kind=kindfx, target=target, t0=t, t1=t + dur, p=params))
                 zwho = (params or {}).get("who") or target
                 if kindfx == "zzz" and zwho in S["actors"] and S.get("bg") != "angkot_dalam":
@@ -397,7 +400,9 @@ def compile_episode(ep):
                 sm = tts(text, cid, expr, o.get("whisper", False))
                 env = envelope(sm)
                 dur = len(sm) / SR
-                off = o.get("off", False) or cid not in S["actors"]
+                if o.get("nonadvance") and dur > (3.2 if o.get("lead_question") else 3.45 if cid=="tuyul_voice" else 6.3):
+                    raise ValueError(f"Timed chase dialogue too long: {cid} {dur:.2f}s")
+                off = o.get("off", False) or (cid not in S["actors"] and not o.get("visible_voice"))
                 inner = bool(o.get("inner"))   # t859u inner voice: no lip-sync, subtitle marked as a thought
                 speech.append(dict(t0=t, t1=t + dur, cid=cid, sm=sm, room="offscreen" if (off or inner) else room, off=off or inner))
                 if not inner:
@@ -405,7 +410,8 @@ def compile_episode(ep):
                     if cid in S["peaks"]:
                         S["peaks"][cid] += emphasis_peaks(env, t)
                 S["subs"].append((t, t + dur, cid, ("(dalam hati) " + text) if inner else text, off))
-                t += dur + _gap_after(text, o)
+                if not o.get("nonadvance"):
+                    t += dur + _gap_after(text, o)
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
             if c["t1"] is None and c["scene"] == si:
@@ -1231,7 +1237,7 @@ def draw_subs(frame, S, t):
                     cur = test
             lines.append(cur)
             y = H - 70 - 56 * (len(lines) - 1)
-            name = "Narator" if cid == "narrator" else R.CAST[cid]["name"]
+            name = "Tuyul" if cid=="tuyul_voice" else "Narator" if cid == "narrator" else R.CAST[cid]["name"]
             if off and cid != "narrator":
                 name += " (dari luar)"
             nf = _font(FONT_B, 30)
@@ -1325,7 +1331,7 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         if k=="angkot_window" and (f.get("p") or {}).get("label")=="honde-west-glass":
             if layer=="back" and S.get("side_hall"):
                 from drama_side_hall import honde_pass
-                honde_pass(frame,side_hall_offset(S,t),u)
+                honde_pass(frame,side_hall_offset(S,t),u,natural=bool(f["p"].get("natural_pass")))
             continue
         if k == "angkot_door" and layer == "front":
             FXX._parked_blit(frame, cam, S["bg"], doors=FXX._doors_from_fx(f, t), layer="doors")
@@ -1417,6 +1423,9 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 lead=float(pp.get("honde_lead",0.))
                 def ghost_world(at):
                     at=max(0.,at-lead)
+                    if pp.get("comedy_hold"):return 4155.
+                    if pp.get("comedy_escape"):
+                        return float(np.interp(at,[0,.15,.45,3.8,6.9,8.2,9.8],[4155,4155,4240,4950,5880,6180,6400]))
                     if phase=="drop" and pp.get("honde_cameo"):
                         return float(np.interp(at,[0,1.65,1.9,4.6,4.9,5.05,5.4,6.2,6.9,7.4],[6180,6180,6250,6770,6838,6838,6765,6880,7000,7000]))
                     if phase=="escape":
@@ -1442,14 +1451,14 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 al=.88
             key_anchor={}
             startled=bool(pp.get("honde_cameo") and (lead+1.12<=elapsed<lead+1.65 or lead+4.86<=elapsed<lead+5.15))
-            tease=bool(pp.get("tease_then_run") and elapsed<(lead+1.12 if pp.get("honde_cameo") else .65 if phase=="drop" else .9))
+            tease=bool(pp.get("comedy_hold") or pp.get("tease_then_run") and elapsed<(lead+1.12 if pp.get("honde_cameo") else .65 if phase=="drop" else .9))
             release=((lead+4.9)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else 1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
             landed=((lead+5.8)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else .77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
             face=-1 if tease or (not pp.get("tease_then_run") and pp.get("key_chase") and 2.5/6.5<u<4./6.5) else 1
             if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
                           key_direction=face,run_distance=max(0.,ghost_world(elapsed)-ghost_world(0.)) if pp.get("tease_then_run") else None,
-                          taunt=tease,startled=startled,inline_key=not pp.get("tease_then_run")):
+                          taunt=tease,startled=startled,inline_key=not pp.get("tease_then_run"), speaking=speaking_level(S,"tuyul_voice",t)[0] if pp.get("comedy_hold") or pp.get("comedy_drop") else 0.):
                 drama_ghost.draw_ghost(frame,sx,sy,size,t,pp.get("mood","spooky"),al,
                                        pp.get("flip",False),pp.get("look",0.0))
             if pp.get("honde_cameo"):
@@ -1772,7 +1781,8 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
         cameo=next((f for f in S["fx"] if f["kind"]=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass" and f["t0"]<=t<f["t1"]),None)
         if cameo:
             u=(t-cameo["t0"])/(cameo["t1"]-cameo["t0"])
-            if .19<u<.84:
+            arrive,depart=(.34,.94) if cameo["p"].get("natural_pass") else (.19,.84)
+            if arrive<u<depart:
                 from drama_side_hall import HONDE_WINDOW
                 wx0,wy0,wx1,wy1=HONDE_WINDOW
                 off=side_hall_offset(S,t);x0,x1=wx0-off,wx1-off
@@ -1781,6 +1791,12 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
                        (x0+8,my+7,mid-7,wy1-8),(mid+7,my+7,x1-8,wy1-8))
                 glass=np.zeros_like(xx+yy,dtype=bool)
                 for a,b,c,d in panes:glass|=(xx>=a)&(xx<=c)&(yy>=b)&(yy<=d)
+                # Glass lighting belongs behind the cast. A crossing head must
+                # never look as though window mullions are painted onto its face.
+                for an in anchors.values():
+                    if "head" in an:
+                        hx,hy=an["head"]
+                        glass &= ((xx-hx)/205)**2+((yy-hy)/245)**2>1.
                 rgb_light+=glass[...,None]*.75*np.asarray((.83,.92,1.),np.float32)
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
     if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
@@ -2258,6 +2274,18 @@ def _bp_noise(dur, lo, hi, seed=0):
 
 
 def make_sfx(name):
+    if name in ("tuyul_comedy_run","tuyul_comedy_run_short"):
+        dur=6.5 if name=="tuyul_comedy_run" else 3.5
+        out=np.zeros(round(SR*dur),np.float32)
+        for i,at in enumerate(np.arange(.02,dur-.05,.105)):
+            x=np.arange(round(SR*.067))/SR
+            f=720 if i%2 else 510
+            v=(np.sin(2*np.pi*f*x)+.44*np.sin(2*np.pi*f*2.07*x))*np.exp(-x*70)*np.minimum(1,x/.005)*.24
+            j=round(at*SR);out[j:j+len(v)]+=v[:len(out)-j]
+        return out
+    if name=="tuyul_dbuk":
+        x=np.arange(round(SR*.48))/SR
+        return (.44*np.sin(2*np.pi*(82*x+25*(1-np.exp(-x*17))/17))*np.exp(-x*10)+.11*np.sin(2*np.pi*285*x)*np.exp(-x*25)).astype(np.float32)
     if name=="tuyul_cit":
         # Three local mouse-like squeaks, aligned to the single visible teasing beat.
         # No TTS or random noise. Soft attack/release, no clipping or repeated spam.

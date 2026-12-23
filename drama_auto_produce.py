@@ -111,7 +111,7 @@ def _prop_for(cid, gesture):
 
 def _title_cast(allc):
     """Opening line-up (max 5): humans only - the ghost is removed from the row entirely."""
-    return [c for c in allc if c not in SP.GHOSTS][:5]
+    return [c for c in allc if c not in SP.GHOSTS and c!="tuyul_voice"][:5]
 
 
 try:
@@ -363,7 +363,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                         nm = {1: ("center",), 2: ("left", "right"), 3: ("left", "center", "right")}[len(order)]
                         if st_.get("who") in order:
                             st_["to"] = nm[order.index(st_["who"])]
-        if silent:
+        comedy=sc.get("tuyul_comedy")
+        if comedy=="escape":
+            beats += [("fx","ghost",None,120.0,dict(x=1225,y=560,y1=560,size=1,mood="spooky",variant="tuyul",key_run=True,key_chase=True,ground_y=934,tease_then_run=True,chase_phase="escape",comedy_hold=True, key_rest_x=6585,key_rest_y=710))]
+            beats += [("set",c,dict(expr="shock")) for c in ("bayu","suzuki")]
+        elif comedy=="drop":
+            pass
+        elif silent:
             beats += ST.steps_to_beats(sc.get("steps", []), pos, rest_of, _prop_for, occ, max_total=30.0 if sc.get("long") else 12.0)
         else:
             beats += ST.steps_to_beats(sc.get("intro", []), pos, rest_of, _prop_for, occ, max_total=16.0)
@@ -371,6 +377,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         prev = None
         for li, l in enumerate(sc.get("lines", [])):
             c = l["who"]
+            if comedy and (l.get("during_chase") or l.get("before_honde")):
+                continue
+            if comedy=="escape" and c=="tuyul_voice" and l.get("voice_only"):
+                beats.append(("say",c,l["text"],dict(expr="scared",cam="wide",dir=l["dir"],visible_voice=True)))
+                continue
             if c not in pos:
                 continue
             if l.get("enter") and not (-100 < occ.get(c, -999) < 2020):
@@ -443,6 +454,24 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                               ("fx", "flashlight_on", holder, 0.1, {"device": device}),
                               ("wait", 0.9 if device == "torch" else 1.7)])
             prev = c
+        if comedy in ("escape","drop"):
+            extra=ST.steps_to_beats(sc["steps"],pos,rest_of,_prop_for,occ,max_total=30.0)
+            speech=[l for l in sc["lines"] if l.get("during_chase")]
+            if len(speech)!=1:raise ValueError("One timed chase exclamation required")
+            l=speech[0]; c=l["who"]
+            # Run shout overlays the already-started strides. Child phrase starts at
+            # the visible startle after Honde's bass, before the wall impact.
+            if comedy=="escape":
+                ix=next(i for i,b in enumerate(extra) if b[:2]==("sfx","tuyul_comedy_run"))+1
+            else:
+                ix=next(i for i,b in enumerate(extra) if b==("wait",.62))
+            extra.insert(ix,("say",c,l["text"],dict(expr=l["emo"],cam="wide",dir=l["dir"],nonadvance=True,visible_voice=c=="tuyul_voice")))
+            if comedy=="drop":
+                lead=[l for l in sc["lines"] if l.get("before_honde")]
+                if len(lead)!=1:raise ValueError("Honde cue needs a single question before the visible angkot")
+                l=lead[0]; j=next(i for i,b in enumerate(extra) if b[:2]==("sfx","honde_bass_vocal"))+1
+                extra.insert(j,("say",l["who"],l["text"],dict(expr="shock",cam="wide",dir=l["dir"],nonadvance=True,lead_question=True)))
+            beats += extra
         travel = [b for b in beats if b[0] == "travel_card"]
         beats = [b for b in beats if b[0] != "travel_card"]
         boarded = any(b[0] == "fx" and b[1] == "angkot_door" for b in beats)
@@ -578,7 +607,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                        music=(last.get("music") or first_track) if legacy_score else None))
     voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
     # Keep the missing-person reveal intact through the CTA in this hospital episode.
-    end_cast = allc[:4]
+    end_cast = [c for c in allc if c!="tuyul_voice"][:4]
     if ep.get("story_revision") == "rescue-bridge-v1-bayu-20":
         end_cast = [c for c in last.get("cast", []) if c in allc and c != "udin"][:4]
     end = dict(title=ep["end_question"], sub="Tulis jawabanmu di kolom komentar!",
@@ -1212,7 +1241,9 @@ def repair_episode(epid, output_id, roster, cfg, offline, budget):
         log(f"  repair {epid}: {missing} lines still missing after voice QA / regen")
         return dict(episode=output_id, status="voices_pending", missing=missing, tts_requests=used)
     qa = finish_episode(epid, num, ep, roster, cfg, offline,
-                        release_name=output_id, write_meta=False, make_short=False)
+                        release_name=output_id, write_meta=False,
+                        make_short=bool(ep.get("short",{}).get("teaser")),
+                        queue_release=not bool(ep.get("owner_review_required")))
     return dict(episode=output_id, status="ready", qa=qa, tts_requests=used)
 
 

@@ -672,6 +672,19 @@
       "catchphrases": [
         "Kak, main yuk sama Ara."
       ]
+    },
+    {
+      "id": "tuyul_voice",
+      "tier": "backup",
+      "role": "Suara Tuyul bocah, hanya pengisi siluet asli",
+      "bio": "Tuyul jahil, membawa kunci; tidak menjadi manusia di layar.",
+      "props": [],
+      "catchphrases": [
+        "Cit, cit, cit, cit!"
+      ],
+      "name": "Tuyul",
+      "voice": "Leda",
+      "voice_style": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik."
     }
   ]
 }

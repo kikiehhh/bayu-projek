@@ -5,8 +5,8 @@
   "title": "JEJAK KECIL DI LORONG LAUNDRY",
   "yt_title": "Jejak Kecil di Lorong Laundry",
   "thumb_text": "TUYUL DI SAMPING RANJANG",
-  "description": "Bayu dan Suzuki menyusuri lorong laundry gelap, memeriksa dua pintu, melihat Tuyul lari membawa kunci angkot Suzuki, lalu mengikuti petunjuk bintang biru.",
-  "summary": "Bayu dan Suzuki menyusuri lorong laundry gelap, memeriksa dua pintu, melihat Tuyul lari membawa kunci angkot Suzuki, lalu mengikuti petunjuk bintang biru.",
+  "description": "Bayu dan Suzuki terus mencari Udin di lorong gelap, membuka loker, lalu mengejar Tuyul yang mencuri kunci Suzuki. Suara angkot Honde dari luar membuat kejutan lucu.",
+  "summary": "Bayu dan Suzuki terus mencari Udin di lorong gelap, membuka loker, lalu mengejar Tuyul yang mencuri kunci Suzuki. Suara angkot Honde dari luar membuat kejutan lucu.",
   "recap": "MENCARI UDIN DI RUMAH SAKIT HARAPAN KOTA",
   "cold_open": true,
   "tags": [
@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v11-bayu22-tall-lockers-honde-vocal",
+  "story_revision": "rescue-crossover-v12-bayu22-tuyul-comedy-honde",
   "events": [],
   "memory": [],
   "facts": [],
@@ -214,7 +214,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Mereka berjalan ke kiri menuju loker pertama di sepanjang dinding. Bayu menyorot gagang, Suzuki membuka daun loker kecil dengan tangan bebas; bagian dalam kosong, tidak ada Udin atau petunjuk. Suzuki menutupnya, lalu mereka melanjutkan ke loker kedua.",
+      "action": "Mereka berjalan ke kanan menuju loker pertama di sepanjang dinding. Bayu menyorot gagang, Suzuki membuka daun loker tinggi dengan tangan bebas; bagian dalam kosong, tidak ada Udin atau petunjuk. Suzuki menutupnya, lalu mereka melanjutkan ke loker kedua.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -425,7 +425,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 7.0,
+          "dur": 9.8,
           "emo": "normal",
           "variant": "tuyul",
           "at": "right",
@@ -436,10 +436,11 @@
           "key_chase": true,
           "sfx": "rattle",
           "tease_then_run": true,
-          "chase_phase": "escape"
+          "chase_phase": "escape",
+          "comedy_escape": true
         }
       ],
-      "action": "Tuyul yang baru keluar dari loker kedua terlihat di posisi akhir adegan sebelumnya, setinggi Ara, mengangkat kunci, menoleh usil dan berbunyi cit cit cit. Ia berlari ke kanan dengan kaki menapak; Bayu dan Suzuki mengejar jauh, kamera menyamping mengikuti mereka dan dinding/lantai bergerak kontinu. Tuyul terus memegang kunci sampai lari melewati tepi kanan layar. Kedua orang berhenti karena capek; kunci belum jatuh dan Tuyul belum ditemukan kembali.",
+      "action": "Tuyul berhenti setelah keluar loker kedua, mengangkat kunci, suara bocah cit-cit empat kali terdengar. Keduanya terkejut dan bertanya, melihat kunci di tangan Tuyul. Suzuki ajak kejar, begitu Tuyul lari mereka berlari ke kanan dengan latar yang sama bergerak. Suzuki berteriak sambil berlari, bunyi langkah teketek lucu. Kejaran lebih panjang, Tuyul kabur masih memegang kunci, Suzuki kelelahan. Tidak ada kunci jatuh atau Honde pada kejaran pertama.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -458,7 +459,91 @@
         "key_shelf": false,
         "end_offset": 3630
       },
-      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20"
+      "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
+      "tuyul_comedy": "escape",
+      "long": true,
+      "lines": [
+        {
+          "who": "tuyul_voice",
+          "text": "Cit, cit, cit, cit!",
+          "dir": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "voice_only": true
+        },
+        {
+          "who": "suzuki",
+          "text": "Apa itu, Cong, yang tadi lari?",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Waduh, itu kayaknya Tuyul, Mas! Kecil banget.",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Wanying, Cong! Di tangannya kayak ada kunci ane, Cong!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Gimana ini, Mas? Kita kejar langsung?",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Langsung kita kejar, Yu!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Woi, Tuyul sempak! Kembaliin kunci engkok!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
+          "emo": "angry",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "during_chase": true
+        }
+      ],
+      "run_continuation": true
     },
     {
       "set": "rs_lorong",
@@ -646,10 +731,11 @@
           "tease_then_run": true,
           "chase_phase": "drop",
           "honde_cameo": true,
-          "honde_vocal": true
+          "honde_vocal": true,
+          "comedy_drop": true
         }
       ],
-      "action": "Tuyul muncul lagi di ujung kanan, tetap membawa kunci yang sama. Musik DJ Mandarin dengan vokal lucu selama sepuluh detik terdengar dari luar, kaca jendela tetap sedikit bergetar. Angkot biru-pink Honde lewat hanya di balik kaca; Bayu dan Suzuki menoleh kaget ke jendela. Tuyul terlihat kaget oleh bass, lalu berlari menapak ke kanan dan menabrak sisi dinding ujung lorong secara komedik. Terlihat benturan, kunci lepas dari tangannya dan melayang singkat ke belakang, lalu mendarat di baki baja tetap. Tuyul mundur sedikit, lalu kabur di balik sudut dinding kanan, bukan menghilang di tengah udara. Kedua orang berhenti dekat baki. Tidak ada Honde masuk lorong atau bertemu langsung.",
+      "action": "Tuyul ditemukan lagi di ujung kanan, kunci masih di tangan. Musik Mandarin vokal terdengar dari jauh dahulu; Bayu kaget bertanya musik apa di luar. Angkot Honde baru lewat jendela secara alami, bass semakin keras. Tuyul terkejut, mengucap Astaghfirullahalazim dengan suara bocah sambil mulai berlari, kemudian DBUK menabrak dinding, kunci mental ke baki dan Tuyul kabur di balik sudut. Bayu dan Suzuki terkejut lalu bereaksi; Honde diperkenalkan oleh Suzuki setelah lewat.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -669,7 +755,35 @@
         "key_shelf": true
       },
       "approved_reference": "Bayu-22-Uji-Dua-Pintu.mp4 2026-12-20",
-      "long": true
+      "long": true,
+      "tuyul_comedy": "drop",
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Anying, cok, musik apa tuh di luar?",
+          "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before_honde": true
+        },
+        {
+          "who": "tuyul_voice",
+          "text": "Astaghfirullahalazim!",
+          "dir": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "voice_only": true,
+          "during_chase": true
+        }
+      ]
     },
     {
       "set": "rs_lorong",
@@ -682,6 +796,17 @@
       "horror_audio": true,
       "mood": "tense",
       "lines": [
+        {
+          "who": "suzuki",
+          "text": "Waduh... Tuyulnya muslim, Cong!",
+          "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
+          "gesture": "shock",
+          "emo": "shock",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
         {
           "who": "suzuki",
           "text": "Lho, Cong! Angkot itu... engkok kenal betul suara bass-nya.",
@@ -759,7 +884,7 @@
         },
         {
           "who": "bayu",
-          "text": "Tadi kita kejar susah banget, Mas. Eh, begitu denger musik Honde, dia malah nabrak tembok.",
+          "text": "Tadi kita kejar susah banget, Mas. Habis dengar musik Honde, malah kepentok sendiri.",
           "dir": "Natural, logat Jakarta; waspada, jelas; jangan seperti membaca.",
           "emo": "normal",
           "gesture": "explain",
@@ -770,9 +895,9 @@
         },
         {
           "who": "suzuki",
-          "text": "Hadeh, engkok kalah sama suara angkot, Cong! Untung dia jatuhin kuncinya di baki, bukan dibawa kabur lagi.",
+          "text": "Hadeh, engkok kalah sama suara angkot, Cong! Untung kuncinya balik.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
-          "emo": "normal",
+          "emo": "scared",
           "gesture": "explain",
           "sfx": "",
           "enter": false,
@@ -833,7 +958,7 @@
           "cam": "wide"
         }
       ],
-      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Suzuki mengenali angkot Honde yang tadi lewat di balik kaca, tanpa bertemu. Kunci yang terlepas saat Tuyul menabrak tembok terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka kembali ke cabang kiri. Setelah mengambil kunci, mereka menanggapi kejadian Honde dan memperingatkan agar kunci tidak kembali digantung di celana, lalu menyimpan di resleting.",
+      "action": "Posisi akhir kejar kedua tetap sama di ujung lorong kanan. Suzuki mengenali angkot Honde yang tadi lewat di balik kaca, tanpa bertemu. Kunci yang terlepas saat Tuyul menabrak tembok terlihat diam di baki baja. Suzuki meraih kunci dengan tangan bebas, mengangkatnya agar Bayu melihat, lalu memasukkannya ke kantong resleting. Mereka lanjut ke kanan setelah kunci disimpan. Setelah mengambil kunci, mereka menanggapi kejadian Honde dan memperingatkan agar kunci tidak kembali digantung di celana, lalu menyimpan di resleting.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -878,7 +1003,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Iya, Cong. Kita cari jalan ke gudang jenazah. Jangan sampai misah lagi.",
+          "text": "Iya, Cong. Kita dari tadi cari Udin nggak ketemu-ketemu. Jangan sampai misah lagi.",
           "dir": "Natural, logat Madura ringan konsisten Suzuki; ritme percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -1233,10 +1358,12 @@
   ],
   "short": {
     "scene": 4,
-    "from_line": 4,
+    "from_line": 7,
     "payoff_scene": 6,
-    "payoff_line": 5,
-    "hook": "TUYUL CURI KUNCI ANGKOT SUZUKI!"
+    "payoff_line": 0,
+    "hook": "TUYUL KAGET BASS HONDE!",
+    "teaser": true
   },
-  "thumb_layout": 0
+  "thumb_layout": 0,
+  "owner_review_required": true
 }

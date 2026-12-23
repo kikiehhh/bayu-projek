@@ -215,6 +215,11 @@
       "name": "Rara",
       "voice": "Aoede",
       "voice_style": "Kamu Rara; kamu memanggil dirimu Ara. Suara anak perempuan Indonesia yang lembut, natural dan hangat. Sedikit serak habis menangis hanya di awal, bukan melengking. Pakai nada percakapan; beri kenaikan kecil ketika ngajak main dan tenang ketika menolong. Ucapkan tiap kalimat lengkap, jangan memutus nama dan jangan ada gema atau efek hantu."
+    },
+    "tuyul_voice": {
+      "name": "Tuyul",
+      "voice": "Leda",
+      "voice_style": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik."
     }
   },
   "production_cast_additions": [
@@ -232,6 +237,19 @@
       "catchphrases": [
         "Kak, main yuk sama Ara."
       ]
+    },
+    {
+      "id": "tuyul_voice",
+      "tier": "backup",
+      "role": "Suara Tuyul bocah, hanya pengisi siluet asli",
+      "bio": "Tuyul jahil, membawa kunci; tidak menjadi manusia di layar.",
+      "props": [],
+      "catchphrases": [
+        "Cit, cit, cit, cit!"
+      ],
+      "name": "Tuyul",
+      "voice": "Leda",
+      "voice_style": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik."
     }
   ]
 }
