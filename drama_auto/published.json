@@ -407,14 +407,42 @@
     },
     {
       "episode_id": "ep24",
-      "video_id": "OXOQzNXJLvg",
-      "url": "https://youtu.be/OXOQzNXJLvg",
-      "title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
-      "published_wita": "2026-12-22 10:29",
-      "asset": "ep24.mp4",
-      "status": "deleted",
-      "deleted_wita": "2026-12-22 11:37",
-      "withdrawal_note": "Owner reported deletion from YouTube for narrative and dialogue revision. Do not upload the old render or publish its companion Short; keep episode identity for a future approved replacement."
+      "video_id": "jrTqJpbEFsI",
+      "url": "https://youtu.be/jrTqJpbEFsI",
+      "title": "Jejak Kecil di Lorong Laundry | Bayu Vlog Eps. 22",
+      "published_wita": "2026-12-23 14:26",
+      "privacy": "public",
+      "status": "public",
+      "asset": "ep24_fixed.mp4",
+      "story_revision": "rescue-crossover-v12b-bayu22-tuyul-comedy-honde-reviewfix",
+      "sha256": "911ecb43eb3f175a1ea9fab4a9794fb66784a006ed9ade5a7b5e2aaea3ea3667",
+      "playlist_name": "Bayu Vlog",
+      "replaced_from": "OXOQzNXJLvg",
+      "previous_publication": {
+        "episode_id": "ep24",
+        "video_id": "OXOQzNXJLvg",
+        "url": "https://youtu.be/OXOQzNXJLvg",
+        "title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
+        "published_wita": "2026-12-22 10:29",
+        "asset": "ep24.mp4",
+        "status": "deleted",
+        "deleted_wita": "2026-12-22 11:37",
+        "withdrawal_note": "Owner reported deletion from YouTube for narrative and dialogue revision. Do not upload the old render or publish its companion Short; keep episode identity for a future approved replacement."
+      }
+    },
+    {
+      "episode_id": "short_ep24",
+      "source_episode": "ep24",
+      "video_id": "VBgY-8qtGa0",
+      "url": "https://youtube.com/shorts/VBgY-8qtGa0",
+      "title": "Tuyul Kaget Musik Honde Sampai Kejedot! | Bayu Vlog Eps. 22 #Shorts",
+      "published_wita": "2026-12-23 14:15",
+      "privacy": "public",
+      "status": "public",
+      "asset": "short_ep24_fixed.mp4",
+      "sha256": "4b86f398d6eb439d98b0ca94d47502f501dc08a35e8d817665244ef94846c366",
+      "playlist_name": "Bayu Vlog Shorts",
+      "related_video_id": "jrTqJpbEFsI"
     }
   ],
   "scheduled": []
