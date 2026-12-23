@@ -470,7 +470,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 lead=[l for l in sc["lines"] if l.get("before_honde")]
                 if len(lead)!=1:raise ValueError("Honde cue needs a single question before the visible angkot")
                 l=lead[0]; j=next(i for i,b in enumerate(extra) if b[:2]==("sfx","honde_bass_vocal"))+1
-                extra.insert(j,("say",l["who"],l["text"],dict(expr="shock",cam="wide",dir=l["dir"],nonadvance=True,lead_question=True)))
+                # A brief instrumental approach is audible before Bayu speaks.
+                # Consume the same amount of the planned wait; the car, run
+                # and DBUK remain at their exact previously tested times.
+                if extra[j][0]!="wait" or extra[j][1]<.45:raise ValueError("Honde lead needs a real approach beat")
+                extra[j:j+1]=[("wait",.45),("say",l["who"],l["text"],dict(expr="shock",cam="wide",dir=l["dir"],nonadvance=True,lead_question=True)),("wait",extra[j][1]-.45)]
             beats += extra
         travel = [b for b in beats if b[0] == "travel_card"]
         beats = [b for b in beats if b[0] != "travel_card"]
@@ -828,6 +832,9 @@ def thumbnail(ep, num, out):
     cnt = {}
     for s in ep["scenes"]:
         for l in s.get("lines", []):
+            # A speech-only apparition is not an ordinary character rig.
+            if l.get("voice_only") is True:
+                continue
             cnt[l["who"]] = cnt.get(l["who"], 0) + 1
     import drama_satpam as SP
     import drama_fx_extra as FXX

@@ -400,7 +400,7 @@ def compile_episode(ep):
                 sm = tts(text, cid, expr, o.get("whisper", False))
                 env = envelope(sm)
                 dur = len(sm) / SR
-                if o.get("nonadvance") and dur > (3.2 if o.get("lead_question") else 3.45 if cid=="tuyul_voice" else 6.3):
+                if o.get("nonadvance") and dur > (2.95 if o.get("lead_question") else 3.45 if cid=="tuyul_voice" else 6.3):
                     raise ValueError(f"Timed chase dialogue too long: {cid} {dur:.2f}s")
                 off = o.get("off", False) or (cid not in S["actors"] and not o.get("visible_voice"))
                 inner = bool(o.get("inner"))   # t859u inner voice: no lip-sync, subtitle marked as a thought
