@@ -3,7 +3,7 @@ These add screen time (4-8 min episodes) WITHOUT extra TTS requests. Pure data -
 from __future__ import annotations
 from drama_rescue_art import VARIANTS as RESCUE_GHOSTS
 
-SFX_OK = {"honde_bass_vocal", "honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "tuyul_cit", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
+SFX_OK = {"kunti_voice_laugh","sundel_voice_laugh","honde_bass_vocal", "honde_bass_window", "hall_door_open_recorded", "quiet_pipe_drips", "quiet_phone_taps", "quiet_dial_ring", "quiet_knocks", "ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "tuyul_cit", "gulp", "thump", "crickets", "pop", "creak", "token_beep",
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
@@ -535,4 +535,3 @@ def stage_sfx(beats, cast, bg=""):
                 add = [("fx", "exclaim", who, 1.0, {})]
         out += add
     return out
-

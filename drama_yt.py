@@ -2274,6 +2274,9 @@ def _bp_noise(dur, lo, hi, seed=0):
 
 
 def make_sfx(name):
+    if name in ("kunti_voice_laugh","sundel_voice_laugh"):
+        from drama_ghost_voice import render
+        return render(name,SR).copy()
     if name in ("tuyul_comedy_run","tuyul_comedy_run_short"):
         dur=6.5 if name=="tuyul_comedy_run" else 3.5
         out=np.zeros(round(SR*dur),np.float32)
@@ -2812,5 +2815,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

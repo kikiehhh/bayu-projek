@@ -753,7 +753,7 @@ SFX_CLASS = {
     "vehicle": {"honde_bass_vocal", "honde_bass_window", "horn", "engine", "brake", "motor", "bike", "skid"},
     "phone": {"phone_off", "phone_on", "ring", "notif"},
     "snore": {"snore"},
-    "ghost": {"scream_f", "ghost", "laugh_f", "ghost_reveal"},
+    "ghost": {"kunti_voice_laugh","sundel_voice_laugh","scream_f", "ghost", "laugh_f", "ghost_reveal"},
     "run": {"run_steps", "running","tuyul_comedy_run","tuyul_comedy_run_short"},
     "music": {"record_scratch"},
     "water": {"spray", "splash", "faucet", "water"},
@@ -875,4 +875,3 @@ def check_asr(ep, audio_dir, G, by=None):
 
 def report(path, data):
     Path(path).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-

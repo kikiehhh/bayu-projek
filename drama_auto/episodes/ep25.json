@@ -44,7 +44,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, denger? Dekat banget.",
+          "text": "Mas, denger nggak? Ada yang ketuk balik tadi.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -79,7 +79,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue masih di samping kusen pintu. Kita cari asal suaranya pelan-pelan.",
+          "text": "Kayaknya dari ujung lorong, Mas.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -99,7 +99,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue nyatet itu buat nanti. Sekarang ada arah lain ke stikernya nggak?",
+          "text": "Apa mungkin Iqbal sama Bang Nicol ada di dekat sini?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -109,7 +109,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Ada pintu gudang di ujung kanan, Cong. Kita tengok pelan-pelan dari sini.",
+          "text": "Ada pintu gudang di ujung kanan, Cong. Kita lihat pelan-pelan.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -135,7 +135,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Lanjut tepat dari akhir Bayu22 V11 di bangsal anak x9150; Bayu world9230, Suzuki9720. Senter tetap menyala, mereka dengar ketukan."
+      "action": "Lanjut tepat dari akhir Bayu22 versi final di bangsal anak x9150; Bayu world9230, Suzuki9720. Senter tetap menyala, mereka dengar ketukan."
     },
     {
       "kind": "silent",
@@ -152,7 +152,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "variant": "kuntilanak",
           "at": "right",
@@ -162,7 +162,7 @@
             "bayu",
             "suzuki"
           ],
-          "sfx": "ghost_reveal"
+          "sfx": "kunti_voice_laugh"
         },
         {
           "do": "wait",
@@ -186,7 +186,8 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Kuntilanak melintas dalam sorot senter."
+      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Kuntilanak melintas dalam sorot senter.",
+      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik."
     },
     {
       "set": "rs_lorong",
@@ -201,7 +202,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Mas, tadi kelihatan rambutnya di atas.",
+          "text": "Mas, lu lihat nggak? Itu kuntilanak!",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -218,7 +219,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Tahan. Kalau dia lewat, kasih tanda.",
+          "text": "Iya, Cong. Tahan dulu, jangan panik.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -234,7 +235,7 @@
         },
         {
           "who": "bayu",
-          "text": "Gue takut siku gue keburu geter. Nanti dikira tanda berkali-kali.",
+          "text": "Anjir, kok tawanya dekat banget?",
           "dir": "panik ketakutan, napas terengah-engah, suara gemetar, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "scared",
@@ -244,7 +245,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Kalau gitu pakai satu jari. Besar kecil tanda, yang penting cuma sekali.",
+          "text": "Dia lagi lewat. Jangan sampai dia lihat kita.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -254,7 +255,7 @@
         },
         {
           "who": "bayu",
-          "text": "Sekarang, Mas. Udah menjauh ke arah lobi, bukan ke kita.",
+          "text": "Udah menjauh, Mas. Kita lanjut?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -274,7 +275,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas… nanti aja gue ketawanya.",
+          "text": "Mas, nanti aja bercandanya.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -318,7 +319,7 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 3.0,
+          "dur": 3,
           "emo": "normal",
           "variant": "sundel_bolong_merah",
           "at": "right",
@@ -328,7 +329,7 @@
             "bayu",
             "suzuki"
           ],
-          "sfx": "ghost_reveal"
+          "sfx": "sundel_voice_laugh"
         },
         {
           "do": "wait",
@@ -352,7 +353,8 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Sundel Bolong Merah terlihat dekat gudang; tidak lompat lokasi."
+      "action": "Masih pada kedua koordinat yang sama, kamera melihat ujung kanan menuju gudang. Sundel Bolong Merah terlihat dekat gudang; tidak lompat lokasi.",
+      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik."
     },
     {
       "set": "rs_lorong",
@@ -367,7 +369,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Merah lagi. Mas, yang ini tinggi dan geraknya pelan. Yang tadi loncat berat.",
+          "text": "Waduh, Mas! Yang ini beda lagi.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -377,7 +379,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas, sorot celah kacanya dikit.",
+          "text": "Sorot ke arah pintu gudang itu, Mas.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -387,7 +389,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Jangan langsung maju untuk ngecek. Kita lihat dulu bayangannya pindah atau tidak.",
+          "text": "Jangan maju dulu, Cong. Tunggu sampai dia pergi.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -397,7 +399,7 @@
         },
         {
           "who": "bayu",
-          "text": "Tunggu. Jangan buka dulu.",
+          "text": "Dia kayak lagi jagain pintu itu.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -407,7 +409,7 @@
         },
         {
           "who": "bayu",
-          "text": "Dia tadi dekat pintu gudang. Kayak lagi jagain sesuatu.",
+          "text": "Apa jangan-jangan Udin ada di dalam?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -417,7 +419,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Kalau itu Udin, jangan panggil dulu. Kita nggak tahu dia juga bisa dengar dari belakang situ.",
+          "text": "Bisa jadi. Jangan panggil keras dulu.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -427,7 +429,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas ikut gue sampai dekat tanda bintang itu, ya?",
+          "text": "Mas, temenin gue sampai ke tanda bintang itu, ya?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -437,7 +439,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Engkok sudah datang buat jemput. Kalau pulang, bukan cuma setengah penumpang.",
+          "text": "Tenang, Cong. Engkok ikut. Kita cari Udin sampai ketemu.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -453,7 +455,7 @@
               ],
               "direction": "right",
               "distance": 560,
-              "dur": 3.0,
+              "dur": 3,
               "emo": "worried"
             }
           ]
@@ -494,7 +496,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Gue denger tanda tadi lagi. Kalau orangnya di samping, kita bisa jawab pelan.",
+          "text": "Mas, bunyi ketukannya kedengeran lagi.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -510,7 +512,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Pakai tanda pelan aja, Cong. Jangan sampai kedengeran jauh.",
+          "text": "Coba balas pelan, Cong.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -520,7 +522,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Pintu gudang ini yang bertanda bintang. Lo jangan masuk dulu.",
+          "text": "Nah, pintu gudang yang ada bintangnya. Jangan buka dulu.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -530,7 +532,7 @@
         },
         {
           "who": "bayu",
-          "text": "Dua ketuk cepat. Satu telat. Biar dia nggak ngira ini cuma gagang kebentur.",
+          "text": "Dua kali cepat, satu agak lama. Nih gue ketuk.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -550,7 +552,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Tunggu. Ada orang yang merespons dengan cara sama.",
+          "text": "Tunggu... ada yang balas, Cong!",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -560,7 +562,7 @@
         },
         {
           "who": "bayu",
-          "text": "Sumpah, ini baru pertama kali gue kangen Iqbal ngitung.",
+          "text": "Bal? Iqbal, itu lo?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -570,7 +572,7 @@
         },
         {
           "who": "bayu",
-          "text": "Bal? Lo di sisi seberang gudang?",
+          "text": "Bang Nicol juga di sana nggak?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -613,7 +615,7 @@
       "lines": [
         {
           "who": "iqbal",
-          "text": "Iya, gue di sini. Bang Nicol ikut gue. Ada Ara juga. Dia yang nunjukin tanda birunya.",
+          "text": "Iya, Bay! Gue sama Bang Nicol. Ini ada Ara juga, dia yang nunjukin jalan.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "worried",
@@ -629,7 +631,7 @@
         },
         {
           "who": "nicol",
-          "text": "Lewat sisi kosong, Bay. Jangan berdiri di tengah lorong.",
+          "text": "Bay, masuk dari sisi yang kosong. Jangan sampai ketahuan dia.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -639,7 +641,7 @@
         },
         {
           "who": "nicol",
-          "text": "Ara, di situ aja, ya. Biar aku yang intip.",
+          "text": "Ara, kamu tunggu di dekat tanda bintang, ya. Aku intip dulu.",
           "dir": "Nicol pelan dan menenangkan Ara, logat tetap, ajakan pendek sampai kata terakhir.",
           "gesture": "clasp",
           "emo": "worried",
@@ -649,7 +651,7 @@
         },
         {
           "who": "nicol",
-          "text": "Gue panggil nanti dari dekat. Sekarang geser yang bisa geser tanpa bunyi.",
+          "text": "Bal, sorot ke dalam pelan-pelan.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -659,7 +661,7 @@
         },
         {
           "who": "ara_hantu",
-          "text": "Kak, yang merah belum pergi. Ara tadi lihat dia ke arah loker.",
+          "text": "Kak, yang merah masih dekat loker itu. Ara takut.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
           "emo": "worried",
@@ -669,7 +671,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Sorot dari sela pintu dulu. Mungkin ada tanda Udin di dalam.",
+          "text": "Bang, lihat di lantai. Kayak ada sepatu.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "worried",
@@ -679,7 +681,7 @@
         },
         {
           "who": "nicol",
-          "text": "Jangan masuk dulu. Kalau geser, dia bisa lihat kita.",
+          "text": "Jangan masuk dulu, Bal. Tunggu Bayu sama Suzuki ke sini.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -689,7 +691,7 @@
         },
         {
           "who": "ara_hantu",
-          "text": "Ara tadi dengar Udin napas. Dia nggak sanggup teriak lama.",
+          "text": "Kak, Ara tadi dengar suara Kak Udin dari situ.",
           "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
           "emo": "worried",
@@ -736,7 +738,7 @@
           "do": "ghost",
           "dur": 5.8,
           "emo": "normal",
-          "sfx": "whoosh",
+          "sfx": "sundel_voice_laugh",
           "variant": "sundel_bolong_merah",
           "at": "center",
           "mood": "spooky",
@@ -764,7 +766,8 @@
       "world": {
         "map": "hospital",
         "location": "morgue_store"
-      }
+      },
+      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik."
     },
     {
       "set": "loker_rs",
@@ -781,7 +784,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Sepatunya di luar. Berarti Udin masih di dalam.",
+          "text": "Itu sepatu Udin, Bal! Berarti dia mungkin masih di loker.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -813,7 +816,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Engkok bisa bikin dia lihat ke arah lain. Tapi habis itu kita harus tahu keluar lewat mana.",
+          "text": "Engkok sama kamu bisa alihin perhatian hantunya, Cong.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
@@ -823,7 +826,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Kalau lorong kiri ketutup, balik lewat bangsal, bukan bawa dia ke arah kita.",
+          "text": "Kalau begitu, gue sama Bang Nicol yang buka lokernya.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "normal",
@@ -833,7 +836,7 @@
         },
         {
           "who": "bayu",
-          "text": "Dan kalian? Jangan cuma bilang beres. Gue mau tahu dari pintu mana gue bisa nyusul.",
+          "text": "Terus kita ketemu lagi di mana, Bal?",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -843,7 +846,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Bagi dua lagi. Bayu sama Mas Suzuki lari di depan hantunya. Aku sama Bang Nicol buka lokernya. Ketemu di luar.",
+          "text": "Bayu sama Mas Suzuki pancing hantunya balik ke lorong kalian. Gue sama Bang Nicol cari Udin. Ketemu di lobi, ya.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Panik tertahan dan berbisik jelas, seperti Iqbal bicara langsung kepada temannya; cukup satu tarikan nap",
           "gesture": "think_r",
           "emo": "worried",
@@ -853,7 +856,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Tunggu di dekat angkot. Engkok nggak bakal nyalain mesin sebelum semuanya keluar.",
+          "text": "Kalau semuanya udah keluar, langsung tunggu di dekat angkot. Engkok nggak bakal ninggalin siapa pun.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "normal",
@@ -863,7 +866,7 @@
         },
         {
           "who": "nicol",
-          "text": "Sebelum kita bergerak, aku mau pastikan jalur baliknya. Tadi kita lewat tanda bintang itu, kan? Kalau tanda itu masih kelihatan, kita nggak perlu nebak-nebak lagi.",
+          "text": "Ara udah nunjukin jalur balik kita. Kita lewat lorong timur, Bal.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -873,7 +876,7 @@
         },
         {
           "who": "bayu",
-          "text": "Iya, Bang. Gue hafal lemari sama kusennya. Tapi pas lari nanti jangan sampai senter Iqbal malah mengarah ke muka kita.",
+          "text": "Oke, Bang. Mas, kita lewat lorong kita yang tadi aja.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -883,7 +886,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Gue sorot bawah aja. Kalau kalian kasih tanda, gue langsung lihat ke arah loker. Selama belum ada tanda, gue nggak akan buka.",
+          "text": "Gue tunggu sampai hantunya udah jauh, baru bantu Bang Nicol.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
@@ -893,7 +896,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Jangan teriak manggil Udin, Cong. Kalau dia denger suara kita, yang merah juga bisa dengar. Biar engkok sama Bayu yang bikin perhatian dia pindah.",
+          "text": "Biar engkok sama Bayu yang ribut, Cong. Kalian jangan panggil Udin dulu.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -903,7 +906,7 @@
         },
         {
           "who": "nicol",
-          "text": "Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan dipaksa. Yang penting Udin tahu kita sudah datang.",
+          "text": "Kalau lokernya macet, kita bantu buka sama-sama, Bal. Jangan sendirian.",
           "dir": "Suara terkendali, santai, jelas; bukan gaya membaca.",
           "gesture": "explain",
           "emo": "worried",
@@ -913,7 +916,7 @@
         },
         {
           "who": "bayu",
-          "text": "Mas Suzuki, jangan jauh dari gue. Tadi pas kepisah aja gue hampir salah arah. Kita bergerak bareng sampai pintu bangsal.",
+          "text": "Mas Suzuki, jangan jauh-jauh dari gue, ya.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "worried",
@@ -923,7 +926,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Oke. Bang Nicol, aku di sampingmu. Begitu lorong aman, kita buka loker pelan. Jangan sampai sepatunya malah ketendang.",
+          "text": "Siap, Bang. Sepatu Udin jangan sampai ketinggalan.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
@@ -933,7 +936,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Siap. Kita tunggu dia menoleh dulu. Jangan ada yang bergerak sendiri.",
+          "text": "Oke, Cong. Kita pancing dia sekarang.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
