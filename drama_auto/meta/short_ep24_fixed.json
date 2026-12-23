@@ -1,0 +1,34 @@
+{
+  "episode_id": "short_ep24_fixed",
+  "source_episode": "ep24_fixed",
+  "kind": "short",
+  "title": "Tuyul Kaget Bass Honde! | Bayu Vlog Eps. 22 #Shorts",
+  "description": "Bayu dan Suzuki terus mencari Udin di lorong gelap, membuka loker, lalu mengejar Tuyul yang mencuri kunci Suzuki. Suara angkot Honde dari luar membuat kejutan lucu.\n\nEpisode lengkap: {FULL_URL}\n\nBayu Vlog: serial kartun komedi orisinal di Pararel Story. Episode baru tiap hari!\n#Shorts #BayuVlog #KosBuDarmi #kartunlucu",
+  "tags": [
+    "Shorts",
+    "Bayu Vlog",
+    "kartun lucu",
+    "komedi indonesia",
+    "pararel story",
+    "kartun indonesia",
+    "rumah sakit harapan kota",
+    "pencarian udin",
+    "bayu vlog"
+  ],
+  "playlist": "Bayu Vlog Shorts",
+  "window": {
+    "start": 153.22,
+    "end": 175.15,
+    "duration": 21.9,
+    "hook": "TUYUL KAGET BASS HONDE!",
+    "layout": "safe-rows-v1",
+    "selection": "complete-climax-reaction-v2"
+  },
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "20523ec4b9861c79a5d3d3035a5fd1eba3a8b8864c373483f3c19e9151c63c1a",
+  "voice_identity_lines": 67,
+  "story_revision": "rescue-crossover-v12b-bayu22-tuyul-comedy-honde-reviewfix",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "4b86f398d6eb439d98b0ca94d47502f501dc08a35e8d817665244ef94846c366"
+}
