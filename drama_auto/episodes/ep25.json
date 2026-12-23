@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "review_deferred",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -220,7 +220,7 @@
         {
           "who": "suzuki",
           "text": "Iya, Cong. Tahan dulu, jangan panik.",
-          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -662,7 +662,7 @@
         {
           "who": "ara_hantu",
           "text": "Kak, yang merah masih dekat loker itu. Ara takut.",
-          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
           "gesture": "clasp",
           "emo": "worried",
           "sfx": "",
@@ -977,7 +977,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(frasa) (formal) ep25 s8 l10 nicol uses ['sudah']: Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan"
+    "vision reviewer unavailable: exact ep25 action review requires valid scene marks: ep25 final paired walk not found"
   ],
   "thumb_layout": 2
 }
