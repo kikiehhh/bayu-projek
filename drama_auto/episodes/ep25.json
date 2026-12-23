@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voices_pending",
+  "status": "voiced",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -974,7 +974,7 @@
     "to_line": 5,
     "hook": "KENAPA CUMA ADA SATU SEPATU?"
   },
-  "voice_missing": 9,
+  "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
     "(frasa) (formal) ep25 s8 l10 nicol uses ['sudah']: Aku berdiri dekat Iqbal. Kalau pintunya macet, kita tahan dulu, jangan"
