@@ -1,0 +1,29 @@
+{
+  "episode_id": "ep25",
+  "duration_s": 346.577,
+  "title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23 | Bayu Vlog Eps. 22",
+  "description": "Dua rombongan menyusuri lorong hingga bertemu di gudang jenazah, menemukan petunjuk Udin dan boneka Ara, lalu menyusun rencana penyelamatan.\n\nKalau kamu di posisi mereka, berani balik untuk temanmu? Tulis di kolom komentar!\n\nBayu Vlog adalah serial kartun komedi orisinal tentang Bayu, vlogger anak kos, bersama ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari di Pararel Story.\n\nCerita, karakter dan gambar orisinal. Suara karakter dibuat dengan AI text-to-speech (suara bawaan, bukan tiruan suara orang).\n\n#BayuVlog #KosBuDarmi #kartunlucu #komediindonesia #animasiindonesia",
+  "tags": [
+    "Bayu Vlog",
+    "Kos Bu Darmi",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "Pararel Story",
+    "pararel story",
+    "kartun indonesia",
+    "rumah sakit harapan kota",
+    "pencarian udin",
+    "bayu vlog"
+  ],
+  "playlist": "Bayu Vlog",
+  "voice_identity_policy": "bayu-nicol-voice-lock-v1",
+  "voice_contract_sha256": "9a21f0a0fcb190942d7fa390c995dbbd522ff87eca6627def096977a11954049",
+  "voice_takes_sha256": "f214c31ba95ef772ab11e208cd8c42851a2420e89c690ff21b291389b1b339a1",
+  "voice_identity_lines": 71,
+  "story_revision": "rescue-crossover-v7d-bayu23-owner-review-literal-action-fix",
+  "score_policy": "lorong-nada-gesek-horror-only-v3",
+  "score_media_sha256": "e1a4151fd694fc13f74a007d7ab6522fda1f71165511fe8c4206ea19be92417c",
+  "source_episode": "ep25",
+  "kind": "fixed"
+}
