@@ -7,7 +7,7 @@ SFX_OK = {"kunti_voice_laugh","sundel_voice_laugh","honde_bass_vocal", "honde_ba
           "whoosh", "rattle", "hum", "horn", "engine", "brake", "record_scratch", "phone_off", "phone_on", "snore",
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "walk_pair", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
-FX_OK = {"inspection_door", "key_pickup", "key_check", "key_store", "side_knock", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
+FX_OK = {"master_knock", "inspection_door", "key_pickup", "key_check", "key_store", "side_knock", "ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
          "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker", "rescue_locker"}
 from drama_rescue_sequence import FX as RESCUE_SEQUENCE_FX
 FX_OK.update(RESCUE_SEQUENCE_FX)
@@ -125,6 +125,12 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["mood"] = st.get("mood") if st.get("mood") in GHOST_MOODS else "spooky"
             d["size"] = clamp(st.get("size", 1.3), 0.6, 2.2, 1.3)
             d["reactors"] = [r for r in (st.get("reactors") or []) if r in valid_ids][:3]
+            if st.get("rescue_group") is True:
+                if variant != "sundel_bolong_merah" or (CUR_MASTER[0] or {}).get("location") != "morgue_store" or valid_ids != {"iqbal"}:
+                    raise ValueError("Three-guard cutaway requires Iqbal in the fixed morgue")
+                if not 5.8 <= float(d["dur"]) <= 7.0:
+                    raise ValueError("Three-guard cutaway needs time to show disappearance")
+                d["rescue_group"] = True
             if variant == "tuyul" and st.get("key_run") is True:
                 d["key_run"] = True
                 if st.get("key_chase") is True:
@@ -357,6 +363,18 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 x = min(possible,key=lambda v:abs(v-target))
             ghost_params = dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
                                 flip=x > 960, look=-1.0 if x > 960 else 1.0, variant=st.get("variant"))
+            if st.get("rescue_group"):
+                occupied = list((occ if occ is not None else pos).values())
+                group = (("kuntilanak", 865, dur), ("pocong_merah", 1225, 2.65), ("sundel_bolong_merah", 1615, dur))
+                if any(abs(gx-a)<410 for _,gx,_ in group for a in occupied):
+                    raise ValueError("Morgue guard cutaway overlaps its witness")
+                beats += [("cam","wide"), ("sfx",st.get("sfx","sundel_voice_laugh"))]
+                for variant,gx,span in group:
+                    pp=dict(ghost_params,x=gx,variant=variant,flip=gx>960,look=-1. if gx>960 else 1.,size=.92,guard_remain=variant!="pocong_merah",rescue_group=True)
+                    beats.append(("fx","ghost",None,span,pp))
+                beats.append(("wait",dur))
+                i += 1
+                continue
             if st.get("key_run"):
                 # Keep an uninterrupted, rightward route separated from the humans.
                 right = [p for p in possible if p > max(occupied, default=0)]

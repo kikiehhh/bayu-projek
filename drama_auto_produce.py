@@ -569,6 +569,14 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if "ara_hantu" in actors and (ep.get("arc") or {}).get("id")=="arc_selamatkan_udin":
             actor=actors["ara_hantu"]
             actor["scale"]=float(actor.get("scale") or 1.0)*.45
+        if sc.get("ara_without_doll"):
+            if ep.get("id")!="ep25" or "ara_hantu" not in actors:
+                raise ValueError("Unrecovered Ara prop is only valid in the ep25 cast")
+            scn["ara_without_doll"]=True
+        if sc.get("rescue_doll_outside"):
+            if ep.get("id")!="ep25" or sc.get("set")!="loker_rs":
+                raise ValueError("Unrecovered doll belongs at the fixed rescue locker")
+            scn["rescue_doll_outside"]=True
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:
@@ -1187,7 +1195,7 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                                     OUT / f"{out_id}_marks.json", write_meta, voice_proof) if make_short else None
     if require_short and (not short_file or not (OUT / f"{out_id}_marks.json").is_file()):
         raise SatpamHold(out_id, ["Short dari render pengganti belum lolos; aset lama tetap ditahan."])
-    if not offline and queue_release:
+    if not offline and queue_release and not ep.get("owner_review_required"):
         dest = OUT / f"{out_id}_thumb.png"
         if Path(thumb).resolve() != dest.resolve():
             shutil.copy2(thumb, dest)

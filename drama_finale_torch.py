@@ -4,6 +4,8 @@ def directive(S,cid,t,actor_x,current_speaker):
     w=S.get("world") or {}
     if w.get("map")!="hospital" or S.get("side_hall"):return None
     loc=w.get("location")
+    if loc=="morgue_store" and cid=="iqbal" and any(f.get("p",{}).get("rescue_group") for f in S.get("fx",[])):
+        return (0.03,.85)
     if loc=="fork" and cid in ("iqbal","suzuki"):
         pursuit=any(f["kind"]=="ghost" and f["t0"]<=t<min(f["t1"],f["t0"]+1.8) for f in S.get("fx",[]))
         return (pi+.25,.68) if pursuit else (.12,.55)

@@ -217,6 +217,11 @@ def locker(frame,scene,t,cam):
             fill=(92,113,122),outline=ink,width=max(1,round(5*z)))
     handle=end+(r-14-end)*.15
     d.line([pt(handle,top+273),pt(handle,top+321)],fill=(199,210,206),width=max(1,round(7*z)))
+    if scene.get("rescue_doll_outside"):
+        # Same existing character prop, set down at the fixed stool; not a new doll.
+        from drama_rig import prop_sprite, _paste_rot
+        sprite, pivot = prop_sprite("boneka_ara", round(5.2*z,2))
+        _paste_rot(frame, sprite, pivot, -12, pt(1074,695))
     from drama_rescue_sequence import loose_visible
     if loose_visible(scene,t):
         # One loose stock-style LEFT shoe, toe angled out into the floor; no second prop.

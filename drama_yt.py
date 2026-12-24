@@ -263,6 +263,8 @@ def compile_episode(ep):
         if sc.get("world"):
             from drama_master_world import validate_scene
             S["world"]=validate_scene(sc)
+        if sc.get("ara_without_doll"): S["ara_without_doll"]=True
+        if sc.get("rescue_doll_outside"): S["rescue_doll_outside"]=True
         if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
@@ -1446,6 +1448,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             from drama_rescue_art import spirit, key_ring
             size = pp.get("size",1.0)*z*pz*.9
             key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
+            if pp.get("guard_remain"):
+                al=.88 * min(1.,u*5)
             if pp.get("key_chase"):
                 # With no movement out of the frame, never fade a solid running figure.
                 al=.88
@@ -2092,6 +2096,20 @@ def render_scene(t, S, info=None):
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:
                 k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
                 st=pose(st,S,ident,_door,t,actor_x,sx,sy,k)
+        if ident=="ara_hantu" and S.get("ara_without_doll"):
+            st=dict(st,ara_without_doll=True,prop=None)
+        knock=next((f for f in S["fx"] if f["kind"]=="master_knock" and f.get("target")==ident and f["t0"]<=t<f["t1"]),None)
+        if knock and ident=="suzuki":
+            from drama_master_world import camera_offset
+            q=t-knock["t0"]
+            strength=max(max(0.,1.-abs(q-hit)/.105) for hit in (.095,.315,.975))
+            # Physical door panel at x10590; touch with the free hand while torch stays put.
+            hx=((10590+60-camera_offset(S["world"],S,t,actor_x)-cx)*z+W/2)
+            hy=(590-cy)*z+H/2
+            scale=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
+            idle=R.GESTURES["idle"][1]
+            st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
+                    arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ghost_layer is None:
                 ghost_layer = Image.new("RGBA", fr.size)
@@ -2492,7 +2510,12 @@ def build_audio(epc, dest):
         voice[s0:s0 + len(sm)] += sm[: N - s0] * g
     import drama_soundscape as H
     scene_score_guard = (epc.get("ambient_channel") or "pararel") in H.SHARED_SCORE_CHANNELS
-    stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
+    recorded_review = epc.get("ambient_epid") == "ep25"
+    if recorded_review:
+        import drama_ep25_recorded_audio as REC
+        stereo, score_gain, replaced = H.render_layers(epc, N, SR, REC.palette, log=log)
+    else:
+        stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
     fx = np.zeros(N, np.float32)
     cache = {}
     for (t, name) in epc["sfx"]:
@@ -2502,7 +2525,16 @@ def build_audio(epc, dest):
         if stop is not None and stop <= t:
             continue
         if name not in cache:
-            cache[name] = make_sfx(name).astype(np.float32)
+            if recorded_review:
+                # Only existing user-approved recordings. No synthesis fallback.
+                if name in ("kunti_voice_laugh","sundel_voice_laugh","hall_door_open_recorded"):
+                    cache[name] = make_sfx(name).astype(np.float32)
+                elif name in ("quiet_knocks","quiet_single_knock"):
+                    cache[name] = REC.knocks(name,SR)
+                else:
+                    cache[name] = np.zeros(0,np.float32)
+            else:
+                cache[name] = make_sfx(name).astype(np.float32)
         s = cache[name]
         s0 = max(0, int(t * SR))
         s1 = min(N, s0 + len(s)) if stop is None else min(N, s0 + len(s), int(stop * SR))
@@ -2566,6 +2598,10 @@ def build_audio(epc, dest):
     # lightly ducked under the (shouted) lines so every word stays intelligible; the background score
     # is muted while a cue plays.
     allowed_music = list(H.allowed_cues(epc)) if scene_score_guard else epc.get("cues", [])
+    if recorded_review:
+        allowed_music = [c for c in allowed_music if (ASSETS / "music" / (str(c.get("track"))+".mp3")).is_file()
+                         and c.get("track") not in ("bgm_suzuki_01","bgm_suzuki_02","bgm_pentatonic_01","bgm_pentatonic_02")]
+        tracks["approved_review_bed"]=REC.palette(H.APPROVED_SCORE,SR).mean(axis=1)
     cue, cue_on = FXX.build_cue_layer(allowed_music, N, SR, load_music)
     light = np.repeat(1.0 - 0.45 * act, hop)[:N]
     if score_gain is not None:

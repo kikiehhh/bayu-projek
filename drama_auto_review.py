@@ -543,13 +543,26 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                     action_samples[si].append(round((float(speech[-1]["t0"])+float(speech[-1]["t1"]))/2, 3))
                 if si == 4:
                     after = sc["lines"][-1].get("after") or []
-                    if len(after) != 1 or after[0].get("do") != "walk_pair" or after[0].get("direction") != "left":
+                    if len(after) != 1 or after[0].get("do") != "walk_pair":
                         raise ValueError("ep25 final paired walk not found")
+                    walk = after[0]
+                    left, right = sc.get("world") or {}, ep["scenes"][si+1].get("world") or {}
+                    if left.get("location") != "west" or right.get("location") != "west":
+                        raise ValueError("ep25 final walk must stay on the west master")
+                    for c in ("bayu", "suzuki"):
+                        before = float(left["offset"]) + float(sc["pos"][c])
+                        after_world = float(right["offset"]) + float(ep["scenes"][si+1]["pos"][c])
+                        travel = float(walk["distance"]) + float(left.get("end_offset", left["offset"])) - float(left["offset"])
+                        if walk.get("direction") != "right" or abs(after_world-before-travel) > 2:
+                            raise ValueError("ep25 final paired walk does not match authored rightward world route")
                     span = float(after[0]["dur"])
                     start = b - span
                     if not a < float(speech[-1]["t1"]) <= start < b or start-float(speech[-1]["t1"]) > 1:
                         raise ValueError("ep25 walk is not bounded by dialogue and scene end")
                     action_samples[si].extend(round(start + span*f, 3) for f in (.10,.30,.50,.70,.90))
+                if si == 7 and any(st.get("rescue_group") for st in sc.get("steps", [])):
+                    # Sample the three guards, Pocong's disappearance, and both guards remaining.
+                    action_samples[si].extend(round(a+(end-a)*f,3) for f in (.13,.29,.48,.68,.85))
             if line_index != len(spoken) or 4 not in action_samples:
                 raise ValueError("missing ep25 dialogue or walk samples")
             windows = exact

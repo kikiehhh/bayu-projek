@@ -1,12 +1,12 @@
 {
   "id": "ep25",
-  "status": "review_deferred",
+  "status": "scripted",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
   "thumb_text": "KETUK BALIK DI PINTU BINTANG",
-  "description": "Bayu dan Suzuki menghadapi Kuntilanak sebelum menyusul Nicol, Iqbal, dan Rara.",
-  "summary": "Bayu dan Suzuki menghadapi Kuntilanak sebelum menyusul Nicol, Iqbal, dan Rara.",
+  "description": "Dua rombongan menyusuri lorong hingga bertemu di gudang jenazah, menemukan petunjuk Udin dan boneka Ara, lalu menyusun rencana penyelamatan.",
+  "summary": "Dua rombongan menyusuri lorong hingga bertemu di gudang jenazah, menemukan petunjuk Udin dan boneka Ara, lalu menyusun rencana penyelamatan.",
   "recap": "MENCARI UDIN DI RUMAH SAKIT HARAPAN KOTA",
   "cold_open": true,
   "tags": [
@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v6-bayu23-rightward-to-shared-morgue",
+  "story_revision": "rescue-crossover-v7-bayu23-owner-review-ghost-reunion",
   "events": [],
   "memory": [],
   "facts": [],
@@ -531,21 +531,21 @@
           "exit": false
         },
         {
-          "who": "bayu",
-          "text": "Dua kali cepat, satu agak lama. Nih gue ketuk.",
-          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
-          "gesture": "explain",
+          "who": "suzuki",
+          "text": "Dua kali cepat, satu agak lama. Nih engkok ketuk, Cong.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
           "after": [
             {
-              "do": "react",
-              "who": "bayu",
-              "dur": 2.2,
-              "emo": "worried",
-              "gesture": "point_r",
+              "do": "fx",
+              "kind": "master_knock",
+              "who": "suzuki",
+              "label": "west-morgue",
+              "dur": 1.45,
               "sfx": "quiet_knocks"
             }
           ]
@@ -581,7 +581,7 @@
           "exit": false
         }
       ],
-      "action": "Tetap di ujung kanan di depan pintu gudang x10590. Suzuki dekat tanda bintang, Bayu memberi ketukan.",
+      "action": "Di ujung kanan depan pintu gudang x10590. Suzuki berada dekat daun pintu, mengetuk dengan tangan bebas: dua rapat dan satu agak terlambat; Bayu tetap di sisinya dengan senter HP. Jawaban terdengar dari Iqbal di lorong timur.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -610,8 +610,8 @@
         "iqbal",
         "ara_hantu"
       ],
-      "horror_audio": false,
-      "mood": "calm",
+      "horror_audio": true,
+      "mood": "tense",
       "lines": [
         {
           "who": "iqbal",
@@ -661,8 +661,8 @@
         },
         {
           "who": "ara_hantu",
-          "text": "Kak, yang merah masih dekat loker itu. Ara takut.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "text": "Kak, boneka Ara ada di sana, deket loker. Ara takut sama penjaganya.",
+          "dir": "Suara anak kecil lembut, gelisah dan berbisik, tidak berteriak.",
           "gesture": "clasp",
           "emo": "worried",
           "sfx": "",
@@ -671,7 +671,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Bang, lihat di lantai. Kayak ada sepatu.",
+          "text": "Bang, lihat di lantai. Kayak ada satu sepatu.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "worried",
@@ -700,7 +700,7 @@
           "exit": false
         }
       ],
-      "action": "Ketiganya tetap berhenti di depan pintu gudang jenazah pada master x5270, tanda bintang biru pudar terlihat. Iqbal dan Nicol menyahut Bayu dan Suzuki dari sisi lain. Baru setelah ini potong ke gudang/loker yang sama; sepatu pertama kali nyata terlihat pada shot berikutnya.",
+      "action": "Lanjut persis akhir Nicol7 pada master timur, koordinat Nicol5120 Iqbal4790 Ara4460. Iqbal menjawab Bayu dan Suzuki dari sisi seberang, tanpa berpindah posisi. Tanda bintang biru di ujung lorong x5270. Ara belum memegang boneka karena masih tertinggal di gudang; ia menunjuk ke dalam. Nicol menahan rombongan sampai sisi aman.",
       "face_rest": "worried",
       "arc_blackout": true,
       "outage_lights": {
@@ -712,15 +712,16 @@
       "world": {
         "map": "hospital",
         "location": "east",
-        "offset": 3540,
+        "offset": 3650,
         "transition": "crosscut"
       },
       "pos": {
-        "nicol": 1640,
-        "iqbal": 1240,
-        "ara_hantu": 840
+        "nicol": 1470,
+        "iqbal": 1140,
+        "ara_hantu": 810
       },
-      "run_continuation": true
+      "run_continuation": true,
+      "ara_without_doll": true
     },
     {
       "kind": "silent",
@@ -736,23 +737,18 @@
       "steps": [
         {
           "do": "ghost",
-          "dur": 5.8,
+          "dur": 6.6,
           "emo": "normal",
           "sfx": "sundel_voice_laugh",
           "variant": "sundel_bolong_merah",
           "at": "center",
           "mood": "spooky",
-          "size": 1.11,
-          "reactors": []
-        },
-        {
-          "do": "caption",
-          "dur": 2.2,
-          "emo": "normal",
-          "text": "LOKER BESI, SATU SEPATU KIRI"
+          "size": 1,
+          "reactors": [],
+          "rescue_group": true
         }
       ],
-      "action": "Cutaway lebar dari posisi Iqbal di kiri lorong servis. Ia menahan senter mengarah ke kanan, menyorot Sundel Bolong Merah yang menjaga loker tertutup dan tepat satu sepatu kiri Udin di lantai. Tanpa cahaya gedung, tanpa Udin atau sepatu kedua. Iqbal tetap diam, lalu potong kembali ke kelompok. Lokasi tetap di gudang kamar mayat, titik temu kedua lorong. Sepatu kiri itu belum dipungut.",
+      "action": "Cutaway lebar dari posisi Iqbal di kiri gudang kamar mayat. Senter memperlihatkan Kuntilanak, Sundel Bolong Merah dekat loker dan Pocong Merah berada bersama, tiga wujud terpisah. Pocong Merah menghilang misterius tepat di awal shot; kedua hantu perempuan tetap terlihat menjaga loker tertutup sampai cut. Satu sepatu kiri Udin di lantai serta boneka Ara yang tertinggal di dekat bangku terlihat sebagai petunjuk. Tidak ada Udin maupun sepatu kedua.",
       "review_wide_camera": true,
       "arc_blackout": true,
       "outage_lights": {
@@ -767,7 +763,8 @@
         "map": "hospital",
         "location": "morgue_store"
       },
-      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik."
+      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik.",
+      "rescue_doll_outside": true
     },
     {
       "set": "loker_rs",
@@ -784,7 +781,7 @@
       "lines": [
         {
           "who": "bayu",
-          "text": "Itu sepatu Udin, Bal! Berarti dia mungkin masih di loker.",
+          "text": "Itu sepatu kiri Udin, Bal! Berarti dia mungkin masih di loker.",
           "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
           "gesture": "explain",
           "emo": "normal",
@@ -816,7 +813,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Engkok sama kamu bisa alihin perhatian hantunya, Cong.",
+          "text": "Engkok sama kamu bisa alihin perhatian dua hantu itu, Cong.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -826,7 +823,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Kalau begitu, gue sama Bang Nicol yang buka lokernya.",
+          "text": "Kalau begitu, gue sama Bang Nicol yang buka lokernya. Boneka Ara sekalian.",
           "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
           "gesture": "think_r",
           "emo": "normal",
@@ -846,9 +843,29 @@
         },
         {
           "who": "iqbal",
-          "text": "Bayu sama Mas Suzuki pancing hantunya balik ke lorong kalian. Gue sama Bang Nicol cari Udin. Ketemu di lobi, ya.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Panik tertahan dan berbisik jelas, seperti Iqbal bicara langsung kepada temannya; cukup satu tarikan nap",
+          "text": "Bayu sama Mas Suzuki pancing dua hantunya balik ke lorong kalian. Gue sama Bang Nicol cari Udin. Ketemu di lobi, ya.",
+          "dir": "Iqbal panik tertahan, berbisik jelas, ritme percakapan natural.",
           "gesture": "think_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Mas Suzuki, headset-nya masih nyala nggak?",
+          "dir": "Natural, takut tertahan, ritme percakapan; berbisik jelas.",
+          "gesture": "think_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Nyala, Cong. Engkok besarin musiknya buat mancing dua hantu itu.",
+          "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
+          "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
           "enter": false,
@@ -926,7 +943,7 @@
         },
         {
           "who": "iqbal",
-          "text": "Siap, Bang. Sepatu Udin jangan sampai ketinggalan.",
+          "text": "Siap, Bang. Sepatu Udin sama boneka Ara jangan ketinggalan.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
@@ -936,7 +953,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Oke, Cong. Kita pancing dia sekarang.",
+          "text": "Oke, Cong. Kita pancing mereka sekarang.",
           "dir": "Natural, logat Madura sesuai profil; ritme hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
@@ -946,7 +963,7 @@
         }
       ],
       "rescue_shoe_outside": true,
-      "action": "Satu lemari tua dan satu stiker bintang biru pudar, menghadap celah lorong. Bayu dan Suzuki datang dari sisi barat; Bayu melihat stiker lebih dulu. Nicol tampak dari sisi servis seberang bersama Iqbal. Mereka bertukar satu reaksi lega singkat, tidak mengulang gerak. Ara tetap di tanda di luar shot ini. Pintu loker dan satu sepatu kiri Udin tetap di tempatnya; Udin belum terlihat. Dalam adegan sesudahnya mereka bagi tugas untuk mengambil Udin dan bertemu lagi di luar. Semua bertemu di gudang kamar mayat yang sama; pintu kiri dan kanan tersambung ke dua sayap.",
+      "action": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Nicol dan Iqbal di kanan. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai pancing di Bayu24.",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
@@ -958,13 +975,20 @@
       "reunion_match": {
         "landmark": "bintang",
         "floor": 2,
-        "continuity": "Satu lemari tua dan satu stiker bintang biru pudar, menghadap celah lorong. Bayu dan Suzuki datang dari sisi barat; Bayu melihat stiker lebih dulu. Nicol tampak dari sisi servis seberang bersama Iqbal. Mereka bertukar satu reaksi lega singkat, tidak mengulang gerak. Ara tetap di tanda di luar shot ini. Pintu loker dan satu sepatu kiri Udin tetap di tempatnya; Udin belum terlihat.",
+        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Nicol dan Iqbal di kanan. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai pancing di Bayu24.",
         "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
       },
       "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
       "world": {
         "map": "hospital",
         "location": "morgue_store"
+      },
+      "rescue_doll_outside": true,
+      "pos": {
+        "bayu": 390,
+        "suzuki": 770,
+        "nicol": 1160,
+        "iqbal": 1640
       }
     }
   ],
@@ -976,8 +1000,6 @@
   },
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": [
-    "vision reviewer unavailable: exact ep25 action review requires valid scene marks: ep25 final paired walk not found"
-  ],
-  "thumb_layout": 0
+  "thumb_layout": 0,
+  "owner_review_required": true
 }

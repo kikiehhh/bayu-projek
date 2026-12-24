@@ -1957,8 +1957,10 @@ def draw_character(frame, cid, ppu, fx, fy, st):
       tilt (head deg), head_dy (units), head_scale, bob (units, + = down),
       sway (hip x units), lean (torso deg), tail (ponytail deg), prop, box
     """
-    if cid == "ara_hantu":
+    if cid == "ara_hantu" and not st.get("ara_without_doll"):
         st = dict(st, hands=((6.,-20.),(-3.5,-19.)), prop="boneka_ara")
+    elif cid == "ara_hantu":
+        st = dict(st, prop=None)
     if CAST[cid].get("ngesot"):
         # t859u suster ngesot: never stands or walks - she sits on the floor and drags herself along with
         # her arms (jerky scoots). Any walk becomes a floor drag; feet stay on the ground line.
