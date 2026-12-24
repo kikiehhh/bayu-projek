@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "review_deferred",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -977,7 +977,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "vision reviewer unavailable: exact ep25 action review requires valid scene marks: ep25 final paired walk not found"
   ],
-  "thumb_layout": 2
+  "thumb_layout": 0
 }
