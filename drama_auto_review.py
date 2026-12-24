@@ -541,7 +541,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 action_samples[si] = [round(a + (end-a)*.94, 3)]
                 if speech:
                     action_samples[si].append(round((float(speech[-1]["t0"])+float(speech[-1]["t1"]))/2, 3))
-                paired_scenes = {4,5} if ep.get("story_revision","").startswith("rescue-crossover-v7c") else {4}
+                paired_scenes = {4,5} if ep.get("story_revision","").startswith(("rescue-crossover-v7c","rescue-crossover-v7d")) else {4}
                 if si in paired_scenes:
                     after = sc["lines"][-1].get("after") or []
                     if len(after) != 1 or after[0].get("do") != "walk_pair":
@@ -564,7 +564,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                 if any(st.get("rescue_group") for st in sc.get("steps", [])):
                     # Sample the three guards, Pocong's disappearance, and both guards remaining.
                     action_samples[si].extend(round(a+(end-a)*f,3) for f in (.13,.29,.48,.68,.85))
-            required_walks={4,5} if ep.get("story_revision","").startswith("rescue-crossover-v7c") else {4}
+            required_walks={4,5} if ep.get("story_revision","").startswith(("rescue-crossover-v7c","rescue-crossover-v7d")) else {4}
             if line_index != len(spoken) or not required_walks<=action_samples.keys():
                 raise ValueError("missing ep25 dialogue or walk samples")
             windows = exact

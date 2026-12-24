@@ -23,7 +23,7 @@
     "total": 5
   },
   "final": false,
-  "story_revision": "rescue-crossover-v7c-bayu23-owner-review-extended-travel",
+  "story_revision": "rescue-crossover-v7d-bayu23-owner-review-literal-action-fix",
   "events": [],
   "memory": [],
   "facts": [],
@@ -501,7 +501,7 @@
           ]
         }
       ],
-      "action": "Bayu dan Suzuki maju perlahan ke kanan pada lorong barat; lokasi awal dunia 9230/9720, akhir 9650/10140. Senter menyapu dinding menuju plang gudang di ujung kanan. Perjalanan berlanjut langsung, tanpa lompatan posisi.",
+      "action": "Bayu dan Suzuki maju perlahan ke kanan pada lorong barat; lokasi awal dunia 9230/9720, akhir 9650/10140. Senter diarahkan sepanjang dinding menuju plang gudang di ujung kanan. Perjalanan berlanjut langsung, tanpa lompatan posisi.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -1218,7 +1218,7 @@
         }
       ],
       "rescue_shoe_outside": true,
-      "action": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai pancing di Bayu24.",
+      "action": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai alihkan perhatian di Bayu24.",
       "arc_blackout": true,
       "outage_lights": {
         "iqbal": "torch",
@@ -1230,7 +1230,7 @@
       "reunion_match": {
         "landmark": "bintang",
         "floor": 2,
-        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai pancing di Bayu24.",
+        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai alihkan perhatian di Bayu24.",
         "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
       },
       "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
