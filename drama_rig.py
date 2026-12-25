@@ -2001,7 +2001,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     k = ppu * ch["height"]
     pose = st.get("pose", "stand")
     driving = pose == "drive"
-    seated = pose in ("sit", "drive")
+    crouch=max(0.,min(1.,float(st.get("crouch_strength",0.))))
+    seated = pose in ("sit", "drive") and crouch<=.001
     W = ch["width"]
     bob = st.get("bob", 0.0)
     lean = st.get("lean", 0.0)
@@ -2014,7 +2015,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     def S(x, y):  # unit -> screen
         return fx + x * k, fy + y * k
 
-    hip_y = (-25.0 if seated else -34.0) + bob
+    hip_y = (-25.0 if seated else -34.0+19.0*crouch) + bob
     hip_x = 0.0 if seated else sway
     w2 = 2 * math.pi * phase
     depth_step = max(0., min(1., float(st.get("depth_walk_strength", 0.))))
@@ -2033,7 +2034,20 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     if walk:  # the planted (stance) leg is drawn first, the swinging leg on top
         order = (1, -1) if math.sin(w2) > 0 else (-1, 1)
     sit_face = st.get("sit_facing") or 0
-    if seated and sit_face:
+    if crouch>.001:
+        # Actual bent legs: hip drops, knees flex, both soles stay on floor.
+        cv=Cv(-31,-45,31,7,kk)
+        for s in order:
+            hx=s*hip_dx
+            knee=(s*(hip_dx+9*crouch), (hip_y-4)*.48)
+            foot=(s*(hip_dx+3*crouch),-4.)
+            path=[(hx,hip_y),knee,foot]
+            cv.line(path,INK,10.1)
+            cv.line(path,ch.get("low_c",(66,68,75)),8.6)
+            cv.ell(foot[0]+s*1.5,-2.4,5.9,2.9,ch.get("shoe",(45,45,48)),INK,.6)
+        bend,bp=cv.finish(outline=.55,pivot=(0.,0.))
+        _paste_rot(frame,bend,bp,0,S(hip_x,0))
+    elif seated and sit_face:
         sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
     elif True:
