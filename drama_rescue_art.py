@@ -208,7 +208,7 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
         elif variant=="sundel_bolong_merah":
             look.update(skin=(202,181,189),hair=(26,19,26),face="long",
                         top_c=(144,43,59),top_c2=(105,31,48),
-                        low_c=(144,43,59),low_c2=(105,31,48),shoe=(102,39,50),width=.94)
+                        low_c=(144,43,59),low_c2=(105,31,48),shoe=(102,39,50),width=.94,spirit_missing_arm=0)
         else:  # recognisable tied burial cloth costume, with visible human body
             cloth=(172,45,58) if variant=="pocong_merah" else (218,222,211)
             shadow=(119,34,51) if variant=="pocong_merah" else (164,173,167)
@@ -242,22 +242,30 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
             lean=d*(1.5+1.2*reach),mouth=1+int(abs(math.sin(q*7.))*2),blink=0)
     R.draw_character(layer,cid,ppu,fx,fy,st)
     if variant.startswith("pocong"):
-        # One shroud from the jaw down to the floor. Remove all separately
-        # rigged arms, shoes and legs below the neck before painting the cloth.
-        clear=layer.getchannel("A")
-        ImageDraw.Draw(clear).rectangle((0,round(fy-69*k),ww,hh),fill=0)
-        layer.putalpha(clear)
+        # Unified traditional shroud silhouette, retaining only the actual
+        # rigged face through a soft-edged opening. No neck seam or limb sprites.
+        from PIL import ImageChops
+        old_face=layer.copy()
         c=R.CAST[cid]["wrap_c"]; c2=R.CAST[cid]["wrap_c2"]
         def wrappt(x,y):
-            # sway through the shoulders; wrapped foot end stays planted.
-            x += d*1.4*math.sin(q*2.)*max(0.,min(1.,-y/62.))
+            x += d*1.15*math.sin(q*2.)*max(0.,min(1.,-y/62.))
             return (fx+x*k,fy+y*k)
+        layer=Image.new("RGBA",(ww,hh))
         dr=ImageDraw.Draw(layer)
-        shape=[(-7,-69),(7,-69),(13.5,-61),(16,-49),(13.7,-30),(11.8,-17),
-               (9,-5),(4.5,-2),(4.,1),(-4.,1),(-4.5,-2),(-9,-5),(-11.8,-17),
-               (-13.7,-30),(-16,-49),(-13.5,-61)]
-        dr.polygon([wrappt(x,y) for x,y in shape],fill=c,outline=(42,16,27),width=max(1,round(k*.7)))
-        dr.polygon([wrappt(x,y) for x,y in [(8,-64),(13,-60),(15,-49),(12,-25),(8,-6),(4,0),(2,-10),(4,-32),(3,-54)]],fill=c2)
+        # One continuous smooth contour, from rounded hood to planted tied feet.
+        outline=[(-2,-102),(-10,-101),(-16,-96),(-18,-91),(-17.8,-78),
+                 (-16,-66),(-16.7,-55),(-16,-43),(-13,-27),(-11,-15),
+                 (-8,-5),(-4,-1),(-3.6,1),(3.6,1),(4,-1),(8,-5),
+                 (11,-15),(13,-27),(16,-43),(16.7,-55),(16,-66),
+                 (17.8,-78),(18,-91),(16,-96),(10,-101),(2,-102)]
+        dr.polygon([wrappt(x,y) for x,y in R.spline(outline,5,closed=True)],fill=c,
+                   outline=(42,16,27),width=max(1,round(k*.7)))
+        dr.polygon([wrappt(x,y) for x,y in R.spline([(7,-99),(15,-95),(16,-86),(14,-66),(14,-49),(12,-25),
+                  (8,-6),(4,0),(2,-10),(4,-32),(3,-54),(6,-72)],4,closed=True)],fill=c2)
+        # Cloth knot at crown and feet. The face is the sole skin opening.
+        dr.polygon([wrappt(x,y) for x,y in [(-4,-99),(-9,-107),(-6,-110),(-1,-105),
+                    (7,-110),(9,-103),(3,-99)]],fill=c,outline=(42,16,27),width=max(1,round(k*.75)))
+        dr.ellipse([wrappt(-3.3,-102),wrappt(3.3,-98)],fill=c2,outline=(42,16,27),width=max(1,round(k*.5)))
         for yy,half in ((-56,12.7),(-39,14.),(-22,11.5),(-5,8.3)):
             dr.line([wrappt(-half,yy),wrappt(-half*.2,yy+1.4),wrappt(half,yy-.3)],
                     fill=c2,width=max(1,round(1.7*k)),joint="curve")
@@ -265,6 +273,14 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
             dr.line([wrappt(xx,-48),wrappt(xx*.78,-27),wrappt(xx*.44,-6)],
                     fill=c2,width=max(1,round(.6*k)))
         dr.ellipse([wrappt(-3.,-3.5),wrappt(3.,.3)],fill=c2,outline=(42,16,27),width=max(1,round(k*.5)))
+        # Mask actual face, not a copied/painted new face: keep mouth and eyes.
+        mask=Image.new("L",(ww,hh))
+        fd=ImageDraw.Draw(mask)
+        opening=[wrappt(-10.1,-89.4),wrappt(10.1,-69.)]
+        fd.ellipse(opening,fill=255)
+        old_face.putalpha(ImageChops.multiply(old_face.getchannel("A"),mask))
+        dr.ellipse([wrappt(-10.8,-90.1),wrappt(10.8,-68.3)],fill=(42,16,27))
+        layer.alpha_composite(old_face)
     if variant=="sundel_bolong_merah":
         # Cut the hole out of the FINAL articulated RGBA sprite, not a dark
         # oval painted on clothes. It exposes exactly the background behind her.
