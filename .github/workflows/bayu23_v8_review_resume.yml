@@ -1,0 +1,135 @@
+name: Bayu23 V8 - Resume original video review only
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Exact original approved render run ID'
+        required: true
+        default: '51795707444'
+      import_legacy:
+        description: 'Recover validated partial report from original artifact'
+        type: boolean
+        default: true
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: bayu23-v8-original-review
+  cancel-in-progress: false
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify original source run and download its immutable artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$SOURCE_RUN" = 51795707444
+          SHA=60c4c9eabd7279efd109a89e66ad2755d42ff317
+          WORK="$RUNNER_TEMP/bayu23-v8-original"
+          mkdir -p "$WORK"/source "$WORK"/artifact "$WORK"/review
+          gh api "repos/$REPO/actions/runs/$SOURCE_RUN" > "$WORK/run.json"
+          gh api "repos/$REPO/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > "$WORK/artifacts.json"
+          AID=$(python - "$WORK" "$SHA" <<'PY'
+          import json,sys
+          from pathlib import Path
+          w=Path(sys.argv[1]); sha=sys.argv[2]
+          run=json.loads((w/"run.json").read_text())
+          assert run["id"]==51795707444 and run["head_sha"]==sha
+          assert run["status"]=="completed" and run["path"].split("@")[0]==".github/workflows/drama_yt.yml"
+          candidates=[a for a in json.loads((w/"artifacts.json").read_text())["artifacts"] if a["name"]=="drama-produce-51795707444" and a["expired"] is False]
+          assert len(candidates)==1, "exact source artifact not yet available or expired"
+          print(int(candidates[0]["id"]))
+          PY
+          )
+          gh api "repos/$REPO/actions/artifacts/$AID" > "$WORK/artifact.json"
+          gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$WORK/source.zip"
+          python - "$WORK" <<'PY'
+          import hashlib,json,stat,sys,zipfile
+          from pathlib import Path,PurePosixPath
+          w=Path(sys.argv[1]); a=json.loads((w/"artifact.json").read_text())
+          assert a["name"]=="drama-produce-51795707444" and not a["expired"]
+          assert a["workflow_run"]["id"]==51795707444
+          digest=a.get("digest")
+          if digest:
+              h=hashlib.sha256()
+              with (w/"source.zip").open("rb") as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+              assert digest=="sha256:"+h.hexdigest(), "artifact zip digest mismatch"
+          with zipfile.ZipFile(w/"source.zip") as z:
+              for i in z.infolist():
+                  p=PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and "\\" not in i.filename
+                  assert not stat.S_ISLNK(i.external_attr >> 16), "unexpected symlink in source artifact"
+              z.extractall(w/"artifact")
+          PY
+          git fetch --no-tags --depth=1 origin "$SHA"
+          for item in episodes/ep25.json config.json roster.json; do
+            git show "$SHA:drama_auto/$item" > "$WORK/source/$(basename "$item")"
+          done
+      - name: Install reviewing-only deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install -q Pillow
+      - name: Resume review of original bytes (max 16 new calls, no rendering or publication)
+        env:
+          IMPORT_LEGACY: ${{ inputs.import_legacy }}
+          DRAMA_GEMINI_PRIORITY: background
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/bayu23-v8-original"
+          EXTRA=()
+          if [ "$IMPORT_LEGACY" = false ]; then EXTRA+=(--skip-legacy); fi
+          python tools/bayu23_review_resume.py \
+            --artifact "$WORK/artifact" --run-meta "$WORK/run.json" --artifact-meta "$WORK/artifact.json" \
+            --source-episode "$WORK/source/ep25.json" --source-config "$WORK/source/config.json" \
+            --source-roster "$WORK/source/roster.json" --out "$WORK/review" "${EXTRA[@]}"
+      - name: Persist exact reviewed verdict JSON only
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! compgen -G 'state/bayu23_review_v8/*.json' >/dev/null; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- state/bayu23_review_v8/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist exact Bayu23 V8 original-video review evidence'
+          for attempt in 1 2 3 4 5; do
+            if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort >/dev/null 2>&1 || true
+            sleep $((attempt*5))
+          done
+          exit 1
+      - name: Archive review-only report and source provenance
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bayu23-v8-review-only-${{ github.run_id }}
+          path: ${{ runner.temp }}/bayu23-v8-original/review/
+          if-no-files-found: ignore
+          retention-days: 14
