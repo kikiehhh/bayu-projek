@@ -512,6 +512,10 @@ def walking(S, cid, t):
             if S.get("side_hall"):
                 # Steps reflect actual distance over the scrolling floor, not just screen motion.
                 d=abs(actor_x(S,cid,t)-x0+side_hall_offset(S,t)-side_hall_offset(S,t0))
+            elif S.get("horror_v8_visuals") and (S.get("world") or {}).get("location")=="west_chase":
+                import drama_master_world as MW
+                w=S["world"]
+                d=abs(actor_x(S,cid,t)-x0+MW.camera_offset(w,S,t,actor_x)-MW.camera_offset(w,S,t0,actor_x))
             return True, d, (1 if x1 > x0 else -1), t - t0, t1 - t
     return False, 0.0, 0, 0.0, 0.0
 
@@ -1335,6 +1339,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
         k = f["kind"]
         if k == "inspection_door":
             continue
+        if _ep25_chase_route(S) and (k=="flicker" and f.get("p",{}).get("label")=="ep25_flashlights_three" or k=="chase" and f.get("p",{}).get("ghost")):
+            continue  # physical light/chase rendered on separate layers below
         if k=="angkot_window" and (f.get("p") or {}).get("label")=="honde-west-glass":
             if layer=="back" and S.get("side_hall"):
                 from drama_side_hall import honde_pass
@@ -1706,6 +1712,56 @@ def _arc_torch_left(S,cid):
         if abs(first[3]-first[2])>60: return first[3]<first[2]
     return actor.get("x0",0)>1230
 
+def _ep25_chase_route(S):
+    return bool(S.get("horror_v8_visuals") and (S.get("world") or {}).get("map")=="hospital"
+                and S["world"].get("location")=="west_chase")
+
+
+def _ep25_flicker_gain(S,t):
+    if not _ep25_chase_route(S):return 1.
+    f=next((f for f in S["fx"] if f["kind"]=="flicker"
+            and f.get("p",{}).get("label")=="ep25_flashlights_three" and f["t0"]<=t<f["t1"]),None)
+    if not f:return 1.
+    u=(t-f["t0"])/max(.001,f["t1"]-f["t0"])
+    # Two failed flashes, a longer blackout, and the third stable restoration.
+    return .0 if (.11<=u<.20 or .29<=u<.38 or .53<=u<.91) else 1.
+
+
+def _ep25_chase_position(S,f,t):
+    p=f["p"];u=max(0.,min(1.,(t-f["t0"])/max(.001,f["t1"]-f["t0"])))
+    ids=[cid for cid in ("bayu","suzuki") if cid in S["actors"]]
+    if not ids:return None
+    xs=[actor_x(S,c,t) for c in ids]
+    moving,_,direction,_,_=walking(S,ids[0],t)
+    if not direction:
+        steps=S["walks"].get(ids[0],())
+        direction=-1 if steps and steps[0][3]<steps[0][2] else 1
+    a=max(330.,min(4000.,float(p.get("x0",430))))
+    b=max(330.,min(4000.,float(p.get("x1",a))))
+    gap=a+(b-a)*u
+    side=p.get("side","behind")
+    if side=="pass":
+        return (max(xs)+gap,1,True)
+    if side=="front":
+        return ((max(xs)+gap if direction>0 else min(xs)-gap),-direction,False)
+    return ((min(xs)-gap if direction>0 else max(xs)+gap),direction,True)
+
+
+def _ep25_draw_pursuit(frame,S,t):
+    if not _ep25_chase_route(S) or _ep25_flicker_gain(S,t)<.5:return
+    from drama_rescue_art import costumed_spirit
+    for f in S["fx"]:
+        if f["kind"]!="chase" or f.get("p",{}).get("ghost") not in ("kuntilanak","sundel_bolong_merah"):
+            continue
+        if not f["t0"]<=t<f["t1"]:continue
+        result=_ep25_chase_position(S,f,t)
+        if result is None:continue
+        x,d,moving=result
+        if -250<x<W+250:
+            costumed_spirit(frame,f["p"]["ghost"],x,934,PPU*.84,t-f["t0"],.91,
+                            direction=d,authored_size=1.,running=moving)
+
+
 def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
     """Black outside the physical lights; no ambient lamp, logo or post overlay."""
     active = [(cue, anchors[cue["target"]]["hand_r"])
@@ -1770,9 +1826,20 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
         elif S.get("arc_blackout") and torch and _arc_torch_left(S,cue["target"]):
             theta=math.pi-theta
 
+        if _ep25_chase_route(S):
+            who=cue["target"]
+            moving,_,direction,_,_=walking(S,who,t)
+            if moving and direction<0:theta=math.pi-pitch
+            if _ep25_crouch(S,who,t)>.05:theta=math.pi/2
+            else:
+                aim_fx=next((f for f in S["fx"] if f["kind"]=="chase" and f["p"].get("ghost")
+                             and f["p"].get("side")=="front" and f["t0"]<=t<f["t1"]),None)
+                if aim_fx:
+                    pos=_ep25_chase_position(S,aim_fx,t)
+                    if pos:theta=math.atan2(630-hy,pos[0]-hx)
         from drama_finale_torch import directive
         master_torch=directive(S,cue["target"],t,actor_x,current_speaker) if torch else None
-        if master_torch:theta=master_torch[0]
+        if master_torch and not _ep25_chase_route(S):theta=master_torch[0]
         hx += (-1 if math.cos(theta)<0 else 1) * (15 if torch else 6) * zoom
         hy -= (1 if torch else 11) * zoom
         dx, dy = xx - hx, yy - hy
@@ -1781,8 +1848,9 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
         dist = np.hypot(dx, dy)
         spread = (.25 * (2 if S.get("iqbal_wide_torch") or S.get("arc_blackout") else 1)) if long_torch else (.31 if torch else .51)
         if S.get("side_hall"): spread=max(spread,.60 if torch else .45)
-        if master_torch:spread=master_torch[1]
+        if master_torch and not _ep25_chase_route(S):spread=master_torch[1]
         reach = (2240 if long_torch else (1570 if torch else 780)) * zoom
+        if _ep25_chase_route(S) and _ep25_crouch(S,cue["target"],t)>.05:reach=min(reach,450.)
         cone = np.clip((spread - across / np.maximum(along, 1.0)) / 0.105, 0, 1)
         radial = np.clip((reach - dist) / (reach * 0.27), 0, 1) / (1 + (dist / (reach * 0.77)) ** 2)
         m = (along > 0) * cone * radial * (1.40 if long_torch else (1.19 if torch else .91))
@@ -1795,7 +1863,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
                 bounce=.62 if torch else .46
                 m+=bounce*np.exp(-(((xx-aim[0])/145)**2+((yy-aim[1])/210)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
-        rgb_light += m[..., None] * tint
+        rgb_light += m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") else 1.)
     # Passing Honde has its own exterior running lights behind glass. Local
     # illumination is bounded to the fixed panes; no light across the dark ward.
     if S.get("side_hall"):
@@ -1926,7 +1994,7 @@ def _render_ride_scene(t, S, info=None):
 
 def _ep25_west_hide(S):
     w=S.get("world") or {}
-    return bool(S.get("horror_v8_visuals") and w.get("map")=="hospital" and w.get("location")=="west")
+    return bool(S.get("horror_v8_visuals") and w.get("map")=="hospital" and w.get("location") in ("west","west_chase"))
 
 
 def _ep25_crouch(S,cid,t):
@@ -1934,7 +2002,8 @@ def _ep25_crouch(S,cid,t):
         return 0.
     import drama_master_world as MW
     x=actor_x(S,cid,t)+MW.camera_offset(S["world"],S,t,actor_x)
-    if abs(x-{"bayu":8100,"suzuki":8590}[cid])>8:
+    anchors=(8100,16010) if S["world"]["location"]=="west_chase" else (8100,)
+    if not any(abs(x-(a+(490 if cid=="suzuki" else 0)))<=8 for a in anchors):
         return 0.
     changed,prev,pose=S["actors"][cid]["pose"].last_change(t)
     u=max(0.,min(1.,(t-changed)/.32))
@@ -1948,8 +2017,13 @@ def _ep25_hide_table(fr,S,t):
     if not _ep25_west_hide(S): return
     import drama_master_world as MW
     off=MW.camera_offset(S["world"],S,t,actor_x)
-    x=7900-off
-    if x>W or x+900<0:return
+    for base in ((7900,15810) if S["world"]["location"]=="west_chase" else (7900,)):
+        x=base-off
+        if x>W or x+900<0:continue
+        _ep25_draw_table_at(fr,x)
+
+
+def _ep25_draw_table_at(fr,x):
     d=ImageDraw.Draw(fr)
     # Fixed old metal hospital supply table; same floor coordinates on each pass.
     d.rectangle((x+26,642,x+874,934),fill=(34,37,36),outline=(19,22,23),width=6)
@@ -2198,6 +2272,9 @@ def render_scene(t, S, info=None):
                     lean=5*crouch+1.3*crouch*math.sin(t*43),
                     bob=.65*crouch*math.sin(t*50), sway=0.)
             st["view"]=None
+            if _ep25_chase_route(S):
+                st["hands"]=((12.,-27.),(-11.,-24.))
+                st["senter_angle_deg"]=90.
         gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
         if gl is not None:
             an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
@@ -2230,10 +2307,13 @@ def render_scene(t, S, info=None):
         draw_blackout_captions(dark, S, t)
         return dark
     if S.get("arc_blackout"):
-        ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"]]
+        ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and _ep25_flicker_gain(S,t)>.5]
         if ghost_fx:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
+        if _ep25_chase_route(S):
+            if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
+            _ep25_draw_pursuit(ghost_layer,S,t)
         fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
         # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
         if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
