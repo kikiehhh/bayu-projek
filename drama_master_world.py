@@ -161,10 +161,71 @@ def hospital_master_plate():
     im.paste(west,(0,0));im.paste(east,(west.width,0))
     return im
 
+def west_chase_view(offset,size=(1920,1080),time=None):
+    """Fixed extension of the original west route; entrance and terminal use
+    precisely the original artwork at x0..10000 and x29880..30880."""
+    from drama_side_hall import plate,tray,TRAY_WORLD_X
+    x=int(round(offset)); W=1920
+    fr=Image.new("RGB",(W,1080),"#63786f");d=ImageDraw.Draw(fr)
+    d.rectangle((0,0,W,126),fill="#777b79")
+    d.rectangle((0,126,W,594),fill="#687d73")
+    d.rectangle((0,594,W,760),fill="#52645c")
+    d.line((0,594,W,594),fill="#7b8a81",width=3)
+    d.rectangle((0,762,W,1080),fill="#858f8b")
+    for px in range((x//118)*118,x+W+118,118):d.line((px-x,762,px-x,1080),fill="#66726c",width=3)
+    for yy in range(762,1080,60):d.line((0,yy,W,yy),fill="#68736e",width=3)
+    for px in range(10080,32000,520):
+        q=px-x
+        if -176<q<W:d.rounded_rectangle((q,94,q+176,116),3,fill="#707570",outline="#252928",width=3)
+    # Unique fixed landmarks beside the wall, away from the hiding tables.
+    for px in (11100,15100,17500,21800,26100,28600):
+        q=px-x
+        if -130<q<W+130:
+            d.line((q,126,q,498,q+28,520,q+28,704),fill="#374b44",width=20,joint="curve")
+            d.line((q-4,126,q-4,495,q+24,522,q+24,702),fill="#819089",width=5,joint="curve")
+            d.ellipse((q-46,812,q+108,852),fill="#566f68",outline="#718580",width=3)
+            if time is not None:
+                u=(float(time)+px*.001)%1.65
+                if u<.8:
+                    yy=706+120*(u/.8)**2
+                    d.ellipse((q+26,yy-5,q+30,yy+3),fill="#a4b5ad")
+    for px,n in ((12200,"LOKER OBAT"),(18800,"LOKER STAF"),(24700,"LOKER KAIN")):
+        q=px-x
+        if -278<q<W:
+            d.rounded_rectangle((q,310,q+228,934),5,fill="#43524d",outline="#25302c",width=5)
+            d.rectangle((q+8,319,q+220,918),fill="#858f88",outline="#28332e",width=4)
+            for yy in (355,371,387):d.line((q+42,yy,q+180,yy),fill="#586761",width=4)
+            d.rectangle((q+180,642,q+198,659),fill="#d0b274",outline="#30342c",width=3)
+            d.rectangle((q+18,412,q+210,446),fill="#b1b4ac",outline="#292d2b",width=3)
+            d.text((q+114,429),n,fill="#242c29",anchor="mm",font=ImageFont.load_default(size=19))
+    for px in (13400,19550,23600,27700):
+        q=px-x
+        if -274<q<W:
+            d.rounded_rectangle((q,735,q+274,780),8,fill="#8f9990",outline="#303e38",width=4)
+            d.rectangle((q+8,770,q+260,788),fill="#677b75",outline="#394a44",width=3)
+            for xx in (q+32,q+240):
+                d.line((xx,782,xx,856),fill="#627970",width=9)
+                d.ellipse((xx-10,849,xx+10,870),fill="#333f39",outline="#84938b",width=3)
+    for px,txt in ((14350,"LORONG BARAT / B"),(21000,"LORONG BARAT / C"),(26950,"GUDANG JENAZAH >")):
+        q=px-x
+        if -340<q<W:
+            d.rectangle((q,250,q+340,305),fill="#b1b4ac",outline="#292d2b",width=4)
+            d.text((q+170,277),txt,fill="#242c29",anchor="mm",font=ImageFont.load_default(size=23))
+    old=plate()
+    for lo,hi,src in ((0,10000,0),(29880,30880,10000)):
+        l=max(lo,x);r=min(hi,x+W)
+        if l<r:fr.paste(old.crop((src+l-lo,0,src+r-lo,1080)),(l-x,0))
+    tx=TRAY_WORLD_X-x
+    if -125<tx<W+125:tray(fr,tx)
+    return fr.resize(size,Image.Resampling.BILINEAR)
+
+
 def view(w,offset,size=(1920,1080),time=None):
     loc=location(w["map"],w["location"])
     x=int(round(offset))
     if not loc.get("strip") or not 0<=x<=loc["width"]-VIEW:raise ValueError("Invalid side master camera")
+    if loc["strip"]=="west_chase":
+        return west_chase_view(x,size,time=time)
     if loc["strip"]=="west":
         from drama_side_hall import view as west_view,tray,TRAY_WORLD_X
         crop=west_view(x,1920,1080,time=time)
