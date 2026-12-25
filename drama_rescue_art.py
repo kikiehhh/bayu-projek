@@ -186,7 +186,7 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
     return True
 
 
-def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, direction=-1, authored_size=1.0, running=False):
+def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, direction=-1, authored_size=1.0, running=False, voice_mouth=None):
     """Opt-in ep25 V8 costumed ghosts: articulated human rig, anchored feet.
 
     No new story characters, audio, or random pose. Register internal render-only
@@ -240,6 +240,8 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
     st=dict(pose="stand",hands=hands,hand_kind=("open","open"),expr="angry",
             look=d*.88,turn=d*(.38+.16*math.sin(q*2.3)),tilt=d*(1.2+1.6*math.sin(q*2.)),
             lean=d*(1.5+1.2*reach),mouth=1+int(abs(math.sin(q*7.))*2),blink=0)
+    if voice_mouth is not None:
+        st["mouth"]=max(0,min(5,int(voice_mouth)))
     if running and variant in ("kuntilanak","sundel_bolong_merah"):
         st.update(pose="walk",running=True,dirn=d,phase=(q*2.8)%1.)
     R.draw_character(layer,cid,ppu,fx,fy,st)
