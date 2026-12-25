@@ -908,6 +908,13 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             if mouth >= 2:
                 cv.poly([(mx - w * 0.9, my - h * 0.3), (mx + w * 0.9, my - h * 0.3),
                          (mx + w * 0.8, my - h * 0.02), (mx - w * 0.8, my - h * 0.02)], (255, 255, 255))
+    if ch.get("spirit_fangs"):
+        # Readable stylized pointed teeth; only the opt-in costumed ghost.
+        cv.ell(mx,my+.55,4.65,3.7,(30,9,17),INK,.6)
+        for fx_ in (-2.5,-.8,.9,2.5):
+            cv.poly([(mx+fx_-.64,my-1.85),(mx+fx_+.64,my-1.85),(mx+fx_+.06,my+1.1)],(255,253,242),INK,.12)
+        for fx_ in (-1.65,1.65):
+            cv.poly([(mx+fx_-.65,my+2.65),(mx+fx_+.65,my+2.65),(mx+fx_,my+.48)],(240,238,229),INK,.12)
     if E.get("sweat") and layer == "front":   # cold-sweat drops on the temple + forehead lines
         for sx_, sy_, sc_ in ((rx - 2.6, hy - 6.0, 1.0), (rx - 0.6, hy - 1.0, 0.7)):
             x_ = sx_ + fx * 0.6
@@ -985,9 +992,12 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         # Not a new face sprite: retains the existing rig eyes, lips and expression.
         c,c2=ch["wrap_c"],ch["wrap_c2"]
         top=hy-ry; o=fx*.15
-        cv.poly([(-rx-1.5+o,hy+8),(-rx-2.+o,top+1),(-rx*.65+o,top-3.5),
-                 (rx*.65+o,top-3.5),(rx+2.+o,top+1),(rx+1.5+o,hy+8),
-                 (rx-2.+o,hy+9),(rx-2.+o,top+4),(-rx+2.+o,top+4),(-rx+2.+o,hy+9)],c,INK,.55)
+        # Rounded headcloth extending over both ears, leaving only the face opening.
+        cv.poly(spline([(-rx-3.8+o,hy+9),(-rx-4.3+o,hy-1),(-rx-3.5+o,top+1),
+                 (-rx*.60+o,top-3.8),(rx*.60+o,top-3.8),(rx+3.5+o,top+1),
+                 (rx+4.3+o,hy-1),(rx+3.8+o,hy+9),(rx-2.0+o,hy+11),
+                 (rx-2.0+o,hy+1),(rx*.62+o,top+5.2),(-rx*.62+o,top+5.2),
+                 (-rx+2.0+o,hy+1),(-rx+2.0+o,hy+11)],4,closed=True),c,INK,.55)
         cv.poly([(-rx+1.+o,hy+8),(-rx*.53+o,hy+13.8),(rx*.53+o,hy+13.8),
                  (rx-1.+o,hy+8),(rx*.7+o,hy+11),(-rx*.7+o,hy+11)],c2,INK,.45)
         cv.poly([(-2.9+o,top-3.),(-7.+o,top-7.8),(-3.8+o,top-12.),
@@ -1078,8 +1088,9 @@ def torso_sprite(cid, ppu, seated=False):
                 (wa + 4.5, 20), (-wa - 4.5, 20), (-wa - 2, -4), (-sh, -20), (-sh - 0.6, -30)]
     if top == "gamis" and not seated:
         # long dress continues to the ankles
+        flare=11.8 if ch.get("spirit_flare") else 6.
         body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
-                (wa + 6, 31), (-wa - 6, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
+                (wa + flare, 31), (-wa - flare, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
     cv.poly(body, c)
     if _belly(ch) >= 4 and not seated:  # big round belly pushing the shirt out
         bb = _belly(ch)
@@ -1219,6 +1230,14 @@ def torso_sprite(cid, ppu, seated=False):
         # Cloth bands around chest and knees of the dress: no graphic wound.
         for yy in (-22.,-9.,18.):
             cv.line([(-wa+1.,yy),(wa-1.,yy+1.2)],ch["wrap_c2"],1.4)
+    if ch.get("spirit_flare") and not seated:
+        for xx in (-8.,-3.,3.,8.):
+            cv.line([(xx*.65,-2),(xx*1.15,12),(xx*1.55,29)],shade(c,.86),.45)
+        # Two restrained dry cloth stains, not wounds.
+        cv.ell(-6.8,-17.,1.65,2.1,(142,28,39))
+        cv.line([(-6.7,-16),(-6.2,-12.4)],(142,28,39),.65)
+        cv.ell(9.,16.9,1.9,1.25,(128,24,36))
+        cv.line([(9.,17.6),(9.5,20.)],(128,24,36),.45)
     if ch.get("blood"):   # dried blood splatter + drips (ghost costumes only)
         bc_ = (128, 12, 22)
         def _bl(c2v, col):
