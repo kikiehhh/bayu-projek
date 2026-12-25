@@ -48,6 +48,15 @@ def pose(st,S,ident,f,t,actor_x,feet_x,feet_y,k):
     _,_,q,(hx,hy)=geometry(S,f,t,actor_x)
     reach=smooth(u/.18)*smooth((1-u)/.16)
     st=dict(st,tilt=0.,head_dy=0.,lean=0.,bob=0.,sway=0.)
+    if S.get("horror_v8_visuals") and (S.get("world") or {}).get("location")=="west_chase" and ident=="iqbal":
+        # Iqbal stands right of the actual star-marked door: the left hand
+        # reaches across the short gap, his right hand retains the torch.
+        old=st["hands"][1];target=((hx-feet_x)/k,(hy-feet_y)/k)
+        st["hands"]=(st["hands"][0],(old[0]+(target[0]-old[0])*reach,old[1]+(target[1]-old[1])*reach))
+        st["arm_front"]=(True,True);st["arm_free"]=(False,False)
+        st["hand_kind"]=(st.get("hand_kind",("fist","fist"))[0],"fist")
+        st["elbow_w"]=(None,-1.)
+        return st
     st["prop"]=None
     old=st["hands"][0]
     target=((hx-feet_x)/k,(hy-feet_y)/k)
