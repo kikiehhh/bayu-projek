@@ -202,8 +202,9 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
                     face="oval", ghost=True, ghost_fringe=False)
         if variant=="kuntilanak":
             look.update(skin=(196,208,216),hair=(18,18,24),
-                        top_c=(219,222,211),top_c2=(181,190,187),
-                        low_c=(219,222,211),low_c2=(183,191,186),shoe=(176,183,180))
+                        top_c=(250,251,248),top_c2=(218,225,224),
+                        low_c=(250,251,248),low_c2=(225,230,229),shoe=(216,220,217),
+                        spirit_flare=True,spirit_fangs=True)
         elif variant=="sundel_bolong_merah":
             look.update(skin=(202,181,189),hair=(26,19,26),face="long",
                         top_c=(144,43,59),top_c2=(105,31,48),
@@ -240,6 +241,52 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
             look=d*.88,turn=d*(.38+.16*math.sin(q*2.3)),tilt=d*(1.2+1.6*math.sin(q*2.)),
             lean=d*(1.5+1.2*reach),mouth=1+int(abs(math.sin(q*7.))*2),blink=0)
     R.draw_character(layer,cid,ppu,fx,fy,st)
+    if variant.startswith("pocong"):
+        # One shroud from the jaw down to the floor. Remove all separately
+        # rigged arms, shoes and legs below the neck before painting the cloth.
+        clear=layer.getchannel("A")
+        ImageDraw.Draw(clear).rectangle((0,round(fy-69*k),ww,hh),fill=0)
+        layer.putalpha(clear)
+        c=R.CAST[cid]["wrap_c"]; c2=R.CAST[cid]["wrap_c2"]
+        def wrappt(x,y):
+            # sway through the shoulders; wrapped foot end stays planted.
+            x += d*1.4*math.sin(q*2.)*max(0.,min(1.,-y/62.))
+            return (fx+x*k,fy+y*k)
+        dr=ImageDraw.Draw(layer)
+        shape=[(-7,-69),(7,-69),(13.5,-61),(16,-49),(13.7,-30),(11.8,-17),
+               (9,-5),(4.5,-2),(4.,1),(-4.,1),(-4.5,-2),(-9,-5),(-11.8,-17),
+               (-13.7,-30),(-16,-49),(-13.5,-61)]
+        dr.polygon([wrappt(x,y) for x,y in shape],fill=c,outline=(42,16,27),width=max(1,round(k*.7)))
+        dr.polygon([wrappt(x,y) for x,y in [(8,-64),(13,-60),(15,-49),(12,-25),(8,-6),(4,0),(2,-10),(4,-32),(3,-54)]],fill=c2)
+        for yy,half in ((-56,12.7),(-39,14.),(-22,11.5),(-5,8.3)):
+            dr.line([wrappt(-half,yy),wrappt(-half*.2,yy+1.4),wrappt(half,yy-.3)],
+                    fill=c2,width=max(1,round(1.7*k)),joint="curve")
+        for xx in (-7.,0.,7.):
+            dr.line([wrappt(xx,-48),wrappt(xx*.78,-27),wrappt(xx*.44,-6)],
+                    fill=c2,width=max(1,round(.6*k)))
+        dr.ellipse([wrappt(-3.,-3.5),wrappt(3.,.3)],fill=c2,outline=(42,16,27),width=max(1,round(k*.5)))
+    if variant=="sundel_bolong_merah":
+        # Cut the hole out of the FINAL articulated RGBA sprite, not a dark
+        # oval painted on clothes. It exposes exactly the background behind her.
+        # In-world depiction remains flat/cartoon cloth stains, no tissue.
+        def pt(x,y):
+            x,y=R._rot(x,y,st["lean"],0.,-34.)
+            return (fx+x*k,fy+y*k)
+        def ring(rx,ry):
+            return [pt(math.cos(j*math.tau/20)*rx*(1.+.055*math.sin(j*2.4)),
+                       -44.+math.sin(j*math.tau/20)*ry*(1.+.07*math.cos(j*1.6)))
+                    for j in range(20)]
+        paint=ImageDraw.Draw(layer)
+        paint.polygon(ring(9.55,10.65),fill=(73,12,27,255))
+        paint.polygon(ring(8.25,9.5),fill=(177,35,48,255))
+        for xx,yy,length,width in ((-5.,-35.,14.,1.25),(3.5,-35.,21.,1.35),(6.4,-38.,33.,1.55),(-1.,-35.,9.,.85)):
+            paint.line([pt(xx,yy),pt(xx+.65,yy+length*.52),pt(xx-.35,yy+length)],
+                       fill=(103,12,28,255),width=max(1,round(width*k)))
+            paint.ellipse([pt(xx-.50,yy+length-.75),pt(xx+.55,yy+length+.75)],
+                          fill=(103,12,28,255))
+        mask=layer.getchannel("A")
+        ImageDraw.Draw(mask).polygon(ring(7.,8.),fill=0)
+        layer.putalpha(mask)
     layer.putalpha(layer.getchannel("A").point(lambda a:round(a*max(0.,min(1.,alpha)))))
     # Floor stays fixed. The articulated upper-body gesture and head turn give
     # movement without skating or drifting over neighbouring actors.
