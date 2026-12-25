@@ -910,11 +910,15 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                          (mx + w * 0.8, my - h * 0.02), (mx - w * 0.8, my - h * 0.02)], (255, 255, 255))
     if ch.get("spirit_fangs"):
         # Readable stylized pointed teeth; only the opt-in costumed ghost.
-        cv.ell(mx,my+.55,4.65,3.7,(30,9,17),INK,.6)
+        opening=1.25+.55*min(5,max(0,mouth))
+        wide=3.9+.18*min(5,max(0,mouth))
+        cv.ell(mx,my+.55,wide,opening,(30,9,17),INK,.6)
+        top=my+.55-opening*.7
+        bottom=my+.55+opening*.7
         for fx_ in (-2.5,-.8,.9,2.5):
-            cv.poly([(mx+fx_-.64,my-1.85),(mx+fx_+.64,my-1.85),(mx+fx_+.06,my+1.1)],(255,253,242),INK,.12)
+            cv.poly([(mx+fx_-.62,top),(mx+fx_+.62,top),(mx+fx_+.06,top+min(2.8,opening))],(255,253,242),INK,.12)
         for fx_ in (-1.65,1.65):
-            cv.poly([(mx+fx_-.65,my+2.65),(mx+fx_+.65,my+2.65),(mx+fx_,my+.48)],(240,238,229),INK,.12)
+            cv.poly([(mx+fx_-.65,bottom),(mx+fx_+.65,bottom),(mx+fx_,bottom-min(2.,opening*.65))],(240,238,229),INK,.12)
     if E.get("sweat") and layer == "front":   # cold-sweat drops on the temple + forehead lines
         for sx_, sy_, sc_ in ((rx - 2.6, hy - 6.0, 1.0), (rx - 0.6, hy - 1.0, 0.7)):
             x_ = sx_ + fx * 0.6
