@@ -980,6 +980,19 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.poly(spline([(xs_ - w_, ey - 2.0), (xs_ + w_, ey - 2.0), (xs_ + w_ * 0.9 + 0.8, ey + len_ * 0.5),
                             (xs_ + 0.4, ey + len_), (xs_ - w_ * 0.8 + 0.6, ey + len_ * 0.55)], 5, closed=True), hc)
         cv.line([(mx - 1.4, my + 2.0), (mx - 1.0, my + 6.0)], (150, 10, 20), 0.6)  # blood drip
+    if ch.get("pocong_wrap"):
+        # Burial cloth wraps around the head with a tied top, face uncovered.
+        # Not a new face sprite: retains the existing rig eyes, lips and expression.
+        c,c2=ch["wrap_c"],ch["wrap_c2"]
+        top=hy-ry; o=fx*.15
+        cv.poly([(-rx-1.5+o,hy+8),(-rx-2.+o,top+1),(-rx*.65+o,top-3.5),
+                 (rx*.65+o,top-3.5),(rx+2.+o,top+1),(rx+1.5+o,hy+8),
+                 (rx-2.+o,hy+9),(rx-2.+o,top+4),(-rx+2.+o,top+4),(-rx+2.+o,hy+9)],c,INK,.55)
+        cv.poly([(-rx+1.+o,hy+8),(-rx*.53+o,hy+13.8),(rx*.53+o,hy+13.8),
+                 (rx-1.+o,hy+8),(rx*.7+o,hy+11),(-rx*.7+o,hy+11)],c2,INK,.45)
+        cv.poly([(-2.9+o,top-3.),(-7.+o,top-7.8),(-3.8+o,top-12.),
+                 (1.+o,top-8.1),(5.6+o,top-11.7),(7.7+o,top-6.2),(2.+o,top-3.)],c,INK,.55)
+        cv.ell(o,top-4.1,2.9,1.9,c2,INK,.42)
     if ch.get("mask"):   # surgical mask (hantu dokter): pale blue, pleats, blood-soaked at the mouth
         mcol = ch["mask"]
         cv.poly([(-rx + 1.6 + fx, hy + 2.2), (rx - 1.6 + fx, hy + 2.2), (rx - 3.0 + fx, hy + 11.6),
@@ -1202,6 +1215,10 @@ def torso_sprite(cid, ppu, seated=False):
         cv.rrect(4.4, -28.0, 9.4, -23.0, 0.6, (250, 250, 248), INK, 0.3)
         cv.rrect(6.4, -27.4, 7.4, -23.6, 0.1, (190, 20, 30)); cv.rrect(4.9, -26.0, 8.9, -25.0, 0.1, (190, 20, 30))
         cv.line([(-wa, -3), (wa, -3)], shade(c, 0.75), 0.7)
+    if ch.get("pocong_wrap"):
+        # Cloth bands around chest and knees of the dress: no graphic wound.
+        for yy in (-22.,-9.,18.):
+            cv.line([(-wa+1.,yy),(wa-1.,yy+1.2)],ch["wrap_c2"],1.4)
     if ch.get("blood"):   # dried blood splatter + drips (ghost costumes only)
         bc_ = (128, 12, 22)
         def _bl(c2v, col):
