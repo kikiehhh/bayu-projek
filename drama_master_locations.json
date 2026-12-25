@@ -425,6 +425,16 @@
           "wall_corner": 6900,
           "note": "V11: all rescue groups travel rightward from branching entrance; tall corridor wardrobe lockers, fixed Honde window, fixed bump column and tray; continue rightward to ward and morgue."
         },
+        "west_chase": {
+          "set": "rs_lorong",
+          "strip": "west_chase",
+          "width": 32000,
+          "doors": [
+            {"x": 9150, "label": "BANGSAL ANAK", "to": "ward"},
+            {"x": 30470, "label": "GUDANG JENAZAH", "to": "morgue_store"}
+          ],
+          "note": "Fixed extension for the long Bayu23 chase; identical canonical west entry and terminal morgue doorway, old west and east unchanged."
+        },
         "east": {
           "set": "rs_lorong",
           "strip": "east",
@@ -590,6 +600,7 @@
         }
       },
       "links": [
+        ["west","west_chase"], ["west_chase","morgue_store"], ["west_chase","ward"],
         [
           "exterior",
           "lobby"
