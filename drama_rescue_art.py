@@ -201,7 +201,7 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
         look.update(name=variant, height=1.04, width=.92, head_wear="long",
                     face="oval", ghost=True, ghost_fringe=False)
         if variant=="kuntilanak":
-            look.update(skin=(196,208,216),hair=(18,18,24),
+            look.update(skin=(244,245,241),hair=(18,18,24),
                         top_c=(250,251,248),top_c2=(218,225,224),
                         low_c=(250,251,248),low_c2=(225,230,229),shoe=(216,220,217),
                         spirit_flare=True,spirit_fangs=True)
