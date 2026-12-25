@@ -2960,7 +2960,8 @@ def main():
             raise SystemExit(3)
     if args.marks:
         def review_actions(S):
-            if not S.get("side_hall"): return []
+            exact_ep25=bool(S.get("horror_v8_visuals") and (EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"))=="ep25")
+            if not S.get("side_hall") and not exact_ep25: return []
             samples=[]
             t0,t1=S["t0"],S["t1"]
             def add(kind,times):
@@ -2987,6 +2988,15 @@ def main():
                         add("wall_bump",[a+lead+4.7,a+lead+4.91,a+lead+5.18,a+lead+5.8,a+lead+6.5])
                 elif kind=="angkot_window" and f.get("p",{}).get("label")=="honde-west-glass":
                     add("honde_window",[a+(b-a)*q for q in (.03,.20,.35,.47,.61,.78)])
+                elif exact_ep25 and kind in ("chase","ghost"):
+                    add(kind,[a+(b-a)*q for q in (.08,.28,.52,.76,.92)])
+                elif exact_ep25 and kind=="flicker":
+                    add(kind,[a+(b-a)*q for q in (.07,.15,.24,.34,.44,.67,.88,.96)])
+            if exact_ep25:
+                for actor in S.get("actors",{}).values():
+                    for at,pose in actor["pose"].keys:
+                        if at>=t0-.001 and pose in ("sit","stand"):
+                            add(pose,[at+.06,at+.32,at+.60])
             if not any(x["kind"]=="key_chase" for x in samples):
                 walks=sorted(set((a,b) for rows in S["walks"].values() for a,b,_,_ in rows))
                 if walks:
