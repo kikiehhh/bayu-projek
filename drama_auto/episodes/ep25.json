@@ -321,7 +321,7 @@
         {
           "who": "bayu",
           "text": "Mas... dia masih di situ nggak?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Jakarta natural, takut tertahan; tarik napas pendek, tanya pelan tapi jelas, nada cemas naik pada 'masih' lalu turun di akhir.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -2203,7 +2203,7 @@
         {
           "who": "ara_hantu",
           "text": "Yang cokelat, Kak. Ada pita ungu.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, masih sedikit takut dan sesenggukan; jeda napas pendek di titik tiga. Bukan berteriak",
+          "dir": "Anak kecil lembut, sedih dan berharap. Ucap dua kalimat utuh, jeda wajar di titik, nada hidup saat menjelaskan warna dan pita.",
           "gesture": "idle",
           "emo": "sad",
           "sfx": "",
@@ -2247,7 +2247,7 @@
         {
           "who": "ara_hantu",
           "text": "Ara tadi denger suara Kak Udin dari situ.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, masih sedikit takut dan sesenggukan; jeda napas pendek di titik tiga. Bukan berteriak",
+          "dir": "Anak kecil lembut, suara sedikit bergetar karena takut dan sedih. Tekankan 'Kak Udin', nada naik lalu turun alami, jangan membaca datar.",
           "gesture": "idle",
           "emo": "sad",
           "sfx": "",
@@ -2648,7 +2648,7 @@
         {
           "who": "suzuki",
           "text": "Nanti ketemu di lobi, Cong. Kalau udah di luar, tunggu dekat angkot.",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "Logat Madura natural, cemas tapi sigap, tegas seperti memberi arahan teman. Cong: C seperti coba, O jelas, akhir NG; bukan Dung.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2692,7 +2692,7 @@
         {
           "who": "suzuki",
           "text": "Ayo, Cong. Siap?",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "Logat Madura natural, tegang dan sigap, singkat penuh energi; naikkan nada saat bertanya. Cong: C seperti coba, O jelas, akhir NG.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
