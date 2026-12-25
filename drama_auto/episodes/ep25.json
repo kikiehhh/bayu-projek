@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -862,9 +862,9 @@
         {
           "who": "bayu",
           "text": "Eh, udah nyala!",
-          "dir": "Kaget sesaat setelah senter menyala, spontan dan singkat. Ucap seluruh kalimat hingga selesai, berhenti seketika, jangan memotong kata.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Kaget sesaat setelah senter menyala, spontan dan singkat. Ucap seluruh kalimat hingga selesai, berhenti ",
           "gesture": "explain",
-          "emo": "shock",
+          "emo": "scared",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -2510,7 +2510,7 @@
         {
           "who": "suzuki",
           "text": "Tenang, Cong. Engkok sama bâ'na. Lari bareng.",
-          "dir": "Meyakinkan Bayu dengan nada hangat tapi masih waspada, logat Madura natural. Tekankan Cong dan lari bareng dengan semangat; tidak berteriak atau mendatar. Cong seperti 'coba' dengan O jelas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Meyakinkan Bayu dengan nada hangat tapi masih waspada, logat Madura natural. Tekankan Cong dan lari bare",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2521,7 +2521,7 @@
         {
           "who": "bayu",
           "text": "Awas aja kalau Mas ninggalin gue lagi.",
-          "dir": "Cemas tapi sedikit sewot, bercanda karena takut ditinggal lagi. Naikkan intonasi pada Awas, lalu mengeluh secara akrab; bukan datar atau teriak.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Cemas tapi sedikit sewot, bercanda karena takut ditinggal lagi. Naikkan intonasi pada Awas, lalu mengelu",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2747,5 +2747,7 @@
   "owner_review_required": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": []
+  "held_reasons": [
+    "(produser) 1 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }
