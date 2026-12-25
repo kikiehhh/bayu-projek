@@ -253,19 +253,20 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
         layer=Image.new("RGBA",(ww,hh))
         dr=ImageDraw.Draw(layer)
         # One continuous smooth contour, from rounded hood to planted tied feet.
-        outline=[(-2,-102),(-10,-101),(-16,-96),(-18,-91),(-17.8,-78),
-                 (-16,-66),(-16.7,-55),(-16,-43),(-13,-27),(-11,-15),
-                 (-8,-5),(-4,-1),(-3.6,1),(3.6,1),(4,-1),(8,-5),
-                 (11,-15),(13,-27),(16,-43),(16.7,-55),(16,-66),
-                 (17.8,-78),(18,-91),(16,-96),(10,-101),(2,-102)]
+        outline=[(-2,-104),(-5.2,-102),(-9.0,-98),(-12.1,-93),(-14.4,-86),
+                 (-15.0,-79),(-13.7,-72),(-12.8,-66),(-15.2,-60),(-16.7,-55),
+                 (-16,-43),(-13,-27),(-11,-15),(-8,-5),(-4,-1),(-3.6,1),
+                 (3.6,1),(4,-1),(8,-5),(11,-15),(13,-27),(16,-43),
+                 (16.7,-55),(15.2,-60),(12.8,-66),(13.7,-72),(15.0,-79),
+                 (14.4,-86),(12.1,-93),(9.0,-98),(5.2,-102),(2,-104)]
         dr.polygon([wrappt(x,y) for x,y in R.spline(outline,5,closed=True)],fill=c,
                    outline=(42,16,27),width=max(1,round(k*.7)))
-        dr.polygon([wrappt(x,y) for x,y in R.spline([(7,-99),(15,-95),(16,-86),(14,-66),(14,-49),(12,-25),
-                  (8,-6),(4,0),(2,-10),(4,-32),(3,-54),(6,-72)],4,closed=True)],fill=c2)
+        dr.polygon([wrappt(x,y) for x,y in R.spline([(3.2,-102),(7.5,-98),(11,-92),(13.4,-85),(13.8,-79),(12,-69),
+                  (12,-64),(14,-55),(14,-49),(12,-25),(8,-6),(4,0),(2,-10),(4,-32),(3,-54),(5,-73)],4,closed=True)],fill=c2)
         # Cloth knot at crown and feet. The face is the sole skin opening.
-        dr.polygon([wrappt(x,y) for x,y in [(-4,-99),(-9,-107),(-6,-110),(-1,-105),
-                    (7,-110),(9,-103),(3,-99)]],fill=c,outline=(42,16,27),width=max(1,round(k*.75)))
-        dr.ellipse([wrappt(-3.3,-102),wrappt(3.3,-98)],fill=c2,outline=(42,16,27),width=max(1,round(k*.5)))
+        dr.polygon([wrappt(x,y) for x,y in [(-3.5,-101),(-7.5,-109),(-4.8,-112),(-1,-106.8),
+                    (5.8,-112),(7.8,-104),(3,-101)]],fill=c,outline=(42,16,27),width=max(1,round(k*.75)))
+        dr.ellipse([wrappt(-3.3,-104),wrappt(3.3,-100)],fill=c2,outline=(42,16,27),width=max(1,round(k*.5)))
         for yy,half in ((-56,12.7),(-39,14.),(-22,11.5),(-5,8.3)):
             dr.line([wrappt(-half,yy),wrappt(-half*.2,yy+1.4),wrappt(half,yy-.3)],
                     fill=c2,width=max(1,round(1.7*k)),joint="curve")
