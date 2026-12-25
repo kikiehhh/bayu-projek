@@ -264,6 +264,7 @@ def compile_episode(ep):
             from drama_master_world import validate_scene
             S["world"]=validate_scene(sc)
         if sc.get("ara_without_doll"): S["ara_without_doll"]=True
+        if sc.get("horror_v8_visuals"): S["horror_v8_visuals"]=True
         if sc.get("rescue_doll_outside"): S["rescue_doll_outside"]=True
         if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
         if sc.get("arc_blackout"): S["arc_blackout"] = True
@@ -1445,7 +1446,7 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             sx = ((gx - cx) * z) * pz + W / 2
             sy = ((gy - cy) * z) * pz + H / 2
             al = .95 if pp.get("key_chase") else (.89 if pp.get("pursuit") else .88 * min(1.0,u*5) * min(1.0,(1-u)*5))
-            from drama_rescue_art import spirit, key_ring
+            from drama_rescue_art import spirit, key_ring, costumed_spirit
             size = pp.get("size",1.0)*z*pz*.9
             key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
             if pp.get("guard_remain"):
@@ -1459,7 +1460,19 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             release=((lead+4.9)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else 1.1 if phase=="escape" else .53 if phase=="drop" else .57 if pp.get("tease_then_run") else .74
             landed=((lead+5.8)/(f["t1"]-f["t0"])) if pp.get("honde_cameo") else .77 if phase=="drop" else .82 if pp.get("tease_then_run") else .89
             face=-1 if tease or (not pp.get("tease_then_run") and pp.get("key_chase") and 2.5/6.5<u<4./6.5) else 1
-            if not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
+            # V8 guard apparitions use the very same articulated human rig as the
+            # doctors/nurses, with original ghost costume. Plant on corridor floor.
+            costumed = False
+            if S.get("horror_v8_visuals") and pp.get("variant") in ("kuntilanak","sundel_bolong_merah","pocong_merah","pocong"):
+                fy = ((934-cy)*z)*pz+H/2
+                gaze = (-1 if pp.get("flip") else 1)
+                # The three guards look toward Iqbal on their left, except the
+                # rightward pair's individual apparition looks back at the witnesses.
+                if pp.get("rescue_group"):
+                    gaze = -1
+                costumed=costumed_spirit(frame,pp["variant"],sx,fy,PPU*z*pz*.84,t-f["t0"],al,
+                                         direction=gaze,authored_size=pp.get("size",1.0))
+            if not costumed and not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
                           key_direction=face,run_distance=max(0.,ghost_world(elapsed)-ghost_world(0.)) if pp.get("tease_then_run") else None,
                           taunt=tease,startled=startled,inline_key=not pp.get("tease_then_run"), speaking=speaking_level(S,"tuyul_voice",t)[0] if pp.get("comedy_hold") or pp.get("comedy_drop") else 0.):
@@ -1689,12 +1702,12 @@ def _arc_torch_left(S,cid):
         if abs(first[3]-first[2])>60: return first[3]<first[2]
     return actor.get("x0",0)>1230
 
-def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
+def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
     """Black outside the physical lights; no ambient lamp, logo or post overlay."""
     active = [(cue, anchors[cue["target"]]["hand_r"])
               for cue in S["fx"] if cue["kind"] == "flashlight_on" and cue["t0"] <= t < S["t1"]
               and "hand_r" in anchors.get(cue["target"], {})]
-    if not active:
+    if not active and not (S.get("horror_v8_visuals") and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
     w, h = fr.size
@@ -1805,6 +1818,17 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None):
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
     if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
     scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
+    if S.get("horror_v8_visuals"):
+        # Keep the ROOM as dark as before. Only the apparition pixels have a
+        # local visibility floor, never a halo or increased room illumination.
+        scene = scene * illumination
+        for layer, opacity, local_floor in ((ghost_layer, 1.0, .35), (ara_layer, .80, .58)):
+            if layer is None: continue
+            ghost = np.asarray(layer, dtype=np.float32)
+            alpha = ghost[:, :, 3:] / 255 * opacity
+            colours = ghost[:, :, :3] * np.maximum(illumination, local_floor)
+            scene = scene * (1 - alpha) + colours * alpha
+        return Image.fromarray(np.clip(scene, 0, 255).astype(np.uint8))
     if ghost_layer is not None:
         ghost = np.asarray(ghost_layer, dtype=np.float32)
         lit_mask = np.clip((illumination.max(axis=2, keepdims=True) - ambient) * 3.2, 0, 1)
@@ -1979,6 +2003,7 @@ def render_scene(t, S, info=None):
     states = {}
     powerless = S.get("flashlight_only") or S.get("outage_lights") or S.get("arc_blackout")
     ghost_layer = None
+    ara_layer = None
     for y, typ, ident, st, x in items:
         if typ == "p":
             draw_prop_world(fr, S, ident, t, cam)
@@ -2111,6 +2136,12 @@ def render_scene(t, S, info=None):
             st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
                     arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
+            if ident=="ara_hantu" and S.get("horror_v8_visuals"):
+                if ara_layer is None: ara_layer=Image.new("RGBA", fr.size)
+                an=R.draw_character(ara_layer,ident,round(PPU*z*actor_scale(S,ident,t),2),sx,sy,st)
+                anchors[ident]=an
+                states[ident]=st
+                continue
             if ghost_layer is None:
                 ghost_layer = Image.new("RGBA", fr.size)
             actor = S["actors"][ident]
@@ -2143,7 +2174,7 @@ def render_scene(t, S, info=None):
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
-        dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer)
+        dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer, ara_layer=ara_layer)
         draw_blackout_captions(dark, S, t)
         return dark
     if S.get("arc_blackout"):
@@ -2151,7 +2182,7 @@ def render_scene(t, S, info=None):
         if ghost_fx:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
-        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer)
+        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
         # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
         if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
         draw_fx_overlay(fr,dict(S,fx=[f for f in S["fx"] if f["kind"]=="text"]),t,anchors,cam)
@@ -2160,7 +2191,7 @@ def render_scene(t, S, info=None):
         if info is not None: info["fast"]=False
         return fr
     if S.get("outage_lights"):
-        fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer)
+        fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer, ara_layer=ara_layer)
     elif S.get("grade"):
         fr = apply_grade(fr, S, cam, states, anchors)
     fr = post_cam(fr, post)
@@ -2544,6 +2575,12 @@ def build_audio(epc, dest):
                 sound = sound.copy()
                 fade_fx = min(len(sound), max(1, round(.03 * SR)))
                 sound[-fade_fx:] *= np.linspace(1, 0, fade_fx)
+            if (recorded_review and name in ("kunti_voice_laugh","sundel_voice_laugh")
+                    and any(S.get("horror_v8_visuals") and S["t0"]<=t<S["t1"] for S in epc["scenes"])):
+                # Only the approved recorded laugh cue; do not amplify past safe
+                # peak. Existing stereo mix/true-peak limiter follows as usual.
+                gain=min(1.30,.85/max(.001,float(np.max(np.abs(sound)))))
+                sound=sound*gain
             fx[s0:s1] += sound
     # Bayu/Nicol use the original non-piano score bus above. Never load legacy
     # scene music for these channels, including cards, hardcoded overrides, and fallback.
