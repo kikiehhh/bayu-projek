@@ -125,6 +125,40 @@ def _key_chase_stop(sc, scene, nxt):
         if nxt["actors"][c]["x"]!=a[-1][2]:return False
     return True
 
+def _ep25_long_route(ep):
+    return bool(ep and ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase")
+
+
+def _ep25_world_run(sc,scene,nxt):
+    """The approved long corridor moves the camera with two actual running
+    actors; verify world displacement rather than demand an offscreen cut."""
+    authored=_script_runs(sc)
+    if not authored:return None
+    w=scene.get("world") or {}
+    if w.get("map")!="hospital" or w.get("location")!="west_chase":return None
+    if len(authored)!=1 or set(scene.get("actors") or {})!={"bayu","suzuki"} or "end_offset" not in w:
+        return False
+    step=authored[0]
+    if step.get("who")!="bayu" or step.get("with")!=["suzuki"] or step.get("direction") not in ("left","right"):return False
+    sign=1 if step["direction"]=="right" else -1
+    distance=float(step["distance"]);duration=float(step["dur"])
+    if not 350<=distance<=800 or not 1<=duration<=3:return False
+    start={c:float(scene["actors"][c]["x"]) for c in ("bayu","suzuki")}
+    run=[b for b in scene["beats"] if b[0]=="run"]
+    if len(run)!=2 or {b[1] for b in run}!={"bayu","suzuki"} or abs(start["suzuki"]-start["bayu"]-490)>1:return False
+    end={b[1]:float(b[2]) for b in run}
+    if not all(abs(end[b[1]]-start[b[1]]-sign*distance)<1 and abs(float(b[3])-duration)<.01
+               and 100<=end[b[1]]<=1810 and not b[4] for b in run):return False
+    worlds={c:end[c]+float(w["end_offset"]) for c in end}
+    if not all((worlds[c]-start[c]-float(w["offset"]))*sign>350 for c in end):return False
+    nw=(nxt or {}).get("world") or {}
+    if nw.get("location")=="west_chase":
+        if not all(c in nxt["actors"] and abs(nxt["actors"][c]["x"]+nw["offset"]-worlds[c])<2 for c in end):return False
+    elif not (nw.get("location")=="east" and nw.get("transition")=="crosscut" and worlds=={"bayu":29570.,"suzuki":30060.}):
+        return False
+    return True
+
+
 def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
     acted = [s for s in module_scenes if s.get("kind") not in ("title", "card", "end") and s.get("beats") is not None]
     ep_scenes = (ep or {}).get("scenes") or []
@@ -137,6 +171,11 @@ def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
             if opening is not None:
                 if not opening:
                     issues.append(f"scene {i} ({s.get('bg')}): pembuka lari belum utuh, searah, terlihat atau berhenti sebelum dialog")
+                continue
+        if aligned and _ep25_long_route(ep):
+            physical=_ep25_world_run(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
+            if physical is not None:
+                if not physical:issues.append(f"scene {i}: long west chase physical run or continuity mismatch")
                 continue
         if aligned:
             pursuit=_key_chase_stop(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
@@ -202,6 +241,12 @@ def stage_transitions(module_scenes: list, ep: dict | None = None) -> list[str]:
         nxt = module_scenes[acted_idx[n + 1]] if n + 1 < len(acted_idx) else None
         if nxt is None:
             continue
+        if _ep25_long_route(ep):
+            route=(s.get("world") or {}).get("location")
+            if route=="west_chase":
+                # Authored on-camera pair actually crosses world metres; keep
+                # its exact endpoints for the dedicated strict gate below.
+                continue
         same_set = nxt.get("bg") == s.get("bg")
         # every runner's LAST run in this scene carries them out (not only the final consecutive group);
         # run-in beats added for a run_entry scene are never turned into exits.
