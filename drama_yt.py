@@ -1720,8 +1720,11 @@ def _ep25_chase_route(S):
 
 def _ep25_flicker_gain(S,t):
     if not _ep25_chase_route(S):return 1.
-    f=next((f for f in S["fx"] if f["kind"]=="flicker"
-            and f.get("p",{}).get("label")=="ep25_flashlights_three" and f["t0"]<=t<f["t1"]),None)
+    active=[f for f in S["fx"] if f["kind"]=="flicker" and f["t0"]<=t<f["t1"]]
+    labels={f.get("p",{}).get("label") for f in active}
+    if "ep25_flashlights_restore" in labels:return 1.
+    if "ep25_flashlights_hold" in labels:return 0.
+    f=next((f for f in active if f.get("p",{}).get("label")=="ep25_flashlights_three"),None)
     if not f:return 1.
     u=(t-f["t0"])/max(.001,f["t1"]-f["t0"])
     # Two failed flashes, a longer blackout, and the third stable restoration.
