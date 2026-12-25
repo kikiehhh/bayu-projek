@@ -2206,6 +2206,15 @@ def draw_character(frame, cid, ppu, fx, fy, st):
 
     def _draw_arm(a):
         sx, sy, ex, ey, hx, hy, _, l1, l2, _f = a
+        if ch.get("spirit_missing_arm") is not None and a is arm_draws[ch["spirit_missing_arm"]]:
+            # Cartoon shortened sleeve, no exposed anatomy or detached limb.
+            cv=Cv(-8,-6,8,16,kk)
+            cv.rrect(-4.3,-2.2,4.4,10.8,2.8,ch["top_c"],INK,.65)
+            cv.ell(0,9.8,3.25,1.65,(113,18,35),INK,.35)
+            cv.line([(1.,10.3),(1.2,12.9)],(113,18,35),.60)
+            im,piv=cv.finish(outline=.6,pivot=(0.,0.))
+            _paste_rot(frame,im,piv,seg_angle(sx,sy,ex,ey),S(sx,sy))
+            return
         up = arm_seg_sprite(cid, kk, "upper", l1)
         fo = arm_seg_sprite(cid, kk, "fore", l2)
         _paste_rot(frame, up[0], up[1], seg_angle(sx, sy, ex, ey), S(sx, sy))
@@ -2237,6 +2246,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         _ACT.draw_tools(frame, st, arm_draws, S, kk, (hip_x, hip_y + 34.0))
     prop = st.get("prop")
     for i, (sx, sy, ex, ey, hx, hy, kind, _l1, _l2, _fr) in enumerate(arm_draws):
+        if ch.get("spirit_missing_arm")==i:
+            continue
         if prop and i == 0:
             if prop.startswith("phone"):
                 p = prop_sprite("phone", kk, 1 if prop == "phone_rec" else 0)
