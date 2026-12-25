@@ -185,6 +185,71 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
     frame.paste(im,(left,top),im)
     return True
 
+
+def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, direction=-1, authored_size=1.0):
+    """Opt-in ep25 V8 costumed ghosts: articulated human rig, anchored feet.
+
+    No new story characters, audio, or random pose. Register internal render-only
+    IDs lazily so the existing cast and all earlier silhouette effects are untouched.
+    """
+    if variant not in ("kuntilanak","sundel_bolong_merah","pocong_merah","pocong"):
+        return False
+    import drama_rig as R
+    cid="_ep25_guard_"+variant
+    if cid not in R.CAST:
+        look=dict(R.CAST["kunti"])
+        look.update(name=variant, height=1.04, width=.92, head_wear="long",
+                    face="oval", ghost=True, ghost_fringe=False)
+        if variant=="kuntilanak":
+            look.update(skin=(196,208,216),hair=(18,18,24),
+                        top_c=(219,222,211),top_c2=(181,190,187),
+                        low_c=(219,222,211),low_c2=(183,191,186),shoe=(176,183,180))
+        elif variant=="sundel_bolong_merah":
+            look.update(skin=(202,181,189),hair=(26,19,26),face="long",
+                        top_c=(144,43,59),top_c2=(105,31,48),
+                        low_c=(144,43,59),low_c2=(105,31,48),shoe=(102,39,50),width=.94)
+        else:  # recognisable tied burial cloth costume, with visible human body
+            cloth=(172,45,58) if variant=="pocong_merah" else (218,222,211)
+            shadow=(119,34,51) if variant=="pocong_merah" else (164,173,167)
+            look.update(skin=(181,184,178),hair=shadow,face="long",head_wear="none",
+                        ghost_fringe=False,pocong_wrap=True,wrap_c=cloth,wrap_c2=shadow,
+                        top_c=cloth,top_c2=shadow,low_c=cloth,low_c2=shadow,
+                        shoe=shadow,width=.90)
+        R.CAST[cid]=look
+    # Same scale as the adults on the master floor. Avoid the oversized 1.3
+    # silhouette from old staging; the costume and head make this a recognisable
+    # adult instead of a giant floating shape.
+    ppu=round(max(.1,float(ppu))*max(.90,min(1.04,float(authored_size))),2)
+    k=ppu*R.CAST[cid]["height"]
+    # Draw in a bounded layer. This is a standing, planted two-leg rig, using
+    # normal joint targets rather than a translation/bob of a full silhouette.
+    ww,hh=round(84*k+20),round(133*k+20)
+    layer=Image.new("RGBA",(ww,hh)); fx=ww/2.; fy=hh-12
+    d=-1 if direction<0 else 1
+    q=max(0.,float(elapsed))
+    reach=min(1.,max(0.,(q-.25)/.65))*(.66+.34*math.sin(q*1.8)**2)
+    hold=R.GESTURES["idle"]
+    beckon=R.GESTURES["talk_l" if d<0 else "talk_r"]
+    if variant.startswith("pocong"):
+        # Bound cloth over a human frame, a rigid pose with a tense turn.
+        beckon=((8.,-34.),(-8.,-34.))
+        reach=min(.8,reach)
+    hands=tuple((a[0]+(b[0]-a[0])*reach,a[1]+(b[1]-a[1])*reach)
+                for a,b in zip(hold,beckon))
+    st=dict(pose="stand",hands=hands,hand_kind=("open","open"),expr="angry",
+            look=d*.88,turn=d*(.38+.16*math.sin(q*2.3)),tilt=d*(1.2+1.6*math.sin(q*2.)),
+            lean=d*(1.5+1.2*reach),mouth=1+int(abs(math.sin(q*7.))*2),blink=0)
+    R.draw_character(layer,cid,ppu,fx,fy,st)
+    layer.putalpha(layer.getchannel("A").point(lambda a:round(a*max(0.,min(1.,alpha)))))
+    # Floor stays fixed. The articulated upper-body gesture and head turn give
+    # movement without skating or drifting over neighbouring actors.
+    left,top=round(sx-fx),round(floor_y-fy)
+    if frame.mode=="RGBA":
+        frame.alpha_composite(layer,(left,top))
+    else:
+        frame.paste(layer,(left,top),layer)
+    return True
+
 def locker(frame,scene,t,cam):
     if scene.get("bg") not in LOCKER_SETS:
         return
