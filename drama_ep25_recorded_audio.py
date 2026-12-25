@@ -49,7 +49,19 @@ def palette(name,sr):
     # continues to protect speech. No new music is synthesized.
     return bed * (.43/max(.001,float(np.max(np.abs(bed)))))
 
+# Joseph SARDIN, Electric switch, BigSoundBank CC0, a 0.24 sec edit:
+# https://bigsoundbank.com/electric-switch-s0026.html
+_SWITCH="T2dnUwACAAAAAAAAAAA+XWOpAAAAAB1NHOYBE09wdXNIZWFkAQE4AcBdAAAAAABPZ2dTAAAAAAAAAAAAAD5dY6kBAAAAp9tPBgFnT3B1c1RhZ3MMAAAATGF2ZjYxLjcuMTAzAwAAAB0AAABlbmNvZGVyPUxhdmM2MS4xOS4xMDEgbGlib3B1cwoAAAB0aXRsZT0wMDI2GAAAAGVuY29kZWRfYnk9aVR1bmVzIHY2LjAuNE9nZ1MABDguAAAAAAAAPl1jqQIAAADmyC/mDSUmJicmSDo9RzkuJy1oC+TBNuzI4kndeZcppog/ZdMws6cAAAAAAKR86Z/QgRwTkPy8aAgUTwYATc41sbn6BEfUZyNzxcZiuU7VPN5wDs7IkPxrGKR+6S9oCK5x+oYs8TvK8x0G1VWnZSJJgstyG9rJxEogEzn+DyxGfoS6aGgIroTjK8Qa/y/6Drc0SZIhKdWL4fsdZ5Z7NnArVdT8w2v1V1CtVmgIroSI144oiFTocDEbr6LMJCDls+RJRgjEeECURjh62gwKmqvfaIAHZOlAlYQ67rTPPTydT/JYmXXFGUrVOWPDAMgRQ44D33egGefFBDKeWwk6lnMCLCASJAkkoT8JafUC7N5YwJFHJyr56SkYaIVSwAbCVxS8RucUeHw8gJdEqdBpkrvkUGKNQSBdLx4w4TooQyzLiYM5MJMQYjSKEjneRJbhuTQ5GWiOa0BSnv67NIzCC+zJfN5Fp6aI5T9m7NzHmhCvJtJq27L9MYESZU3xB1blLDMulVDkK5N10/fx7Eol1oRoh8w9czhauRRIPyqIwIacvlfetjzqO1CIzKHCZVRWYIAcjjW5/9g5Ee8Hi8zpbHbx+K9FSMcMWy3EIuSFeXP6+mXyhjOej2gURBRSXLLSlornItROSVu++aZBG7r3hZV9aRlLXrqd83UOlvUoQat1GWLm+xv7KV+RWizV72eBv2gL+nPdDaXFMB6BACdaS9flCzXG6SKHlNItgbQNA1ORNl8Vq5GfbzwmqHCDPX1oCUmPbUeqsJsT8hR2dsNWPuK6Ceh+ZfQYKx3IUC5UC+8lyXVg3ChoB9CkxSNRvMtSPI5Kz/tYAr7tRlDuGHueRizcyuSuMi/7wjQ/N3910p3XSlA="
+_SWITCH_SHA="3f2ec4cf05b54633165ab4b495ecc203a26961abcdeacd1a0c9eb0c6b102ff36"
+
 def sfx(name,sr):
+    if name in ("phone_on","phone_off"):
+        data=base64.b64decode(_SWITCH)
+        if sha256(data).hexdigest()!=_SWITCH_SHA:
+            raise RuntimeError("Recorded flashlight click changed")
+        raw=subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-f","f32le","-ac","1","-ar",str(sr),"pipe:1"],input=data,capture_output=True,check=True).stdout
+        audio=np.frombuffer(raw,np.float32)
+        return audio*(.44/max(.001,float(np.max(np.abs(audio)))))
     names={"kunti_voice_laugh":("kunti-laugh.ogg",.66),
            "scream_f":("sundel-scare.ogg",.64),
            "ghost_reveal":("sundel-scare.ogg",.58),
