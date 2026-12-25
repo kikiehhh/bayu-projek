@@ -1076,7 +1076,8 @@ def torso_sprite(cid, ppu, seated=False):
     ch = CAST[cid]
     W = ch["width"]
     c, c2 = ch["top_c"], ch["top_c2"]
-    cv = Cv(-24, -40, 24, 36 if (ch["lower"] in ("dress",) or ch["top"] == "labcoat") and not seated else 6, ppu)
+    body_limit=31 if ch.get("spirit_flare") and not seated else 24
+    cv = Cv(-body_limit, -40, body_limit, 36 if (ch["lower"] in ("dress",) or ch["top"] == "labcoat") and not seated else 6, ppu)
     sh = 13.0 * W
     wa = 11.0 * W
     top = ch["top"]
@@ -1088,9 +1089,14 @@ def torso_sprite(cid, ppu, seated=False):
                 (wa + 4.5, 20), (-wa - 4.5, 20), (-wa - 2, -4), (-sh, -20), (-sh - 0.6, -30)]
     if top == "gamis" and not seated:
         # long dress continues to the ankles
-        flare=11.8 if ch.get("spirit_flare") else 6.
-        body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
-                (wa + flare, 31), (-wa - flare, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
+        if ch.get("spirit_flare"):
+            # A single flowing gown, loose through the waist and reaching the floor.
+            body = spline([(-sh+2,-34),(sh-2,-34),(sh+1,-30),(14.5,-19),
+                           (18.0,-3),(22.0,15),(28.0,34),(-28.0,34),
+                           (-22.0,15),(-18.0,-3),(-14.5,-19),(-sh-1,-30)],4,closed=True)
+        else:
+            body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
+                    (wa + 6, 31), (-wa - 6, 31), (-wa - 1, -4), (-sh, -20), (-sh - 0.6, -30)]
     cv.poly(body, c)
     if _belly(ch) >= 4 and not seated:  # big round belly pushing the shirt out
         bb = _belly(ch)
@@ -1099,7 +1105,7 @@ def torso_sprite(cid, ppu, seated=False):
         cv.ell(0, -6.0, 0.9, 0.7, shade(c, 0.6))  # navel bump
 
     def _side(c2v, col):
-        c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 34), (wa * 0.4, 34)], col)
+        c2v.poly([(sh * 0.45, -36), (sh + 4, -36), ((29 if ch.get("spirit_flare") else wa + 9), 35), (wa * 0.4, 35)], col)
     cv.shade_in(_side, shade(c, 0.85))
 
     if top == "batik":
@@ -1144,7 +1150,7 @@ def torso_sprite(cid, ppu, seated=False):
         cv.shade_in(lambda c2v, col: c2v.poly([(sh * 0.45, -36), (sh + 4, -36), (wa + 9, 4), (wa * 0.4, 4)], col),
                     shade(c, 0.9), clip=tank)
         cv.arc(0, -9, 6.5, 3.0, 20, 160, shade(c, 0.86), 0.4)  # belly crease
-    elif top == "gamis":
+    elif top == "gamis" and not ch.get("spirit_flare"):
         cv.line([(-wa - 1, -5), (wa + 1, -5)], shade(c, 0.72), 0.9)  # belt line
         for xx in (-6, 0, 6):
             cv.line([(xx, -2), (xx * 1.4, 30)], shade(c, 0.86), 0.5)  # folds
@@ -1232,7 +1238,7 @@ def torso_sprite(cid, ppu, seated=False):
             cv.line([(-wa+1.,yy),(wa-1.,yy+1.2)],ch["wrap_c2"],1.4)
     if ch.get("spirit_flare") and not seated:
         for xx in (-8.,-3.,3.,8.):
-            cv.line([(xx*.65,-2),(xx*1.15,12),(xx*1.55,29)],shade(c,.86),.45)
+            cv.line([(xx*.50,-28),(xx*.82,-10),(xx*1.35,12),(xx*2.10,32)],shade(c,.87),.45)
         # Two restrained dry cloth stains, not wounds.
         cv.ell(-6.8,-17.,1.65,2.1,(142,28,39))
         cv.line([(-6.7,-16),(-6.2,-12.4)],(142,28,39),.65)
