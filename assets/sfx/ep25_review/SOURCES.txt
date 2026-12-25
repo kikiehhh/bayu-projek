@@ -1,0 +1,9 @@
+BAYU 23 — recorded nonmusical audio, approved 25 Dec 2026
+lorong-approved.ogg: conversion of user-approved Bayu23-Lorong-Tegang-Demo.mp3 (32.04 s); individual edited source recordings:
+- Howling wind, Tvabutzku1234, CC0: https://commons.wikimedia.org/wiki/File:Howling_wind.ogg
+- Rusty metal door clasp, stephan, public domain: https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg
+- Heartbeat mitral valve 150 bpm, ezwa, public domain: https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg
+kunti-laugh.ogg: trimmed/faded Strident Laughter, Joseph SARDIN, CC0: https://bigsoundbank.com/strident-laughter-s0489.html
+sundel-scare.ogg: trimmed/faded Demonic Woman Scream, nick121087, CC0: https://commons.wikimedia.org/wiki/File:Nick121087_-_Demonic_Woman_Scream_(cc0)_(freesound).mp3
+fast-steps.ogg: edited Fast Steps on Concrete, BigSoundBank CC0: https://bigsoundbank.com/fast-steps-on-concrete-s1319.html
+These are sound effects and ambience, not borrowed songs. CC0/public-domain source provenance retained. No trial subscription or fees.
