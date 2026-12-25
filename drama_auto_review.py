@@ -256,6 +256,40 @@ def _video_token(mp4: Path) -> str:
     return f"{mp4.resolve()}:{st.st_size}:{int(st.st_mtime)}"
 
 
+def _file_sha256(path: Path) -> str:
+    h=hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+    return h.hexdigest()
+
+
+def _ep25_v8_cache_dir():
+    # Save-state already persists state/ across runner lifetimes. No sheets or
+    # MP4 bytes go into Git; only tiny content-addressed review verdict JSON.
+    return ROOT/"state"/"bayu23_review_v8"
+
+
+def _exact_review_key(video_sha,si,times,brief,sheet):
+    return _cache_key(PROMPT_VERSION,"sha256:"+video_sha,si,times,brief,_file_sha256(sheet))
+
+
+def _review_cache_read(path):
+    try:
+        obj=json.loads(path.read_text())
+        if isinstance(obj,dict) and isinstance(obj.get("issues"),list) and all(isinstance(it,dict) for it in obj["issues"]):
+            return obj
+    except (OSError,ValueError,TypeError):
+        pass
+    return None
+
+
+def _review_cache_write(path,obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n")
+    temp.replace(path)
+
+
 def _vision_once(jpeg: Path, prompt: str, log=print) -> str:
     data = jpeg.read_bytes()
     b64 = __import__("base64").b64encode(data).decode("ascii")
@@ -304,14 +338,17 @@ def _vision_once(jpeg: Path, prompt: str, log=print) -> str:
     raise RuntimeError("all vision LLMs failed: " + "; ".join(errs[:8]))
 
 
-def review_scene_sheet(jpeg: Path, brief: str, cache_key: str, log=print, use_cache=True) -> dict:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    cp = CACHE / f"{cache_key}.json"
+def review_scene_sheet(jpeg: Path, brief: str, cache_key: str, log=print, use_cache=True, cache_dir=None) -> dict:
+    destination=Path(cache_dir) if cache_dir is not None else CACHE
+    destination.mkdir(parents=True, exist_ok=True)
+    cp = destination / f"{cache_key}.json"
     if use_cache and cp.exists():
-        try:
-            return json.loads(cp.read_text())
-        except Exception:
-            pass
+        if cache_dir is not None:
+            old=_review_cache_read(cp)
+            if old is not None:return old
+        else:
+            try:return json.loads(cp.read_text())
+            except Exception:pass
     prompt = (
         "Review this contact sheet of one cartoon scene.\n\n"
         f"{brief}\n\n"
@@ -340,7 +377,8 @@ def review_scene_sheet(jpeg: Path, brief: str, cache_key: str, log=print, use_ca
     data.setdefault("ok", not data.get("issues"))
     data.setdefault("issues", [])
     try:
-        cp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+        if cache_dir is not None:_review_cache_write(cp,data)
+        else:cp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     except Exception:
         pass
     return data
@@ -652,7 +690,9 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             return report
     n_frames = int(cfg.get("review_frames_per_scene") or 4)
     max_scenes = int(cfg.get("review_max_scenes_per_run") or 16)
-    vtok = _video_token(mp4)
+    vtok = _file_sha256(mp4) if precise_ep25_long else _video_token(mp4)
+    review_cache=_ep25_v8_cache_dir() if precise_ep25_long else CACHE
+    if precise_ep25_long:report["video_sha256"]=vtok
     work = CACHE / epid
     work.mkdir(parents=True, exist_ok=True)
 
@@ -682,13 +722,14 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                                         for line in (previous.get("lines") or [])[-3:])
                 brief += (f"\nPrevious scene: {previous.get('set')}, {previous.get('card') or ''}; "
                           f"cast={previous.get('cast')}. Last dialogue: {last_lines or '(silent)'}")
-            key = _cache_key(PROMPT_VERSION, vtok, si, times, brief, sheet.stat().st_size)
-            cached = (CACHE / f"{key}.json").exists()
+            key = _exact_review_key(vtok,si,times,brief,sheet) if precise_ep25_long else _cache_key(PROMPT_VERSION, vtok, si, times, brief, sheet.stat().st_size)
+            cp=review_cache/f"{key}.json"
+            cached = _review_cache_read(cp) is not None if precise_ep25_long else cp.exists()
             # Long route uses the same maximum NEW calls per run. Cached prior
             # scenes are read back and the next batch proceeds; never pass partial.
             if precise_ep25_long and not cached and report["calls"]>=max_scenes:
                 break
-            data = review_scene_sheet(sheet, brief, key, log=log)
+            data = review_scene_sheet(sheet, brief, key, log=log,cache_dir=review_cache) if precise_ep25_long else review_scene_sheet(sheet, brief, key, log=log)
             if cached:
                 report["cached"] += 1
             else:
@@ -710,7 +751,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             blocked = [it for it in issues if str(it.get("severity")) in SEVERE]
             report["scenes"].append(dict(si=si, t0=round(t0, 2), t1=round(t1, 2),
                                          set=sc.get("set"), ok=not blocked, issues=issues,
-                                         sheet=str(sheet)))
+                                         sheet=str(sheet), **({"sample_times":times,"sheet_sha256":_file_sha256(sheet),"cache_key":key} if precise_ep25_long else {})))
     except RuntimeError as e:
         report["status"] = "deferred"
         report["ok"] = False
