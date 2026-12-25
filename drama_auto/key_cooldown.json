@@ -1,8 +1,11 @@
 {
  "gemini-2.5-flash-preview-tts|GEMINI_API_KEY": 1798272000,
  "gemini-2.5-flash-preview-tts|GEMINI_API_KEY_2": 1798272000,
+ "gemini-2.5-flash-preview-tts|GEMINI_API_KEY_3": 1798272000,
  "gemini-2.5-flash-preview-tts|GEMINI_API_KEY_7": 1798272000,
  "gemini-2.5-flash-preview-tts|GEMINI_API_KEY_8": 1798272000,
  "gemini-2.5-flash-preview-tts|GEMINI_API_KEY_9": 1798272000,
- "gemini-3.5-flash|GEMINI_API_KEY_2": 1798272000
+ "gemini-3.5-flash|GEMINI_API_KEY_2": 1798272000,
+ "gemini-3.5-flash|GEMINI_API_KEY_7": 1798272000,
+ "gemini-3.5-flash|GEMINI_API_KEY_8": 1798272000
 }

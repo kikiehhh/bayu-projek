@@ -960,13 +960,13 @@
     "cid": "bayu"
   },
   "line_e1e7f609a3ffd732.wav": {
-    "sha": "0b87cc8228de7d1d",
+    "sha": "9593b9866a205479",
     "ok": true,
-    "score": 1.0,
+    "score": 0.81,
     "cid": "bayu"
   },
   "line_3723322a4d7644ec.wav": {
-    "sha": "99afc28198a85ae4",
+    "sha": "0805c94bb9e12889",
     "ok": true,
     "score": 1.0,
     "cid": "bayu"
@@ -1044,15 +1044,15 @@
     "cid": "bayu"
   },
   "line_36258b22d31ff000.wav": {
-    "sha": "da523c0967921f82",
+    "sha": "9cc07874fd8a07fb",
     "ok": true,
-    "score": 1.0,
+    "score": 0.88,
     "cid": "bayu"
   },
   "line_699456508a150825.wav": {
-    "sha": "2fb588db8ae6776f",
+    "sha": "0bbdb119b72b2824",
     "ok": true,
-    "score": 1.0,
+    "score": 0.68,
     "cid": "bayu"
   },
   "line_ef41b12bd5928c84.wav": {
@@ -1128,9 +1128,9 @@
     "cid": "suzuki"
   },
   "line_020d8d2cf81e9faa.wav": {
-    "sha": "25a407dde95d9b8b",
+    "sha": "81e74843cff4a2cb",
     "ok": true,
-    "score": 0.8,
+    "score": 0.66,
     "cid": "suzuki"
   },
   "line_7ac93569c04e21f8.wav": {
@@ -1402,5 +1402,17 @@
     "ok": true,
     "score": 0.83,
     "cid": "ara_hantu"
+  },
+  "line_ec23e4f9a11d923f.wav": {
+    "sha": "3ece877d02fffc51",
+    "ok": true,
+    "score": 0.57,
+    "cid": "bayu"
+  },
+  "line_e5e786fff562d86f.wav": {
+    "sha": "df97584bf1010f67",
+    "ok": true,
+    "score": 0.74,
+    "cid": "nicol"
   }
 }
