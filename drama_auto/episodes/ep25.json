@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "held",
+  "status": "scripted",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -229,9 +229,9 @@
         {
           "who": "kunti",
           "text": "Hihihihihi... mau ke mana?",
-          "dir": "Suara perempuan muda Indonesia melengking menyeramkan, ekspresif dan alami. Tawa/kalimat mengejek, napas tipis. Ucap teks persis, jangan tambah atau ulang.",
+          "dir": "Perempuan Indonesia melengking menyeramkan, mengejek dengan tawa jahat yang hidup, seperti hantu yang sengaja menakuti. Pertanyaan tajam dan jelas, bukan marah-marah; jangan tambah kata.",
           "gesture": "idle",
-          "emo": "angry",
+          "emo": "smug",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -861,10 +861,10 @@
         },
         {
           "who": "bayu",
-          "text": "Eh, udah nyala lag—",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "text": "Eh, udah nyala!",
+          "dir": "Kaget sesaat setelah senter menyala, spontan dan singkat. Ucap seluruh kalimat hingga selesai, berhenti seketika, jangan memotong kata.",
           "gesture": "explain",
-          "emo": "scared",
+          "emo": "shock",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -2095,7 +2095,7 @@
         {
           "who": "bayu",
           "text": "Mas... gue yang hampir pingsan nih.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Gemetar dan kehabisan napas, ketakutan sungguhan; suara lemas dan sedikit terengah. Jeda setelah Mas, lalu keluhkan hampir pingsan secara natural.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -2499,9 +2499,9 @@
         {
           "who": "bayu",
           "text": "Lah, gue jadi umpan lagi?!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Terkejut dan tidak percaya, langsung protes dengan intonasi naik pada 'umpan lagi?!'. Spontan seperti teman ngobrol, bukan membaca. Ucap jelas sampai selesai.",
           "gesture": "explain",
-          "emo": "worried",
+          "emo": "shock",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -2510,7 +2510,7 @@
         {
           "who": "suzuki",
           "text": "Tenang, Cong. Engkok sama bâ'na. Lari bareng.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "dir": "Meyakinkan Bayu dengan nada hangat tapi masih waspada, logat Madura natural. Tekankan Cong dan lari bareng dengan semangat; tidak berteriak atau mendatar. Cong seperti 'coba' dengan O jelas.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2521,7 +2521,7 @@
         {
           "who": "bayu",
           "text": "Awas aja kalau Mas ninggalin gue lagi.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Cemas tapi sedikit sewot, bercanda karena takut ditinggal lagi. Naikkan intonasi pada Awas, lalu mengeluh secara akrab; bukan datar atau teriak.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2620,8 +2620,8 @@
         },
         {
           "who": "nicol",
-          "text": "Iya, Dek. Kita ambilin.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "text": "Iya, Dek. Nanti kita ambil.",
+          "dir": "Nicol lembut dan meyakinkan Ara, bicara seperti kakak kepada anak kecil. Pelan namun bersuara jelas, bukan berbisik, tidak panik. Ucap 'ambil' lengkap dan jelas.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2747,7 +2747,5 @@
   "owner_review_required": true,
   "voice_missing": 0,
   "voice_low_asr": [],
-  "held_reasons": [
-    "(produser) 7 baris suara masih kayak robot/bermasalah setelah diperbaiki"
-  ]
+  "held_reasons": []
 }
