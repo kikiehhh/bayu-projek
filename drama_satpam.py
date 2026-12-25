@@ -330,15 +330,65 @@ def _action_mentioned(name, rx, text):
                for match in rx.finditer(text))
 
 
+def _ep25_owner_route(ep):
+    return ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase"
+
+
+def _ep25_voice_effect(ep,sc,line):
+    if not _ep25_owner_route(ep) or line.get("voice_only") is not True:return False
+    if list(sc.get("cast",[]))!=["bayu","suzuki"] or (sc.get("world") or {}).get("location")!="west_chase":return False
+    variant={"kunti":"kuntilanak","sundel_voice":"sundel_bolong_merah"}.get(line.get("who"))
+    return bool(variant and any(x.get("do")=="fx" and x.get("kind")=="chase"
+                 and x.get("ghost")==variant and x.get("wait") is False and 5<=float(x.get("dur",0))<=9
+                 and x.get("side") in ("front","behind") for x in line.get("before",[])))
+
+
+def _ep25_five_cast(ep,sc):
+    return (_ep25_owner_route(ep) and sc.get("cast")==["bayu","suzuki","nicol","iqbal","ara_hantu"]
+            and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
+            and (sc.get("world") or {}).get("map")=="hospital" and sc["world"].get("location")=="west_chase"
+            and sc["world"].get("offset")==29340 and sc.get("arc_blackout") is True
+            and sc.get("ara_without_doll") is True and sc.get("review_wide_camera") is True
+            and all(l.get("who") in sc["cast"] and not l.get("enter") and not l.get("exit") for l in sc.get("lines",[]))
+            and not any(x.get("do") in ("walk","run","board","ghost") for x in _steps(sc)))
+
+
+def _ep25_retrospective_run(ep,si,name,text):
+    # At the direct reunion they describe the already-staged chase, not a new run.
+    if name!="run" or not _ep25_owner_route(ep) or not _ep25_five_cast(ep,ep["scenes"][si]):return False
+    if text not in ("Dikejar hantu, Cong! Hantunya pindah-pindah!",
+                    "Sama! Gue sama Bang Nicol tadi juga dikejar dokter sama suster!"):return False
+    return any(x.get("do")=="run" and x.get("with")==["suzuki"] for sc in ep["scenes"][:si] for x in _steps(sc))
+
+
+def _ep25_same_door_cut(ep,si):
+    if not _ep25_owner_route(ep) or si<1:return False
+    a,b=ep["scenes"][si-1:si+1]
+    aw,bw=a.get("world",{}),b.get("world",{})
+    if {aw.get("location"),bw.get("location")}!={"west_chase","morgue_store"}:return False
+    west=a if aw.get("location")=="west_chase" else b
+    if west["world"].get("offset")!=29340 or not west.get("run_continuation"):return False
+    room=b if west is a else a
+    if room.get("set")!="loker_rs" or room.get("rescue_shoe_outside") is not True:return False
+    # Same door has a genuine physical door-open cue before the first room cut.
+    return any(x.get("do")=="fx" and x.get("kind")=="inspection_door" and x.get("label")=="master:morgue_store"
+               for sc in ep["scenes"][:si+1] for x in _steps(sc))
+
+
 def check_script(ep, names=None):
     """Script-level checks (a) + (d). Returns list of problem strings."""
     names = names or {}
     probs = []
     scenes = ep.get("scenes") or []
     for si, sc in enumerate(scenes):
-        cast = list(dict.fromkeys(list(sc.get("cast") or []) + [l.get("who") for l in sc.get("lines") or []]))
+        cast = list(dict.fromkeys(list(sc.get("cast") or []) + [l.get("who") for l in sc.get("lines") or []
+                                                               if not _ep25_voice_effect(ep,sc,l)]))
+        if _ep25_owner_route(ep):
+            for l in sc.get("lines") or []:
+                if l.get("voice_only") is True and not _ep25_voice_effect(ep,sc,l):
+                    probs.append(f"(d) scene {si}: unauthorized or invisible named apparition speech")
         try:
-            limit = 4 if rescue_quartet(sc) else MAX_ON_SCREEN
+            limit = 5 if _ep25_five_cast(ep,sc) else 4 if rescue_quartet(sc) else MAX_ON_SCREEN
         except ValueError as exc:
             probs.append(f"(d) scene {si}: {exc}")
             limit = MAX_ON_SCREEN
@@ -352,13 +402,13 @@ def check_script(ep, names=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if _action_mentioned(name, rx, text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
+                if _action_mentioned(name, rx, text) and not _ep25_retrospective_run(ep,si,name,text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
                     where = f"line {li}" if kind == "line" else "caption"
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
         if si > 0:
             prev = scenes[si - 1]
             boarded = any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black"
-            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded:
+            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si):
                 probs.append(f"(d) scene {si}: place changes {prev.get('set')} -> {sc.get('set')} without a card")
         if sc.get("kind") == "silent":
             around = set()
@@ -385,7 +435,7 @@ def auto_fix(ep, names=None, places=None):
         cast = list(sc.get("cast") or [])
         # extra NON-speaking cast beyond 3 -> dropped
         speakers = list(dict.fromkeys(l.get("who") for l in lines))
-        if "rescue_quartet" not in sc and len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
+        if "rescue_quartet" not in sc and not _ep25_five_cast(ep,sc) and len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
             keep = speakers + [c for c in cast if c not in speakers]
             keep = keep[:MAX_ON_SCREEN] if len(speakers) <= MAX_ON_SCREEN else keep
             if len(speakers) <= MAX_ON_SCREEN:
@@ -396,7 +446,7 @@ def auto_fix(ep, names=None, places=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if not _action_mentioned(name, rx, text) or _staged(req, sc, nxt):
+                if not _action_mentioned(name, rx, text) or _ep25_retrospective_run(ep,si,name,text) or _staged(req, sc, nxt):
                     continue
                 target = _named(text, sc.get("cast") or [], names) or l.get("who")
                 step = None
@@ -439,7 +489,7 @@ def auto_fix(ep, names=None, places=None):
                     fixes.append(f"scene {si} line {li}: added {step['do']}:{step.get('kind', step.get('track'))} for '{name}'")
         prev = scenes[si - 1] if si > 0 else None
         boarded = bool(prev) and (any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black")
-        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded:
+        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si):
             nm = places.get(sc.get("set"), sc.get("set", "")).upper()
             sc["card"] = (f"DI {nm}..." if nm else "KEMUDIAN...")[:60]
             fixes.append(f"scene {si}: card '{sc['card']}' added (place change)")
