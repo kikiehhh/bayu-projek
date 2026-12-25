@@ -2702,7 +2702,9 @@ def build_audio(epc, dest):
         if name not in cache:
             if recorded_review:
                 # Only existing user-approved recordings. No synthesis fallback.
-                if name in ("kunti_voice_laugh","sundel_voice_laugh","hall_door_open_recorded"):
+                if name in ("kunti_voice_laugh","scream_f","ghost_reveal","run_steps"):
+                    cache[name] = REC.sfx(name,SR)
+                elif name in ("sundel_voice_laugh","hall_door_open_recorded"):
                     cache[name] = make_sfx(name).astype(np.float32)
                 elif name in ("quiet_knocks","quiet_single_knock"):
                     cache[name] = REC.knocks(name,SR)
