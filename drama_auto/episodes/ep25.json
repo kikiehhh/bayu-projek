@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "scripted",
+  "status": "voiced",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -46,7 +46,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -264,7 +264,7 @@
         {
           "who": "suzuki",
           "text": "Ke belakang meja, Cong! Cepet!",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, ak",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -450,7 +450,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -497,7 +497,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -544,7 +544,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -591,7 +591,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -638,7 +638,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -685,7 +685,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -732,7 +732,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -962,7 +962,7 @@
         {
           "who": "bayu",
           "text": "Mas, jangan berhenti!",
-          "dir": "Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap teks persis, tanpa tambahan.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap te",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1031,7 +1031,7 @@
         {
           "who": "suzuki",
           "text": "Engkok lari, Cong! Lari terus!",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, ak",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1100,7 +1100,7 @@
         {
           "who": "bayu",
           "text": "Mas, dia udah ketinggalan!",
-          "dir": "Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap teks persis, tanpa tambahan.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap te",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1169,7 +1169,7 @@
         {
           "who": "suzuki",
           "text": "Jangan nengok terus, Cong!",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, ak",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1380,7 +1380,7 @@
         {
           "who": "bayu",
           "text": "Mas, sini! Ngumpet!",
-          "dir": "Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap teks persis, tanpa tambahan.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap te",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1700,7 +1700,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -1747,7 +1747,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -1794,7 +1794,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -1813,7 +1813,7 @@
         {
           "who": "bayu",
           "text": "Mas... itu pintunya! Cepet!",
-          "dir": "Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap teks persis, tanpa tambahan.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap te",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1853,7 +1853,7 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -1872,7 +1872,7 @@
         {
           "who": "suzuki",
           "text": "Ayo, Cong! Dikit lagi!",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "ngos-ngosan sambil lari, napas tersengal, berteriak, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, ak",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1961,7 +1961,7 @@
         "suzuki": "torch",
         "iqbal": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -2131,7 +2131,7 @@
         "suzuki": "torch",
         "iqbal": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -2591,7 +2591,7 @@
       "outage_lights": {
         "iqbal": "torch"
       },
-      "face_rest": "scared",
+      "face_rest": "worried",
       "world": {
         "map": "hospital",
         "location": "west_chase",
@@ -2745,6 +2745,6 @@
   },
   "thumb_layout": 0,
   "owner_review_required": true,
-  "voice_missing": [],
+  "voice_missing": 0,
   "voice_low_asr": []
 }
