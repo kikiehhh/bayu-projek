@@ -111,7 +111,7 @@ def _prop_for(cid, gesture):
 
 def _title_cast(allc):
     """Opening line-up (max 5): humans only - the ghost is removed from the row entirely."""
-    return [c for c in allc if c not in SP.GHOSTS and c!="tuyul_voice"][:5]
+    return [c for c in allc if c not in SP.GHOSTS and c not in ("tuyul_voice","sundel_voice")][:5]
 
 
 try:
@@ -233,8 +233,10 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         ST.CUR_SET[0] = sc["set"]
         ST.CUR_MASTER[0] = sc.get("world")
         quartet = SP.rescue_quartet(sc)
-        cast = list(sc["cast"])[:4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
-        xs = SLOTS[len(cast)]
+        ep25_chase = (ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and (sc.get("world") or {}).get("location")=="west_chase")
+        ep25_reunion = ep25_chase and sc.get("set")=="rs_lorong" and list(sc.get("cast") or []) == ["bayu","suzuki","nicol","iqbal","ara_hantu"] and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
+        cast = list(sc["cast"])[:5 if ep25_reunion else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
+        xs = [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
             for c, v in sc["pos"].items():
@@ -382,6 +384,14 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if comedy=="escape" and c=="tuyul_voice" and l.get("voice_only"):
                 beats.append(("say",c,l["text"],dict(expr="scared",cam="wide",dir=l["dir"],visible_voice=True)))
                 continue
+            if ep25_chase and l.get("voice_only") is True and c in ("kunti","sundel_voice") and c not in pos:
+                if list(cast)!=["bayu","suzuki"] or not l.get("before"):
+                    raise ValueError("Ep25 apparition dialogue needs the authored paired reveal")
+                beats += ST.steps_to_beats(l["before"], pos, rest_of, _prop_for, occ, max_total=10.0)
+                beats.append(("say",c,l["text"],dict(expr="angry",cam="wide",dir=l["dir"],visible_voice=True)))
+                if l.get("after"):
+                    beats += ST.steps_to_beats(l["after"], pos, rest_of, _prop_for, occ, max_total=10.0)
+                continue
             if c not in pos:
                 continue
             if l.get("enter") and not (-100 < occ.get(c, -999) < 2020):
@@ -407,7 +417,15 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                     beats += [("walk", "suzuki", x, d, False), ("wait", d)]
                     occ["suzuki"] = x
                 clean_prior = [{k: v for k, v in step.items() if k != "approach"} for step in prior]
-                beats += ST.steps_to_beats(clean_prior, pos, rest_of, _prop_for, occ, max_total=10.0)
+                staged_prior=ST.steps_to_beats(clean_prior,pos,rest_of,_prop_for,occ,max_total=10.0)
+                if ep25_chase and l.get("running_dialogue") is True:
+                    if set(cast)!={"bayu","suzuki"} or len([b for b in staged_prior if b[0]=="run"])!=2 or not staged_prior or staged_prior[-1][0]!="wait":
+                        raise ValueError("Ep25 moving dialogue requires a two-character running stage")
+                    # Run is nonblocking; the next say overlaps its first seconds.
+                    # The scene finishes only after the movement duration, not mid-step.
+                    run_duration=staged_prior[-1][1]
+                    staged_prior=staged_prior[:-1]
+                beats+=staged_prior
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
@@ -438,6 +456,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if "act" in l and sc["set"] not in CABIN_SETS:   # BT-49: activity starts/stops with this line
                 beats.append(("set", c, {"act": l["act"] or None}))
             beats.append(("say", c, l["text"], o))
+            if ep25_chase and l.get("running_dialogue") is True:
+                beats.append(("wait", min(1.2,float(run_duration))))
             rest = REST.get(c, "idle")
             beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
             extra = l.get("after") or ([auto[li]] if li in auto else [])
@@ -619,7 +639,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                        music=(last.get("music") or first_track) if legacy_score else None))
     voices = {c: (roster[c]["voice"], roster[c]["voice_style"]) for c in allc}
     # Keep the missing-person reveal intact through the CTA in this hospital episode.
-    end_cast = [c for c in allc if c!="tuyul_voice"][:4]
+    end_cast = [c for c in allc if c not in ("tuyul_voice","sundel_voice")][:4]
+    if ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase":
+        end_cast = [c for c in last.get("cast",[]) if c in allc][:4]
     if ep.get("story_revision") == "rescue-bridge-v1-bayu-20":
         end_cast = [c for c in last.get("cast", []) if c in allc and c != "udin"][:4]
     end = dict(title=ep["end_question"], sub="Tulis jawabanmu di kolom komentar!",
