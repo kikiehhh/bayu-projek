@@ -455,6 +455,48 @@ def apply_review_fixes(ep: dict, report: dict, names=None) -> list[str]:
     return applied
 
 
+def _ep25_long_exact_windows(ep,marks,windows,duration):
+    """Strict actual scene/speech/action marks for all authored long-route shots."""
+    rows=marks["scenes"];by_id={row["si"]:row for row in rows}
+    if len(by_id)!=len(rows) or set(by_id)!={w[0] for w in windows}:raise ValueError("incomplete exact long-route scene timeline")
+    spoken=marks["lines"];line_ix=0;previous=0.;exact=[];samples={}
+    for si,_,_,sc,_ in windows:
+        row=by_id[si];a,b=float(row["t0"]),float(row["t1"]);end=min(b,duration)
+        if not 0<=previous<=a<b<=duration+.2:raise ValueError("invalid exact long-route scene bounds")
+        previous=b
+        lines=sc.get("lines") or [];speech=spoken[line_ix:line_ix+len(lines)]
+        if len(speech)!=len(lines):raise ValueError("incomplete long-route dialogue")
+        for actual,authored in zip(speech,lines):
+            if actual.get("cid")!=authored.get("who") or actual.get("text")!=authored.get("text"):
+                raise ValueError("long-route dialogue text/speaker mismatch")
+            if not a-.05<=float(actual["t0"])<float(actual["t1"])<=b+.05:raise ValueError("long-route dialogue outside scene")
+        line_ix+=len(lines)
+        steps=list(sc.get("steps") or [])+list(sc.get("intro") or [])
+        for l in lines:steps+=list(l.get("before") or [])+list(l.get("after") or [])
+        required=set()
+        for st in steps:
+            if st.get("do") in ("walk","walk_pair","run"):required.add("walk")
+            elif st.get("do") in ("ghost","sit","stand"):required.add(st["do"])
+            elif st.get("do")=="fx" and st.get("kind") in ("chase","flicker","inspection_door"):required.add(st["kind"])
+        events=row["review_actions"]
+        observed={e["kind"] for e in events if len(e["times"])>=2}
+        if not required<=observed:raise ValueError(f"scene {si} missing actual action phases: {required-observed}")
+        actual_times=[float(t) for e in events for t in e["times"]]
+        if not all(a<t<end for t in actual_times):raise ValueError(f"scene {si} action phase outside actual scene")
+        for l,authored in zip(speech,lines):
+            if authored.get("voice_only"):
+                start,finish=float(l["t0"]),float(l["t1"])
+                if not any(start-.05<=float(t)<=finish+.05 for e in events if e["kind"]=="chase" for t in e["times"]):
+                    raise ValueError(f"scene {si} spoken apparition lacks visible phase during speech")
+                actual_times.append((start+finish)/2)
+        if speech:actual_times.append((float(speech[-1]["t0"])+float(speech[-1]["t1"]))/2)
+        actual_times.append(a+(end-a)*.94)
+        samples[si]=sorted(set(round(t,3) for t in actual_times if a<t<end))
+        exact.append((si,a,end,sc,float(speech[-1]["t1"]) if speech else None))
+    if line_ix!=len(spoken) or len(samples)!=len(windows):raise ValueError("incomplete long-route scene or dialogue coverage")
+    return exact,samples
+
+
 def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                    cfg: dict | None = None, names: dict | None = None,
                    log=print) -> dict:
@@ -479,6 +521,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
     action_samples = {}
     precise_sidehall=any(sc.get("side_hall") for sc in ep.get("scenes") or [])
     precise_ep25 = epid == "ep25"
+    precise_ep25_long = precise_ep25 and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase"
     if precise_sidehall:
         try:
             rows=marks["scenes"]
@@ -510,6 +553,12 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
             windows=exact
         except (ValueError,TypeError,KeyError) as exc:
             report.update(status="deferred",ok=False,detail=f"exact side corridor review requires real compiled action marks: {exc}")
+            return report
+    elif precise_ep25_long:
+        try:
+            windows,action_samples=_ep25_long_exact_windows(ep,marks,windows,duration)
+        except (ValueError,TypeError,KeyError,IndexError) as exc:
+            report.update(status="deferred",ok=False,detail=f"exact Bayu23 long-route review requires full compiled action evidence: {exc}")
             return report
     elif precise_ep25:
         # ep25 has title/transition gaps outside compiled acted scenes.
@@ -611,7 +660,7 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
         for n, row in enumerate(windows):
             si, t0, t1, sc = row[0], row[1], row[2], row[3]
             core = row[4] if len(row) > 4 else t1
-            if n >= max_scenes:
+            if n >= max_scenes and not precise_ep25_long:
                 break
             times = pick_times(t0, t1, n_frames, core_end=core, spoken=(marks or {}).get("lines"))
             if epid == "ep23_fixed" and si == 6:
@@ -635,6 +684,10 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
                           f"cast={previous.get('cast')}. Last dialogue: {last_lines or '(silent)'}")
             key = _cache_key(PROMPT_VERSION, vtok, si, times, brief, sheet.stat().st_size)
             cached = (CACHE / f"{key}.json").exists()
+            # Long route uses the same maximum NEW calls per run. Cached prior
+            # scenes are read back and the next batch proceeds; never pass partial.
+            if precise_ep25_long and not cached and report["calls"]>=max_scenes:
+                break
             data = review_scene_sheet(sheet, brief, key, log=log)
             if cached:
                 report["cached"] += 1
@@ -665,6 +718,13 @@ def review_episode(epid: str, mp4: Path, ep: dict, marks: dict | None = None,
         return report
 
     blocked = [it for it in report["issues"] if str(it.get("severity")) in SEVERE]
+    if precise_ep25_long:
+        covered={s["si"] for s in report["scenes"]}
+        expected={w[0] for w in windows}
+        report.update(covered_scenes=len(covered),authored_scenes=len(expected))
+        if covered!=expected and not blocked:
+            report.update(ok=False,status="deferred",detail=f"Long-route visual review {len(covered)}/{len(expected)} scenes; resume remaining batch from cache")
+            return report
     report["ok"] = not blocked
     report["status"] = "block" if blocked else "ok"
     return report
