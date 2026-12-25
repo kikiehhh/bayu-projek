@@ -118,6 +118,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             partners = st.get("with")
             d["with"] = sorted({c for c in partners if isinstance(c, str) and c in valid_ids and c != who}) if isinstance(partners, list) else []
         if do == "ghost":
+            # A separate earlier sound-only beat can introduce this apparition.
+            # Do not re-emit the reveal or recorded laugh at its first visible frame.
+            if st.get("silent_reveal") is True:
+                d["silent_reveal"] = True
             variant = st.get("variant")
             if isinstance(variant,str) and variant in RESCUE_GHOSTS:
                 d["variant"] = variant
@@ -368,7 +372,9 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 group = (("kuntilanak", 865, dur), ("pocong_merah", 1225, 2.65), ("sundel_bolong_merah", 1615, dur))
                 if any(abs(gx-a)<410 for _,gx,_ in group for a in occupied):
                     raise ValueError("Morgue guard cutaway overlaps its witness")
-                beats += [("cam","wide"), ("sfx",st.get("sfx","sundel_voice_laugh"))]
+                beats.append(("cam","wide"))
+                if not st.get("silent_reveal"):
+                    beats.append(("sfx",st.get("sfx","sundel_voice_laugh")))
                 for variant,gx,span in group:
                     pp=dict(ghost_params,x=gx,variant=variant,flip=gx>960,look=-1. if gx>960 else 1.,size=.92,guard_remain=variant!="pocong_merah",rescue_group=True)
                     beats.append(("fx","ghost",None,span,pp))
@@ -439,8 +445,10 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 beats.append(("wait",max(.1,dur-elapsed)))
                 i+=1
                 continue
-            beats += [("cam", "wide"), ("sfx", st.get("sfx", "ghost_reveal" if st.get("variant") else "creak")),
-                      ("fx", "ghost", None, dur, ghost_params)]
+            beats.append(("cam","wide"))
+            if not st.get("silent_reveal"):
+                beats.append(("sfx",st.get("sfx","ghost_reveal" if st.get("variant") else "creak")))
+            beats.append(("fx","ghost",None,dur,ghost_params))
             for r in st.get("reactors", []):
                 if r in pos:
                     beats.append(("set", r, dict(expr="shock", gesture="shock", prop=prop_for(r, "shock"))))
