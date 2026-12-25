@@ -1481,7 +1481,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 if pp.get("rescue_group"):
                     gaze = -1
                 costumed=costumed_spirit(frame,pp["variant"],sx,fy,PPU*z*pz*.84,t-f["t0"],al,
-                                         direction=gaze,authored_size=pp.get("size",1.0))
+                                         direction=gaze,authored_size=pp.get("size",1.0),
+                                         voice_mouth=_ep25_ghost_mouth(S,pp["variant"],t))
             if not costumed and not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
                           key_direction=face,run_distance=max(0.,ghost_world(elapsed)-ghost_world(0.)) if pp.get("tease_then_run") else None,
@@ -1744,7 +1745,16 @@ def _ep25_chase_position(S,f,t):
         return (max(xs)+gap,1,True)
     if side=="front":
         return ((max(xs)+gap if direction>0 else min(xs)-gap),-direction,False)
-    return ((min(xs)-gap if direction>0 else max(xs)+gap),direction,True)
+    return ((min(xs)-gap if direction>0 else max(xs)+gap),direction,moving)
+
+
+def _ep25_ghost_mouth(S,variant,t):
+    if not _ep25_chase_route(S):return None
+    cid={"kuntilanak":"kunti","sundel_bolong_merah":"sundel_voice"}.get(variant)
+    if not cid:return None
+    level,active=speaking_level(S,cid,t)
+    if not active:return None
+    return 0 if level<.075 else max(1,min(5,1+round(level*4.)))
 
 
 def _ep25_draw_pursuit(frame,S,t):
@@ -1759,7 +1769,8 @@ def _ep25_draw_pursuit(frame,S,t):
         x,d,moving=result
         if -250<x<W+250:
             costumed_spirit(frame,f["p"]["ghost"],x,934,PPU*.84,t-f["t0"],.91,
-                            direction=d,authored_size=1.,running=moving)
+                            direction=d,authored_size=1.,running=moving,
+                            voice_mouth=_ep25_ghost_mouth(S,f["p"]["ghost"],t))
 
 
 def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
@@ -2307,7 +2318,8 @@ def render_scene(t, S, info=None):
         draw_blackout_captions(dark, S, t)
         return dark
     if S.get("arc_blackout"):
-        ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and _ep25_flicker_gain(S,t)>.5]
+        active_chases={f.get("p",{}).get("ghost") for f in S["fx"] if _ep25_chase_route(S) and f["kind"]=="chase" and f["t0"]<=t<f["t1"]}
+        ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and _ep25_flicker_gain(S,t)>.5 and f.get("p",{}).get("variant") not in active_chases]
         if ghost_fx:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
