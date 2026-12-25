@@ -685,6 +685,21 @@
       "name": "Tuyul",
       "voice": "Leda",
       "voice_style": "Suara bocah Indonesia laki-laki umur lima sampai tujuh tahun, tinggi alami, ekspresif, jahil, bukan robot. Ucapkan jelas, spontan kaget dan lucu, tidak berbisik."
+    },
+    {
+      "id": "sundel_voice",
+      "tier": "backup",
+      "role": "Suara Sundel Bolong Merah untuk wujud hantu pada arc rumah sakit",
+      "bio": "Hantu perempuan dewasa, jubah merah, bagian perut tembus, satu tangan putus, muncul memotong jalan dan mengejar.",
+      "props": [],
+      "catchphrases": [
+        "Ngapain kalian di sini?!",
+        "Mau kabur ke mana?!",
+        "Ketemu!"
+      ],
+      "name": "Sundel Bolong Merah",
+      "voice": "Sulafat",
+      "voice_style": "Suara perempuan Indonesia dewasa, tajam melengking, mengancam dan dramatis, seperti aktris film horor manusia, kata tetap jelas. Nuansa seram tanpa suara robot. Jangan tambah teks."
     }
   ]
 }
