@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -321,7 +321,7 @@
         {
           "who": "bayu",
           "text": "Mas... dia masih di situ nggak?",
-          "dir": "Jakarta natural, takut tertahan; tarik napas pendek, tanya pelan tapi jelas, nada cemas naik pada 'masih' lalu turun di akhir.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Jakarta natural, takut tertahan; tarik napas pendek, tanya pelan tapi jelas, nada cemas naik pada 'masih",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -2247,7 +2247,7 @@
         {
           "who": "ara_hantu",
           "text": "Ara tadi denger suara Kak Udin dari situ.",
-          "dir": "Anak kecil lembut, suara sedikit bergetar karena takut dan sedih. Tekankan 'Kak Udin', nada naik lalu turun alami, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, suara sedikit bergetar karena takut dan sedih. Tekankan 'Kak Udin', nada naik lalu tu",
           "gesture": "idle",
           "emo": "sad",
           "sfx": "",
@@ -2748,6 +2748,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 5 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "(produser) 13 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ]
 }
