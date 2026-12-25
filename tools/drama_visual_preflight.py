@@ -20,12 +20,15 @@ def run(ep,roster,cfg,out):
     problems=G.check_scenes(built,ep)
     if problems:raise RuntimeError("visual preflight: "+"; ".join(problems))
     old=(Y.tts,Y.draw_logo,Y.draw_subs,R.draw_character)
-    seen={};contact=[];frames=[]
+    ep25_long=ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase"
+    oldmeta=dict(Y.EPMETA)
+    seen={};contact=[];frames=[];covered=set()
     def capture(*a,**kw):
         anchors=old[3](*a,**kw)
         seen[a[1]]=anchors
         return anchors
     try:
+        if ep25_long:Y.EPMETA["epid"]=ep["id"]
         Y.tts=lambda *a,**kw: np.zeros(Y.SR*2,dtype=np.float32)
         Y.draw_logo=lambda fr:None;Y.draw_subs=lambda fr,S,t:None
         R.draw_character=capture
@@ -55,7 +58,18 @@ def run(ep,roster,cfg,out):
                 elif master_previous and master_previous[0]!=key:master_previous=None
             else:master_previous=None
             times=[t0+.1,min(t1-.2,t0+1.),max(t0+.1,t1-.7)]
+            if ep25_long:
+                # Sample every physical shot and each ghost/flashlight phase,
+                # not just the smaller vision reviewer batch.
+                for a,b,c,_env in S.get("speaking",[]):
+                    if c in ("kunti","sundel_voice"):times.extend((a+.1,(a+b)/2,b-.1))
+                for c,A in S["actors"].items():
+                    for when,pose in A["pose"].keys:
+                        if pose in ("sit","stand") and t0<=when<t1:
+                            times.extend((when+.08,when+.32,when+.65))
             for fx in S["fx"]:
+                if ep25_long and fx["kind"] in ("chase","flicker"):
+                    times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*q for q in (.05,.15,.25,.32,.45,.70,.95))
                 if fx["kind"]=="angkot_window" and fx.get("p",{}).get("label")=="honde-west-glass":
                     times.extend(fx["t0"]+(fx["t1"]-fx["t0"])*q for q in (.03,.2,.35,.47,.61,.78))
                 if fx["kind"]=="ghost" and fx.get("p",{}).get("honde_cameo"):
@@ -93,22 +107,28 @@ def run(ep,roster,cfg,out):
                         u=(t-fx["t0"])/(fx["t1"]-fx["t0"])
                         if .20<=u<=.82:
                             target=geometry(S,fx,t,Y.actor_x)[3]
-                            dist=math.dist(seen[fx["target"]]["hand_r"],target)
+                            hand="hand_l" if ep25_long and (S.get("world") or {}).get("location")=="west_chase" and fx["target"]=="iqbal" else "hand_r"
+                            dist=math.dist(seen[fx["target"]][hand],target)
                             if dist>40:raise RuntimeError(f"scene {idx}: master door free hand misses knob {dist:.1f}px")
                             contact.append(round(dist,1))
                 frames.append((idx,t-t0,frame.resize((320,180))))
+                covered.add(idx)
         if not frames:raise RuntimeError("no preview frames")
+        if ep25_long and covered!=set(range(len(ep["scenes"]))):
+            raise RuntimeError(f"Bayu23 visual coverage missing scenes: {sorted(set(range(len(ep['scenes'])))-covered)}")
         montage=Image.new("RGB",(1280,200*((len(frames)+3)//4)))
         draw=ImageDraw.Draw(montage)
         for i,(idx,t,f) in enumerate(frames):
             x=(i%4)*320;y=(i//4)*200;montage.paste(f,(x,y));draw.text((x+4,y+180),f"scene {idx}: {t:.2f}s",fill="white")
         montage.save(out/"visual_preflight.jpg",quality=90)
         result={"status":"pass","sampled_frames":len(frames),"max_contact_error_px":max(contact,default=0),"gemini_requests":0,"scope":"silent visual only; full audio/continuity review still required"}
+        if ep25_long:result.update(authored_scenes=len(ep["scenes"]),covered_scenes=len(covered))
         (out/"visual_preflight.json").write_text(json.dumps(result,indent=2))
         print(json.dumps(result))
         return result
     finally:
         Y.tts,Y.draw_logo,Y.draw_subs,R.draw_character=old
+        Y.EPMETA.clear();Y.EPMETA.update(oldmeta)
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--episode",required=True);ap.add_argument("--out",required=True);args=ap.parse_args()
