@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -120,7 +120,7 @@
         {
           "who": "bayu",
           "text": "Oke, Mas. Kalau denger ketukan lagi, kita cari asalnya pelan-pelan.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -306,7 +306,7 @@
         {
           "who": "bayu",
           "text": "Serius, Mas. Kalo tawanya makin deket, gue nggak mau sendirian di sini.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -316,7 +316,7 @@
         {
           "who": "suzuki",
           "text": "Engkok juga merinding, Cong. Tetap rapat. Jangan kasih dia alasan buat nengok.",
-          "dir": "Natural, logat Madura sesuai profil; tempo percakapan hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; tempo percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -556,7 +556,7 @@
         {
           "who": "bayu",
           "text": "Berarti lorong ini nggak buntu, Mas. Bisa aja Bang Nicol datang dari sisi satunya.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -576,7 +576,7 @@
         {
           "who": "bayu",
           "text": "Jangan dikeluarin dulu, Mas. Ntar tuyulnya balik lagi.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -596,7 +596,7 @@
         {
           "who": "bayu",
           "text": "Tunggu... gue lihat tanda bintang biru itu, Mas. Udah semakin deket.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -698,7 +698,7 @@
         {
           "who": "bayu",
           "text": "Dengerin deh, Mas. Suaranya kayak dari balik dinding. Gue takut ada yang nyaut bukan orang.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -857,7 +857,7 @@
         {
           "who": "ara_hantu",
           "text": "Kak, boneka Ara ada di sana, deket loker. Ara takut sama penjaganya.",
-          "dir": "Suara anak kecil lembut, gelisah dan berbisik, tidak berteriak.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara anak kecil lembut, gelisah dan berbisik, tidak berteriak.",
           "gesture": "clasp",
           "emo": "worried",
           "sfx": "",
@@ -877,7 +877,7 @@
         {
           "who": "nicol",
           "text": "Iya, Dek. Kalau udah aman kita ambil. Kamu jangan maju sendiri, ya.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -951,6 +951,12 @@
       "rescue_shoe_outside": true,
       "steps": [
         {
+          "do": "caption",
+          "dur": 2.4,
+          "emo": "normal",
+          "text": "DARI SISI LAIN"
+        },
+        {
           "do": "ghost",
           "dur": 6.6,
           "emo": "normal",
@@ -958,7 +964,7 @@
           "variant": "sundel_bolong_merah",
           "at": "center",
           "mood": "spooky",
-          "size": 1,
+          "size": 1.0,
           "reactors": [],
           "rescue_group": true
         }
@@ -1069,7 +1075,7 @@
         {
           "who": "iqbal",
           "text": "Mas Suzuki, headset-nya masih nyala nggak?",
-          "dir": "Natural, takut tertahan, ritme percakapan; berbisik jelas.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, takut tertahan, ritme percakapan; berbisik jelas.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -1089,7 +1095,7 @@
         {
           "who": "bayu",
           "text": "Mas, habis musiknya nyala, kita lari sama-sama. Gue nggak mau ketinggalan lagi.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -1099,7 +1105,7 @@
         {
           "who": "suzuki",
           "text": "Iya, Cong. Engkok mulai dari pintu barat. Kalau dua hantu itu nyusul, baru kita kabur.",
-          "dir": "Natural, logat Madura sesuai profil; tempo percakapan hidup, tidak dibuat-buat.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, logat Madura sesuai profil; tempo percakapan hidup, tidak dibuat-buat.",
           "gesture": "point_r",
           "emo": "worried",
           "sfx": "",
@@ -1109,7 +1115,7 @@
         {
           "who": "iqbal",
           "text": "Bang, pas musiknya udah makin jauh, baru kita buka lokernya, ya.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "think_r",
           "emo": "worried",
           "sfx": "",
@@ -1119,7 +1125,7 @@
         {
           "who": "nicol",
           "text": "Iya. Bal, senter tetap ke depan. Tangan satunya bantu gue kalau pintunya macet.",
-          "dir": "Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Natural, santai, suara jelas; takut tertahan, jangan membaca datar.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -1250,5 +1256,8 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "thumb_layout": 0,
-  "owner_review_required": true
+  "owner_review_required": true,
+  "held_reasons": [
+    "(produser) 7 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+  ]
 }
