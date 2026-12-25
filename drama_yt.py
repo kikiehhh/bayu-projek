@@ -264,7 +264,9 @@ def compile_episode(ep):
             from drama_master_world import validate_scene
             S["world"]=validate_scene(sc)
         if sc.get("ara_without_doll"): S["ara_without_doll"]=True
-        if sc.get("horror_v8_visuals"): S["horror_v8_visuals"]=True
+        # The full renderer already receives the exact episode ID via its normal entrypoint.
+        if sc.get("arc_blackout") and (EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID")) == "ep25":
+            S["horror_v8_visuals"]=True
         if sc.get("rescue_doll_outside"): S["rescue_doll_outside"]=True
         if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
         if sc.get("arc_blackout"): S["arc_blackout"] = True
@@ -327,6 +329,8 @@ def compile_episode(ep):
                 A["missing_left_shoe"] = True
             A["view"] = a.get("view") or ""
             A["scale"] = a.get("scale", 1.0)
+            if cid=="ara_hantu" and S.get("horror_v8_visuals") and S.get("ara_without_doll"):
+                A["scale"] = max(float(A["scale"]), .60)
             A["act_side"] = a.get("act_side", 0)
             S["actors"][cid] = A
             S["walks"][cid] = []
@@ -1920,6 +1924,45 @@ def _render_ride_scene(t, S, info=None):
     return fr
 
 
+def _ep25_west_hide(S):
+    w=S.get("world") or {}
+    return bool(S.get("horror_v8_visuals") and w.get("map")=="hospital" and w.get("location")=="west")
+
+
+def _ep25_crouch(S,cid,t):
+    if not _ep25_west_hide(S) or cid not in ("bayu","suzuki"):
+        return 0.
+    import drama_master_world as MW
+    x=actor_x(S,cid,t)+MW.camera_offset(S["world"],S,t,actor_x)
+    if abs(x-{"bayu":8100,"suzuki":8590}[cid])>8:
+        return 0.
+    changed,prev,pose=S["actors"][cid]["pose"].last_change(t)
+    u=max(0.,min(1.,(t-changed)/.32))
+    u=u*u*(3-2*u)
+    if pose=="sit": return max(.002,u)
+    if prev=="sit" and pose=="stand": return 1-u
+    return 0.
+
+
+def _ep25_hide_table(fr,S,t):
+    if not _ep25_west_hide(S): return
+    import drama_master_world as MW
+    off=MW.camera_offset(S["world"],S,t,actor_x)
+    x=7900-off
+    if x>W or x+900<0:return
+    d=ImageDraw.Draw(fr)
+    # Fixed old metal hospital supply table; same floor coordinates on each pass.
+    d.rectangle((x+26,642,x+874,934),fill=(34,37,36),outline=(19,22,23),width=6)
+    d.rectangle((x+42,660,x+858,910),fill=(70,73,70),outline=(36,40,39),width=5)
+    for j in (x+52,x+748):
+        d.rectangle((j,673,j+102,905),fill=(61,64,62),outline=(36,40,39),width=4)
+    d.rectangle((x+12,625,x+888,650),fill=(83,87,84),outline=(27,30,31),width=4)
+    d.line((x+17,630,x+880,630),fill=(118,120,112),width=3)
+    d.rectangle((x+379,678,x+521,693),fill=(42,46,45),outline=(96,98,94),width=3)
+    for j in (x+29,x+848):
+        d.rectangle((j,910,j+24,934),fill=(31,34,34),outline=(20,22,22),width=3)
+
+
 def render_scene(t, S, info=None):
     from drama_rescue_sequence import effect, WEAR, closeup_frame
     wear=effect(S,WEAR)
@@ -1977,6 +2020,7 @@ def render_scene(t, S, info=None):
         items.append((S["props"][pid]["y"], "p", pid, None, None))
     items.sort(key=lambda it: it[0])
     draw_fx_overlay(fr, S, t, {}, cam, layer="back")
+    _ep25_hide_table(fr,S,t)
     if S.get("side_hall"):
         from drama_side_hall import tray,resting_key,PICK_CONTACT,TRAY_WORLD_X
         tray_x=TRAY_WORLD_X-side_hall_offset(S,t)
@@ -2148,6 +2192,12 @@ def render_scene(t, S, info=None):
             scale = 1.0 if actor.get("view") else float(actor.get("scale") or 1.0)
             R.draw_character(ghost_layer, ident, round(PPU * z * scale, 2), sx, sy, st)
             continue
+        crouch=_ep25_crouch(S,ident,t)
+        if crouch>.001:
+            st=dict(st,crouch_strength=crouch,expr="scared",
+                    lean=5*crouch+1.3*crouch*math.sin(t*43),
+                    bob=.65*crouch*math.sin(t*50), sway=0.)
+            st["view"]=None
         gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
         if gl is not None:
             an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
@@ -2171,6 +2221,8 @@ def render_scene(t, S, info=None):
             from drama_rescue_art import key_ring
             hx,hy=anchors["suzuki"]["hand_l"]
             key_ring(ImageDraw.Draw(fr),hx,hy+8,KEY_SCALE)
+    if any(_ep25_crouch(S,cid,t)>.04 for cid in ("bayu","suzuki") if cid in S["actors"]):
+        _ep25_hide_table(fr,S,t)
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
