@@ -1,7 +1,7 @@
 {
   "_help": "Panel kontrol serial Kos Bu Darmi. Aman diedit (lihat drama_auto/README.md). Jangan taruh token/kunci di file ini.",
   "series": "Bayu Vlog",
-  "enabled": true,
+  "enabled": false,
   "upload_enabled": false,
   "channel_id": "UCsYXONkxl1DxkmvkLUdhmnA",
   "channel_name": "Pararel Story",
@@ -199,7 +199,7 @@
   "max_backlog": 10,
   "_max_backlog_help": "Revisi Loki v0 sudah masuk main 18 Des 2026 (Bos: Gas jalanin): produce revisi jalan lagi, backlog maks 10.",
   "repo": "kikiehhh/bayu-projek",
-  "enabled_cutover_note": "enabled=false sampai cutover dari fb-auto-poster selesai (anti dobel posting).",
+  "enabled_cutover_note": "TEMPORARY 27 Dec 2026 WITA: automatic scheduled production paused for exact Bayu23 V8 ep25 MP4 SHA256 526aab8757ab36fa1c4e43ad4f13098165519284059151ee8997bc9be5149f7e, all 33 scenes reviewed but sc13/sc14 motion verdict held. Avoid duplicate full renders and TTS. Keep manual review and monitoring; restore enabled=true after strict visual recheck and owner approval, without enabling upload automatically.",
   "short_window_end_wita": "10:00",
   "short_same_day": true,
   "_schedule_help": "19.00 WITA, satu episode penuh Pararel Story per hari total, bergiliran Nicol dan Bayu sejak 21 Desember 2026. Produksi tetap paralel; rilis menunggu kualitas dan urutan.",
