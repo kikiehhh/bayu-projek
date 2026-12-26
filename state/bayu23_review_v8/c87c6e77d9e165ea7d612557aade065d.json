@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 127.4,
+      "detail": "Action/prop direction and fx specify running (lari kanan), but the characters Bayu and Suzuki are standing completely still across all frames without any displacement.",
+      "fix": "none"
+    }
+  ]
+}

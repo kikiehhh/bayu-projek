@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 123.7,
+      "detail": "The action direction specifies that Bayu and Suzuki are running right (world 18270 to 19400), but across all frames from 123.7s to 126.9s they are standing completely still in a hallway shining a flashlight, failing to show the running action.",
+      "fix": "none"
+    }
+  ]
+}

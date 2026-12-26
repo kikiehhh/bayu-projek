@@ -2,8 +2,9 @@
   "episode": "ep25",
   "status": "held",
   "reasons": [
-    "RuntimeError: render failed for ep25"
+    "sc13 action_mismatch: The action direction specifies that Bayu and Suzuki are running right (world 18270 to 19400), but across all frames from 123.7s to 126.9s they are standing co",
+    "sc14 action_mismatch: Action/prop direction and fx specify running (lari kanan), but the characters Bayu and Suzuki are standing completely still across all frames without any disp"
   ],
   "rerender": "ep25",
-  "checked_wita": "2026-12-26 21:52"
+  "checked_wita": "2026-12-26 22:49"
 }
