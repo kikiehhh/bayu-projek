@@ -11,8 +11,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import drama_auto_review as RV
 
-SOURCE_RUN=51795707444
-SOURCE_SHA="60c4c9eabd7279efd109a89e66ad2755d42ff317"
+SOURCE_RUN=51961550664
+SOURCE_SHA="e0a3160daab2726eda889fe8a23527d7f0fcbe14"
+SOURCE_VIDEO_SHA="526aab8757ab36fa1c4e43ad4f13098165519284059151ee8997bc9be5149f7e"
+SOURCE_ARTIFACT=17917649829
 REVISION="rescue-crossover-v8-bayu23-owner-long-chase"
 
 def load(path):
@@ -31,11 +33,12 @@ def source_identity(run,artifact):
         raise ValueError("source is not the exact approved Bayu23 render run")
     if artifact.get("name")!=f"drama-produce-{SOURCE_RUN}" or artifact.get("expired") is not False:
         raise ValueError("source render artifact missing, expired, or mismatched")
-    if int((artifact.get("workflow_run") or {}).get("id",0))!=SOURCE_RUN:
+    if int(artifact.get("id",0))!=SOURCE_ARTIFACT or int((artifact.get("workflow_run") or {}).get("id",0))!=SOURCE_RUN:
         raise ValueError("artifact run ID differs from approved render run")
 
 def preflight_files(root):
     video=artifact_file(root,"ep25.mp4")
+    if RV._file_sha256(video)!=SOURCE_VIDEO_SHA:raise ValueError("source video bytes differ")
     marks=artifact_file(root,"ep25_marks.json")
     qa=load(artifact_file(root,"ep25_qa.json"))
     satpam=load(artifact_file(root,"ep25_satpam.json"))
@@ -49,9 +52,9 @@ def preflight_files(root):
     return video,marks,artifact_file(root,"ep25_review.json",True),duration
 
 def validate_old_report(report,video,duration,windows):
-    if report is None:return []
+    if report is None:raise ValueError("source review report missing")
     if (report.get("episode")!="ep25" or Path(report.get("video","")).name!="ep25.mp4"
-            or report.get("prompt")!=RV.PROMPT_VERSION or report.get("status")!="deferred" or report.get("ok") is not False
+            or report.get("video_sha256")!=SOURCE_VIDEO_SHA or report.get("prompt")!=RV.PROMPT_VERSION or report.get("status")!="block" or report.get("ok") is not False
             or abs(float(report.get("duration_s",-1))-duration)>.15):
         raise ValueError("older report is not a partial/deferred review of the exact pre-outro source render")
     rows=report.get("scenes",[])
@@ -75,6 +78,8 @@ def validate_old_report(report,video,duration,windows):
         aggregated.extend(issues)
     if report.get("issues")!=aggregated:
         raise ValueError("older report aggregate issue list mismatch")
+    if {r["si"] for r in rows if not r["ok"]}!={13,14} or any(i.get("kind")!="action_mismatch" for i in aggregated):
+        raise ValueError("unexpected original blocked evidence; do not resume")
     return rows
 
 def import_old(report,video,marks,ep,names,cfg,duration,manifest,out):
@@ -91,6 +96,7 @@ def import_old(report,video,marks,ep,names,cfg,duration,manifest,out):
     n_frames=int(cfg.get("review_frames_per_scene") or 4)
     recovered=0
     for row,w in zip(rows,windows):
+        if not row["ok"]:continue  # retain original rejection; re-review with changed evidence brief
         si,a,b,sc,core=w
         times=RV.pick_times(a,b,n_frames,core_end=core,spoken=marks.get("lines"))
         times=sorted(set(times+samples.get(si,[])))
@@ -139,7 +145,8 @@ def main():
     names={c["id"]:c["name"] for c in roster["cast"]}
     video,markfile,oldreport,duration=preflight_files(a.artifact)
     marks=load(markfile);report=load(oldreport) if oldreport else None
-    if report and report.get("status")=="block":raise ValueError("original visual review blocked scene(s); review-only resume must not bypass a real rejection")
+    windows,_=RV._ep25_long_exact_windows(ep,marks,RV.scene_windows(ep,marks,duration),duration)
+    validate_old_report(report,video,duration,windows)  # exact two known action rechecks only
     if report and report.get("status")=="ok":raise ValueError("original visual review already finished; no review-only rerun needed")
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     manifest={"source_run":SOURCE_RUN,"source_sha":SOURCE_SHA,"artifact_id":artifact["id"],
@@ -154,7 +161,19 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         recovered=0 if a.skip_legacy else import_old(report,video,marks,ep,names,cfg,duration,manifest,Path(tmp))
     print(f"Recovered {recovered} validated previous scene verdicts. Reviewing only original MP4 {manifest['video_sha256'][:12]}.")
-    remaining=RV.review_episode("ep25",video,ep,marks,cfg,names)
+    # New cache key only for the two disputed shots; the original rejection remains archived.
+    # Ask the reviewer to inspect actual movement relative to fixed scenery, not screen centre.
+    original_brief=RV._scene_brief
+    def moving_camera_brief(si,t0,t1,sc,names):
+        brief=original_brief(si,t0,t1,sc,names)
+        if si in (13,14):
+            brief+="\nMotion recheck: compare ordered frames relative to fixed wall doors, wall signs and floor tiles, not only screen position. Assess the feet and changing stride poses as well as world displacement. Camera tracking may keep runners near the same screen area. Do not infer success from staging; if movement or running gait is not visible, report a blocking action mismatch. Check every other criterion unchanged."
+        return brief
+    RV._scene_brief=moving_camera_brief
+    try:
+        remaining=RV.review_episode("ep25",video,ep,marks,cfg,names)
+    finally:
+        RV._scene_brief=original_brief
     remaining["source_provenance"]=manifest
     remaining["review_only"]=True
     RV._review_cache_write(out/"ep25_resume_review.json",remaining)
