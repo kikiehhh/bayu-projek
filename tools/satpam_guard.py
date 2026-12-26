@@ -140,7 +140,21 @@ def all_keys_cooled(cooldown_file, pool):
     except Exception:  # noqa
         return False
     now = time.time()
-    live = [k for k in pool if os.environ.get(k)] or pool
+    # Use the same eligible, distinct credentials as the actual TTS producer.
+    # Merely configured reserve aliases must not wake routine production while
+    # all usable non-reserve keys are cooling down.
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root))
+    try:
+        import drama_keys
+        try:
+            cfg = json.loads(Path(cooldown_file).with_name("config.json").read_text())
+        except (OSError, ValueError):
+            cfg = {}
+        live = drama_keys.gemini_key_names(cfg.get("tts_keys") or pool,
+                                           cfg.get("tts_keys_disabled") or [])
+    finally:
+        sys.path.pop(0)
     if not live:
         return False
     cooled = {k.split("|", 1)[1] for k, until in d.items() if until > now and k.startswith("gemini-2.5-flash-preview-tts|")}
