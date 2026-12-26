@@ -167,18 +167,31 @@ def valid_judgment(row):
             and all(type(row.get(k)) is bool for k in ("robotic", "emotion_match", "clipped")))
 
 
-def judge_clips(clips, names, log=log_default, use_cache=True):
+def judge_clips(clips, names, log=log_default, use_cache=True, exact_bayu23=False):
     """Judge batches of eight, retry only omitted/malformed IDs, never cache gaps."""
     import hashlib
-    CACHE.mkdir(parents=True, exist_ok=True)
+    # Preserve complete, genuine verdicts across ephemeral runners only for the
+    # owner-reviewed Bayu23 V8. Bind them to every input to the actual judge,
+    # so a retake, wording/direction change or revised judge prompt invalidates it.
+    cache_dir = ROOT / "state" / "bayu23_voice_review_v8" if exact_bayu23 else CACHE
+    cache_dir.mkdir(parents=True, exist_ok=True)
     out, todo = {}, []
     for c in clips:
-        h = hashlib.sha1(Path(c[5]).read_bytes()).hexdigest()[:16]
-        cp = CACHE / f"judge_{VERSION}_{h}_{c[3]}.json"
+        if exact_bayu23:
+            lid, cid, sentence, emo, direction, wav = c
+            evidence = [VERSION, "ep25-v8-audio-verdict-v1", JUDGE_SYSTEM,
+                        str(lid), str(cid), names.get(cid, cid), sentence, emo, direction,
+                        hashlib.sha256(Path(wav).read_bytes()).hexdigest()]
+            h = hashlib.sha256(json.dumps(evidence, ensure_ascii=False,
+                                          separators=(",", ":")).encode()).hexdigest()
+            cp = cache_dir / f"judge_{h}.json"
+        else:
+            h = hashlib.sha1(Path(c[5]).read_bytes()).hexdigest()[:16]
+            cp = cache_dir / f"judge_{VERSION}_{h}_{c[3]}.json"
         if use_cache and cp.exists():
             try:
                 cached = json.loads(cp.read_text())
-                if valid_judgment(cached):
+                if valid_judgment(cached) and (not exact_bayu23 or str(cached.get("id")) == str(c[0])):
                     out[c[0]] = cached
                     continue
             except (OSError, ValueError):
@@ -258,7 +271,10 @@ def review_voices(ep, audio_dir, G, names, log=log_default, judge=True, source_o
             row["problems"].append(f"ucapan tidak sesuai teks (ASR {row['asr']})")
         rows.append(row)
         clips.append((lid, cid, text, row["emo"], l.get("dir", ""), p))
-    verdicts = judge_clips(clips, names, log=log) if judge and clips else {}
+    exact_bayu23 = (ep.get("id") == "ep25" and
+                    ep.get("story_revision") == "rescue-crossover-v8-bayu23-owner-long-chase" and
+                    ep.get("owner_review_required") is True)
+    verdicts = judge_clips(clips, names, log=log, exact_bayu23=exact_bayu23) if judge and clips else {}
     judged = 0
     reasons = {"missing": 0, "malformed": 0, "unavailable": 0}
     clip_ids = {c[0] for c in clips}
