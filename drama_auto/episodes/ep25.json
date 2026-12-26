@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "voiced",
+  "status": "held",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -2748,6 +2748,7 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(produser) 30 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "sc13 action_mismatch: The action direction specifies that Bayu and Suzuki are running right (world 18270 to 19400), but across all frames from 123.7s to 126.9s they are standing co",
+    "sc14 action_mismatch: Action/prop direction and fx specify running (lari kanan), but the characters Bayu and Suzuki are standing completely still across all frames without any disp"
   ]
 }
