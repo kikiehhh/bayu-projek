@@ -1248,7 +1248,8 @@ def draw_subs(frame, S, t):
                     cur = test
             lines.append(cur)
             y = H - 70 - 56 * (len(lines) - 1)
-            name = "Tuyul" if cid=="tuyul_voice" else "Narator" if cid == "narrator" else R.CAST[cid]["name"]
+            name = ({"tuyul_voice": "Tuyul", "narrator": "Narator", "sundel_voice": "Sundel Bolong Merah"}[cid]
+                    if cid in {"tuyul_voice", "narrator", "sundel_voice"} else R.CAST[cid]["name"])
             if off and cid != "narrator":
                 name += " (dari luar)"
             nf = _font(FONT_B, 30)
