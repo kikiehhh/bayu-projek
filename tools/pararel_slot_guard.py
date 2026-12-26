@@ -10,10 +10,14 @@ import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 WITA=timezone(timedelta(hours=8))
 ANCHOR=date(2026,12,22)
+# Owner moved Nicol7 to 25 Dec and Bayu23 to 26 Dec.
+# Keep historical slots, alternate from Nicol on the new anchor.
+OWNER_ROTATION_SWITCH=date(2026,12,25)
 TEXT="Episode baru Pararel Story pukul 06.00 WITA. Bayu dan Nicol tayang bergantian, satu episode per hari. Jadwal bisa bergeser kalau episode belum siap."
 
 def owner_slot(day):
-    elapsed=(day-ANCHOR).days
+    anchor=OWNER_ROTATION_SWITCH if day>=OWNER_ROTATION_SWITCH else ANCHOR
+    elapsed=(day-anchor).days
     return None if elapsed<0 else ("nicol" if elapsed%2==0 else "bayu")
 
 def lane(series,now,episode):
