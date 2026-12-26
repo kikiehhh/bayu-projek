@@ -1302,13 +1302,13 @@
     "cid": "iqbal"
   },
   "line_5cde8be593008959.wav": {
-    "sha": "deb8ed4a07e6bf47",
+    "sha": "7506488a901c3b0b",
     "ok": true,
     "score": 0.88,
     "cid": "iqbal"
   },
   "line_96201df81ed2ff04.wav": {
-    "sha": "d50b44e56a9b2fc1",
+    "sha": "79778faf99b13e38",
     "ok": true,
     "score": 0.81,
     "cid": "iqbal"
@@ -1368,15 +1368,15 @@
     "cid": "nicol"
   },
   "line_aa836800beec5126.wav": {
-    "sha": "70a743be398fcdf0",
+    "sha": "1b6977cf559174f1",
     "ok": true,
-    "score": 0.82,
+    "score": 0.79,
     "cid": "nicol"
   },
   "line_8c7b6118ee90a1ff.wav": {
-    "sha": "238567c7fd92a9b3",
+    "sha": "d56f3c7e558b1ba9",
     "ok": true,
-    "score": 1.0,
+    "score": 0.64,
     "cid": "ara_hantu"
   },
   "line_9e20a3373152baa7.wav": {
@@ -1410,7 +1410,7 @@
     "cid": "bayu"
   },
   "line_e5e786fff562d86f.wav": {
-    "sha": "a4c46cb8a8b4363e",
+    "sha": "b94c1704cebf8648",
     "ok": true,
     "score": 0.81,
     "cid": "nicol"
