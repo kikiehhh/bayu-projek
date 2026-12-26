@@ -42,7 +42,11 @@ def _decode(file,sr,channels):
     return p.reshape(-1,channels)
 
 def palette(name,sr):
-    if name not in H.SCORE_NAMES:
+    if name == "langkah-semen":
+        # Existing licensed concrete-footstep recording, no synthesis.
+        step=_decode("fast-steps.ogg",sr,1)
+        return np.repeat(step,2,axis=1)*(.38/max(.001,float(np.max(np.abs(step)))))
+    if name not in H.SCORE_NAMES and name not in H.BEDS:
         raise KeyError("No recorded approved asset for "+name)
     bed=_decode("lorong-approved.ogg",sr,2)
     # Stronger audible level during gaps; existing soundscape ducking/limiter
