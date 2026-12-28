@@ -1306,7 +1306,20 @@ def main():
         return selftest()
     cfg, roster = jload(A / "config.json"), {c["id"]: c for c in jload(A / "roster.json")["cast"]}
     if not cfg.get("enabled", True):
-        log("config.enabled=false -> nothing to do"); return 0
+        # Paused production still permits the one explicitly dispatched owner-review render.
+        manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+        paused_review = (
+            manual and a.rerender == "ep25" and a.output_id == "ep25"
+            and a.max_episodes == 0 and not a.plan_only and not a.no_render
+            and cfg.get("upload_enabled") is False
+            and (jload(EPS / "ep25.json", {}) or {}).get("owner_review_required") is True
+        )
+        if not paused_review:
+            if manual and a.rerender:
+                log("config.enabled=false -> manual rerender refused: not the isolated ep25 owner-review request")
+                return 2
+            log("config.enabled=false -> nothing to do"); return 0
+        log("config.enabled=false -> explicit ep25 owner-review-only rerender; upload and schedule stay off")
     pub = jload(A / "published.json", {"videos": []})
     next_episode = EN.next_full_episode(pub, cfg)
     assets = queue_assets(a.offline)
