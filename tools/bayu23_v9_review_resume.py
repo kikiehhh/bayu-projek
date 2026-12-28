@@ -168,6 +168,86 @@ def camera_recheck_brief(original):
         )
     return contextual
 
+
+# Independent, timestamped diagnostic evidence for ONLY the four shots still
+# rejected by the previous run. Preserve the original sheet in full; append
+# contrast-lifted copies of additional frames, not modified video footage.
+MOTION_EVIDENCE = {
+    21: (176.753,179.903,"west_chase",["bayu","suzuki"],"right"),
+    25: (191.912,195.062,"west_chase",["bayu","suzuki"],"right"),
+    33: (274.226,277.376,"morgue_approach",["bayu","suzuki","nicol","iqbal","ara_hantu"],"left"),
+    34: (277.376,280.526,"morgue_approach",["bayu","suzuki","nicol","iqbal","ara_hantu"],"left"),
+}
+DIAG_OFFSETS=(.20,.75,1.30,1.85,2.40,2.85)
+
+def checked_motion_evidence(ep, marks):
+    entries={}
+    for si,(a,b,location,cast,direction) in MOTION_EVIDENCE.items():
+        sc=ep["scenes"][si]
+        row=marks["scenes"][si]
+        step,=sc.get("steps",[])
+        if (row.get("si")!=si or abs(row["t0"]-a)>.001 or abs(row["t1"]-b)>.001
+                or sc.get("cast")!=cast or sc.get("world",{}).get("location")!=location
+                or sc.get("run_continuation") is not True or sc.get("review_wide_camera") is not True
+                or step.get("do")!="run" or step.get("direction")!=direction
+                or step.get("who")!=cast[0] or step.get("with")!=cast[1:]):
+            raise ValueError(f"scene {si}: motion evidence no longer matches exact source")
+        entries[si]=[round(a+f,3) for f in DIAG_OFFSETS]
+    return entries
+
+def motion_evidence_sheet(original, entries, source_video):
+    def sheet(mp4,times,out,label=True,width=960):
+        result=original(mp4,times,out,label=label,width=width)
+        if not result:return None
+        match=re.fullmatch(r"scene_(\d+)\.jpg",Path(out).name)
+        si=int(match[1]) if match else None
+        if si not in entries:return result
+        if Path(mp4).resolve()!=Path(source_video).resolve():
+            raise ValueError("diagnostic sheet source changed")
+        from PIL import Image, ImageDraw, ImageFont
+        base=Image.open(out).convert("RGB")
+        w=base.width; cw=w//2; ch=round(cw*9/16); band=42
+        combined=Image.new("RGB",(w,base.height+band+3*(ch+band)),(16,14,18))
+        combined.paste(base,(0,0))
+        d=ImageDraw.Draw(combined)
+        font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",22)
+        d.text((10,base.height+8),"DIAGNOSTIC ONLY: same MP4 frames, gamma 0.55; original frames above",font=font,fill=(255,220,80))
+        curve=[round(255*(v/255)**.55) for v in range(256)]*3
+        with tempfile.TemporaryDirectory() as tmp:
+            for i,t in enumerate(entries[si]):
+                f=Path(tmp)/f"{i}.png"
+                if not RV._grab(mp4,t,f):return None
+                im=Image.open(f).convert("RGB").point(curve).resize((cw,ch),Image.LANCZOS)
+                x=(i%2)*cw;y=base.height+band+(i//2)*(ch+band)
+                combined.paste(im,(x,y))
+                d.text((x+8,y+ch+5),f"{t:.3f}s (diagnostic)",font=font,fill=(255,220,80))
+        combined.save(out,"JPEG",quality=85)
+        return out
+    return sheet
+
+def motion_evidence_brief(original,entries):
+    prior=camera_recheck_brief(original)
+    def contextual(si,t0,t1,sc,names):
+        brief=prior(si,t0,t1,sc,names)
+        if si not in entries:return brief
+        extra=", ".join(f"{t:.3f}s" for t in entries[si])
+        note=(" Next scene 35 separately stages crouching and switching lamps off; "
+              "judge if scene 34 physically reaches the fixed cabinet, then the "
+              "existing scene 35 judgment checks actual cover and lamps."
+              if si==34 else "")
+        return brief+(
+            "\nMotion-evidence v2: upper panel retains all original unaltered "
+            "samples. Lower panel contains six extra full-frame views, chronologically "
+            "left to right, at "+extra+"; gamma 0.55 only for readability of dark "
+            "landmarks and feet, not actual picture brightness. Judge original "
+            "visibility and lighting in upper panel. Independently verify motion "
+            "from a fixed background object relative to actors, changing leg stance "
+            "and correct direction. For group follow, all five must progress together "
+            "and maintain formation. A moving background alone is not sufficient; "
+            "block actual frozen feet, sliding, clipping, wrong direction or unclear "
+            "action. Do not accept solely on source marks or prior claims."+note)
+    return contextual
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--artifact",required=True)
@@ -205,13 +285,18 @@ def main():
         recovered=0 if a.skip_legacy else import_old(report,video,marks,ep,names,cfg,duration,manifest,Path(tmp))
     print(f"Recovered {recovered} validated previous scene verdicts. Reviewing only original MP4 {manifest['video_sha256'][:12]}.")
     original_brief=RV._scene_brief
-    RV._scene_brief=camera_recheck_brief(original_brief)
+    original_sheet=RV.contact_sheet
+    entries=checked_motion_evidence(ep,marks)
+    RV._scene_brief=motion_evidence_brief(original_brief,entries)
+    RV.contact_sheet=motion_evidence_sheet(original_sheet,entries,video)
     try:
         remaining=RV.review_episode("ep25",video,ep,marks,cfg,names)
     finally:
         RV._scene_brief=original_brief
-    remaining["recheck_context_version"]="tracked-camera-v1"
-    remaining["recheck_scenes"]=sorted(TRACKED_RECHECK)
+        RV.contact_sheet=original_sheet
+    remaining["recheck_context_version"]="motion-evidence-v2"
+    remaining["recheck_scenes"]=sorted(set(TRACKED_RECHECK)|set(entries))
+    remaining["diagnostic_sample_times"]=entries
     remaining["source_provenance"]=manifest
     remaining["review_only"]=True
     RV._review_cache_write(out/"ep25_resume_review.json",remaining)
