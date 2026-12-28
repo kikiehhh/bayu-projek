@@ -2,9 +2,8 @@
   "episode": "ep25",
   "status": "held",
   "reasons": [
-    "sc13 action_mismatch: The action direction specifies that Bayu and Suzuki are running right (world 18270 to 19400), but across all frames from 123.7s to 126.9s they are standing co",
-    "sc14 action_mismatch: Action/prop direction and fx specify running (lari kanan), but the characters Bayu and Suzuki are standing completely still across all frames without any disp"
+    "PREFLIGHT VISUAL (0 Gemini): RuntimeError: visual preflight: scene 25: long west chase physical run or continuity mismatch; scene 33 (rs_lorong): bayu lari di tempat (mulai & berhenti di set yang sama, tidak keluar frame / pindah set); scene 33 (rs_lorong): iqbal lari di tempat (mulai & berhenti di set yang sama, tidak keluar frame / pindah set); scene 33 (rs_lorong): nicol lari di tempat (mulai & berhenti di set yang sama, tidak keluar frame / pindah set); scene 33 (rs_lorong): suzuki lari di t"
   ],
   "rerender": "ep25",
-  "checked_wita": "2026-12-26 22:49"
+  "checked_wita": "2026-12-28 18:52"
 }
