@@ -1085,6 +1085,9 @@ def actor_state(S, cid, t):
                     and ch.get("lower") == "pants"):
                 st["articulated_run"] = True
                 st["phase"] = max(st["phase"], w_in * 1.55)
+                if S.get("source_scene") == 25:
+                    st["access_sprint"] = True
+                    st["phase"] = w_in * 1.35 + (.24 if cid == "suzuki" else .0)
         elif (S.get("rail_camera") or {}).get("walk_into_depth"):
             # Real footfalls follow the forward/depth component, not just the short lateral path.
             st["phase"] = (5.0 * corridor_depth(S, cid, t) +

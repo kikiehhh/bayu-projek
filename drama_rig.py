@@ -1634,6 +1634,23 @@ def sprint_leg_joints(phase, direction, hip_x, hip_y):
     return (hip_x,hip_y), knee, ankle
 
 
+def access_sprint_joints(phase, direction, hip_x, hip_y):
+    """Short corridor sprint with a 38% planted duty cycle and airborne recovery.
+    Foot speed during stance matches the actual short world-distance travel."""
+    q=phase%1.
+    if q<.38:
+        u=q/.38; reach=4.2-8.4*u; lift=0.
+    else:
+        u=(q-.38)/.62
+        reach=-4.2+8.4*u-12.5*math.sin(2*math.pi*u)
+        lift=17.5*math.sin(math.pi*u)**.92
+    ax=hip_x+direction*reach; ay=-3.2-lift
+    dx,dy=ax-hip_x,ay-hip_y; d=math.hypot(dx,dy)
+    if d>35.8: ax,ay=hip_x+dx*35.8/d,hip_y+dy*35.8/d
+    kn,an=ik(hip_x,hip_y,ax,ay,18.,18.,1,w=-direction)
+    return (hip_x,hip_y),kn,an
+
+
 def seg_angle(x0, y0, x1, y1):
     """PIL rotate() angle (deg, CCW) that maps a down-pointing sprite onto the vector."""
     return math.degrees(math.atan2(x1 - x0, y1 - y0))
@@ -2078,8 +2095,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     if walk:
         # body rises while a foot swings, settles on each contact; lean into travel
         articulated = running and st.get("articulated_run")
-        hip_y -= (4.8 if articulated else 3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
-        lean += -dirn * (11.0 if articulated else 8.0 if running else 2.5) + (2.1 if articulated else 1.3) * math.sin(w2)
+        hip_y -= (2.8 if st.get("access_sprint") else 4.8 if articulated else 3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
+        lean += -dirn * (19.0 if st.get("access_sprint") else 11.0 if articulated else 8.0 if running else 2.5) + (2.1 if articulated else 1.3) * math.sin(w2)
 
     kk = round(k, 2)
     lower = ch["lower"]
@@ -2109,7 +2126,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         # alternating planted sole and a flexing swing knee. Preserve cast colors.
         cv = Cv(-38,-55,38,8,kk)
         for side in order:
-            hp,kn,an = sprint_leg_joints(phase+(0.5 if side==-1 else 0.),dirn,
+            hp,kn,an = (access_sprint_joints if st.get("access_sprint") else sprint_leg_joints)(phase+(0.5 if side==-1 else 0.),dirn,
                                          hip_x*.6+side*hip_dx,hip_y)
             cloth = shade(ch["low_c"], .82 if side==order[0] else 1.)
             cv.line([hp,kn,an],INK,10.2)

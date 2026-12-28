@@ -1,0 +1,134 @@
+name: Bayu23 V9 - Repair one access sprint only
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Exact original approved render run ID'
+        required: true
+        default: '52305593347'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: bayu23-v9-access-sprint
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify original source run and download its immutable artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$SOURCE_RUN" = 52305593347
+          SHA=25ab4228b87e7b8b3cc3fe49ce3da2350cd52eb6
+          WORK="$RUNNER_TEMP/bayu23-v9-original"
+          mkdir -p "$WORK"/source "$WORK"/artifact "$WORK"/review
+          gh api "repos/$REPO/actions/runs/$SOURCE_RUN" > "$WORK/run.json"
+          gh api "repos/$REPO/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > "$WORK/artifacts.json"
+          AID=$(python - "$WORK" "$SHA" <<'PY'
+          import json,sys
+          from pathlib import Path
+          w=Path(sys.argv[1]); sha=sys.argv[2]
+          run=json.loads((w/"run.json").read_text())
+          assert run["id"]==52305593347 and run["head_sha"]==sha
+          assert run["status"]=="completed" and run["path"].split("@")[0]==".github/workflows/drama_yt.yml"
+          candidates=[a for a in json.loads((w/"artifacts.json").read_text())["artifacts"] if a["name"]=="drama-produce-52305593347" and a["expired"] is False]
+          assert len(candidates)==1, "exact source artifact not yet available or expired"
+          print(int(candidates[0]["id"]))
+          PY
+          )
+          gh api "repos/$REPO/actions/artifacts/$AID" > "$WORK/artifact.json"
+          gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$WORK/source.zip"
+          python - "$WORK" <<'PY'
+          import hashlib,json,stat,sys,zipfile
+          from pathlib import Path,PurePosixPath
+          w=Path(sys.argv[1]); a=json.loads((w/"artifact.json").read_text())
+          assert a["name"]=="drama-produce-52305593347" and not a["expired"]
+          assert a["workflow_run"]["id"]==52305593347 and a["id"]==18054878615
+          assert a.get("digest")=="sha256:f296fb5a8b92f5d9cdb296a8fd257da3cf5b2b8e4300bf7b3ab96847aaebfaa6"
+          digest=a.get("digest")
+          if digest:
+              h=hashlib.sha256()
+              with (w/"source.zip").open("rb") as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+              assert digest=="sha256:"+h.hexdigest(), "artifact zip digest mismatch"
+          with zipfile.ZipFile(w/"source.zip") as z:
+              for i in z.infolist():
+                  p=PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and "\\" not in i.filename
+                  assert not stat.S_ISLNK(i.external_attr >> 16), "unexpected symlink in source artifact"
+              z.extractall(w/"artifact")
+          PY
+          git fetch --no-tags --depth=1 origin "$SHA"
+          git diff --quiet "$SHA" HEAD -- drama_auto_review.py drama_keys.py drama_satpam.py drama_auto_writer.py || { echo "Reviewer implementation drifted; hold"; exit 1; }
+          for item in episodes/ep25.json config.json roster.json; do
+            git show "$SHA:drama_auto/$item" > "$WORK/source/$(basename "$item")"
+          done
+      - name: Download exact previous patched video and scene-verdict report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/bayu23-v9-original"
+          gh api "repos/$REPO/actions/artifacts/18065878742" > "$WORK/prior-meta.json"
+          gh api "repos/$REPO/actions/artifacts/18065878742/zip" > "$WORK/prior.zip"
+          python - "$WORK" <<'PY2'
+          import hashlib,json,sys,zipfile,stat
+          from pathlib import Path,PurePosixPath
+          w=Path(sys.argv[1]); meta=json.loads((w/"prior-meta.json").read_text())
+          assert meta["id"]==18065878742 and meta["workflow_run"]["id"]==52335222458
+          assert meta["workflow_run"]["head_sha"]=="336d008a7cc2ca07e8641312b437f89995198f92"
+          assert not meta["expired"] and meta["digest"]=="sha256:90c999b075bffea32ebfcf198a6ed1af97bf718c96fe2aa9d002ed5f41482249"
+          assert hashlib.sha256((w/"prior.zip").read_bytes()).hexdigest()==meta["digest"].split(":")[1]
+          with zipfile.ZipFile(w/"prior.zip") as z:
+              for i in z.infolist():
+                  p=PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not stat.S_ISLNK(i.external_attr >> 16)
+              z.extractall(w/"prior")
+          PY2
+      - name: Install renderer and review dependencies
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install -q -r drama_auto/requirements.txt
+      - name: Render only one failed access sprint; verify retained frames and review
+        env:
+          DRAMA_GEMINI_PRIORITY: background
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/bayu23-v9-original"
+          python tools/bayu23_v9_access_sprint.py --artifact "$WORK/artifact" --prior "$WORK/prior/ep25_gait_review.json" --run-meta "$WORK/run.json" --artifact-meta "$WORK/artifact.json" --out "$WORK/review"
+      - name: Archive review evidence and master (no upload to YouTube)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bayu23-v9-access-sprint-${{ github.run_id }}
+          path: ${{ runner.temp }}/bayu23-v9-original/review/
+          if-no-files-found: error
+          retention-days: 14
