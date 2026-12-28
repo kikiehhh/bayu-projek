@@ -1,0 +1,12 @@
+{
+  "source_run": 52305593347,
+  "source_sha": "25ab4228b87e7b8b3cc3fe49ce3da2350cd52eb6",
+  "artifact_id": 18054878615,
+  "artifact_digest": "sha256:f296fb5a8b92f5d9cdb296a8fd257da3cf5b2b8e4300bf7b3ab96847aaebfaa6",
+  "video_sha256": "b8768785ecd1ada02a0767ce63100f628f2de808b4ee0bac1784a3ec5bcb815c",
+  "marks_sha256": "c1481ce45e358fc891be0b461490292eecf892b1c3c91967e6e65ff5449c4bdc",
+  "episode_sha256": "923d4d62b880602e7f72e600d3a7f135ddde589282bb8e3f78ac353b1fc4b3a6",
+  "config_sha256": "8bd4490608f98c78ec356131d3f8e870d39680225cd4571c77edb33db8dc0fbb",
+  "roster_sha256": "595c17a6109a51c363b05a1439a156c5a560734743ed4a74c396000bafce0fbc",
+  "review_report_sha256": "8119c6a3b04dfcac7d8254e02c3ee8c21cf88a4902cad22ac71ee70f6ff4dae7"
+}

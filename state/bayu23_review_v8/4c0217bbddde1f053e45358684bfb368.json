@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 177.0,
+      "detail": "The scene is described as a running sprint (run(bayu, suzuki)), but across all frames from 177.0s to 179.7s, the background and characters remain completely static with no leg movement, stride, or forward progression relative to the environment.",
+      "fix": "auto_fix"
+    }
+  ]
+}

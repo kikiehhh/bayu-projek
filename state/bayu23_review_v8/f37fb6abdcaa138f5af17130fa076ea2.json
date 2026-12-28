@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 192.2,
+      "detail": "The action direction specifies that Bayu and Suzuki run to the right along the access hallway, but across all frames from 192.2s to 194.9s, the characters remain stationary in place with unchanging leg poses and background relation, failing to show any running movement.",
+      "fix": "auto_fix"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 277.6,
+      "detail": "Action direction requires running to the left behind a long cabinet ('Lari kiri lagi hingga lemari panjang foreground; semua berlindung di belakang lemari, senter mati'), but characters remain completely stationary across all frames (277.6s to 280.3s) without running or taking cover.",
+      "fix": "none"
+    }
+  ]
+}

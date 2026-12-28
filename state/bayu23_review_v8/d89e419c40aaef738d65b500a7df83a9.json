@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 274.5,
+      "detail": "Action/prop direction specifies that everyone runs to the left away from the warehouse, but across the frames (274.5s to 277.2s) the characters remain standing essentially in place without executing the running displacement.",
+      "fix": "none"
+    }
+  ]
+}
