@@ -1608,6 +1608,32 @@ def ik(sx, sy, tx, ty, L1, L2, side, w=None):
     return (ex, ey), (hx, hy)
 
 
+def sprint_leg_joints(phase, direction, hip_x, hip_y):
+    """Articulated two-segment sprint; one stance and one swing foot.
+    Arc is continuous at phase wrap, with a minimum visibly bent swing knee.
+    Returned points are in rig floor-relative coordinates.
+    """
+    q = phase % 1.0
+    if q < .50:
+        u = q * 2.
+        reach = 11.0 * (1. - 2. * u)
+        lift = 0.
+    else:
+        u = (q - .5) * 2.
+        reach = -11.0 * math.cos(math.pi * u)
+        lift = 12.5 * math.sin(math.pi * u)
+    ankle_x = hip_x + direction * reach
+    ankle_y = -3.2 - lift
+    # Keep endpoints reachable even at the highest bob.
+    dx, dy = ankle_x - hip_x, ankle_y - hip_y
+    d = math.hypot(dx,dy)
+    if d > 35.8:
+        ankle_x = hip_x + dx * 35.8 / d
+        ankle_y = hip_y + dy * 35.8 / d
+    knee, ankle = ik(hip_x,hip_y,ankle_x,ankle_y,18.,18.,1,w=-direction)
+    return (hip_x,hip_y), knee, ankle
+
+
 def seg_angle(x0, y0, x1, y1):
     """PIL rotate() angle (deg, CCW) that maps a down-pointing sprite onto the vector."""
     return math.degrees(math.atan2(x1 - x0, y1 - y0))
@@ -2051,8 +2077,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     depth_step = max(0., min(1., float(st.get("depth_walk_strength", 0.))))
     if walk:
         # body rises while a foot swings, settles on each contact; lean into travel
-        hip_y -= (3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
-        lean += -dirn * (8.0 if running else 2.5) + 1.3 * math.sin(w2)
+        articulated = running and st.get("articulated_run")
+        hip_y -= (4.8 if articulated else 3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
+        lean += -dirn * (11.0 if articulated else 8.0 if running else 2.5) + (2.1 if articulated else 1.3) * math.sin(w2)
 
     kk = round(k, 2)
     lower = ch["lower"]
@@ -2077,6 +2104,21 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             cv.ell(foot[0]+s*1.5,-2.4,5.9,2.9,ch.get("shoe",(45,45,48)),INK,.6)
         bend,bp=cv.finish(outline=.55,pivot=(0.,0.))
         _paste_rot(frame,bend,bp,0,S(hip_x,0))
+    elif running and st.get("articulated_run") and lower == "pants":
+        # Both thighs are attached to their original hip pivots, with an
+        # alternating planted sole and a flexing swing knee. Preserve cast colors.
+        cv = Cv(-38,-55,38,8,kk)
+        for side in order:
+            hp,kn,an = sprint_leg_joints(phase+(0.5 if side==-1 else 0.),dirn,
+                                         hip_x*.6+side*hip_dx,hip_y)
+            cloth = shade(ch["low_c"], .82 if side==order[0] else 1.)
+            cv.line([hp,kn,an],INK,10.2)
+            cv.line([hp,kn,an],cloth,8.7)
+            cv.ell(an[0]+dirn*1.8,an[1]+1.1,5.8,2.8,ch["shoe"],INK,.65)
+            if ch.get("shoe2"):
+                cv.line([(an[0]-3.2,an[1]),(an[0]+4.2,an[1])],ch["shoe2"],.7)
+        legs,lp=cv.finish(outline=.55,pivot=(0.,0.))
+        _paste_rot(frame,legs,lp,0,S(0,0))
     elif seated and sit_face:
         sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
@@ -2288,4 +2330,5 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         h = hand_sprite(cid, kk, kind)
         _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
     return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "hand_l": S(*arm_draws[1][4:6]), "mouth": S(nx, ny - 6 + head_dy)}
+
 

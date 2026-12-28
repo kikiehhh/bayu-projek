@@ -1077,6 +1077,14 @@ def actor_state(S, cid, t):
         st["phase"] = dist / (STRIDE * PPU * ch["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0)))
         if running:
             st["phase"] /= RUN_STRIDE_SCALE
+            # V9 review: these three camera-tracked sprints need a clearly
+            # readable alternating knee/ankle silhouette, not a stilted leg lift.
+            # Leave the physical world path, midpoint camera, and all props intact.
+            if (S.get("horror_v8_visuals") and S.get("source_scene") in (21, 25, 34)
+                    and (EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID")) == "ep25"
+                    and ch.get("lower") == "pants"):
+                st["articulated_run"] = True
+                st["phase"] = max(st["phase"], w_in * 1.55)
         elif (S.get("rail_camera") or {}).get("walk_into_depth"):
             # Real footfalls follow the forward/depth component, not just the short lateral path.
             st["phase"] = (5.0 * corridor_depth(S, cid, t) +
