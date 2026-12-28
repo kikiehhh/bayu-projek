@@ -939,7 +939,7 @@
         {
           "who": "sundel_voice",
           "text": "Ngapain kalian di sini?!",
-          "dir": "Suara perempuan hantu sangat menyeramkan, serak berat dengan melengking tajam di ujung, desis dan napas dingin; tetap jelas mengucapkan teks Indonesia persis, bukan teriakan manusia normal.",
+          "dir": "Perempuan hantu Sundel: bentak MARAH kuat, serak berat, suara penuh jelas bersuara, nada naik tajam lalu turun mengancam. Bukan bisikan atau datar. Ucap teks persis.",
           "gesture": "idle",
           "emo": "angry",
           "sfx": "",
@@ -1296,7 +1296,7 @@
         {
           "who": "sundel_voice",
           "text": "Mau kabur ke mana?!",
-          "dir": "Suara perempuan hantu sangat menyeramkan, serak berat dengan melengking tajam di ujung, desis dan napas dingin; tetap jelas mengucapkan teks Indonesia persis, bukan teriakan manusia normal.",
+          "dir": "Perempuan hantu Sundel: bentak MARAH kuat, serak berat, suara penuh jelas bersuara, nada naik tajam lalu turun mengancam. Bukan bisikan atau datar. Ucap teks persis.",
           "gesture": "idle",
           "emo": "angry",
           "sfx": "",
@@ -2261,9 +2261,9 @@
         {
           "who": "suzuki",
           "text": "Halo, Dek. Cong, jangan kagetin anaknya.",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "Logat Madura natural. Lega setelah tahu Ara membantu; sapaan lembut, lalu tegur Bayu santai. Cong: C seperti coba, O jelas, akhir NG. Teks persis.",
           "gesture": "explain",
-          "emo": "scared",
+          "emo": "normal",
           "sfx": "",
           "enter": false,
           "exit": false,
@@ -2458,7 +2458,7 @@
       "ara_without_doll": true,
       "iqbal_wide_torch": true,
       "hospital_follow_group": true,
-      "action": "Terus berjalan 1067px, mereka lewat perabot yang sama. Senter menyapu ujung lorong.",
+      "action": "Terus berjalan 1067px, mereka lewat perabot yang sama. Senter diarahkan bergantian ke ujung lorong.",
       "lines": [],
       "kind": "silent",
       "steps": [
