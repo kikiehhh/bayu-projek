@@ -235,7 +235,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         quartet = SP.rescue_quartet(sc)
         ep25_chase = (ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and (sc.get("world") or {}).get("location")=="west_chase")
         ep25_reunion = ep25_chase and sc.get("set")=="rs_lorong" and list(sc.get("cast") or []) == ["bayu","suzuki","nicol","iqbal","ara_hantu"] and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
-        group_approach=(ep.get("id")=="ep25" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
+        group_approach=(ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
         cast = list(sc["cast"])[:5 if ep25_reunion or group_approach else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
         xs = [230,610,990,1370,1750] if group_approach else [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
@@ -283,7 +283,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if len(others) > 1:
                 pos[others[1]] = SA.POV_SLOTS["rear"]
         import drama_zones as Z
-        if not Z.is_cabin(sc["set"]):
+        if group_approach:
+            from drama_run_gate import ep25_tracking_group_positions
+            # Coordinates belong to the 7200px master strip. The actual tracking
+            # camera recenters the actors; do not squash them to a 1920px plate.
+            pos = ep25_tracking_group_positions(sc,MW.location("hospital","morgue_approach")["width"])
+        elif not Z.is_cabin(sc["set"]):
             packed = Z.pack_xs(sc["set"], [pos[c] for c in cast])
             for c, x_ in zip(cast, packed):
                 pos[c] = x_
