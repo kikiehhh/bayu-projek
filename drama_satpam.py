@@ -405,6 +405,17 @@ def _ep25_v9_guard_pov(ep, si):
         return False
     cut = scenes[32]
     steps = cut.get("steps") or []
+    if ep.get("owner_review_revision")=="V10":
+        guarded=[x for x in _steps(cut) if x.get("do")=="ghost"]
+        flic=[x for x in _steps(cut) if x.get("do")=="fx" and x.get("kind")=="flicker" and x.get("who")=="iqbal"]
+        return (_ep25_v9_group(ep,scenes[31]) and _ep25_v9_group(ep,scenes[33])
+                and cut.get("set")=="loker_rs" and cut.get("cast")==["iqbal"] and cut.get("pos")=={"iqbal":160}
+                and cut.get("world")=={"map":"hospital","location":"morgue_store"}
+                and cut.get("rescue_shoe_outside") is True and cut.get("rescue_doll_outside") is True
+                and cut.get("arc_blackout") is True and cut.get("outage_lights")=={"iqbal":"torch"}
+                and len(guarded)==1 and guarded[0].get("rescue_group") is True
+                and guarded[0].get("v10_rescue_pursuit") is True and guarded[0].get("pocong_hop_exit") is True
+                and guarded[0].get("wait") is False and len(flic)==1 and cut.get("lines"))
     return (_ep25_v9_group(ep, scenes[31]) and _ep25_v9_group(ep, scenes[33])
             and cut.get("set") == "loker_rs" and cut.get("kind") == "silent"
             and cut.get("cast") == ["iqbal"] and cut.get("pos") == {"iqbal":160}

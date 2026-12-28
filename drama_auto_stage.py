@@ -112,7 +112,12 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                 continue
             d["direction"] = st["direction"]
             d["distance"] = clamp(st.get("distance"), 350, 1920, 1050)
-            d["dur"] = clamp(st.get("dur"), 1, 5 if do=="walk_pair" else 3, 1.8)
+            access=(do=="run" and st.get("v10_access_run") is True and
+                    (CUR_MASTER[0] or {}).get("location")=="west_chase" and valid_ids=={"bayu","suzuki"}
+                    and who=="bayu" and st.get("with")==["suzuki"] and st.get("direction")=="right"
+                    and float(st.get("distance",0))==530. and float(st.get("dur",0))==5.)
+            if st.get("v10_access_run") and not access:raise ValueError("Invalid V10 access sprint")
+            d["dur"] = clamp(st.get("dur"), 1, 5 if do=="walk_pair" or access else 3, 1.8)
             if st.get("pursuit") == "pocong_merah":
                 d["pursuit"] = "pocong_merah"
             partners = st.get("with")
@@ -136,6 +141,12 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
                     raise ValueError("Three-guard cutaway needs time to show disappearance")
                 d["rescue_group"] = True
                 if st.get("pocong_hop_exit") is True: d["pocong_hop_exit"] = True
+                if st.get("v10_rescue_pursuit") is True:
+                    if st.get("wait") is not False:raise ValueError("V10 guard reveal must overlap reaction")
+                    d["v10_rescue_pursuit"] = True
+                    # All three are visible before the cut. Give them a real
+                    # turn/start of movement, not an instantaneous disappear.
+                    d["dur"] = clamp(st.get("dur", 7.0), 6.0, 9.0, 7.0)
             if variant == "tuyul" and st.get("key_run") is True:
                 d["key_run"] = True
                 if st.get("key_chase") is True:
@@ -190,7 +201,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["text"] = t[:90]
             d["dur"] = clamp(st.get("dur", 3.4), 2.4, 6.0, 3.4)
             d["who"] = who if who in valid_ids else None
-        cost = 0.0 if (do == "fx" and st.get("wait") is False) or (do == "music" and not d.get("wait")) else d["dur"]
+        cost = 0.0 if (do == "fx" and st.get("wait") is False) or (do == "music" and not d.get("wait")) or d.get("v10_rescue_pursuit") else d["dur"]
         if total + cost > max_total:
             break
         total += cost
@@ -371,7 +382,8 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if st.get("rescue_group"):
                 occupied = list((occ if occ is not None else pos).values())
                 hop_exit=st.get("pocong_hop_exit") is True
-                group = (("kuntilanak", 865, dur), ("pocong_merah", 1225, dur if hop_exit else 2.65), ("sundel_bolong_merah", 1615, dur))
+                pursuit=st.get("v10_rescue_pursuit") is True
+                group = (("kuntilanak", 865, dur), ("pocong_merah", 1225, dur if hop_exit or pursuit else 2.65), ("sundel_bolong_merah", 1615, dur))
                 if any(abs(gx-a)<410 for _,gx,_ in group for a in occupied):
                     raise ValueError("Morgue guard cutaway overlaps its witness")
                 beats.append(("cam","wide"))
@@ -381,8 +393,13 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                     pp=dict(ghost_params,x=gx,variant=variant,flip=gx>960,look=-1. if gx>960 else 1.,size=.92,guard_remain=variant!="pocong_merah",rescue_group=True)
                     if hop_exit and variant=="pocong_merah":
                         pp.update(pocong_hop_exit=True,x1=2360,flip=False,look=1.)
+                    if pursuit:
+                        pp.update(v10_rescue_pursuit=True)
                     beats.append(("fx","ghost",None,span,pp))
-                beats.append(("wait",dur))
+                if pursuit:
+                    beats.append(("sfx","ghost_reveal"))
+                else:
+                    beats.append(("wait",dur))
                 i += 1
                 continue
             if st.get("key_run"):

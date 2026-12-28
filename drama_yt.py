@@ -284,6 +284,7 @@ def compile_episode(ep):
             S["side_hall"]=sc["side_hall"]
         if type(sc.get("source_scene")) is int:
             S["source_scene"] = sc["source_scene"]
+        if sc.get("owner_review_revision")=="V10":S["owner_review_revision"]="V10"
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
         if sc.get("hide_all_torches"): S["hide_all_torches"]=True
         room = ROOM.get(sc["bg"], "indoor")
@@ -424,6 +425,11 @@ def compile_episode(ep):
         # A scene with overlapping chase/walk dialogue cannot cut mid-stride.
         if _ep25_pair_camera(S) or S.get("hospital_follow_group"):
             t=max(t, max((step[1] for cid in S["actors"] for step in S["walks"].get(cid,())),default=t))
+        guards=[f for f in S["fx"] if f["kind"]=="ghost" and f["p"].get("v10_rescue_pursuit")]
+        if guards:
+            if S.get("owner_review_revision")!="V10" or S.get("source_scene")!=32 or len(guards)!=3:raise ValueError("Invalid V10 guard timing")
+            t=max(t,max(f["t1"] for f in guards))
+            for f in guards:f["t1"]=t+.15
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
             if c["t1"] is None and c["scene"] == si:
@@ -1475,7 +1481,21 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 gx=float(np.interp(u,[0,.5/6.5,2.5/6.5,4./6.5,6.0/6.5,1.],
                                       [1225,1225,1650,1440,2110,2200]))
             hop_lift=0.
-            if pp.get("pocong_hop_exit"):
+            group_advance=False
+            if pp.get("v10_rescue_pursuit"):
+                age=t-f["t0"]; span=f["t1"]-f["t0"]
+                # Keep the reveal readable; two guards turn and start toward the
+                # group just before the cut, while Pocong physically hops right.
+                if pp.get("pocong_hop_exit"):
+                    phase=max(0.,min(1.,(age-max(2.25,span-3.35))/3.3))*4.
+                    step=math.floor(phase); frac=phase-step
+                    gx=pp.get("x",1225)+(pp.get("x1",2360)-pp.get("x",1225))*(step+frac*frac*(3.-2.*frac))/4.
+                    hop_lift=64.*math.sin(math.pi*frac)**2
+                else:
+                    q=max(0.,min(1.,(age-(span-1.10))/1.10))
+                    gx=pp.get("x",960)-155.*q*q
+                    group_advance=q>0.
+            elif pp.get("pocong_hop_exit"):
                 age=t-f["t0"]; q=max(0.,min(1.,(age-2.1)/4.4)); cycle=q*5.
                 # Five planted hops across the screen, then out of frame, no fade.
                 step=math.floor(cycle); phase_hop=cycle-step
@@ -1512,7 +1532,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                     gaze = 1 if pp.get("pocong_hop_exit") else -1
                 costumed=costumed_spirit(frame,pp["variant"],sx,fy,PPU*z*pz*.84,t-f["t0"],al,
                                          direction=gaze,authored_size=pp.get("size",1.0),
-                                         voice_mouth=_ep25_ghost_mouth(S,pp["variant"],t))
+                                         voice_mouth=_ep25_ghost_mouth(S,pp["variant"],t),
+                                         running=group_advance)
             if not costumed and not spirit(frame,pp.get("variant"),sx,sy,size,t,al,authored_size=pp.get("size",1.0),key_run=key_run,carry_keys=key_run and u<release,key_anchor_out=key_anchor,
                           ground_y=((pp.get("ground_y",934)+(10 if pp.get("tease_then_run") else 0)-cy)*z)*pz+H/2 if key_run else None,
                           key_direction=face,run_distance=max(0.,ghost_world(elapsed)-ghost_world(0.)) if pp.get("tease_then_run") else None,
@@ -1765,6 +1786,12 @@ def _ep25_hidden_torches(S,t):
 
 
 def _ep25_flicker_gain(S,t):
+    if S.get("owner_review_revision")=="V10" and S.get("source_scene")==32:
+        f=next((f for f in S["fx"] if f["kind"]=="flicker" and f.get("target")=="iqbal" and f["t0"]<=t<f["t1"]),None)
+        if f:
+            u=(t-f["t0"])/max(.001,f["t1"]-f["t0"])
+            return 0. if (.15<=u<.36 or .54<=u<.76) else 1.
+        return 1.
     if not _ep25_chase_route(S):return 1.
     active=[f for f in S["fx"] if f["kind"]=="flicker" and f["t0"]<=t<f["t1"]]
     labels={f.get("p",{}).get("label") for f in active}
@@ -1955,7 +1982,8 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
                 bounce=.62 if torch else .46
                 m+=bounce*np.exp(-(((xx-aim[0])/145)**2+((yy-aim[1])/210)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
-        rgb_light += m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") else 1.)
+        rgb_light += m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") or
+                            (cue["target"]=="iqbal" and S.get("owner_review_revision")=="V10" and S.get("source_scene")==32) else 1.)
     # Passing Honde has its own exterior running lights behind glass. Local
     # illumination is bounded to the fixed panes; no light across the dark ward.
     if S.get("side_hall"):
@@ -2090,6 +2118,12 @@ def _ep25_west_hide(S):
 
 
 def _ep25_crouch(S,cid,t):
+    if S.get("hospital_follow_group") and S.get("source_scene") in (34,35,36,37,38):
+        if S.get("source_scene")==34:
+            # Crouch only after feet reach the fixed cabinet in the preceding retreat.
+            end=max((b for _,b,_,_ in S["walks"].get(cid,[])),default=S["t1"])
+            return max(0.,min(1.,(t-end)/.32))
+        return 1.
     if not _ep25_west_hide(S) or cid not in ("bayu","suzuki"):
         return 0.
     import drama_master_world as MW
@@ -2121,13 +2155,17 @@ def _ep25_hide_table(fr,S,t):
             fr.paste(layer,(round(sx),round((1.-z)*H/2.)),layer)
 
 
-def _ep25_draw_table_at(fr,x):
+def _ep25_draw_table_at(fr,x,group=False):
     d=ImageDraw.Draw(fr)
     # Fixed old metal hospital supply table; same floor coordinates on each pass.
+    if group:
+        d.rectangle((x+26,396,x+874,934),fill=(34,37,36),outline=(19,22,23),width=6)
+        d.rectangle((x+12,379,x+888,404),fill=(83,87,84),outline=(27,30,31),width=4)
+        d.rectangle((x+42,410,x+858,642),fill=(70,73,70),outline=(36,40,39),width=5)
     d.rectangle((x+26,642,x+874,934),fill=(34,37,36),outline=(19,22,23),width=6)
     d.rectangle((x+42,660,x+858,910),fill=(70,73,70),outline=(36,40,39),width=5)
     # Solid bottom prevents popping feet through the foreground cabinet.
-    d.rectangle((x+26,910,x+874,953),fill=(34,37,36),outline=(19,22,23),width=4)
+    d.rectangle((x+26,910,x+874,1008 if group else 953),fill=(34,37,36),outline=(19,22,23),width=4)
     for j in (x+52,x+748):
         d.rectangle((j,673,j+102,905),fill=(61,64,62),outline=(36,40,39),width=4)
     d.rectangle((x+12,625,x+888,650),fill=(83,87,84),outline=(27,30,31),width=4)
@@ -2178,7 +2216,8 @@ def render_scene(t, S, info=None):
             door_open=0.
             if S.get("source_scene")==24:
                 door_open=max(0.,min(1.,(t-(S["t1"]-.9))/.65))
-            fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open)
+            fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open,
+                                      access_x=28180 if S.get("owner_review_revision")=="V10" else 29180)
         elif S.get("hospital_follow_group"):
             fr=MW.morgue_approach_wide_view(offset+cx,z,(W,H),time=t)
         else:
@@ -2352,9 +2391,9 @@ def render_scene(t, S, info=None):
             demo=next((f for f in S["fx"] if f["kind"]=="headset_demo" and f["t0"]<=t<f["t1"]),None)
             if demo:
                 age=t-demo["t0"]; tail=demo["t1"]-t; amount=min(1.,age/.32,tail/.42)
-                hold=st["hands"][1]; target=(-19.,-72.-8.*amount)
+                hold=st["hands"][1]; target=(-22.,-81.)
                 hand=tuple(a+(b-a)*amount for a,b in zip(hold,target))
-                st=dict(st,headset_lift=amount,hands=(st["hands"][0],hand),arm_free=(st["arm_free"][0],False),arm_front=(False,True),hand_kind=("fist","fist"))
+                st=dict(st,headset_lift=amount,turn=0.,hands=(st["hands"][0],hand),arm_free=(st["arm_free"][0],False),arm_front=(False,True),hand_kind=("fist","fist"))
         if ident=="ara_hantu" and S.get("ara_without_doll"):
             st=dict(st,ara_without_doll=True,prop=None)
         knock=next((f for f in S["fx"] if f["kind"]=="master_knock" and f.get("target")==ident and f["t0"]<=t<f["t1"]),None)
@@ -2369,6 +2408,15 @@ def render_scene(t, S, info=None):
             idle=R.GESTURES["idle"][1]
             st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
                     arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
+        crouch=_ep25_crouch(S,ident,t)
+        if crouch>.001:
+            st=dict(st,crouch_strength=crouch,expr="scared",
+                    lean=5*crouch+1.3*crouch*math.sin(t*43),
+                    bob=.65*crouch*math.sin(t*50), sway=0.)
+            st["view"]=None
+            if _ep25_chase_route(S):
+                st["hands"]=((12.,-27.),(-11.,-24.))
+                st["senter_angle_deg"]=90.
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ident=="ara_hantu" and S.get("horror_v8_visuals"):
                 if ara_layer is None: ara_layer=Image.new("RGBA", fr.size)
@@ -2382,15 +2430,6 @@ def render_scene(t, S, info=None):
             scale = 1.0 if actor.get("view") else float(actor.get("scale") or 1.0)
             R.draw_character(ghost_layer, ident, round(PPU * z * scale, 2), sx, sy, st)
             continue
-        crouch=_ep25_crouch(S,ident,t)
-        if crouch>.001:
-            st=dict(st,crouch_strength=crouch,expr="scared",
-                    lean=5*crouch+1.3*crouch*math.sin(t*43),
-                    bob=.65*crouch*math.sin(t*50), sway=0.)
-            st["view"]=None
-            if _ep25_chase_route(S):
-                st["hands"]=((12.,-27.),(-11.,-24.))
-                st["senter_angle_deg"]=90.
         gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
         if gl is not None:
             an = _draw_glitch(fr, ident, round(PPU * z, 2), sx, sy, st, (t - gl["t0"]) / (gl["t1"] - gl["t0"]), t)
@@ -2416,13 +2455,45 @@ def render_scene(t, S, info=None):
             key_ring(ImageDraw.Draw(fr),hx,hy+8,KEY_SCALE)
     if _ep25_pair_camera(S) or any(_ep25_crouch(S,cid,t)>.04 for cid in ("bayu","suzuki") if cid in S["actors"]):
         _ep25_hide_table(fr,S,t)
-    if S.get("hospital_follow_group"):
+    protected_demo = (S.get("hospital_follow_group") and S.get("source_scene")==37 and
+                      any(f["kind"]=="headset_demo" and f["t0"]<=t<f["t1"] for f in S["fx"]))
+    if protected_demo:
+        # Explicit protected-side close-up; framing excludes feet and the open
+        # corridor entirely. Enter/exit only on the authored headset cue.
+        hx,hy=anchors["suzuki"]["head"]
+        fr=fr.crop((round(hx-280),round(hy-225),round(hx+280),round(hy+90))).resize((W,H),Image.Resampling.BICUBIC)
+        ara_layer=None; ghost_layer=None
+    # Show the whispering speaker from the sheltered side, not two minutes
+    # of empty cabinet. The exterior wide remains fully opaque, including Ara.
+    speaker=current_speaker(S,t)
+    protected_dialogue=bool(S.get("owner_review_revision")=="V10" and
+                             S.get("hospital_follow_group") and S.get("source_scene") in (35,36,37,38)
+                             and t>S["t0"]+1.4 and speaker in anchors and not protected_demo)
+    if protected_dialogue:
+        hx,hy=anchors[speaker]["head"]
+        # The tighter inside-facing image contains upper bodies only; a dark
+        # foreground lip at bottom identifies the physical hiding place.
+        if ara_layer is not None and speaker=="ara_hantu":
+            fr.paste(ara_layer,(0,0),ara_layer)
+        cw,ch=(760,428) if speaker=="ara_hantu" else (950,534)
+        fr=fr.crop((round(hx-cw/2),round(hy-ch*.58),round(hx+cw/2),round(hy+ch*.42))).resize((W,H),Image.Resampling.BICUBIC)
+        d=ImageDraw.Draw(fr);d.rectangle((0,H-120,W,H),fill="#343c39",outline="#1b2422",width=9)
+        ara_layer=None;ghost_layer=None
+    if S.get("hospital_follow_group") and not protected_demo and not protected_dialogue:
         off=__import__("drama_master_world").camera_offset(S["world"],S,t,actor_x)
-        sx,_,z=_ep25_project(S,t,1510-off,0.)
-        if sx<W and sx+1960*z>0:
-            layer=Image.new("RGBA",(900,1080));_ep25_draw_table_at(layer,0)
-            layer=layer.resize((round(1960*z),round(1080*z)),Image.Resampling.BICUBIC)
-            fr.paste(layer,(round(sx),round((1.-z)*H/2.)),layer)
+        sx,_,z=_ep25_project(S,t,1450-off,0.)
+        if sx<W and sx+2120*z>0:
+            layer=Image.new("RGBA",(900,1080));_ep25_draw_table_at(layer,0,group=True)
+            layer=layer.resize((round(2120*z),round(1080*z)),Image.Resampling.BICUBIC)
+            xy=(round(sx),round((1.-z)*H/2.))
+            fr.paste(layer,xy,layer)
+            # Ara is lit/composited separately after the room. Apply the identical
+            # foreground opacity to her layer, not merely the ordinary RGB scene.
+            if ara_layer is not None:
+                from PIL import ImageChops
+                occlusion=Image.new("L",fr.size)
+                occlusion.paste(layer.getchannel("A"),xy)
+                ara_layer.putalpha(ImageChops.multiply(ara_layer.getchannel("A"),ImageChops.invert(occlusion)))
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
@@ -2438,7 +2509,25 @@ def render_scene(t, S, info=None):
         if _ep25_chase_route(S):
             if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
             _ep25_draw_pursuit(ghost_layer,S,t)
-        fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
+        if protected_demo:
+            # A local RGB emitter is visible even with every torch OFF.
+            colours=np.asarray(fr.convert("RGB"),dtype=np.float32)
+            rgb=colours*.10
+            led=(((colours[:,:,0]>180)&(colours[:,:,1]<115)&(colours[:,:,2]>80))|
+                 ((colours[:,:,1]>180)&(colours[:,:,0]<140)&(colours[:,:,2]>100))|
+                 ((colours[:,:,2]>185)&(colours[:,:,0]<110)&(colours[:,:,1]>150)))
+            # Restrict emission to pixels of the narrow left earcup, not the room.
+            yy,xx=np.ogrid[:H,:W]; led &= (xx>380)&(xx<820)&(yy>400)&(yy<805)
+            rgb[led]=colours[led]*.65
+            fr=Image.fromarray(np.clip(rgb,0,255).astype(np.uint8))
+        else:
+            fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
+        if S.get("owner_review_revision")=="V10" and S.get("source_scene")==32:
+            reveal=next((f for f in ghost_fx if f["p"].get("v10_rescue_pursuit") and f["t0"]<=t<f["t0"]+.38),None)
+            if reveal:
+                q=t-reveal["t0"];env=max(0.,1.-q/.38)
+                dx=round(13.*env*math.sin(51.*q));dy=round(6.*env*math.sin(66.*q))
+                fr=fr.transform(fr.size,Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),Image.Resampling.BILINEAR,fillcolor=(12,12,12))
         if _ep25_pair_camera(S) and S.get("source_scene")==15:
             reveal=next((f for f in S["fx"] if f["kind"]=="chase" and f.get("p",{}).get("ghost")=="sundel_bolong_merah" and f["t0"]<=t<f["t0"]+.42),None)
             if reveal:

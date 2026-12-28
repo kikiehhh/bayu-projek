@@ -629,6 +629,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc.get("world"):
             scn["world"]=MW.validate_scene(sc)
         scn["source_scene"] = si
+        if ep.get("id")=="ep25" and ep.get("owner_review_revision")=="V10":
+            scn["owner_review_revision"]="V10"
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)

@@ -446,8 +446,11 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
     chunks = []
     for cls in ("normal", "whisper"):
         sub = [(t, d) for t, d in todo if delivery_class(d) == cls]
+        isolated = [item for item in sub if identity_lock and VI.exact_line_style(cid, item[0])]
+        sub = [item for item in sub if not (identity_lock and VI.exact_line_style(cid, item[0]))]
         size = max_per_req if cls == "normal" else min(3, max_per_req)
         chunks += [(cls, sub[i:i + size]) for i in range(0, len(sub), size)]
+        chunks += [(cls, [item]) for item in isolated]
     for cls, ch in chunks:
         lines = [t for t, _ in ch]
         dirs = [d for _, d in ch]
@@ -465,7 +468,12 @@ def gen_lines(cid, voice, persona, items, keyvars=("GEMINI_API_KEY_2", "GEMINI_A
         else:
             reg = "Kalimat-kalimat ini DIBISIKKAN pelan (suara berbisik), tapi tetap jelas terdengar."
         if len(lines) == 1:
-            prompt = f"{prompt_persona} {reg} {guide} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{spoken[0]}"
+            exact_style = VI.exact_line_style(cid, lines[0]) if identity_lock else None
+            if exact_style:
+                reg = ("Ini adegan horor serius, bukan komedi. Pertahankan identitas, warna dan rentang alami suara yang terkunci. "
+                       "Ucapkan jelas; sampaikan tekstur serak dan ancaman tanpa menyisipkan kata lain.")
+            persona_for_take = f"{prompt_persona}\n{exact_style}" if exact_style else prompt_persona
+            prompt = f"{persona_for_take} {reg} {guide} Arahan: {dirs[0]}. Ucapkan persis kalimat ini saja:\n{spoken[0]}"
         else:
             dd = " ".join(f"Kalimat ke-{i + 1}: {d}." for i, d in enumerate(dirs))
             prompt = (f"{prompt_persona} {reg} {guide} Perankan {len(lines)} kalimat di bawah ini secara berurutan, masing-masing dengan "

@@ -49,8 +49,15 @@ def synthesis_persona(cid, voice, persona):
     return REGISTRY.get("delivery_styles", {}).get(cid, persona)
 
 
+def exact_line_style(cid, text):
+    return REGISTRY.get("exact_line_delivery_styles", {}).get(cid, {}).get(text)
+
+
 def identity(cid, voice, persona, text, delivery):
     effective_persona = synthesis_persona(cid, voice, persona)
+    style = exact_line_style(cid, text)
+    if style:
+        effective_persona += "\n" + style
     if delivery not in ("normal", "whisper"):
         raise ValueError("invalid delivery")
     values = dict(policy=POLICY, provider="gemini", model=MODEL, character=cid,

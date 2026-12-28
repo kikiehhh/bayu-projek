@@ -1032,10 +1032,23 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         for s in (-1, 1):
             if s * T > 0.45:
                 continue
-            lift=12.*headset_lift if s==-1 else 0.
-            cx = s * (rx + 1.6) - T * 2.2 - (2.2*headset_lift if s==-1 else 0.)
-            cv.rrect(cx - 2.8, hy - 4.0-lift, cx + 2.8, hy + 5.0-lift, 1.6, hcol, INK, 0.5)
-            cv.rrect(cx - 1.4 * s - 0.6, hy - 1.6-lift, cx - 1.4 * s + 0.6, hy + 2.6-lift, 0.5, led)
+            lift = headset_lift if s==-1 else 0.
+            cx = s * (rx + 1.6) - T * 2.2 - 9.*lift
+            cy = hy - 5.*lift
+            if lift>0.:
+                # The original ear/skin remains behind the headset. Draw the
+                # single lifted cup away from it, linked to the band at its hinge.
+                cv.line([(-rx-1.6,hy-5.),(cx,cy-5.)],hcol,2.0)
+                cv.ell(-rx-1.6,hy-5.,1.0,1.0,(115,120,125),INK,.3)
+            cv.rrect(cx - 2.8, cy - 4.0, cx + 2.8, cy + 5.0, 1.6, hcol, INK, 0.5)
+            if lift>0.:
+                cv.rrect(cx-3.15,cy-4.6,cx+3.15,cy+5.6,1.8,(70,82,89),INK,.5)
+                cv.rrect(cx-2.6,cy-3.9,cx+2.6,cy+4.9,1.5,hcol,INK,.3)
+                cv.arc(cx,cy+.5,2.3,3.6,35,150,(58,230,255),.9)
+                cv.arc(cx,cy+.5,2.3,3.6,155,265,(255,75,110),.9)
+                cv.arc(cx,cy+.5,2.3,3.6,270,390,(90,255,140),.9)
+            else:
+                cv.rrect(cx - 1.4 * s - 0.6, cy - 1.6, cx - 1.4 * s + 0.6, cy + 2.6, 0.5, led)
         side = -1 if T > 0.2 else 1
         mxc = side * (rx + 1.6)
         cv.line(spline([(mxc, hy + 3.0), (mxc - side * 3.0, hy + 9.0), (mx + side * 4.6, my + 0.6)], 5, closed=False), hcol, 0.9)
@@ -1642,8 +1655,8 @@ def access_sprint_joints(phase, direction, hip_x, hip_y):
         u=q/.38; reach=4.2-8.4*u; lift=0.
     else:
         u=(q-.38)/.62
-        reach=-4.2+8.4*u-12.5*math.sin(2*math.pi*u)
-        lift=17.5*math.sin(math.pi*u)**.92
+        reach=-4.2+8.4*(.5-.5*math.cos(math.pi*u))
+        lift=10.5*math.sin(math.pi*u)**1.2
     ax=hip_x+direction*reach; ay=-3.2-lift
     dx,dy=ax-hip_x,ay-hip_y; d=math.hypot(dx,dy)
     if d>35.8: ax,ay=hip_x+dx*35.8/d,hip_y+dy*35.8/d
@@ -2096,7 +2109,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         # body rises while a foot swings, settles on each contact; lean into travel
         articulated = running and st.get("articulated_run")
         hip_y -= (2.8 if st.get("access_sprint") else 4.8 if articulated else 3.2 if running else 1.4 + .8 * depth_step) * abs(math.sin(w2))
-        lean += -dirn * (19.0 if st.get("access_sprint") else 11.0 if articulated else 8.0 if running else 2.5) + (2.1 if articulated else 1.3) * math.sin(w2)
+        lean += -dirn * (12.0 if st.get("access_sprint") else 11.0 if articulated else 8.0 if running else 2.5) + (2.1 if articulated else 1.3) * math.sin(w2)
 
     kk = round(k, 2)
     lower = ch["lower"]
@@ -2233,6 +2246,13 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             rx, ry = tx0, ty0 + 68.0                       # offset from the standing neck point
             gx, gy = _rot(nx + rx, ny + head_dy + ry, head_tilt, nx, ny)
             tx, ty = tx + (gx - tx) * hf, ty + (gy - ty) * hf
+        if cid=="suzuki" and idx==1 and float(st.get("headset_lift",0.))>0.:
+            lift=round(float(st["headset_lift"])*4)/4.
+            # Head sprite and arm target share the same neck-local rotation.
+            rx=13.6 if ch["face"]=="wide" else 12.4
+            gx,gy=_rot(nx-rx-1.6-9.*lift+4.,ny+1.5+head_dy-14.-5.*lift+4.,head_tilt,nx,ny+1.5+head_dy)
+            weight=min(1.,float(st["headset_lift"])*3.)
+            tx,ty=tx+(gx-tx)*weight,ty+(gy-ty)*weight
         if walk and st.get("arm_free", (True, True))[idx]:
             th = w2 + (0 if s == 1 else math.pi)
             # arm swings opposite to the same-side leg, elbow bends on the forward swing

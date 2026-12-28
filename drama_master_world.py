@@ -161,7 +161,7 @@ def hospital_master_plate():
     im.paste(west,(0,0));im.paste(east,(west.width,0))
     return im
 
-def west_chase_view(offset,size=(1920,1080),time=None,span=1920,access_open=0.):
+def west_chase_view(offset,size=(1920,1080),time=None,span=1920,access_open=0.,access_x=29180):
     """Fixed extension of the original west route; entrance and terminal use
     precisely the original artwork at x0..10000 and x29880..30880."""
     from drama_side_hall import plate,tray,TRAY_WORLD_X
@@ -216,7 +216,7 @@ def west_chase_view(offset,size=(1920,1080),time=None,span=1920,access_open=0.):
         l=max(lo,x);r=min(hi,x+W)
         if l<r:fr.paste(old.crop((src+l-lo,0,src+r-lo,1080)),(l-x,0))
     # Separate west access door, before the canonical blue-star morgue door.
-    q=29180-x
+    q=access_x-x
     if -270<q<W:
         d.rectangle((q,294,q+250,758),fill="#263c39",outline="#24282a",width=6)
         d.rectangle((q+3,244,q+247,282),fill="#b1b4ac",outline="#292d2b",width=4)
@@ -229,14 +229,14 @@ def west_chase_view(offset,size=(1920,1080),time=None,span=1920,access_open=0.):
     return fr.resize(size,Image.Resampling.BILINEAR)
 
 
-def west_chase_wide_view(center,zoom,size=(1920,1080),time=None,access_open=0.):
+def west_chase_wide_view(center,zoom,size=(1920,1080),time=None,access_open=0.,access_x=29180):
     """A wider physical strip, centered on the protagonists' actual world midpoint."""
     span=round(size[0]/zoom)
     raw_h=round(size[1]/zoom)
     x=round(center-span/2)
     if not 0<=x<=location("hospital","west_chase")["width"]-span:
         raise ValueError("West chase pair camera left master strip")
-    raw=west_chase_view(x,(span,1080),time=time,span=span,access_open=access_open)
+    raw=west_chase_view(x,(span,1080),time=time,span=span,access_open=access_open,access_x=access_x)
     pad=(raw_h-1080)//2
     canvas=Image.new("RGB",(span,raw_h),"#777b79")
     canvas.paste(raw,(0,pad))

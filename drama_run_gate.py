@@ -148,7 +148,10 @@ def _ep25_world_run(sc,scene,nxt):
     if step.get("who")!="bayu" or step.get("with")!=["suzuki"] or step.get("direction") not in ("left","right"):return False
     sign=1 if step["direction"]=="right" else -1
     distance=float(step["distance"]);duration=float(step["dur"])
-    if not 350<=distance<=800 or not 1<=duration<=3:return False
+    access=step.get("v10_access_run") is True
+    if access:
+        if not (distance==530. and duration==5. and sign==1 and w.get("offset")==27440 and w.get("end_offset")==28440 and terminal_cut):return False
+    elif not 350<=distance<=800 or not 1<=duration<=3:return False
     start={c:float(scene["actors"][c]["x"]) for c in ("bayu","suzuki")}
     run=[b for b in scene["beats"] if b[0]=="run"]
     if len(run)!=2 or {b[1] for b in run}!={"bayu","suzuki"} or abs(start["suzuki"]-start["bayu"]-490)>1:return False

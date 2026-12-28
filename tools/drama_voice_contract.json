@@ -271,5 +271,14 @@
       "voice": "Sulafat",
       "voice_style": "Suara perempuan Indonesia dewasa, tajam melengking, mengancam dan dramatis, seperti aktris film horor manusia, kata tetap jelas. Nuansa seram tanpa suara robot. Jangan tambah teks."
     }
-  ]
+  ],
+  "exact_line_delivery_styles": {
+    "kunti": {
+      "Hihihihihi... mau ke mana?": "AKTING HOROR SERIUS, tidak ada komedi. Tawa dimulai serak retak dan kering; melengking tajam sebentar lalu jatuh. Pertanyaan terasa dingin, dengan getar tenggorokan dan konsonan tajam. Tiap kata harus jelas dan tetap bersuara penuh, tanpa suara alih pemeran."
+    },
+    "sundel_voice": {
+      "Ngapain kalian di sini?!": "AKTING HOROR SERIUS, bukan suara orang biasa yang sedang marah. Gunakan pangkal suara berat, serak pecah dan bergetar dari tenggorokan sepanjang kalimat. Tekan awal, jatuhkan nada akhir dengan ekor serak yang pendek. Berdaya, jangan dibuat komedi; artikulasi setiap kata tetap jelas.",
+      "Mau kabur ke mana?!": "AKTING HOROR SERIUS. Suara Sundel sama seperti sebelumnya: berat dan retak dari tenggorokan selama seluruh frasa. Tekan kabur kuat, tahan singkat, lalu naik tajam dan jatuhkan nada di ujung. Tidak menyerupai teriakan manusia biasa, tidak komedi; artikulasi setiap kata tetap jelas."
+    }
+  }
 }

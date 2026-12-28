@@ -1923,7 +1923,7 @@
         "map": "hospital",
         "location": "west_chase",
         "offset": 26710,
-        "end_offset": 27910,
+        "end_offset": 26910,
         "follow": "bayu"
       },
       "pos": {
@@ -1932,7 +1932,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Sprint final sampai pintu akses lorong sebelum gudang bintang: Bayu world27310→29040, Suzuki→29530; berhenti di kedua sisi pintu akses, pintu terbuka.",
+      "action": "Sprint final sampai pintu akses lorong sebelum gudang bintang: Bayu world27310→28040, Suzuki→28530; berhenti di kedua sisi pintu akses, pintu terbuka.",
       "lines": [
         {
           "who": "suzuki",
@@ -1988,7 +1988,9 @@
       "world": {
         "map": "hospital",
         "location": "west_chase",
-        "offset": 28440
+        "offset": 27440,
+        "end_offset": 28440,
+        "follow": "bayu"
       },
       "pos": {
         "bayu": 600,
@@ -1996,7 +1998,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Sesudah layar hitam dan suara pintu, mereka berada di lorong akses kosong. Bayu/Suzuki berlari ke kanan satu jarak pendek, world29040→29570, Suzuki29530→30060, baru mendekati teman-teman.",
+      "action": "Sesudah layar hitam dan bunyi pintu, BAYU dan SUZUKI terus sprint ke kanan di lorong kosong, kamera samping geser sepanjang koridor selama lima detik; jarak fisik 1530 px (Bayu world28040→29570, Suzuki world28530→30060). Tak ada Iqbal/Nicol di frame ini. Di ujung, keduanya menangkap sorot dari arah cabang timur.",
       "lines": [],
       "kind": "silent",
       "steps": [
@@ -2008,9 +2010,10 @@
           ],
           "direction": "right",
           "distance": 530,
-          "dur": 3,
+          "dur": 5.0,
           "emo": "scared",
-          "sfx": "run_steps"
+          "sfx": "run_steps",
+          "v10_access_run": true
         }
       ]
     },
@@ -2043,7 +2046,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Sisi timur tepat penutup Nicol7. Mereka sudah di dekat tanda bintang yang sama; terdengar ketukan pendek.",
+      "action": "Sisi timur dekat tanda bintang: Iqbal hentikan langkah sesudah mendengar ketukan; sorot senternya naik ke arah jalur barat. Nicol melihat pantulan cahaya dari balik simpang, belum tahu siapa. Ara tetap di belakang mereka.",
       "ara_without_doll": true,
       "kind": "silent",
       "steps": [
@@ -2054,6 +2057,17 @@
           "gesture": "shock",
           "dur": 1.5,
           "sfx": "quiet_knocks"
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "gesture": "shock",
+          "emo": "worried",
+          "dur": 0.55
+        },
+        {
+          "do": "wait",
+          "dur": 0.6
         }
       ],
       "lines": [],
@@ -2096,7 +2110,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Sesudah melewati pintu akses dan berlari pendek, kedua kelompok baru saling sorot di lorong dekat pintu gudang bintang biru; sama-sama kaget, kemudian mengenali teman; semua berhenti ngos-ngosan. Bayu salah mengira Ara hantu pengejar di belakang Nicol, menunjuk dengan panik; Nicol langsung menenangkan dan mengenalkan Ara.",
+      "action": "Kedua kelompok masih berjarak di lorong dekat pintu gudang bintang biru. Senter saling menyapu, mereka tersentak, lalu mengenali teman dari arah cahaya. Berhenti ngos-ngosan. Bayu kaget melihat Ara, lalu semua saling cek kondisi dan sepakat lanjut cari Udin sebelum menyentuh pintu.",
       "ara_without_doll": true,
       "lines": [
         {
@@ -2278,6 +2292,78 @@
           "sfx": "",
           "enter": false,
           "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "wait",
+              "dur": 0.5
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Lo nggak kenapa-kenapa, Bay?",
+          "dir": "Akrab Jakarta, khawatir tulus, masih terengah.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Aman. Kaki gue aja masih gemeter. Lo gimana?",
+          "dir": "Jakarta akrab, tarik napas antara kalimat, masih takut.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "iqbal",
+          "text": "Gue aman. Bang Nicol dari tadi nemenin gue.",
+          "dir": "Natural, lega sedikit, bukan baca berita.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Engkok juga aman, Cong. Napas aja masih berantakan.",
+          "dir": "Logat Madura lama, ngos-ngosan ringan, Cong diucap seperti biasa.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Udin belum ketemu, kan? Ayo cari bareng.",
+          "dir": "Suara turun, khawatir dan mulai fokus.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "nicol",
+          "text": "Ayo. Rapat, ya. Jangan sampai kepisah lagi.",
+          "dir": "Suara pelan dan mantap, bicara ke semua orang, bukan ke penonton.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
           "cam": "wide"
         }
       ],
@@ -2285,7 +2371,7 @@
       "reunion_match": {
         "landmark": "bintang",
         "floor": 2,
-        "continuity": "Satu pintu gudang dari dua cabang; Bayu masuk pintu akses barat lebih dulu dan berlari pendek sebelum pertemuan di tanda bintang; cocokkan Nicol8",
+        "continuity": "Satu pintu gudang dari dua cabang. Bayu dan Suzuki sprint di lorong akses barat setelah pintu, Iqbal dan Nicol menangkap cahaya dari cabang timur, lalu kedua kelompok saling sorot sebelum kenal.",
         "style": "Bidikan lebar, lima tokoh; Ara setinggi pinggang tanpa boneka."
       }
     },
@@ -2540,7 +2626,6 @@
       ]
     },
     {
-      "kind": "silent",
       "time": "night",
       "cast": [
         "iqbal"
@@ -2550,32 +2635,7 @@
       "horror_audio": true,
       "mood": "tense",
       "rescue_shoe_outside": true,
-      "steps": [
-        {
-          "do": "react",
-          "who": "iqbal",
-          "emo": "scared",
-          "gesture": "shock",
-          "dur": 2.1,
-          "sfx": "sundel_voice_laugh"
-        },
-        {
-          "do": "ghost",
-          "dur": 6.6,
-          "emo": "normal",
-          "variant": "sundel_bolong_merah",
-          "at": "center",
-          "mood": "spooky",
-          "size": 1,
-          "reactors": [
-            "iqbal"
-          ],
-          "rescue_group": true,
-          "silent_reveal": true,
-          "pocong_hop_exit": true
-        }
-      ],
-      "action": "Cutaway pandangan Iqbal dari ujung lorong, masih jauh dari sepatu dan loker: tiga penjaga terlihat setelah suara, Pocong melompat ke kanan sampai keluar layar; dua hantu tetap berjaga. Sepatu kiri Udin/boneka tampak jauh; belum ada yang mendekat.",
+      "action": "Iqbal berhenti di ujung lorong dekat gudang jenazah; ketukan dan tawa singkat, senter berkedip dua kali lalu stabil. Tiga penjaga terlihat utuh dan jelas di cahaya dengan kejutan ringan. Tahan gambar saat Iqbal berbisik panik. Pocong meloncat ke kanan menjelang akhir, sementara dua penjaga berbalik ke kiri dan mulai mengejar. Potong ke teman berlari setelah dua penjaga mulai mengejar, bukan setelah mereka lenyap. Sepatu kiri Udin dan boneka tetap di lantai loker.",
       "review_wide_camera": true,
       "arc_blackout": true,
       "outage_lights": {
@@ -2590,10 +2650,78 @@
         "map": "hospital",
         "location": "morgue_store"
       },
-      "review_note": "Suara dulu, wujud kemudian. Pastikan tiga hantu dewasa tampak jelas dan beda kostum; Iqbal benar-benar bereaksi; Pocong terlihat dulu lalu lompat berulang ke kanan sampai keluar layar, tidak fade atau teleport. Dua penjaga tetap di loker.",
+      "review_note": "Ketiga penjaga terbaca dan tetap terlihat melewati reaksi. Pocong meloncat ke kanan tanpa fade atau teleport; dua penjaga mulai mengejar, kemudian tetap di wilayah loker.",
       "rescue_doll_outside": true,
       "horror_v8_visuals": true,
-      "run_continuation": true
+      "run_continuation": true,
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Astaga... ada tiga. Bang, mundur.",
+          "dir": "Iqbal berbisik panik; satu tarikan napas pendek sesudah Astaga.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "wait",
+              "dur": 0.42
+            },
+            {
+              "do": "fx",
+              "kind": "flicker",
+              "who": "iqbal",
+              "dur": 0.7,
+              "wait": true
+            },
+            {
+              "do": "ghost",
+              "dur": 6.8,
+              "emo": "normal",
+              "variant": "sundel_bolong_merah",
+              "at": "center",
+              "mood": "spooky",
+              "size": 1,
+              "reactors": [
+                "iqbal"
+              ],
+              "rescue_group": true,
+              "v10_rescue_pursuit": true,
+              "pocong_hop_exit": true,
+              "silent_reveal": true,
+              "wait": false
+            },
+            {
+              "do": "react",
+              "who": "iqbal",
+              "gesture": "shock",
+              "emo": "scared",
+              "dur": 0.52,
+              "sfx": "sundel_voice_laugh"
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Dia ke sini! Lari!",
+          "dir": "Panik ditahan di awal, lalu mendesak, jangan berteriak terlalu panjang.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "wait",
+              "dur": 0.28
+            }
+          ]
+        }
+      ]
     },
     {
       "set": "rs_lorong",
@@ -2634,7 +2762,7 @@
       "ara_without_doll": true,
       "iqbal_wide_torch": true,
       "hospital_follow_group": true,
-      "action": "Semua panik melihat tiga hantu di depan dan lari ke kiri menjauh dari gudang sejauh sekitar tiga meter.",
+      "action": "Cut saat dua penjaga sudah mulai bergerak mengejar; kelima tokoh langsung lari kiri mengikuti lorong, menjauh dari gudang. Dua penjaga bergerak dari arah loker, kemudian tidak ikut kelompok membelok; Pocong telah mengambil arah yang berbeda.",
       "lines": [],
       "kind": "silent",
       "steps": [
@@ -3346,5 +3474,6 @@
   },
   "thumb_layout": 0,
   "owner_review_required": true,
-  "preserve_authored_delivery": true
+  "preserve_authored_delivery": true,
+  "owner_review_revision": "V10"
 }
