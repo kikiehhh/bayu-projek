@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 192.2,
+      "detail": "Staged steps/fx specify running towards screen-right (Bayu and Suzuki), but across all frames from 192.2s to 194.9s the characters remain practically stationary without significant displacement to the right.",
+      "fix": "auto_fix"
+    }
+  ]
+}

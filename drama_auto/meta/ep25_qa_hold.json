@@ -2,8 +2,10 @@
   "episode": "ep25",
   "status": "held",
   "reasons": [
-    "vision reviewer unavailable: Long-route visual review 16/39 scenes; resume remaining batch from cache"
+    "sc21 action_mismatch: Action direction specifies sprint / running continuation for Bayu and Suzuki, but across frames 177.0s to 179.7s both characters remain in essentially static ",
+    "sc24 action_mismatch: Action direction specifies 'Sprint final sampai pintu akses' (running), but across all frames from 187.2s to 190.9s Bayu and Suzuki remain stationary in place",
+    "sc25 action_mismatch: Staged steps/fx specify running towards screen-right (Bayu and Suzuki), but across all frames from 192.2s to 194.9s the characters remain practically stationa"
   ],
   "rerender": "ep25",
-  "checked_wita": "2026-12-28 21:57"
+  "checked_wita": "2026-12-28 22:37"
 }

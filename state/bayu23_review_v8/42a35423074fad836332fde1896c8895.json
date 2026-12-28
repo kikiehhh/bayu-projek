@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 177.0,
+      "detail": "Action direction specifies sprint / running continuation for Bayu and Suzuki, but across frames 177.0s to 179.7s both characters remain in essentially static standing poses without forward displacement.",
+      "fix": "auto_fix"
+    }
+  ]
+}

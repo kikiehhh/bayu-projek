@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 187.2,
+      "detail": "Action direction specifies 'Sprint final sampai pintu akses' (running), but across all frames from 187.2s to 190.9s Bayu and Suzuki remain stationary in place without any forward displacement towards the door.",
+      "fix": "none"
+    }
+  ]
+}
