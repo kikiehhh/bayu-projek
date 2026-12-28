@@ -178,6 +178,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
     first = ep["scenes"][0]
     ch = BGM.channel_id(cfg)
     _epid = epid or ep.get("id") or f"ep{int(num):02d}"
+    from drama_ghost_reveal_policy import enabled as future_reveals_enabled
+    import drama_series as _reveal_series
+    ST.FUTURE_REVEALS[0]=future_reveals_enabled(_epid,_reveal_series.info(cfg)["series"],os.environ.get("DRAMA_GHOST_REVEALS_MIN_EP"))
     if commit_bgm is None:
         commit_bgm = cfg is not None
     default_mood = "chill" if ch == "diamond" else "comedy"
@@ -322,6 +325,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest),
                              expr=(sc.get("face_rest") or "normal") if c not in EX.GHOSTS else "normal")
+            if ST.FUTURE_REVEALS[0] and c in (sc.get("ghost_reveal_modes") or {}):
+                from drama_ghost_reveal_policy import MODES,ghost_id
+                mode=sc["ghost_reveal_modes"][c]
+                if not ghost_id(c) or mode not in MODES:raise ValueError("Invalid ghost actor reveal mode")
+                actors[c]["reveal_mode"]=mode
             _acts = apply_acts_scene(sc)          # BT-49: real activity animation for this character
             if _acts.get(c):
                 actors[c]["act"] = _acts[c]
