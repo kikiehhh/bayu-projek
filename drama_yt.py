@@ -517,7 +517,8 @@ def walking(S, cid, t):
             if S.get("side_hall"):
                 # Steps reflect actual distance over the scrolling floor, not just screen motion.
                 d=abs(actor_x(S,cid,t)-x0+side_hall_offset(S,t)-side_hall_offset(S,t0))
-            elif S.get("horror_v8_visuals") and (S.get("world") or {}).get("location")=="west_chase":
+            elif ((S.get("horror_v8_visuals") and (S.get("world") or {}).get("location")=="west_chase")
+                  or S.get("hospital_follow_group") is True):
                 import drama_master_world as MW
                 w=S["world"]
                 d=abs(actor_x(S,cid,t)-x0+MW.camera_offset(w,S,t,actor_x)-MW.camera_offset(w,S,t0,actor_x))
