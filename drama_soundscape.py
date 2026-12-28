@@ -177,6 +177,10 @@ def allowed_cues(epc):
             if not fx:
                 continue
             end = min(c["t1"], sc["t1"], fx[0]["t1"])
+        elif epc.get("ambient_epid")=="ep25" and c.get("track")=="dj_funkot_ugal" and c.get("mode")=="once":
+            demo=next((f for f in sc.get("fx",()) if f.get("kind")=="headset_demo" and f["t0"]<=c["t0"]<f["t1"]),None)
+            if not demo or "suzuki" not in sc.get("actors",{}):continue
+            end=min(c["t1"],demo["t1"]-.42,sc["t1"],c["t0"]+1.25)
         else:
             end = phone_funkot_end(epc, sc, c)
         if end > c["t0"]:
@@ -359,7 +363,9 @@ def render_layers(epc, count, sr, synth, log=print):
             continue
         if key in BEDS or role == "underscore":
             # Absolute timeline phase: whenever a bed continues across cuts it never restarts on beat one.
-            idx = (np.arange(n) + (0 if role == "underscore" else a)) % len(x)
+            # Ep25 uses one long recorded soundscape. Never reset its underscore at cuts.
+            phase=(a+37*sr if role=="underscore" else a) if epc.get("ambient_epid")=="ep25" else (0 if role=="underscore" else a)
+            idx = (np.arange(n) + phase) % len(x)
             y = x[idx]
         else:
             n = min(n, len(x))

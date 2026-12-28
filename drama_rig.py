@@ -464,7 +464,7 @@ def _face_pts(kind, cx, cy, rx, ry, n=48):
 # ---------------------------------------------------------------- head
 
 @lru_cache(maxsize=160)
-def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.0, layer="front"):
+def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.0, layer="front", headset_lift=0.):
     """Head with neck-joint pivot. look/turn in [-1,1] (quantised by caller).
 
     layer="back" returns only long hair that must sit behind the torso."""
@@ -1032,9 +1032,10 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         for s in (-1, 1):
             if s * T > 0.45:
                 continue
-            cx = s * (rx + 1.6) - T * 2.2
-            cv.rrect(cx - 2.8, hy - 4.0, cx + 2.8, hy + 5.0, 1.6, hcol, INK, 0.5)
-            cv.rrect(cx - 1.4 * s - 0.6, hy - 1.6, cx - 1.4 * s + 0.6, hy + 2.6, 0.5, led)
+            lift=12.*headset_lift if s==-1 else 0.
+            cx = s * (rx + 1.6) - T * 2.2 - (2.2*headset_lift if s==-1 else 0.)
+            cv.rrect(cx - 2.8, hy - 4.0-lift, cx + 2.8, hy + 5.0-lift, 1.6, hcol, INK, 0.5)
+            cv.rrect(cx - 1.4 * s - 0.6, hy - 1.6-lift, cx - 1.4 * s + 0.6, hy + 2.6-lift, 0.5, led)
         side = -1 if T > 0.2 else 1
         mxc = side * (rx + 1.6)
         cv.line(spline([(mxc, hy + 3.0), (mxc - side * 3.0, hy + 9.0), (mx + side * 4.6, my + 0.6)], 5, closed=False), hcol, 0.9)
@@ -2194,6 +2195,13 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             ex,ey=sx+l1*dx,sy+l1*dy
             hx,hy=ex+l2*dx,ey+l2*dy
 
+        if cid=="_ep25_guard_sundel_bolong_merah" and running and idx==1:
+            # The sole intact arm hangs down and swings a few degrees, with a slight elbow flex.
+            ang=.12*math.sin(w2)*dirn
+            elbow=ang+.07*math.sin(w2+.4)
+            ex,ey=sx+l1*math.sin(ang),sy+l1*math.cos(ang)
+            hx,hy=ex+l2*math.sin(elbow),ey+l2*math.cos(elbow)
+
         # Approved in the fixed screen-side preview. Do not mirror this onto the other arm.
         strength = float(st.get("classic_walk_screen_right", 0.0)) if s == 1 and walk and not running else 0.0
         if strength > 0.0:
@@ -2237,7 +2245,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     hs = st.get("head_scale", 1.0) * ch.get("head_scale", 1.0)
     hk2 = round(kk * hs, 2) if abs(hs - 1.0) > 0.004 else kk
     hd = head_sprite(cid, hk2, st.get("expr", "normal"), int(st.get("mouth", 0)), int(st.get("blink", 0)),
-                     q(st.get("look", 0.0)), turn_q)
+                     q(st.get("look", 0.0)), turn_q, headset_lift=round(float(st.get("headset_lift",0.))*4)/4.)
     _paste_rot(frame, hd[0], hd[1], tilt, S(nx, ny + 1.5 + head_dy))
     for a in arm_draws:
         if a[9]:

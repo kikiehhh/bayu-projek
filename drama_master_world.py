@@ -161,11 +161,11 @@ def hospital_master_plate():
     im.paste(west,(0,0));im.paste(east,(west.width,0))
     return im
 
-def west_chase_view(offset,size=(1920,1080),time=None):
+def west_chase_view(offset,size=(1920,1080),time=None,span=1920,access_open=0.):
     """Fixed extension of the original west route; entrance and terminal use
     precisely the original artwork at x0..10000 and x29880..30880."""
     from drama_side_hall import plate,tray,TRAY_WORLD_X
-    x=int(round(offset)); W=1920
+    x=int(round(offset)); W=int(span)
     fr=Image.new("RGB",(W,1080),"#63786f");d=ImageDraw.Draw(fr)
     d.rectangle((0,0,W,126),fill="#777b79")
     d.rectangle((0,126,W,594),fill="#687d73")
@@ -215,9 +215,61 @@ def west_chase_view(offset,size=(1920,1080),time=None):
     for lo,hi,src in ((0,10000,0),(29880,30880,10000)):
         l=max(lo,x);r=min(hi,x+W)
         if l<r:fr.paste(old.crop((src+l-lo,0,src+r-lo,1080)),(l-x,0))
+    # Separate west access door, before the canonical blue-star morgue door.
+    q=29180-x
+    if -270<q<W:
+        d.rectangle((q,294,q+250,758),fill="#263c39",outline="#24282a",width=6)
+        d.rectangle((q+3,244,q+247,282),fill="#b1b4ac",outline="#292d2b",width=4)
+        d.text((q+125,263),"AKSES LORONG",fill="#242c29",anchor="mm",font=ImageFont.load_default(size=22))
+        u=max(0.,min(1.,access_open)); thick=round(245*(1.-.86*u))
+        d.polygon([(q+4,298),(q+4+thick,298+round(36*u)),(q+4+thick,754-round(32*u)),(q+4,754)],fill="#66747a",outline="#303639",width=5)
+        d.rectangle((q+thick-27,528,q+thick-15,546),fill="#ad8741",outline="#312c20",width=2)
     tx=TRAY_WORLD_X-x
     if -125<tx<W+125:tray(fr,tx)
     return fr.resize(size,Image.Resampling.BILINEAR)
+
+
+def west_chase_wide_view(center,zoom,size=(1920,1080),time=None,access_open=0.):
+    """A wider physical strip, centered on the protagonists' actual world midpoint."""
+    span=round(size[0]/zoom)
+    raw_h=round(size[1]/zoom)
+    x=round(center-span/2)
+    if not 0<=x<=location("hospital","west_chase")["width"]-span:
+        raise ValueError("West chase pair camera left master strip")
+    raw=west_chase_view(x,(span,1080),time=time,span=span,access_open=access_open)
+    pad=(raw_h-1080)//2
+    canvas=Image.new("RGB",(span,raw_h),"#777b79")
+    canvas.paste(raw,(0,pad))
+    ImageDraw.Draw(canvas).rectangle((0,pad+1080,span,raw_h),fill="#858f8b")
+    return canvas.resize(size,Image.Resampling.BILINEAR)
+
+
+def morgue_approach_wide_view(center,zoom,size=(1920,1080),time=None):
+    """Connected, fixed 7200px service corridor. Udin's room is beyond the right door."""
+    span=round(size[0]/zoom); raw_h=round(size[1]/zoom);x=round(center-span/2)
+    raw=Image.new("RGB",(span,raw_h),"#777b79");d=ImageDraw.Draw(raw)
+    pad=(raw_h-1080)//2
+    d.rectangle((0,pad+126,span,pad+594),fill="#63786f")
+    d.rectangle((0,pad+594,span,pad+760),fill="#52645c")
+    d.rectangle((0,pad+762,span,raw_h),fill="#858f8b")
+    for wx in range((x//118)*118,x+span+118,118):d.line((wx-x,pad+762,wx-x,raw_h),fill="#66726c",width=3)
+    for yy in range(pad+762,raw_h,60):d.line((0,yy,span,yy),fill="#68736e",width=3)
+    for wx in range(80,7200,520):
+        q=wx-x
+        if -180<q<span:d.rounded_rectangle((q,pad+94,q+176,pad+116),3,fill="#707570",outline="#252928",width=3)
+    for door in location("hospital","morgue_approach")["doors"]:
+        q=door["x"]-x
+        if -280<q<span:
+            d.rectangle((q,pad+294,q+254,pad+758),fill="#66747a",outline="#25282a",width=5)
+            d.rectangle((q+75,pad+334,q+168,pad+413),fill="#26383e",outline="#25282a",width=3)
+            d.rectangle((q+224,pad+530,q+242,pad+545),fill="#ad8741",outline="#312c20",width=3)
+            d.rectangle((q,pad+244,q+254,pad+282),fill="#b1b4ac",outline="#292d2b",width=3)
+            d.text((q+127,pad+262),door["label"],anchor="mm",font=ImageFont.load_default(size=17),fill="#242c29")
+    for wx in (850,3700,6600):
+        q=wx-x
+        if -200<q<span:
+            d.line((q,pad+126,q,pad+498,q+28,pad+520,q+28,pad+704),fill="#374b44",width=20)
+    return raw.resize(size,Image.Resampling.BILINEAR)
 
 
 def view(w,offset,size=(1920,1080),time=None):
@@ -226,6 +278,8 @@ def view(w,offset,size=(1920,1080),time=None):
     if not loc.get("strip") or not 0<=x<=loc["width"]-VIEW:raise ValueError("Invalid side master camera")
     if loc["strip"]=="west_chase":
         return west_chase_view(x,size,time=time)
+    if loc["strip"]=="morgue_approach":
+        return morgue_approach_wide_view(x+VIEW/2,1.,size,time=time)
     if loc["strip"]=="west":
         from drama_side_hall import view as west_view,tray,TRAY_WORLD_X
         crop=west_view(x,1920,1080,time=time)

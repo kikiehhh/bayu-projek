@@ -235,8 +235,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         quartet = SP.rescue_quartet(sc)
         ep25_chase = (ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and (sc.get("world") or {}).get("location")=="west_chase")
         ep25_reunion = ep25_chase and sc.get("set")=="rs_lorong" and list(sc.get("cast") or []) == ["bayu","suzuki","nicol","iqbal","ara_hantu"] and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
-        cast = list(sc["cast"])[:5 if ep25_reunion else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
-        xs = [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
+        group_approach=(ep.get("id")=="ep25" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
+        cast = list(sc["cast"])[:5 if ep25_reunion or group_approach else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
+        xs = [230,610,990,1370,1750] if group_approach else [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
             for c, v in sc["pos"].items():
@@ -418,8 +419,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                     occ["suzuki"] = x
                 clean_prior = [{k: v for k, v in step.items() if k != "approach"} for step in prior]
                 staged_prior=ST.steps_to_beats(clean_prior,pos,rest_of,_prop_for,occ,max_total=10.0)
-                if ep25_chase and l.get("running_dialogue") is True:
-                    if set(cast)!={"bayu","suzuki"} or len([b for b in staged_prior if b[0]=="run"])!=2 or not staged_prior or staged_prior[-1][0]!="wait":
+                if ep25_chase and (l.get("running_dialogue") is True or l.get("walking_dialogue") is True):
+                    movement="run" if l.get("running_dialogue") else "walk"
+                    if set(cast)!={"bayu","suzuki"} or len([b for b in staged_prior if b[0]==movement])!=2 or not staged_prior or staged_prior[-1][0]!="wait":
                         raise ValueError("Ep25 moving dialogue requires a two-character running stage")
                     # Run is nonblocking; the next say overlaps its first seconds.
                     # The scene finishes only after the movement duration, not mid-step.
@@ -456,7 +458,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if "act" in l and sc["set"] not in CABIN_SETS:   # BT-49: activity starts/stops with this line
                 beats.append(("set", c, {"act": l["act"] or None}))
             beats.append(("say", c, l["text"], o))
-            if ep25_chase and l.get("running_dialogue") is True:
+            if ep25_chase and (l.get("running_dialogue") is True or l.get("walking_dialogue") is True):
                 beats.append(("wait", min(1.2,float(run_duration))))
             rest = REST.get(c, "idle")
             beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
@@ -622,7 +624,11 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc.get("world"):
             scn["world"]=MW.validate_scene(sc)
         scn["source_scene"] = si
+        if group_approach: scn["hospital_follow_group"]=True
+        if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)
+        if ep25_chase and sc.get("entry_door_transition") is True:
+            scenes.append(dict(kind="card",style="black",bg=sc["set"],dur=.78,text="",sfx="hall_door_open_recorded"))
         for tr in travel:
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
         if si == 0 and cold and not sc.get("side_hall"):

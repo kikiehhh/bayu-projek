@@ -1,6 +1,6 @@
 {
   "id": "ep25",
-  "status": "held",
+  "status": "draft",
   "author": "Naskah produksi",
   "title": "KETUK BALIK DI PINTU BINTANG",
   "yt_title": "Ketuk Balik Di Pintu Bintang | Bayu Vlog Eps. 23",
@@ -192,7 +192,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Suara perempuan melengking dahulu. Kunti tampak di kanan; Bayu dan Suzuki berbalik dan lari mundur hingga meja world8100/8590.",
+      "action": "Suara perempuan melengking dahulu. Bayangan halus seperti hantu Wi-Fi, Kuntilanak tampak perlahan di depan kanan; keduanya menyorot ke kanan lalu berbalik lari kiri, menjauh hingga meja world8100/8590.",
       "lines": [
         {
           "who": "bayu",
@@ -217,7 +217,7 @@
         },
         {
           "who": "suzuki",
-          "text": "Ssst, Cong. Itu... itu di depan!",
+          "text": "Ssst, Cong. Coba sorot ke depan.",
           "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
           "gesture": "explain",
           "emo": "scared",
@@ -229,7 +229,7 @@
         {
           "who": "kunti",
           "text": "Hihihihihi... mau ke mana?",
-          "dir": "Perempuan Indonesia melengking menyeramkan, mengejek dengan tawa jahat yang hidup, seperti hantu yang sengaja menakuti. Pertanyaan tajam dan jelas, bukan marah-marah; jangan tambah kata.",
+          "dir": "Suara perempuan hantu melengking, serak halus, tawa panjang dingin dan bisikan tajam, gema samar; ucapan bahasa Indonesia jelas, bukan suara manusia normal, jangan tambah kata.",
           "gesture": "idle",
           "emo": "smug",
           "sfx": "",
@@ -247,6 +247,10 @@
               "side": "front",
               "x0": 430,
               "x1": 430
+            },
+            {
+              "do": "wait",
+              "dur": 0.65
             }
           ]
         },
@@ -316,15 +320,15 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Jongkok di belakang meja, napas dan senter mengarah bawah; Kunti melintas jauh. Berdiri setelah aman.",
+      "action": "Jongkok di balik meja logam yang tetap di foreground, kedua senter mati; Kuntilanak jalan pelan melintas kanan, mereka berbisik; keluar lewat sisi meja setelah aman.",
       "lines": [
         {
           "who": "bayu",
           "text": "Mas... dia masih di situ nggak?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Jakarta natural, takut tertahan; tarik napas pendek, tanya pelan tapi jelas, nada cemas naik pada 'masih",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
-          "sfx": "",
+          "sfx": "phone_off",
           "enter": false,
           "exit": false,
           "cam": "wide",
@@ -356,7 +360,7 @@
         {
           "who": "suzuki",
           "text": "Pelan, Cong. Engkok cek dulu.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -367,7 +371,7 @@
         {
           "who": "bayu",
           "text": "Anjir, lutut gue lemes banget.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -378,7 +382,7 @@
         {
           "who": "suzuki",
           "text": "Engkok juga, Cong. Jangan ngintip tinggi-tinggi!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -389,7 +393,7 @@
         {
           "who": "bayu",
           "text": "Udah lewat kayaknya, Mas.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -400,7 +404,7 @@
         {
           "who": "suzuki",
           "text": "Tunggu... Nah, aman. Ayo, tapi jangan berisik.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -411,7 +415,7 @@
         {
           "who": "bayu",
           "text": "Mas, gue di belakang ya. Jangan ninggalin gue.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -511,23 +515,36 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Jalan nyata segmen 2/7 dari world9230 menuju 10360; properti tetap, kamera mengikuti.",
-      "kind": "silent",
-      "steps": [
+      "action": "Jalan nyata segmen 2/7 dari world9230 menuju 10360; properti tetap, kamera mengikuti. Mereka berbisik sambil berjalan; tidak berhenti.",
+      "kind": "scene",
+      "lines": [
         {
-          "do": "walk_pair",
           "who": "bayu",
-          "with": [
-            "suzuki"
-          ],
-          "direction": "right",
-          "distance": 530,
-          "dur": 5,
+          "text": "Mas, tadi gue hampir nggak bisa napas.",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
+          "gesture": "explain",
           "emo": "worried",
-          "sfx": ""
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "walking_dialogue": true,
+          "before": [
+            {
+              "do": "walk_pair",
+              "who": "bayu",
+              "with": [
+                "suzuki"
+              ],
+              "direction": "right",
+              "distance": 530,
+              "dur": 5,
+              "emo": "worried",
+              "sfx": ""
+            }
+          ]
         }
-      ],
-      "lines": []
+      ]
     },
     {
       "set": "rs_lorong",
@@ -558,23 +575,36 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Jalan nyata segmen 3/7 dari world10360 menuju 11490; properti tetap, kamera mengikuti.",
-      "kind": "silent",
-      "steps": [
+      "action": "Jalan nyata segmen 3/7 dari world10360 menuju 11490; properti tetap, kamera mengikuti. Mereka berbisik sambil berjalan; tidak berhenti.",
+      "kind": "scene",
+      "lines": [
         {
-          "do": "walk_pair",
-          "who": "bayu",
-          "with": [
-            "suzuki"
-          ],
-          "direction": "right",
-          "distance": 530,
-          "dur": 5,
+          "who": "suzuki",
+          "text": "Ssst, Cong. Pelan-pelan. Takut dia balik.",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
+          "gesture": "explain",
           "emo": "worried",
-          "sfx": ""
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "walking_dialogue": true,
+          "before": [
+            {
+              "do": "walk_pair",
+              "who": "bayu",
+              "with": [
+                "suzuki"
+              ],
+              "direction": "right",
+              "distance": 530,
+              "dur": 5,
+              "emo": "worried",
+              "sfx": ""
+            }
+          ]
         }
-      ],
-      "lines": []
+      ]
     },
     {
       "set": "rs_lorong",
@@ -652,23 +682,36 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Jalan nyata segmen 5/7 dari world12620 menuju 13750; properti tetap, kamera mengikuti.",
-      "kind": "silent",
-      "steps": [
+      "action": "Jalan nyata segmen 5/7 dari world12620 menuju 13750; properti tetap, kamera mengikuti. Mereka berbisik sambil berjalan; tidak berhenti.",
+      "kind": "scene",
+      "lines": [
         {
-          "do": "walk_pair",
           "who": "bayu",
-          "with": [
-            "suzuki"
-          ],
-          "direction": "right",
-          "distance": 530,
-          "dur": 5,
+          "text": "Mas, ujung lorongnya masih jauh, ya?",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
+          "gesture": "explain",
           "emo": "worried",
-          "sfx": ""
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "walking_dialogue": true,
+          "before": [
+            {
+              "do": "walk_pair",
+              "who": "bayu",
+              "with": [
+                "suzuki"
+              ],
+              "direction": "right",
+              "distance": 530,
+              "dur": 5,
+              "emo": "worried",
+              "sfx": ""
+            }
+          ]
         }
-      ],
-      "lines": []
+      ]
     },
     {
       "set": "rs_lorong",
@@ -699,23 +742,36 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Jalan nyata segmen 6/7 dari world13750 menuju 14880; properti tetap, kamera mengikuti.",
-      "kind": "silent",
-      "steps": [
+      "action": "Jalan nyata segmen 6/7 dari world13750 menuju 14880; properti tetap, kamera mengikuti. Mereka berbisik sambil berjalan; tidak berhenti.",
+      "kind": "scene",
+      "lines": [
         {
-          "do": "walk_pair",
-          "who": "bayu",
-          "with": [
-            "suzuki"
-          ],
-          "direction": "right",
-          "distance": 530,
-          "dur": 5,
+          "who": "suzuki",
+          "text": "Masih, Cong. Ayo, deket sama engkok.",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
+          "gesture": "explain",
           "emo": "worried",
-          "sfx": ""
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "walking_dialogue": true,
+          "before": [
+            {
+              "do": "walk_pair",
+              "who": "bayu",
+              "with": [
+                "suzuki"
+              ],
+              "direction": "right",
+              "distance": 530,
+              "dur": 5,
+              "emo": "worried",
+              "sfx": ""
+            }
+          ]
         }
-      ],
-      "lines": []
+      ]
     },
     {
       "set": "rs_lorong",
@@ -791,7 +847,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Meter 40: kedua senter gagal dua kali, mati saat pemeriksaan, nyala pada ketiga; Sundel muncul dari belakang, dialog seram dan reaksi.",
+      "action": "Meter 40: kedua senter gagal dua kali, mati saat pemeriksaan, nyala pada ketiga; Sundel muncul dari belakang, dialog seram dan reaksi. Setelah senter kembali menyala, sorot belakang dulu sampai Sundel kelihatan; baru dia bicara dan mereka panik.",
       "lines": [
         {
           "who": "bayu",
@@ -883,7 +939,7 @@
         {
           "who": "sundel_voice",
           "text": "Ngapain kalian di sini?!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara perempuan Indonesia tajam, sedikit melengking dan mengancam, bukan robot. Artikulasikan kata dan j",
+          "dir": "Suara perempuan hantu sangat menyeramkan, serak berat dengan melengking tajam di ujung, desis dan napas dingin; tetap jelas mengucapkan teks Indonesia persis, bukan teriakan manusia normal.",
           "gesture": "idle",
           "emo": "angry",
           "sfx": "",
@@ -901,6 +957,10 @@
               "side": "behind",
               "x0": 430,
               "x1": 430
+            },
+            {
+              "do": "wait",
+              "dur": 0.8
             }
           ]
         },
@@ -957,7 +1017,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Kejaran pertama segmen 1/4; Bayu/Suzuki lari kanan world16010→17140, Sundel tertinggal dengan jarak 430→560.",
+      "action": "Kejaran pertama segmen 1/4; Bayu/Suzuki lari kanan world16010→17140, Sundel tertinggal dengan jarak 430→560. Sundel tetap bergerak, jarak makin jauh dan keluar dari tepi kamera secara bertahap, bukan menghilang.",
       "lines": [
         {
           "who": "bayu",
@@ -974,7 +1034,7 @@
             {
               "do": "fx",
               "kind": "chase",
-              "dur": 3,
+              "dur": 6,
               "wait": false,
               "ghost": "sundel_bolong_merah",
               "side": "behind",
@@ -1026,7 +1086,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Kejaran pertama segmen 2/4; Bayu/Suzuki lari kanan world17140→18270, Sundel tertinggal dengan jarak 560→720.",
+      "action": "Kejaran pertama segmen 2/4; Bayu/Suzuki lari kanan world17140→18270, Sundel tertinggal dengan jarak 560→720. Sundel tetap bergerak, jarak makin jauh dan keluar dari tepi kamera secara bertahap, bukan menghilang.",
       "lines": [
         {
           "who": "suzuki",
@@ -1043,7 +1103,7 @@
             {
               "do": "fx",
               "kind": "chase",
-              "dur": 3,
+              "dur": 6,
               "wait": false,
               "ghost": "sundel_bolong_merah",
               "side": "behind",
@@ -1095,7 +1155,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Kejaran pertama segmen 3/4; Bayu/Suzuki lari kanan world18270→19400, Sundel tertinggal dengan jarak 720→950.",
+      "action": "Kejaran pertama segmen 3/4; Bayu/Suzuki lari kanan world18270→19400, Sundel tertinggal dengan jarak 720→950. Sundel tetap bergerak, jarak makin jauh dan keluar dari tepi kamera secara bertahap, bukan menghilang.",
       "lines": [
         {
           "who": "bayu",
@@ -1112,7 +1172,7 @@
             {
               "do": "fx",
               "kind": "chase",
-              "dur": 3,
+              "dur": 6,
               "wait": false,
               "ghost": "sundel_bolong_merah",
               "side": "behind",
@@ -1164,7 +1224,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Kejaran pertama segmen 4/4; Bayu/Suzuki lari kanan world19400→20530, Sundel tertinggal dengan jarak 950→1450.",
+      "action": "Kejaran pertama segmen 4/4; Bayu/Suzuki lari kanan world19400→20530, Sundel tertinggal dengan jarak 950→1450. Sundel tetap bergerak, jarak makin jauh dan keluar dari tepi kamera secara bertahap, bukan menghilang.",
       "lines": [
         {
           "who": "suzuki",
@@ -1181,7 +1241,7 @@
             {
               "do": "fx",
               "kind": "chase",
-              "dur": 3,
+              "dur": 6,
               "wait": false,
               "ghost": "sundel_bolong_merah",
               "side": "behind",
@@ -1231,12 +1291,12 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Meter 60; senter flicker mati lalu nyala, Sundel mendadak memotong di depan. Keduanya berbalik.",
+      "action": "Meter 60; senter flicker mati lalu nyala, Sundel mendadak memotong di depan. Keduanya berbalik. Saat kembali menyala, sorot depan dulu, baru bereaksi.",
       "lines": [
         {
           "who": "sundel_voice",
           "text": "Mau kabur ke mana?!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara perempuan Indonesia tajam, sedikit melengking dan mengancam, bukan robot. Artikulasikan kata dan j",
+          "dir": "Suara perempuan hantu sangat menyeramkan, serak berat dengan melengking tajam di ujung, desis dan napas dingin; tetap jelas mengucapkan teks Indonesia persis, bukan teriakan manusia normal.",
           "gesture": "idle",
           "emo": "angry",
           "sfx": "",
@@ -1261,7 +1321,12 @@
               "ghost": "sundel_bolong_merah",
               "side": "front",
               "x0": 430,
-              "x1": 430
+              "x1": 430,
+              "sfx": "ghost_reveal"
+            },
+            {
+              "do": "wait",
+              "dur": 0.8
             }
           ]
         },
@@ -1375,7 +1440,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Lari balik menuju meja m40; lampu flicker, Sundel memotong jalan; Bayu melihat celah sembunyi.",
+      "action": "Lari balik menuju meja m40; kedip senter, Sundel muncul kembali di kanan BELAKANG mereka setelah berbalik. Mereka tetap kabur ke kiri menjauh menuju tempat sembunyi.",
       "lines": [
         {
           "who": "bayu",
@@ -1402,7 +1467,7 @@
               "dur": 3,
               "wait": false,
               "ghost": "sundel_bolong_merah",
-              "side": "front",
+              "side": "behind",
               "x0": 600,
               "x1": 430
             },
@@ -1449,15 +1514,15 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "M40: dua tokoh benar-benar jongkok dan bersuara ngos-ngosan. Sundel mendekat dari sisi meja, berkata Ketemu; mereka berdiri dan kabur.",
+      "action": "M40: jongkok di balik meja foreground, senter mati; berbicara berbisik. Sundel mendekat dari sebelah kiri dan berkata Ketemu; baru mereka panik, berdiri dan lari lewat sisi meja.",
       "lines": [
         {
           "who": "suzuki",
           "text": "Aduh, Cong... kok dia bisa pindah-pindah gitu?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
-          "sfx": "",
+          "sfx": "phone_off",
           "enter": false,
           "exit": false,
           "cam": "wide",
@@ -1479,7 +1544,7 @@
         {
           "who": "bayu",
           "text": "Gue nggak ngerti, Mas. Jangan bunyi dulu.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1489,8 +1554,8 @@
         },
         {
           "who": "suzuki",
-          "text": "Senterin bawah aja, Cong.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas,",
+          "text": "Jangan nyalain senter dulu, Cong.",
+          "dir": "Bisik-bisik pelan dan tertahan, logat Madura natural seperti teman; ucap Cong seperti coba, vokal O, akhir NG. Ambil napas pendek, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1501,7 +1566,7 @@
         {
           "who": "bayu",
           "text": "Kalau dia nemuin kita gimana?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik pelan, napas pendek tertahan, Jakarta santai seperti teman; artikulasi tetap jelas, jeda wajar, persis teks.",
           "gesture": "explain",
           "emo": "scared",
           "sfx": "",
@@ -1512,7 +1577,7 @@
         {
           "who": "sundel_voice",
           "text": "Ketemu!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Suara perempuan Indonesia tajam, sedikit melengking dan mengancam, bukan robot. Artikulasikan kata dan j",
+          "dir": "Suara perempuan hantu sangat menyeramkan, serak berat dengan melengking tajam di ujung, desis dan napas dingin; tetap jelas mengucapkan teks Indonesia persis, bukan teriakan manusia normal.",
           "gesture": "idle",
           "emo": "angry",
           "sfx": "",
@@ -1527,7 +1592,7 @@
               "dur": 7,
               "wait": false,
               "ghost": "sundel_bolong_merah",
-              "side": "front",
+              "side": "behind",
               "x0": 430,
               "x1": 430
             }
@@ -1858,7 +1923,7 @@
         "map": "hospital",
         "location": "west_chase",
         "offset": 26710,
-        "end_offset": 28440,
+        "end_offset": 27910,
         "follow": "bayu"
       },
       "pos": {
@@ -1867,7 +1932,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Sprint final segmen 6/6 world27310→29570; plang gudang dan pintu bintang makin dekat.",
+      "action": "Sprint final sampai pintu akses lorong sebelum gudang bintang: Bayu world27310→29040, Suzuki→29530; berhenti di kedua sisi pintu akses, pintu terbuka.",
       "lines": [
         {
           "who": "suzuki",
@@ -1893,7 +1958,59 @@
               "emo": "scared",
               "sfx": "run_steps"
             }
+          ],
+          "after": [
+            {
+              "do": "wait",
+              "dur": 0.9
+            }
           ]
+        }
+      ],
+      "entry_door_transition": true
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "west_chase",
+        "offset": 28440
+      },
+      "pos": {
+        "bayu": 600,
+        "suzuki": 1090
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "action": "Sesudah layar hitam dan suara pintu, mereka berada di lorong akses kosong. Bayu/Suzuki berlari ke kanan satu jarak pendek, world29040→29570, Suzuki29530→30060, baru mendekati teman-teman.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "with": [
+            "suzuki"
+          ],
+          "direction": "right",
+          "distance": 530,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
         }
       ]
     },
@@ -1979,9 +2096,69 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Pertemuan langsung di pintu gudang bintang biru, world Bayu29570 Suzuki30060, Iqbal/Nicol/Ara dari sisi timur. Kelima terlihat; berhenti dan ngos-ngosan.",
+      "action": "Sesudah melewati pintu akses dan berlari pendek, kedua kelompok baru saling sorot di lorong dekat pintu gudang bintang biru; sama-sama kaget, kemudian mengenali teman; semua berhenti ngos-ngosan. Bayu salah mengira Ara hantu pengejar di belakang Nicol, menunjuk dengan panik; Nicol langsung menenangkan dan mengenalkan Ara.",
       "ara_without_doll": true,
       "lines": [
+        {
+          "who": "suzuki",
+          "text": "Astagfirullah! Siapa itu, Bay?!",
+          "dir": "Logat Madura natural. Terkejut, napas masih cepat, spontan, ucap persis teks.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "react",
+              "who": "suzuki",
+              "emo": "scared",
+              "gesture": "shock",
+              "dur": 0.4
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Ya Allah, Bang! Ada orang!",
+          "dir": "Terkejut spontan, Jakarta akrab, napas pendek, bukan membaca.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "react",
+              "who": "iqbal",
+              "emo": "scared",
+              "gesture": "shock",
+              "dur": 0.4
+            }
+          ]
+        },
+        {
+          "who": "nicol",
+          "text": "Eh, tunggu! Itu Bayu sama Mas Suzuki, Bal!",
+          "dir": "Natural, mulanya kaget lalu sadar mengenali teman; tetap jelas, persis teks.",
+          "gesture": "shock",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "before": [
+            {
+              "do": "react",
+              "who": "nicol",
+              "emo": "scared",
+              "gesture": "shock",
+              "dur": 0.4
+            }
+          ]
+        },
         {
           "who": "iqbal",
           "text": "BAY?! MAS SUZUKI?!",
@@ -2050,9 +2227,9 @@
         },
         {
           "who": "bayu",
-          "text": "Eh... itu anak siapa?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
-          "gesture": "explain",
+          "text": "Bal, awas! Ada hantu di belakang lo!",
+          "dir": "Kaget spontan dan panik, Jakarta akrab, menuding arah Ara; tetap jelas, persis teks.",
+          "gesture": "shock",
           "emo": "scared",
           "sfx": "",
           "enter": false,
@@ -2061,8 +2238,8 @@
         },
         {
           "who": "nicol",
-          "text": "Ini Ara. Dia yang bantuin kami cari jalan ke sini.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "text": "Eh, tenang, Bay! Ini Ara. Dia yang bantuin kami cari jalan ke sini.",
+          "dir": "Nada teman yang menenangkan Bayu, spontan dan natural; ucap persis teks, beri jeda setelah Bay.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2108,7 +2285,7 @@
       "reunion_match": {
         "landmark": "bintang",
         "floor": 2,
-        "continuity": "Satu pintu gudang dari dua cabang; sesuai penutup Nicol 7",
+        "continuity": "Satu pintu gudang dari dua cabang; Bayu masuk pintu akses barat lebih dulu dan berlari pendek sebelum pertemuan di tanda bintang; cocokkan Nicol8",
         "style": "Bidikan lebar, lima tokoh; Ara setinggi pinggang tanpa boneka."
       }
     },
@@ -2146,7 +2323,7 @@
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Pintu gudang dengan bintang biru dibuka sedikit pada engsel asli. Ara menunjuk boneka, Iqbal melihat sepatu dari ambang; semua tetap bersama.",
+      "action": "Pintu gudang dengan bintang biru dibuka pada engsel asli, semua masuk dan berkumpul. Belum terlihat sepatu atau penjaga dari ambang.",
       "ara_without_doll": true,
       "lines": [
         {
@@ -2174,100 +2351,193 @@
               "wait": true,
               "label": "master:morgue_store",
               "who": "iqbal",
-              "sfx": "hall_door_open_recorded"
+              "sfx": ""
             }
           ]
-        },
-        {
-          "who": "ara_hantu",
-          "text": "Kak... itu di situ boneka Ara. Ara takut ambil sendiri.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, masih sedikit takut dan sesenggukan; jeda napas pendek di titik tiga. Bukan berteriak",
-          "gesture": "idle",
-          "emo": "sad",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "nicol",
-          "text": "Yang mana, Dek?",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "ara_hantu",
-          "text": "Yang cokelat, Kak. Ada pita ungu.",
-          "dir": "Anak kecil lembut, sedih dan berharap. Ucap dua kalimat utuh, jeda wajar di titik, nada hidup saat menjelaskan warna dan pita.",
-          "gesture": "idle",
-          "emo": "sad",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "nicol",
-          "text": "Iya, nanti kita ambilin. Kamu deket Kak Nicol aja, ya.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "iqbal",
-          "text": "Bang... bentar. Itu kayak sepatu di lantai.",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "bayu",
-          "text": "Itu sepatu Udin, Bal! Yang kiri!",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "ara_hantu",
-          "text": "Ara tadi denger suara Kak Udin dari situ.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, suara sedikit bergetar karena takut dan sedih. Tekankan 'Kak Udin', nada naik lalu tu",
-          "gesture": "idle",
-          "emo": "sad",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
-        },
-        {
-          "who": "suzuki",
-          "text": "Jangan masuk dulu, Cong. Engkok lihat ada sesuatu.",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
-          "gesture": "explain",
-          "emo": "worried",
-          "sfx": "",
-          "enter": false,
-          "exit": false,
-          "cam": "wide"
         }
       ],
-      "iqbal_wide_torch": true
+      "iqbal_wide_torch": true,
+      "entry_door_transition": true
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 400,
+        "end_offset": 1116,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Kelima masuk sisi baru, berkumpul dan berjalan hati-hati 1066px di lorong akses gudang, pintu tetap di belakang.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 350,
+          "dur": 4.3,
+          "emo": "scared",
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 1466,
+        "end_offset": 2183,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Terus berjalan 1067px, mereka lewat perabot yang sama. Senter menyapu ujung lorong.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 350,
+          "dur": 4.3,
+          "emo": "scared",
+          "sfx": ""
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 2533,
+        "end_offset": 3250,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Berjalan 1067px menuju ujung lorong. Total 3200px / 10 meter dari pintu masuk; loker dan penjaga masih di depan.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "walk_pair",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 350,
+          "dur": 4.3,
+          "emo": "scared",
+          "sfx": ""
+        }
+      ]
     },
     {
       "kind": "silent",
@@ -2301,10 +2571,11 @@
             "iqbal"
           ],
           "rescue_group": true,
-          "silent_reveal": true
+          "silent_reveal": true,
+          "pocong_hop_exit": true
         }
       ],
-      "action": "Iqbal mengintip dari ambang; suara dahulu, tiga penjaga menoleh; Pocong lenyap misterius. Sepatu kiri dan boneka tampak dekat loker, Udin masih tersembunyi.",
+      "action": "Cutaway pandangan Iqbal dari ujung lorong, masih jauh dari sepatu dan loker: tiga penjaga terlihat setelah suara, Pocong melompat ke kanan sampai keluar layar; dua hantu tetap berjaga. Sepatu kiri Udin/boneka tampak jauh; belum ada yang mendekat.",
       "review_wide_camera": true,
       "arc_blackout": true,
       "outage_lights": {
@@ -2312,46 +2583,224 @@
       },
       "face_rest": "scared",
       "pos": {
-        "iqbal": 440
+        "iqbal": 160
       },
       "iqbal_wide_torch": true,
       "world": {
         "map": "hospital",
         "location": "morgue_store"
       },
-      "review_note": "Suara dulu, wujud kemudian. Pastikan tiga hantu dewasa tampak jelas dan beda kostum; Iqbal benar-benar bereaksi; Pocong hilang hanya setelah terlihat. Dua penjaga tetap di loker.",
+      "review_note": "Suara dulu, wujud kemudian. Pastikan tiga hantu dewasa tampak jelas dan beda kostum; Iqbal benar-benar bereaksi; Pocong terlihat dulu lalu lompat berulang ke kanan sampai keluar layar, tidak fade atau teleport. Dua penjaga tetap di loker.",
       "rescue_doll_outside": true,
       "horror_v8_visuals": true,
       "run_continuation": true
     },
     {
-      "set": "loker_rs",
+      "set": "rs_lorong",
       "card": "",
       "time": "night",
       "cast": [
         "bayu",
         "suzuki",
+        "nicol",
         "iqbal",
-        "nicol"
+        "ara_hantu"
       ],
       "horror_audio": true,
       "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 3250,
+        "end_offset": 2550,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 580,
+        "suzuki": 960,
+        "nicol": 1340,
+        "iqbal": 1720,
+        "ara_hantu": 2100
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Semua panik melihat tiga hantu di depan dan lari ke kiri menjauh dari gudang sejauh sekitar tiga meter.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "direction": "left",
+          "distance": 350,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 2200,
+        "end_offset": 1500,
+        "follow": "bayu"
+      },
+      "pos": {
+        "bayu": 580,
+        "suzuki": 960,
+        "nicol": 1340,
+        "iqbal": 1720,
+        "ara_hantu": 2100
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Lari kiri lagi hingga lemari panjang foreground; semua berlindung di belakang lemari, senter mati.",
+      "lines": [],
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "ara_hantu"
+          ],
+          "direction": "left",
+          "distance": 350,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 1500
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Semua sembunyi di balik lemari panjang jauh dari loker; senter OFF, tidak terlihat penjaga. Mereka berbisik soal tiga hantu dan Pocong yang melompat keluar.",
       "lines": [
         {
           "who": "iqbal",
           "text": "Bang... tiga, Bang!",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
-          "sfx": "",
+          "sfx": "phone_off",
           "enter": false,
           "exit": false,
-          "cam": "wide"
+          "cam": "wide",
+          "before": [
+            {
+              "do": "sit",
+              "who": "bayu",
+              "dur": 0.25,
+              "emo": "scared"
+            },
+            {
+              "do": "sit",
+              "who": "suzuki",
+              "dur": 0.25,
+              "emo": "scared"
+            },
+            {
+              "do": "sit",
+              "who": "nicol",
+              "dur": 0.25,
+              "emo": "scared"
+            },
+            {
+              "do": "sit",
+              "who": "iqbal",
+              "dur": 0.25,
+              "emo": "scared"
+            },
+            {
+              "do": "sit",
+              "who": "ara_hantu",
+              "dur": 0.25,
+              "emo": "scared"
+            }
+          ]
         },
         {
           "who": "nicol",
           "text": "Ssst. Jangan berisik, Bal.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2362,7 +2811,7 @@
         {
           "who": "bayu",
           "text": "Mas, yang baju merah itu tadi yang ngejar kita.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2373,7 +2822,7 @@
         {
           "who": "suzuki",
           "text": "Eh, Cong. Pocongnya ke mana?",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2384,7 +2833,7 @@
         {
           "who": "iqbal",
           "text": "Tadi ada tiga, sekarang tinggal dua.",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2395,7 +2844,7 @@
         {
           "who": "nicol",
           "text": "Mundur dulu. Jangan sampai mereka lihat kita.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2404,47 +2853,189 @@
           "cam": "wide"
         }
       ],
-      "rescue_shoe_outside": true,
-      "action": "Keempatnya mengintip di sisi terlindung lemari, bisik saat melihat tiga penjaga; Pocong sudah lenyap, dua penjaga tetap di dekat loker.",
-      "arc_blackout": true,
-      "outage_lights": {
-        "iqbal": "torch",
-        "suzuki": "torch",
-        "bayu": "phone"
-      },
-      "iqbal_wide_torch": true,
-      "review_wide_camera": true,
-      "reunion_match": {
-        "landmark": "bintang",
-        "floor": 2,
-        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai alihkan perhatian di Bayu24.",
-        "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
-      },
-      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
-      "world": {
-        "map": "hospital",
-        "location": "morgue_store"
-      },
-      "rescue_doll_outside": true,
-      "run_continuation": true
+      "hide_all_torches": true,
+      "sit": []
     },
     {
-      "set": "loker_rs",
+      "set": "rs_lorong",
       "card": "",
       "time": "night",
       "cast": [
         "bayu",
         "suzuki",
+        "nicol",
         "iqbal",
-        "nicol"
+        "ara_hantu"
       ],
       "horror_audio": true,
       "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 1500
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Masih di balik lemari, mereka ingat apa yang baru dilihat: sepatu kiri Udin dan boneka cokelat pita ungu. Ara takut; belum ada pengambilan.",
+      "lines": [
+        {
+          "who": "ara_hantu",
+          "text": "Kak... itu di situ boneka Ara. Ara takut ambil sendiri.",
+          "dir": "Suara anak kecil takut, berbisik dan gemetar, tertahan, napas pendek, teks persis.",
+          "gesture": "idle",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "nicol",
+          "text": "Yang mana, Dek?",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Y-yang cokelat, Kak... ada pita ungu.",
+          "dir": "Suara anak kecil masih takut dan gemetar seperti dialog sebelumnya, tersendat ringan di awal, sesengguk tertahan, ambil napas pada titik tiga, pelan tetapi jelas. Jangan berubah ceria. Ucap teks persis.",
+          "gesture": "idle",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "nicol",
+          "text": "Iya, nanti kita ambilin. Kamu deket Kak Nicol aja, ya.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "iqbal",
+          "text": "Bang... bentar. Itu kayak sepatu di lantai.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "bayu",
+          "text": "Itu sepatu Udin, Bal! Yang kiri!",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ara tadi denger suara Kak Udin dari situ.",
+          "dir": "Suara anak kecil takut, berbisik dan gemetar, tertahan, napas pendek, teks persis.",
+          "gesture": "idle",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Jangan maju dulu, Cong. Engkok lihat ada yang jaga.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        }
+      ],
+      "hide_all_torches": true,
+      "sit": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ]
+    },
+    {
+      "set": "rs_lorong",
+      "card": "",
+      "time": "night",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ],
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
+        "iqbal": "torch"
+      },
+      "face_rest": "worried",
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 1500
+      },
+      "pos": {
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
+      },
+      "review_wide_camera": true,
+      "run_continuation": true,
+      "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Bersembunyi di lemari yang sama. Suzuki mengangkat satu sisi headset sendiri, musik DJ terdengar keras 1,2 detik, lalu ditutup rapat; Iqbal membisikkan strategi dua tim.",
       "lines": [
         {
           "who": "bayu",
           "text": "Bal, kita harus ambil Udin. Itu sepatu dia.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2455,7 +3046,7 @@
         {
           "who": "suzuki",
           "text": "Iya, Cong. Tapi dua hantu itu masih jagain lokernya.",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2466,7 +3057,7 @@
         {
           "who": "iqbal",
           "text": "Gue ada ide. Mas Suzuki, headset-nya masih nyala nggak?",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2476,8 +3067,8 @@
         },
         {
           "who": "suzuki",
-          "text": "Masih, Cong. Kenapa?",
-          "dir": "Logat Madura natural, santai seperti teman. Ucap Cong dengan bunyi C seperti kata 'coba', vokal O jelas, akhir NG; bukan Dung. Berhenti wajar pada koma/titik, persis teks.",
+          "text": "Masih dong, Cong. Dari tadi nggak pernah mati. Engkok lari-lari sambil dengerin musik ini.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2487,8 +3078,56 @@
         },
         {
           "who": "iqbal",
+          "text": "Masa iya, Mas?",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide"
+        },
+        {
+          "who": "suzuki",
+          "text": "Iya, nih. Dengerin bentar, Cong.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "cam": "wide",
+          "after": [
+            {
+              "do": "fx",
+              "kind": "headset_demo",
+              "who": "suzuki",
+              "dur": 2.2,
+              "wait": false
+            },
+            {
+              "do": "wait",
+              "dur": 0.32
+            },
+            {
+              "do": "music",
+              "track": "dj_funkot_ugal",
+              "gain": 1.15,
+              "mode": "once",
+              "dur": 1.2,
+              "offset": 8,
+              "wait": true
+            },
+            {
+              "do": "wait",
+              "dur": 0.48
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
           "text": "Bisa besarin musiknya? Lo sama Bayu bikin mereka ngejar kalian. Pas udah jauh, gue sama Bang Nicol buka lokernya.",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2499,7 +3138,7 @@
         {
           "who": "bayu",
           "text": "Lah, gue jadi umpan lagi?!",
-          "dir": "Terkejut dan tidak percaya, langsung protes dengan intonasi naik pada 'umpan lagi?!'. Spontan seperti teman ngobrol, bukan membaca. Ucap jelas sampai selesai.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "shock",
           "sfx": "",
@@ -2510,7 +3149,7 @@
         {
           "who": "suzuki",
           "text": "Tenang, Cong. Engkok sama bâ'na. Lari bareng.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Meyakinkan Bayu dengan nada hangat tapi masih waspada, logat Madura natural. Tekankan Cong dan lari bare",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2521,7 +3160,7 @@
         {
           "who": "bayu",
           "text": "Awas aja kalau Mas ninggalin gue lagi.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Cemas tapi sedikit sewot, bercanda karena takut ditinggal lagi. Naikkan intonasi pada Awas, lalu mengelu",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2532,7 +3171,7 @@
         {
           "who": "nicol",
           "text": "Bal, begitu suaranya udah jauh, baru kita masuk.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2543,7 +3182,7 @@
         {
           "who": "iqbal",
           "text": "Oke, Bang. Kita ambil Udin sama bonekanya Ara.",
-          "dir": "Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, jangan tambah kata.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2552,35 +3191,22 @@
           "cam": "wide"
         }
       ],
-      "rescue_shoe_outside": true,
-      "action": "Keempatnya mundur ke sisi lemari. Iqbal usulkan headset Suzuki sebagai umpan; Udin dan boneka belum diambil.",
-      "arc_blackout": true,
-      "outage_lights": {
-        "iqbal": "torch",
-        "suzuki": "torch",
-        "bayu": "phone"
-      },
-      "iqbal_wide_torch": true,
-      "review_wide_camera": true,
-      "reunion_match": {
-        "landmark": "bintang",
-        "floor": 2,
-        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai alihkan perhatian di Bayu24.",
-        "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
-      },
-      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
-      "world": {
-        "map": "hospital",
-        "location": "morgue_store"
-      },
-      "rescue_doll_outside": true,
-      "run_continuation": true
+      "hide_all_torches": true,
+      "sit": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ]
     },
     {
       "set": "rs_lorong",
       "card": "",
       "time": "night",
       "cast": [
+        "bayu",
+        "suzuki",
         "nicol",
         "iqbal",
         "ara_hantu"
@@ -2589,28 +3215,34 @@
       "mood": "tense",
       "arc_blackout": true,
       "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch",
         "iqbal": "torch"
       },
       "face_rest": "worried",
       "world": {
         "map": "hospital",
-        "location": "west_chase",
-        "offset": 29340
+        "location": "morgue_approach",
+        "offset": 1500
       },
       "pos": {
-        "nicol": 1050,
-        "iqbal": 1380,
-        "ara_hantu": 1710
+        "bayu": 230,
+        "suzuki": 610,
+        "nicol": 990,
+        "iqbal": 1370,
+        "ara_hantu": 1750
       },
       "review_wide_camera": true,
       "run_continuation": true,
-      "action": "Di dekat bintang biru yang sama, Nicol menenangkan Ara yang masih menunggu dan menjanjikan bonekanya; Iqbal tetap dekat dengan senter.",
       "ara_without_doll": true,
+      "iqbal_wide_torch": true,
+      "hospital_follow_group": true,
+      "action": "Di balik lemari, Ara tetap bersama tim Nicol-Iqbal, minta bonekanya. Rencana reuni nanti di balik pintu yang sama, lalu Ara tunjukkan jalan tembus timur. Udin dan boneka belum diambil.",
       "lines": [
         {
           "who": "ara_hantu",
           "text": "Kak... jangan lupa boneka Ara, ya.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Anak kecil lembut, masih sedikit takut dan sesenggukan; jeda napas pendek di titik tiga. Bukan berteriak",
+          "dir": "Suara anak kecil takut, berbisik dan gemetar, tertahan, napas pendek, teks persis.",
           "gesture": "idle",
           "emo": "sad",
           "sfx": "",
@@ -2621,34 +3253,18 @@
         {
           "who": "nicol",
           "text": "Iya, Dek. Nanti kita ambil.",
-          "dir": "Nicol lembut dan meyakinkan Ara, bicara seperti kakak kepada anak kecil. Pelan namun bersuara jelas, bukan berbisik, tidak panik. Ucap 'ambil' lengkap dan jelas.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
           "enter": false,
           "exit": false,
           "cam": "wide"
-        }
-      ],
-      "iqbal_wide_torch": true
-    },
-    {
-      "set": "loker_rs",
-      "card": "",
-      "time": "night",
-      "cast": [
-        "bayu",
-        "suzuki",
-        "iqbal",
-        "nicol"
-      ],
-      "horror_audio": true,
-      "mood": "tense",
-      "lines": [
+        },
         {
           "who": "suzuki",
-          "text": "Nanti ketemu di lobi, Cong. Kalau udah di luar, tunggu dekat angkot.",
-          "dir": "Logat Madura natural, cemas tapi sigap, tegas seperti memberi arahan teman. Cong: C seperti coba, O jelas, akhir NG; bukan Dung.",
+          "text": "Kalau udah dapet Udin, tunggu engkok sama Bayu di balik pintu tadi, Cong.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2658,8 +3274,8 @@
         },
         {
           "who": "nicol",
-          "text": "Ara tahu jalan balik. Kita lewat lorong timur, Bal.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Tenang dan akrab, suara natural, takut tertahan. Berhenti sejenak di tanda baca, ucap teks persis.",
+          "text": "Ara tahu jalan tembus ke lobi. Nanti kita lewat lorong timur, Bal.",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2670,7 +3286,7 @@
         {
           "who": "bayu",
           "text": "Oke. Hati-hati semuanya.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2681,7 +3297,7 @@
         {
           "who": "iqbal",
           "text": "Gue takut, Bay. Tapi kita nggak boleh pulang tanpa Udin.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Ngobrol Jakarta santai, penakut tapi perhatian. Berbisik cukup jelas ketika dekat penjaga; jeda wajar, j",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2692,7 +3308,7 @@
         {
           "who": "suzuki",
           "text": "Ayo, Cong. Siap?",
-          "dir": "Logat Madura natural, tegang dan sigap, singkat penuh energi; naikkan nada saat bertanya. Cong: C seperti coba, O jelas, akhir NG.",
+          "dir": "Bisik-bisik pelan tertahan, logat Madura natural; Cong diucap C seperti coba, vokal O, akhir NG. Jeda wajar, teks persis.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2703,7 +3319,7 @@
         {
           "who": "bayu",
           "text": "Din... tungguin kita, Bro.",
-          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, Obrolan Jakarta santai seperti teman dekat. Takut tertahan, kalimat biasa, jeda setelah koma/titik; ucap",
+          "dir": "Bisik-bisik dengan cemas seperti orang sembunyi, nada natural antar teman, jeda pendek, ucap persis teks.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -2712,29 +3328,14 @@
           "cam": "wide"
         }
       ],
-      "rescue_shoe_outside": true,
-      "action": "Keempatnya sepakat bertemu lobi/angkot; pembuka Bayu24 tetap world room x390/770/1150/1530. Ara menunggu dekat bintang; Udin/boneka belum diambil.",
-      "arc_blackout": true,
-      "outage_lights": {
-        "iqbal": "torch",
-        "suzuki": "torch",
-        "bayu": "phone"
-      },
-      "iqbal_wide_torch": true,
-      "review_wide_camera": true,
-      "reunion_match": {
-        "landmark": "bintang",
-        "floor": 2,
-        "continuity": "Keempatnya bertemu di sisi terlindung lemari, posisi Bayu dan Suzuki tetap x390/x770 sesuai pembuka Bayu24. Iqbal x1150, Nicol x1530, memakai empat slot asli yang sudah terkunci. Ara menunggu di tanda bintang luar shot tanpa boneka. Pocong Merah sudah lenyap; dua penjaga lain masih di area loker di luar pandangan langsung. Satu sepatu kiri dan boneka Ara tetap di tempatnya. Iqbal punya ide headset Suzuki untuk mengalihkan perhatian; semua menyepakati tugas, belum melakukan penyelamatan. Mulai alihkan perhatian di Bayu24.",
-        "style": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare."
-      },
-      "review_note": "Bidikan lebar, pertahankan sisi masuk dan pencahayaan senter; tanda tidak berpindah. Tidak perlu insert panjang atau jump scare.",
-      "world": {
-        "map": "hospital",
-        "location": "morgue_store"
-      },
-      "rescue_doll_outside": true,
-      "run_continuation": true
+      "hide_all_torches": true,
+      "sit": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "ara_hantu"
+      ]
     }
   ],
   "short": {
@@ -2744,11 +3345,5 @@
     "hook": "KOK DIA SUDAH ADA DI DEPAN?"
   },
   "thumb_layout": 0,
-  "owner_review_required": true,
-  "voice_missing": 0,
-  "voice_low_asr": [],
-  "held_reasons": [
-    "sc13 action_mismatch: The action direction specifies that Bayu and Suzuki are running right (world 18270 to 19400), but across all frames from 123.7s to 126.9s they are standing co",
-    "sc14 action_mismatch: Action/prop direction and fx specify running (lari kanan), but the characters Bayu and Suzuki are standing completely still across all frames without any disp"
-  ]
+  "owner_review_required": true
 }

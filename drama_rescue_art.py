@@ -186,7 +186,7 @@ def spirit(frame,variant,sx,sy,scale,t,alpha,*,authored_size=None,key_run=False,
     return True
 
 
-def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, direction=-1, authored_size=1.0, running=False, voice_mouth=None):
+def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, direction=-1, authored_size=1.0, running=False, voice_mouth=None, walking=False, shadow_mix=0.):
     """Opt-in ep25 V8 costumed ghosts: articulated human rig, anchored feet.
 
     No new story characters, audio, or random pose. Register internal render-only
@@ -242,8 +242,11 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
             lean=d*(1.5+1.2*reach),mouth=1+int(abs(math.sin(q*7.))*2),blink=0)
     if voice_mouth is not None:
         st["mouth"]=max(0,min(5,int(voice_mouth)))
-    if running and variant in ("kuntilanak","sundel_bolong_merah"):
-        st.update(pose="walk",running=True,dirn=d,phase=(q*2.8)%1.)
+    if (running or walking) and variant in ("kuntilanak","sundel_bolong_merah"):
+        st.update(pose="walk",running=bool(running),dirn=d,phase=(q*(2.8 if running else 1.05))%1.)
+        if variant=="sundel_bolong_merah":
+            # Only her surviving arm swings; do not carry the beckoning gesture into a run.
+            st.update(hands=R.GESTURES["idle"],arm_free=(False,False),hand_kind=("open","open"))
     R.draw_character(layer,cid,ppu,fx,fy,st)
     if variant.startswith("pocong"):
         # Unified traditional shroud silhouette, retaining only the actual
@@ -313,6 +316,16 @@ def costumed_spirit(frame, variant, sx, floor_y, ppu, elapsed, alpha, *, directi
         mask=layer.getchannel("A")
         ImageDraw.Draw(mask).polygon(ring(7.,8.),fill=0)
         layer.putalpha(mask)
+    if shadow_mix>0.:
+        # Reuse the visual language of the old Wi-Fi ghost shadow: softened dark silhouette,
+        # subtle flicker, then the actual costume emerges with no abrupt sprite change.
+        from PIL import ImageFilter
+        mix=max(0.,min(1.,float(shadow_mix)))
+        mask=layer.getchannel("A")
+        dark=Image.new("RGBA",layer.size,(18,14,24,0))
+        dark.putalpha(mask.filter(ImageFilter.GaussianBlur(max(1,round(4*mix)))))
+        layer=Image.blend(layer,dark,mix)
+        alpha*=1.-.20*mix*(1 if int(q*17)%7 in (0,3) else 0)
     layer.putalpha(layer.getchannel("A").point(lambda a:round(a*max(0.,min(1.,alpha)))))
     # Floor stays fixed. The articulated upper-body gesture and head turn give
     # movement without skating or drifting over neighbouring actors.

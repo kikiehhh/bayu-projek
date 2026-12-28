@@ -284,6 +284,8 @@ def compile_episode(ep):
             S["side_hall"]=sc["side_hall"]
         if type(sc.get("source_scene")) is int:
             S["source_scene"] = sc["source_scene"]
+        if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
+        if sc.get("hide_all_torches"): S["hide_all_torches"]=True
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -419,6 +421,9 @@ def compile_episode(ep):
                 S["subs"].append((t, t + dur, cid, ("(dalam hati) " + text) if inner else text, off))
                 if not o.get("nonadvance"):
                     t += dur + _gap_after(text, o)
+        # A scene with overlapping chase/walk dialogue cannot cut mid-stride.
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group"):
+            t=max(t, max((step[1] for cid in S["actors"] for step in S["walks"].get(cid,())),default=t))
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
             if c["t1"] is None and c["scene"] == si:
@@ -711,6 +716,10 @@ def camera(S, t):
         return (960.,540.,1.), (1.,0.,0.,0.), True
     if S.get("world"):
         from drama_master_world import is_strip
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group"):
+            xs=[actor_x(S,c,t) for c in S["actors"]]
+            center=(min(xs)+max(xs))/2.
+            return (center,540.,.90), (1.,0.,0.,0.), True
         if is_strip(S["world"]):
             return (960.,540.,1.), (1.,0.,0.,0.), True
     rail = S.get("rail_camera")
@@ -1453,6 +1462,14 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             elif pp.get("key_chase"):
                 gx=float(np.interp(u,[0,.5/6.5,2.5/6.5,4./6.5,6.0/6.5,1.],
                                       [1225,1225,1650,1440,2110,2200]))
+            hop_lift=0.
+            if pp.get("pocong_hop_exit"):
+                age=t-f["t0"]; q=max(0.,min(1.,(age-2.1)/4.4)); cycle=q*5.
+                # Five planted hops across the screen, then out of frame, no fade.
+                step=math.floor(cycle); phase_hop=cycle-step
+                eased=phase_hop*phase_hop*(3.-2.*phase_hop)
+                gx=pp.get("x",1225)+(pp.get("x1",2360)-pp.get("x",1225))*(step+eased)/5.
+                hop_lift=72.*math.sin(math.pi*phase_hop)**2
             gy = pp.get("y", 560) + (pp.get("y1", pp.get("y", 560)) - pp.get("y", 560)) * u
             sx = ((gx - cx) * z) * pz + W / 2
             sy = ((gy - cy) * z) * pz + H / 2
@@ -1460,7 +1477,7 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             from drama_rescue_art import spirit, key_ring, costumed_spirit
             size = pp.get("size",1.0)*z*pz*.9
             key_run=bool(pp.get("key_run") and pp.get("variant")=="tuyul")
-            if pp.get("guard_remain"):
+            if pp.get("guard_remain") or pp.get("pocong_hop_exit"):
                 al=.88 * min(1.,u*5)
             if pp.get("key_chase"):
                 # With no movement out of the frame, never fade a solid running figure.
@@ -1475,12 +1492,12 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
             # doctors/nurses, with original ghost costume. Plant on corridor floor.
             costumed = False
             if S.get("horror_v8_visuals") and pp.get("variant") in ("kuntilanak","sundel_bolong_merah","pocong_merah","pocong"):
-                fy = ((934-cy)*z)*pz+H/2
+                fy = ((934-hop_lift-cy)*z)*pz+H/2
                 gaze = (-1 if pp.get("flip") else 1)
                 # The three guards look toward Iqbal on their left, except the
                 # rightward pair's individual apparition looks back at the witnesses.
                 if pp.get("rescue_group"):
-                    gaze = -1
+                    gaze = 1 if pp.get("pocong_hop_exit") else -1
                 costumed=costumed_spirit(frame,pp["variant"],sx,fy,PPU*z*pz*.84,t-f["t0"],al,
                                          direction=gaze,authored_size=pp.get("size",1.0),
                                          voice_mouth=_ep25_ghost_mouth(S,pp["variant"],t))
@@ -1719,6 +1736,22 @@ def _ep25_chase_route(S):
                 and S["world"].get("location")=="west_chase")
 
 
+def _ep25_pair_camera(S):
+    return _ep25_chase_route(S) and set(S.get("actors",{}))=={"bayu","suzuki"}
+
+
+def _ep25_project(S,t,x,y):
+    if not (_ep25_pair_camera(S) or S.get("hospital_follow_group")): return x,y,1.
+    xs=[actor_x(S,c,t) for c in S["actors"]]
+    center=(min(xs)+max(xs))/2.
+    z=.90
+    return (x-center)*z+W/2., (y-540.)*z+H/2., z
+
+
+def _ep25_hidden_torches(S,t):
+    return bool(S.get("hide_all_torches") or (_ep25_pair_camera(S) and S.get("source_scene") in (2,18)))
+
+
 def _ep25_flicker_gain(S,t):
     if not _ep25_chase_route(S):return 1.
     active=[f for f in S["fx"] if f["kind"]=="flicker" and f["t0"]<=t<f["t1"]]
@@ -1743,10 +1776,23 @@ def _ep25_chase_position(S,f,t):
         direction=-1 if steps and steps[0][3]<steps[0][2] else 1
     a=max(330.,min(4000.,float(p.get("x0",430))))
     b=max(330.,min(4000.,float(p.get("x1",a))))
-    gap=a+(b-a)*u
     side=p.get("side","behind")
+    # A pursuit cue may outlast its scene: use actual travel to advance its gap,
+    # not a short FX timer that erases a ghost before she leaves the camera.
+    if side=="behind" and S.get("source_scene") in (11,12,13,14):
+        steps=S["walks"].get(ids[0],())
+        if steps:
+            step=steps[0]
+            distance=abs(step[3]-step[2])
+            if distance>0.: u=max(0.,min(1.,abs(actor_x(S,ids[0],t)-step[2])/distance))
+    gap=a+(b-a)*u
     if side=="pass":
         return (max(xs)+gap,1,True)
+    if p.get("ghost")=="kuntilanak" and side=="front":
+        # First sight: fixed RIGHT ahead, independent of the later leftward escape.
+        from drama_master_world import camera_offset
+        fixed=max(actor_x(S,c,S["t0"]) for c in ids)+a+camera_offset(S["world"],S,S["t0"],actor_x)
+        return (fixed-camera_offset(S["world"],S,t,actor_x),-1,False)
     if side=="front":
         return ((max(xs)+gap if direction>0 else min(xs)-gap),-direction,False)
     return ((min(xs)-gap if direction>0 else max(xs)+gap),direction,moving)
@@ -1757,7 +1803,7 @@ def _ep25_ghost_mouth(S,variant,t):
     cid={"kuntilanak":"kunti","sundel_bolong_merah":"sundel_voice"}.get(variant)
     if not cid:return None
     level,active=speaking_level(S,cid,t)
-    if not active:return None
+    if not active:return 0
     return 0 if level<.075 else max(1,min(5,1+round(level*4.)))
 
 
@@ -1771,10 +1817,23 @@ def _ep25_draw_pursuit(frame,S,t):
         result=_ep25_chase_position(S,f,t)
         if result is None:continue
         x,d,moving=result
-        if -250<x<W+250:
-            costumed_spirit(frame,f["p"]["ghost"],x,934,PPU*.84,t-f["t0"],.91,
-                            direction=d,authored_size=1.,running=moving,
-                            voice_mouth=_ep25_ghost_mouth(S,f["p"]["ghost"],t))
+        x,y,z=_ep25_project(S,t,x,934.)
+        variant=f["p"]["ghost"]
+        side=f["p"].get("side","behind")
+        elapsed=t-f["t0"]
+        pass_walk=variant=="kuntilanak" and side=="pass"
+        first_kunti=variant=="kuntilanak" and side=="front"
+        red_reveal=variant=="sundel_bolong_merah" and S.get("source_scene") in (10,15)
+        # The old Wi-Fi ghost entered as a soft, flickering wall shadow.
+        # Reveal from shadow to the approved costumed rig, not a hard pop.
+        fade=max(0.,min(1.,elapsed/(.70 if first_kunti else .68))) if first_kunti or red_reveal else 1.
+        fade=fade*fade*(3.-2.*fade)
+        alpha=.91*(.10+.90*fade) if first_kunti or red_reveal else .91
+        if -320<x<W+320:
+            costumed_spirit(frame,variant,x,y,PPU*.84*z,elapsed,alpha,
+                            direction=d,authored_size=1.,running=moving and not pass_walk,walking=pass_walk,
+                            shadow_mix=(1.-fade if first_kunti or red_reveal else 0.),
+                            voice_mouth=_ep25_ghost_mouth(S,variant,t))
 
 
 def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
@@ -1782,6 +1841,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     active = [(cue, anchors[cue["target"]]["hand_r"])
               for cue in S["fx"] if cue["kind"] == "flashlight_on" and cue["t0"] <= t < S["t1"]
               and "hand_r" in anchors.get(cue["target"], {})]
+    if _ep25_hidden_torches(S,t): active=[]
     if not active and not (S.get("horror_v8_visuals") and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
@@ -1848,10 +1908,15 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
             if _ep25_crouch(S,who,t)>.05:theta=math.pi/2
             else:
                 aim_fx=next((f for f in S["fx"] if f["kind"]=="chase" and f["p"].get("ghost")
-                             and f["p"].get("side")=="front" and f["t0"]<=t<f["t1"]),None)
-                if aim_fx:
+                             and (f["p"].get("side")=="front" or S.get("source_scene")==10)
+                             and f["t0"]<=t<f["t1"]),None)
+                if aim_fx and not moving:
                     pos=_ep25_chase_position(S,aim_fx,t)
-                    if pos:theta=math.atan2(630-hy,pos[0]-hx)
+                    if pos:
+                        tx,ty,_=_ep25_project(S,t,pos[0],630.)
+                        target=math.atan2(ty-hy,tx-hx)
+                        u=min(1.,max(0.,(t-aim_fx["t0"])/.38))
+                        theta+=math.atan2(math.sin(target-theta),math.cos(target-theta))*u
         from drama_finale_torch import directive
         master_torch=directive(S,cue["target"],t,actor_x,current_speaker) if torch else None
         if master_torch and not _ep25_chase_route(S):theta=master_torch[0]
@@ -2034,8 +2099,14 @@ def _ep25_hide_table(fr,S,t):
     off=MW.camera_offset(S["world"],S,t,actor_x)
     for base in ((7900,15810) if S["world"]["location"]=="west_chase" else (7900,)):
         x=base-off
-        if x>W or x+900<0:continue
-        _ep25_draw_table_at(fr,x)
+        sx,_,z=_ep25_project(S,t,x,0.)
+        if sx>W or sx+900*z<0:continue
+        if z==1.: _ep25_draw_table_at(fr,sx)
+        else:
+            layer=Image.new("RGBA",(900,1080))
+            _ep25_draw_table_at(layer,0)
+            layer=layer.resize((round(900*z),round(1080*z)),Image.Resampling.BICUBIC)
+            fr.paste(layer,(round(sx),round((1.-z)*H/2.)),layer)
 
 
 def _ep25_draw_table_at(fr,x):
@@ -2043,6 +2114,8 @@ def _ep25_draw_table_at(fr,x):
     # Fixed old metal hospital supply table; same floor coordinates on each pass.
     d.rectangle((x+26,642,x+874,934),fill=(34,37,36),outline=(19,22,23),width=6)
     d.rectangle((x+42,660,x+858,910),fill=(70,73,70),outline=(36,40,39),width=5)
+    # Solid bottom prevents popping feet through the foreground cabinet.
+    d.rectangle((x+26,910,x+874,953),fill=(34,37,36),outline=(19,22,23),width=4)
     for j in (x+52,x+748):
         d.rectangle((j,673,j+102,905),fill=(61,64,62),outline=(36,40,39),width=4)
     d.rectangle((x+12,625,x+888,650),fill=(83,87,84),outline=(27,30,31),width=4)
@@ -2088,7 +2161,16 @@ def render_scene(t, S, info=None):
 
     elif S.get("world") and __import__("drama_master_world").is_strip(S["world"]):
         import drama_master_world as MW
-        fr=MW.view(S["world"],MW.camera_offset(S["world"],S,t,actor_x),(W,H),time=t)
+        offset=MW.camera_offset(S["world"],S,t,actor_x)
+        if _ep25_pair_camera(S):
+            door_open=0.
+            if S.get("source_scene")==24:
+                door_open=max(0.,min(1.,(t-(S["t1"]-.9))/.65))
+            fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open)
+        elif S.get("hospital_follow_group"):
+            fr=MW.morgue_approach_wide_view(offset+cx,z,(W,H),time=t)
+        else:
+            fr=MW.view(S["world"],offset,(W,H),time=t)
     else:
         fr = bg_view(S["bg"], cx, cy, z)
     if S["bg"] in ("loker_rs", "loker_rs_open"):
@@ -2254,6 +2336,13 @@ def render_scene(t, S, info=None):
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:
                 k=PPU*z*R.CAST[ident]["height"]*actor_scale(S,ident,t)
                 st=pose(st,S,ident,_door,t,actor_x,sx,sy,k)
+        if ident=="suzuki":
+            demo=next((f for f in S["fx"] if f["kind"]=="headset_demo" and f["t0"]<=t<f["t1"]),None)
+            if demo:
+                age=t-demo["t0"]; tail=demo["t1"]-t; amount=min(1.,age/.32,tail/.42)
+                hold=st["hands"][1]; target=(-19.,-72.-8.*amount)
+                hand=tuple(a+(b-a)*amount for a,b in zip(hold,target))
+                st=dict(st,headset_lift=amount,hands=(st["hands"][0],hand),arm_free=(st["arm_free"][0],False),arm_front=(False,True),hand_kind=("fist","fist"))
         if ident=="ara_hantu" and S.get("ara_without_doll"):
             st=dict(st,ara_without_doll=True,prop=None)
         knock=next((f for f in S["fx"] if f["kind"]=="master_knock" and f.get("target")==ident and f["t0"]<=t<f["t1"]),None)
@@ -2313,8 +2402,15 @@ def render_scene(t, S, info=None):
             from drama_rescue_art import key_ring
             hx,hy=anchors["suzuki"]["hand_l"]
             key_ring(ImageDraw.Draw(fr),hx,hy+8,KEY_SCALE)
-    if any(_ep25_crouch(S,cid,t)>.04 for cid in ("bayu","suzuki") if cid in S["actors"]):
+    if _ep25_pair_camera(S) or any(_ep25_crouch(S,cid,t)>.04 for cid in ("bayu","suzuki") if cid in S["actors"]):
         _ep25_hide_table(fr,S,t)
+    if S.get("hospital_follow_group"):
+        off=__import__("drama_master_world").camera_offset(S["world"],S,t,actor_x)
+        sx,_,z=_ep25_project(S,t,1510-off,0.)
+        if sx<W and sx+1960*z>0:
+            layer=Image.new("RGBA",(900,1080));_ep25_draw_table_at(layer,0)
+            layer=layer.resize((round(1960*z),round(1080*z)),Image.Resampling.BICUBIC)
+            fr.paste(layer,(round(sx),round((1.-z)*H/2.)),layer)
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
@@ -2331,6 +2427,12 @@ def render_scene(t, S, info=None):
             if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
             _ep25_draw_pursuit(ghost_layer,S,t)
         fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
+        if _ep25_pair_camera(S) and S.get("source_scene")==15:
+            reveal=next((f for f in S["fx"] if f["kind"]=="chase" and f.get("p",{}).get("ghost")=="sundel_bolong_merah" and f["t0"]<=t<f["t0"]+.42),None)
+            if reveal:
+                q=t-reveal["t0"]; env=max(0.,1.-q/.42)
+                dx=round(10.*env*math.sin(57.*q));dy=round(5.*env*math.sin(71.*q))
+                fr=fr.transform(fr.size,Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),Image.Resampling.BILINEAR,fillcolor=(12,12,12))
         # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
         if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
         draw_fx_overlay(fr,dict(S,fx=[f for f in S["fx"] if f["kind"]=="text"]),t,anchors,cam)
@@ -2692,7 +2794,8 @@ def build_audio(epc, dest):
     recorded_review = epc.get("ambient_epid") == "ep25"
     if recorded_review:
         import drama_ep25_recorded_audio as REC
-        stereo, score_gain, replaced = H.render_layers(epc, N, SR, REC.palette, log=log)
+        from drama_ep25_long_bed import palette as long_palette
+        stereo, score_gain, replaced = H.render_layers(epc, N, SR, long_palette, log=log)
     else:
         stereo, score_gain, replaced = H.render_layers(epc, N, SR, H.palette, log=log)
     fx = np.zeros(N, np.float32)
@@ -2788,7 +2891,7 @@ def build_audio(epc, dest):
     if recorded_review:
         allowed_music = [c for c in allowed_music if (ASSETS / "music" / (str(c.get("track"))+".mp3")).is_file()
                          and c.get("track") not in ("bgm_suzuki_01","bgm_suzuki_02","bgm_pentatonic_01","bgm_pentatonic_02")]
-        tracks["approved_review_bed"]=REC.palette(H.APPROVED_SCORE,SR).mean(axis=1)
+        tracks["approved_review_bed"]=long_palette(H.APPROVED_SCORE,SR).mean(axis=1)
     cue, cue_on = FXX.build_cue_layer(allowed_music, N, SR, load_music)
     light = np.repeat(1.0 - 0.45 * act, hop)[:N]
     if score_gain is not None:
