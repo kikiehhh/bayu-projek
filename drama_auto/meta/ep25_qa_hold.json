@@ -2,8 +2,8 @@
   "episode": "ep25",
   "status": "held",
   "reasons": [
-    "kunci suara: sundel_voice belum punya rekaman dengan identitas terverifikasi"
+    "vision reviewer unavailable: Long-route visual review 16/39 scenes; resume remaining batch from cache"
   ],
   "rerender": "ep25",
-  "checked_wita": "2026-12-28 20:54"
+  "checked_wita": "2026-12-28 21:57"
 }
