@@ -11,6 +11,8 @@ next scene (in another set) is marked run_continuation so the runners come runni
 """
 from __future__ import annotations
 
+import math
+
 OFF_L, OFF_R = -150, 2070
 
 
@@ -136,7 +138,11 @@ def _ep25_world_run(sc,scene,nxt):
     if not authored:return None
     w=scene.get("world") or {}
     if w.get("map")!="hospital" or w.get("location")!="west_chase":return None
-    if len(authored)!=1 or set(scene.get("actors") or {})!={"bayu","suzuki"} or "end_offset" not in w:
+    nw=(nxt or {}).get("world") or {}
+    # The final approved west-chase shot runs inside a static strip before
+    # the east crosscut. Static camera offset still provides real world travel.
+    terminal_cut=(nw.get("location")=="east" and nw.get("transition")=="crosscut")
+    if len(authored)!=1 or set(scene.get("actors") or {})!={"bayu","suzuki"} or ("end_offset" not in w and not terminal_cut):
         return False
     step=authored[0]
     if step.get("who")!="bayu" or step.get("with")!=["suzuki"] or step.get("direction") not in ("left","right"):return False
@@ -149,14 +155,82 @@ def _ep25_world_run(sc,scene,nxt):
     end={b[1]:float(b[2]) for b in run}
     if not all(abs(end[b[1]]-start[b[1]]-sign*distance)<1 and abs(float(b[3])-duration)<.01
                and 100<=end[b[1]]<=1810 and not b[4] for b in run):return False
-    worlds={c:end[c]+float(w["end_offset"]) for c in end}
+    worlds={c:end[c]+float(w.get("end_offset",w["offset"])) for c in end}
     if not all((worlds[c]-start[c]-float(w["offset"]))*sign>350 for c in end):return False
-    nw=(nxt or {}).get("world") or {}
     if nw.get("location")=="west_chase":
         if not all(c in nxt["actors"] and abs(nxt["actors"][c]["x"]+nw["offset"]-worlds[c])<2 for c in end):return False
     elif not (nw.get("location")=="east" and nw.get("transition")=="crosscut" and worlds=={"bayu":29570.,"suzuki":30060.}):
         return False
     return True
+
+
+_EP25_TRACK_GROUP=("bayu","suzuki","nicol","iqbal","ara_hantu")
+
+
+def ep25_tracking_group_positions(sc, width):
+    """Validate exact five-person tracking-shot coordinates on the long master strip.
+
+    These are local world coordinates, not the cropped 1920px viewport. Static
+    plate packing would incorrectly squeeze/teleport the group, even though its
+    centered .90 zoom camera keeps all five characters visible.
+    """
+    w=sc.get("world") or {}
+    raw=sc.get("pos")
+    if (sc.get("hospital_follow_group") is not True or w.get("map")!="hospital"
+            or w.get("location")!="morgue_approach" or tuple(sc.get("cast") or ())!=_EP25_TRACK_GROUP
+            or not isinstance(raw,dict) or set(raw)!=set(_EP25_TRACK_GROUP)):
+        raise ValueError("Invalid exact five-person hospital tracking group")
+    if any(type(raw[c]) not in (int,float) or not math.isfinite(raw[c]) for c in _EP25_TRACK_GROUP):
+        raise ValueError("Non-finite tracking position")
+    positions={c:float(raw[c]) for c in _EP25_TRACK_GROUP}
+    centers=list(positions.values())
+    if any(abs((b-a)-380.)>1e-6 for a,b in zip(centers,centers[1:])):
+        raise ValueError("Hospital tracking group must retain the approved 380px formation")
+    offset=float(w["offset"])
+    if not all(80<=offset+x<=float(width)-80 for x in centers):
+        raise ValueError("Hospital tracking group leaves physical master floor")
+    return positions
+
+
+def _ep25_group_world_run(sc,scene,nxt):
+    """Validate the real leftward five-person retreat, never a same-frame loop."""
+    authored=_script_runs(sc)
+    w=scene.get("world") or {}
+    if not authored or w.get("location")!="morgue_approach":return None
+    try:
+        from drama_master_world import location
+        width=location("hospital","morgue_approach")["width"]
+        expected=ep25_tracking_group_positions(sc,width)
+        if (scene.get("hospital_follow_group") is not True or set(scene.get("actors") or {})!=set(expected)
+                or w.get("map")!="hospital" or w.get("follow")!="bayu" or len(authored)!=1 or not nxt):
+            return False
+        step=authored[0]
+        if (step.get("who")!="bayu" or tuple(step.get("with") or ())!=_EP25_TRACK_GROUP[1:]
+                or step.get("direction")!="left" or float(step.get("distance",0))!=350.
+                or float(step.get("dur",0))!=3. or step.get("pursuit")):return False
+        offset,end_offset=float(w["offset"]),float(w["end_offset"])
+        if abs(end_offset-offset+700.)>1e-6:return False
+        runs=[(i,b) for i,b in enumerate(scene["beats"]) if b and b[0]=="run"]
+        if len(runs)!=len(expected) or {b[1] for _,b in runs}!=set(expected):return False
+        # Non-advancing run beats execute together; a matching wait covers all strides.
+        if not any(b and b[0]=="wait" and float(b[1])>=3. for b in scene["beats"][runs[-1][0]+1:]):return False
+        nw=nxt.get("world") or {}
+        if (nw.get("map"),nw.get("location"))!=("hospital","morgue_approach") or nxt.get("hospital_follow_group") is not True:
+            return False
+        for _,b in runs:
+            c=b[1]
+            start=float(scene["actors"][c]["x"])
+            end=float(b[2])
+            world_end=end+end_offset
+            if (abs(start-expected[c])>1e-6 or abs(end-start+350.)>1e-6
+                    or abs(float(b[3])-3.)>1e-6 or b[4]
+                    or not 80<=world_end<=float(width)-80
+                    or abs(world_end-(offset+start)+1050.)>1e-6):return False
+            if c not in nxt["actors"] or abs(world_end-float(nw["offset"])-float(nxt["actors"][c]["x"]))>1e-6:
+                return False
+        return True
+    except (ValueError, KeyError, IndexError, TypeError):
+        return False
 
 
 def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
@@ -176,6 +250,10 @@ def check_scenes(module_scenes: list, ep: dict | None = None) -> list[str]:
             physical=_ep25_world_run(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
             if physical is not None:
                 if not physical:issues.append(f"scene {i}: long west chase physical run or continuity mismatch")
+                continue
+            group=_ep25_group_world_run(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
+            if group is not None:
+                if not group:issues.append(f"scene {i}: hospital five-person retreat physical run or continuity mismatch")
                 continue
         if aligned:
             pursuit=_key_chase_stop(ep_scenes[i],s,acted[i+1] if i+1<len(acted) else None)
