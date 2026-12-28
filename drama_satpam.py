@@ -976,7 +976,7 @@ def check_sfx(epc):
             ok = "zzz" in kinds
         elif cls == "ghost":
             ok = (any(g in S["actors"] for g in GHOSTS) and bool(ch or walks or kinds & {"chase", "shake"})) or \
-                 bool(kinds & {"ghost", "ghost_shadow", "ghost_glitch"}) or bool(kinds & {"shake"} and kinds & {"exclaim"})   # off-screen scream: they jump
+                 bool(kinds & {"ghost", "ghost_shadow", "ghost_glitch"}) or bool(name=="ghost_reveal" and S.get("future_ghost_reveals") and "future_ghost_reveal" in kinds) or bool(kinds & {"shake"} and kinds & {"exclaim"})   # off-screen scream: they jump
         elif cls == "run":
             ok = bool(walks) or "chase" in kinds
         elif cls == "music":
