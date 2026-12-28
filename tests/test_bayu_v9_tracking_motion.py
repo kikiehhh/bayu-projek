@@ -1,4 +1,4 @@
-"""Zero-Gemini motion regressions on actual V9 authored stages and camera helpers.
+"""Zero-Gemini motion regressions on actual V9/V10 authored stages and camera helpers.
 
 Full pixel preflight remains the required separate gate in production; these
 checks prove the prior false rejection and actual group-coordinate bug locally.
@@ -66,26 +66,42 @@ def positions(sc,t):
     off=MW.camera_offset(sc["world"],sc,t,Y.actor_x)
     return {c:off+Y.actor_x(sc,c,t) for c in sc["actors"]}
 
-class MotionGateV9Tests(unittest.TestCase):
-    def test_exact_v9_canon(self):
+class MotionGateTests(unittest.TestCase):
+    def test_exact_owner_revision_canon(self):
         self.assertEqual(len(EP["scenes"]),39)
-        self.assertEqual(sum(len(s.get("lines",[])) for s in EP["scenes"]),97)
+        self.assertEqual(sum(len(s.get("lines",[])) for s in EP["scenes"]),105 if EP.get("owner_review_revision")=="V10" else 97)
         MW.validate_episode(EP,require_master=True)
 
-    def test_scene25_static_camera_terminal_run_is_real(self):
+    def test_scene25_terminal_run_is_real(self):
         sc=EP["scenes"][25]
         actual=authored_actor_stage(25)
         nxt=authored_actor_stage(26)
-        self.assertNotIn("end_offset",actual["world"])
+        v10=EP.get("owner_review_revision")=="V10"
+        if v10:self.assertEqual(actual["world"]["end_offset"],28440)
+        else:self.assertNotIn("end_offset",actual["world"])
         self.assertTrue(RG._ep25_world_run(sc,actual,nxt))
-        trace=motion_trace(25)
-        self.assertEqual(positions(trace,3.),{"bayu":29570.,"suzuki":30060.})
-        self.assertEqual({c:positions(trace,3.)[c]-positions(trace,0.)[c] for c in trace["actors"]},
-                         {"bayu":530.,"suzuki":530.})
+        trace=motion_trace(25);duration=5. if v10 else 3.
+        self.assertEqual(positions(trace,duration),{"bayu":29570.,"suzuki":30060.})
+        dist=1530. if v10 else 530.
+        self.assertEqual({c:positions(trace,duration)[c]-positions(trace,0.)[c] for c in trace["actors"]},
+                         {"bayu":dist,"suzuki":dist})
         broken=deepcopy(actual)
         broken["beats"]=[tuple(list(b[:2])+[broken["actors"][b[1]]["x"]]+list(b[3:])) if b[0]=="run" else b for b in broken["beats"]]
         self.assertFalse(RG._ep25_world_run(sc,broken,nxt))
         self.assertFalse(RG._ep25_world_run(sc,actual,authored_actor_stage(24)))
+
+    def test_guard_reveal_has_real_continuous_effects(self):
+        if EP.get("owner_review_revision")!="V10":self.skipTest("V10-specific guard staging")
+        s=EP["scenes"][32]; ST.CUR_MASTER[0]=s["world"];ST.CUR_SET[0]=s["set"]
+        b=ST.steps_to_beats(s["lines"][0]["before"],s["pos"],lambda c:"idle",lambda c,g:None,max_total=10.)
+        fx=[x for x in b if x[0]=="fx" and x[1]=="ghost"]
+        self.assertEqual(len(fx),3)
+        self.assertEqual({x[-1]["variant"] for x in fx},{"kuntilanak","pocong_merah","sundel_bolong_merah"})
+        self.assertTrue(all(x[-1]["v10_rescue_pursuit"] for x in fx))
+        self.assertTrue(any(x[0]=="fx" and x[1]=="flicker" and x[2]=="iqbal" for x in b))
+        self.assertTrue(any(x==("sfx","ghost_reveal") for x in b))
+        self.assertFalse(any(x[0]=="wait" and x[1]>=6. for x in b))
+        self.assertTrue(next(x[-1] for x in fx if x[-1]["variant"]=="pocong_merah")["pocong_hop_exit"])
 
     def test_group_retreat_actual_stage_and_join(self):
         raw=EP["scenes"][33]["pos"]
