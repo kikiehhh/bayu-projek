@@ -327,6 +327,12 @@ SKEMA JSON:
              "reaksi berlebihan), dan isi \"dir\" tiap baris dengan arahan suara komedi yang ekspresif "
              "(mis. 'teriak panik lebay lalu pelan malu', 'datar polos, jeda sebelum punchline').\n"
              "- NICOL selalu naik MOTOR ojol ke mana-mana, tidak pernah mobil.")
+    if ep_num>=26:
+        user += ("\n- KEMUNCULAN HANTU (episode baru): setiap penampakan mendadak yang benar-benar terlihat, gunakan langkah ghost dengan reveal_mode:sudden, "
+                 "kamera cukup sedikit guncang/RGB lembut/senter meredup satu kali secara bergantian otomatis. Hantu yang sudah tampak lanjut dikejar gunakan "
+                 "reveal_mode:continuous; Ara dan penampakan lembut gunakan gentle/gradual. Jangan tulis jumpscare tambahan berulang. "
+                 "Senter wajib mengarah ke sosok sebelum reaksi; jangan menerangi hantu dari balik dinding/lemari. "
+                 "Bila hantu sebagai cast, ghost_reveal_modes memetakan id ke mode. Suara petunjuk awal boleh; silent_reveal bila sudah ada suara yang cocok.")
     return system, user
 
 
