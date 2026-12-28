@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 191.9,
+      "detail": "Action direction specifies Bayu and Suzuki running toward screen-right through the hallway, but across all frames and diagnostic gamma views, the characters remain completely stationary in the exact same spot with identical leg poses relative to the background doors, showing no running motion or displacement.",
+      "fix": "none"
+    }
+  ]
+}

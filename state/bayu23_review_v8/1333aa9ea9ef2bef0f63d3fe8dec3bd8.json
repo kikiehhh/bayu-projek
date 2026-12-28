@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 176.8,
+      "detail": "Action/prop direction specifies sprinting/running ('Sprint final segmen'), but Bayu and Suzuki remain completely stationary with static leg poses across all frames while the background stays still. No running motion is visible.",
+      "fix": "none"
+    }
+  ]
+}

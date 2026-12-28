@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "block",
+      "kind": "action_mismatch",
+      "t": 277.6,
+      "detail": "The action direction states 'Lari kiri lagi hingga lemari panjang foreground; semua berlindung di belakang lemari', but across all frames from 277.6s to 280.3s the characters remain completely stationary behind the long cabinet (foreground counter) with no running motion shown.",
+      "fix": "none"
+    }
+  ]
+}
