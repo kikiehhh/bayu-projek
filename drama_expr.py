@@ -122,7 +122,9 @@ def infer_episode(ep):
             if new and new != l.get("emo"):
                 fixes.append(f"(face) scene {si} line {li} {l.get('who')}: {l.get('emo')} -> {new}")
                 l["emo"] = new
-            if l.get("who") not in GHOSTS and (new in ("scared",) or run_now):
+            # A facial correction is not authorization to change locked acting
+            # instructions after synthesis. Preserve the entire authored cue.
+            if not ep.get("preserve_authored_delivery") and l.get("who") not in GHOSTS and (new in ("scared",) or run_now):
                 d = l.get("dir") or ""
                 if "terengah" not in d and "panik" not in d and "ngos" not in d:
                     l["dir"] = ((RUN_DIR if run_now else PANIC_DIR) + (", " + d if d else ""))[:160]
@@ -253,3 +255,4 @@ def check_module(module_path, ep=None):
         Y.MISSING_LINES.clear()
     epc = Y.compile_episode(m.EPISODE)
     return check_compiled(epc, Y, joy_lines(ep or {}))
+
