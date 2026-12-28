@@ -49,7 +49,12 @@ def detect(text: str) -> str | None:
     if re.search(r"\b(tidak|nggak|gak|ga|belum|berhenti|selesai|batal)\s+(\w+\s+)?(mancing|makan|masak|nyapu|nyetir|main)\b", t):
         return None
     for rx, a in _KW:
-        if rx.search(t):
+        candidate = t
+        if a == "nyapu":
+            # A flashlight beam sweeps the corridor, not the floor with a broom.
+            candidate = re.sub(r"\b(?:senter|sorotan(?:\s+senter)?|cahaya(?:\s+senter)?|berkas(?:\s+cahaya)?)\s+(?:saling\s+)?(?:menyapu|nyapu)\b", "", candidate)
+            candidate = re.sub(r"\b(?:menyapu|nyapu)\s+(?:dengan\s+)?(?:senter|sorotan(?:\s+senter)?|cahaya(?:\s+senter)?)\b", "", candidate)
+        if rx.search(candidate):
             return a
     return None
 
