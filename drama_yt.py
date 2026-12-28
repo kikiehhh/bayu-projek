@@ -325,6 +325,7 @@ def compile_episode(ep):
             A = {k: Track(a.get(k, d)) for k, d in (("pose", "stand"), ("gesture", "idle"), ("expr", "normal"),
                                                    ("prop", None), ("box", False), ("look", "auto"),
                                                    ("turn", "auto"), ("vis", True), ("act", None))}
+            if "reveal_mode" in a: A["reveal_mode"]=a["reveal_mode"]
             A["x0"] = a["x"]
             A["y"] = a.get("y", FLOOR)
             A["sit_facing"] = a.get("sit_facing", 0)
@@ -459,7 +460,12 @@ def compile_episode(ep):
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
-    sfx += ghost_reveals(scenes)
+    from drama_ghost_reveal_policy import enabled as future_reveals_enabled, schedule as future_reveal_schedule
+    if future_reveals_enabled(EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),
+                              EPMETA.get("series"),os.environ.get("DRAMA_GHOST_REVEALS_MIN_EP")):
+        sfx=future_reveal_schedule(scenes,sfx,_future_ghost_visible)
+    else:
+        sfx += ghost_reveals(scenes)
     epid = EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID") or f"{EPMETA.get('series') or 'ep'}-{EPMETA.get('part') or 0}"
     cues = suzuki_pass_cues(scenes, cues, epid)
     used = AMB.attach_to_scenes(scenes, channel=ch, epid=str(epid), commit=False)
@@ -496,6 +502,43 @@ def ghost_reveals(scenes):
                 S["fx"].append(dict(kind="ghost_glitch", t0=rev, t1=rev + 0.9, who=g))
                 out.append((max(S["t0"], rev - 0.05), "ghost_reveal"))
     return out
+
+
+def _future_ghost_visible(S,target,t):
+    # For darkness, interrogate the real beam/alpha composition; removing
+    # non-target ghosts only from the drawn mask leaves camera/actor geometry.
+    from drama_ghost_reveal_policy import dark_scene
+    if dark_scene(S):
+        info={"_probe_ghost":target}
+        render_scene(t,dict(S),info)
+        return bool(info.get("ghost_lit"))
+    cam,post,_=camera(S,t)
+    cx,cy,z=cam; pz=post[0]
+    if target[0]=="actor":
+        cid=target[1]
+        if not S["actors"][cid]["vis"].at(t):return False
+        st,x=actor_state(S,cid,t)
+        if st.get("board"):return False
+        y=actor_y(S,cid,t)-34.*PPU*R.CAST[cid]["height"]*actor_scale(S,cid,t)
+    else:
+        f=target[1];p=f.get("p",{})
+        u=(t-f["t0"])/max(.001,f["t1"]-f["t0"])
+        if u<.025:return False
+        x=p.get("x",960)+(p.get("x1",p.get("x",960))-p.get("x",960))*u
+        y=p.get("y",560)+(p.get("y1",p.get("y",560))-p.get("y",560))*u
+    sx=(x-cx)*z*pz+W/2; sy=(y-cy)*z*pz+H/2
+    if not (40<sx<W-40 and 30<sy<H-30):return False
+    # In ordinary lighting, also compare the actual painted image with only
+    # the candidate's paint omitted. Camera, poses, props, other ghosts and
+    # anchors stay fixed. A completely occluded candidate contributes no pixels.
+    shown=render_scene(t,dict(S))
+    hidden=render_scene(t,dict(S,_probe_hide_ghost=target))
+    if shown is None or hidden is None:return False
+    rx=min(W//2,round(400*z*pz)); ry=min(H//2,round(490*z*pz))
+    box=(max(0,round(sx)-rx),max(0,round(sy)-ry),min(W,round(sx)+rx),min(H,round(sy)+ry))
+    arr=np.asarray(shown.crop(box).convert("RGB"),dtype=np.int16)
+    base=np.asarray(hidden.crop(box).convert("RGB"),dtype=np.int16)
+    return bool((np.max(np.abs(arr-base),axis=2)>18).sum()>180)
 
 
 RUN_STRIDE_SCALE = 1.35
@@ -1453,6 +1496,8 @@ def draw_fx_overlay(frame, S, t, anchors, cam, layer="front"):
                 ft = _font(FONT_T, int(64 * sc * (0.7 + 0.3 * pop)) + 1)
                 _outlined_text(d, (sx + (90 + 40 * (n % 2)) * sc, sy - (90 + 30 * n) * sc), "TIT!", ft, (255, 90, 70), max(2, int(5 * sc)))
         elif k == "ghost":
+            hidden=S.get("_probe_hide_ghost")
+            if hidden and hidden[0]=="fx" and hidden[1] is f:continue
             import drama_ghost
             pp = f["p"]
             pz = S.get("_post", (1.0, 0, 0))[0]
@@ -1875,11 +1920,12 @@ def _ep25_draw_pursuit(frame,S,t):
                             voice_mouth=_ep25_ghost_mouth(S,variant,t))
 
 
-def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
+def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None, info=None):
     """Black outside the physical lights; no ambient lamp, logo or post overlay."""
     active = [(cue, anchors[cue["target"]]["hand_r"])
               for cue in S["fx"] if cue["kind"] == "flashlight_on" and cue["t0"] <= t < S["t1"]
               and "hand_r" in anchors.get(cue["target"], {})]
+    if info is not None and info.get("_probe_ghost"):info["ghost_lit"]=False
     if _ep25_hidden_torches(S,t): active=[]
     if not active and not (S.get("horror_v8_visuals") and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
@@ -1982,7 +2028,11 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
                 bounce=.62 if torch else .46
                 m+=bounce*np.exp(-(((xx-aim[0])/145)**2+((yy-aim[1])/210)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
-        rgb_light += m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") or
+        gain=1.
+        if S.get("future_ghost_reveals"):
+            from drama_ghost_reveal_policy import torch_gain
+            gain=torch_gain(S,t)
+        rgb_light += gain * m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") or
                             (cue["target"]=="iqbal" and S.get("owner_review_revision")=="V10" and S.get("source_scene")==32) else 1.)
     # Passing Honde has its own exterior running lights behind glass. Local
     # illumination is bounded to the fixed panes; no light across the dark ward.
@@ -2025,6 +2075,10 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
         ghost = np.asarray(ghost_layer, dtype=np.float32)
         lit_mask = np.clip((illumination.max(axis=2, keepdims=True) - ambient) * 3.2, 0, 1)
         alpha = ghost[:, :, 3:] / 255 * lit_mask
+        if info is not None and info.get("_probe_ghost"):
+            body=ghost[:,:,3]>35
+            illuminated=(alpha[:,:,0]>.12)&body
+            info["ghost_lit"]=bool(illuminated.sum()>180 and illuminated.sum()>.035*body.sum())
         scene = scene * (1 - alpha) + ghost[:, :, :3] * alpha
     return Image.fromarray(np.clip(scene * illumination, 0, 255).astype(np.uint8))
 
@@ -2050,6 +2104,21 @@ def _draw_glitch(fr, ident, ppu, sx, sy, st, u, t):
     if rnd.random() < 0.5 * (1 - u):
         rg.putalpha(rg.split()[3].point(lambda v: int(v * 0.55)))
     fr.paste(rg, (0, 0), rg) if fr.mode != "RGBA" else fr.alpha_composite(rg)
+    return an
+
+
+
+def _future_draw_actor(frame,S,ident,ppu,sx,sy,st,t):
+    if not S.get("future_ghost_reveals"):
+        return R.draw_character(frame,ident,ppu,sx,sy,st)
+    from drama_ghost_reveal_policy import actor_gain
+    gain=actor_gain(S,ident,t)
+    if gain>=.999:return R.draw_character(frame,ident,ppu,sx,sy,st)
+    layer=Image.new("RGBA",frame.size)
+    an=R.draw_character(layer,ident,ppu,sx,sy,st)
+    layer.putalpha(layer.getchannel("A").point(lambda v:round(v*gain)))
+    if frame.mode=="RGBA":frame.alpha_composite(layer)
+    else:frame.paste(layer,(0,0),layer)
     return an
 
 
@@ -2418,6 +2487,8 @@ def render_scene(t, S, info=None):
                 st["hands"]=((12.,-27.),(-11.,-24.))
                 st["senter_angle_deg"]=90.
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
+            if S.get("future_ghost_reveals") and info is not None and info.get("_probe_ghost") and info["_probe_ghost"]!=("actor",ident):
+                continue
             if ident=="ara_hantu" and S.get("horror_v8_visuals"):
                 if ara_layer is None: ara_layer=Image.new("RGBA", fr.size)
                 an=R.draw_character(ara_layer,ident,round(PPU*z*actor_scale(S,ident,t),2),sx,sy,st)
@@ -2428,7 +2499,12 @@ def render_scene(t, S, info=None):
                 ghost_layer = Image.new("RGBA", fr.size)
             actor = S["actors"][ident]
             scale = 1.0 if actor.get("view") else float(actor.get("scale") or 1.0)
-            R.draw_character(ghost_layer, ident, round(PPU * z * scale, 2), sx, sy, st)
+            _future_draw_actor(ghost_layer,S,ident,round(PPU*z*scale,2),sx,sy,st,t)
+            continue
+        if S.get("_probe_hide_ghost")==("actor",ident):
+            an=R.draw_character(Image.new("RGBA",fr.size),ident,round(PPU*z*actor_scale(S,ident,t),2),sx,sy,st)
+            anchors[ident]=an
+            states[ident]=st
             continue
         gl = next((f for f in S["fx"] if f["kind"] == "ghost_glitch" and f.get("who") == ident and f["t0"] <= t < f["t1"]), None)
         if gl is not None:
@@ -2439,7 +2515,7 @@ def render_scene(t, S, info=None):
             if bu > 0.02:
                 an = _draw_boarding(fr, ident, round(PPU * z * _k * (1 - 0.18 * bu), 2), sx, sy, st, cam, bu)
             else:
-                an = R.draw_character(fr, ident, round(PPU * z * _k, 2), sx, sy, st)
+                an = _future_draw_actor(fr,S,ident,round(PPU*z*_k,2),sx,sy,st,t)
         anchors[ident] = an
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
@@ -2494,16 +2570,27 @@ def render_scene(t, S, info=None):
                 occlusion=Image.new("L",fr.size)
                 occlusion.paste(layer.getchannel("A"),xy)
                 ara_layer.putalpha(ImageChops.multiply(ara_layer.getchannel("A"),ImageChops.invert(occlusion)))
+    future=S.get("future_ghost_reveals")
+    if future:
+        from drama_ghost_reveal_policy import camera_effect
+        if S.get("flashlight_only") or S.get("outage_lights") or S.get("arc_blackout"):
+            probe=(info or {}).get("_probe_ghost")
+            ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and
+                      (not probe or probe[0]=="fx" and probe[1] is f)]
+            if ghost_fx:
+                if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
+                draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
     if S.get("flashlight_only"):
         if info is not None:
             info["fast"] = False
-        dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer, ara_layer=ara_layer)
+        dark = light_only_frame(fr, S, t, anchors, cam[2], ghost_layer=ghost_layer, ara_layer=ara_layer, info=info)
+        if future:dark=camera_effect(dark,S,t)
         draw_blackout_captions(dark, S, t)
         return dark
     if S.get("arc_blackout"):
         active_chases={f.get("p",{}).get("ghost") for f in S["fx"] if _ep25_chase_route(S) and f["kind"]=="chase" and f["t0"]<=t<f["t1"]}
         ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and _ep25_flicker_gain(S,t)>.5 and f.get("p",{}).get("variant") not in active_chases]
-        if ghost_fx:
+        if ghost_fx and not future:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)
         if _ep25_chase_route(S):
@@ -2521,7 +2608,7 @@ def render_scene(t, S, info=None):
             rgb[led]=colours[led]*.65
             fr=Image.fromarray(np.clip(rgb,0,255).astype(np.uint8))
         else:
-            fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
+            fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer, info=info)
         if S.get("owner_review_revision")=="V10" and S.get("source_scene")==32:
             reveal=next((f for f in ghost_fx if f["p"].get("v10_rescue_pursuit") and f["t0"]<=t<f["t0"]+.38),None)
             if reveal:
@@ -2534,6 +2621,7 @@ def render_scene(t, S, info=None):
                 q=t-reveal["t0"]; env=max(0.,1.-q/.42)
                 dx=round(10.*env*math.sin(57.*q));dy=round(5.*env*math.sin(71.*q))
                 fr=fr.transform(fr.size,Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),Image.Resampling.BILINEAR,fillcolor=(12,12,12))
+        if future:fr=camera_effect(fr,S,t)
         # Keep readable text separate from actual in-world lighting. No lamp or ghost glow.
         if any(f["kind"]=="bersambung" and f["t0"]<=t for f in S["fx"]): return None
         draw_fx_overlay(fr,dict(S,fx=[f for f in S["fx"] if f["kind"]=="text"]),t,anchors,cam)
@@ -2542,7 +2630,7 @@ def render_scene(t, S, info=None):
         if info is not None: info["fast"]=False
         return fr
     if S.get("outage_lights"):
-        fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer, ara_layer=ara_layer)
+        fr = light_only_frame(fr, S, t, anchors, cam[2], ambient=0.20, ghost_layer=ghost_layer, ara_layer=ara_layer, info=info)
     elif S.get("grade"):
         fr = apply_grade(fr, S, cam, states, anchors)
     fr = post_cam(fr, post)
@@ -2551,7 +2639,8 @@ def render_scene(t, S, info=None):
         anchors = {k: {n: ((x - W / 2) * pz + W / 2, (y - H / 2) * pz + H / 2) for n, (x, y) in v.items()}
                    for k, v in anchors.items()}
     S["_post"] = post
-    draw_fx_overlay(fr, S, t, anchors, cam)
+    front_S=dict(S,fx=[f for f in S["fx"] if f["kind"]!="ghost"]) if future and S.get("outage_lights") else S
+    draw_fx_overlay(fr, front_S, t, anchors, cam)
     if S.get("bg") == "angkot_dalam" and S.get("kind") == "scene":
         import drama_sets_angkot as SA
         SA.draw_cabin_fg(fr, cam)
@@ -2565,6 +2654,7 @@ def render_scene(t, S, info=None):
         if f["kind"] == "bersambung" and f["t0"] <= t:
             # freeze the frame at the start of the cliffhanger card
             return None
+    if future:fr=camera_effect(fr,S,t)
     draw_logo(fr)
     draw_subs(fr, S, t)
     if info is not None:
