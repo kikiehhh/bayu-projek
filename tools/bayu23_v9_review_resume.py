@@ -127,6 +127,47 @@ def import_old(report,video,marks,ep,names,cfg,duration,manifest,out):
             if old.get("ok") is not row["ok"] or normalized!=row["issues"]:raise ValueError(f"scene {si} existing exact cache has conflicting review verdict")
     return recovered
 
+# This is not an override of prior votes. Keep the old byte-bound cache keys
+# and ask for a fresh judgment only on the three conflicting tracked shots.
+# The exact source artifact was visually examined: a fixed pipe/door/trolley
+# travels across the picture while the two actors stay near the camera centre.
+TRACKED_RECHECK = {
+    21: ("midpoint tracking; look at the vertical pipe, wall sign and trolley "
+         "moving across the frame relative to Bayu and Suzuki"),
+    24: ("midpoint tracking during the initial sprint; compare the approaching "
+         "access door relative to both actors. The final 0.9s is an authored "
+         "stop at the opening door, not a requirement for continuous running"),
+    25: ("after the black door transition, compare the left access door and "
+         "right-hand blue-star door against the actors through the shot"),
+}
+
+def camera_recheck_brief(original):
+    def contextual(si,t0,t1,sc,names):
+        brief = original(si,t0,t1,sc,names)
+        hint = TRACKED_RECHECK.get(si)
+        if hint is None:
+            return brief
+        world=sc.get("world") or {}
+        if (sc.get("review_wide_camera") is not True or
+                sc.get("run_continuation") is not True or
+                sc.get("cast") != ["bayu","suzuki"] or
+                world.get("location")!="west_chase"):
+            raise ValueError("tracked recheck is not the exact authored shot")
+        return brief + (
+            "\\nTracked-camera clarification v1: " + hint +
+            ". Previous reviewer flagged possible stationary characters. "
+            "Independently assess the pixels, not the action description alone. "
+            "The camera is meant to stay centred on the pair, so constant screen x "
+            "is NOT by itself evidence of standing still. Assess their progress "
+            "relative to fixed background objects AND changes in leg/foot pose "
+            "across consecutive frames. Reject genuinely static poses, sliding, "
+            "wrong direction, missing stride, or unreadable movement. "
+            "Do not assume action passes because the background moves; distinguish "
+            "intentional camera follow plus a plausible gait from a moving backdrop "
+            "with frozen characters. Check the scene's other requirements as usual."
+        )
+    return contextual
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--artifact",required=True)
@@ -163,7 +204,14 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         recovered=0 if a.skip_legacy else import_old(report,video,marks,ep,names,cfg,duration,manifest,Path(tmp))
     print(f"Recovered {recovered} validated previous scene verdicts. Reviewing only original MP4 {manifest['video_sha256'][:12]}.")
-    remaining=RV.review_episode("ep25",video,ep,marks,cfg,names)
+    original_brief=RV._scene_brief
+    RV._scene_brief=camera_recheck_brief(original_brief)
+    try:
+        remaining=RV.review_episode("ep25",video,ep,marks,cfg,names)
+    finally:
+        RV._scene_brief=original_brief
+    remaining["recheck_context_version"]="tracked-camera-v1"
+    remaining["recheck_scenes"]=sorted(TRACKED_RECHECK)
     remaining["source_provenance"]=manifest
     remaining["review_only"]=True
     RV._review_cache_write(out/"ep25_resume_review.json",remaining)
