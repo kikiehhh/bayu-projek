@@ -48,14 +48,25 @@ def withdrawn_ids(cfg=None, pub=None) -> set[str]:
     pub = pub if pub is not None else _pub()
     out = {base_episode_id(x) for x in (cfg.get("withdrawn_episodes", DEFAULT_WITHDRAWN) or [])}
     for v in pub.get("videos") or []:
-        if v.get("withdrawn") or v.get("never_reupload"):
-            out.add(base_episode_id(v.get("episode_id") or ""))
+        # Withdrawing only a companion Short must never remove a public full episode
+        # from the serial number or suppress that full episode in the queue.
+        rid = str(v.get("episode_id") or "")
+        if (v.get("withdrawn") or v.get("never_reupload")) and not rid.startswith("short_"):
+            out.add(base_episode_id(rid))
     out.discard("")
     return out
 
 
 def is_withdrawn(epid, cfg=None, pub=None) -> bool:
-    return base_episode_id(epid) in withdrawn_ids(cfg, pub)
+    if base_episode_id(epid) in withdrawn_ids(cfg, pub):
+        return True
+    if not str(epid or "").startswith("short_"):
+        return False
+    pub = pub if pub is not None else _pub()
+    return any(str(v.get("episode_id") or "").startswith("short_")
+               and base_episode_id(v.get("episode_id")) == base_episode_id(epid)
+               and (v.get("withdrawn") or v.get("never_reupload"))
+               for v in pub.get("videos") or [])
 
 
 def public_eps_number(epid, num=None, cfg=None, pub=None) -> int:
@@ -72,7 +83,7 @@ def public_eps_number(epid, num=None, cfg=None, pub=None) -> int:
     if n <= 0:
         n = internal_eps_number(epid)
     # Withdrawn episodes keep the number they were originally published under (they are never re-titled).
-    if is_withdrawn(epid, cfg, pub):
+    if base_episode_id(epid) in withdrawn_ids(cfg, pub):
         return n
     before = sum(1 for w in withdrawn_ids(cfg, pub) if 0 < internal_eps_number(w) < n)
     return n - before
