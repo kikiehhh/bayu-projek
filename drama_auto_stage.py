@@ -25,6 +25,7 @@ SET_X = {
 }
 CUR_SET = [None]
 CUR_MASTER = [None]
+FUTURE_REVEALS = [False]
 POS_NAMES = set(POS_NAMES) | {n for d in SET_X.values() for n in d}
 EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared", "strain"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
@@ -123,6 +124,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             partners = st.get("with")
             d["with"] = sorted({c for c in partners if isinstance(c, str) and c in valid_ids and c != who}) if isinstance(partners, list) else []
         if do == "ghost":
+            if "reveal_mode" in st:
+                from drama_ghost_reveal_policy import MODES
+                if st["reveal_mode"] not in MODES:raise ValueError("Invalid ghost reveal_mode")
+                d["reveal_mode"]=st["reveal_mode"]
             # A separate earlier sound-only beat can introduce this apparition.
             # Do not re-emit the reveal or recorded laugh at its first visible frame.
             if st.get("silent_reveal") is True:
@@ -379,6 +384,9 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
                 x = min(possible,key=lambda v:abs(v-target))
             ghost_params = dict(x=x, y=560, y1=520, size=st["size"], mood=st["mood"],
                                 flip=x > 960, look=-1.0 if x > 960 else 1.0, variant=st.get("variant"))
+            if FUTURE_REVEALS[0]:
+                for policy_key in ("reveal_mode","silent_reveal"):
+                    if policy_key in st:ghost_params[policy_key]=st[policy_key]
             if st.get("rescue_group"):
                 occupied = list((occ if occ is not None else pos).values())
                 hop_exit=st.get("pocong_hop_exit") is True
@@ -570,6 +578,10 @@ def stage_sfx(beats, cast, bg=""):
             if who and not has({"zzz"}):
                 add = [("fx", "zzz", who, 1.8, {"who": who})]
         elif cls == "ghost":
+            # The future compiler schedules the precise shake/sting only once
+            # the ghost actually becomes visible; don't stack legacy bursts.
+            if FUTURE_REVEALS[0] and b[1]=="ghost_reveal" and any(nb[0]=="fx" and nb[1]=="ghost" for nb in beats[i+1:i+5]):
+                continue
             add = [("fx", "shake", None, 0.5, {})]
             add += [("fx", "exclaim", c, 1.0, {}) for c in cast if c not in SP.GHOSTS][:2]
         elif cls == "run":
