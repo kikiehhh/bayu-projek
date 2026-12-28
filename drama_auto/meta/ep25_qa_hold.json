@@ -2,14 +2,8 @@
   "episode": "ep25",
   "status": "held",
   "reasons": [
-    "(a) scene 27 line 9: 'Bal, awas! Ada hantu di belakang lo!' describes 'ghost' but nothing on screen shows it",
-    "(d) scene 32: 'iqbal' appears in a silent scene without being introduced",
-    "(d) scene 35: 5 characters on screen (max 3): ['bayu', 'suzuki', 'nicol', 'iqbal', 'ara_hantu']",
-    "(d) scene 36: 5 characters on screen (max 3): ['bayu', 'suzuki', 'nicol', 'iqbal', 'ara_hantu']",
-    "(d) scene 37: 5 characters on screen (max 3): ['bayu', 'suzuki', 'nicol', 'iqbal', 'ara_hantu']",
-    "(d) scene 38: 5 characters on screen (max 3): ['bayu', 'suzuki', 'nicol', 'iqbal', 'ara_hantu']",
-    "(produser) 3 baris suara masih kayak robot/bermasalah setelah diperbaiki"
+    "kunci suara: sundel_voice belum punya rekaman dengan identitas terverifikasi"
   ],
   "rerender": "ep25",
-  "checked_wita": "2026-12-28 20:03"
+  "checked_wita": "2026-12-28 20:54"
 }
