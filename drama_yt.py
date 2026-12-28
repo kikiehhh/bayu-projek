@@ -3102,16 +3102,36 @@ def render(epc, out, workers=8, t_start=0.0, t_end=None):
     log(f"rendering {t_start:.1f}-{t_end:.1f}s ({f1 - f0} frames @ {FPS} fps); building audio")
     build_audio(epc, audio)
     vid = CACHE / "video.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                           "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
-    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(epc,)) as ex:
-        for i, buf in enumerate(ex.map(render_frame, range(f0, f1), chunksize=10)):
-            ff.stdin.write(buf)
-            if i % 300 == 0:
-                log(f"frame {i}/{f1 - f0}")
-    ff.stdin.close()
-    ff.wait()
+    scene_cache = os.environ.get("DRAMA_SCENE_CACHE_DIR")
+    cached = False
+    if scene_cache:
+        try:
+            from drama_scene_cache import render_visual
+            # Runtime cast can be patched by the shared engine overlay. Hash
+            # the actual loaded values, not merely the source JSON.
+            runtime=(dict(EPMETA),R.CAST,VOICE_ENGINE,os.environ.get("DRAMA_AMBIENT_EPID"),
+                     W,H,FPS,PPU,PLATE_SCALE)
+            with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(epc,)) as ex:
+                stats=render_visual(epc,vid,f0,f1,W,H,FPS,render_frame,ex,BASE,scene_cache,runtime,log)
+            log("scene-cache complete",stats)
+            cached=True
+        except Exception as exc:
+            # The feature is opt-in and may never lower QA. Fall back to the
+            # existing one-shot encoder if validation/concat/cache I/O fails.
+            log("scene-cache rejected; full visual render",type(exc).__name__)
+            vid.unlink(missing_ok=True)
+    if not cached:
+        ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                               "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                               "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
+        with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(epc,)) as ex:
+            for i, buf in enumerate(ex.map(render_frame, range(f0, f1), chunksize=10)):
+                ff.stdin.write(buf)
+                if i % 300 == 0:
+                    log(f"frame {i}/{f1 - f0}")
+        ff.stdin.close()
+        if ff.wait()!=0:
+            raise RuntimeError("Full video encoder failed")
     dur = (f1 - f0) / FPS
     afilt = "anull"
     if t_start > 0 or t_end < total:
