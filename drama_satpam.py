@@ -343,7 +343,83 @@ def _ep25_voice_effect(ep,sc,line):
                  and x.get("side") in ("front","behind") for x in line.get("before",[])))
 
 
+def _ep25_v9_group(ep, sc):
+    """Authored 39-scene rescue group: validate all five, continuous world
+    coordinates and acting; the existing frame overlap/crop/vision gates remain mandatory."""
+    scenes = ep.get("scenes", [])
+    if not _ep25_owner_route(ep) or len(scenes) != 39 or ep.get("owner_review_required") is not True:
+        return False
+    i = next((i for i, candidate in enumerate(scenes) if candidate is sc), -1)
+    cast = ["bayu", "suzuki", "nicol", "iqbal", "ara_hantu"]
+    poses = dict(zip(cast, (230, 610, 990, 1370, 1750)))
+    world = sc.get("world") or {}
+    if (i not in (29,30,31,33,34,35,36,37,38)
+            or sc.get("cast") != cast or sc.get("set") != "rs_lorong"
+            or world.get("map") != "hospital" or world.get("location") != "morgue_approach"
+            or any(sc.get(k) is not True for k in ("hospital_follow_group", "review_wide_camera", "arc_blackout", "ara_without_doll", "run_continuation"))
+            or sc.get("outage_lights") != {"bayu":"phone","suzuki":"torch","iqbal":"torch"}
+            or any(l.get("who") not in cast or l.get("enter") or l.get("exit") for l in sc.get("lines", []))):
+        return False
+    if i in (29,30,31,33,34):
+        left = i in (33,34)
+        a,b = {29:(400,1116),30:(1466,2183),31:(2533,3250),33:(3250,2550),34:(2200,1500)}[i]
+        if left:
+            poses = {c:x+350 for c,x in poses.items()}
+        expected = {"map":"hospital","location":"morgue_approach","offset":a,"end_offset":b,"follow":"bayu"}
+        steps = sc.get("steps") or []
+        return (sc.get("kind") == "silent" and not sc.get("lines") and sc.get("pos") == poses
+                and world == expected and len(steps) == 1
+                and steps[0].get("do") == ("run" if left else "walk_pair")
+                and steps[0].get("who") == "bayu" and steps[0].get("with") == cast[1:]
+                and steps[0].get("direction") == ("left" if left else "right")
+                and steps[0].get("distance") == 350
+                and steps[0].get("dur") == (3 if left else 4.3))
+    if sc.get("pos") != poses or world != {"map":"hospital","location":"morgue_approach","offset":1500} or sc.get("hide_all_torches") is not True:
+        return False
+    if not sc.get("lines") or any(x.get("do") in ("walk","walk_pair","run","board","ghost") for x in _steps(sc)):
+        return False
+    if i == 35:
+        return {x.get("who") for x in _steps(sc) if x.get("do") == "sit"} == set(cast)
+    return sc.get("sit") == cast
+
+
+def _ep25_ara_reaction(ep, si, name, text):
+    # An actual on-screen character, not an omitted ghost FX: Ara is introduced
+    # immediately after Bayu mistakes her for the pursuer.
+    if name != "ghost" or si != 27 or text != "Bal, awas! Ada hantu di belakang lo!":
+        return False
+    sc = ep["scenes"][si]
+    lines = sc.get("lines") or []
+    return (_ep25_five_cast(ep, sc) and sc.get("ara_without_doll") is True
+            and len(lines) > 11 and lines[9].get("who") == "bayu"
+            and lines[9].get("text") == text and lines[9].get("gesture") == "shock"
+            and lines[10].get("who") == "nicol"
+            and lines[10].get("text") == "Eh, tenang, Bay! Ini Ara. Dia yang bantuin kami cari jalan ke sini."
+            and lines[11].get("who") == "ara_hantu" and lines[11].get("text") == "Kak... halo."
+            and sc["pos"]["ara_hantu"] > sc["pos"]["iqbal"])
+
+
+def _ep25_v9_guard_pov(ep, si):
+    scenes = ep.get("scenes", [])
+    if si not in (32,33) or len(scenes) != 39 or not _ep25_owner_route(ep):
+        return False
+    cut = scenes[32]
+    steps = cut.get("steps") or []
+    return (_ep25_v9_group(ep, scenes[31]) and _ep25_v9_group(ep, scenes[33])
+            and cut.get("set") == "loker_rs" and cut.get("kind") == "silent"
+            and cut.get("cast") == ["iqbal"] and cut.get("pos") == {"iqbal":160}
+            and cut.get("world") == {"map":"hospital","location":"morgue_store"}
+            and cut.get("rescue_shoe_outside") is True and cut.get("rescue_doll_outside") is True
+            and cut.get("arc_blackout") is True and cut.get("outage_lights") == {"iqbal":"torch"}
+            and len(steps) == 2 and steps[0].get("do") == "react"
+            and steps[0].get("who") == "iqbal" and steps[0].get("sfx") == "sundel_voice_laugh"
+            and steps[1].get("do") == "ghost" and steps[1].get("rescue_group") is True
+            and steps[1].get("silent_reveal") is True and steps[1].get("pocong_hop_exit") is True)
+
+
 def _ep25_five_cast(ep,sc):
+    if _ep25_v9_group(ep,sc):
+        return True
     return (_ep25_owner_route(ep) and sc.get("cast")==["bayu","suzuki","nicol","iqbal","ara_hantu"]
             and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
             and (sc.get("world") or {}).get("map")=="hospital" and sc["world"].get("location")=="west_chase"
@@ -402,13 +478,13 @@ def check_script(ep, names=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if _action_mentioned(name, rx, text) and not _ep25_retrospective_run(ep,si,name,text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
+                if _action_mentioned(name, rx, text) and not _ep25_retrospective_run(ep,si,name,text) and not _ep25_ara_reaction(ep,si,name,text) and not _staged(req, sc, nxt, scenes[si - 1] if si else None):
                     where = f"line {li}" if kind == "line" else "caption"
                     probs.append(f"(a) scene {si} {where}: '{text[:50]}' describes '{name}' but nothing on screen shows it")
         if si > 0:
             prev = scenes[si - 1]
             boarded = any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black"
-            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si):
+            if prev.get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si) and not _ep25_v9_guard_pov(ep,si):
                 probs.append(f"(d) scene {si}: place changes {prev.get('set')} -> {sc.get('set')} without a card")
         if sc.get("kind") == "silent":
             around = set()
@@ -446,7 +522,7 @@ def auto_fix(ep, names=None, places=None):
             for name, rx, req in ACTIONS:
                 if name in DRIVE_VERBS and not _driving_scene(sc):
                     continue
-                if not _action_mentioned(name, rx, text) or _ep25_retrospective_run(ep,si,name,text) or _staged(req, sc, nxt):
+                if not _action_mentioned(name, rx, text) or _ep25_retrospective_run(ep,si,name,text) or _ep25_ara_reaction(ep,si,name,text) or _staged(req, sc, nxt):
                     continue
                 target = _named(text, sc.get("cast") or [], names) or l.get("who")
                 step = None
@@ -489,7 +565,7 @@ def auto_fix(ep, names=None, places=None):
                     fixes.append(f"scene {si} line {li}: added {step['do']}:{step.get('kind', step.get('track'))} for '{name}'")
         prev = scenes[si - 1] if si > 0 else None
         boarded = bool(prev) and (any(x.get("do") in ("board", "board_card") for x in _all_steps(prev)) or prev.get("style") == "black")
-        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si):
+        if si > 0 and scenes[si - 1].get("set") != sc.get("set") and not (sc.get("card") or "").strip() and not boarded and not _ep25_same_door_cut(ep,si) and not _ep25_v9_guard_pov(ep,si):
             nm = places.get(sc.get("set"), sc.get("set", "")).upper()
             sc["card"] = (f"DI {nm}..." if nm else "KEMUDIAN...")[:60]
             fixes.append(f"scene {si}: card '{sc['card']}' added (place change)")
