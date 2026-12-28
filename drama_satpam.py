@@ -722,7 +722,24 @@ def check_compiled(epc, Y, fps=4.0):
         while t < S["t1"]:
             stats["frames"] += 1
             xs = {c: Y.actor_x(S, c, t) for c in ids}
-            vis = [c for c in ids if -150 < xs[c] < W + 150 and (not hasattr(S["actors"][c].get("vis"), "at") or S["actors"][c]["vis"].at(t))]
+            tracked = S.get("hospital_follow_group") is True
+            # This tracking camera sees actors whose unprojected x lies outside
+            # the nominal 1920px plate. Check every actually visible body.
+            screen_x = {c:Y._ep25_project(S,t,xs[c],540.)[0] for c in ids} if tracked else xs
+            vis = [c for c in ids if -150 < screen_x[c] < W + 150 and (not hasattr(S["actors"][c].get("vis"), "at") or S["actors"][c]["vis"].at(t))]
+            if tracked:
+                from drama_master_world import camera_offset, location
+                off=camera_offset(S["world"],S,t,Y.actor_x)
+                width=location("hospital","morgue_approach")["width"]
+                for c in ids:
+                    if not 80<=off+xs[c]<=width-80:
+                        msg=f"(b) scene {S['idx']} {c} leaves physical master floor"
+                        if msg not in probs:probs.append(msg)
+                for c in vis:
+                    half=.90*Y.body_half_width(c,S)
+                    if screen_x[c]-half<0 or screen_x[c]+half>W:
+                        msg=f"(b) scene {S['idx']} {c} cropped by hospital tracking camera"
+                        if msg not in probs:probs.append(msg)
             # BT-49 / t847u: feet must be on walkable ground; the driver must sit in the front seat at the wheel.
             try:
                 import drama_zones as Z
@@ -731,7 +748,7 @@ def check_compiled(epc, Y, fps=4.0):
                     A = S["actors"][c]
                     pose = A["pose"].at(t) if hasattr(A.get("pose"), "at") else A.get("pose")
                     act = A["act"].at(t) if hasattr(A.get("act"), "at") else A.get("act")
-                    msg = Z.check_footing(S.get("bg"), c, xs[c], ys[c], pose=pose, act=act)
+                    msg = Z.check_footing(S.get("bg"), c, screen_x[c], ys[c], pose=pose, act=act)
                     if msg:
                         key = ("foot", c)
                         run.setdefault(key, [t, t, msg])
