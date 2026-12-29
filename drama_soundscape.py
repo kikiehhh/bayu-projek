@@ -161,6 +161,32 @@ def phone_funkot_end(epc, scene, cue):
     return end
 
 
+def bayu24_phone_lure_end(epc, scene, cue):
+    """Exact authored Bayu24 lure, only while Suzuki visibly carries his phone."""
+    start, end = cue["t0"], cue["t1"]
+    if (epc.get("ambient_channel") not in {"bayu", "pararel"}
+            or epc.get("ambient_epid") != "ep26" or scene.get("source_scene") != 0
+            or cue.get("track") != "dj_funkot_ugal" or cue.get("mode") != "loop"):
+        return start
+    covering = [s for s in epc["scenes"] if s["t0"] < end and start < s["t1"]]
+    authored = [s for s in covering if s.get("kind") == "scene"]
+    if [s.get("source_scene") for s in authored] != [0, 1, 2, 3, 4]:
+        raise ValueError("Bayu24 lure: missing expected scene sequence")
+    for s in authored:
+        a = (s.get("actors") or {}).get("suzuki", {})
+        prop, visible = a.get("prop"), a.get("vis")
+        if prop is None or visible is None:
+            raise ValueError("Bayu24 lure: Suzuki phone missing")
+        lo, hi = max(start, s["t0"]), min(end, s["t1"])
+        # Check every change as well as interval endpoints (no sampling gaps).
+        times = {lo, max(lo, hi - 1e-7)}
+        for track in (prop, visible):
+            times.update(t for t, _ in track.keys if lo <= t < hi)
+        if any(prop.at(t) != "phone" or not visible.at(t) for t in times):
+            raise ValueError("Bayu24 lure: phone must stay visibly carried until stop")
+    return end
+
+
 def allowed_cues(epc):
     """Only keep authorized diegetic songs, bounded by their visible scene."""
     for c in epc.get("cues", ()):
@@ -181,6 +207,8 @@ def allowed_cues(epc):
             demo=next((f for f in sc.get("fx",()) if f.get("kind")=="headset_demo" and f["t0"]<=c["t0"]<f["t1"]),None)
             if not demo or "suzuki" not in sc.get("actors",{}):continue
             end=min(c["t1"],demo["t1"]-.42,sc["t1"],c["t0"]+1.25)
+        elif epc.get("ambient_epid") == "ep26" and c.get("track") == "dj_funkot_ugal":
+            end = bayu24_phone_lure_end(epc, sc, c)
         else:
             end = phone_funkot_end(epc, sc, c)
         if end > c["t0"]:
