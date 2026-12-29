@@ -248,6 +248,10 @@ def compile_episode(ep):
     scenes, speech, sfx, cues = [], [], [], []
     t = 0.0
     udin_missing_left_shoe = False
+    # Exact review-only Bayu24 lure; ordinary episode cues retain scene-local behavior.
+    bayu24_lure = (EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID")) == "ep26"
+    lure_start = None
+    lure_stop = None
     for si, sc in enumerate(ep):
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc and type(sc[key]) is not bool:
@@ -369,6 +373,16 @@ def compile_episode(ep):
                 if ch in H.SHARED_SCORE_CHANNELS and track and track not in H.SUZUKI_TRACKS:
                     continue  # writer score suggestions must not even interrupt a valid diegetic song
                 offset = b[6] if len(b) > 6 else 0.0
+                source_scene = sc.get("source_scene")
+                if bayu24_lure:
+                    if source_scene == 0 and track == "dj_funkot_ugal" and mode == "loop" and not mdur:
+                        if lure_start is not None:
+                            raise ValueError("Bayu24 lure: duplicate music start")
+                        lure_start = t
+                    elif lure_start is not None and lure_stop is None:
+                        if source_scene != 4 or track:
+                            raise ValueError("Bayu24 lure: unexpected music replacement before hide")
+                        lure_stop = t
                 for c in cues:
                     if c["t1"] is None or (c["t1"] > t and c["mode"] != "pass" and mode != "pass"):
                         c["t1"] = t          # a new cue replaces the running one ("eh, salah lagu!")
@@ -427,6 +441,9 @@ def compile_episode(ep):
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
             if c["t1"] is None and c["scene"] == si:
+                if (bayu24_lure and lure_start is not None and lure_stop is None
+                        and c["track"] == "dj_funkot_ugal" and c["t0"] == lure_start):
+                    continue  # explicit stop at authored scene 4, not intermediate scene boundaries
                 c["t1"] = S["t1"]
         # blink schedules
         for cid in S["actors"]:
@@ -450,6 +467,15 @@ def compile_episode(ep):
     for a, b in zip(scenes, scenes[1:]):
         if a["kind"] == "scene" and b["kind"] == "scene":
             sfx.append((b["t0"] - 0.12, "whoosh"))
+    if bayu24_lure:
+        spans = [c for c in cues if c["track"] == "dj_funkot_ugal" and c["t0"] == lure_start]
+        if (lure_start is None or lure_stop is None or len(spans) != 1
+                or spans[0]["t1"] != lure_stop or not lure_start < lure_stop):
+            raise ValueError("Bayu24 lure: missing or interrupted start/stop")
+        chase = [sc for sc in scenes if sc.get("source_scene") in (1, 2, 3)]
+        if {sc["source_scene"] for sc in chase} != {1, 2, 3} or any(
+                not (lure_start <= sc["t0"] < sc["t1"] <= lure_stop) for sc in chase):
+            raise ValueError("Bayu24 lure: three chase scenes must be covered continuously")
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
