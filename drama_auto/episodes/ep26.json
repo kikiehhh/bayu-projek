@@ -86,13 +86,6 @@
           "exit": false,
           "after": [
             {
-              "do": "fx",
-              "kind": "headset_demo",
-              "who": "suzuki",
-              "dur": 2.2,
-              "wait": false
-            },
-            {
               "do": "wait",
               "dur": 0.32
             },
@@ -100,10 +93,14 @@
               "do": "music",
               "track": "dj_funkot_ugal",
               "gain": 1.15,
-              "mode": "once",
-              "dur": 1.2,
+              "mode": "loop",
+              "dur": 30,
               "offset": 8,
-              "wait": true
+              "wait": false
+            },
+            {
+              "do": "wait",
+              "dur": 1.2
             },
             {
               "do": "wait",
@@ -121,16 +118,6 @@
           "enter": false,
           "exit": false,
           "after": [
-            {
-              "do": "fx",
-              "kind": "ghost_shadow",
-              "dur": 2,
-              "wait": false,
-              "x0": 1400,
-              "x1": 1100,
-              "ghost": "sundel_bolong_merah",
-              "sfx": "sundel_voice_laugh"
-            },
             {
               "do": "ghost",
               "variant": "sundel_bolong_merah",
@@ -170,7 +157,7 @@
           ]
         }
       ],
-      "action": "Melanjutkan rencana dua tim: Suzuki mengangkat cup headset asli berukuran tetap, cue lama yang disetujui berbunyi sesaat lalu cup ditutup; Bayu menarik perhatian kedua hantu. Sundel dan Kuntilanak terdengar dulu lalu berwujud, mengejar ke kiri. Keluar dari pintu yang sama, layar hitam dan bunyi pintu rekaman. Udin dan boneka belum diambil.",
+      "action": "Melanjutkan rencana dua tim: Suzuki mengeluarkan ponsel dan menyalakan lagu DJ asli yang sudah disetujui melalui pengeras suara ponsel; headset tetap satu objek ukuran asli. Musik terus terdengar selama pengejaran, tidak putus pada pergantian adegan. Bayu menarik perhatian Sundel dan Kuntilanak yang sudah terlihat sebelumnya; kedua hantu merespons dan mengikuti ke kiri, bukan muncul ulang tanpa sebab. Keluar dari pintu yang sama, layar hitam dan bunyi pintu rekaman. Udin dan boneka belum diambil.",
       "arc_blackout": true,
       "outage_lights": {
         "suzuki": "torch",
@@ -187,7 +174,7 @@
       },
       "review_wide_camera": true,
       "rescue_shoe_outside": true,
-      "review_note": " Cue suara karakter perempuan asli bank, dimodifikasi pitch/echo; bunyi selaras kemunculan, tidak berupa synth robot. Jaga volume dialog dan musik.",
+      "review_note": "Preflight wajib memperlihatkan ponsel Suzuki, tindakan menyalakan musik, dan dua hantu yang sebelumnya sudah terlihat; cue lama tidak boleh berhenti sebelum perintah di tempat persembunyian.",
       "door_transition": {
         "type": "recorded-black",
         "sfx": "hall_door_open_recorded",
@@ -408,12 +395,32 @@
           "emo": "scared",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "music",
+              "track": null,
+              "gain": 0,
+              "mode": "loop",
+              "dur": 0,
+              "wait": false
+            },
+            {
+              "do": "sit",
+              "who": "bayu",
+              "dur": 0.6
+            },
+            {
+              "do": "sit",
+              "who": "suzuki",
+              "dur": 0.6
+            }
+          ]
         },
         {
           "who": "suzuki",
           "text": "Udah engkok matiin, Cong. Ssst, jangan gerak.",
-          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG. Bisikan pelan, jelas; sedang bersembunyi.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -423,7 +430,7 @@
         {
           "who": "bayu",
           "text": "Mereka lewat... tahan dulu, Mas.",
-          "dir": "Natural Jakarta, teks persis.",
+          "dir": "Natural Jakarta, teks persis. Bisikan pelan, jelas; sedang bersembunyi.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -433,7 +440,7 @@
         {
           "who": "suzuki",
           "text": "Udah lewat ke kiri. Ayo balik kanan, Cong. Pintu tadi masih di sana.",
-          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG. Bisikan hati-hati sampai benar-benar aman.",
           "gesture": "explain",
           "emo": "worried",
           "sfx": "",
@@ -446,7 +453,7 @@
         "location": "west_chase",
         "offset": 23850
       },
-      "action": "Kedua badan dan kaki benar-benar tertutup lemari foreground, semua lampu dan musik mati. Dua hantu lewat ke kiri hingga keluar frame; baru Bayu dan Suzuki berdiri.",
+      "action": "Bayu memberi perintah sebelum jongkok; Suzuki menghentikan musik ponsel dan mengembalikan headset utuh ke posisi pakai bila sempat terangkat. Kedua senter mati. Kedua badan dan kaki benar-benar tertutup lemari foreground. Dua hantu lewat ke kiri hingga keluar frame; hanya setelah aman Bayu dan Suzuki berdiri.",
       "time": "night",
       "horror_audio": true,
       "mood": "tense",
@@ -456,19 +463,7 @@
       "pos": {
         "bayu": 620,
         "suzuki": 1010
-      },
-      "intro": [
-        {
-          "do": "sit",
-          "who": "bayu",
-          "dur": 0.6
-        },
-        {
-          "do": "sit",
-          "who": "suzuki",
-          "dur": 0.6
-        }
-      ]
+      }
     },
     {
       "set": "rs_lorong",
@@ -2135,7 +2130,8 @@
   "held_reasons": [
     "Profil suara Pocong Merah belum terkunci di roster/voice contract; dua dialog tidak boleh memakai suara pengganti.",
     "Perlu preflight versi 6 tokoh, aksi dokter tarik suster, pancaran senter kanan, pinset non-instruksional, pintu fisik, foreground lemari, pickup boneka, dan gerak rombongan parkir.",
-    "Sinkronkan master v2 ke Nicol9, timing dan blocking harus identik, belum siap TTS/render."
+    "Sinkronkan master v2 ke Nicol9, timing dan blocking harus identik, belum siap TTS/render.",
+    "Verifikasi render aktual cue DJ ponsel kontinu dari adegan umpan sampai perintah berhenti, tangan/ponsel/headset dan dua pengejar fisik; lampu mati sebelum bisik, lemari tetap menutup badan/kaki. Renderer membatasi cue terbuka di akhir scene; cue 30 detik harus dibuktikan berakhir tepat di event stop adegan 4 (jika durasi aktual lebih panjang, perbaiki timeline dahulu)."
   ],
   "next_episode_boundary": {
     "bayu": "Bayu25: kelanjutan Udin/Suzuki/Honde Mande.",
