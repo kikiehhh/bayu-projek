@@ -463,12 +463,16 @@
       "mood": "tense",
       "arc_blackout": true,
       "review_wide_camera": true,
-      "outage_lights": {},
+      "outage_lights": {
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
       "pos": {
         "bayu": 620,
         "suzuki": 1010
       },
-      "bait_phone_carry": true
+      "bait_phone_carry": true,
+      "bait_lights_off_at_stop": true
     },
     {
       "set": "rs_lorong",

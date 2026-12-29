@@ -73,6 +73,34 @@ class Lure(unittest.TestCase):
             renderer.render_scene(cue["t1"]-.3,p["scenes"][4])
             renderer.render_scene(cue["t1"]+.3,p["scenes"][4])
         self.assertEqual(seen,[(None,True,None),(None,None,None)])
+    def test_lights_and_song_stop_together_actual_frames(self):
+        import numpy as np
+        x=fixture()
+        for sc in x:
+            sc["bait_phone_carry"]=True
+            sc["actors"]["suzuki"]["prop"]=None
+            sc["outage_lights"]={"suzuki":"torch","bayu":"phone"}
+            sc["arc_blackout"]=True
+        x[4]["bait_lights_off_at_stop"]=True
+        p=self.compile(x)
+        cue=list(allowed_cues(p))[0]
+        s=p["scenes"][4]; t=cue["t1"]
+        self.assertEqual(s["bait_lights_off_time"],t)
+        f1=renderer.render_scene(t-.12,s); f2=renderer.render_scene(t+.12,s)
+        # Actual pixel luminance, exclude subtitle and channel logo regions.
+        a=np.asarray(f1)[150:900,200:1750,:].mean()
+        b=np.asarray(f2)[150:900,200:1750,:].mean()
+        self.assertGreater(a,b*1.20)
+        self.assertGreater(b,0.)  # approved faint dark ambience remains
+    def test_missing_lamp_rejected(self):
+        x=fixture()
+        for sc in x:sc["bait_phone_carry"]=True
+        x[4]["bait_lights_off_at_stop"]=True
+        x[4]["outage_lights"]={"bayu":"phone"}
+        with self.assertRaises(ValueError):self.compile(x)
+    def test_light_stop_marker_without_phone_rejected(self):
+        x=fixture();x[4]["bait_lights_off_at_stop"]=True
+        with self.assertRaises(ValueError):self.compile(x)
     def test_missing_carry_marker_holds(self):
         x=fixture()
         for i,sc in enumerate(x):

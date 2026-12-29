@@ -291,6 +291,8 @@ def compile_episode(ep):
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
         if bayu24_lure and sc.get("source_scene") in range(5) and sc.get("bait_phone_carry") is True:
             S["bait_phone_carry"] = True
+        if bayu24_lure and sc.get("source_scene") == 4 and sc.get("bait_lights_off_at_stop") is True:
+            S["bait_lights_off_at_stop"] = True
         if sc.get("hide_all_torches"): S["hide_all_torches"]=True
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
@@ -496,6 +498,13 @@ def compile_episode(ep):
             original.set(lo, "phone")
             original.set(hi, restored)
             sc["bait_phone_window"] = (lo,hi)
+            if sc.get("bait_lights_off_at_stop"):
+                if sc.get("source_scene") != 4 or hi != lure_stop or sc.get("outage_lights") != {"bayu":"phone","suzuki":"torch"}:
+                    raise ValueError("Bayu24 hide: both practical lights must be on until the music stop")
+                sc["bait_lights_off_time"] = hi
+        for sc in scenes:
+            if sc.get("bait_lights_off_at_stop") and "bait_lights_off_time" not in sc:
+                raise ValueError("Bayu24 hide: missing synchronized phone/music stop")
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
@@ -1900,6 +1909,8 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
               for cue in S["fx"] if cue["kind"] == "flashlight_on" and cue["t0"] <= t < S["t1"]
               and "hand_r" in anchors.get(cue["target"], {})]
     if _ep25_hidden_torches(S,t): active=[]
+    if "bait_lights_off_time" in S and t >= S["bait_lights_off_time"]:
+        active=[]  # same authored instant as the diegetic music stop
     if not active and not (S.get("horror_v8_visuals") and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
@@ -2402,6 +2413,14 @@ def render_scene(t, S, info=None):
                 st["arm_front"] = (st["arm_front"][0], True)
                 if device != "torch":
                     st["prop"] = None  # not a duplicate in the torch hand
+        if device and "bait_lights_off_time" in S and t >= S["bait_lights_off_time"]:
+            # The unlit object stays in the original hand; lower it rather
+            # than pointing an imaginary beam or teleporting the object away.
+            st["hands"] = (R.GESTURES["idle"][0], st["hands"][1])
+            st["arm_free"] = (False, st["arm_free"][1])
+            if device == "torch":
+                st["prop"] = "senter"
+                st["senter_angle_deg"] = -72.
         for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):
             from drama_master_door import bound,pose
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:

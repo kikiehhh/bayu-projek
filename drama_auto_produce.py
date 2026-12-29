@@ -641,6 +641,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         scn["source_scene"] = si
         if _epid == "ep26" and si in range(5) and sc.get("bait_phone_carry") is True:
             scn["bait_phone_carry"] = True
+        if _epid == "ep26" and si == 4 and sc.get("bait_lights_off_at_stop") is True:
+            scn["bait_lights_off_at_stop"] = True
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)
