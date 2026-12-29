@@ -1,5 +1,6 @@
 """Offline timeline/visible-dependency regression for held Bayu24. No TTS/render/upload."""
 import unittest
+from unittest.mock import patch
 import drama_yt as renderer
 from drama_soundscape import allowed_cues
 
@@ -43,8 +44,39 @@ class Lure(unittest.TestCase):
     def test_phone_put_away_even_briefly(self):
         x=fixture(); x[1]["beats"].extend([("set","suzuki",{"prop":None}),("wait",.1)])
         with self.assertRaises(ValueError): list(allowed_cues(self.compile(x)))
+    def test_authored_carry_through_run_and_stop(self):
+        x=fixture()
+        for i,sc in enumerate(x):
+            sc["bait_phone_carry"]=True
+            sc["actors"]["suzuki"]["prop"]=None
+            if i<4: sc["outage_lights"]={"suzuki":"torch","bayu":"phone"}
+        x[1]["beats"]=[("run","suzuki",750,3,False),("run","bayu",350,3,True),
+                       ("set","suzuki",{"prop":None}),("wait",7.)]
+        p=self.compile(x)
+        cue=list(allowed_cues(p))[0]
+        s=p["scenes"][1]
+        draw=renderer.R.draw_character
+        seen=[]
+        def capture(fr,cid,ppu,fx,fy,st):
+            if cid=="suzuki": seen.append((st.get("prop"),st.get("bait_phone_left"),st.get("running")))
+            return draw(fr,cid,ppu,fx,fy,st)
+        with patch.object(renderer.R,"draw_character",side_effect=capture):
+            for u in (.2,1.1,2.5):
+                self.assertEqual(renderer.render_scene(s["t0"]+u,s).size,(1920,1080))
+        self.assertEqual(len(seen),3)
+        self.assertTrue(all(a in ("senter","senter_left") and b and c for a,b,c in seen))
+        a=p["scenes"][4]["actors"]["suzuki"]["prop"]
+        self.assertEqual(a.at(cue["t1"]-.01),"phone")
+        self.assertIsNone(a.at(cue["t1"]+.01))
+    def test_missing_carry_marker_holds(self):
+        x=fixture()
+        for i,sc in enumerate(x):
+            sc["actors"]["suzuki"]["prop"]=None
+            if i!=2: sc["bait_phone_carry"]=True
+        with self.assertRaises(ValueError): list(allowed_cues(self.compile(x)))
     def test_preexisting_episode_still_scene_local(self):
         p=self.compile(fixture(),"ep25")
         self.assertEqual(p["cues"][0]["t1"],p["scenes"][0]["t1"])
 if __name__ == "__main__":
     unittest.main()
+

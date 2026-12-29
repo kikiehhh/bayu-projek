@@ -179,7 +179,8 @@
         "type": "recorded-black",
         "sfx": "hall_door_open_recorded",
         "destination": "west_chase"
-      }
+      },
+      "bait_phone_carry": true
     },
     {
       "set": "rs_lorong",
@@ -245,7 +246,8 @@
       "outage_lights": {
         "bayu": "phone",
         "suzuki": "torch"
-      }
+      },
+      "bait_phone_carry": true
     },
     {
       "set": "rs_lorong",
@@ -311,7 +313,8 @@
       "outage_lights": {
         "bayu": "phone",
         "suzuki": "torch"
-      }
+      },
+      "bait_phone_carry": true
     },
     {
       "set": "rs_lorong",
@@ -377,7 +380,8 @@
       "outage_lights": {
         "bayu": "phone",
         "suzuki": "torch"
-      }
+      },
+      "bait_phone_carry": true
     },
     {
       "set": "rs_lorong",
@@ -463,7 +467,8 @@
       "pos": {
         "bayu": 620,
         "suzuki": 1010
-      }
+      },
+      "bait_phone_carry": true
     },
     {
       "set": "rs_lorong",

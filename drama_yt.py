@@ -289,6 +289,8 @@ def compile_episode(ep):
         if type(sc.get("source_scene")) is int:
             S["source_scene"] = sc["source_scene"]
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
+        if bayu24_lure and sc.get("source_scene") in range(5) and sc.get("bait_phone_carry") is True:
+            S["bait_phone_carry"] = True
         if sc.get("hide_all_torches"): S["hide_all_torches"]=True
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
@@ -476,6 +478,24 @@ def compile_episode(ep):
         if {sc["source_scene"] for sc in chase} != {1, 2, 3} or any(
                 not (lure_start <= sc["t0"] < sc["t1"] <= lure_stop) for sc in chase):
             raise ValueError("Bayu24 lure: three chase scenes must be covered continuously")
+        # The explicitly authored carry uses its own interval; dialogue rest poses
+        # must not put the phone away while the song is audible. Torch remains in
+        # the right hand; the phone is rendered in the other hand below.
+        for sc in scenes:
+            if not sc.get("bait_phone_carry"):
+                continue
+            a = sc.get("actors", {}).get("suzuki")
+            if a is None:
+                raise ValueError("Bayu24 phone carry: missing Suzuki")
+            lo, hi = max(lure_start, sc["t0"]), min(lure_stop, sc["t1"])
+            if lo >= hi:
+                raise ValueError("Bayu24 phone carry: empty interval")
+            original = a["prop"]
+            restored = original.at(hi)
+            original.keys = [(k,v) for k,v in original.keys if not lo <= k < hi]
+            original.set(lo, "phone")
+            original.set(hi, restored)
+            sc["bait_phone_window"] = (lo,hi)
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
@@ -2369,6 +2389,20 @@ def render_scene(t, S, info=None):
                 st["arm_front"]=(True,False)
                 st["arm_free"]=(False,st["arm_free"][1])
                 st["senter_angle_deg"]=-math.degrees(angle)
+        if ident == "suzuki" and S.get("bait_phone_window"):
+            lo, hi = S["bait_phone_window"]
+            if lo <= t < hi:
+                st = dict(st)
+                if device == "torch":
+                    st["bait_phone_left"] = True
+                    st["hands"] = (st["hands"][0], (-20., -48.))
+                    st["arm_free"] = (st["arm_free"][0], False)
+                    st["hand_kind"] = (st["hand_kind"][0], "fist")
+                    st["arm_front"] = (st["arm_front"][0], True)
+                else:
+                    st["prop"] = "phone"
+                    st["hands"] = (R.GESTURES["phone_low"][0], st["hands"][1])
+                    st["arm_free"] = (False, st["arm_free"][1])
         for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):
             from drama_master_door import bound,pose
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:
@@ -3189,3 +3223,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

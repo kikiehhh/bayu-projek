@@ -2325,6 +2325,9 @@ def draw_character(frame, cid, ppu, fx, fy, st):
     for i, (sx, sy, ex, ey, hx, hy, kind, _l1, _l2, _fr) in enumerate(arm_draws):
         if ch.get("spirit_missing_arm")==i:
             continue
+        if i == 1 and st.get("bait_phone_left") and cid == "suzuki":
+            phone = prop_sprite("phone", kk)
+            _paste_rot(frame, phone[0], phone[1], -8, S(hx + 1.0, hy - 4.0))
         if prop and i == 0:
             if prop.startswith("phone"):
                 p = prop_sprite("phone", kk, 1 if prop == "phone_rec" else 0)
