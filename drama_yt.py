@@ -2393,16 +2393,15 @@ def render_scene(t, S, info=None):
             lo, hi = S["bait_phone_window"]
             if lo <= t < hi:
                 st = dict(st)
-                if device == "torch":
-                    st["bait_phone_left"] = True
-                    st["hands"] = (st["hands"][0], (-20., -48.))
-                    st["arm_free"] = (st["arm_free"][0], False)
-                    st["hand_kind"] = (st["hand_kind"][0], "fist")
-                    st["arm_front"] = (st["arm_front"][0], True)
-                else:
-                    st["prop"] = "phone"
-                    st["hands"] = (R.GESTURES["phone_low"][0], st["hands"][1])
-                    st["arm_free"] = (False, st["arm_free"][1])
+                # Preserve the same phone/hand across the cut into hiding;
+                # the right hand remains the torch hand, even when not lit.
+                st["bait_phone_left"] = True
+                st["hands"] = (st["hands"][0], (-20., -48.))
+                st["arm_free"] = (st["arm_free"][0], False)
+                st["hand_kind"] = (st["hand_kind"][0], "fist")
+                st["arm_front"] = (st["arm_front"][0], True)
+                if device != "torch":
+                    st["prop"] = None  # not a duplicate in the torch hand
         for _door in (f for f in S["fx"] if f["kind"]=="inspection_door"):
             from drama_master_door import bound,pose
             if bound(_door) and _door.get("target")==ident and _door["t0"]<=t<_door["t1"]:

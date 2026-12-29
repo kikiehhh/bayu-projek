@@ -68,6 +68,11 @@ class Lure(unittest.TestCase):
         a=p["scenes"][4]["actors"]["suzuki"]["prop"]
         self.assertEqual(a.at(cue["t1"]-.01),"phone")
         self.assertIsNone(a.at(cue["t1"]+.01))
+        seen.clear()
+        with patch.object(renderer.R,"draw_character",side_effect=capture):
+            renderer.render_scene(cue["t1"]-.3,p["scenes"][4])
+            renderer.render_scene(cue["t1"]+.3,p["scenes"][4])
+        self.assertEqual(seen,[(None,True,None),(None,None,None)])
     def test_missing_carry_marker_holds(self):
         x=fixture()
         for i,sc in enumerate(x):
