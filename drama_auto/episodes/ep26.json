@@ -94,7 +94,7 @@
               "track": "dj_funkot_ugal",
               "gain": 1.15,
               "mode": "loop",
-              "dur": 30,
+              "dur": 0,
               "offset": 8,
               "wait": false
             },
@@ -2131,7 +2131,7 @@
     "Profil suara Pocong Merah belum terkunci di roster/voice contract; dua dialog tidak boleh memakai suara pengganti.",
     "Perlu preflight versi 6 tokoh, aksi dokter tarik suster, pancaran senter kanan, pinset non-instruksional, pintu fisik, foreground lemari, pickup boneka, dan gerak rombongan parkir.",
     "Sinkronkan master v2 ke Nicol9, timing dan blocking harus identik, belum siap TTS/render.",
-    "Verifikasi render aktual cue DJ ponsel kontinu dari adegan umpan sampai perintah berhenti, tangan/ponsel/headset dan dua pengejar fisik; lampu mati sebelum bisik, lemari tetap menutup badan/kaki. Renderer membatasi cue terbuka di akhir scene; cue 30 detik harus dibuktikan berakhir tepat di event stop adegan 4 (jika durasi aktual lebih panjang, perbaiki timeline dahulu)."
+    "Verifikasi render aktual cue DJ ponsel kontinu dari adegan umpan sampai perintah berhenti, tangan/ponsel/headset dan dua pengejar fisik; lampu mati sebelum bisik, lemari tetap menutup badan/kaki. Kompilasi wajib mempertahankan cue melintasi ketiga adegan kejar dan menutupnya tepat di perintah adegan 4."
   ],
   "next_episode_boundary": {
     "bayu": "Bayu25: kelanjutan Udin/Suzuki/Honde Mande.",
