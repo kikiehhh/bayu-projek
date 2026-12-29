@@ -517,6 +517,38 @@
       "privacy": "public",
       "playlist_name": "Bayu Vlog Shorts",
       "owner_approved": true
+    },
+    {
+      "episode_id": "ep25",
+      "public_episode": 23,
+      "video_id": "1d9v-p_ukEA",
+      "url": "https://youtu.be/1d9v-p_ukEA",
+      "title": "Tiga Hantu Menjaga Udin! | Bayu Vlog Eps. 23",
+      "published_wita": "2026-12-29 08:51 (verified)",
+      "privacy": "public",
+      "status": "public",
+      "owner_approved": true,
+      "asset": "Bayu-23-V10-Targeted-Review.mp4",
+      "sha256": "a7859c19ea63a84fe770b2d5eec748bcf3de86e0d66296fdb574336dc198766c",
+      "playlist_name": "Bayu Vlog",
+      "notes": "Exact V10 owner-approved publication via Studio; do not rerender or upload again."
+    },
+    {
+      "episode_id": "short_ep25",
+      "source_episode": "ep25",
+      "public_episode": 23,
+      "video_id": "hPCvLq0JHWA",
+      "url": "https://youtube.com/shorts/hPCvLq0JHWA",
+      "title": "Bayu 23 — Coming Soon! | Pararel Story #Shorts",
+      "published_wita": "2026-12-29 05:52 (verified)",
+      "privacy": "public",
+      "status": "public",
+      "owner_approved": true,
+      "owner_approved_teaser": true,
+      "asset": "Bayu-23-Teaser-Coming-Soon.mp4",
+      "sha256": "10ed84efeb3ee3167411f24adbf05187e9ca3a1f507f23b9539528e313acbe20",
+      "related_video_id": "1d9v-p_ukEA",
+      "caption_status": "Bayu Vlog Episode 23 SUDAH TAYANG: https://youtu.be/1d9v-p_ukEA"
     }
   ],
   "scheduled": []
