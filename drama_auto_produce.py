@@ -28,6 +28,7 @@ from tools import drama_score_policy as Score
 from drama_auto_publish import has_publish_hold, publish_hold_path, production_meta_current, short_meta_current
 import human_outro
 import drama_satpam as SP  # noqa: E402
+import drama_crossover_review as CR
 import title_pool
 
 ROOT = Path(__file__).resolve().parent
@@ -161,6 +162,7 @@ def apply_acts_scene(sc):
 
 def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=None, commit_bgm=None):
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
+    CR.assert_render_ready(ep)
     import drama_auto_stage as ST
     from drama_rescue_sequence import validate_episode as validate_rescue_episode
     validate_rescue_episode(ep)
@@ -236,8 +238,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         ep25_chase = (ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and (sc.get("world") or {}).get("location")=="west_chase")
         ep25_reunion = ep25_chase and sc.get("set")=="rs_lorong" and list(sc.get("cast") or []) == ["bayu","suzuki","nicol","iqbal","ara_hantu"] and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
         group_approach=(ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
-        cast = list(sc["cast"])[:5 if ep25_reunion or group_approach else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
-        xs = [230,610,990,1370,1750] if group_approach else [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
+        explicit_group = CR.explicit_group(ep, sc)
+        if explicit_group:
+            cast, xs = explicit_group
+        else:
+            cast = list(sc["cast"])[:5 if ep25_reunion or group_approach else 4 if quartet or sc.get("arc_blackout") else MAX_ON_SCREEN]
+            xs = [230,610,990,1370,1750] if group_approach else [230,720,1050,1380,1710] if ep25_reunion else SLOTS[len(cast)]
         pos = {c: xs[i] for i, c in enumerate(cast)}
         if isinstance(sc.get("pos"), dict):   # explicit staging (e.g. angkot seats); kept >= MIN_GAP apart
             for c, v in sc["pos"].items():
@@ -289,7 +295,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             # camera recenters the actors; do not squash them to a 1920px plate.
             pos = ep25_tracking_group_positions(sc,MW.location("hospital","morgue_approach")["width"])
         elif not Z.is_cabin(sc["set"]):
-            packed = Z.pack_xs(sc["set"], [pos[c] for c in cast])
+            packed = (Z.pack_xs(sc["set"], [pos[c] for c in cast], min_gap=280.)
+                      if explicit_group else Z.pack_xs(sc["set"], [pos[c] for c in cast]))
             for c, x_ in zip(cast, packed):
                 pos[c] = x_
         _drv = (sc.get("drive") or ([c for c in cast if c == "nicol"] or list(cast)[:1]) or [None])[0]
@@ -322,6 +329,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             rest = REST.get(c, "idle")
             actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest),
                              expr=(sc.get("face_rest") or "normal") if c not in EX.GHOSTS else "normal")
+            if explicit_group:
+                actors[c]["scale"] = {4: 1.0, 5: 0.84, 6: 0.72}[len(cast)]
             _acts = apply_acts_scene(sc)          # BT-49: real activity animation for this character
             if _acts.get(c):
                 actors[c]["act"] = _acts[c]
@@ -362,7 +371,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if _fl:       # BT-40 t749u: every floor announces itself (lift plate) so the viewer knows where we are
             beats.append(("fx", "floor_label", None, 2.2, {"text": _fl, "wait": False}))
         safe = bool(ep.get("_safe_staging"))
-        if safe:   # satpam re-render: every walk ends on the walker's own slot (slots never overlap)
+        if safe and not explicit_group:   # satpam re-render: every walk ends on the walker's own slot (slots never overlap)
             for lst in [sc.get("steps") or [], sc.get("intro") or []] + [l.get("after") or [] for l in sc.get("lines", [])] + \
                        [l.get("before") or [] for l in sc.get("lines", [])]:
                 for st_ in lst:
@@ -436,7 +445,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if l.get("sfx"):
                 beats.append(("sfx", l["sfx"]))
             emo, g = l["emo"], l["gesture"]
-            if quartet or sc["set"] == "angkot_dalam" or l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):
+            if explicit_group or quartet or sc["set"] == "angkot_dalam" or l.get("cam") == "wide" or (sc.get("drive") and li % 3 == 1):
                 cam = "wide"
             elif l.get("cam") == "two" and prev and prev != c:
                 cam = ("two", c, prev)
@@ -597,11 +606,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             actor=actors["ara_hantu"]
             actor["scale"]=float(actor.get("scale") or 1.0)*.45
         if sc.get("ara_without_doll"):
-            if ep.get("id")!="ep25" or "ara_hantu" not in actors:
+            if (ep.get("id")!="ep25" and not CR.is_revision(ep)) or "ara_hantu" not in actors:
                 raise ValueError("Unrecovered Ara prop is only valid in the ep25 cast")
             scn["ara_without_doll"]=True
         if sc.get("rescue_doll_outside"):
-            if ep.get("id")!="ep25" or sc.get("set")!="loker_rs":
+            if not ((ep.get("id")=="ep25" and sc.get("set")=="loker_rs")
+                    or (CR.is_revision(ep) and sc.get("set") in ("loker_rs","loker_rs_open"))):
                 raise ValueError("Unrecovered doll belongs at the fixed rescue locker")
             scn["rescue_doll_outside"]=True
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
@@ -724,6 +734,7 @@ def visual_before_voice(epid, ep, roster, cfg):
     return result
 
 def voices_stage(epid, ep, roster, cfg, budget):
+    CR.assert_render_ready(ep)
     import drama_v3_tts as G
     import drama_keys
     keys = drama_keys.gemini_key_names(cfg.get("tts_keys", []), cfg.get("tts_keys_disabled", []))
@@ -1027,6 +1038,7 @@ def refill_shorts(assets, pub, cfg):
 
 def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write_meta=True,
                    make_short=True, require_short=False, *, queue_release=True):
+    CR.assert_render_ready(ep)
     import importlib
     import drama_audio_qa as QA
     import drama_v3_tts as G

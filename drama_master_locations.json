@@ -623,6 +623,24 @@
             }
           ],
           "note": "Linked 10m approach from blue-star entry; fixed long foreground hiding cabinet at x1510; guardians/locker in separate room ahead."
+        },
+        "rear_service_exit": {
+          "set": "rs_lorong",
+          "strip": "rear_service_exit",
+          "width": 6000,
+          "doors": [
+            {
+              "x": 350,
+              "label": "DARI GUDANG",
+              "to": "morgue_approach"
+            },
+            {
+              "x": 5100,
+              "label": "PINTU DARURAT",
+              "to": "exterior"
+            }
+          ],
+          "note": "Rute pintas belakang, terpisah dari pintu servis salah Nicol8. Tim datang dari kiri dan bergerak kanan. Hantu di kiri. Pintu darurat tetap di x5100; parkiran di luar."
         }
       },
       "links": [
@@ -737,6 +755,14 @@
         [
           "east",
           "morgue_approach"
+        ],
+        [
+          "morgue_approach",
+          "rear_service_exit"
+        ],
+        [
+          "rear_service_exit",
+          "exterior"
         ]
       ],
       "loop": [

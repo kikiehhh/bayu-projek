@@ -1,0 +1,1008 @@
+{
+  "version": "rs-exit-shared-v2-review",
+  "display_episodes": {
+    "bayu": 24,
+    "nicol": 9
+  },
+  "status": "held_review",
+  "route": [
+    "morgue_approach",
+    "rear_service_exit",
+    "exterior",
+    "warung_kopi"
+  ],
+  "first_light": "exterior after recorded black door transition",
+  "cameras": {
+    "bayu": "Fokus Bayu/Suzuki, blocking/dialog/timing identik.",
+    "nicol": "Fokus Nicol/Iqbal/Ara, pinset berasal dari kamar mayat Nicol8. Blocking/dialog/timing identik."
+  },
+  "policy": "Sinkronisasi source ke repo Nicol; tunggu preflight nyata, tanpa publish.",
+  "scenes": [
+    {
+      "set": "rs_lorong",
+      "card": "DUA TIM BERTEMU KEMBALI",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Din! Syukur lo udah sadar. Lo bisa jalan?",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bisa, Bay. Bang Nicol sama Iqbal yang nolongin gue.",
+          "dir": "Berat, pelan, polos.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Wes, Cong. Jangan lama-lama di sini. Mereka bisa balik.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kak, ada jalan pintas lewat lorong servis belakang.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Ara, pimpin kita. Bal, sorot jalannya. Din, deket gue aja.",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "morgue_approach",
+        "offset": 100,
+        "transition": "crosscut"
+      },
+      "action": "Semua lima manusia dan Ara bersatu di sisi aman dari pintu semula; Ara memandu jalan pintas servis belakang.",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
+      "door_transition": {
+        "type": "recorded-black",
+        "sfx": "hall_door_open_recorded",
+        "destination": "rear_service_exit"
+      },
+      "crossover_beat_id": "rs-exit-v2-01"
+    },
+    {
+      "set": "rs_lorong",
+      "card": "JALAN TEMBUS BELAKANG",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [],
+      "world": {
+        "map": "hospital",
+        "location": "rear_service_exit",
+        "offset": 1100,
+        "end_offset": 3400,
+        "follow": "nicol"
+      },
+      "action": "Lorong belakang terpisah dari pintu salah Nicol8; Ara memandu rombongan kanan. Pintu keluar di kanan, cabang hantu di kiri; kamera mengikuti titik tengah.",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "review_wide_camera": true,
+      "kind": "silent",
+      "required_visible_count": 6,
+      "steps": [
+        {
+          "do": "run",
+          "who": "nicol",
+          "with": [
+            "bayu",
+            "suzuki",
+            "iqbal",
+            "udin",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 1400,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
+        },
+        {
+          "do": "run",
+          "who": "nicol",
+          "with": [
+            "bayu",
+            "suzuki",
+            "iqbal",
+            "udin",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 900,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ],
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
+      "crossover_beat_id": "rs-exit-v2-02"
+    },
+    {
+      "set": "rs_lorong",
+      "card": "PINTU BELAKANG TERKUNCI",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Mas, bantu tarik! Kok nggak kebuka, sih?",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Lha, dikunci dari dalem ini, Cong!",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Untung pinset yang tadi masih gue bawa, Bal. Mundur sedikit, ya.",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Cepet, Bang! Gue jaga belakang.",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kak, jangan jauh-jauh. Ara takut.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "rear_service_exit",
+        "offset": 3400
+      },
+      "action": "Bayu dan Suzuki gagal menarik pintu terkunci. Nicol jongkok mengeluarkan pinset/jepit rambut kamar mayat Nicol8, tanpa menunjukkan teknik membuka kunci. Senter menyapu kiri-kanan, tim belum melihat hantu. Jam 10 detik dimulai setelah dialog ini selesai dan Nicol siap; dialog ketukan pintu sebelum itu bukan bagian hitungan.",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
+      "props_timeline": {
+        "pinset": "continuity:nicol8_morgue_pillow",
+        "no_lockpick_detail": true,
+        "pinset_visual_spec": {
+          "origin": "Nicol8 opening renderer, pinset beat, existing user review geometry",
+          "source_sha256": "beaca09ae6ed264aaa3d3ef0ec266bd66f342ddad550ab88f855cfb377a6db02",
+          "appearance": "small silver V-shaped clip, match same scale and colour; separate from hand"
+        }
+      },
+      "clock": {
+        "id": "exit_attempt",
+        "phase": "begin",
+        "duration_s": 10,
+        "start_after_line": 4
+      },
+      "crossover_beat_id": "rs-exit-v2-03"
+    },
+    {
+      "set": "rs_lorong",
+      "card": "LORONG KIRI",
+      "cast": [
+        "hantu_dokter",
+        "suster_ngesot"
+      ],
+      "lines": [
+        {
+          "who": "pocong_voice",
+          "text": "Bukain kainku!",
+          "dir": "Suara Pocong Merah menyeramkan; wajib profil asli terkunci, tidak boleh diganti.",
+          "gesture": "explain",
+          "emo": "angry",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "voice_only": true,
+          "before": [
+            {
+              "do": "ghost",
+              "variant": "pocong_merah",
+              "at": "left",
+              "dur": 7,
+              "mood": "spooky",
+              "size": 1.1,
+              "reactors": []
+            }
+          ]
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Pelan, Dok! Kaki suster...",
+          "dir": "Serak lambat, mengeluh.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Bayar gaji dokter dulu!",
+          "dir": "Serak, marah dan bersungut-sungut.",
+          "gesture": "explain",
+          "emo": "angry",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "pocong_voice",
+          "text": "Bukain kainku...!",
+          "dir": "Suara Pocong Merah menyeramkan; wajib profil asli terkunci, tidak boleh diganti.",
+          "gesture": "explain",
+          "emo": "angry",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "voice_only": true
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "rear_service_exit",
+        "offset": 1500,
+        "transition": "crosscut"
+      },
+      "action": "Pindah kamera ke lorong kiri yang tersambung. Senter DARI KANAN menerangi ketiganya. Dokter menarik suster yang lambat ke kanan sambil nagih gaji, Pocong Merah diam di tempat dan tidak mengejar. Wujud tidak hilang sebelum cut; tim pintu belum melihat hantu langsung.",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "review_wide_camera": true,
+      "external_torch": {
+        "origin": "right",
+        "direction": "left"
+      },
+      "ghost_motion": {
+        "doctor": "right_slow_drag",
+        "nurse": "right_slow",
+        "pocong": "stationary"
+      },
+      "clock": {
+        "id": "exit_attempt",
+        "phase": "crosscut_parallel",
+        "start_s": 2,
+        "end_s": 6
+      },
+      "required_voice_asset": "pocong_voice",
+      "crossover_beat_id": "rs-exit-v2-04"
+    },
+    {
+      "set": "rs_lorong",
+      "card": "CEPAT, BANG NICOL!",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Bang, cepet! Denger dokter, tuh!",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Cepet, Nicol!",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Sabar, bentar!",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Kebuka! Ayo lari!",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "scared",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "rear_service_exit",
+        "offset": 3400,
+        "transition": "crosscut"
+      },
+      "action": "Kembali ke tim; total waktu Nicol mengurus pintu sekitar 10 detik termasuk crosscut, bukan tambahan. Klik, pintu fisik baru terbuka sebelum dokter sampai. Layar hitam dan rekaman bunyi pintu, baru pindah ke parkiran.",
+      "time": "night",
+      "horror_audio": true,
+      "mood": "tense",
+      "arc_blackout": true,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "outage_lights": {
+        "iqbal": "torch",
+        "bayu": "phone",
+        "suzuki": "torch"
+      },
+      "clock": {
+        "id": "exit_attempt",
+        "phase": "finish",
+        "end_s": 10,
+        "start_s": 6
+      },
+      "door_transition": {
+        "type": "recorded-black",
+        "sfx": "hall_door_open_recorded",
+        "destination": "exterior",
+        "cut_before_ghost_contact": true
+      },
+      "crossover_beat_id": "rs-exit-v2-05"
+    },
+    {
+      "set": "rs_parkir",
+      "card": "PARKIRAN — SUDAH DI LUAR",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [],
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "action": "Sudah di parkiran sejak frame pertama, kelima manusia dan Ara berlari kiri→kanan, kamera mengikuti titik tengah. Bukan langsung dari pintu. Ara masih membawa boneka, cahaya baru muncul setelah black cut.",
+      "time": "night",
+      "horror_audio": false,
+      "mood": "calm",
+      "arc_blackout": false,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "kind": "silent",
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "with": [
+            "suzuki",
+            "nicol",
+            "iqbal",
+            "udin",
+            "ara_hantu"
+          ],
+          "direction": "right",
+          "distance": 1400,
+          "dur": 3,
+          "emo": "scared",
+          "sfx": "run_steps"
+        }
+      ],
+      "crossover_beat_id": "rs-exit-v2-06"
+    },
+    {
+      "set": "rs_parkir",
+      "card": "MAIN BAYANGAN DI PARKIR",
+      "time": "night",
+      "cast": [
+        "ara_hantu",
+        "bayu",
+        "iqbal"
+      ],
+      "horror_audio": false,
+      "mood": "calm",
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Nih, dua jari di atas. Menurut Ara ini kelinci atau Bayu yang rambutnya belum disisir?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "both_out",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Itu kelinci. Bayu rambutnya nggak bisa rapi walau disisir.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Wah, Ara pinter juga! Kalau yang ini apa?",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "both_out",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Kucing! Ibu Ara suka kucing yang nunggu di warung.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ibu juga bisa bikin bayangan kayak gini?",
+          "dir": "Natural, santai Jakarta; jangan naik nada di setiap kata.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Bisa. Dulu kalau Ara nangis, Ibu ajak Ara main bayangan sampai Ara ketawa.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Pantes kamu seneng main ini. Sekarang giliran Ara, ya.",
+          "dir": "Natural, santai; tekan kata penting tanpa bertele-tele.",
+          "gesture": "think_r",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ini burung, Kak. Ibu yang ajarin Ara.",
+          "dir": "Suara kecil hangat; sisa sesenggukan boleh sebelum bicara, jangan putus kata.",
+          "gesture": "clasp",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "action": "Setelah rombongan tenang, Bayu/Iqbal dan Ara bermain bayangan singkat. Tiga teman lainnya berada dekat mereka di luar bingkai. Identitas ibu belum diketahui.",
+      "review_wide_camera": true,
+      "arc_blackout": false,
+      "crossover_beat_id": "rs-exit-v2-07",
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "face_rest": "worried",
+      "review_note": " Tampilkan tangan membentuk bayangan nyata dan bayangan di dinding searah senter, bukan berkata sambil diam."
+    },
+    {
+      "set": "rs_parkir",
+      "card": "PAMIT ARA",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin",
+        "ara_hantu"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Makasih banyak, Dek. Kalau nggak ada kamu, kami nggak bakal nemuin Udin.",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Makasih ya, Ara. Kalau bukan kamu, gue mungkin masih di loker.",
+          "dir": "Berat, pelan, polos.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ara seneng bisa ikut sampai sini. Tapi Ara nggak bisa ikut pulang, Kak. Ara udah lama di rumah sakit ini.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Ara mau kami bantu apa, Dek?",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Ara cuma mau titip salam buat Ibu.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ibu kamu siapa, Dek?",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Namanya Tari, Kak. Ibu yang jual kopi di dekat Komplek Diamond.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Mbak Tari yang di warkop itu? Ya ampun...",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Bilang Ara kangen. Ibu harus jaga kesehatan. Kalau warung sepi, jangan lupa makan, ya.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Iya, Dek. Kami janji bakal sampein salam kamu.",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Makasih udah bantu semuanya, Nak.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "ara_hantu",
+          "text": "Makasih, Kak. Ara pamit ya. Kakak-kakak hati-hati pulangnya.",
+          "dir": "Suara kecil hangat dan natural.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Iya, Ara. Sampai ketemu lagi, ya.",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2
+            }
+          ]
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "action": "Kelima manusia dan Ara utuh. Baru sekarang Ara mengungkap Tari; teman belum tahu sebelumnya. Ara tetap terlihat membawa boneka sampai seluruh pesan dan jawaban selesai, baru pamit.",
+      "time": "night",
+      "horror_audio": false,
+      "mood": "calm",
+      "arc_blackout": false,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "crossover_beat_id": "rs-exit-v2-08"
+    },
+    {
+      "set": "rs_parkir",
+      "card": "DEKAT KENDARAAN",
+      "cast": [
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Ayo, sampe deket motor dulu. Besok kita ketemu di warkopnya Mbak Tari, ya?",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Gimana jam sebelas siang? Kita dateng berlima.",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Iya, gue ikut. Gue juga pengen bilang terima kasih.",
+          "dir": "Berat, pelan, polos.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Siap, Cong. Jam sebelas. Jangan pada telat.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Deal. Malam ini istirahat dulu. Besok kita ceritain ke Mbak Tari.",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "world": {
+        "map": "hospital",
+        "location": "exterior"
+      },
+      "action": "Kelima manusia berjalan mendekati mobil Suzuki dan motor, bincang sebentar. Tidak naik kendaraan, tidak ada adegan perjalanan. Fade hitam menuju BESOK SIANG, WARKOP MBAK TARI.",
+      "time": "night",
+      "horror_audio": false,
+      "mood": "calm",
+      "arc_blackout": false,
+      "review_wide_camera": true,
+      "required_visible_count": 5,
+      "appointment": {
+        "time_local": "11:00",
+        "day": "tomorrow",
+        "place": "Warkop Mbak Tari dekat Komplek Diamond"
+      },
+      "crossover_beat_id": "rs-exit-v2-09"
+    },
+    {
+      "set": "warung_kopi",
+      "card": "BESOK SIANG, WARKOP MBAK TARI — 11.00",
+      "cast": [
+        "tari",
+        "bayu",
+        "suzuki",
+        "nicol",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "tari",
+          "text": "Eh, kalian berlima dari mana? Duduk dulu, atuh. Kelihatannya capek semua.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "normal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Mbak, semalam kami ke rumah sakit lama cari Udin. Ada anak bantu kami keluar.",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Dia yang bantu nemuin gue di loker, Mbak. Namanya Ara.",
+          "dir": "Berat, pelan, polos.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Dia titip salam. Katanya Ibu harus jaga kesehatan, kalau warung sepi jangan lupa makan.",
+          "dir": "Santai jelas, tidak membaca.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Ara...? Dia bilang begitu?",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Iya, Mbak. Dia juga bilang kangen sama Ibu. Bonekanya cokelat pita ungu masih dia pegang.",
+          "dir": "Natural, tekan kata penting.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Itu anak Tari... nama lengkapnya Rara. Sejak dia meninggal, Tari sering ingat dia manggil dari pintu.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.2
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "Dia anak baik, Mbak. Kalau bukan dia, entahlah gimana kami bisa keluar.",
+          "dir": "Logat Madura natural, Cong diucap C seperti coba, akhir NG.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Semalam kami sempat main sama dia. Dia ketawa. Katanya rambut gue nggak bisa rapi.",
+          "dir": "Natural Jakarta, teks persis.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Oh, Ara... makasih, ya. Makasih udah nemenin anak Tari.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 2.8
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Dia juga yang nemenin kami, Mbak.",
+          "dir": "Berat, pelan, polos.",
+          "gesture": "explain",
+          "emo": "worried",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Duduk dulu, atuh. Tari mau denger ceritanya dari awal.",
+          "dir": "Logat Sunda ringan; lembut, santai, jangan berlebihan.",
+          "gesture": "explain",
+          "emo": "sad",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "world": {
+        "map": "kenari",
+        "location": "warung_kopi",
+        "transition": "travel"
+      },
+      "action": "Terang siang, kelima manusia hadir. Tari menangis terharu natural, beri jeda dan respons hangat. Bayu meletakkan ponsel menghadap bawah. Akhir episode tepat di epilog bersama, tidak masuk arc balapan/reuni Nicol.",
+      "time": "day",
+      "horror_audio": false,
+      "mood": "calm",
+      "arc_blackout": false,
+      "review_wide_camera": true,
+      "required_visible_count": 6,
+      "story_boundary": "end_cross_over_before_separate_arcs",
+      "crossover_beat_id": "rs-exit-v2-10"
+    }
+  ]
+}

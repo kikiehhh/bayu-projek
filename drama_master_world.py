@@ -109,7 +109,7 @@ def camera_offset(w,S,t,actor_x):
 @lru_cache(maxsize=3)
 def hospital_strip(wing):
     # Same wall, ceiling, tile, door geometry as the accepted side-on Bayu asset.
-    if wing not in ("west","east","stock","fork"):raise ValueError("Unknown hospital wing")
+    if wing not in ("west","east","stock","fork","rear_service_exit"):raise ValueError("Unknown hospital wing")
     loc=location("hospital",wing)
     if wing=="west":
         from drama_side_hall import plate,tray,TRAY_WORLD_X
@@ -146,6 +146,15 @@ def hospital_strip(wing):
             d.rectangle((x,294,x+300,758),fill="#202f31",outline="#25282a",width=5)
             d.polygon([(x,294),(x+58,310),(x+58,742),(x,758)],fill="#66747a",outline="#25282a",width=4)
             d.rectangle((x+270,310,x+291,741),fill="#36494b")
+        return im
+    if wing=="rear_service_exit":
+        # Same door leaf/jamb/floor as the accepted hospital strip. Keep all
+        # props clear of the two physical door openings and the pursuit lane.
+        for x in (1050, 2850, 4220):
+            d.line((x,126,x,498,x+28,520,x+28,704), fill="#374b44", width=20)
+        for x,label in ((1750,"LORONG SERVIS BELAKANG"),(4490,"KELUAR >")):
+            d.rectangle((x,225,x+370,267), fill="#b1b4ac", outline="#292d2b", width=3)
+            d.text((x+185,246),label,anchor="mm",font=ImageFont.load_default(size=16),fill="#242c29")
         return im
     from drama_master_props import dress
     dress(im,wing,W,loc["doors"])
@@ -286,6 +295,8 @@ def view(w,offset,size=(1920,1080),time=None):
         tx=TRAY_WORLD_X-x
         if -125<tx<VIEW+125:tray(crop,tx)
         return crop.resize(size,Image.Resampling.BILINEAR)
+    if loc["strip"]=="rear_service_exit":
+        return hospital_strip("rear_service_exit").crop((x,0,x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
     if loc["strip"]=="fork":
         return hospital_strip("fork").crop((x,0,x+VIEW,1080)).resize(size,Image.Resampling.BILINEAR)
     if loc["strip"]=="stock":

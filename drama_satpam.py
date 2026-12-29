@@ -17,6 +17,7 @@ import json
 import re
 from pathlib import Path
 
+import drama_crossover_review as CR
 MAX_ON_SCREEN = 3
 OVERLAP_MAX = 0.15
 OVERLAP_MIN_DUR = 0.5
@@ -464,7 +465,8 @@ def check_script(ep, names=None):
                 if l.get("voice_only") is True and not _ep25_voice_effect(ep,sc,l):
                     probs.append(f"(d) scene {si}: unauthorized or invisible named apparition speech")
         try:
-            limit = 5 if _ep25_five_cast(ep,sc) else 4 if rescue_quartet(sc) else MAX_ON_SCREEN
+            group = CR.explicit_group(ep,sc)
+            limit = len(group[0]) if group else 5 if _ep25_five_cast(ep,sc) else 4 if rescue_quartet(sc) else MAX_ON_SCREEN
         except ValueError as exc:
             probs.append(f"(d) scene {si}: {exc}")
             limit = MAX_ON_SCREEN
@@ -511,7 +513,7 @@ def auto_fix(ep, names=None, places=None):
         cast = list(sc.get("cast") or [])
         # extra NON-speaking cast beyond 3 -> dropped
         speakers = list(dict.fromkeys(l.get("who") for l in lines))
-        if "rescue_quartet" not in sc and not _ep25_five_cast(ep,sc) and len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
+        if not CR.explicit_group(ep,sc) and "rescue_quartet" not in sc and not _ep25_five_cast(ep,sc) and len(set(cast) | set(speakers)) > MAX_ON_SCREEN:
             keep = speakers + [c for c in cast if c not in speakers]
             keep = keep[:MAX_ON_SCREEN] if len(speakers) <= MAX_ON_SCREEN else keep
             if len(speakers) <= MAX_ON_SCREEN:
