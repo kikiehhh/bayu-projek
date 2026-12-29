@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import drama_crossover_review as CR
+import drama_acts as ACT
 import drama_master_world as MW
 import drama_master_door as MD
 from drama_rescue_sequence import validate_episode as validate_rescue
@@ -72,6 +73,12 @@ class CrossoverReviewTest(unittest.TestCase):
         self.assertTrue(all(x["direction"]=="right" for x in movement(S[5:8])))
         self.assertEqual(sum(x["distance"] for x in movement(S[5:8])),4800)
         self.assertNotEqual(S[8]["world"]["location"],"lobby")
+
+    def test_horror_directions_do_not_spawn_unrelated_props(self):
+        for sc in S:
+            self.assertIsNone(ACT.detect(sc.get('action', '')), sc.get('card'))
+        self.assertEqual(ACT.detect('Bayu memancing ikan di kolam'), 'mancing')
+        self.assertEqual(ACT.detect('Bayu menyapu lantai dengan sapu'), 'nyapu')
 
     def test_pinset_ten_second_clock_and_crosscut(self):
         lock,cut,opened=SH[2:5]
