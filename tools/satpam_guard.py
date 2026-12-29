@@ -2,7 +2,7 @@
 """Satpam (guard) for one production workflow - runs right after each production run
 (workflow_run) and every 10 minutes as fallback, needs no box / Loki.
 
-1. A run of the workflow stuck longer than --stuck-min minutes -> cancel it, then dispatch a fresh one.
+1. A sole main production job stuck longer than --stuck-min minutes -> request cancellation; wait for a later check to confirm it stopped.
 2. Nothing running/queued and the last production run FAILED -> re-dispatch (max --max-retries in 3 hours).
 3. When idle, refill the verified episode queue and the paired Short reserve independently.
    Repair blocks and quota cooldowns remain in effect.
@@ -41,7 +41,7 @@ def ts(s):
 
 def runs(wf, n=30):
     out = gh("run", "list", "-w", wf, "-L", str(n), "--json",
-             "databaseId,status,conclusion,createdAt,updatedAt,event,displayTitle,startedAt")
+             "databaseId,status,conclusion,createdAt,updatedAt,event,displayTitle,startedAt,headBranch")
     return json.loads(out or "[]")
 
 
@@ -51,7 +51,7 @@ def completed_production_runs(rows, now):
     # Failures older than the retry window don't need job-role lookups. If idle,
     # the ordinary queue/cooldown checks will decide whether a refill is needed.
     for run in rows:
-        if run.get("status") != "completed":
+        if run.get("status") != "completed" or run.get("headBranch") != "main":
             continue
         stamp = ts(run.get("updatedAt"))
         if not stamp:
@@ -140,25 +140,30 @@ def all_keys_cooled(cooldown_file, pool):
     except Exception:  # noqa
         return False
     now = time.time()
-    # Use the same eligible, distinct credentials as the actual TTS producer.
-    # Merely configured reserve aliases must not wake routine production while
-    # all usable non-reserve keys are cooling down.
-    root = Path(__file__).resolve().parent.parent
-    sys.path.insert(0, str(root))
+    # The watchdog receives only 'set'/empty presence markers, never actual
+    # credentials. Value-based deduplication would treat all markers as the
+    # same key, and a disabled reserve marker would suppress every regular key.
+    # Use name eligibility here; actual TTS still deduplicates real values.
+    import re
+    pat = re.compile(r"^GEMINI_API_KEY(?:_\d+)?$")
     try:
-        import drama_keys
-        try:
-            cfg = json.loads(Path(cooldown_file).with_name("config.json").read_text())
-        except (OSError, ValueError):
-            cfg = {}
-        live = drama_keys.gemini_key_names(cfg.get("tts_keys") or pool,
-                                           cfg.get("tts_keys_disabled") or [])
-    finally:
-        sys.path.pop(0)
+        cfg = json.loads(Path(cooldown_file).with_name("config.json").read_text())
+    except (OSError, ValueError):
+        cfg = {}
+    disabled = set(cfg.get("tts_keys_disabled") or [])
+    if os.getenv("DRAMA_GEMINI_USE_RESERVE", "").strip().lower() != "true":
+        disabled.update(k.strip() for k in os.getenv(
+            "DRAMA_GEMINI_RESERVED_KEYS", "GEMINI_API_KEY_13,GEMINI_API_KEY_14").split(","))
+    # The producer supports fallback beyond preferred names, so count every
+    # present eligible name including any configured overflow slot.
+    live = {k for k, v in os.environ.items() if pat.fullmatch(k)
+            and v.strip() and k not in disabled}
     if not live:
         return False
-    cooled = {k.split("|", 1)[1] for k, until in d.items() if until > now and k.startswith("gemini-2.5-flash-preview-tts|")}
-    return all(k in cooled for k in live)
+    cooled = {k.split("|", 1)[1] for k, until in d.items()
+              if isinstance(until, (int, float)) and until > now
+              and k.startswith("gemini-2.5-flash-preview-tts|")}
+    return live <= cooled
 
 
 def main():
@@ -190,18 +195,39 @@ def main():
             gh(*args)
         print(f"satpam: {why} -> dispatched {a.workflow} {a.dispatch}")
 
-    for r in active:
+    # A review branch or a concurrent active run must never be cancelled by
+    # the production guard. Check the actual job's age, not the whole run:
+    # voice + render stages can legitimately exceed the stuck limit in total.
+    if len(active) == 1:
+        r = active[0]
         start = ts(r.get("startedAt") or r["createdAt"])
-        age = (now - start).total_seconds() / 60
-        if r["status"] == "in_progress" and age > a.stuck_min:
-            print(f"satpam: run {r['databaseId']} stuck {age:.0f} min -> cancel")
-            if not a.dry:
-                gh("run", "cancel", str(r["databaseId"]), check=False)
-            report["cancelled"] = r["databaseId"]
-            active.remove(r)
-            dispatch("restart after stuck run")
-            print(json.dumps(report))
-            return 0
+        age = (now - start).total_seconds() / 60 if start else 0
+        if (r["status"] == "in_progress" and r.get("headBranch") == "main"
+                and age > a.stuck_min):
+            rid = r["databaseId"]
+            shown = json.loads(gh("run", "view", str(rid), "--json", "jobs"))
+            jobs = shown.get("jobs") if isinstance(shown, dict) else None
+            if not isinstance(jobs, list):
+                raise RuntimeError("satpam: cannot verify active job; not cancelling")
+            pending = [j for j in jobs if j.get("status") in
+                       ("in_progress", "queued", "waiting", "pending", "requested")]
+            # Only real production may be cancelled; never an active publishing job.
+            if len(pending) == 1:
+                j = pending[0]
+                started = ts(j.get("startedAt"))
+                if (j.get("status") == "in_progress" and started
+                        and any(role in j.get("name", "") for role in
+                                ("Naskah & Suara", "Render & Fisika"))
+                        and (now - started).total_seconds() / 60 > a.stuck_min):
+                    print(f"satpam: production job in run {rid} stuck -> request cancellation")
+                    if not a.dry:
+                        gh("run", "cancel", str(rid))
+                    report["action"] = "dry-run cancellation" if a.dry else "cancellation requested; waiting for terminal status"
+                    report["run_id"] = rid
+                    # Cancellation is asynchronous. The next watchdog check
+                    # confirms terminal status and absence of concurrent work.
+                    print(json.dumps(report))
+                    return 0
     if active:
         print(f"satpam: {len(active)} run(s) active -> chain alive, nothing to do")
         print(json.dumps(report))
@@ -229,7 +255,7 @@ def main():
         print(json.dumps(report))
         return 0
     if last and last["conclusion"] in ("failure", "timed_out", "startup_failure"):
-        recent_fail = [r for r in done if r["conclusion"] in ("failure", "timed_out")
+        recent_fail = [r for r in done if r["conclusion"] in ("failure", "timed_out", "startup_failure")
                        and (now - ts(r["updatedAt"])).total_seconds() < 3 * 3600]
         if len(recent_fail) > a.max_retries:
             report["action"] = "too many failures"
