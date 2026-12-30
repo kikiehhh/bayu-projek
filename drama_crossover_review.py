@@ -58,3 +58,28 @@ def assert_staged_dialogue(ep, sc, beats, scene_index):
             f"(expected speaker {speaker}; {len(expected)} authored vs {len(actual)} staged). "
             "Preserve exact order and all dialogue; unsupported voice-only roles require verified staging and locked voice."
         )
+
+def rear_cutaway_voice_beat(ep, sc, scene_index, line_index, line):
+    """Stage the visible, stationary Pocong without pretending a locked take exists.
+
+    The cutaway renderer owns visibility from scene start to cut. Do not add
+    a timed apparition (it would disappear while the original lines continue).
+    This is a staging-only contract; assert_render_ready remains mandatory.
+    """
+    if not is_revision(ep) or scene_index != 16 or not sc.get("external_torch"):
+        return None
+    if line.get("who") != "pocong_voice":
+        return None
+    expected = {0: "Bukain kainku!", 3: "Bukain kainku...!"}
+    first_reveal = [{"do": "ghost", "variant": "pocong_merah", "at": "left",
+                     "dur": 7, "mood": "spooky", "size": 1.1, "reactors": []}]
+    if (line_index not in expected or line.get("text") != expected[line_index]
+            or line.get("voice_only") is not True or line.get("emo") != "angry"
+            or line.get("enter") or line.get("exit") or line.get("after")
+            or line.get("before", []) != (first_reveal if line_index == 0 else [])
+            or sc.get("required_voice_asset") != "pocong_voice"
+            or sc.get("cast") != ["hantu_dokter", "suster_ngesot"]
+            or not isinstance(line.get("dir"), str) or not line["dir"].strip()):
+        raise ValueError("Invalid authored rear cutaway Pocong dialogue")
+    return ("say", "pocong_voice", line["text"],
+            dict(expr=line["emo"], cam="wide", dir=line["dir"], visible_voice=True))

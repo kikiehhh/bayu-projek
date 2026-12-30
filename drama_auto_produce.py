@@ -427,6 +427,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 if l.get("after"):
                     beats += ST.steps_to_beats(l["after"], pos, rest_of, _prop_for, occ, max_total=10.0)
                 continue
+            rear_voice = CR.rear_cutaway_voice_beat(ep, sc, si, li, l)
+            if rear_voice is not None:
+                if c in pos:
+                    raise ValueError("Stationary Pocong belongs to the cutaway spirit layer")
+                beats.append(rear_voice)
+                continue
             if c not in pos:
                 continue
             if l.get("enter") and not (-100 < occ.get(c, -999) < 2020):

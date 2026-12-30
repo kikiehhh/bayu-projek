@@ -413,6 +413,37 @@ class Lure(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"review-only"):
             cr.assert_render_ready(ep)
 
+    def test_rear_pocong_lines_stage_with_exact_visible_identity(self):
+        import copy, json
+        import drama_crossover_review as cr
+        from pathlib import Path
+        p=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not p.exists(): p=Path(__file__).parent/"ep26-phone.json"
+        ep=json.loads(p.read_text())
+        sc=ep["scenes"][16]
+        beats=[]
+        for i,line in enumerate(sc["lines"]):
+            b=cr.rear_cutaway_voice_beat(ep,sc,16,i,line)
+            if line["who"]=="pocong_voice":
+                self.assertEqual(b,("say","pocong_voice",line["text"],
+                    dict(expr=line["emo"],cam="wide",dir=line["dir"],visible_voice=True)))
+            else:
+                self.assertIsNone(b)
+                b=("say",line["who"],line["text"],{"dir":line["dir"]})
+            beats.append(b)
+        cr.assert_staged_dialogue(ep,sc,beats,16)
+        for change in ({"voice_only":False},{"text":"changed"},{"before":[]},
+                       {"after":[{"do":"walk"}]},{"emo":"normal"},{"dir":""}):
+            bad=dict(sc["lines"][0],**change)
+            with self.assertRaises(ValueError):
+                cr.rear_cutaway_voice_beat(ep,sc,16,0,bad)
+        bad=copy.deepcopy(sc);bad["required_voice_asset"]="other"
+        with self.assertRaises(ValueError):
+            cr.rear_cutaway_voice_beat(ep,bad,16,0,bad["lines"][0])
+        self.assertIsNone(cr.rear_cutaway_voice_beat(dict(ep,id="ep25"),sc,16,0,sc["lines"][0]))
+        with self.assertRaisesRegex(ValueError,"review-only"):
+            cr.assert_render_ready(ep)
+
     def test_rear_cutaway_external_lamp_uses_actual_ghost_layers(self):
         import json, numpy as np
         from pathlib import Path
