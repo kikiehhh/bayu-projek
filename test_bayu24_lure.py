@@ -384,6 +384,35 @@ class Lure(unittest.TestCase):
             montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
         montage.save("rear-door-leaf-contact.jpg")
 
+    def test_exact_crossover_dialogue_never_silently_drops_voice_only(self):
+        import json
+        import drama_crossover_review as cr
+        from pathlib import Path
+        p=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not p.exists():p=Path(__file__).parent/"ep26-phone.json"
+        ep=json.loads(p.read_text())
+        self.assertTrue(cr.is_revision(ep))
+        self.assertIs(ep["render_ready"],False)
+        self.assertEqual(sum(len(sc["lines"]) for sc in ep["scenes"]),90)
+        # Exercise the contract on all exact source scenes, including silence.
+        for i,sc in enumerate(ep["scenes"]):
+            beats=[("say",l["who"],l["text"],{"dir":l["dir"]}) for l in sc["lines"]]
+            cr.assert_staged_dialogue(ep,sc,beats,i)
+        sc=ep["scenes"][16]
+        expected=[("say",l["who"],l["text"],{"dir":l["dir"]}) for l in sc["lines"]]
+        self.assertEqual([l["who"] for l in sc["lines"] if l.get("voice_only")],["pocong_voice","pocong_voice"])
+        # Exact currently unsupported out-of-cast path in build_module:
+        omitted=[b for b in expected if b[1] in sc["cast"]]
+        self.assertEqual(len(omitted),len(expected)-2)
+        for broken in (omitted,expected[:-1],expected+[expected[0]],expected[::-1],
+                       [("say",expected[0][1],"altered",expected[0][3])]+expected[1:]):
+            with self.assertRaisesRegex(ValueError,"staged dialogue mismatch"):
+                cr.assert_staged_dialogue(ep,sc,broken,16)
+        # Older revisions are outside the opt-in guard.
+        cr.assert_staged_dialogue(dict(ep,id="ep25"),sc,omitted,16)
+        with self.assertRaisesRegex(ValueError,"review-only"):
+            cr.assert_render_ready(ep)
+
     def test_rear_route_holds_shortcut_or_teleport(self):
         for error in ("missing_actor","short","early_join","wrong_reentry","wrong_episode"):
             x=self.rear_group_fixture()

@@ -37,3 +37,24 @@ def explicit_group(ep, sc):
            for line in sc.get("lines", [])):
         raise ValueError("Bayu24 explicit group has unlisted or changing voices")
     return list(cast), list(POSITIONS[n])
+
+
+def assert_staged_dialogue(ep, sc, beats, scene_index):
+    """Fail closed if an exact crossover scene loses, adds or reorders a line.
+
+    Voice-only lines are authored dialogue too. This deliberately does not
+    invent a voice profile or silently make the line an on-screen actor.
+    """
+    if not is_revision(ep):
+        return
+    expected = [(l["who"], l["text"]) for l in sc.get("lines", ())]
+    actual = [(b[1], b[2]) for b in beats if b[0] == "say"]
+    if actual != expected:
+        first = next((i for i, pair in enumerate(zip(expected, actual)) if pair[0] != pair[1]),
+                     min(len(expected), len(actual)))
+        speaker = expected[first][0] if first < len(expected) else "<unexpected extra>"
+        raise ValueError(
+            f"{ep['id']} scene {scene_index}: staged dialogue mismatch at line {first} "
+            f"(expected speaker {speaker}; {len(expected)} authored vs {len(actual)} staged). "
+            "Preserve exact order and all dialogue; unsupported voice-only roles require verified staging and locked voice."
+        )

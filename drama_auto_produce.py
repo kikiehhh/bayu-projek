@@ -694,6 +694,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             else:_rescue_return_source_contract(sc,_epid,si)
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
+        CR.assert_staged_dialogue(ep, sc, scn["beats"], si)
         scenes.append(scn)
         if ep25_chase and sc.get("entry_door_transition") is True:
             scenes.append(dict(kind="card",style="black",bg=sc["set"],dur=.78,text="",sfx="hall_door_open_recorded"))
