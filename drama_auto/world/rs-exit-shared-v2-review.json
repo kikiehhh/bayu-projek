@@ -25,8 +25,8 @@
         "bayu",
         "suzuki",
         "nicol",
-        "iqbal",
         "udin",
+        "iqbal",
         "ara_hantu"
       ],
       "lines": [
@@ -104,7 +104,16 @@
         "sfx": "hall_door_open_recorded",
         "destination": "rear_service_exit"
       },
-      "crossover_beat_id": "rs-exit-v2-01"
+      "crossover_beat_id": "rs-exit-v2-01",
+      "pos": {
+        "bayu": 250,
+        "suzuki": 575,
+        "nicol": 900,
+        "udin": 1230,
+        "iqbal": 1560,
+        "ara_hantu": 1890
+      },
+      "rescue_reunion_route": true
     },
     {
       "set": "rs_lorong",
