@@ -1091,7 +1091,7 @@ def actor_state(S, cid, t):
             # Shared owner-approved ordinary runner profile for new episodes.
             # Preserve historical exact render gates and all special motion.
             from drama_motion_lock import apply_approved_run
-            apply_approved_run(st, cid, ch, w_in, dist, EPMETA)
+            apply_approved_run(st, cid, ch, w_in, dist, EPMETA, PPU * actor_scale(S,cid,t))
         elif (S.get("rail_camera") or {}).get("walk_into_depth"):
             # Real footfalls follow the forward/depth component, not just the short lateral path.
             st["phase"] = (5.0 * corridor_depth(S, cid, t) +
@@ -3167,3 +3167,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
