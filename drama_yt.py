@@ -301,10 +301,17 @@ def compile_episode(ep):
             from drama_master_world import validate_scene
             S["world"]=validate_scene(sc)
         if sc.get("ara_without_doll"): S["ara_without_doll"]=True
+        if bayu24_lure and "ara_hantu" in sc.get("actors",{}): S["bayu24_ara"]=True
         # The full renderer already receives the exact episode ID via its normal entrypoint.
         if sc.get("arc_blackout") and (EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID")) == "ep25":
             S["horror_v8_visuals"]=True
         if sc.get("rescue_doll_outside"): S["rescue_doll_outside"]=True
+        if sc.get("rescue_doll_transfer") is True:
+            if not (bayu24_lure and sc.get("source_scene")==11 and sc["bg"]=="loker_rs_open"
+                    and sc.get("ara_without_doll") and sc.get("rescue_doll_outside")
+                    and set(sc["actors"])=={"iqbal","nicol","udin","ara_hantu"}):
+                raise ValueError("Invalid compiled Bayu24 doll handoff")
+            S["rescue_doll_transfer"]=True
         if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
@@ -493,6 +500,13 @@ def compile_episode(ep):
                     lst.append(bt + 0.28)  # double blink
                 bt += rnd.uniform(2.2, 4.8)
             S["blinks"][cid] = lst
+        if S.get("rescue_doll_transfer"):
+            transfers=[f for f in S["fx"] if f["kind"]=="rescue_doll_transfer"]
+            if len(transfers)!=1 or transfers[0]["target"]!="nicol" or abs(transfers[0]["t1"]-transfers[0]["t0"]-3.)>1e-6 or transfers[0]["t1"]>=S["t1"]:
+                raise ValueError("Missing or truncated physical doll handoff")
+            said=[v for v in S["speaking"]]
+            if len(said)!=4 or said[2][2]!="nicol" or not said[2][1]<=transfers[0]["t0"]<transfers[0]["t1"]<=said[3][0]:
+                raise ValueError("Doll handoff must follow Nicol offer before Udin reply")
         if sc.get("rescue_recovery"):
             from drama_rescue_sequence import effect, WAKE, WEAR
             wake,wear=effect(S,WAKE),effect(S,WEAR)
@@ -2023,7 +2037,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     if _ep25_hidden_torches(S,t): active=[]
     if "bait_lights_off_time" in S and t >= S["bait_lights_off_time"]:
         active=[]  # same authored instant as the diegetic music stop
-    if not active and not ((S.get("horror_v8_visuals") or S.get("bait_pair_world")) and (ghost_layer is not None or ara_layer is not None)):
+    if not active and not ((S.get("horror_v8_visuals") or S.get("bait_pair_world") or S.get("bayu24_ara")) and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
     w, h = fr.size
@@ -2151,7 +2165,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
     if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
     scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
-    if S.get("horror_v8_visuals") or S.get("bait_pair_world"):
+    if S.get("horror_v8_visuals") or S.get("bait_pair_world") or S.get("rescue_doll_transfer") or S.get("bayu24_ara"):
         # Keep the ROOM as dark as before. Only the apparition pixels have a
         # local visibility floor, never a halo or increased room illumination.
         scene = scene * illumination
@@ -2306,6 +2320,51 @@ def _ep25_draw_table_at(fr,x):
     for j in (x+29,x+848):
         d.rectangle((j,910,j+24,934),fill=(31,34,34),outline=(20,22,22),width=3)
 
+
+def _doll_transfer_target(S,t):
+    """Fixed original stool to actual hands. All targets in room coordinates."""
+    f=next(f for f in S["fx"] if f["kind"]=="rescue_doll_transfer")
+    u=t-f["t0"]
+    def mix(a,b,q):
+        q=max(0.,min(1.,q));q=q*q*(3.-2.*q)
+        return tuple(x+(y-x)*q for x,y in zip(a,b))
+    stool=(1074.,695.)
+    meet=(1015.,765.)
+    # Keep the same physical toy, never spawn a second sprite.
+    receive=(actor_x(S,"ara_hantu",t)+20.,actor_y(S,"ara_hantu",t)-95.)
+    return u, stool, meet, receive, mix(stool,meet,(u-.60)/.90),mix(meet,receive,(u-1.75)/.85)
+
+def _doll_transfer_pose(S,t,cid,st,x,y,cam):
+    u,stool,meet,receive,carry,settle=_doll_transfer_target(S,t)
+    if cid not in ("nicol","ara_hantu") or u<0: return st
+    if cid=="nicol":
+        if u<.60: target=stool; q=u/.60
+        elif u<1.75: target=carry;q=1.
+        else: target=meet;q=max(0.,1.-(u-1.75)/.65)
+    else:
+        if u<.8:return st
+        if u<1.75:target=meet;q=min(1.,(u-.8)/.65)
+        else:target=settle;q=1.
+    k=PPU*R.CAST[cid]["height"]*actor_scale(S,cid,t)
+    idx=1 if cid=="nicol" else 0
+    idle=st["hands"][idx]
+    hand=((target[0]-x)/k,(target[1]-y)/k)
+    hand=tuple(a+(b-a)*q for a,b in zip(idle,hand))
+    hands=list(st["hands"]);hands[idx]=hand
+    free=list(st["arm_free"]);free[idx]=False
+    front=list(st["arm_front"]);front[idx]=True
+    kinds=list(st["hand_kind"]);kinds[idx]="fist"
+    return dict(st,hands=tuple(hands),arm_free=tuple(free),arm_front=tuple(front),hand_kind=tuple(kinds),prop=None,doll_contact_arm=idx)
+
+def _draw_doll_transfer(fr,S,t,cam,anchors,ara_layer=None):
+    u,stool,meet,receive,carry,settle=_doll_transfer_target(S,t)
+    cx,cy,z=cam
+    if u<.60: at=((stool[0]-cx)*z+W/2,(stool[1]-cy)*z+H/2)
+    elif u<1.75:at=anchors["nicol"]["hand_l"]
+    else:at=anchors["ara_hantu"]["hand_r"]
+    sprite,pivot=R.prop_sprite("boneka_ara",round(5.2*z,2))
+    R._paste_rot(ara_layer if u>=1.75 and ara_layer is not None else fr,sprite,pivot,-12,at)
+    return at
 
 def render_scene(t, S, info=None):
     from drama_rescue_sequence import effect, WEAR, closeup_frame
@@ -2548,8 +2607,12 @@ def render_scene(t, S, info=None):
                 hold=st["hands"][1]; target=(-19.,-72.-8.*amount)
                 hand=tuple(a+(b-a)*amount for a,b in zip(hold,target))
                 st=dict(st,headset_lift=amount,hands=(st["hands"][0],hand),arm_free=(st["arm_free"][0],False),arm_front=(False,True),hand_kind=("fist","fist"))
+        if ident=="ara_hantu" and S.get("bayu24_ara"):
+            st=dict(st,doll_reference_scale=round(5.2*z,2))
         if ident=="ara_hantu" and S.get("ara_without_doll"):
             st=dict(st,ara_without_doll=True,prop=None)
+        if S.get("rescue_doll_transfer"):
+            st=_doll_transfer_pose(S,t,ident,st,x,y,cam)
         knock=next((f for f in S["fx"] if f["kind"]=="master_knock" and f.get("target")==ident and f["t0"]<=t<f["t1"]),None)
         if knock and ident=="suzuki":
             from drama_master_world import camera_offset
@@ -2563,7 +2626,7 @@ def render_scene(t, S, info=None):
             st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
                     arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
-            if ident=="ara_hantu" and S.get("horror_v8_visuals"):
+            if ident=="ara_hantu" and (S.get("horror_v8_visuals") or S.get("rescue_doll_transfer") or S.get("bayu24_ara")):
                 if ara_layer is None: ara_layer=Image.new("RGBA", fr.size)
                 an=R.draw_character(ara_layer,ident,round(PPU*z*actor_scale(S,ident,t),2),sx,sy,st)
                 anchors[ident]=an
@@ -2598,6 +2661,8 @@ def render_scene(t, S, info=None):
         states[ident] = st
         if st.get("pose") == "walk" and -200 < sx < W + 200:
             fast = True
+    if S.get("rescue_doll_transfer"):
+        _draw_doll_transfer(fr,S,t,cam,anchors,ara_layer)
     if S.get("side_hall") and S["side_hall"].get("key_rest"):
         pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
         store=next((f for f in S["fx"] if f["kind"]=="key_store"),None)

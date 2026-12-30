@@ -211,6 +211,56 @@ class Lure(unittest.TestCase):
         x=self.route_fixture();x[4]["actors"]["bayu"]["x"]-=260
         with self.assertRaises(ValueError):self.compile(x)
 
+    def doll_fixture(self):
+        import json
+        from pathlib import Path
+        p=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not p.exists():p=Path(__file__).parent/"ep26-phone.json"
+        source=json.loads(p.read_text())
+        self.assertTrue(source["scenes"][10]["rescue_doll_outside"])
+        self.assertTrue(source["scenes"][11]["ara_without_doll"])
+        sc=source["scenes"][11]
+        beats=[]
+        for i,line in enumerate(sc["lines"]):
+            beats.append(("say",line["who"],line["text"],{"cam":"wide","expr":"worried"}))
+            if i==2:beats.extend([("cam","wide"),("fx","rescue_doll_transfer","nicol",3.,{}),("wait",3.)])
+        return fixture()+[dict(bg=sc["set"],source_scene=11,arc_blackout=True,
+             actors={c:{"x":x,"scale":.70 if c=="ara_hantu" else 1.} for c,x in sc["pos"].items()},
+             beats=beats,ara_without_doll=True,rescue_doll_outside=True,rescue_doll_transfer=True,
+             outage_lights={"iqbal":"torch"},iqbal_wide_torch=True)]
+    def test_exact_doll_at_stool_then_continuous_hand_contact(self):
+        import numpy as np
+        import math
+        from unittest.mock import patch
+        with patch.object(renderer,"tts",return_value=np.zeros(renderer.SR,dtype=np.float32)):
+            p=self.compile(self.doll_fixture())
+        s=p["scenes"][-1];t=next(f["t0"] for f in s["fx"] if f["kind"]=="rescue_doll_transfer")
+        draw=renderer._draw_doll_transfer
+        seen=[]
+        def capture(fr,S,t,cam,anchors,ara_layer=None):
+            loc=draw(fr,S,t,cam,anchors,ara_layer)
+            seen.append((loc,anchors["nicol"]["hand_l"],anchors["ara_hantu"]["hand_r"]))
+            return loc
+        with patch.object(renderer,"_draw_doll_transfer",side_effect=capture):
+            for u in (.59,.60,1.74,1.75,2.99):
+                self.assertEqual(renderer.render_scene(t+u,s).size,(1920,1080))
+        self.assertLess(math.dist(seen[0][0],seen[1][0]),8.)
+        self.assertLess(math.dist(seen[2][0],seen[3][0]),8.)
+        self.assertEqual(seen[1][0],seen[1][1])
+        self.assertEqual(seen[3][0],seen[3][2])
+        self.assertEqual(seen[4][0],seen[4][2])
+    def test_doll_handoff_rejects_missing_early_or_cut(self):
+        import numpy as np
+        from unittest.mock import patch
+        with patch.object(renderer,"tts",return_value=np.zeros(renderer.SR,dtype=np.float32)):
+            for mode in ("missing","early","cut"):
+                x=self.doll_fixture()
+                b=x[-1]["beats"]
+                ix=next(i for i,v in enumerate(b) if v[:2]==("fx","rescue_doll_transfer"))
+                if mode=="missing":b.pop(ix)
+                elif mode=="early":b[:0]=[b.pop(ix)]
+                else:b[ix+1]=("wait",.1)
+                with self.assertRaises(ValueError):self.compile(x)
     def test_preexisting_episode_still_scene_local(self):
         p=self.compile(fixture(),"ep25")
         self.assertEqual(p["cues"][0]["t1"],p["scenes"][0]["t1"])

@@ -604,7 +604,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["rescue_recovery"]=True
         if "ara_hantu" in actors and (ep.get("arc") or {}).get("id")=="arc_selamatkan_udin":
             actor=actors["ara_hantu"]
-            actor["scale"]=float(actor.get("scale") or 1.0)*.45
+            actor["scale"]=float(actor.get("scale") or 1.0)*(.70 if _epid=="ep26" else .45)
         if sc.get("ara_without_doll"):
             if (ep.get("id")!="ep25" and not CR.is_revision(ep)) or "ara_hantu" not in actors:
                 raise ValueError("Unrecovered Ara prop is only valid in the ep25 cast")
@@ -614,6 +614,21 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                     or (CR.is_revision(ep) and sc.get("set") in ("loker_rs","loker_rs_open"))):
                 raise ValueError("Unrecovered doll belongs at the fixed rescue locker")
             scn["rescue_doll_outside"]=True
+        if sc.get("rescue_doll_transfer") is True:
+            expected={"initial":"brown_doll_purple_ribbon_on_floor","after_line":2,"result":"ara_hantu_holds_doll"}
+            if (_epid!="ep26" or si!=11 or sc.get("set")!="loker_rs_open"
+                    or sc.get("props_timeline")!=expected or not sc.get("ara_without_doll")
+                    or not sc.get("rescue_doll_outside") or set(actors)!={"iqbal","nicol","udin","ara_hantu"}):
+                raise ValueError("Invalid locked Bayu24 doll handoff")
+            # Insert one explicit action immediately after the owner's third line.
+            matches=[i for i,b in enumerate(scn["beats"]) if b[0]=="say"]
+            if len(matches)!=4 or scn["beats"][matches[2]][1]!="nicol":
+                raise ValueError("Bayu24 missing authored doll handoff line")
+            ins=matches[2]+1
+            scn["beats"][ins:ins]=[("cam","wide"),("fx","rescue_doll_transfer","nicol",3.0,{}),("wait",3.0)]
+            scn["beats"]=[("cam","wide") if b[0]=="cam" else (b[0],b[1],b[2],dict(b[3],cam="wide")) if b[0]=="say" else b for b in scn["beats"]]
+            actors["ara_hantu"]["scale"]=max(.70,float(actors["ara_hantu"].get("scale",1.)))
+            scn["rescue_doll_transfer"]=True
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc:
                 if type(sc[key]) is not bool:

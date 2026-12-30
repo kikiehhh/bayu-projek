@@ -2245,7 +2245,15 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         f = 1.0 - hf * (1.0 - max(0.62, min(1.0, d / 18.5)))
         l1, l2 = round(L1 * f * 4) / 4, round(L2 * f * 4) / 4
         ew = st.get("elbow_w")
-        (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, l1, l2, s, None if ew is None else ew[idx])
+        if st.get("doll_contact_arm")==idx:
+            # Physical object contact uses a world-space hand target, not the
+            # face-relative gesture transform. Keep both bone lengths fixed.
+            tx,ty=tx0,ty0
+            l1,l2=L1,L2
+            side=1. if elbow_pref(sx,sy,tx,ty,l1,l2,s)>=0 else -1.
+            (ex,ey),(hx,hy)=ik(sx,sy,tx,ty,l1,l2,s,side)
+        else:
+            (ex, ey), (hx, hy) = ik(sx, sy, tx, ty, l1, l2, s, None if ew is None else ew[idx])
         if cid=="bayu" and st.get("bayu_straight_arm") and idx==1:
             # A nearly vertical, collinear forearm and upper arm prevents the
             # reversed elbow/wrist silhouette at the phone and the free side.
@@ -2342,7 +2350,7 @@ def draw_character(frame, cid, ppu, fx, fy, st):
                 p = prop_sprite("senter", round(st.get("senter_reference_scale", kk),2))
                 _paste_rot(frame, p[0], p[1], st.get("senter_angle_deg",180 if prop=="senter_left" else 0), S(hx, hy - 0.8))
             elif prop == "boneka_ara":
-                p = prop_sprite("boneka_ara",kk)
+                p = prop_sprite("boneka_ara",round(st.get("doll_reference_scale",kk),2))
                 _paste_rot(frame,p[0],p[1],-8,S(hx,hy-4.1))
             elif prop == "cat":
                 p = prop_sprite("cat", kk)

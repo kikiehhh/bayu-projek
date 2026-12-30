@@ -928,7 +928,8 @@
       "world": {
         "map": "hospital",
         "location": "morgue_store"
-      }
+      },
+      "rescue_doll_outside": true
     },
     {
       "set": "loker_rs_open",
@@ -985,7 +986,7 @@
         "map": "hospital",
         "location": "morgue_store"
       },
-      "action": "Nicol meraih boneka cokelat pita ungu dan menyerahkannya pada Ara; baru selepas menerima, boneka ada dalam tangan Ara. Udin sudah memakai dua sepatu.",
+      "action": "Boneka cokelat berpita ungu tetap di posisi asli dekat bangku loker. Sesudah Nicol menawarkan boneka, tangan Nicol meraih boneka, mengangkatnya dan menyerahkannya ke tangan Ara; sesudah menerima, Ara memegang satu boneka yang sama. Udin sudah memakai dua sepatu.",
       "time": "night",
       "horror_audio": true,
       "mood": "tense",
@@ -1006,7 +1007,15 @@
         "sfx": "hall_door_open_recorded",
         "destination": "morgue_approach"
       },
-      "required_visible_count": 4
+      "required_visible_count": 4,
+      "pos": {
+        "ara_hantu": 890,
+        "iqbal": 420,
+        "nicol": 1170,
+        "udin": 1570
+      },
+      "iqbal_wide_torch": true,
+      "rescue_doll_transfer": true
     },
     {
       "set": "rs_lorong",
