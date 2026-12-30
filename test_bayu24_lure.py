@@ -357,6 +357,33 @@ class Lure(unittest.TestCase):
             montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
         montage.save("rear-service-movement-contact.jpg")
 
+    def test_rear_exit_leaf_keeps_fixed_jamb_and_other_world_pixels(self):
+        import numpy as np
+        from PIL import Image
+        import drama_master_world as mw
+        plate=mw.hospital_strip("rear_service_exit")
+        src=np.asarray(plate).copy()
+        self.assertIs(mw.rear_service_exit_leaf(plate,0),plate)
+        counts=[]
+        for openness in (.1,.4,.7,1.):
+            out=mw.rear_service_exit_leaf(plate,openness)
+            a=np.asarray(out)
+            diff=np.any(src!=a,axis=2)
+            ys,xs=np.where(diff)
+            self.assertTrue(5104<=xs.min()<=xs.max()<=5300)
+            self.assertTrue(298<=ys.min()<=ys.max()<=754)
+            self.assertTrue(np.array_equal(np.asarray(plate),src))
+            aperture=np.all(a[500,5104:5301]==[26,37,41],axis=1)
+            counts.append(int(aperture.sum()))
+        self.assertEqual(counts,sorted(set(counts)))
+        for invalid in (-.01,1.01,float("nan"),True,"open"):
+            with self.assertRaises(ValueError): mw.rear_service_exit_leaf(plate,invalid)
+        montage=Image.new("RGB",(960,540))
+        for k,v in enumerate((0.,.33,.66,1.)):
+            im=mw.rear_service_wide_view(4310,.78,exit_open=v)
+            montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
+        montage.save("rear-door-leaf-contact.jpg")
+
     def test_rear_route_holds_shortcut_or_teleport(self):
         for error in ("missing_actor","short","early_join","wrong_reentry","wrong_episode"):
             x=self.rear_group_fixture()

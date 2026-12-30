@@ -281,12 +281,46 @@ def morgue_approach_wide_view(center,zoom,size=(1920,1080),time=None):
     return raw.resize(size,Image.Resampling.BILINEAR)
 
 
-def rear_service_wide_view(center,zoom,size=(1920,1080),time=None):
+def rear_service_exit_leaf(plate, openness):
+    """Physical rear exterior portal, not a camera or fade effect.
+
+    A closed leaf is pixel-identical to the fixed plate; the opening geometry
+    is painted only within that door's jamb.  No change to the other door,
+    labels, floor, or shared hospital plate.  The caller must synchronize
+    openness with a verified physical action before using it in production.
+    """
+    if type(openness) not in (int,float) or not math.isfinite(openness) or not 0<=openness<=1:
+        raise ValueError("Invalid rear exit leaf openness")
+    if openness==0:
+        return plate
+    entry=next(d for d in location("hospital","rear_service_exit")["doors"] if d["to"]=="exterior")
+    x=entry["x"]
+    if plate.size!=(location("hospital","rear_service_exit")["width"],1080):
+        raise ValueError("Invalid rear service plate dimensions")
+    im=plate.copy()
+    d=ImageDraw.Draw(im)
+    # Hinge remains fixed: the door leaf compresses horizontally into the
+    # left hinge as the unlit opening expands.  Keep perimeter and threshold.
+    l,r,top,bottom=x+4,x+200,298,754
+    d.rectangle((l,top,r,bottom),fill="#1a2529")
+    span=max(9,round((r-l)*math.cos(openness*math.pi/2)))
+    edge=l+span
+    d.rectangle((l,top,edge,bottom),fill="#66747a",outline="#25282a",width=2)
+    if span>=30:
+        wx1=l+round(span*56/196);wx2=l+round(span*138/196)
+        d.rectangle((wx1,334,wx2,413),fill="#26383e",outline="#25282a",width=2)
+    if span>=36:
+        h=l+round(span*179/196)
+        d.rectangle((h-4,529,min(edge-1,h+4),539),fill="#ad8741")
+    return im
+
+
+def rear_service_wide_view(center,zoom,size=(1920,1080),time=None,exit_open=0.):
     """Keep rear exit door/pipe/tiles in their fixed world positions while tracking six actors."""
     span=round(size[0]/zoom)
     raw_h=round(size[1]/zoom)
     x=round(center-span/2)
-    plate=hospital_strip("rear_service_exit")
+    plate=rear_service_exit_leaf(hospital_strip("rear_service_exit"),exit_open)
     if not 0<=x<=plate.width-span:
         raise ValueError("Rear group camera left master strip")
     pad=(raw_h-1080)//2
