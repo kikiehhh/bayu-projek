@@ -357,6 +357,32 @@ class Lure(unittest.TestCase):
             montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
         montage.save("rear-service-movement-contact.jpg")
 
+    def test_rear_pinset_same_prop_only_during_exact_identification(self):
+        import json
+        from PIL import Image
+        from pathlib import Path
+        path=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not path.exists():path=Path(__file__).parent/"ep26-phone.json"
+        source=json.loads(path.read_text())
+        self.assertEqual(source["scenes"][15]["lines"][2]["text"],renderer._REAR_PINSET_LINE)
+        p=self.compile(self.rear_group_fixture())
+        s=p["scenes"][-2]
+        t=s["t0"]+.5
+        s["subs"]=[(s["t0"],s["t1"],"nicol",renderer._REAR_PINSET_LINE,False)]
+        self.assertEqual(renderer._rear_pinset_amount(s,t),1.)
+        self.assertEqual(renderer._rear_pinset_amount(s,s["t1"]),0.)
+        self.assertEqual(renderer._rear_pinset_amount(dict(s,source_scene=17),t),0.)
+        wrong=dict(s,subs=[(s["t0"],s["t1"],"iqbal",renderer._REAR_PINSET_LINE,False)])
+        self.assertEqual(renderer._rear_pinset_amount(wrong,t),0.)
+        im=Image.new("RGB",(1920,1080))
+        self.assertTrue(renderer._draw_rear_pinset(im,s,t,{"nicol":{"hand_l":(960,540)}},.78))
+        k=renderer.PPU*.78*renderer.actor_scale(s,"nicol",t)/5.35
+        self.assertEqual(im.getpixel((960,round(540-19*k))),(198,207,209))
+        with self.assertRaises(ValueError):renderer._draw_rear_pinset(im,s,t,{},.78)
+        actual=renderer.render_scene(t,s)
+        actual.save("rear-pinset-contact.png")
+        self.assertEqual(actual.size,(1920,1080))
+
     def test_rear_exit_leaf_keeps_fixed_jamb_and_other_world_pixels(self):
         import numpy as np
         from PIL import Image

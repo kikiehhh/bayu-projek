@@ -333,6 +333,42 @@ def _rear_group_source_contract(sc,epid,n,compiled=False):
     if pos!=_REAR_GROUP_POS:raise ValueError("Rear route formation mismatch")
     return w
 
+# The existing Nicol8 morgue prop is a small silver V with the same
+# three-point silhouette and hand attachment. Only show it in the dialogue
+# beat identifying it; no lock manipulation or instructional close-up.
+_REAR_PINSET_LINE = "Untung pinset yang tadi masih gue bawa, Bal. Mundur sedikit, ya."
+
+def _rear_pinset_amount(S,t):
+    if not (S.get("rear_group_route") is True and S.get("source_scene")==15):
+        return 0.
+    for start,end,cid,text,*_ in S.get("subs",()):
+        if cid=="nicol" and text==_REAR_PINSET_LINE and start<=t<end:
+            return max(0.,min(1.,(t-start)/.30,(end-t)/.30))
+    return 0.
+
+def _rear_pinset_pose(S,t,cid,st):
+    amount=_rear_pinset_amount(S,t) if cid=="nicol" else 0.
+    if amount<=0:return st
+    old=st["hands"][1]
+    target=(-18.,-45.)
+    hold=tuple(x+(y-x)*amount for x,y in zip(old,target))
+    return dict(st,hands=(st["hands"][0],hold),
+                arm_front=(st["arm_front"][0],True),
+                arm_free=(st["arm_free"][0],False),
+                hand_kind=(st["hand_kind"][0],"fist"))
+
+def _draw_rear_pinset(fr,S,t,anchors,zoom):
+    if _rear_pinset_amount(S,t)<.65:return False
+    if "hand_l" not in anchors.get("nicol",{}):
+        raise ValueError("Nicol pinset requires the actual left-hand anchor")
+    hx,hy=anchors["nicol"]["hand_l"]
+    # Nicola's original prop was 20 x 23 pixels at reference scale 5.35;
+    # scale with this scene's actual actor zoom, not screen coordinates.
+    k=PPU*zoom*actor_scale(S,"nicol",t)/5.35
+    pts=[(round(hx+dx*k),round(hy+dy*k)) for dx,dy in ((-10,4),(0,-19),(10,4))]
+    ImageDraw.Draw(fr).line(pts,fill="#c6cfd1",width=max(1,round(5*k)))
+    return True
+
 def _rear_group_beats(pos):
     if pos!=_REAR_GROUP_POS:raise ValueError("Rear route formation mismatch")
     beats=[("set",c,{"expr":"scared"}) for c in pos]
@@ -2773,6 +2809,7 @@ def render_scene(t, S, info=None):
             idle=R.GESTURES["idle"][1]
             st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
                     arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
+        st=_rear_pinset_pose(S,t,ident,st)
         if S.get("external_torch") and ident in _REAR_CUTAWAY_POS:
             st=dict(st,rear_drag_contact=_rear_drag_contact(S,t,ident,cam))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
@@ -2813,6 +2850,7 @@ def render_scene(t, S, info=None):
             fast = True
     if S.get("rescue_doll_transfer"):
         _draw_doll_transfer(fr,S,t,cam,anchors,ara_layer)
+    _draw_rear_pinset(fr,S,t,anchors,cam[2])
     if S.get("side_hall") and S["side_hall"].get("key_rest"):
         pickup=next((f for f in S["fx"] if f["kind"]=="key_pickup"),None)
         store=next((f for f in S["fx"] if f["kind"]=="key_store"),None)
