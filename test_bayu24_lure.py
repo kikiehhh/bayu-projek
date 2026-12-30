@@ -120,7 +120,7 @@ class Lure(unittest.TestCase):
             sc=source["scenes"][i]
             pos=sc["pos"]
             if i==4:
-                beats=[("wait",2.),STOP,("set","suzuki",{"prop":None}),("wait",4.)]
+                beats=[("wait",2.),STOP,("set","suzuki",{"prop":None}),("set","bayu",{"pose":"sit"}),("wait",.6),("set","suzuki",{"pose":"sit"}),("wait",7.2),("set","bayu",{"pose":"stand"}),("wait",.6),("set","suzuki",{"pose":"stand"}),("wait",.6)]
             else:
                 stage.CUR_MASTER[0]=sc["world"]
                 beats=stage.steps_to_beats(sc["steps"],pos,lambda _:"idle",lambda *_:None,dict(pos))
@@ -128,6 +128,7 @@ class Lure(unittest.TestCase):
                           beats=beats,world=sc["world"],arc_blackout=True,bait_pair_world=True,
                           outage_lights=sc["outage_lights"])
             if i<=4:compiled["bait_phone_carry"]=True
+            if i==4:compiled["bait_lights_off_at_stop"]=True
             if i<5:x[i]=compiled
             else:x.append(compiled)
         x[0]["bait_phone_carry"]=True
@@ -155,6 +156,51 @@ class Lure(unittest.TestCase):
         a=p["scenes"][1]; b=p["scenes"][2]
         for s,t in ((a,a["walks"]["bayu"][0][0]+.5),(a,a["t1"]-.01),(b,b["t0"]+.01)):
             self.assertEqual(renderer.render_scene(t,s).size,(1920,1080))
+
+    def test_pursuit_joins_and_exit_from_world(self):
+        from drama_master_world import camera_offset
+        p=self.compile(self.route_fixture())
+        for v in renderer._BAIT_GHOSTS:
+            for i in (1,2,3):
+                a,b=p["scenes"][i:i+2]
+                ax=renderer._bayu24_pursuer_x(a,v,a["t1"])+camera_offset(a["world"],a,a["t1"],renderer.actor_x)
+                bx=renderer._bayu24_pursuer_x(b,v,b["t0"])+camera_offset(b["world"],b,b["t0"],renderer.actor_x)
+                self.assertAlmostEqual(ax,bx)
+            s=p["scenes"][4]
+            t=s["bait_ghost_pass_end"]
+            x=renderer._ep25_project(s,t,renderer._bayu24_pursuer_x(s,v,t),934.)[0]
+            self.assertLess(x,-320)
+            self.assertIsNone(renderer._bayu24_pursuer_x(p["scenes"][5],v,p["scenes"][5]["t0"]))
+        x=self.route_fixture()
+        x[4]["beats"]=[("wait",2.),STOP,("set","bayu",{"pose":"sit"}),("set","suzuki",{"pose":"sit"}),("wait",1.),("set","bayu",{"pose":"stand"}),("set","suzuki",{"pose":"stand"}),("wait",.5)]
+        with self.assertRaises(ValueError):self.compile(x)
+
+    def test_cabinet_opaque_and_stays_on_exit_actual_pixels(self):
+        from PIL import Image,ImageChops
+        p=self.compile(self.route_fixture());s=p["scenes"][4]
+        t=s["bait_ghost_pass_end"]-.01
+        self.assertEqual(renderer._ep25_crouch(s,"bayu",t),1.)
+        self.assertEqual(renderer._ep25_crouch(s,"suzuki",t),1.)
+        draw=renderer.R.draw_character
+        def invisible(fr,cid,*a,**kw):
+            return draw(Image.new("RGBA",fr.size),cid,*a,**kw) if cid in ("bayu","suzuki") else draw(fr,cid,*a,**kw)
+        actual=renderer.render_scene(t,s)
+        with patch.object(renderer.R,"draw_character",side_effect=invisible):
+            hidden=renderer.render_scene(t,s)
+        # Neither head nor feet protrude when crouched, not even one pixel.
+        self.assertIsNone(ImageChops.difference(actual,hidden).getbbox())
+        a=p["scenes"][4]; b=p["scenes"][5]
+        t=b["t0"]+.01
+        # Cabinet exact same screen geometry at the release/start of return.
+        f1=Image.new("RGBA",(1920,1080));f2=f1.copy()
+        renderer._bayu24_cabinet(f1,a,a["t1"]);renderer._bayu24_cabinet(f2,b,t)
+        self.assertLessEqual(abs(f1.getbbox()[0]-f2.getbbox()[0]),6)
+        # After walking clear of cabinet, the pair is visibly in the frame.
+        t=b["t0"]+2.5
+        actual=renderer.render_scene(t,b)
+        with patch.object(renderer.R,"draw_character",side_effect=invisible):
+            hidden=renderer.render_scene(t,b)
+        self.assertIsNotNone(ImageChops.difference(actual,hidden).getbbox())
 
     def test_route_rejects_missing_or_wrong_walk(self):
         x=self.route_fixture()

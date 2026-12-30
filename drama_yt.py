@@ -539,6 +539,10 @@ def compile_episode(ep):
         for sc in scenes:
             if sc.get("bait_lights_off_at_stop") and "bait_lights_off_time" not in sc:
                 raise ValueError("Bayu24 hide: missing synchronized phone/music stop")
+    # Bayu24 explicitly authored the entire pursuit and its physical exit.
+    for sc in scenes:
+        if sc.get("bait_pair_world"):
+            _bayu24_pursuit_contract(sc)
     for c in cues:
         if c["t1"] is None:
             c["t1"] = t
@@ -1937,6 +1941,80 @@ def _ep25_draw_pursuit(frame,S,t):
                             voice_mouth=_ep25_ghost_mouth(S,variant,t))
 
 
+_BAIT_GHOSTS = {"sundel_bolong_merah":430., "kuntilanak":770.}
+_BAIT_CABINET_X = 24460.
+_BAIT_CABINET_WIDTH = 930.
+
+def _bayu24_pursuit_contract(S):
+    n=S["source_scene"]
+    if n in (1,2,3):
+        ch=[f for f in S["fx"] if f["kind"]=="chase"]
+        if (len(ch)!=2 or {f["p"].get("ghost") for f in ch}!=set(_BAIT_GHOSTS)
+            or any(f["p"].get("side")!="behind" or f["t0"]>S["t0"]+.05 or f["t1"]<S["t1"]-.15 for f in ch)):
+            raise ValueError("Bayu24 pursuit must continuously follow both runners")
+    if n==4:
+        if "bait_lights_off_time" not in S:
+            raise ValueError("Bayu24 pursuit hide requires synchronized light stop")
+        seats, stands=[],[]
+        for c in ("bayu","suzuki"):
+            keys=S["actors"][c]["pose"].keys
+            seat=[t for t,v in keys if v=="sit" and t>=S["bait_lights_off_time"]]
+            stand=[t for t,v in keys if v=="stand" and t>=S["bait_lights_off_time"]]
+            if len(seat)!=1 or len(stand)!=1 or stand[0]<=seat[0]:
+                raise ValueError("Bayu24 hide requires one crouch and release for each runner")
+            seats+=seat; stands+=stand
+        S["bait_ghost_pass_start"]=max(seats)+.35
+        S["bait_ghost_pass_end"]=S["bait_ghost_pass_start"]+6.
+        if min(stands)<S["bait_ghost_pass_end"] or max(stands)+.32>S["t1"]:
+            raise ValueError("Bayu24 cannot rise before ghosts have physically passed")
+
+def _bayu24_pursuer_x(S,variant,t):
+    n=S["source_scene"]
+    if n not in (1,2,3,4):return None
+    if n<4:
+        a,b,x0,x1=S["walks"]["suzuki"][0]
+        u=max(0.,min(1.,(t-a)/(b-a)))
+        return actor_x(S,"suzuki",t)+_BAIT_GHOSTS[variant]+20.*(n-1+u)
+    # Continuous at the scene join: slow as they search for the now-quiet
+    # source, then move left past the crouched pair without timer/fade removal.
+    begin=S["bait_ghost_pass_start"]
+    x=1260.+_BAIT_GHOSTS[variant]+60.
+    if t<begin:
+        u=max(0.,min(1.,(t-S["t0"])/max(.1,begin-S["t0"])))
+        return x-150.*u
+    return x-150.-500.*(t-begin)
+
+def _bayu24_draw_pursuit(frame,S,t):
+    from drama_rescue_art import costumed_spirit
+    for variant in _BAIT_GHOSTS:
+        x=_bayu24_pursuer_x(S,variant,t)
+        if x is None:continue
+        x,y,z=_ep25_project(S,t,x,934.)
+        if -320<x<W+320:
+            elapsed=t-S["t0"]+3.15*(S["source_scene"]-1)
+            costumed_spirit(frame,variant,x,y,PPU*.84*z,elapsed,.91,
+                            direction=-1,running=S["source_scene"]!=4,
+                            walking=S["source_scene"]==4,voice_mouth=0)
+
+def _bayu24_cabinet(fr,S,t):
+    # Fixed in world, from approach through the eventual return. Solid front
+    # extends just below planted feet and above fully crouched heads.
+    from drama_master_world import camera_offset
+    off=camera_offset(S["world"],S,t,actor_x)
+    x,y,z=_ep25_project(S,t,_BAIT_CABINET_X-off,0.)
+    if x>W or x+_BAIT_CABINET_WIDTH*z<0:return
+    layer=Image.new("RGBA",(930,1080))
+    d=ImageDraw.Draw(layer)
+    d.rectangle((10,363,920,1020),fill=(40,43,42),outline=(18,21,21),width=7)
+    d.rectangle((25,379,905,1007),fill=(69,73,70),outline=(32,36,34),width=5)
+    for left in (34,475):
+        d.rectangle((left,393,left+420,995),fill=(60,64,61),outline=(39,42,40),width=5)
+        d.rounded_rectangle((left+175,443,left+255,457),5,fill=(104,109,105),outline=(32,36,34),width=3)
+    d.rectangle((0,353,929,376),fill=(86,90,84),outline=(23,26,25),width=4)
+    layer=layer.resize((round(930*z),round(1080*z)),Image.Resampling.BICUBIC)
+    fr.paste(layer,(round(x),round(y)),layer)
+
+
 def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara_layer=None):
     """Black outside the physical lights; no ambient lamp, logo or post overlay."""
     active = [(cue, anchors[cue["target"]]["hand_r"])
@@ -1945,7 +2023,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     if _ep25_hidden_torches(S,t): active=[]
     if "bait_lights_off_time" in S and t >= S["bait_lights_off_time"]:
         active=[]  # same authored instant as the diegetic music stop
-    if not active and not (S.get("horror_v8_visuals") and (ghost_layer is not None or ara_layer is not None)):
+    if not active and not ((S.get("horror_v8_visuals") or S.get("bait_pair_world")) and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
     w, h = fr.size
@@ -2073,7 +2151,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     illumination = np.repeat(np.repeat(rgb_light, 4, axis=0), 4, axis=1)[:h, :w]
     if S.get("arc_blackout"): illumination=np.minimum(illumination,1.02)
     scene = np.asarray(fr.convert("RGB"), dtype=np.float32)
-    if S.get("horror_v8_visuals"):
+    if S.get("horror_v8_visuals") or S.get("bait_pair_world"):
         # Keep the ROOM as dark as before. Only the apparition pixels have a
         # local visibility floor, never a halo or increased room illumination.
         scene = scene * illumination
@@ -2181,12 +2259,13 @@ def _ep25_west_hide(S):
 
 
 def _ep25_crouch(S,cid,t):
-    if not _ep25_west_hide(S) or cid not in ("bayu","suzuki"):
+    bait=S.get("bait_pair_world") and S.get("source_scene")==4
+    if (not bait and not _ep25_west_hide(S)) or cid not in ("bayu","suzuki"):
         return 0.
     import drama_master_world as MW
     x=actor_x(S,cid,t)+MW.camera_offset(S["world"],S,t,actor_x)
     anchors=(8100,16010) if S["world"]["location"]=="west_chase" else (8100,)
-    if not any(abs(x-(a+(490 if cid=="suzuki" else 0)))<=8 for a in anchors):
+    if not bait and not any(abs(x-(a+(490 if cid=="suzuki" else 0)))<=8 for a in anchors):
         return 0.
     changed,prev,pose=S["actors"][cid]["pose"].last_change(t)
     u=max(0.,min(1.,(t-changed)/.32))
@@ -2530,6 +2609,8 @@ def render_scene(t, S, info=None):
             key_ring(ImageDraw.Draw(fr),hx,hy+8,KEY_SCALE)
     if _ep25_pair_camera(S) or any(_ep25_crouch(S,cid,t)>.04 for cid in ("bayu","suzuki") if cid in S["actors"]):
         _ep25_hide_table(fr,S,t)
+    if S.get("bait_pair_world"):
+        _bayu24_cabinet(fr,S,t)
     if S.get("hospital_follow_group"):
         off=__import__("drama_master_world").camera_offset(S["world"],S,t,actor_x)
         sx,_,z=_ep25_project(S,t,1510-off,0.)
@@ -2552,6 +2633,9 @@ def render_scene(t, S, info=None):
         if _ep25_chase_route(S):
             if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
             _ep25_draw_pursuit(ghost_layer,S,t)
+        if S.get("bait_pair_world") and S.get("source_scene") in (1,2,3,4):
+            if ghost_layer is None:ghost_layer=Image.new("RGBA",fr.size)
+            _bayu24_draw_pursuit(ghost_layer,S,t)
         fr=light_only_frame(fr,S,t,anchors,cam[2],ambient=.10,ghost_layer=ghost_layer, ara_layer=ara_layer)
         if _ep25_pair_camera(S) and S.get("source_scene")==15:
             reveal=next((f for f in S["fx"] if f["kind"]=="chase" and f.get("p",{}).get("ghost")=="sundel_bolong_merah" and f["t0"]<=t<f["t0"]+.42),None)

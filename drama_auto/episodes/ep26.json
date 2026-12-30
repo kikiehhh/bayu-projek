@@ -432,7 +432,13 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "wait",
+              "dur": 6.4
+            }
+          ]
         },
         {
           "who": "bayu",
@@ -452,7 +458,19 @@
           "emo": "worried",
           "sfx": "",
           "enter": false,
-          "exit": false
+          "exit": false,
+          "after": [
+            {
+              "do": "stand",
+              "who": "bayu",
+              "dur": 0.6
+            },
+            {
+              "do": "stand",
+              "who": "suzuki",
+              "dur": 0.6
+            }
+          ]
         }
       ],
       "world": {
