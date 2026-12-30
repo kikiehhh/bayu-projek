@@ -229,7 +229,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
-        if sc.get("card") and not sc.get("rescue_return_route") and not sc.get("rescue_reunion_route") and not sc.get("rear_group_route") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
+        if sc.get("card") and not sc.get("external_torch") and not sc.get("rescue_return_route") and not sc.get("rescue_reunion_route") and not sc.get("rear_group_route") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
@@ -675,6 +675,10 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc.get("world"):
             scn["world"]=MW.validate_scene(sc)
         scn["source_scene"] = si
+        if "external_torch" in sc:
+            from drama_yt import _rear_external_torch_contract
+            _rear_external_torch_contract(sc,_epid,si)
+            scn["external_torch"]=dict(sc["external_torch"])
         if _epid == "ep26" and si in range(5) and sc.get("bait_phone_carry") is True:
             scn["bait_phone_carry"] = True
         if _epid == "ep26" and si == 4 and sc.get("bait_lights_off_at_stop") is True:

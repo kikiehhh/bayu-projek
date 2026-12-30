@@ -413,6 +413,35 @@ class Lure(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"review-only"):
             cr.assert_render_ready(ep)
 
+    def test_rear_cutaway_external_lamp_uses_actual_ghost_layers(self):
+        import json, numpy as np
+        from pathlib import Path
+        from PIL import Image
+        path=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not path.exists(): path=Path(__file__).parent/"ep26-phone.json"
+        source=json.loads(path.read_text())["scenes"][16]
+        self.assertTrue(renderer._rear_external_torch_contract(source,"ep26",16))
+        sc=dict(bg=source["set"],source_scene=16,arc_blackout=True,world=source["world"],
+                external_torch=source["external_torch"],actors={"hantu_dokter":{"x":620},"suster_ngesot":{"x":1300}},
+                beats=[("fx","ghost","all",7.,{"variant":"pocong_merah","x":230,"y":650,"size":1.1}),("wait",7.)])
+        c=self.compile(fixture()+[sc])["scenes"][-1]
+        t=c["t0"]+3
+        im=renderer.render_scene(t,c)
+        dark=renderer.render_scene(t,{k:v for k,v in c.items() if k!="external_torch"})
+        a,b=np.asarray(im),np.asarray(dark)
+        self.assertGreater(a[320:830,450:1650].mean(),b[320:830,450:1650].mean()*2)
+        # Beam should not light the region near source above its cone.
+        self.assertLessEqual(np.abs(a[100:180,1800:1900].astype(int)-b[100:180,1800:1900].astype(int)).max(),1)
+        panel=Image.new("RGB",(960,270))
+        panel.paste(dark.resize((480,270)),(0,0));panel.paste(im.resize((480,270)),(480,0))
+        panel.save("rear-cutaway-light-contact.jpg")
+        for change in ({"external_torch":{"origin":"left","direction":"right"}},
+                       {"world":dict(source["world"],offset=0)},{"outage_lights":{"hantu_dokter":"torch"}},
+                       {"source_scene":17}):
+            broken=dict(sc,**change)
+            with self.assertRaises(ValueError): self.compile(fixture()+[broken])
+        with self.assertRaises(ValueError):renderer._rear_external_torch_contract(source,"ep25",16)
+
     def test_rear_route_holds_shortcut_or_teleport(self):
         for error in ("missing_actor","short","early_join","wrong_reentry","wrong_episode"):
             x=self.rear_group_fixture()

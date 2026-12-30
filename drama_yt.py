@@ -344,6 +344,16 @@ def _rear_group_beats(pos):
 def _rescue_corridor_camera(S):
     return S.get("rescue_return_route") or S.get("rescue_reunion_route") or S.get("rear_group_route")
 
+def _rear_external_torch_contract(sc,epid,n,compiled=False):
+    from drama_master_world import validate_scene
+    if (epid!="ep26" or n!=16 or not sc.get("arc_blackout")
+            or sc.get("external_torch")!={"origin":"right","direction":"left"}
+            or validate_scene(sc)!={"map":"hospital","location":"rear_service_exit","offset":1500,"transition":"crosscut"}
+            or set(sc["actors"] if compiled else sc.get("cast",[]))!={"hantu_dokter","suster_ngesot"}
+            or sc.get("outage_lights")):
+        raise ValueError("Invalid rear cutaway external light")
+    return True
+
 def compile_episode(ep):
     import drama_soundscape as H
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
@@ -389,6 +399,9 @@ def compile_episode(ep):
                 raise ValueError("Invalid compiled Bayu24 doll handoff")
             S["rescue_doll_transfer"]=True
         if sc.get("rescue_reveal_udin"): S["rescue_reveal_udin"]=True
+        if "external_torch" in sc:
+            _rear_external_torch_contract(sc,EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),sc.get("source_scene"),compiled=True)
+            S["external_torch"]=dict(sc["external_torch"])
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
             S["flashlight_only"] = True
@@ -2115,7 +2128,7 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
     if _ep25_hidden_torches(S,t): active=[]
     if "bait_lights_off_time" in S and t >= S["bait_lights_off_time"]:
         active=[]  # same authored instant as the diegetic music stop
-    if not active and not ((S.get("horror_v8_visuals") or S.get("bait_pair_world") or S.get("bayu24_ara")) and (ghost_layer is not None or ara_layer is not None)):
+    if not active and not S.get("external_torch") and not ((S.get("horror_v8_visuals") or S.get("bait_pair_world") or S.get("bayu24_ara")) and (ghost_layer is not None or ara_layer is not None)):
         return (fr.point(lambda x: round(x * ambient)).convert("RGB")
                 if ambient else Image.new("RGB", fr.size))
     w, h = fr.size
@@ -2217,6 +2230,19 @@ def light_only_frame(fr, S, t, anchors, zoom, ambient=0.0, ghost_layer=None, ara
                 m+=bounce*np.exp(-(((xx-aim[0])/145)**2+((yy-aim[1])/210)**2))
         tint = np.asarray((1.0, 0.95, 0.79) if torch else (0.80, 0.90, 1.0), np.float32)
         rgb_light += m[..., None] * tint * (_ep25_flicker_gain(S,t) if cue["target"] in ("bayu","suzuki") else 1.)
+    if S.get("external_torch"):
+        # Iqbal is off-camera RIGHT in this exact reverse cutaway; no ghost
+        # owns a lamp. Fixed offscreen source, finite cone and distance falloff.
+        # Keep the room dark beyond the cone; no full-frame brightness effect.
+        hx,hy=w*1.08,h*.51
+        along=hx-xx
+        across=abs(yy-hy)
+        dist=np.hypot(along,across)
+        reach=w*1.24
+        cone=np.clip((.69-across/np.maximum(along,1.))/.13,0,1)
+        radial=np.clip((reach-dist)/(reach*.22),0,1)/(1+(dist/(reach*.84))**2)
+        m=(along>0)*cone*radial*1.38
+        rgb_light+=m[...,None]*np.asarray((1.,.95,.79),np.float32)
     # Passing Honde has its own exterior running lights behind glass. Local
     # illumination is bounded to the fixed panes; no light across the dark ward.
     if S.get("side_hall"):
