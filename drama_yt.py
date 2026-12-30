@@ -1088,6 +1088,10 @@ def actor_state(S, cid, t):
                 if S.get("source_scene") == 25:
                     st["access_sprint"] = True
                     st["phase"] = w_in * 1.35 + (.24 if cid == "suzuki" else .0)
+            # Shared owner-approved ordinary runner profile for new episodes.
+            # Preserve historical exact render gates and all special motion.
+            from drama_motion_lock import apply_approved_run
+            apply_approved_run(st, cid, ch, w_in, dist, EPMETA)
         elif (S.get("rail_camera") or {}).get("walk_into_depth"):
             # Real footfalls follow the forward/depth component, not just the short lateral path.
             st["phase"] = (5.0 * corridor_depth(S, cid, t) +
