@@ -272,6 +272,45 @@ def _bayu24_pair_route(sc):
                 beats=[(b[0],b[1],start[b[1]]+dx,b[3],b[4]) if b[0]=="run" else b for b in sc["beats"]])
 
 
+_RESCUE_RETURN_POS={"nicol":500,"udin":830,"iqbal":1160,"ara_hantu":1490}
+_RESCUE_REUNION_POS={"bayu":250,"suzuki":575,"nicol":900,"udin":1230,"iqbal":1560,"ara_hantu":1890}
+
+def _rescue_route_contract(sc, epid, n, compiled=False):
+    from drama_master_world import validate_scene
+    returning=sc.get("rescue_return_route") is True
+    reunion=sc.get("rescue_reunion_route") is True
+    if epid!="ep26" or returning==reunion or n!=(12 if returning else 13):
+        raise ValueError("Unreviewed rescue route marker")
+    pos=_RESCUE_RETURN_POS if returning else _RESCUE_REUNION_POS
+    w=validate_scene(sc)
+    expected=dict(map="hospital",location="morgue_approach",offset=3600,end_offset=100,follow="nicol") if returning else dict(map="hospital",location="morgue_approach",offset=100,transition="crosscut")
+    if w!=expected or not sc.get("arc_blackout"):
+        raise ValueError("Rescue route master mismatch")
+    if compiled:
+        actual={c:a["x"] for c,a in sc["actors"].items()}
+        runs=[b for b in sc["beats"] if b[0] in ("run","walk")]
+        if returning:
+            if len(runs)!=len(pos) or {b[1] for b in runs}!=set(pos) or any(tuple(b)!=("run",b[1],pos[b[1]]-3100.,8.,False) for b in runs):
+                raise ValueError("Expected continuous physical rescue run")
+        elif runs:
+            raise ValueError("Reunion must remain at authored position")
+    else:
+        actual=sc.get("pos")
+        if list(sc.get("cast",[]))!=list(pos) or sc.get("required_visible_count")!=len(pos):
+            raise ValueError("Rescue formation mismatch")
+        if returning:
+            want={"do":"run","who":"nicol","with":["udin","iqbal","ara_hantu"],"direction":"left","distance":3100,"dur":8.,"emo":"scared","sfx":"run_steps"}
+            if sc["lines"][-1].get("after")!=[want]:
+                raise ValueError("Rescue source walk mismatch")
+    if actual!=pos:raise ValueError("Rescue formation position mismatch")
+    return w
+
+def _rescue_return_source_contract(sc,epid,n):
+    return _rescue_route_contract(sc,epid,n)
+
+def _rescue_corridor_camera(S):
+    return S.get("rescue_return_route") or S.get("rescue_reunion_route")
+
 def compile_episode(ep):
     import drama_soundscape as H
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
@@ -286,6 +325,9 @@ def compile_episode(ep):
         if sc.get("bait_pair_world") is True:
             if not bayu24_lure: raise ValueError("Bayu24 world route marker outside ep26")
             sc=_bayu24_pair_route(sc)
+        if _rescue_corridor_camera(sc):
+            w=_rescue_route_contract(sc,EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),sc.get("source_scene"),compiled=True)
+            sc=dict(sc,world={k:v for k,v in w.items() if k not in ("end_offset","follow")})
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc and type(sc[key]) is not bool:
                 raise ValueError("Rescue shoe continuity flags must be boolean")
@@ -330,6 +372,8 @@ def compile_episode(ep):
             S["source_scene"] = sc["source_scene"]
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
         if sc.get("bait_pair_world") is True: S["bait_pair_world"]=True
+        for k in ("rescue_return_route","rescue_reunion_route"):
+            if sc.get(k) is True:S[k]=True
         if bayu24_lure and sc.get("source_scene") in range(5) and sc.get("bait_phone_carry") is True:
             S["bait_phone_carry"] = True
         if bayu24_lure and sc.get("source_scene") == 4 and sc.get("bait_lights_off_at_stop") is True:
@@ -481,7 +525,7 @@ def compile_episode(ep):
                 if not o.get("nonadvance"):
                     t += dur + _gap_after(text, o)
         # A scene with overlapping chase/walk dialogue cannot cut mid-stride.
-        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world"):
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world") or _rescue_corridor_camera(S):
             t=max(t, max((step[1] for cid in S["actors"] for step in S["walks"].get(cid,())),default=t))
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
@@ -824,7 +868,7 @@ def camera(S, t):
         return (960.,540.,1.), (1.,0.,0.,0.), True
     if S.get("world"):
         from drama_master_world import is_strip
-        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world"):
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world") or _rescue_corridor_camera(S):
             xs=[actor_x(S,c,t) for c in S["actors"]]
             center=(min(xs)+max(xs))/2.
             return (center,540.,.90), (1.,0.,0.,0.), True
@@ -1860,7 +1904,7 @@ def _ep25_pair_camera(S):
 
 
 def _ep25_project(S,t,x,y):
-    if not (_ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world")): return x,y,1.
+    if not (_ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world") or _rescue_corridor_camera(S)): return x,y,1.
     xs=[actor_x(S,c,t) for c in S["actors"]]
     center=(min(xs)+max(xs))/2.
     z=.90
@@ -2410,7 +2454,7 @@ def render_scene(t, S, info=None):
             fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open)
         elif S.get("bait_pair_world"):
             fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t)
-        elif S.get("hospital_follow_group"):
+        elif S.get("hospital_follow_group") or _rescue_corridor_camera(S):
             fr=MW.morgue_approach_wide_view(offset+cx,z,(W,H),time=t)
         else:
             fr=MW.view(S["world"],offset,(W,H),time=t)

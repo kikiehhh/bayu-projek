@@ -229,7 +229,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
-        if sc.get("card") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
+        if sc.get("card") and not sc.get("rescue_return_route") and not sc.get("rescue_reunion_route") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
@@ -238,6 +238,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         ep25_chase = (ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and (sc.get("world") or {}).get("location")=="west_chase")
         ep25_reunion = ep25_chase and sc.get("set")=="rs_lorong" and list(sc.get("cast") or []) == ["bayu","suzuki","nicol","iqbal","ara_hantu"] and sc.get("pos")=={"bayu":230,"suzuki":720,"nicol":1050,"iqbal":1380,"ara_hantu":1710}
         group_approach=(ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
+        rescue_return=sc.get("rescue_return_route") is True
+        rescue_reunion=sc.get("rescue_reunion_route") is True
+        if rescue_return or rescue_reunion:
+            # Verified static staging of the exact paired POV. No global pack or
+            # travel clamp; reject any unreviewed episode/scene/formation.
+            from drama_yt import _rescue_return_source_contract
+            _rescue_return_source_contract(sc, _epid, si)
         explicit_group = CR.explicit_group(ep, sc)
         if explicit_group:
             cast, xs = explicit_group
@@ -294,7 +301,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             # Coordinates belong to the 7200px master strip. The actual tracking
             # camera recenters the actors; do not squash them to a 1920px plate.
             pos = ep25_tracking_group_positions(sc,MW.location("hospital","morgue_approach")["width"])
-        elif not Z.is_cabin(sc["set"]):
+        elif not (rescue_return or rescue_reunion) and not Z.is_cabin(sc["set"]):
             packed = (Z.pack_xs(sc["set"], [pos[c] for c in cast], min_gap=280.)
                       if explicit_group else Z.pack_xs(sc["set"], [pos[c] for c in cast]))
             for c, x_ in zip(cast, packed):
@@ -477,7 +484,14 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             rest = REST.get(c, "idle")
             beats.append(("set", c, dict(gesture=rest, prop=_prop_for(c, rest))))
             extra = l.get("after") or ([auto[li]] if li in auto else [])
-            if extra:
+            if rescue_return and li==len(sc["lines"])-1:
+                if extra!=sc["lines"][-1]["after"]:
+                    raise ValueError("Rescue return movement missing")
+                beats.append(("cam","wide"))
+                for member in ("nicol","udin","iqbal","ara_hantu"):
+                    beats.extend([("set",member,dict(expr="worried")),("run",member,pos[member]-3100.,8.,False)])
+                beats.append(("wait",8.))
+            elif extra:
                 beats += ST.steps_to_beats(extra, pos, rest_of, _prop_for, occ, max_total=10.0)
             if l.get("exit"):
                 off = -260 if pos[c] < 960 else 2180
@@ -662,6 +676,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if _epid!="ep26" or si not in range(1,8):
                 raise ValueError("Invalid Bayu24 paired route marker")
             scn["bait_pair_world"]=True
+        if rescue_return: scn["rescue_return_route"]=True
+        if rescue_reunion: scn["rescue_reunion_route"]=True
+        if rescue_return or rescue_reunion:
+            # Physical actor proportions stay identical across the join.
+            for c in actors:
+                actors[c]["scale"]=.72*(.70 if c=="ara_hantu" else 1.)
+            _rescue_return_source_contract(sc,_epid,si)
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)

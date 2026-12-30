@@ -1125,15 +1125,15 @@
                 "ara_hantu"
               ],
               "direction": "left",
-              "distance": 530,
-              "dur": 3,
+              "distance": 3100,
+              "dur": 8.0,
               "emo": "scared",
               "sfx": "run_steps"
             }
           ]
         }
       ],
-      "action": "Nicol menuntun Udin, Iqbal membawa senter, Ara membawa boneka. Kembali ke kiri melalui pintu semula menuju titik reuni, bukan keluar sendiri.",
+      "action": "Nicol menuntun Udin, Iqbal membawa senter, Ara membawa boneka. Dari sisi kanan lorong gudang mereka bergerak 3100 piksel ke kiri sepanjang lorong fisik yang sama selama 8 detik, sampai tepat di posisi reuni. Udin sudah bisa berjalan tetapi tetap dekat Nicol. Kamera mengikuti titik tengah kelompok tanpa lompatan posisi.",
       "udin_missing_left_shoe": false,
       "arc_blackout": true,
       "outage_lights": {
@@ -1146,18 +1146,19 @@
         "map": "hospital",
         "location": "morgue_approach",
         "offset": 3600,
-        "end_offset": 2700,
+        "end_offset": 100,
         "follow": "nicol"
       },
       "pos": {
-        "nicol": 390,
-        "udin": 770,
-        "iqbal": 1150,
-        "ara_hantu": 1530
+        "nicol": 500,
+        "udin": 830,
+        "iqbal": 1160,
+        "ara_hantu": 1490
       },
       "review_wide_camera": true,
       "run_continuation": false,
-      "required_visible_count": 4
+      "required_visible_count": 4,
+      "rescue_return_route": true
     },
     {
       "set": "rs_lorong",
@@ -1166,8 +1167,8 @@
         "bayu",
         "suzuki",
         "nicol",
-        "iqbal",
         "udin",
+        "iqbal",
         "ara_hantu"
       ],
       "lines": [
@@ -1245,7 +1246,16 @@
         "sfx": "hall_door_open_recorded",
         "destination": "rear_service_exit"
       },
-      "crossover_beat_id": "rs-exit-v2-01"
+      "crossover_beat_id": "rs-exit-v2-01",
+      "pos": {
+        "bayu": 250,
+        "suzuki": 575,
+        "nicol": 900,
+        "udin": 1230,
+        "iqbal": 1560,
+        "ara_hantu": 1890
+      },
+      "rescue_reunion_route": true
     },
     {
       "set": "rs_lorong",

@@ -261,6 +261,58 @@ class Lure(unittest.TestCase):
                 elif mode=="early":b[:0]=[b.pop(ix)]
                 else:b[ix+1]=("wait",.1)
                 with self.assertRaises(ValueError):self.compile(x)
+    def rescue_route_fixture(self):
+        import json
+        from pathlib import Path
+        path=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not path.exists():path=Path(__file__).parent/"ep26-phone.json"
+        source=json.loads(path.read_text())
+        result=fixture()
+        for n in (12,13):
+            sc=source["scenes"][n]
+            renderer._rescue_return_source_contract(sc,"ep26",n)
+            pos=sc["pos"]
+            beats=[("wait",1.)]
+            if n==12:
+                beats += [("run",c,x-3100.,8.,False) for c,x in pos.items()]
+                beats += [("wait",8.)]
+            result.append(dict(bg=sc["set"],source_scene=n,arc_blackout=True,world=sc["world"],
+                actors={c:{"x":x,"scale":.72*(.70 if c=="ara_hantu" else 1.)} for c,x in pos.items()},
+                beats=beats,outage_lights=sc["outage_lights"],
+                **{k:True for k in ("rescue_return_route","rescue_reunion_route") if sc.get(k)}))
+        return result
+
+    def test_rescue_return_real_distance_and_reunion(self):
+        import drama_master_world as mw
+        from PIL import Image
+        p=self.compile(self.rescue_route_fixture());a,b=p["scenes"][-2:]
+        def positions(s,t):
+            off=mw.camera_offset(s["world"],s,t,renderer.actor_x)
+            return {c:off+renderer.actor_x(s,c,t) for c in s["actors"]}
+        first=positions(a,a["t0"]);last=positions(a,a["t1"]);join=positions(b,b["t0"])
+        self.assertEqual(last,{c:join[c] for c in first})
+        self.assertTrue(all(first[c]-last[c]==3100. for c in first))
+        self.assertEqual(len(join),6)
+        montage=Image.new("RGB",(960,540))
+        for k,(s,t) in enumerate(((a,a["t0"]+1.2),(a,a["t0"]+5),(a,a["t1"]-.01),(b,b["t0"]+.01))):
+            center,z=renderer.camera(s,t)[0][0],renderer.camera(s,t)[0][2]
+            xs=[renderer.actor_x(s,c,t) for c in s["actors"]]
+            self.assertEqual(center,(min(xs)+max(xs))/2)
+            self.assertTrue(all(0<(x-center)*z+960<1920 for x in xs))
+            im=renderer.render_scene(t,s)
+            self.assertEqual(im.size,(1920,1080))
+            montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
+        montage.save("rescue-return-contact.jpg")
+
+    def test_rescue_return_reject_wrong_travel_and_formation(self):
+        for error in ("short","reverse","missing","position","wrong_episode"):
+            x=self.rescue_route_fixture()
+            if error=="short":x[-2]["beats"][1]=("run","nicol",-150.,8.,False)
+            elif error=="reverse":x[-2]["beats"][1]=("run","nicol",3600.,8.,False)
+            elif error=="missing":x[-2]["beats"].pop(1)
+            elif error=="position":x[-1]["actors"]["ara_hantu"]["x"]-=80
+            with self.assertRaises(ValueError):self.compile(x,"ep09" if error=="wrong_episode" else "ep26")
+
     def test_preexisting_episode_still_scene_local(self):
         p=self.compile(fixture(),"ep25")
         self.assertEqual(p["cues"][0]["t1"],p["scenes"][0]["t1"])
