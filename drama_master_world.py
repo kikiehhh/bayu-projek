@@ -281,6 +281,20 @@ def morgue_approach_wide_view(center,zoom,size=(1920,1080),time=None):
     return raw.resize(size,Image.Resampling.BILINEAR)
 
 
+def rear_service_wide_view(center,zoom,size=(1920,1080),time=None):
+    """Keep rear exit door/pipe/tiles in their fixed world positions while tracking six actors."""
+    span=round(size[0]/zoom)
+    raw_h=round(size[1]/zoom)
+    x=round(center-span/2)
+    plate=hospital_strip("rear_service_exit")
+    if not 0<=x<=plate.width-span:
+        raise ValueError("Rear group camera left master strip")
+    pad=(raw_h-1080)//2
+    canvas=Image.new("RGB",(span,raw_h),"#777b79")
+    canvas.paste(plate.crop((x,0,x+span,1080)),(0,pad))
+    ImageDraw.Draw(canvas).rectangle((0,pad+1080,span,raw_h),fill="#858f8b")
+    return canvas.resize(size,Image.Resampling.BILINEAR)
+
 def view(w,offset,size=(1920,1080),time=None):
     loc=location(w["map"],w["location"])
     x=int(round(offset))

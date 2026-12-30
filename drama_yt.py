@@ -308,8 +308,41 @@ def _rescue_route_contract(sc, epid, n, compiled=False):
 def _rescue_return_source_contract(sc,epid,n):
     return _rescue_route_contract(sc,epid,n)
 
+_REAR_GROUP_POS={"bayu":250,"suzuki":534,"nicol":818,"iqbal":1102,"udin":1386,"ara_hantu":1670}
+
+def _rear_group_source_contract(sc,epid,n,compiled=False):
+    from drama_master_world import validate_scene
+    if epid!="ep26" or n not in (14,15,17) or not sc.get("arc_blackout"):
+        raise ValueError("Unreviewed rear service group")
+    w=validate_scene(sc)
+    want=dict(map="hospital",location="rear_service_exit",offset=1100,end_offset=3400,follow="nicol") if n==14 else dict(map="hospital",location="rear_service_exit",offset=3400)
+    if n==17:want["transition"]="crosscut"
+    if w!=want:raise ValueError("Rear service map/offset mismatch")
+    if compiled:
+        pos={c:a["x"] for c,a in sc["actors"].items()}
+        runs=[tuple(b) for b in sc["beats"] if b[0] in ("run","walk")]
+        expected=[("run",c,x+d,3.,False) for d in (1400.,2300.) for c,x in _REAR_GROUP_POS.items()] if n==14 else []
+        if runs!=expected:raise ValueError("Rear service physical motion mismatch")
+    else:
+        pos=sc.get("pos")
+        if list(sc.get("cast",[]))!=list(_REAR_GROUP_POS) or sc.get("required_visible_count")!=6:
+            raise ValueError("Rear service group roster mismatch")
+        if n==14:
+            expected=[dict(do="run",who="nicol",direction="right",distance=d,dur=3,emo="scared",sfx="run_steps",**{"with":["bayu","suzuki","iqbal","udin","ara_hantu"]}) for d in (1400,900)]
+            if sc.get("steps")!=expected:raise ValueError("Rear route authored movement mismatch")
+    if pos!=_REAR_GROUP_POS:raise ValueError("Rear route formation mismatch")
+    return w
+
+def _rear_group_beats(pos):
+    if pos!=_REAR_GROUP_POS:raise ValueError("Rear route formation mismatch")
+    beats=[("set",c,{"expr":"scared"}) for c in pos]
+    for d in (1400.,2300.):
+        beats.extend(("run",c,x+d,3.,False) for c,x in pos.items())
+        beats.extend([("sfx","run_steps"),("wait",3.)])
+    return beats
+
 def _rescue_corridor_camera(S):
-    return S.get("rescue_return_route") or S.get("rescue_reunion_route")
+    return S.get("rescue_return_route") or S.get("rescue_reunion_route") or S.get("rear_group_route")
 
 def compile_episode(ep):
     import drama_soundscape as H
@@ -326,7 +359,8 @@ def compile_episode(ep):
             if not bayu24_lure: raise ValueError("Bayu24 world route marker outside ep26")
             sc=_bayu24_pair_route(sc)
         if _rescue_corridor_camera(sc):
-            w=_rescue_route_contract(sc,EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),sc.get("source_scene"),compiled=True)
+            check=_rear_group_source_contract if sc.get("rear_group_route") else _rescue_route_contract
+            w=check(sc,EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),sc.get("source_scene"),compiled=True)
             sc=dict(sc,world={k:v for k,v in w.items() if k not in ("end_offset","follow")})
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc and type(sc[key]) is not bool:
@@ -372,7 +406,7 @@ def compile_episode(ep):
             S["source_scene"] = sc["source_scene"]
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
         if sc.get("bait_pair_world") is True: S["bait_pair_world"]=True
-        for k in ("rescue_return_route","rescue_reunion_route"):
+        for k in ("rescue_return_route","rescue_reunion_route","rear_group_route"):
             if sc.get(k) is True:S[k]=True
         if bayu24_lure and sc.get("source_scene") in range(5) and sc.get("bait_phone_carry") is True:
             S["bait_phone_carry"] = True
@@ -2454,6 +2488,8 @@ def render_scene(t, S, info=None):
             fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open)
         elif S.get("bait_pair_world"):
             fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t)
+        elif S.get("rear_group_route"):
+            fr=MW.rear_service_wide_view(offset+cx,z,(W,H),time=t)
         elif S.get("hospital_follow_group") or _rescue_corridor_camera(S):
             fr=MW.morgue_approach_wide_view(offset+cx,z,(W,H),time=t)
         else:

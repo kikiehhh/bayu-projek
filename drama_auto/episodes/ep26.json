@@ -1323,7 +1323,16 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "crossover_beat_id": "rs-exit-v2-02"
+      "crossover_beat_id": "rs-exit-v2-02",
+      "rear_group_route": true,
+      "pos": {
+        "bayu": 250,
+        "suzuki": 534,
+        "nicol": 818,
+        "iqbal": 1102,
+        "udin": 1386,
+        "ara_hantu": 1670
+      }
     },
     {
       "set": "rs_lorong",
@@ -1420,7 +1429,16 @@
         "duration_s": 10,
         "start_after_line": 4
       },
-      "crossover_beat_id": "rs-exit-v2-03"
+      "crossover_beat_id": "rs-exit-v2-03",
+      "rear_group_route": true,
+      "pos": {
+        "bayu": 250,
+        "suzuki": 534,
+        "nicol": 818,
+        "iqbal": 1102,
+        "udin": 1386,
+        "ara_hantu": 1670
+      }
     },
     {
       "set": "rs_lorong",
@@ -1597,7 +1615,16 @@
         "destination": "exterior",
         "cut_before_ghost_contact": true
       },
-      "crossover_beat_id": "rs-exit-v2-05"
+      "crossover_beat_id": "rs-exit-v2-05",
+      "rear_group_route": true,
+      "pos": {
+        "bayu": 250,
+        "suzuki": 534,
+        "nicol": 818,
+        "iqbal": 1102,
+        "udin": 1386,
+        "ara_hantu": 1670
+      }
     },
     {
       "set": "rs_parkir",

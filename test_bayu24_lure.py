@@ -313,6 +313,61 @@ class Lure(unittest.TestCase):
             elif error=="position":x[-1]["actors"]["ara_hantu"]["x"]-=80
             with self.assertRaises(ValueError):self.compile(x,"ep09" if error=="wrong_episode" else "ep26")
 
+    def rear_group_fixture(self):
+        import json
+        from pathlib import Path
+        path=Path(__file__).parent/"drama_auto/episodes/ep26.json"
+        if not path.exists():path=Path(__file__).parent/"ep26-phone.json"
+        source=json.loads(path.read_text())
+        result=fixture()
+        for n in (14,15,17):
+            sc=source["scenes"][n]
+            renderer._rear_group_source_contract(sc,"ep26",n)
+            pos=sc["pos"]
+            beats=renderer._rear_group_beats(pos) if n==14 else [("wait",1.)]
+            result.append(dict(bg=sc["set"],source_scene=n,arc_blackout=True,world=sc["world"],
+                actors={c:{"x":x,"scale":.72*(.70 if c=="ara_hantu" else 1.)} for c,x in pos.items()},
+                beats=beats,outage_lights=sc["outage_lights"],rear_group_route=True))
+        return result
+
+    def test_rear_group_actual_world_pacing(self):
+        import drama_master_world as mw
+        from PIL import Image
+        p=self.compile(self.rear_group_fixture())
+        a,b,c=p["scenes"][-3:]
+        def positions(s,t):
+            return {cid:mw.camera_offset(s["world"],s,t,renderer.actor_x)+renderer.actor_x(s,cid,t) for cid in s["actors"]}
+        first=positions(a,a["t0"]); mid=positions(a,a["t0"]+3); end=positions(a,a["t1"])
+        self.assertTrue(all(mid[c]-first[c]==1400. for c in first))
+        self.assertTrue(all(end[c]-first[c]==2300. for c in first))
+        self.assertEqual(end,positions(b,b["t0"]))
+        self.assertEqual(end,positions(c,c["t0"]))
+        door=next(d for d in mw.location("hospital","rear_service_exit")["doors"] if d["to"]=="exterior")
+        self.assertEqual(door["x"],5100)
+        self.assertEqual(end["ara_hantu"],5070.)
+        self.assertEqual(sum(a["t0"]<=t<a["t1"] and name=="run_steps" for t,name in p["sfx"]),2)
+        montage=Image.new("RGB",(960,540))
+        for k,(sc,t) in enumerate(((a,a["t0"]+.5),(a,a["t0"]+3.5),(a,a["t1"]-.01),(b,b["t0"]+.01))):
+            x,_,z=renderer.camera(sc,t)[0]
+            xs=[renderer.actor_x(sc,c,t) for c in sc["actors"]]
+            self.assertEqual(x,(min(xs)+max(xs))/2)
+            self.assertTrue(all(0<(p-x)*z+960<1920 for p in xs))
+            im=renderer.render_scene(t,sc)
+            self.assertEqual(im.size,(1920,1080))
+            montage.paste(im.resize((480,270)),((k%2)*480,(k//2)*270))
+        montage.save("rear-service-movement-contact.jpg")
+
+    def test_rear_route_holds_shortcut_or_teleport(self):
+        for error in ("missing_actor","short","early_join","wrong_reentry","wrong_episode"):
+            x=self.rear_group_fixture()
+            if error=="missing_actor":x[-3]["actors"].pop("ara_hantu")
+            elif error=="short":
+                ix=next(i for i,b in enumerate(x[-3]["beats"]) if b[0]=="run")
+                x[-3]["beats"][ix]=("run","bayu",500,3.,False)
+            elif error=="early_join":x[-2]["world"]["offset"]-=100
+            elif error=="wrong_reentry":x[-1]["actors"]["nicol"]["x"]-=100
+            with self.assertRaises(ValueError):self.compile(x,"ep09" if error=="wrong_episode" else "ep26")
+
     def test_preexisting_episode_still_scene_local(self):
         p=self.compile(fixture(),"ep25")
         self.assertEqual(p["cues"][0]["t1"],p["scenes"][0]["t1"])

@@ -229,7 +229,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         music = (sc.get("music") or None) if legacy_score else None
         if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
-        if sc.get("card") and not sc.get("rescue_return_route") and not sc.get("rescue_reunion_route") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
+        if sc.get("card") and not sc.get("rescue_return_route") and not sc.get("rescue_reunion_route") and not sc.get("rear_group_route") and not sc.get("side_hall") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night and not sc.get("arc_blackout") else None, music=music, arc_blackout=bool(sc.get("arc_blackout"))))
         ST.CUR_SET[0] = sc["set"]
@@ -240,6 +240,10 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         group_approach=(ep.get("id")=="ep25" and ep.get("story_revision")=="rescue-crossover-v8-bayu23-owner-long-chase" and sc.get("hospital_follow_group") is True and (sc.get("world") or {}).get("location")=="morgue_approach" and list(sc.get("cast") or [])==["bayu","suzuki","nicol","iqbal","ara_hantu"])
         rescue_return=sc.get("rescue_return_route") is True
         rescue_reunion=sc.get("rescue_reunion_route") is True
+        rear_group=sc.get("rear_group_route") is True
+        if rear_group:
+            from drama_yt import _rear_group_source_contract
+            _rear_group_source_contract(sc,_epid,si)
         if rescue_return or rescue_reunion:
             # Verified static staging of the exact paired POV. No global pack or
             # travel clamp; reject any unreviewed episode/scene/formation.
@@ -301,7 +305,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             # Coordinates belong to the 7200px master strip. The actual tracking
             # camera recenters the actors; do not squash them to a 1920px plate.
             pos = ep25_tracking_group_positions(sc,MW.location("hospital","morgue_approach")["width"])
-        elif not (rescue_return or rescue_reunion) and not Z.is_cabin(sc["set"]):
+        elif not (rescue_return or rescue_reunion or rear_group) and not Z.is_cabin(sc["set"]):
             packed = (Z.pack_xs(sc["set"], [pos[c] for c in cast], min_gap=280.)
                       if explicit_group else Z.pack_xs(sc["set"], [pos[c] for c in cast]))
             for c, x_ in zip(cast, packed):
@@ -393,6 +397,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             beats += [("set",c,dict(expr="shock")) for c in ("bayu","suzuki")]
         elif comedy=="drop":
             pass
+        elif silent and rear_group:
+            from drama_yt import _rear_group_beats
+            beats += _rear_group_beats(pos)
         elif silent:
             beats += ST.steps_to_beats(sc.get("steps", []), pos, rest_of, _prop_for, occ, max_total=30.0 if sc.get("long") else 12.0)
         else:
@@ -678,11 +685,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["bait_pair_world"]=True
         if rescue_return: scn["rescue_return_route"]=True
         if rescue_reunion: scn["rescue_reunion_route"]=True
-        if rescue_return or rescue_reunion:
+        if rear_group: scn["rear_group_route"]=True
+        if rescue_return or rescue_reunion or rear_group:
             # Physical actor proportions stay identical across the join.
             for c in actors:
                 actors[c]["scale"]=.72*(.70 if c=="ara_hantu" else 1.)
-            _rescue_return_source_contract(sc,_epid,si)
+            if rear_group:_rear_group_source_contract(sc,_epid,si)
+            else:_rescue_return_source_contract(sc,_epid,si)
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)
