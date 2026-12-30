@@ -247,7 +247,8 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "bait_phone_carry": true
+      "bait_phone_carry": true,
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -314,7 +315,8 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "bait_phone_carry": true
+      "bait_phone_carry": true,
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -381,7 +383,8 @@
         "bayu": "phone",
         "suzuki": "torch"
       },
-      "bait_phone_carry": true
+      "bait_phone_carry": true,
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -468,11 +471,12 @@
         "suzuki": "torch"
       },
       "pos": {
-        "bayu": 620,
-        "suzuki": 1010
+        "bayu": 880,
+        "suzuki": 1260
       },
       "bait_phone_carry": true,
-      "bait_lights_off_at_stop": true
+      "bait_lights_off_at_stop": true,
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -515,7 +519,8 @@
           "sfx": "run_steps"
         }
       ],
-      "outage_lights": {}
+      "outage_lights": {},
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -558,7 +563,8 @@
           "sfx": "run_steps"
         }
       ],
-      "outage_lights": {}
+      "outage_lights": {},
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",
@@ -601,7 +607,8 @@
           "sfx": "run_steps"
         }
       ],
-      "outage_lights": {}
+      "outage_lights": {},
+      "bait_pair_world": true
     },
     {
       "set": "rs_lorong",

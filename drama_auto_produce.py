@@ -643,6 +643,10 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             scn["bait_phone_carry"] = True
         if _epid == "ep26" and si == 4 and sc.get("bait_lights_off_at_stop") is True:
             scn["bait_lights_off_at_stop"] = True
+        if sc.get("bait_pair_world") is True:
+            if _epid!="ep26" or si not in range(1,8):
+                raise ValueError("Invalid Bayu24 paired route marker")
+            scn["bait_pair_world"]=True
         if group_approach: scn["hospital_follow_group"]=True
         if group_approach and sc.get("hide_all_torches"): scn["hide_all_torches"]=True
         scenes.append(scn)

@@ -107,6 +107,64 @@ class Lure(unittest.TestCase):
             sc["actors"]["suzuki"]["prop"]=None
             if i!=2: sc["bait_phone_carry"]=True
         with self.assertRaises(ValueError): list(allowed_cues(self.compile(x)))
+    def route_fixture(self):
+        import json
+        import drama_auto_stage as stage
+        from pathlib import Path
+        root=Path(__file__).parent
+        path=root/"drama_auto/episodes/ep26.json"
+        if not path.exists():path=root/"ep26-phone.json"
+        source=json.loads(path.read_text())
+        x=fixture()
+        for i in range(1,8):
+            sc=source["scenes"][i]
+            pos=sc["pos"]
+            if i==4:
+                beats=[("wait",2.),STOP,("set","suzuki",{"prop":None}),("wait",4.)]
+            else:
+                stage.CUR_MASTER[0]=sc["world"]
+                beats=stage.steps_to_beats(sc["steps"],pos,lambda _:"idle",lambda *_:None,dict(pos))
+            compiled=dict(bg=sc["set"],source_scene=i,actors={c:{"x":v,"prop":None} for c,v in pos.items()},
+                          beats=beats,world=sc["world"],arc_blackout=True,bait_pair_world=True,
+                          outage_lights=sc["outage_lights"])
+            if i<=4:compiled["bait_phone_carry"]=True
+            if i<5:x[i]=compiled
+            else:x.append(compiled)
+        x[0]["bait_phone_carry"]=True
+        return x
+
+    def test_route_physical_joins_and_camera(self):
+        import drama_master_world as mw
+        p=self.compile(self.route_fixture())
+        last=None
+        for i,s in enumerate(p["scenes"][1:],1):
+            start={c:mw.camera_offset(s["world"],s,s["t0"],renderer.actor_x)+renderer.actor_x(s,c,s["t0"]) for c in s["actors"]}
+            end={c:mw.camera_offset(s["world"],s,s["t1"],renderer.actor_x)+renderer.actor_x(s,c,s["t1"]) for c in s["actors"]}
+            if last is not None:self.assertEqual(start,last)
+            self.assertEqual(end["bayu"]-start["bayu"],0 if i==4 else -1600 if i<4 else 1600)
+            last=end
+            for f in (0.,.5,.99):
+                t=s["t0"]+(s["t1"]-s["t0"])*f
+                cam=renderer.camera(s,t)[0]
+                self.assertAlmostEqual(cam[0],sum(renderer.actor_x(s,c,t) for c in s["actors"])/2)
+                self.assertEqual(cam[2],.9)
+            if i!=4:
+                t=s["walks"]["bayu"][0][0]+1.5
+                self.assertAlmostEqual(renderer.walking(s,"bayu",t)[1],800.)
+        # Real full-HD frames from the actual west master around a scene join.
+        a=p["scenes"][1]; b=p["scenes"][2]
+        for s,t in ((a,a["walks"]["bayu"][0][0]+.5),(a,a["t1"]-.01),(b,b["t0"]+.01)):
+            self.assertEqual(renderer.render_scene(t,s).size,(1920,1080))
+
+    def test_route_rejects_missing_or_wrong_walk(self):
+        x=self.route_fixture()
+        x[1]["beats"]=[b for b in x[1]["beats"] if b[0]!="run"]
+        with self.assertRaises(ValueError):self.compile(x)
+        x=self.route_fixture();x[2]["world"]["end_offset"]-=100
+        with self.assertRaises(ValueError):self.compile(x)
+        x=self.route_fixture();x[4]["actors"]["bayu"]["x"]-=260
+        with self.assertRaises(ValueError):self.compile(x)
+
     def test_preexisting_episode_still_scene_local(self):
         p=self.compile(fixture(),"ep25")
         self.assertEqual(p["cues"][0]["t1"],p["scenes"][0]["t1"])

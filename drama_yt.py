@@ -242,6 +242,36 @@ def walk_profile(u, dur):
     return 1 - vmax * (1 - u) ** 2 / (2 * a)
 
 
+def _bayu24_pair_route(sc):
+    """Unclamped authored travel in a fixed west strip. Pair camera follows world midpoint.
+    Local actor displacement is the complete physical distance; do not also pan the offset.
+    """
+    from drama_master_world import validate_scene
+    w=validate_scene(sc)
+    n=sc.get("source_scene")
+    if n not in range(1,8) or w.get("map")!="hospital" or w.get("location")!="west_chase" or set(sc.get("actors",{}))!={"bayu","suzuki"}:
+        raise ValueError("Invalid Bayu24 paired route")
+    if not sc.get("arc_blackout"):
+        raise ValueError("Bayu24 paired route requires blackout")
+    start={c:float(a["x"]) for c,a in sc["actors"].items()}
+    if start!={"bayu":880., "suzuki":1260.}:
+        raise ValueError("Bayu24 paired route staging discontinuity")
+    runs=[b for b in sc["beats"] if b[0] in ("walk","run")]
+    if n==4:
+        if runs or "end_offset" in w:
+            raise ValueError("Bayu24 hide must be stationary")
+        return sc
+    dx=float(w.get("end_offset",w["offset"]))-float(w["offset"])
+    if dx!=(-1600. if n<4 else 1600.) or w.get("follow")!="bayu":
+        raise ValueError("Bayu24 paired route distance or direction mismatch")
+    if (len(runs)!=2 or {b[1] for b in runs}!=set(start)
+        or any(b[0]!="run" or len(b)!=5 or b[3]!=3 or b[4] is not False
+               or (float(b[2])-start[b[1]])*dx<=0 for b in runs)):
+        raise ValueError("Bayu24 physical paired run is missing")
+    return dict(sc,world={k:v for k,v in w.items() if k not in ("end_offset","follow")},
+                beats=[(b[0],b[1],start[b[1]]+dx,b[3],b[4]) if b[0]=="run" else b for b in sc["beats"]])
+
+
 def compile_episode(ep):
     import drama_soundscape as H
     ch = AMB.channel_id(series=EPMETA.get("series"), logo=EPMETA.get("logo"))
@@ -253,6 +283,9 @@ def compile_episode(ep):
     lure_start = None
     lure_stop = None
     for si, sc in enumerate(ep):
+        if sc.get("bait_pair_world") is True:
+            if not bayu24_lure: raise ValueError("Bayu24 world route marker outside ep26")
+            sc=_bayu24_pair_route(sc)
         for key in ("rescue_shoe_outside","udin_missing_left_shoe"):
             if key in sc and type(sc[key]) is not bool:
                 raise ValueError("Rescue shoe continuity flags must be boolean")
@@ -289,6 +322,7 @@ def compile_episode(ep):
         if type(sc.get("source_scene")) is int:
             S["source_scene"] = sc["source_scene"]
         if sc.get("hospital_follow_group"): S["hospital_follow_group"]=True
+        if sc.get("bait_pair_world") is True: S["bait_pair_world"]=True
         if bayu24_lure and sc.get("source_scene") in range(5) and sc.get("bait_phone_carry") is True:
             S["bait_phone_carry"] = True
         if bayu24_lure and sc.get("source_scene") == 4 and sc.get("bait_lights_off_at_stop") is True:
@@ -440,7 +474,7 @@ def compile_episode(ep):
                 if not o.get("nonadvance"):
                     t += dur + _gap_after(text, o)
         # A scene with overlapping chase/walk dialogue cannot cut mid-stride.
-        if _ep25_pair_camera(S) or S.get("hospital_follow_group"):
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world"):
             t=max(t, max((step[1] for cid in S["actors"] for step in S["walks"].get(cid,())),default=t))
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
@@ -772,7 +806,7 @@ def camera(S, t):
         return (960.,540.,1.), (1.,0.,0.,0.), True
     if S.get("world"):
         from drama_master_world import is_strip
-        if _ep25_pair_camera(S) or S.get("hospital_follow_group"):
+        if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world"):
             xs=[actor_x(S,c,t) for c in S["actors"]]
             center=(min(xs)+max(xs))/2.
             return (center,540.,.90), (1.,0.,0.,0.), True
@@ -1808,7 +1842,7 @@ def _ep25_pair_camera(S):
 
 
 def _ep25_project(S,t,x,y):
-    if not (_ep25_pair_camera(S) or S.get("hospital_follow_group")): return x,y,1.
+    if not (_ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world")): return x,y,1.
     xs=[actor_x(S,c,t) for c in S["actors"]]
     center=(min(xs)+max(xs))/2.
     z=.90
@@ -2236,6 +2270,8 @@ def render_scene(t, S, info=None):
             if S.get("source_scene")==24:
                 door_open=max(0.,min(1.,(t-(S["t1"]-.9))/.65))
             fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t,access_open=door_open)
+        elif S.get("bait_pair_world"):
+            fr=MW.west_chase_wide_view(offset+cx,z,(W,H),time=t)
         elif S.get("hospital_follow_group"):
             fr=MW.morgue_approach_wide_view(offset+cx,z,(W,H),time=t)
         else:
