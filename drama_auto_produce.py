@@ -373,6 +373,12 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                 if others and c == others[-1] and len(others) > 1:
                     actors[c]["y"] = 1088
                     actors[c]["scale"] = 1.22
+        if "external_torch" in sc:
+            from drama_yt import _REAR_CUTAWAY_POS,_REAR_CUTAWAY_Y,_rear_external_torch_contract
+            _rear_external_torch_contract(sc,_epid,si)
+            for c,x in _REAR_CUTAWAY_POS.items():
+                actors[c].update(x=x,y=_REAR_CUTAWAY_Y[c],scale=.72)
+                pos[c]=x
         occ = {c: a["x"] for c, a in actors.items()}   # where everybody actually is (entering = off screen)
         rest_of = lambda c: REST.get(c, "idle")  # noqa: E731
         beats = [("cam", "wide")]
@@ -679,6 +685,7 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             from drama_yt import _rear_external_torch_contract
             _rear_external_torch_contract(sc,_epid,si)
             scn["external_torch"]=dict(sc["external_torch"])
+            scn["ghost_motion"]=dict(sc["ghost_motion"])
         if _epid == "ep26" and si in range(5) and sc.get("bait_phone_carry") is True:
             scn["bait_phone_carry"] = True
         if _epid == "ep26" and si == 4 and sc.get("bait_lights_off_at_stop") is True:

@@ -344,15 +344,43 @@ def _rear_group_beats(pos):
 def _rescue_corridor_camera(S):
     return S.get("rescue_return_route") or S.get("rescue_reunion_route") or S.get("rear_group_route")
 
+_REAR_CUTAWAY_POS={"hantu_dokter":1100,"suster_ngesot":730}
+_REAR_CUTAWAY_Y={"hantu_dokter":934,"suster_ngesot":934-21*PPU*.72}
+_REAR_CUTAWAY_MOTION={"doctor":"right_slow_drag","nurse":"right_slow","pocong":"stationary"}
+
 def _rear_external_torch_contract(sc,epid,n,compiled=False):
     from drama_master_world import validate_scene
     if (epid!="ep26" or n!=16 or not sc.get("arc_blackout")
             or sc.get("external_torch")!={"origin":"right","direction":"left"}
+            or sc.get("ghost_motion")!=_REAR_CUTAWAY_MOTION
             or validate_scene(sc)!={"map":"hospital","location":"rear_service_exit","offset":1500,"transition":"crosscut"}
             or set(sc["actors"] if compiled else sc.get("cast",[]))!={"hantu_dokter","suster_ngesot"}
             or sc.get("outage_lights")):
         raise ValueError("Invalid rear cutaway external light")
+    if compiled:
+        if any(a.get("x")!=_REAR_CUTAWAY_POS[c] or a.get("scale")!=.72 or a.get("y")!=_REAR_CUTAWAY_Y[c]
+               for c,a in sc["actors"].items()):
+            raise ValueError("Rear cutaway formation mismatch")
+        if any(b[0] in ("walk","run") for b in sc["beats"]):
+            raise ValueError("Rear cutaway motion must use the complete dialogue window")
     return True
+
+def _rear_cutaway_motion(S):
+    # The actual compiled dialogue duration drives this continuous slow move.
+    # No shortened lines or fixed FX countdown. Same planted world floor.
+    start=S["t0"]
+    end=S["t1"]
+    distance=min(270.,max(0.,end-start)*42.)
+    for cid,x in _REAR_CUTAWAY_POS.items():
+        S["walks"][cid]=[(start,end,x,x+distance)]
+
+def _rear_cutaway_pocong(layer,S,t,cam):
+    from drama_rescue_art import costumed_spirit
+    cx,cy,z=cam
+    v,active=speaking_level(S,"pocong_voice",t)
+    costumed_spirit(layer,"pocong_merah",(330-cx)*z+W/2,(934-cy)*z+H/2,
+                    PPU*z*.72,t-S["t0"],1.,direction=1,
+                    authored_size=1.1,voice_mouth=mouth_level(v) if active else 0)
 
 def compile_episode(ep):
     import drama_soundscape as H
@@ -402,6 +430,7 @@ def compile_episode(ep):
         if "external_torch" in sc:
             _rear_external_torch_contract(sc,EPMETA.get("epid") or os.environ.get("DRAMA_AMBIENT_EPID"),sc.get("source_scene"),compiled=True)
             S["external_torch"]=dict(sc["external_torch"])
+            S["ghost_motion"]=dict(sc["ghost_motion"])
         if sc.get("arc_blackout"): S["arc_blackout"] = True
         if sc.get("flashlight_only"):
             S["flashlight_only"] = True
@@ -575,6 +604,8 @@ def compile_episode(ep):
         if _ep25_pair_camera(S) or S.get("hospital_follow_group") or S.get("bait_pair_world") or _rescue_corridor_camera(S):
             t=max(t, max((step[1] for cid in S["actors"] for step in S["walks"].get(cid,())),default=t))
         S["t1"] = t + 0.15
+        if S.get("external_torch"):
+            _rear_cutaway_motion(S)
         for c in cues:      # open-ended cues stop at the end of their scene
             if c["t1"] is None and c["scene"] == si:
                 if (bayu24_lure and lure_start is not None and lure_stop is None
@@ -667,7 +698,7 @@ def ghost_reveals(scenes):
     jitter, dropped frames) with a creepy reveal sting. Returns extra sfx; adds a 'ghost_glitch' fx."""
     out = []
     for i, S in enumerate(scenes):
-        if S.get("kind") != "scene" or S.get("flashlight_only") or S.get("outage_lights"):
+        if S.get("kind") != "scene" or S.get("flashlight_only") or S.get("outage_lights") or S.get("external_torch"):
             continue  # darkness reveals are controlled by actual beam coverage, not actor arrival
         prev = scenes[i - 1] if i else None
         for g in [c for c in S["actors"] if c in GHOST_IDS and c != "ara_hantu"]:
@@ -2530,6 +2561,8 @@ def render_scene(t, S, info=None):
         if not S["actors"][cid]["vis"].at(t):      # t758u/t772u: boarded the angkot (hidden)
             continue
         st, x = actor_state(S, cid, t)
+        if S.get("external_torch") and cid=="suster_ngesot":
+            st["rear_cutaway_nurse"]=True
         if float(st.get("board") or 0) >= 0.99:
             continue
         y = actor_y(S, cid, t)
@@ -2798,6 +2831,12 @@ def render_scene(t, S, info=None):
     if S.get("arc_blackout"):
         active_chases={f.get("p",{}).get("ghost") for f in S["fx"] if _ep25_chase_route(S) and f["kind"]=="chase" and f["t0"]<=t<f["t1"]}
         ghost_fx=[f for f in S["fx"] if f["kind"]=="ghost" and f["t0"]<=t<f["t1"] and _ep25_flicker_gain(S,t)>.5 and f.get("p",{}).get("variant") not in active_chases]
+        if S.get("external_torch"):
+            # The authored red pocong already occupies this world position.
+            # Keep it visible until the scene cuts, not an old 7s fade/float.
+            ghost_fx=[f for f in ghost_fx if f.get("p",{}).get("variant")!="pocong_merah"]
+            if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
+            _rear_cutaway_pocong(ghost_layer,S,t,cam)
         if ghost_fx:
             if ghost_layer is None: ghost_layer=Image.new("RGBA",fr.size)
             draw_fx_overlay(ghost_layer,dict(S,fx=ghost_fx,_post=(1.,0,0)),t,anchors,cam)

@@ -2136,6 +2136,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
                 cv.line([(an[0]-3.2,an[1]),(an[0]+4.2,an[1])],ch["shoe2"],.7)
         legs,lp=cv.finish(outline=.55,pivot=(0.,0.))
         _paste_rot(frame,legs,lp,0,S(0,0))
+    elif seated and ch.get("ngesot") and st.get("rear_cutaway_nurse"):
+        pass  # use approved split drape in this new cutaway only
     elif seated and sit_face:
         sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "far", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
@@ -2183,10 +2185,32 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         _paste_rot(frame, hb[0], hb[1], tilt + st.get("tail", 0.0), S(nbx, nby))
     tor = torso_sprite(cid, kk, seated)
     _paste_rot(frame, tor[0], tor[1], tilt_t, S(hip_x, hip_y))
-    if seated and sit_face:
+    if seated and ch.get("ngesot") and st.get("rear_cutaway_nurse"):
+        # Two bent, staggered legs dragging on the same floor: draped skirt
+        # above them with a soft split hem and fold, never a vertical block.
+        d = float(sit_face or -1)
+        cv = Cv(-40,-7,40,33,kk)
+        c,c2,skin,shoe=ch["low_c"],ch["low_c2"],ch["skin"],ch["shoe"]
+        for side,xx,yy in ((0,17.0,24.1),(1,23.1,25.4)):
+            knee=(d*(14.0+side*2.2),9.+side*1.7)
+            ankle=(d*xx,yy-2.2)
+            cv.line([(d*(3.+side*2),2.5),knee,ankle],INK,5.9)
+            cv.line([(d*(3.+side*2),2.5),knee,ankle],shade(skin,.82+.12*side),4.55)
+            cv.ell(d*(xx+1.5),yy,4.5,2.1,shade(shoe,.83+.17*side),INK,.55)
+        def v(x,y):return (x*d,y)
+        # Cloth falls across the lap, with a gently split lower hem.
+        cv.poly([v(-10,-2.6),v(9,-2.5),v(18,3.5),v(23.1,12),
+                 v(21,18.3),v(15,21.1),v(12.4,14.7),v(9.1,21),
+                 v(3,19.3),v(-9,12.8),v(-12,4.)],c,INK,.65)
+        cv.line([v(-4,2.2),v(5,6.8),v(9,14.3)],c2,.9)
+        cv.line([v(15,5.2),v(14,10.6),v(12.4,14.7)],shade(c2,.87),.65)
+        cv.line([v(15,20.8),v(20.6,18.1)],c2,.95)
+        im,pv=cv.finish(outline=.55,pivot=(0,0))
+        _paste_rot(frame,im,pv,0,S(hip_x,hip_y))
+    elif seated and sit_face:
         sl, spv = sit_legs_sprite(cid, kk, 1 if sit_face >= 0 else -1, "near", missing_left)
         _paste_rot(frame, sl, spv, 0, S(hip_x, hip_y))
-    if seated and lower == "dress":
+    if seated and lower == "dress" and not (ch.get("ngesot") and st.get("rear_cutaway_nurse")):
         lap = Cv(-24, -4, 24, 30, kk)
         wa = 11.0 * W
         lap.poly([(-wa - 1, -1), (wa + 1, -1), (wa + 4, 8), (wa + 3, 23), (-wa - 3, 23), (-wa - 4, 8)], ch["top_c"])

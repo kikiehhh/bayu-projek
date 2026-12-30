@@ -422,11 +422,30 @@ class Lure(unittest.TestCase):
         source=json.loads(path.read_text())["scenes"][16]
         self.assertTrue(renderer._rear_external_torch_contract(source,"ep26",16))
         sc=dict(bg=source["set"],source_scene=16,arc_blackout=True,world=source["world"],
-                external_torch=source["external_torch"],actors={"hantu_dokter":{"x":620},"suster_ngesot":{"x":1300}},
+                external_torch=source["external_torch"],ghost_motion=source["ghost_motion"],
+                actors={c:{"x":x,"scale":.72,"y":renderer._REAR_CUTAWAY_Y[c]} for c,x in renderer._REAR_CUTAWAY_POS.items()},
                 beats=[("fx","ghost","all",7.,{"variant":"pocong_merah","x":230,"y":650,"size":1.1}),("wait",7.)])
         c=self.compile(fixture()+[sc])["scenes"][-1]
         t=c["t0"]+3
         im=renderer.render_scene(t,c)
+        for who,x in renderer._REAR_CUTAWAY_POS.items():
+            self.assertEqual(renderer.actor_x(c,who,c["t0"]),x)
+            self.assertGreater(renderer.actor_x(c,who,c["t1"]),x+200)
+            self.assertTrue(renderer.walking(c,who,t)[0])
+        from unittest.mock import patch
+        import drama_rescue_art
+        calls=[]
+        original=drama_rescue_art.costumed_spirit
+        def capture(*args,**kwargs):
+            calls.append((args[2],args[3],args[6],kwargs["voice_mouth"]))
+            return original(*args,**kwargs)
+        motion=Image.new("RGB",(1440,270))
+        with patch.object(drama_rescue_art,"costumed_spirit",side_effect=capture):
+            for i,u in enumerate((.2,3.,7.08)):
+                f=renderer.render_scene(c["t0"]+u,c)
+                motion.paste(f.resize((480,270)),(i*480,0))
+        motion.save("rear-cutaway-motion-contact.jpg")
+        self.assertEqual(calls,[(330,934,1.,0)]*3)
         dark=renderer.render_scene(t,{k:v for k,v in c.items() if k!="external_torch"})
         a,b=np.asarray(im),np.asarray(dark)
         self.assertGreater(a[320:830,450:1650].mean(),b[320:830,450:1650].mean()*2)
@@ -437,7 +456,7 @@ class Lure(unittest.TestCase):
         panel.save("rear-cutaway-light-contact.jpg")
         for change in ({"external_torch":{"origin":"left","direction":"right"}},
                        {"world":dict(source["world"],offset=0)},{"outage_lights":{"hantu_dokter":"torch"}},
-                       {"source_scene":17}):
+                       {"source_scene":17},{"ghost_motion":dict(source["ghost_motion"],pocong="right")}):
             broken=dict(sc,**change)
             with self.assertRaises(ValueError): self.compile(fixture()+[broken])
         with self.assertRaises(ValueError):renderer._rear_external_torch_contract(source,"ep25",16)
