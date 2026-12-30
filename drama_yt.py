@@ -344,7 +344,7 @@ def _rear_group_beats(pos):
 def _rescue_corridor_camera(S):
     return S.get("rescue_return_route") or S.get("rescue_reunion_route") or S.get("rear_group_route")
 
-_REAR_CUTAWAY_POS={"hantu_dokter":1100,"suster_ngesot":730}
+_REAR_CUTAWAY_POS={"hantu_dokter":1050,"suster_ngesot":730}
 _REAR_CUTAWAY_Y={"hantu_dokter":934,"suster_ngesot":934-21*PPU*.72}
 _REAR_CUTAWAY_MOTION={"doctor":"right_slow_drag","nurse":"right_slow","pocong":"stationary"}
 
@@ -373,6 +373,15 @@ def _rear_cutaway_motion(S):
     distance=min(270.,max(0.,end-start)*42.)
     for cid,x in _REAR_CUTAWAY_POS.items():
         S["walks"][cid]=[(start,end,x,x+distance)]
+
+def _rear_drag_contact(S,t,cid,cam):
+    """One moving grip, in world coordinates, between the two visible ghosts."""
+    cx,cy,z=cam
+    offset=actor_x(S,"suster_ngesot",t)-_REAR_CUTAWAY_POS["suster_ngesot"]
+    # Adjacent clenched hands, not overlapping body sprites.
+    x=900.+offset+(6. if cid=="hantu_dokter" else -6.)
+    y=690.
+    return (1 if cid=="hantu_dokter" else 0,(x-cx)*z+W/2,(y-cy)*z+H/2)
 
 def _rear_cutaway_pocong(layer,S,t,cam):
     from drama_rescue_art import costumed_spirit
@@ -2764,6 +2773,8 @@ def render_scene(t, S, info=None):
             idle=R.GESTURES["idle"][1]
             st=dict(st,hands=(st["hands"][0],(idle[0]*(1-strength)+(hx-sx)/scale*strength,idle[1]*(1-strength)+(hy-sy)/scale*strength)),
                     arm_front=(True,True),arm_free=(False,False),hand_kind=("fist","fist"))
+        if S.get("external_torch") and ident in _REAR_CUTAWAY_POS:
+            st=dict(st,rear_drag_contact=_rear_drag_contact(S,t,ident,cam))
         if powerless and (ident in GHOST_IDS or ident.startswith(("hantu_", "pocong", "sundel", "tuyul", "kuntilanak"))):
             if ident=="ara_hantu" and (S.get("horror_v8_visuals") or S.get("rescue_doll_transfer") or S.get("bayu24_ara")):
                 if ara_layer is None: ara_layer=Image.new("RGBA", fr.size)

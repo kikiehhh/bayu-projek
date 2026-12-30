@@ -2269,7 +2269,16 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         f = 1.0 - hf * (1.0 - max(0.62, min(1.0, d / 18.5)))
         l1, l2 = round(L1 * f * 4) / 4, round(L2 * f * 4) / 4
         ew = st.get("elbow_w")
-        if st.get("doll_contact_arm")==idx:
+        drag=st.get("rear_drag_contact")
+        if drag is not None and drag[0]==idx and cid in ("hantu_dokter","suster_ngesot"):
+            # Resolve AFTER the nurse's floor-seated transform. Actual IK
+            # endpoints follow the shared world grip with normal bone lengths.
+            tx,ty=(drag[1]-fx)/k,(drag[2]-fy)/k
+            l1,l2=L1,L2
+            side=1. if elbow_pref(sx,sy,tx,ty,l1,l2,s)>=0 else -1.
+            (ex,ey),(hx,hy)=ik(sx,sy,tx,ty,l1,l2,s,side)
+            hk=tuple("fist" if j==idx else kind for j,kind in enumerate(hk))
+        elif st.get("doll_contact_arm")==idx:
             # Physical object contact uses a world-space hand target, not the
             # face-relative gesture transform. Keep both bone lengths fixed.
             tx,ty=tx0,ty0
@@ -2311,6 +2320,8 @@ def draw_character(frame, cid, ppu, fx, fy, st):
         # (forearm/hand over the face or hijab instead of the forearm vanishing behind it)
         af = st.get("arm_front")
         front = af[idx] if af is not None else (ty0 < -60.0 and s * tx0 < sh_x - 1.0)
+        if drag is not None and drag[0]==idx and cid in ("hantu_dokter","suster_ngesot"):
+            front=True
         arm_draws.append((sx, sy, ex, ey, hx, hy, hk[idx], l1, l2, front))
 
     def _draw_arm(a):

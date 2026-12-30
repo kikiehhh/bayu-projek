@@ -477,6 +477,25 @@ class Lure(unittest.TestCase):
                 motion.paste(f.resize((480,270)),(i*480,0))
         motion.save("rear-cutaway-motion-contact.jpg")
         self.assertEqual(calls,[(330,934,1.,0)]*3)
+        # Verify actual rig hand endpoints on 12 samples of the moving grip.
+        import math
+        draw=renderer.R.draw_character
+        for j in range(12):
+            tt=c["t0"]+(c["t1"]-c["t0"])*(j+.5)/12
+            found={}
+            def hand_capture(fr,cid,ppu,fx,fy,st):
+                result=draw(fr,cid,ppu,fx,fy,st)
+                if cid in renderer._REAR_CUTAWAY_POS:
+                    target=st["rear_drag_contact"]
+                    actual=result["hand_l" if target[0]==1 else "hand_r"]
+                    found[cid]=(actual,target[1:])
+                return result
+            with patch.object(renderer.R,"draw_character",side_effect=hand_capture):
+                renderer.render_scene(tt,c)
+            self.assertEqual(set(found),set(renderer._REAR_CUTAWAY_POS))
+            for cid,(actual,target) in found.items():
+                self.assertLess(math.dist(actual,target),4.,(j,cid,actual,target))
+            self.assertLess(math.dist(found["hantu_dokter"][0],found["suster_ngesot"][0]),16.)
         dark=renderer.render_scene(t,{k:v for k,v in c.items() if k!="external_torch"})
         a,b=np.asarray(im),np.asarray(dark)
         self.assertGreater(a[320:830,450:1650].mean(),b[320:830,450:1650].mean()*2)
