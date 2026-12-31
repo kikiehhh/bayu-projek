@@ -1,4 +1,4 @@
-name: Bayu24 locked Doctor voice retake (no publication)
+name: Bayu24 last Bayu hiding line (no publication)
 on:
   push:
     branches: [review/bayu24-owner-preview-20261231]
@@ -46,7 +46,7 @@ jobs:
           umask 077
           mkdir -p "$RUNNER_TEMP/bayu24-voices"
           rc=0
-          python tools/bayu24_owner_doctor_relock.py --shard=${{ matrix.shard }} --out="$RUNNER_TEMP/bayu24-voices" || rc=$?
+          python tools/bayu24_owner_bayu_relock_last.py --shard=${{ matrix.shard }} --out="$RUNNER_TEMP/bayu24-voices" || rc=$?
           if [ -f "$RUNNER_TEMP/bayu24-voices/receipts.json" ]; then
             tar -C "$RUNNER_TEMP/bayu24-voices" -czf "$RUNNER_TEMP/voice-takes.tar.gz" .
             openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/voice-takes.tar.gz" -outform DER -out "$RUNNER_TEMP/voice-takes.p7m" tools/bayu24_review_recipient.pem
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bayu24-owner-doctor-relock-shard-${{ matrix.shard }}
+          name: bayu24-owner-bayu-relock-last-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/voice-takes.p7m
           if-no-files-found: error
           retention-days: 1
